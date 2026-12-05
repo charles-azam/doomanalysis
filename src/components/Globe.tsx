@@ -15,27 +15,29 @@ const countries = (feature(topology, topology.objects.countries) as FeatureColle
 const borders: MultiLineString = mesh(topology, topology.objects.countries, (a, b) => a !== b)
 const graticule = geoGraticule10()
 
-const hexToRgb = ({ hex }: { hex: string }): string => {
+const channels = ({ hex }: { hex: string }): [number, number, number] => {
   const value = Number.parseInt(hex.replace('#', ''), 16)
-  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
 }
+const hexToRgb = ({ hex }: { hex: string }): string => channels({ hex: hex }).join(', ')
+const plainLand = '#dfdfda'
 
 /**
  * A globe drawn on a canvas. Marked countries are shaded by their share, arcs join places, and the globe turns
  * to `focus`. It spins slowly while `spin` is true and nobody is dragging it. A click on a country calls `onPick`
- * with its ISO numeric code and name (or null on the sea).
+ * with its ISO numeric code and name (or null on the sea). `land` is the colour of unmarked land; a new colour fades in.
  */
-export function Globe({ marks, arcs, color, focus, spin, onPick }: { marks: GlobeMark[]; arcs: GlobeArc[]; color: string; focus: [number, number] | null; spin: boolean; onPick?: (place: { id: string; name: string } | null) => void }) {
+export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks: GlobeMark[]; arcs: GlobeArc[]; color: string; focus: [number, number] | null; spin: boolean; onPick?: (place: { id: string; name: string } | null) => void; land?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0 })
-  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick })
+  const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0, land: channels({ hex: plainLand }) })
+  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand })
   const target = useRef<[number, number] | null>(null)
   const longitude = focus === null ? null : focus[0]
   const latitude = focus === null ? null : focus[1]
 
   // The drawing loop reads what to draw from here, so a new set of marks never restarts it.
   useEffect(() => {
-    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick }
+    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand }
   })
 
   // A new focus sets a target the globe eases towards; dragging cancels it.
@@ -86,6 +88,9 @@ export function Globe({ marks, arcs, color, focus, spin, onPick }: { marks: Glob
       }
       projection.rotate([view.rotation[0], view.rotation[1]])
       const rgb = hexToRgb({ hex: now.color })
+      const wanted = channels({ hex: now.land })
+      view.land = [view.land[0] + (wanted[0] - view.land[0]) * 0.04, view.land[1] + (wanted[1] - view.land[1]) * 0.04, view.land[2] + (wanted[2] - view.land[2]) * 0.04]
+      const landFill = `rgb(${Math.round(view.land[0])}, ${Math.round(view.land[1])}, ${Math.round(view.land[2])})`
       const shares = new Map<string, number>()
       for (const mark of now.marks) shares.set(mark.place, Math.max(shares.get(mark.place) ?? 0, mark.share ?? 0.35))
 
@@ -103,7 +108,7 @@ export function Globe({ marks, arcs, color, focus, spin, onPick }: { marks: Glob
         const share = shares.get(String(country.id))
         context.beginPath()
         path(country)
-        context.fillStyle = share === undefined ? '#dfdfda' : `rgba(${rgb}, ${0.3 + 0.7 * Math.min(1, share)})`
+        context.fillStyle = share === undefined ? landFill : `rgba(${rgb}, ${0.3 + 0.7 * Math.min(1, share)})`
         context.fill()
       }
       context.beginPath()

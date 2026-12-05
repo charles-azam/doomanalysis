@@ -14,6 +14,10 @@ type Props = {
   seconds: number
 }
 
+/** The land of the globe by the worst level reached so far: grey, then redder; blue if the century ends in abundance. */
+const landByLevel = ['#dfdfda', '#dfdfda', '#ecc5c0', '#e39c95', '#c9635d', '#4a0d0c']
+const abundantLand = '#8db8ea'
+
 const eventLine = ({ event, kinds, levels }: { event: FutureEvent; kinds: Record<string, FilmKind>; levels: string[] }): string => `${kinds[event.kind]?.name ?? event.kind}${event.level === 0 ? '' : ` · level ${event.level} · ${levels[event.level]}`}`
 
 /** The future this visit was dealt: the number in the address when it carries one, otherwise one at random, drawn once. */
@@ -45,10 +49,12 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
   const list = useRef<HTMLOListElement>(null)
 
   const seed = chosen ?? first
-  // A visitor who asked for no motion sees the end at once.
-  const year = still ? lastYear : reached
-  const ended = seed !== null && year >= lastYear
   const future = useMemo(() => (seed === null ? null : drawFuture({ model: model, seed: seed })), [model, seed])
+  // Doom ends the story the year it happens: nothing after it is told.
+  const finalYear = future?.events.find((event) => event.level === 5)?.year ?? lastYear
+  // A visitor who asked for no motion sees the end at once.
+  const year = still ? finalYear : Math.min(reached, finalYear)
+  const ended = seed !== null && year >= finalYear
 
   useEffect(() => {
     if (seed === null || ended) return
@@ -74,11 +80,13 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
   const kind = latest === undefined ? undefined : kinds[latest.kind]
   const recent = latest !== undefined && year - latest.year <= 6 && kind !== undefined && kind.marks.length > 0
   const outcome = future === null ? undefined : outcomes[future.outcome]
+  const worstSoFar = shown.reduce((worst, event) => Math.max(worst, event.level), 0)
+  const land = ended && future?.outcome === 'abundance' ? abundantLand : landByLevel[worstSoFar]
 
   return (
     <div className="card grid min-w-0 gap-x-6 gap-y-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="mx-auto w-full max-w-[520px]">
-        <Globe marks={recent ? kind.marks : []} arcs={[]} color={recent ? kind.color : '#0b0b0b'} focus={recent ? kind.marks[0].point : null} spin onPick={undefined} />
+        <Globe marks={recent ? kind.marks : []} arcs={[]} color={recent ? kind.color : '#0b0b0b'} focus={recent ? kind.marks[0].point : null} spin onPick={undefined} land={land} />
       </div>
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -97,7 +105,7 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
           <div className="flex flex-wrap gap-1.5">
             {!ended && (
               <button type="button" className="pill pill-solo !px-2.5 !py-1 !text-xs" onClick={() => setReached(lastYear)}>
-                Go to 2100
+                Go to the end
               </button>
             )}
             <button type="button" className="pill pill-solo !px-2.5 !py-1 !text-xs" onClick={() => deal(1 + Math.floor(Math.random() * total))}>
@@ -121,7 +129,9 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
         <div className="min-h-24 rounded-md p-4" style={ended && outcome !== undefined ? { background: outcome.color, color: outcome.ink } : { background: 'var(--surface-2)' }}>
           {ended && future !== null && outcome !== undefined ? (
             <>
-              <p className="serif text-3xl leading-tight">2100: {outcome.name}</p>
+              <p className="serif text-3xl leading-tight">
+                {year}: {outcome.name}
+              </p>
               <p className="mt-1 text-sm">{outcome.text}</p>
               <p className="mt-2 text-xs">
                 {future.root !== null && future.worst >= 2 ? `Started with ${causes[future.root]?.toLowerCase() ?? future.root} · ` : ''}

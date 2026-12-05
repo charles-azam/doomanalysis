@@ -10,6 +10,7 @@ import { questions } from '../src/data/questions.ts'
  *   node --experimental-strip-types judge/jev.ts                      (Jev, into src/data/answers/jev.json)
  *   node --experimental-strip-types judge/jev.ts --dry                (prints one request, calls nothing)
  *   node --experimental-strip-types judge/jev.ts --only link_         (only the questions whose id starts so)
+ *   node --experimental-strip-types judge/jev.ts --resume             (skips the questions already answered, after a run that stopped)
  *   node --experimental-strip-types judge/jev.ts --model <id> --out src/data/answers/bench/<name>.json
  * Needs OPENROUTER_API_KEY. Each question is asked in two or three forms; the stored answer is their average.
  */
@@ -22,6 +23,7 @@ const model = flag('model') ?? 'typesafe/jev-1.14'
 const out = resolve(root, flag('out') ?? 'src/data/answers/jev.json')
 const only = flag('only')
 const dry = process.argv.includes('--dry')
+const resume = process.argv.includes('--resume')
 
 const chainDir = join(root, 'src', 'data', 'chains')
 const chains = readdirSync(chainDir)
@@ -32,7 +34,7 @@ const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(don
 
 type File = { model: string; date: string | null; answers: Record<string, Stored>; failed: string[] }
 const previous: File = existsSync(out) ? (JSON.parse(readFileSync(out, 'utf8')) as File) : { model: model, date: null, answers: {}, failed: [] }
-const chosen = questions.filter((question) => only === undefined || question.id.startsWith(only))
+const chosen = questions.filter((question) => (only === undefined || question.id.startsWith(only)) && !(resume && previous.answers[question.id] !== undefined))
 const lacking = chosen.filter((question) => question.chains.some((id) => !chains.some((chain) => chain.id === id)))
 if (lacking.length > 0) {
   console.error(`chains missing for ${lacking.map((question) => question.id).join(', ')}`)
@@ -68,6 +70,11 @@ async function ask(body: object): Promise<RawAnswer | undefined> {
 
 const answers: Record<string, Stored> = { ...previous.answers }
 const failed: string[] = []
+/** Written after every answer, so a run that stops keeps what it has. */
+const save = (): void => {
+  const file: File = { model: model, date: new Date().toISOString().slice(0, 10), answers: Object.fromEntries(Object.entries(answers).sort(([a], [b]) => a.localeCompare(b))), failed: [...failed].sort() }
+  writeFileSync(out, `${JSON.stringify(file, null, 1)}\n`)
+}
 let next = 0
 async function worker(): Promise<void> {
   while (next < chosen.length) {
@@ -85,11 +92,11 @@ async function worker(): Promise<void> {
       continue
     }
     answers[question.id] = combine({ question: question, readings: readings, facts: factCount({ question: question, chains: chains, extra: extra }) })
+    save()
     console.log(`${question.id}: ${answers[question.id].value.map((share) => share.toFixed(3)).join(' ')}  (spread ${answers[question.id].spread.toFixed(3)}, ${readings.length} forms)`)
   }
 }
 await Promise.all(Array.from({ length: 4 }, () => worker()))
-const file: File = { model: model, date: new Date().toISOString().slice(0, 10), answers: Object.fromEntries(Object.entries(answers).sort(([a], [b]) => a.localeCompare(b))), failed: failed.sort() }
-writeFileSync(out, `${JSON.stringify(file, null, 1)}\n`)
+save()
 console.log(`${chosen.length - failed.length} of ${chosen.length} questions answered by ${model}; written to ${out}`)
 process.exit(failed.length > 0 ? 1 : 0)

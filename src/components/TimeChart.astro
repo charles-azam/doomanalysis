@@ -1,0 +1,40 @@
+---
+/**
+ * Lines over the years 2026 to 2100, each labelled at its right end with its last value.
+ * Drawn at the size it is shown at, so the text stays readable: the page renders a wide one and a narrow one.
+ */
+type Series = { label: string; color: string; values: number[]; dash: string }
+type Props = { series: Series[]; firstYear: number; lastYear: number; width: number; height: number; right: number; years: number[]; class?: string }
+const { series, firstYear, lastYear, width, height, right, years, class: className } = Astro.props
+const plot = { left: 36, top: 10, bottom: 24 }
+const percent = (share: number): string => `${(share * 100).toFixed(share >= 0.1 ? 0 : 1)}%`
+const x = (year: number): number => plot.left + ((year - firstYear) / (lastYear - firstYear)) * (width - plot.left - right)
+const y = (share: number): number => plot.top + (1 - share) * (height - plot.top - plot.bottom)
+const line = (values: number[]): string => values.map((share, index) => `${index === 0 ? 'M' : 'L'}${x(firstYear + index).toFixed(1)},${y(share).toFixed(1)}`).join(' ')
+
+// Labels at the right end of each line, pushed apart so that two never overlap.
+const labelGap = 14
+type Label = { entry: Series; last: number; at: number }
+const labels = series
+  .map((entry) => ({ entry: entry, last: entry.values[entry.values.length - 1] }))
+  .sort((a, b) => b.last - a.last)
+  .reduce<Label[]>((placed, item) => {
+    const wanted = y(item.last) + 3.5
+    const previous = placed.at(-1)
+    return [...placed, { ...item, at: previous === undefined ? wanted : Math.max(wanted, previous.at + labelGap) }]
+  }, [])
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} class:list={['w-full', className]} role="img" aria-label="Share of futures by year">
+  {
+    [0, 0.25, 0.5, 0.75, 1].map((share) => (
+      <g>
+        <line x1={plot.left} x2={width - right} y1={y(share)} y2={y(share)} stroke="var(--grid)" />
+        <text x={plot.left - 6} y={y(share) + 3.5} text-anchor="end" font-size="11" fill="var(--ink-muted)">{share * 100}%</text>
+      </g>
+    ))
+  }
+  {years.map((year) => <text x={x(year)} y={height - 6} text-anchor="middle" font-size="11" fill="var(--ink-muted)">{year}</text>)}
+  {series.map((entry) => <path d={line(entry.values)} fill="none" stroke={entry.color} stroke-width="2" stroke-dasharray={entry.dash} />)}
+  {labels.map((label) => <text x={width - right + 6} y={label.at} font-size="11" fill="var(--ink)">{label.entry.label} {percent(label.last)}</text>)}
+</svg>

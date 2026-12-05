@@ -10,8 +10,8 @@ const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 
     parts
       .filter((part) => part.share > 0)
       .map((part) => (
-        <div class="tabular flex items-center justify-center overflow-hidden text-[11px] leading-none" style={`width: ${(part.share / scale) * 100}%; background: ${part.color}; color: ${part.ink}`} title={`${part.label}: ${percent(part.share)}`}>
-          {part.share / scale >= 0.07 ? percent(part.share) : ''}
+        <div class="@container tabular flex items-center justify-center overflow-hidden text-[11px] leading-none" style={`width: ${(part.share / scale) * 100}%; background: ${part.color}; color: ${part.ink}`} title={`${part.label}: ${percent(part.share)}`}>
+          <span class="hidden @[2.4rem]:inline">{percent(part.share)}</span>
         </div>
       ))
   }
