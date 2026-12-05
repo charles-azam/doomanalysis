@@ -6,6 +6,7 @@ import { combine, forms, stateText, type Question } from '../src/model/ask.ts'
 import { missingAnswers, toAnswers } from '../src/model/assemble.ts'
 import { chainIds, chainProblems, evaluate, formulaNames, weakestFirst, type Chain } from '../src/model/chain.ts'
 import { buildModel, summarize } from '../src/model/futures.ts'
+import { layout } from '../src/model/schema.ts'
 import { htmlToText } from '../src/model/wikitext.ts'
 import { formatMeasure, formatPercent, worldThings } from '../src/model/world.ts'
 import { isoCodes, placeOf } from '../src/data/places.ts'
@@ -106,6 +107,13 @@ test('mock chain: an article becomes text, a chain is checked and ranked, placed
   assert.equal(formatMeasure({ kind: 'need', value: 2.74 }), '2.7 times')
   assert.equal(formatMeasure({ kind: 'exposure', value: 0.03 }), '3% of humanity')
 
+  // Drawn: the top on the left, each box in the column of its longest way down, an edge per need, no two boxes on each other.
+  const schema = layout({ chain: mock, order: ranked.map((entry) => entry.node.id) })
+  assert.deepEqual(Object.fromEntries(schema.boxes.map((entry) => [entry.id, entry.depth])), { economy: 0, refining: 1, widgetite: 2 })
+  assert.equal(schema.edges.length, 3)
+  assert.equal(schema.width, 3 * schema.box.width + 2 * 64)
+  for (const a of schema.boxes) for (const b of schema.boxes) assert.ok(a === b || a.x !== b.x || Math.abs(a.y - b.y) >= schema.box.height, `${a.id} and ${b.id} overlap`)
+
   // Put to a model: the facts, the computed figures and the assumption are in the state; each form reads back onto one scale.
   const yesNo: Question = { id: 'q', kind: 'noul', chains: ['materials'], assume: ['No superintelligence exists before 2100.'], ask: 'Widgetite runs short before 2100.', askNot: 'Widgetite never runs short before 2100.' }
   const state = stateText({ question: yesNo, chains: [mock], extra: ['An outside fact.'], reversed: false })
@@ -146,7 +154,7 @@ test('real data: every chain on the site is sound', () => {
   for (const name of files) {
     const chain = JSON.parse(readFileSync(join(directory, name), 'utf8')) as Chain
     assert.equal(`${chain.id}.json`, name)
-    // The quotes are checked against Wikipedia by `npm run facts`; here the text is taken as read.
+    // The quotes are checked against Wikipedia by `npm run chain`; here the text is taken as read.
     const problems = chainProblems({ chain: chain, textOf: (asked) => chain.facts.filter((fact) => fact.source.article === asked.article).map((fact) => `${fact.quote}\n${fact.header ?? ''}`).join('\n'), places: isoCodes, minimumNodes: 8, minimumFacts: 20 })
     assert.deepEqual(problems, [], name)
     for (const fact of chain.facts) assert.ok(fact.source.revision > 1_000_000, `${name}: ${fact.id}`)
