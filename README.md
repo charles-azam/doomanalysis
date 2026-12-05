@@ -1,76 +1,63 @@
-# Doom Analysis (the P(doom) dashboard)
+# Doom Analysis: P(doom), based on Wikipedia and Jev
 
 An Astro site, deployed to `doomanalysis.com` as a Cloudflare Worker (named `doom`) that serves the static build.
-`www.doomanalysis.com` and the original `doom.charlesazam.com` redirect there (`worker/index.ts`).
-Before working on it, read `AGENTS.md`: the owner's decisions, the design rules, how judging works and what is open.
+`www.doomanalysis.com` and the original `doom.charlesazam.com` redirect there, and so do the addresses of v0.3
+(`worker/index.ts`). Before working on it, read `AGENTS.md`: the owner's decisions, the page rules and what is open.
 
 **Deploys go through Git.** Cloudflare Workers Builds deploys `main` to production. Contributors with write access merge
 into `main` themselves once the checks pass; never run `wrangler deploy` by hand, the next Git build would overwrite it.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev        # http://localhost:4321, the real answers only
+npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, to work on the pages
 ```
-
-## The model (v0.3)
-
-Definitions live in `src/data/definitions.ts`, shared by the pages and the judge prompts.
-
-- **One danger scale, 0–5**: the share of humanity that dies or lastingly loses decent living conditions (level 5 is doom).
-  Technologies use the mirror image, a potential scale.
-- **Seven root causes**: climate, resources, war, civil war, disease, AI takeover, natural disasters. Every future has one
-  worst level and one root cause, so the causes add up and P(doom) is their sum (`src/model/forecast.ts`).
-- **Six outcomes per place**, against its own living standard today: abundance (5× the rich world's average today),
-  better, stagnation, decline, collapse, doom.
 
 ## Layers
 
-1. **Cards** (`src/data/cards/<group>.ts`, listed in `src/data/cards.ts`): one metric each, today's value, a danger band,
-   and the published points of its 2100 curve. Validated by `src/model/cards.ts`. Each has an explainer in
-   `src/content/explainers/<id>.md` and quotes the opening of a Wikipedia article (`src/data/generated/wikipedia.json`).
-2. **Country data** (`src/data/factors.ts`, `display.ts`, `generated/*.json`): measured values for every country and region,
-   from the pipeline. Indices in `src/model/score.ts` are mechanical averages, not probabilities.
-3. **Forecasts** (`src/data/forecasts.ts`): judge runs in three rounds, each validated before it is stored:
-   - curves: the chance of each band edge no source publishes, with and without superintelligence;
-   - the world (seven causes at levels 3, 4 and 5, P(SI), abundance) and the twelve regions;
-   - countries, in batches (three runs for spotlight countries, one for the rest).
-   Runs are averaged. `src/data/outlook.ts` turns them into what the pages show.
-4. **History** (`src/data/history.ts`): every published headline, appended after each re-judging, never revised.
+1. **Facts** (`src/data/chains/<id>.json`): nine chains of boxes. Every figure is a sentence or a table row quoted
+   word for word from English Wikipedia at a pinned revision. Shares and ratios are formulas on those figures,
+   evaluated by `src/model/chain.ts`, which also ranks the boxes. `src/data/outside.ts` holds the one source that is
+   not Wikipedia.
+2. **Questions** (`src/data/questions.ts`): what is put to the decision model, and the links between domains.
+   `src/model/ask.ts` builds each request (facts, computed figures, what to take as given) in three forms.
+3. **Answers** (`src/data/answers/jev.json`): what Jev answered, per question and per form. Written by `npm run judge`.
+4. **Futures** (`src/model/futures.ts`, `src/data/model.json`): the simulation of 100,000 futures to 2100 built from
+   the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.
+5. **Pages** (`src/pages/`): home (a future is dealt, then the charts), `/world/` (the globe), one page per chain,
+   `/method/`.
 
 ## Commands (from the repository root)
 
 ```bash
-npm run dev       # local server
-npm run test      # end-to-end tests with mock data, plus integrity checks on the real data
+npm test                                   # end-to-end on mock data, then checks on the real chains and answers
+npx tsc --noEmit
 npm run build
-npm run cards -- src/data/cards/<file>.ts   # check one card file
-npm run wikipedia                           # download the Wikipedia openings for every card
-npm run data -- <raw-dir>                   # refresh country data (World Bank, IMF, WHO, UN, OWID, GPI, ND-GAIN, Aqueduct)
-(cd pipeline && uv run --group dev pytest)  # pipeline end-to-end test
-npm run prompt -- curves <dir>       # round 1 prompts
-npm run prompt -- world <dir>        # round 2, using the stored curves
-npm run prompt -- countries <dir>    # round 3, using the stored world
-npm run prompt -- timeline <dir>     # chances by 2030, 2040, 2050 and 2075
-npm run prompt -- level2 <dir>       # level 2+ by cause and over time
-npm run import -- [--reset|--check] <model> <method> <batch> <run.json>...
-npm run headline -- <version> <definitions> <note>
-npx wrangler deploy --dry-run                # check the deploy without deploying
+npx wrangler deploy --dry-run              # check the deploy without deploying
+
+npm run wiki -- search "copper production by country"
+npm run wiki -- read "Copper"              # the article as plain text, tables kept, under research/v0.4/wikipedia/
+npm run chain -- src/data/chains/*.json    # every quote at its revision, every formula, the ranking
+npm run facts                              # which quotes has Wikipedia changed since?
+npm run judge -- --dry                     # print one request to the decision model
+npm run judge                              # ask Jev everything (needs OPENROUTER_API_KEY)
+npm run simulate                           # build the futures from the answers
+npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
 ```
-
-The pipeline's raw dir holds the official files without an API:
-- `dl_gpi/`: the GPI 2026 site script
-- `dl_ndgain/ex/resources 2/`: the ND-GAIN 2026 zip contents
-- `dl_aq/ex/.../*.xlsx`: the WRI Aqueduct 4.0 rankings workbook
-
-The run downloads the other files itself and keeps them there (`dl_owid_energy/`, `dl_owid_hours/`, `dl_who_hale/`,
-`dl_gallup_safety/`, `dl_people_wpp/`, `dl_ms_ai_diffusion/`, `dl_anthropic_aei/`); delete one to fetch it again. The World Bank and IMF APIs are read fresh each run.
 
 ## Updating
 
-1. Refresh data and cards; run both test suites.
-2. Judge the curves, then the world, then the countries (then the timeline and level 2+), importing each round before
-   printing the next prompts. The judges are Claude agents run by `judge/workflows/judges.js` (see `AGENTS.md`).
-3. Record the new headline in the history.
-4. Open a PR.
+1. `npm run facts`. For each quote Wikipedia changed, read the article again and correct the quote in its chain file;
+   `npm run chain` must accept the file.
+2. `npm run judge`, then `npm run simulate`.
+3. Run the checks, look at the pages locally, merge into `main`.
 
-Never edit `forecasts.ts`, `history.ts` records or `generated/*.json` by hand.
+To research a chain again, run `judge/workflows/chains-research.js` with Claude Code's Workflow tool
+(`args: { root: "<absolute path of this checkout>" }`); the prompts are `research/v0.4/chain-research.md` and
+`research/v0.4/chain-check.md`.
+
+## What is left of v0.3
+
+The Git tag `v0.3` holds the site as it was until the rebuild: 76 cards, forecasts judged by Claude agents, pages per
+country and region. `pipeline/` (Python) and `src/data/generated/` are its country data, kept for the day countries
+come back; nothing reads them now. `research/` keeps every prompt and answer of the earlier versions.

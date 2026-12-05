@@ -1,14 +1,26 @@
 # Research archive
 
 Everything the agents wrote while building Doom Analysis, kept so a new contributor (or their agent) has the full context.
-The site reads none of it: the live data is in `src/data/`, and the commands are in `../README.md`. Files keep the paths
+The site reads none of it: the live data is in `src/data/`, and the commands are in `../README.md`. The code that
+v0.1 to v0.3 mention (`src/data/cards/`, `judge/workflows/judges.js`, …) is in the Git tag `v0.3`. Files keep the paths
 they had when written (`pdoom/...`, local temp folders): the site lived in `pdoom/` of Charles's website repository until
 26 November 2026.
 
 Downloaded sources (reports, PDFs, datasets, about 1.7 GB) are not stored here. Every number on a card cites its source
 URL, and the data pipeline downloads what it needs (see `../README.md`).
 
-## v0.3 (25–26 November 2026), the current model
+## v0.4 (5–6 December 2026), the rebuild
+
+"P(doom), based on Wikipedia and Jev." The facts live in `../src/data/chains/*.json`, each quote pinned to a Wikipedia
+revision; nothing here is read by the site.
+
+- `v0.4/chain-research.md`: the standard and the file format given to the agent that researched each chain.
+- `v0.4/chain-check.md`: the task of the second, independent agent that looked for what the first had missed.
+- `v0.4/wikipedia/`: the articles as plain text, one file per revision read (not in Git; `npm run wiki` and
+  `npm run chain` download them again).
+- The workflow that ran both agents over the nine chains is `../judge/workflows/chains-research.js`.
+
+## v0.3 (25–26 November 2026), kept as the Git tag `v0.3`
 
 - `plan.md`: the plan Charles approved for v0.3, with every modelling decision and why.
 - `brief.md`: the contract given to the card research agents (scales, card format, sources).

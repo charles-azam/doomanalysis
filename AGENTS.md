@@ -1,17 +1,17 @@
 # Doom Analysis: context for agents
 
-doomanalysis.com estimates, for the world, 12 regions and 199 countries, the chance of doom, collapse, decline,
-stagnation, a better life and abundance by 2100, with and without superintelligence (SI). It is styled after
-Artificial Analysis (artificialanalysis.ai). Charles Azam owns it and makes the calls; this file records them.
-`README.md` has the commands and the layers of the code; `research/README.md` indexes everything the agents wrote.
+doomanalysis.com estimates the chance of doom, collapse, decline, stagnation, a better life and abundance by 2100,
+with and without superintelligence (SI). Its tagline is Charles's: "P(doom), based on Wikipedia and Jev. Those are
+our two sources." Charles Azam owns it and makes the calls; this file records them. `README.md` has the commands
+and the layers of the code; `research/README.md` indexes everything the agents wrote.
 
 ## Why it exists
 
 Elon Musk argues that superintelligence makes abundance very likely. Charles thinks superintelligence is very likely
-but doubts that abundance follows. He reads Jean-Marc Jancovici and the Shift Project: energy and resource limits
-weigh heavily (conventional oil peaked around 2008), and climate is a serious cause, not a rounding error. The site
-makes that disagreement concrete and checkable, place by place. P(doom) is the headline metric; SI appears both as a
-counterforce and as a risk.
+("already here or very close") but doubts that abundance follows. He reads Jean-Marc Jancovici and the Shift Project:
+energy and resource limits weigh heavily (conventional oil peaked around 2008), and climate is a serious cause, not
+a rounding error. The site makes that disagreement concrete and checkable. P(doom) is the headline metric; SI appears
+both as a counterforce and as a risk.
 
 ## How to ship
 
@@ -22,102 +22,115 @@ counterforce and as a risk.
   `npx wrangler deploy`) that deploys the Worker `doom` within a few minutes. Build logs are in the Cloudflare
   dashboard under Workers & Pages → doom → Deployments. Never run `wrangler deploy` by hand; the next Git build
   overwrites it.
-- Never edit by hand `src/data/forecasts.ts`, past records in `src/data/history.ts`, or `src/data/generated/*.json`:
-  they come from the judge import and the data pipeline.
+- Nothing goes live with a made-up chance. `DOOM_MOCK=1` (`npm run dev:mock`) fills the pages with invented answers
+  and a red banner, for previews only. A page built without it shows only what Jev answered.
+- Never edit by hand `src/data/answers/*.json` or `src/data/model.json`: they come from `npm run judge` and
+  `npm run simulate`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
+  Wikipedia, and `npm run chain` must accept it.
 - Show visual changes in the local preview (`npm run dev`) before shipping.
+
+## The rebuild of 5 December 2026 (v0.4), decided by Charles
+
+He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 76 cards nobody could check.
+
+- **Two sources.** Facts are sentences and table rows quoted word for word from English Wikipedia ("be a proxy for
+  Wikipedia"). Chances come from Jev, a decision model, and from no other model. A source outside Wikipedia is used
+  only when Charles names it; so far the Artificial Analysis Progress Index (`src/data/outside.ts`).
+- **Data apart from reasoning.** "We should distinguish the data we use and the reasoning we use." The data layer
+  is quotes plus arithmetic a reader can redo. Whatever a model wrote is said to be so on the page.
+- **When Wikipedia has no figure, say so.** Nothing is estimated in its place (`missing` in the chain files).
+- **Rank, don't pick.** His examples are not the spec: "you put copper because I talked about copper, but maybe
+  there are things that are way more important". Every box of a chain carries the same kinds of figure, and code
+  ranks the boxes.
+- **No small interactivity.** He rejected sliders ("interactivity for nothing", "nobody is surprised with a slider")
+  and toggles. What he wants is "seeing the world or seeing the future in some way that is very ambitious… we need
+  to surprise them", because "people only want to live within their ChatGPT window" and the site must go deep to
+  be read at all. He chose the centrepiece: a future is dealt to each visitor. A static schema of dependencies per
+  domain is fine.
+- **World first, then countries.** Countries come back later, from Wikipedia's country lists and one Jev question
+  per country.
+- v0.3 is the Git tag `v0.3`. Its addresses redirect (`worker/index.ts`).
 
 ## Page rules (Charles's words in quotes)
 
-Charles called an earlier version "AI slop" and pointed to Artificial Analysis as the standard.
+Artificial Analysis (artificialanalysis.ai) is the standard.
 
 - Charts first. Each chart has a title, one grey line (what is measured · Lower/Higher is better) and the chart.
-  No prose between charts; explanations belong on the methodology and card pages.
+  No prose between charts; explanations belong on the method page.
 - Remove every sentence that is not necessary. No version history, no "Update: …" notes ("nobody cares").
 - Don't open with one big figure ("typical analysis is not starting with one figure").
-- "People expect to click the charts, the legend": every legend toggles a series, highlights a key, sorts, or opens
-  an explanation. Clicks go through one handler, `src/scripts/interactions.ts`, driven by data attributes.
-- Every scale is explained where it is used, as a one-line row of chips that open on click
-  (`src/components/DangerScale.astro`). The explanations are "very very important" but must not add text on arrival.
-- A lean first view; more appears as you scroll or click. Each place keeps one colour on every chart; no emoji.
-- Home page order (since 26 November): How bad, and why → How good, and why → Places → Over time →
-  Humanity in 2100 → one section per cause, then Technologies and How people live.
-- On SI, Charles cares about which domains and technologies it changes. Who gains by country (AI use, the five
-  channels) he finds "not interesting at all"; it lives at the bottom of `/superintelligence/`.
+- A lean first view; more appears as you scroll. Each domain keeps one colour on every chart; no emoji.
+- Home: the dealt future → How it ends → How bad, and why → Over time → What leads to what → Domains.
+- `/world/`: the globe, "how the world works": who holds each box of each chain, the narrowest first.
+- `/<domain>/`: the schema, the ranking, what Jev answers, the links, every quoted fact, what Wikipedia does not say.
+- On SI, Charles cares about which domains and technologies it changes, not who gains by country.
 
-## The model (v0.3), decided by Charles
+## The model (v0.4)
 
 - **Danger scale 0–5**, by the share of humanity that dies or lastingly loses decent living conditions:
   1 under 1% (COVID-19), 2 1–10% (World War II, about 3%), 3 10–50% (the Black Death in Europe), 4 over half,
   recovery possible, 5 doom (extinction or no recovery within a century).
-- **Potential scale** for technologies, the mirror: the share of humanity the technology alone lifts up at least one
-  outcome (1 under 1% … 4 over half; 5 makes an essential nearly free for everyone).
-- **Seven root causes that add up to 100%**: climate and Earth systems, resources and energy, war (nuclear,
-  biological and conventional, as one cause), civil war and state breakdown, pandemics and disease, AI takeover
-  (only when AI kills), natural disasters and the unknown. Each future has one worst level and one root cause, so
-  P(doom) is the sum of the causes.
-- **Six outcomes per place**, against its own living standard today: abundance (at least 5× today's rich-world
-  average, for 9 in 10 residents), better (a quarter above today), stagnation, decline (a quarter to a half poorer),
-  collapse (more than twice as poor, or an essential lost; "France becoming Nigeria" counts), doom.
-- **One probability curve per card**, with and without SI. No optimistic or pessimistic scenarios.
-- Sub-factors explain, parents count (sea level sits under warming), so nothing is counted twice.
-- Wikipedia openings are quoted word for word (CC BY-SA), never rewritten. Explainers are short, scientific, with
-  order-of-magnitude calculations.
-- Immigration enters the civil-war card as a measured pressure, not as a cause.
-- Horizon 2100. "Our forecast" weighs the with/without cases by the world's chance of SI.
+- **Seven root causes**: climate and Earth systems, resources and energy, war between states, civil war and state
+  breakdown, pandemics and disease, AI takeover, natural disasters and the unknown. Each future has one worst level
+  and one root cause, so P(doom) is the sum of the causes.
+- **Six outcomes in 2100** against 2025: abundance (nine people in ten at five times today's rich-world average),
+  better (a quarter above), stagnation, decline (a quarter to a half poorer), collapse (more than twice as poor, or
+  an essential lost), doom.
+- **Nine chains** (`src/data/chains/<id>.json`): compute, robots, energy, materials (what a good future needs) and
+  climate, war, pandemics, AI, nature (how people get hurt). A chain is boxes joined by "needs"; each box has
+  holders (a country or a company, with its share of the world), measures (a formula on numbered facts: need over
+  supply, years of reserves, share of humanity hit, how often) and the figures Wikipedia lacks. Every fact is a
+  quote pinned to a revision. `src/model/chain.ts` ranks the boxes: in a supply chain, need over supply above 1
+  first, then the largest holder's share; in a chain of harm, the share of humanity hit, then how often.
+- **Questions** (`src/data/questions.ts`): superintelligence by 2030, 2040, 2100; a billion humanoid robots, energy
+  abundance, a stop of leading-edge chip production; the danger level reached by each cause; how people live in
+  2100; and the links between domains, each as "the chance of B if A happens before 2050" and "if A never
+  happens". Every question is asked with and without superintelligence ("exists from 2035"), in three forms
+  (plain, facts reversed, statement or scale turned around), because Jev answers the same request the same way
+  every time. The published answer is the average; the gap between forms is shown.
+- **Futures** (`src/model/futures.ts`): 100,000 futures, year by year to 2100. Each thing has a yearly chance; a
+  link multiplies the yearly chance of its target from the year after its trigger; the yearly chances are then
+  scaled until every one of Jev's answers comes back out of the simulation, so a link moves what happens together,
+  never how often. A future is drawn from its number alone: future 48,213 is the same for everyone, and the home
+  page plays one per visit.
+- Horizon 2100. One probability per question, no optimistic or pessimistic scenarios.
 
-Live figures (26 November 2026): P(SI by 2100) 80%; P(doom) 4.4% (5.2% with SI, 1.0% without); P(abundance) 6.4%;
-a catastrophe of level 2+ 78%, level 3+ 44%, level 4+ 14%. Climate is the largest level 2+ cause.
+## How the numbers are made
 
-## How the probabilities are made
-
-Everything not published by a source is judged by Claude (Opus) agents, one independent agent per run, each reading
-only one prompt file. The rounds, in order, each imported before the next prompts are printed:
-
-1. **curves**: the chance at each card's band edges, with and without SI;
-2. **world**: the seven causes at levels 3, 4 and 5, P(SI), abundance, and the twelve regions;
-3. **countries**: the six outcomes, plus five SI channel readings (−2 to +2) and a one-line reason;
-4. **timeline**: cumulative chances by 2030, 2040, 2050 and 2075;
-5. **level2**: level 2+ by cause and over time.
-
-World, regions and the 37 spotlight countries get three runs, other countries one; runs are averaged.
-`judge/import-forecasts.ts` rejects a run that breaks a coherence rule (causes fall as the level rises and sum to at
-most 1, outcomes sum to 1, timelines only rise, and so on).
-
-To run a round with Claude Code's Workflow tool:
-
-1. `npm run prompt -- <round> <dir>` writes the prompt files.
-2. Make a jobs list: `[{ "batch": "<batch>", "run": 1, "prompt": "<dir>/<batch>.md", "out": "<dir>/answers/<batch>-1.json" }, …]`
-   (an example is `research/v0.3/judge-curves-world-countries-timeline/country-jobs.json`).
-3. Run `judge/workflows/judges.js` with `args: { root: "<absolute path of this checkout>", jobs: [...] }`. Each judge
-   writes its answer and checks it with `npm run --silent import -- --check judge check <batch> <file>`.
-4. Import the valid answers with `npm run import -- <model> <method> <batch> <files>…`.
-
-`judge/workflows/cards-research.js` is the workflow that researched the 76 cards (13 groups, then an independent
-source check, then a calibration across cards). Every prompt and answer so far is in `research/`.
-
-## Data
-
-- Cards: `src/data/cards/*.ts`, each with sources and URLs. Country data: the Python pipeline in `pipeline/`
-  (World Bank, IMF, WHO, UN, Our World in Data, GPI, ND-GAIN, Aqueduct, Microsoft AI diffusion, Anthropic AI Usage
-  Index); three files must be downloaded by hand, see `README.md`.
-- Visitors: Cloudflare Web Analytics, automatic setup, on doomanalysis.com. It may be set to exclude EU visitors;
-  Charles is checking.
+1. **Research** (`judge/workflows/chains-research.js`, prompts in `research/v0.4/`): one Claude agent per chain
+   reads Wikipedia through `npm run wiki`, writes the chain file and checks it with `npm run chain`; a second,
+   independent agent looks for what the first missed. The agents choose boxes and hang quotes on them. They write
+   no figure of their own.
+2. **Check** (`npm run chain -- src/data/chains/*.json`): every quote is found word for word at its pinned
+   revision, every formula is evaluated, the graph is connected. `npm run facts` reads the latest revisions and
+   lists the quotes that changed.
+3. **Judge** (`npm run judge`): sends every question to Jev (`typesafe/jev-1.14`) through OpenRouter's Decisions
+   API with the facts of the chains it names. Needs `OPENROUTER_API_KEY`. `--dry` prints one request; `--model`
+   and `--out` put the same questions to another decision model, as a benchmark only.
+4. **Simulate** (`npm run simulate`): builds `src/data/model.json` from the answers and prints how closely the
+   simulation gives them back.
 
 ## Conventions
 
-- TypeScript: strict; functions take one object and are called with named fields (`fn({ card: card })`).
-- Python 3.13: full typing without `Any` (`list`, `dict`, not `List`, `Dict`), keyword arguments at every call,
-  absolute imports, no logic in `__init__.py`, no `try/except` unless necessary.
-- Tests: end-to-end with mock data first, then checks on the real data (`tests/`, `pipeline/tests/`), using plain
-  functions with `node:test` or pytest.
+- TypeScript: strict; functions take one object and are called with named fields (`fn({ chain: chain })`).
+- Python 3.13 (`pipeline/`, unused by v0.4): full typing without `Any`, keyword arguments at every call, absolute
+  imports, no logic in `__init__.py`, no `try/except` unless necessary.
+- Tests: end-to-end with mock data first, then checks on the real data (`tests/`), plain functions with `node:test`.
+- Astro templates: keep comparisons with `<` in the frontmatter; the compiler reads them as tags.
 - Prose on the site: plain words, short sentences, no hedging; one figure per claim, with its source.
+- Wikipedia is quoted word for word (CC BY-SA 4.0), never rewritten, and every quote links to its revision.
 
 ## Open threads
 
-- **Re-judging on a schedule**, so the headline moves over time; not set up yet.
+- **The OpenRouter key.** On 6 December 2026 the key in Charles's shell profile answered 401 (expired). Until Jev
+  has answered, the rebuild stays on the branch `rebuild` and `main` keeps v0.3.
+- **Countries**, phase two: Wikipedia's country lists and one Jev question per country. `pipeline/` and
+  `src/data/generated/` are the country data of v0.3, kept untouched and read by nothing.
+- **Re-reading on a schedule**: `npm run facts`, then judge and simulate again, so that the headline moves when
+  Wikipedia does; not set up yet.
+- **A benchmark of decision models** on the same questions (OpenRouter lists 48); the runner supports it, no run yet.
 - **Hacker News**: two plain posts ("P(doom)") got no votes. The plan is one Show HN on a weekday morning, US
-  Eastern time: "Show HN: Does superintelligence lead to abundance? Forecasts for 199 countries", with a first
-  comment explaining why and how.
+  Eastern time, with a first comment explaining why and how.
 - **Cloudflare branch previews** failed on every non-`main` branch while builds came from the website repository;
   not yet tried from this one. Verify locally either way.
-- No technology reaches potential level 5; level 5 is hidden from "How good, and why".
+- Visitors: Cloudflare Web Analytics, automatic setup, on doomanalysis.com. It may be set to exclude EU visitors.

@@ -28,14 +28,20 @@ const hexToRgb = ({ hex }: { hex: string }): string => {
 export function Globe({ marks, arcs, color, focus, spin, onPick }: { marks: GlobeMark[]; arcs: GlobeArc[]; color: string; focus: [number, number] | null; spin: boolean; onPick?: (place: { id: string; name: string } | null) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0 })
-  const input = useRef({ marks: marks, arcs: arcs, color: color, focus: focus, spin: spin, onPick: onPick })
-  input.current = { marks: marks, arcs: arcs, color: color, focus: focus, spin: spin, onPick: onPick }
+  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick })
   const target = useRef<[number, number] | null>(null)
+  const longitude = focus === null ? null : focus[0]
+  const latitude = focus === null ? null : focus[1]
+
+  // The drawing loop reads what to draw from here, so a new set of marks never restarts it.
+  useEffect(() => {
+    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick }
+  })
 
   // A new focus sets a target the globe eases towards; dragging cancels it.
   useEffect(() => {
-    target.current = focus === null ? null : [-focus[0], -focus[1] * 0.6]
-  }, [focus?.[0], focus?.[1]])
+    target.current = longitude === null || latitude === null ? null : [-longitude, -latitude * 0.6]
+  }, [longitude, latitude])
 
   useEffect(() => {
     const element = canvas.current

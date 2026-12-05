@@ -42,6 +42,23 @@ const boxFigure = (id: string): string => {
   return first === undefined ? '' : formatMeasure({ kind: first.measure.kind, value: first.value })
 }
 
+/** Everything a box of the schema shows, worked out here so that the template only prints. */
+const boxes = schema.boxes.map((box) => {
+  const rank = rankOf.get(box.id) ?? 0
+  const marked = rank >= 1 && rank <= 3
+  const top = box.id === chain.top
+  return {
+    id: box.id,
+    name: nodeOf.get(box.id)?.name ?? box.id,
+    rank: rank,
+    marked: marked,
+    top: top,
+    figure: boxFigure(box.id),
+    share: figuresOf.get(box.id)?.topShare ?? null,
+    style: `left: ${box.x}px; top: ${box.y}px; width: ${schema.box.width}px; height: ${schema.box.height}px; border-color: ${marked || top ? meta.color : 'var(--line)'}; border-width: ${marked ? 2 : 1}px;${top ? ` background: ${meta.color}; color: #fff` : ''}`,
+  }
+})
+
 // The questions this page answers: those that lead with this chain, and the resource level for both of its chains.
 const own = questions.filter((question) => !question.id.startsWith('link_') && !question.id.startsWith('standard_') && (question.chains[0] === chain.id || (question.id.startsWith('level_resources') && question.chains.includes(chain.id))))
 const chainsOf = (end: LinkEnd): ChainId[] => (end === 'si' ? ['ai'] : end === 'robots' || end === 'energy' || end === 'chips' ? [eventText[end].chains[0]] : causeText[end].chains)
@@ -82,22 +99,16 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
             {schema.edges.map((edge) => <path d={edge.path} fill="none" stroke="var(--line)" stroke-width="1.2" />)}
           </svg>
           {
-            schema.boxes.map((box) => {
-              const node = nodeOf.get(box.id)
-              const rank = rankOf.get(box.id)
-              const share = figuresOf.get(box.id)?.topShare ?? null
-              const marked = rank !== undefined && rank <= 3
-              return (
-                <a href={`#node-${box.id}`} class="absolute flex flex-col justify-between overflow-hidden rounded-md border bg-white px-2.5 py-1.5 hover:bg-[var(--surface-2)]" style={`left: ${box.x}px; top: ${box.y}px; width: ${schema.box.width}px; height: ${schema.box.height}px; border-color: ${marked || box.id === chain.top ? meta.color : 'var(--line)'}; border-width: ${marked ? 2 : 1}px; ${box.id === chain.top ? `background: ${meta.color}; color: #fff` : ''}`}>
-                  <span class="flex items-start justify-between gap-1 text-xs font-semibold leading-tight">
-                    <span class="line-clamp-2">{node?.name}</span>
-                    {marked && <span class="tabular flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] text-white" style={`background: ${meta.color}`}>{rank}</span>}
-                  </span>
-                  <span class="truncate text-[11px] leading-tight" style={box.id === chain.top ? '' : 'color: var(--ink-2)'}>{boxFigure(box.id)}</span>
-                  {share !== null && <span class="absolute bottom-0 left-0 h-[3px]" style={`width: ${share * 100}%; background: ${meta.color}`} />}
-                </a>
-              )
-            })
+            boxes.map((box) => (
+              <a href={`#node-${box.id}`} class="absolute flex flex-col justify-between overflow-hidden rounded-md border bg-white px-2.5 py-1.5 hover:bg-[var(--surface-2)]" style={box.style}>
+                <span class="flex items-start justify-between gap-1 text-xs font-semibold leading-tight">
+                  <span class="line-clamp-2">{box.name}</span>
+                  {box.marked && <span class="tabular flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] text-white" style={`background: ${meta.color}`}>{box.rank}</span>}
+                </span>
+                <span class="truncate text-[11px] leading-tight" style={box.top ? '' : 'color: var(--ink-2)'}>{box.figure}</span>
+                {box.share !== null && <span class="absolute bottom-0 left-0 h-[3px]" style={`width: ${box.share * 100}%; background: ${box.top ? '#fff' : meta.color}`} />}
+              </a>
+            ))
           }
         </div>
       </div>

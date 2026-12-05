@@ -39,7 +39,7 @@ const sourceSections = new Set(['references', 'notes', 'external links', 'see al
 const classesOf = ({ node }: { node: HtmlNode }): string[] => (node.attrs?.find((attr) => attr.name === 'class')?.value ?? '').split(/\s+/)
 
 /** Collapses every run of white space, including non-breaking and thin spaces, to one plain space. */
-export const squash = ({ text }: { text: string }): string => text.replace(/[\s     ]+/g, ' ').trim()
+export const squash = ({ text }: { text: string }): string => text.replace(/\s+/g, ' ').trim()
 
 export function htmlToText({ html }: { html: string }): string {
   const lines: string[] = []

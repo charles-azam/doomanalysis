@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import worker from '../worker/index.ts'
 
-test('the Worker serves doomanalysis.com over HTTPS and redirects every legacy host to it', async () => {
+test('the Worker serves doomanalysis.com over HTTPS, redirects legacy hosts to it and old addresses to their new page', async () => {
   const served: string[] = []
   const env = {
     ASSETS: {
@@ -14,18 +14,28 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects every legacy h
   }
 
   const cases = [
-    { url: 'https://doomanalysis.com/countries/france/?scenario=si', status: 200, location: null },
-    {
-      url: 'https://www.doomanalysis.com/countries/france/?scenario=si',
-      status: 301,
-      location: 'https://doomanalysis.com/countries/france/?scenario=si',
-    },
-    { url: 'https://doom.charlesazam.com/factors/', status: 301, location: 'https://doomanalysis.com/factors/' },
+    { url: 'https://doomanalysis.com/war/?future=12', status: 200, location: null },
+    { url: 'https://www.doomanalysis.com/war/?future=12', status: 301, location: 'https://doomanalysis.com/war/?future=12' },
+    { url: 'https://doom.charlesazam.com/world/', status: 301, location: 'https://doomanalysis.com/world/' },
     { url: 'http://doom.charlesazam.com/', status: 301, location: 'https://doomanalysis.com/' },
-    { url: 'http://doomanalysis.com/factors/?x=1', status: 301, location: 'https://doomanalysis.com/factors/?x=1' },
-    { url: 'https://doom.azamcharles0.workers.dev/methodology/', status: 200, location: null },
+    { url: 'http://doomanalysis.com/method/?x=1', status: 301, location: 'https://doomanalysis.com/method/?x=1' },
+    { url: 'https://doom.azamcharles0.workers.dev/method/', status: 200, location: null },
     { url: 'https://my-branch-doom.azamcharles0.workers.dev/', status: 200, location: null },
     { url: 'http://localhost:8787/', status: 200, location: null },
+    // Addresses of version 0.3.
+    { url: 'https://doomanalysis.com/methodology/', status: 301, location: 'https://doomanalysis.com/method/' },
+    { url: 'https://doomanalysis.com/methodology', status: 301, location: 'https://doomanalysis.com/method/' },
+    { url: 'https://doomanalysis.com/superintelligence/', status: 301, location: 'https://doomanalysis.com/ai/' },
+    { url: 'https://doomanalysis.com/factors/', status: 301, location: 'https://doomanalysis.com/#domains' },
+    { url: 'https://doomanalysis.com/learn/amoc/', status: 301, location: 'https://doomanalysis.com/#domains' },
+    { url: 'https://doomanalysis.com/causes/disease/', status: 301, location: 'https://doomanalysis.com/pandemics/' },
+    { url: 'https://doomanalysis.com/causes/civil/', status: 301, location: 'https://doomanalysis.com/war/' },
+    { url: 'https://doomanalysis.com/causes/unknown/', status: 301, location: 'https://doomanalysis.com/#domains' },
+    { url: 'https://doomanalysis.com/countries/france/?scenario=si', status: 302, location: 'https://doomanalysis.com/world/' },
+    { url: 'https://doomanalysis.com/regions/europe-west/', status: 302, location: 'https://doomanalysis.com/world/' },
+    { url: 'https://doom.charlesazam.com/factors/', status: 301, location: 'https://doomanalysis.com/#domains' },
+    { url: 'http://www.doomanalysis.com/countries/', status: 302, location: 'https://doomanalysis.com/world/' },
+    { url: 'http://localhost:8787/methodology/', status: 301, location: 'http://localhost:8787/method/' },
   ]
 
   for (const item of cases) {
@@ -34,10 +44,5 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects every legacy h
     assert.equal(response.headers.get('location'), item.location, item.url)
   }
 
-  assert.deepEqual(served, [
-    'https://doomanalysis.com/countries/france/?scenario=si',
-    'https://doom.azamcharles0.workers.dev/methodology/',
-    'https://my-branch-doom.azamcharles0.workers.dev/',
-    'http://localhost:8787/',
-  ])
+  assert.deepEqual(served, ['https://doomanalysis.com/war/?future=12', 'https://doom.azamcharles0.workers.dev/method/', 'https://my-branch-doom.azamcharles0.workers.dev/', 'http://localhost:8787/'])
 })
