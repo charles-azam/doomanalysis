@@ -1,0 +1,198 @@
+import { useEffect, useRef } from 'react'
+import { geoContains, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
+import { feature, mesh } from 'topojson-client'
+import type { Feature, FeatureCollection, Geometry, MultiLineString } from 'geojson'
+import type { GeometryCollection, Topology } from 'topojson-specification'
+import world from 'world-atlas/countries-110m.json'
+
+/** A place marked on the globe: a country (its ISO numeric code, shaded when the map has it) and a dot at `point`. */
+export type GlobeMark = { place: string; point: [number, number]; share: number | null; label: string }
+export type GlobeArc = { from: [number, number]; to: [number, number] }
+
+type Country = Feature<Geometry, { name: string }>
+const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
+const countries = (feature(topology, topology.objects.countries) as FeatureCollection<Geometry, { name: string }>).features as Country[]
+const borders: MultiLineString = mesh(topology, topology.objects.countries, (a, b) => a !== b)
+const graticule = geoGraticule10()
+
+const hexToRgb = ({ hex }: { hex: string }): string => {
+  const value = Number.parseInt(hex.replace('#', ''), 16)
+  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`
+}
+
+/**
+ * A globe drawn on a canvas. Marked countries are shaded by their share, arcs join places, and the globe turns
+ * to `focus`. It spins slowly while `spin` is true and nobody is dragging it. A click on a country calls `onPick`
+ * with its ISO numeric code and name (or null on the sea).
+ */
+export function Globe({ marks, arcs, color, focus, spin, onPick }: { marks: GlobeMark[]; arcs: GlobeArc[]; color: string; focus: [number, number] | null; spin: boolean; onPick?: (place: { id: string; name: string } | null) => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0 })
+  const input = useRef({ marks: marks, arcs: arcs, color: color, focus: focus, spin: spin, onPick: onPick })
+  input.current = { marks: marks, arcs: arcs, color: color, focus: focus, spin: spin, onPick: onPick }
+  const target = useRef<[number, number] | null>(null)
+
+  // A new focus sets a target the globe eases towards; dragging cancels it.
+  useEffect(() => {
+    target.current = focus === null ? null : [-focus[0], -focus[1] * 0.6]
+  }, [focus?.[0], focus?.[1]])
+
+  useEffect(() => {
+    const element = canvas.current
+    if (element === null) return
+    const context = element.getContext('2d')
+    if (context === null) return
+    const projection = geoOrthographic().clipAngle(90).precision(0.4)
+    const path = geoPath(projection, context)
+    let frame = 0
+    let size = 0
+
+    const resize = (): void => {
+      const ratio = window.devicePixelRatio || 1
+      size = element.clientWidth
+      element.width = Math.round(size * ratio)
+      element.height = Math.round(size * ratio)
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      projection.fitExtent(
+        [
+          [6, 6],
+          [size - 6, size - 6],
+        ],
+        { type: 'Sphere' },
+      )
+    }
+    const observer = new ResizeObserver(resize)
+    observer.observe(element)
+    resize()
+
+    const draw = (time: number): void => {
+      const now = input.current
+      const view = state.current
+      if (!view.dragging) {
+        if (target.current !== null) {
+          const [lambda, phi] = target.current
+          const turn = ((lambda - view.rotation[0] + 540) % 360) - 180
+          view.rotation = [view.rotation[0] + turn * 0.07, view.rotation[1] + (phi - view.rotation[1]) * 0.07]
+          if (Math.abs(turn) < 0.05 && Math.abs(phi - view.rotation[1]) < 0.05) target.current = null
+        } else if (now.spin && time > view.restUntil) {
+          view.rotation = [view.rotation[0] + 0.06, view.rotation[1]]
+        }
+      }
+      projection.rotate([view.rotation[0], view.rotation[1]])
+      const rgb = hexToRgb({ hex: now.color })
+      const shares = new Map<string, number>()
+      for (const mark of now.marks) shares.set(mark.place, Math.max(shares.get(mark.place) ?? 0, mark.share ?? 0.35))
+
+      context.clearRect(0, 0, size, size)
+      context.beginPath()
+      path({ type: 'Sphere' })
+      context.fillStyle = '#f7f7f5'
+      context.fill()
+      context.beginPath()
+      path(graticule)
+      context.strokeStyle = '#e9e9e6'
+      context.lineWidth = 0.5
+      context.stroke()
+      for (const country of countries) {
+        const share = shares.get(String(country.id))
+        context.beginPath()
+        path(country)
+        context.fillStyle = share === undefined ? '#dfdfda' : `rgba(${rgb}, ${0.3 + 0.7 * Math.min(1, share)})`
+        context.fill()
+      }
+      context.beginPath()
+      path(borders)
+      context.strokeStyle = '#ffffff'
+      context.lineWidth = 0.6
+      context.stroke()
+      context.beginPath()
+      path({ type: 'Sphere' })
+      context.strokeStyle = '#c9c9c4'
+      context.lineWidth = 1
+      context.stroke()
+
+      // Arcs along great circles, with dashes that travel from one end to the other.
+      context.setLineDash([5, 5])
+      context.lineDashOffset = -time / 60
+      context.lineWidth = 1.4
+      context.strokeStyle = `rgba(${rgb}, 0.9)`
+      for (const arc of now.arcs) {
+        context.beginPath()
+        path({ type: 'LineString', coordinates: [arc.from, arc.to] })
+        context.stroke()
+      }
+      context.setLineDash([])
+
+      const centre: [number, number] = [-view.rotation[0], -view.rotation[1]]
+      context.font = '600 12px ui-sans-serif, system-ui, sans-serif'
+      context.textBaseline = 'middle'
+      for (const mark of now.marks) {
+        if (geoDistance(mark.point, centre) > 1.45) continue
+        const spot = projection(mark.point)
+        if (spot === null) continue
+        const radius = 3 + 7 * Math.sqrt(Math.min(1, mark.share ?? 0.1))
+        context.beginPath()
+        context.arc(spot[0], spot[1], radius, 0, 2 * Math.PI)
+        context.fillStyle = `rgba(${rgb}, 0.95)`
+        context.fill()
+        context.strokeStyle = '#ffffff'
+        context.lineWidth = 1.5
+        context.stroke()
+        context.lineWidth = 3
+        context.strokeText(mark.label, spot[0] + radius + 4, spot[1])
+        context.fillStyle = '#0b0b0b'
+        context.fillText(mark.label, spot[0] + radius + 4, spot[1])
+      }
+      frame = requestAnimationFrame(draw)
+    }
+    frame = requestAnimationFrame(draw)
+
+    const down = (event: PointerEvent): void => {
+      state.current.dragging = true
+      state.current.moved = false
+      state.current.lastX = event.clientX
+      state.current.lastY = event.clientY
+      element.setPointerCapture(event.pointerId)
+    }
+    const move = (event: PointerEvent): void => {
+      const view = state.current
+      if (!view.dragging) return
+      const dx = event.clientX - view.lastX
+      const dy = event.clientY - view.lastY
+      if (Math.abs(dx) + Math.abs(dy) > 2) view.moved = true
+      view.lastX = event.clientX
+      view.lastY = event.clientY
+      target.current = null
+      view.rotation = [view.rotation[0] + dx * 0.3, Math.max(-80, Math.min(80, view.rotation[1] - dy * 0.3))]
+    }
+    const up = (event: PointerEvent): void => {
+      const view = state.current
+      if (!view.dragging) return
+      view.dragging = false
+      view.restUntil = performance.now() + 4000
+      if (view.moved) return
+      const box = element.getBoundingClientRect()
+      const point = projection.invert?.([event.clientX - box.left, event.clientY - box.top])
+      if (point === undefined || point === null || geoDistance(point, [-view.rotation[0], -view.rotation[1]]) > Math.PI / 2) {
+        input.current.onPick?.(null)
+        return
+      }
+      const hit = countries.find((country) => geoContains(country, point))
+      input.current.onPick?.(hit === undefined || hit.id === undefined ? null : { id: String(hit.id), name: hit.properties.name })
+    }
+    element.addEventListener('pointerdown', down)
+    element.addEventListener('pointermove', move)
+    element.addEventListener('pointerup', up)
+    element.addEventListener('pointercancel', up)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      element.removeEventListener('pointerdown', down)
+      element.removeEventListener('pointermove', move)
+      element.removeEventListener('pointerup', up)
+      element.removeEventListener('pointercancel', up)
+    }
+  }, [])
+
+  return <canvas ref={canvas} className="aspect-square w-full cursor-grab touch-none select-none active:cursor-grabbing" role="img" aria-label="Globe" />
+}

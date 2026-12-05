@@ -14,25 +14,34 @@
     "headline": "node --experimental-strip-types judge/record-headline.ts",
     "data": "cd pipeline && uv run python -m doom_pipeline.run --out-dir ../src/data/generated --raw-dir",
     "cards": "node --experimental-strip-types scripts/check-cards.ts",
-    "wikipedia": "node --experimental-strip-types scripts/wikipedia.ts"
+    "wikipedia": "node --experimental-strip-types scripts/wikipedia.ts",
+    "facts": "node --experimental-strip-types scripts/check-facts.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.17.1",
+    "d3-geo": "^3.1.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "i18n-iso-countries": "^7.14.0",
+    "parse5": "^8.1.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "wrangler": "^4.168.0"

@@ -1,0 +1,154 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { combine, forms, stateText, type Question } from '../src/model/ask.ts'
+import { missingAnswers, toAnswers } from '../src/model/assemble.ts'
+import { chainIds, chainProblems, evaluate, formulaNames, weakestFirst, type Chain } from '../src/model/chain.ts'
+import { buildModel, summarize } from '../src/model/futures.ts'
+import { htmlToText } from '../src/model/wikitext.ts'
+import { formatMeasure, formatPercent, worldThings } from '../src/model/world.ts'
+import { isoCodes, placeOf } from '../src/data/places.ts'
+import { plan } from '../src/data/plan.ts'
+import { questions } from '../src/data/questions.ts'
+import { mockStored } from './fixtures/mock-answers.ts'
+
+/** A mock article as Wikipedia serves it: a sentence with a reference mark, a table, and a source section. */
+const html = `<div class="mw-parser-output"><p>The world mined <b>20&nbsp;million</b> tonnes of widgetite in 2024.<sup class="reference">[1]</sup> A robot holds 2 kg of it.</p>
+<h2>Production</h2><table><caption>Mine production, 2024</caption><tbody><tr><th>Country</th><th>Tonnes</th></tr><tr><td>Chile</td><td>12,000,000</td></tr><tr><td>Peru</td><td>4,000,000</td></tr></tbody></table>
+<ul><li>Reserves are 400 million tonnes.</li></ul><h2>References</h2><p>Smith 2024, 99 million.</p></div>`
+const text = htmlToText({ html: html })
+const source = { article: 'Widgetite', revision: 7, date: '2026-01-01' }
+
+const mock: Chain = {
+  id: 'materials',
+  kind: 'enabler',
+  top: 'economy',
+  scenario: [{ id: 'robots', label: 'One billion robots', value: 1e9, unit: 'robots' }],
+  nodes: [
+    { id: 'economy', name: 'The economy', what: 'Everything made.', needs: ['widgetite', 'refining'], holders: [], measures: [], missing: [] },
+    {
+      id: 'widgetite',
+      name: 'Widgetite',
+      what: 'A metal.',
+      needs: [],
+      holderLabel: 'world mine production in 2024',
+      holders: [
+        { place: 'PER', share: 'mine_peru / mine_world', factId: 'mine_peru' },
+        { place: 'CHL', share: 'mine_chile / mine_world', factId: 'mine_chile' },
+      ],
+      measures: [
+        { kind: 'years', label: "Reserves at today's production", formula: 'reserves / mine_world' },
+        { kind: 'need', label: 'A billion robots against a year of production', formula: 'robots * per_robot / 1000 / mine_world' },
+      ],
+      missing: ['Recycling rate'],
+    },
+    { id: 'refining', name: 'Refining', what: 'Turning ore into metal.', needs: ['widgetite'], holderLabel: 'refining', holders: [{ place: 'CHL', who: 'Refino', share: null, factId: 'mine_chile' }], measures: [], missing: [] },
+  ],
+  facts: [
+    { id: 'mine_world', label: 'World mine production', value: 20e6, unit: 't a year', year: 2024, written: '20 million', quote: 'The world mined 20 million tonnes of widgetite in 2024.', source: source },
+    { id: 'mine_chile', label: "Chile's mine production", value: 12e6, unit: 't a year', year: 2024, written: '12,000,000', quote: 'Chile | 12,000,000', header: 'Country | Tonnes', source: source },
+    { id: 'mine_peru', label: "Peru's mine production", value: 4e6, unit: 't a year', year: 2024, written: '4,000,000', quote: 'Peru | 4,000,000', header: 'Country | Tonnes', source: source },
+    { id: 'reserves', label: 'Reserves', value: 400e6, unit: 't', year: null, written: '400 million', quote: '- Reserves are 400 million tonnes.', source: source },
+    { id: 'per_robot', label: 'Widgetite in a robot', value: 2, unit: 'kg', year: null, written: '2 kg', quote: 'A robot holds 2 kg of it.', source: source },
+  ],
+}
+const check = (chain: Chain): string[] => chainProblems({ chain: chain, textOf: (asked) => (asked.article === 'Widgetite' ? text : undefined), places: isoCodes, minimumNodes: 3, minimumFacts: 5 })
+
+test('mock chain: an article becomes text, a chain is checked and ranked, placed on the globe, and put to a model', () => {
+  // The article: reference marks and source sections go, a table row is one line, spaces are plain.
+  assert.equal(text, ['The world mined 20 million tonnes of widgetite in 2024. A robot holds 2 kg of it.', '== Production ==', 'Mine production, 2024', 'Country | Tonnes', 'Chile | 12,000,000', 'Peru | 4,000,000', '- Reserves are 400 million tonnes.'].join('\n'))
+
+  // Formulas.
+  assert.equal(evaluate({ formula: '(a + 2) * 3 - b / 4', values: { a: 1, b: 8 } }), 7)
+  assert.equal(evaluate({ formula: '1e9 * 2 / 1000', values: {} }), 2e6)
+  assert.deepEqual(formulaNames({ formula: 'reserves / mine_world * 2' }), ['reserves', 'mine_world'])
+  assert.throws(() => evaluate({ formula: 'a +', values: { a: 1 } }))
+  assert.throws(() => evaluate({ formula: 'a * unknown', values: { a: 1 } }))
+
+  // A sound chain has no problem; each kind of mistake is named.
+  assert.deepEqual(check(mock), [])
+  const broken: Chain = {
+    ...mock,
+    scenario: [...mock.scenario, { id: 'mine_world', label: 'Clash', value: 1, unit: '' }],
+    nodes: [
+      mock.nodes[0],
+      { ...mock.nodes[1], needs: ['refining'], holders: [{ place: 'XXX', share: 'mine_chile / mine_peru', factId: 'nothing' }], measures: [{ kind: 'exposure', label: 'Wrong kind', formula: 'reserves /' }] },
+      mock.nodes[2],
+      { id: 'orphan', name: 'Orphan', what: 'Hangs nowhere.', needs: [], holders: [], measures: [], missing: [] },
+    ],
+    facts: [{ ...mock.facts[0], written: '21 million' }, { ...mock.facts[1], quote: 'Chile | 13,000,000', written: '13,000,000' }, mock.facts[2], { ...mock.facts[3], source: { article: 'Nowhere', revision: 1, date: '2026-01-01' } }, mock.facts[4]],
+  }
+  const problems = check(broken)
+  for (const expected of ['"21 million" is not written in its quote', 'the quote is not word for word', 'Wikipedia has no article "Nowhere"', 'scenario mine_world', 'XXX is not an ISO', 'uses unknown fact nothing', 'a share is between 0 and 1', 'has no "exposure" measure', 'formula "reserves /"', 'the chain loops', 'node orphan is not reached']) {
+    assert.ok(problems.some((problem) => problem.includes(expected)), `missing problem: ${expected}\n${problems.join('\n')}`)
+  }
+
+  // Ranking: the need (a billion robots take 2 Mt, a tenth of a year's 20 Mt) is under 1, so the top holder's share decides.
+  const ranked = weakestFirst({ chain: mock })
+  assert.deepEqual(ranked.map((entry) => entry.node.id), ['widgetite', 'refining'])
+  assert.equal(ranked[0].figures.topHolder?.place, 'CHL')
+  assert.ok(Math.abs((ranked[0].figures.topShare ?? 0) - 0.6) < 1e-9)
+  assert.deepEqual(ranked[0].figures.measures.map((entry) => entry.value), [20, 0.1])
+
+  // On the globe: holders placed, largest first, with what each goes into.
+  const things = worldThings({ chains: [mock], placeOf: (iso3) => placeOf({ iso3: iso3 }) })
+  assert.deepEqual(things.map((thing) => thing.key), ['materials/widgetite', 'materials/refining'])
+  assert.deepEqual(things[0].holders.map((holder) => [holder.name, holder.numeric]), [['Chile', '152'], ['Peru', '604']])
+  assert.deepEqual(things[0].into, ['materials/refining'])
+  assert.deepEqual(things[0].path, ['Widgetite', 'The economy'])
+  assert.deepEqual(things[0].measures, ["Reserves at today's production: 20 years", 'A billion robots against a year of production: 10%'])
+  assert.equal(things[1].holders[0].who, 'Refino')
+  assert.equal(placeOf({ iso3: 'TWN' })?.name, 'Taiwan')
+  const france = placeOf({ iso3: 'FRA' })?.point ?? [0, 0]
+  assert.ok(france[0] > -5 && france[0] < 9 && france[1] > 42 && france[1] < 51, 'France is placed in Europe')
+  assert.equal(formatPercent({ share: 0.074 }), '7.4%')
+  assert.equal(formatMeasure({ kind: 'need', value: 2.74 }), '2.7 times')
+  assert.equal(formatMeasure({ kind: 'exposure', value: 0.03 }), '3% of humanity')
+
+  // Put to a model: the facts, the computed figures and the assumption are in the state; each form reads back onto one scale.
+  const yesNo: Question = { id: 'q', kind: 'noul', chains: ['materials'], assume: ['No superintelligence exists before 2100.'], ask: 'Widgetite runs short before 2100.', askNot: 'Widgetite never runs short before 2100.' }
+  const state = stateText({ question: yesNo, chains: [mock], extra: ['An outside fact.'], reversed: false })
+  for (const expected of ['[2] Wikipedia, "Widgetite" (2026-01-01), table row under [Country | Tonnes]: Chile | 12,000,000', 'An outside fact.', 'Widgetite: CHL holds 60% of world mine production in 2024.', "Widgetite. Reserves at today's production: 20 years.", 'Take as given:\n- No superintelligence exists before 2100.']) {
+    assert.ok(state.includes(expected), `the state lacks: ${expected}\n${state}`)
+  }
+  const asked = forms({ question: yesNo, chains: [mock], extra: [], model: 'mock/model' })
+  assert.deepEqual(asked.map((form) => form.name), ['plain', 'facts reversed', 'opposite'])
+  assert.deepEqual(asked.map((form) => form.read({ type: 'noul', noul: 0.2 })), [[0.2], [0.2], [0.8]])
+  assert.equal(asked[0].read({ type: 'refusal' }), undefined)
+  const stored = combine({ question: yesNo, readings: [{ name: 'plain', value: [0.2] }, { name: 'opposite', value: [0.3] }], facts: 5 })
+  assert.deepEqual([stored.value, stored.spread], [[0.25], 0.1])
+  const scale: Question = { id: 's', kind: 'score', chains: ['materials'], assume: [], ask: 'How bad?', criteria: ['none', 'some', 'all'] }
+  const scaled = forms({ question: scale, chains: [mock], extra: [], model: 'mock/model' })
+  assert.deepEqual(scaled[2].body.questions.q.criteria, ['all', 'some', 'none'])
+  const rounded = (shares: number[] | undefined): number[] => (shares ?? []).map((share) => Number(share.toFixed(6)))
+  assert.deepEqual(rounded(scaled[0].read({ type: 'score', score: 0.4, probabilities: { '0': 0.7, '1': 0.2, '2': 0.1 } })), [0.7, 0.2, 0.1])
+  assert.deepEqual(rounded(scaled[2].read({ type: 'score', score: 1.6, probabilities: { '0': 0.1, '1': 0.2, '2': 0.7 } })), [0.7, 0.2, 0.1])
+  assert.deepEqual(rounded(scaled[0].read({ type: 'score', score: 1.25 })), [0, 0.75, 0.25])
+})
+
+test('mock answers: every question has an answer the simulation can use', () => {
+  assert.equal(new Set(questions.map((question) => question.id)).size, questions.length)
+  assert.deepEqual(missingAnswers({ stored: mockStored, plan: plan }), [])
+  assert.equal(missingAnswers({ stored: {}, plan: plan }).length, questions.length)
+  for (const question of questions) {
+    assert.ok(question.chains.length > 0 && question.chains.every((id) => chainIds.includes(id)), question.id)
+    assert.equal(mockStored[question.id].value.length, question.kind === 'noul' ? 1 : (question.criteria ?? []).length, question.id)
+  }
+  const summary = summarize({ model: buildModel({ answers: toAnswers({ stored: mockStored, plan: plan }), futures: 2000, rounds: 5 }), futures: 5000 })
+  assert.ok(Math.abs(summary.si - 0.82) < 0.04, `superintelligence in ${summary.si}`)
+  assert.ok(summary.outcomes.doom > 0.01 && summary.outcomes.doom < 0.1 && summary.outcomes.abundance > 0.02)
+})
+
+test('real data: every chain on the site is sound', () => {
+  const directory = join(import.meta.dirname, '..', 'src', 'data', 'chains')
+  const files = readdirSync(directory).filter((name) => name.endsWith('.json'))
+  for (const name of files) {
+    const chain = JSON.parse(readFileSync(join(directory, name), 'utf8')) as Chain
+    assert.equal(`${chain.id}.json`, name)
+    // The quotes are checked against Wikipedia by `npm run facts`; here the text is taken as read.
+    const problems = chainProblems({ chain: chain, textOf: (asked) => chain.facts.filter((fact) => fact.source.article === asked.article).map((fact) => `${fact.quote}\n${fact.header ?? ''}`).join('\n'), places: isoCodes, minimumNodes: 8, minimumFacts: 20 })
+    assert.deepEqual(problems, [], name)
+    for (const fact of chain.facts) assert.ok(fact.source.revision > 1_000_000, `${name}: ${fact.id}`)
+  }
+})

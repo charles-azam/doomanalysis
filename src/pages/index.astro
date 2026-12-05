@@ -1,173 +1,204 @@
 ---
 import Base from '../layouts/Base.astro'
-import CardGrid from '../components/CardGrid.astro'
-import DangerScale from '../components/DangerScale.astro'
-import { CauseChart } from '../components/CauseChart.tsx'
-import { GoodChart } from '../components/GoodChart.tsx'
-import { ChartCard } from '../components/ChartCard.tsx'
-import { Compare } from '../components/Compare.tsx'
-import { SixOutcomeBar, SixOutcomeLegend } from '../components/SixOutcomeBar.tsx'
-import { TimelineChart } from '../components/TimelineChart.tsx'
-import { cards } from '../data/cards.ts'
-import { causeDefinitions } from '../data/definitions.ts'
-import { countries } from '../data/entities.ts'
-import { regionShort } from '../data/labels.ts'
-import { causeColors, placeColors } from '../data/palette.ts'
-import { causeTable, goodRows, outlook, people2100, placeRows, sixOutcomesFor } from '../data/outlook.ts'
-import { rootCauses } from '../model/forecast.ts'
-import type { CardGroup } from '../model/types.ts'
+import MockBanner from '../components/MockBanner.astro'
+import StackBar from '../components/StackBar.astro'
+import { FutureFilm } from '../components/FutureFilm.tsx'
+import { chainMeta, levelExample, levelText, outcomeOrder, outcomeText } from '../data/chain-meta.ts'
+import { chains } from '../data/chains.ts'
+import { filmKinds } from '../data/film.ts'
+import { judge, modelFile, stored } from '../data/model.ts'
+import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/palette.ts'
+import { placeOf } from '../data/places.ts'
+import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
+import { weakestFirst } from '../model/chain.ts'
+import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
+import type { DangerLevel, RootCause } from '../model/types.ts'
+import { formatMeasure, formatPercent } from '../model/world.ts'
 
-const rows = placeRows.map((row) => ({
-  id: row.id,
-  name: row.name,
-  short: row.kind === 'country' ? row.name : (regionShort[row.id] ?? row.name),
-  mark: row.kind === 'country' ? row.mark : '',
-  color: placeColors[row.kind === 'country' ? (row.region ?? 'WLD') : row.id] ?? '#0b0b0b',
-  kind: row.kind,
-  href: row.href,
-  outcomes: row.outcomes,
-}))
-const defaults = placeRows.filter((row) => row.kind !== 'country').map((row) => row.id)
-const humanity = sixOutcomesFor({ id: 'WLD' })
-const timeline = outlook.timeline
-const groups: { group: CardGroup; title: string; color: string; line: string }[] = [
-  ...rootCauses.map((cause) => ({ group: cause, title: causeDefinitions[cause].name, color: causeColors[cause], line: causeDefinitions[cause].text })),
-  { group: 'technology', title: 'Technologies', color: '#2a78d6', line: 'What each could do for people by 2100' },
-  { group: 'living', title: 'How people live', color: '#008300', line: 'Living standards today and in 2100' },
-]
-const riskGroups = groups.filter((g) => cards.some((card) => card.group === g.group))
-const nav = [
-  { id: 'how-bad', title: 'How bad, and why', color: '#eb6834' },
-  { id: 'how-good', title: 'How good, and why', color: '#2a78d6' },
-  { id: 'places', title: 'Places', color: '#e34948' },
-  { id: 'over-time', title: 'Over time', color: '#0b0b0b' },
-  { id: 'humanity', title: 'Humanity in 2100', color: '#c9c8c2' },
-  ...riskGroups.map((g) => ({ id: g.group, title: g.title, color: g.color })),
-]
+const { model, summary } = modelFile
+const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
+const oneIn = (share: number): string => (share <= 0 ? 'none' : `1 in ${Math.max(1, Math.round(1 / share)).toLocaleString('en-US')}`)
+const facts = chains.reduce((total, chain) => total + chain.facts.length, 0)
+const articles = new Set(chains.flatMap((chain) => chain.facts.map((fact) => fact.source.article))).size
+const endName = (end: LinkEnd): string => (end === 'si' ? 'Superintelligence' : end === 'robots' || end === 'energy' || end === 'chips' ? eventText[end].name : causeText[end].name)
+const chance = (id: string): number | undefined => stored[id]?.value[0]
+const outcomeParts = (shares: Record<string, number>) => outcomeOrder.map((key) => ({ label: outcomeText[key].name, share: shares[key], color: outcomeColors[key], ink: outcomeInk[key] }))
+const causeInk: Record<RootCause, string> = { climate: '#fff', resources: '#3d2a00', war: '#fff', civil: '#4a1026', disease: '#fff', ai: '#fff', natural: '#fff' }
+
+// The timeline, drawn by hand: years across, share of futures up.
+const plot = { width: 760, height: 280, left: 36, right: 132, top: 10, bottom: 24 }
+const x = (year: number): number => plot.left + ((year - firstYear) / (lastYear - firstYear)) * (plot.width - plot.left - plot.right)
+const y = (share: number): number => plot.top + (1 - share) * (plot.height - plot.top - plot.bottom)
+const line = (values: number[]): string => values.map((share, index) => `${index === 0 ? 'M' : 'L'}${x(firstYear + index).toFixed(1)},${y(share).toFixed(1)}`).join(' ')
+const series =
+  summary === null
+    ? []
+    : [
+        { label: 'Superintelligence exists', color: '#0b0b0b', values: summary.timeline.map((point) => point.si), dash: '4 3' },
+        ...[0, 1, 2, 3].map((at) => ({ label: `Level ${at + 2}${at < 3 ? ' or worse' : ''}`, color: dangerColors[Math.min(5, at + 2) as DangerLevel] === '#f4aaa5' ? '#e58a84' : dangerColors[(at + 2) as DangerLevel], values: summary.timeline.map((point) => point.atLeast[at]), dash: '' })),
+      ]
+const domainCards = chains.map((chain) => {
+  const first = weakestFirst({ chain: chain })[0]
+  const top = first?.figures.holders[0]
+  const measure = first?.figures.measures[0]
+  const figure = top !== undefined && top.share !== null ? `${top.holder.who ?? placeOf({ iso3: top.holder.place })?.name ?? top.holder.place} ${formatPercent({ share: top.share })}` : measure !== undefined ? formatMeasure({ kind: measure.measure.kind, value: measure.value }) : ''
+  return { id: chain.id, meta: chainMeta[chain.id], kind: chain.kind, first: first?.node.name ?? '', figure: figure, facts: chain.facts.length }
+})
 ---
 
-<Base title="P(doom)" description="Independent estimates of collapse, decline and abundance by 2100 for 199 countries, with and without superintelligence." active="home">
-  <section class="pb-10 pt-4">
-    <h1 class="serif text-5xl leading-[1.02] tracking-tight sm:text-7xl">Independent analysis <br class="hidden sm:block" />of where we are heading</h1>
-    <p class="mt-5 text-lg">Collapse, decline and abundance by 2100 for {countries.length} countries, with and without superintelligence</p>
-    <p class="mt-2 text-sm muted">Probabilities judged by Claude from {cards.length} sourced cards · <a href="/methodology/" class="underline">Method</a></p>
+<Base title="P(doom)" description="The chance of doom, collapse and abundance by 2100, from sentences quoted from Wikipedia and a decision model that reads them. Each visit plays one simulated future." active="home">
+  <MockBanner />
+  <section class="pb-6 pt-2">
+    <h1 class="serif text-5xl leading-[1.05] tracking-tight">P(doom), based on Wikipedia and Jev</h1>
+    <p class="mt-2 text-sm muted">
+      {facts} facts quoted from {articles} Wikipedia articles · {questions.length} questions put to Jev{judge.date === null ? '' : ` on ${new Date(judge.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`} · {modelFile.futures.toLocaleString('en-US')} futures simulated to 2100
+    </p>
   </section>
 
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[190px_minmax(0,1fr)]">
-    <aside class="hidden lg:block">
-      <ul class="sticky top-24 flex flex-col gap-2 text-sm">
+  <div class="flex flex-col gap-4">
+    {
+      model !== null && summary !== null ? (
+        <>
+          <FutureFilm
+            client:load
+            model={model}
+            total={modelFile.futures}
+            kinds={filmKinds({ chains: chains })}
+            levels={levelText}
+            outcomes={Object.fromEntries(outcomeOrder.map((key) => [key, { name: outcomeText[key].name, color: outcomeColors[key], ink: outcomeInk[key], text: outcomeText[key].text, share: summary.outcomes[key] }]))}
+            causes={Object.fromEntries(causeIds.map((cause) => [cause, causeText[cause].name]))}
+            seconds={45}
+          />
+          <p class="text-sm muted">
+            One future, drawn from the chances Jev gave. {oneIn(summary.outcomes.doom)} visitors watches doom; {oneIn(summary.outcomes.abundance)} watches abundance.
+          </p>
+
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div class="card flex min-w-0 flex-col gap-1 p-5">
+              <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>How it ends</h2>
+              <p class="text-xs muted">Share of futures by how people live in 2100 · Blue is better</p>
+              <div class="mt-3 flex flex-col gap-3">
+                {
+                  [
+                    { label: 'All futures', shares: summary.outcomes, note: '' },
+                    { label: 'Superintelligence arrives', shares: summary.withSi.outcomes, note: percent(summary.si) },
+                    { label: 'It does not', shares: summary.withoutSi.outcomes, note: percent(1 - summary.si) },
+                  ].map((row) => (
+                    <div>
+                      <p class="mb-1 flex justify-between text-sm"><span>{row.label}</span><span class="tabular muted">{row.note === '' ? '' : `${row.note} of futures`}</span></p>
+                      <StackBar parts={outcomeParts(row.shares)} />
+                    </div>
+                  ))
+                }
+              </div>
+              <ul class="mt-3 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+                {
+                  outcomeOrder.map((key) => (
+                    <li><span class="square mr-1.5" style={`background: ${outcomeColors[key]}`} /><span class="font-semibold">{outcomeText[key].name} {percent(summary.outcomes[key])}</span> <span class="muted">{outcomeText[key].text}</span></li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div class="card flex min-w-0 flex-col gap-1 p-5">
+              <h2 class="card-title"><span class="square" style="background: var(--collapse)"></span>How bad, and why</h2>
+              <p class="text-xs muted">Share of futures whose worst catastrophe reaches each level, by the cause that started it · Lower is better</p>
+              <div class="mt-3 flex flex-col gap-3">
+                {
+                  [2, 3, 4, 5].map((level) => (
+                    <div>
+                      <p class="mb-1 flex justify-between text-sm">
+                        <span>Level {level}{level < 5 ? ' or worse' : ''} <span class="muted">· {levelText[level]} · {levelExample[level]}</span></span>
+                        <span class="tabular font-semibold">{percent(summary.atLeast[level - 1])}</span>
+                      </p>
+                      <StackBar scale={Math.max(summary.atLeast[1], 0.0001)} parts={causeIds.map((cause) => ({ label: causeText[cause].name, share: summary.byCause[level - 2][cause], color: causeColors[cause], ink: causeInk[cause] }))} />
+                    </div>
+                  ))
+                }
+              </div>
+              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                {causeIds.map((cause) => <li><span class="square mr-1.5" style={`background: ${causeColors[cause]}`} />{causeText[cause].name} <span class="tabular muted">{percent(summary.byCause[0][cause])}</span></li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div class="card flex min-w-0 flex-col gap-1 p-5">
+            <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Over time</h2>
+            <p class="text-xs muted">Share of futures in which it has happened by each year</p>
+            <div class="mt-3 overflow-x-auto">
+              <svg viewBox={`0 0 ${plot.width} ${plot.height}`} class="w-full min-w-[560px]" role="img" aria-label="Share of futures by year">
+                {[0, 0.25, 0.5, 0.75, 1].map((share) => (
+                  <g>
+                    <line x1={plot.left} x2={plot.width - plot.right} y1={y(share)} y2={y(share)} stroke="var(--grid)" />
+                    <text x={plot.left - 6} y={y(share) + 3.5} text-anchor="end" font-size="11" fill="var(--ink-muted)">{share * 100}%</text>
+                  </g>
+                ))}
+                {[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100].map((year) => <text x={x(year)} y={plot.height - 6} text-anchor="middle" font-size="11" fill="var(--ink-muted)">{year}</text>)}
+                {
+                  series.map((entry) => (
+                    <g>
+                      <path d={line(entry.values)} fill="none" stroke={entry.color} stroke-width="2" stroke-dasharray={entry.dash} />
+                      <text x={plot.width - plot.right + 6} y={y(entry.values[entry.values.length - 1]) + 3.5} font-size="11" fill="var(--ink)">{entry.label} {percent(entry.values[entry.values.length - 1])}</text>
+                    </g>
+                  ))
+                }
+              </svg>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div class="card p-5">
+          <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Jev has not answered yet</h2>
+          <p class="mt-1 text-sm muted">The facts and the questions are ready. The chances appear here once the decision model has read them.</p>
+        </div>
+      )
+    }
+
+    <div class="card flex min-w-0 flex-col gap-1 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>What leads to what</h2>
+      <p class="text-xs muted">Jev's chance of the second by 2100 if the first happens before 2050, and if it never does</p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr><th>If</th><th>Then</th><th>Why</th><th class="num">If it happens</th><th class="num">If it does not</th></tr>
+          </thead>
+          <tbody>
+            {
+              linkList.map((link) => {
+                const yes = chance(questionId.link(link.from, link.to, 'yes'))
+                const no = chance(questionId.link(link.from, link.to, 'no'))
+                return (
+                  <tr>
+                    <td class="font-medium">{endName(link.from)}</td>
+                    <td class="font-medium">{endName(link.to)}</td>
+                    <td class="min-w-56 text-xs">{link.label}</td>
+                    <td class="num">{yes === undefined ? 'Not asked yet' : percent(yes)}</td>
+                    <td class="num">{no === undefined ? '' : percent(no)}</td>
+                  </tr>
+                )
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section id="domains" class="scroll-mt-24 pt-6">
+      <h2 class="section-title"><span class="square" style="background: #0b0b0b"></span>Domains</h2>
+      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/world/">See them on the globe</a></p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
-          nav.map((item) => (
-            <li>
-              <a href={`#${item.id}`} class="flex items-center gap-2 hover:underline">
-                <span class="square" style={`background: ${item.color}`} />
-                {item.title}
-              </a>
-            </li>
+          domainCards.map((card) => (
+            <a href={`/${card.id}/`} class="card flex min-w-0 flex-col gap-1 p-5 hover:bg-[var(--surface-2)]">
+              <h3 class="card-title"><span class="square" style={`background: ${card.meta.color}`}></span>{card.meta.name}</h3>
+              <p class="text-xs muted">{card.meta.line}</p>
+              <p class="mt-3 text-sm">{card.kind === 'enabler' ? 'Weakest point' : 'Largest danger'}: <span class="font-semibold">{card.first}</span></p>
+              <p class="tabular text-sm ink-2">{card.figure}</p>
+              <p class="mt-auto pt-3 text-xs muted">{card.facts} facts from Wikipedia</p>
+            </a>
           ))
         }
-      </ul>
-    </aside>
-
-    <div class="flex min-w-0 flex-col gap-16">
-      <section id="how-bad" class="scroll-mt-24">
-        <h2 class="section-title">
-          <span class="square" style="background: #eb6834"></span>
-          How bad, and why
-        </h2>
-        <p class="mb-4 mt-1 text-sm muted">Each catastrophe counts once, under the cause that started it, so the causes add up to 100%</p>
-        <div class="mb-4"><DangerScale /></div>
-        <CauseChart client:load table={causeTable} />
-      </section>
-
-      <section id="how-good" class="scroll-mt-24">
-        <h2 class="section-title">
-          <span class="square" style="background: #2a78d6"></span>
-          How good, and why
-        </h2>
-        <p class="mb-4 mt-1 text-sm muted">Each technology on its own. They overlap, so their chances do not add up</p>
-        <div class="mb-4"><DangerScale scale="potential" /></div>
-        <GoodChart client:load rows={goodRows} />
-      </section>
-
-      <section id="places" class="scroll-mt-24">
-        <h2 class="section-title mb-5">
-          <span class="square" style="background: #e34948"></span>
-          Places
-        </h2>
-        <Compare client:load rows={rows} defaults={defaults} />
-      </section>
-
-      {
-        timeline && (
-          <section id="over-time" class="scroll-mt-24">
-            <h2 class="section-title mb-5">
-              <span class="square" style="background: #0b0b0b" />
-              Over time
-            </h2>
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <ChartCard title="Catastrophe" subtitle="Chance it has happened, by year · Lower is better" color="#e34948">
-                <TimelineChart
-                  points={timeline}
-                  max={timeline.some((p) => (p.atLeast2 ?? 0) > 0.5) ? 1 : 0.5}
-                  lines={[
-                    ...(timeline.some((p) => p.atLeast2 !== undefined) ? [{ key: 'atLeast2' as const, label: 'Level 2+ (over 1%)', color: '#f7c1c1' }] : []),
-                    { key: 'atLeast3', label: 'Level 3+ (over 10% of humanity)', color: '#f09595' },
-                    { key: 'atLeast4', label: 'Level 4+ (over half)', color: '#e34948' },
-                    { key: 'doom', label: 'Doom', color: '#0b0b0b' },
-                  ]}
-                />
-              </ChartCard>
-              <ChartCard title="Superintelligence" subtitle="Chance it has arrived, by year" color="#6250d6">
-                <TimelineChart points={timeline} max={1} lines={[{ key: 'si', label: 'Superintelligence', color: '#6250d6' }]} />
-              </ChartCard>
-            </div>
-          </section>
-        )
-      }
-
-      {
-        humanity && (
-          <section id="humanity" class="scroll-mt-24">
-            <ChartCard title="Humanity in 2100" subtitle={`${(people2100 / 1e9).toFixed(1)} billion people, by the outcome of their region`} color="#c9c8c2">
-              <div class="flex flex-col gap-3" data-highlight-chart>
-                <SixOutcomeLegend />
-                {([['weighted', 'Our forecast'], ['si', 'With superintelligence'], ['noSi', 'Without']] as const).map(([key, label]) => (
-                  <div class="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-3">
-                    <span class="text-sm ink-2">{label}</span>
-                    <SixOutcomeBar outcomes={humanity[key]} name={`Humanity, ${label}`} />
-                  </div>
-                ))}
-              </div>
-            </ChartCard>
-          </section>
-        )
-      }
-
-      <div id="risks" class="-mb-8 scroll-mt-24 border-t pt-10" style="border-color: var(--line)">
-        <div class="w-full"><DangerScale /></div>
       </div>
-
-      {
-        riskGroups.map((g) => (
-          <section id={g.group} class="scroll-mt-24">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="section-title">
-                <span class="square" style={`background: ${g.color}`} />
-                {g.title}
-              </h2>
-              {g.group in causeDefinitions && (
-                <a href={`/causes/${g.group}/`} class="inline-flex items-center gap-2 text-sm">
-                  Cause <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-black text-white">↗</span>
-                </a>
-              )}
-            </div>
-            <p class="mb-5 mt-1 text-sm muted">{g.line}</p>
-            {g.group === 'technology' && <div class="mb-5"><DangerScale scale="potential" /></div>}
-            <CardGrid cards={cards} group={g.group} curves={outlook.curves} summary={true} />
-          </section>
-        ))
-      }
-    </div>
+    </section>
   </div>
 </Base>

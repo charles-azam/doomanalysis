@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro'
+import MockBanner from '../components/MockBanner.astro'
+import { chainMeta } from '../data/chain-meta.ts'
+import { chains } from '../data/chains.ts'
+import { judge, modelFile, stored } from '../data/model.ts'
+import { outsideFacts } from '../data/outside.ts'
+import { linkList, questions } from '../data/questions.ts'
+import { stateText } from '../model/ask.ts'
+import { withSiYear } from '../model/futures.ts'
+
+const facts = chains.reduce((total, chain) => total + chain.facts.length, 0)
+const articles = new Set(chains.flatMap((chain) => chain.facts.map((fact) => fact.source.article))).size
+const nodes = chains.reduce((total, chain) => total + chain.nodes.length, 0)
+const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
+const answered = questions.filter((question) => stored[question.id] !== undefined)
+const spreads = answered.map((question) => ({ question: question, answer: stored[question.id] })).filter((entry) => entry.answer.forms.length > 1)
+const sorted = [...spreads].sort((a, b) => b.answer.spread - a.answer.spread)
+const median = sorted.length === 0 ? null : sorted[Math.floor(sorted.length / 2)].answer.spread
+const gaps = [...modelFile.reproduced].sort((a, b) => Math.abs(b.simulated - b.answer) - Math.abs(a.simulated - a.answer))
+const example = questions.find((question) => question.id === 'level_war_without')
+const exampleState = example === undefined || !example.chains.every((id) => chains.some((chain) => chain.id === id)) ? null : stateText({ question: example, chains: chains, extra: [], reversed: false })
+const regimeName = { with: `with superintelligence from ${withSiYear}`, without: 'without superintelligence', own: '' }
+---
+
+<Base title="Method" description="How Doom Analysis turns sentences quoted from Wikipedia into chances: the facts, the questions put to a decision model, and the simulation of futures." active="method">
+  <MockBanner />
+  <section class="pb-6 pt-2">
+    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Method</h1>
+    <p class="mt-2 text-lg">Two sources: Wikipedia for the facts, Jev for the chances</p>
+  </section>
+
+  <div class="flex max-w-4xl flex-col gap-4">
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Facts</h2>
+      <p>
+        Every figure on this site is a sentence or a table row quoted word for word from English Wikipedia: {facts} of them, from {articles} articles. Each quote links to the revision it was read at. A script reads that revision again and refuses any quote that is not in it, character for character.
+      </p>
+      <p>Wikipedia changes every day. The same script reads the latest revision of each article and lists the quotes that changed. A changed quote changes the facts, the facts change what Jev is told, and the chances move.</p>
+      <p>
+        {outsideFacts.length === 1 ? 'One figure is' : `${outsideFacts.length} figures are`} not on Wikipedia: {outsideFacts.map((fact) => fact.source).join(', ')}. It is restated, marked as outside Wikipedia where it appears, and sent to Jev with the rest. When Wikipedia gives no figure for something that matters, the page says so and nothing is estimated in its place.
+      </p>
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Chains</h2>
+      <p>
+        Each of the {chains.length} domains is a chain of {nodes} boxes in all. For compute, robots, energy and materials, a box needs the boxes under it, down to mines and machines. For climate, war, pandemics, AI and nature, a box is a way of hurting people and comes from the boxes under it.
+      </p>
+      <p>Every box carries the same kinds of figure, so that boxes can be ranked instead of picked: who holds it and with what share of the world, and arithmetic on the quoted figures (need over supply, years of reserves, the share of humanity hit, how often it happens). The arithmetic is a formula on numbered facts, shown beside each result and evaluated by code.</p>
+      <p>The rule for the ranking is fixed. In a supply chain: first the boxes whose need exceeds supply, then the largest holder's share. In a chain of harm: the share of humanity hit, then how often it happens.</p>
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Questions</h2>
+      <p>
+        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, or one scale: the six danger levels, or five ways of living in 2100. With it Jev receives the quoted facts of the domain, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
+      </p>
+      <p>
+        Jev answers the same request the same way every time, so asking twice proves nothing. Each question is therefore asked in three forms: as written, with the facts in reverse order, and turned around (the opposite statement, or the scale upside down). The published answer is the average.
+        {median !== null && <span> Half of the questions move by less than {(median * 100).toFixed(1)} points between forms.</span>}
+      </p>
+      {
+        sorted.length > 0 && (
+          <div class="overflow-x-auto">
+            <table class="data">
+              <thead><tr><th>The questions that depend most on their form</th><th class="num">Answer</th><th class="num">Gap between forms</th></tr></thead>
+              <tbody>
+                {sorted.slice(0, 8).map((entry) => (
+                  <tr>
+                    <td>{entry.question.ask} <span class="muted">{entry.question.assume.join(' ')}</span></td>
+                    <td class="num">{entry.question.kind === 'noul' ? percent(entry.answer.value[0]) : 'scale'}</td>
+                    <td class="num">{(entry.answer.spread * 100).toFixed(0)} points</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+      {
+        exampleState !== null && example !== undefined && (
+          <details>
+            <summary class="cursor-pointer underline">One request in full</summary>
+            <p class="mt-2 font-medium">{example.ask}</p>
+            <ol class="list-decimal pl-5" start="0">{(example.criteria ?? []).map((line) => <li>{line}</li>)}</ol>
+            <pre class="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded p-3 text-xs" style="background: var(--surface-2)">{exampleState}</pre>
+          </details>
+        )
+      }
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Futures</h2>
+      <p>The answers become a simulation of {modelFile.futures.toLocaleString('en-US')} futures, year by year from 2026 to 2100. Its rules:</p>
+      <ul class="list-disc pl-5">
+        <li>Each thing that can happen has a chance every year. The chance is the same every year, except for climate and for energy and materials, where it grows through the century.</li>
+        <li>Superintelligence arrives by its own chance. From the year after, the answers "with superintelligence" apply. Jev was asked them as "superintelligence exists from {withSiYear}".</li>
+        <li>There are {linkList.length} links. When the first thing of a link has happened, the yearly chance of the second is multiplied, from the next year. A cause counts as happened when it reaches level 2, which is 1% of humanity.</li>
+        <li>The yearly chances are then scaled until each thing happens, over all futures, exactly as often as Jev answered. The links decide what happens together, not how often each thing happens, so nothing is counted twice.</li>
+        <li>A future's worst level is the worst any cause reached. Level 5 is doom. Level 4 is collapse. Below that, how people live in 2100 is drawn from Jev's answer for that worst level; the answer with superintelligence counts in proportion to how long it has existed.</li>
+        <li>No future reaches abundance without a billion robots.</li>
+        <li>The cause of a catastrophe is where its chain of links started: a war that follows a pandemic counts under pandemics.</li>
+      </ul>
+      <p>A future is drawn from its number alone, so future 48,213 is the same for every visitor, and the shares on the home page are counted over exactly the futures that can be played there.</p>
+      {
+        gaps.length > 0 && (
+          <div class="overflow-x-auto">
+            <table class="data">
+              <thead><tr><th>Does the simulation give back what Jev answered? The five widest gaps</th><th class="num">Jev</th><th class="num">Simulated</th></tr></thead>
+              <tbody>
+                {gaps.slice(0, 5).map((row) => (
+                  <tr>
+                    <td>{row.id.replace(':', ', level ')} by {row.year} <span class="muted">{regimeName[row.regime]}</span></td>
+                    <td class="num">{percent(row.answer)}</td>
+                    <td class="num">{percent(row.simulated)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="outline: 2px dashed #0b0b0b; outline-offset: -2px"></span>What a model wrote</h2>
+      <p>The facts are never written by a model. Three things are: the chains (which boxes exist, their names, which fact hangs where), drawn by Claude Fable 5.2 from the quoted facts and checked by a second, independent agent whose task was to find what the first had missed; the wording of the questions; and the list of links. The chances come from {judge.name} ({judge.model}) and from no other model.</p>
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Limits</h2>
+      <ul class="list-disc pl-5">
+        <li>Jev knows more than the facts it is sent. A changed fact moves its answer; an unchanged fact does not mean an unchanged world.</li>
+        <li>No forecast here has been scored against what happened. The earliest date in a question is 2030.</li>
+        <li>The links are few and chosen by hand. A link the list lacks is a link the futures lack.</li>
+        <li>Wikipedia is sometimes wrong, and sometimes disagrees with itself. The site quotes it as it is and links to the revision.</li>
+        <li>The world is treated as one place. Countries come next.</li>
+      </ul>
+      <p class="muted">Domains: {chains.map((chain, index) => <span>{index > 0 ? ' · ' : ''}<a class="underline" href={`/${chain.id}/`}>{chainMeta[chain.id].name}</a></span>)}</p>
+    </div>
+  </div>
+</Base>

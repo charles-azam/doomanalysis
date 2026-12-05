@@ -1,0 +1,296 @@
+---
+import Base from '../layouts/Base.astro'
+import MockBanner from '../components/MockBanner.astro'
+import StackBar from '../components/StackBar.astro'
+import { chainMeta, chainOrder, levelText } from '../data/chain-meta.ts'
+import { chains } from '../data/chains.ts'
+import { judge, stored } from '../data/model.ts'
+import { outsideFacts } from '../data/outside.ts'
+import { dangerColors, levelInk } from '../data/palette.ts'
+import { placeOf } from '../data/places.ts'
+import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
+import { weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
+import type { LinkEnd } from '../model/futures.ts'
+import { layout } from '../model/schema.ts'
+import type { DangerLevel } from '../model/types.ts'
+import { formatMeasure, formatPercent, revisionUrl } from '../model/world.ts'
+
+export function getStaticPaths() {
+  return chains.map((chain) => ({ params: { domain: chain.id }, props: { chain: chain } }))
+}
+
+type Props = { chain: Chain }
+const { chain } = Astro.props
+const meta = chainMeta[chain.id]
+const ranked = weakestFirst({ chain: chain })
+const rankOf = new Map(ranked.map((entry, index) => [entry.node.id, index + 1]))
+const figuresOf = new Map(ranked.map((entry) => [entry.node.id, entry.figures]))
+const schema = layout({ chain: chain, order: ranked.map((entry) => entry.node.id) })
+const nodeOf = new Map(chain.nodes.map((node) => [node.id, node]))
+const factNumber = new Map(chain.facts.map((fact, index) => [fact.id, index + 1]))
+const placeName = (iso3: string): string => placeOf({ iso3: iso3 })?.name ?? iso3
+const day = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
+
+/** The one figure a box shows: the largest holder's share, or the first computed figure. */
+const boxFigure = (id: string): string => {
+  const figures = figuresOf.get(id)
+  if (figures === undefined) return ''
+  const top = figures.holders[0]
+  if (top !== undefined) return `${top.holder.who ?? placeName(top.holder.place)}${top.share === null ? '' : ` ${formatPercent({ share: top.share })}`}`
+  const first = figures.measures[0]
+  return first === undefined ? '' : formatMeasure({ kind: first.measure.kind, value: first.value })
+}
+
+// The questions this page answers: those that lead with this chain, and the resource level for both of its chains.
+const own = questions.filter((question) => !question.id.startsWith('link_') && !question.id.startsWith('standard_') && (question.chains[0] === chain.id || (question.id.startsWith('level_resources') && question.chains.includes(chain.id))))
+const chainsOf = (end: LinkEnd): ChainId[] => (end === 'si' ? ['ai'] : end === 'robots' || end === 'energy' || end === 'chips' ? [eventText[end].chains[0]] : causeText[end].chains)
+const endName = (end: LinkEnd): string => (end === 'si' ? 'Superintelligence' : end === 'robots' || end === 'energy' || end === 'chips' ? eventText[end].name : causeText[end].name)
+const links = linkList.filter((link) => chainsOf(link.from).includes(chain.id) || chainsOf(link.to).includes(chain.id))
+const chance = (id: string): number | undefined => stored[id]?.value[0]
+const outside = outsideFacts.filter((fact) => fact.chains.includes(chain.id))
+const missing = chain.nodes.filter((node) => node.missing.length > 0)
+const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
+---
+
+<Base title={meta.name} description={`${meta.line}: ${chain.facts.length} figures quoted from Wikipedia, ranked, and put to a decision model.`} active="domains">
+  <MockBanner />
+  <section class="pb-6 pt-2">
+    <nav class="flex flex-wrap gap-1.5">
+      {
+        chainOrder.map((id) => (
+          <a href={`/${id}/`} class="pill pill-solo !px-2.5 !py-1 !text-xs" aria-current={id === chain.id ? 'page' : undefined}>
+            <span class="square mr-1" style={`background: ${chainMeta[id].color}`} />
+            {chainMeta[id].name}
+          </a>
+        ))
+      }
+    </nav>
+    <h1 class="serif mt-5 text-5xl leading-[1.05] tracking-tight">{meta.name}</h1>
+    <p class="mt-2 text-lg">{meta.line}</p>
+  </section>
+
+  <div class="flex flex-col gap-4">
+    <div class="card flex min-w-0 flex-col gap-1 p-5">
+      <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>{meta.schema}</h2>
+      <p class="text-xs muted">
+        {chain.kind === 'enabler' ? 'Each box needs the boxes to its right · The figure is the largest holder and its share of the world · The three weakest are numbered' : 'Each box comes from the boxes to its right · The figure is the largest holder, or the share of humanity hit · The three largest are numbered'}
+      </p>
+      <div class="mt-4 overflow-x-auto pb-2">
+        <div class="relative" style={`width: ${schema.width}px; height: ${schema.height}px`}>
+          <svg class="absolute inset-0" width={schema.width} height={schema.height} aria-hidden="true">
+            {schema.edges.map((edge) => <path d={edge.path} fill="none" stroke="var(--line)" stroke-width="1.2" />)}
+          </svg>
+          {
+            schema.boxes.map((box) => {
+              const node = nodeOf.get(box.id)
+              const rank = rankOf.get(box.id)
+              const share = figuresOf.get(box.id)?.topShare ?? null
+              const marked = rank !== undefined && rank <= 3
+              return (
+                <a href={`#node-${box.id}`} class="absolute flex flex-col justify-between overflow-hidden rounded-md border bg-white px-2.5 py-1.5 hover:bg-[var(--surface-2)]" style={`left: ${box.x}px; top: ${box.y}px; width: ${schema.box.width}px; height: ${schema.box.height}px; border-color: ${marked || box.id === chain.top ? meta.color : 'var(--line)'}; border-width: ${marked ? 2 : 1}px; ${box.id === chain.top ? `background: ${meta.color}; color: #fff` : ''}`}>
+                  <span class="flex items-start justify-between gap-1 text-xs font-semibold leading-tight">
+                    <span class="line-clamp-2">{node?.name}</span>
+                    {marked && <span class="tabular flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] text-white" style={`background: ${meta.color}`}>{rank}</span>}
+                  </span>
+                  <span class="truncate text-[11px] leading-tight" style={box.id === chain.top ? '' : 'color: var(--ink-2)'}>{boxFigure(box.id)}</span>
+                  {share !== null && <span class="absolute bottom-0 left-0 h-[3px]" style={`width: ${share * 100}%; background: ${meta.color}`} />}
+                </a>
+              )
+            })
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="card flex min-w-0 flex-col gap-1 p-5">
+      <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>{chain.kind === 'enabler' ? 'Weakest first' : 'Largest first'}</h2>
+      <p class="text-xs muted">
+        {chain.kind === 'enabler' ? 'Ranked by need over supply when it exceeds 1, then by the share of the largest holder · Higher is weaker' : 'Ranked by the share of humanity hit, then by how often it happens · Higher is worse'}
+      </p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr><th>#</th><th>What</th><th>Who holds it</th><th>Computed from the facts</th><th>Wikipedia does not say</th></tr>
+          </thead>
+          <tbody>
+            {
+              ranked.map(({ node, figures }, index) => (
+                <tr id={`node-${node.id}`} class="scroll-mt-24 target:bg-[var(--surface-2)]">
+                  <td class="tabular muted">{index + 1}</td>
+                  <td class="min-w-48">
+                    <span class="font-medium">{node.name}</span>
+                    <span class="block text-xs muted">{node.what}</span>
+                  </td>
+                  <td class="min-w-56">
+                    {figures.holders.length > 0 && <span class="mb-1 block text-xs muted">Share of {node.holderLabel}</span>}
+                    {figures.holders.map(({ holder, share }) => (
+                      <span class="grid grid-cols-[minmax(0,1fr)_4.5rem_2.75rem] items-center gap-2 text-xs leading-5">
+                        <a class="truncate hover:underline" href={`#fact-${holder.factId}`}>{holder.who === undefined ? placeName(holder.place) : `${holder.who}, ${placeName(holder.place)}`}</a>
+                        <span class="block h-1.5 overflow-hidden rounded-full" style="background: var(--track)"><span class="block h-full rounded-full" style={`width: ${(share ?? 0) * 100}%; background: ${meta.color}`} /></span>
+                        <span class="tabular text-right">{share === null ? '' : formatPercent({ share: share })}</span>
+                      </span>
+                    ))}
+                  </td>
+                  <td class="min-w-56 text-xs">
+                    {figures.measures.map(({ measure, value }) => (
+                      <span class="block leading-5">
+                        {measure.label}: <span class="tabular font-semibold">{formatMeasure({ kind: measure.kind, value: value })}</span>
+                        <span class="block muted" title="The formula, on the numbered facts">= {measure.formula}</span>
+                      </span>
+                    ))}
+                  </td>
+                  <td class="min-w-40 text-xs muted">{node.missing.map((line) => <span class="block leading-5">{line}</span>)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card flex min-w-0 flex-col gap-1 p-5">
+      <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>What Jev answers</h2>
+      <p class="text-xs muted">Chance by the date in each question · Each is asked in three forms with the facts below; the range between forms follows the answer</p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr><th>Question</th><th>Taken as given</th><th class="w-2/5">Answer</th></tr>
+          </thead>
+          <tbody>
+            {
+              own.map((question) => {
+                const answer = stored[question.id]
+                return (
+                  <tr>
+                    <td class="min-w-64">{question.ask}</td>
+                    <td class="min-w-40 text-xs muted">{question.assume.join(' ')}</td>
+                    <td class="min-w-64">
+                      {answer === undefined && <span class="muted">Not asked yet</span>}
+                      {answer !== undefined && question.kind === 'noul' && (
+                        <span class="tabular">
+                          <span class="font-semibold">{percent(answer.value[0])}</span>
+                          {answer.forms.length > 1 && <span class="muted"> · {percent(Math.min(...answer.forms.map((form) => form.value[0])))} to {percent(Math.max(...answer.forms.map((form) => form.value[0])))}</span>}
+                        </span>
+                      )}
+                      {answer !== undefined && question.kind === 'score' && (
+                        <span class="flex flex-col gap-1">
+                          <StackBar parts={answer.value.map((share, level) => ({ label: `Level ${level}: ${levelText[level]}`, share: share, color: dangerColors[level as DangerLevel], ink: levelInk[level as DangerLevel] }))} height={20} />
+                          <span class="tabular text-xs">
+                            Level 2 or worse <span class="font-semibold">{percent(answer.value.slice(2).reduce((a, b) => a + b, 0))}</span> · level 5 <span class="font-semibold">{percent(answer.value[5] ?? 0)}</span>
+                            {answer.forms.length > 1 && <span class="muted"> · forms differ by up to {(answer.spread * 100).toFixed(0)} points</span>}
+                          </span>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs muted">
+        {levelText.map((text, level) => <span><span class="square mr-1" style={`background: ${dangerColors[level as DangerLevel]}; outline: 1px solid var(--line)`} />Level {level}: {text}</span>)}
+      </p>
+    </div>
+
+    {
+      links.length > 0 && (
+        <div class="card flex min-w-0 flex-col gap-1 p-5">
+          <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>What it changes, and what changes it</h2>
+          <p class="text-xs muted">Jev's chance of the second by 2100 if the first happens before 2050, and if it never does</p>
+          <div class="mt-3 overflow-x-auto">
+            <table class="data">
+              <thead>
+                <tr><th>If</th><th>Then</th><th>Why</th><th class="num">If it happens</th><th class="num">If it does not</th></tr>
+              </thead>
+              <tbody>
+                {
+                  links.map((link) => {
+                    const yes = chance(questionId.link(link.from, link.to, 'yes'))
+                    const no = chance(questionId.link(link.from, link.to, 'no'))
+                    return (
+                      <tr>
+                        <td class="font-medium">{endName(link.from)}</td>
+                        <td class="font-medium">{endName(link.to)}</td>
+                        <td class="min-w-56 text-xs">{link.label}</td>
+                        <td class="num">{yes === undefined ? 'Not asked yet' : percent(yes)}</td>
+                        <td class="num">{no === undefined ? '' : percent(no)}</td>
+                      </tr>
+                    )
+                  })
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="card flex min-w-0 flex-col gap-1 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Facts</h2>
+      <p class="text-xs muted">
+        {chain.facts.length} sentences and table rows quoted word for word from {articles} Wikipedia articles, each at the revision linked (<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)
+      </p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr><th>#</th><th>Figure</th><th>Quote</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            {
+              chain.facts.map((fact) => (
+                <tr id={`fact-${fact.id}`} class="scroll-mt-24 target:bg-[var(--surface-2)]">
+                  <td class="tabular muted">{factNumber.get(fact.id)}</td>
+                  <td class="min-w-44">
+                    <span class="block text-xs muted">{fact.label}{fact.year === null ? '' : `, ${fact.year}`}</span>
+                    <span class="tabular font-semibold">{fact.written}</span>
+                    <span class="block text-[11px] muted">{fact.id}</span>
+                  </td>
+                  <td class="min-w-72 max-w-2xl">
+                    {fact.header !== undefined && <span class="block text-xs muted">{fact.header}</span>}
+                    “{fact.quote}”
+                  </td>
+                  <td class="min-w-40 text-xs">
+                    <a class="underline" href={revisionUrl({ source: fact.source })} target="_blank" rel="noopener">{fact.source.article}</a>
+                    <span class="block muted">{day(fact.source.date)}</span>
+                  </td>
+                </tr>
+              ))
+            }
+            {
+              outside.map((fact) => (
+                <tr>
+                  <td></td>
+                  <td class="min-w-44"><span class="inline-block rounded px-1.5 text-xs leading-5" style="background: var(--pill)">Not on Wikipedia</span></td>
+                  <td class="min-w-72 max-w-2xl">{fact.text}</td>
+                  <td class="min-w-40 text-xs">
+                    <a class="underline" href={fact.url} target="_blank" rel="noopener">{fact.source}</a>
+                    <span class="block muted">{day(fact.date)}</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {
+      missing.length > 0 && (
+        <div class="card flex min-w-0 flex-col gap-1 p-5">
+          <h2 class="card-title"><span class="square" style="outline: 2px dashed #0b0b0b; outline-offset: -2px"></span>What Wikipedia does not say</h2>
+          <p class="text-xs muted">Figures that would matter here and that no article gives · Nothing is estimated in their place</p>
+          <ul class="mt-3 grid gap-x-8 gap-y-1 text-sm md:grid-cols-2">
+            {missing.flatMap((node) => node.missing.map((line) => <li><span class="muted">{node.name}:</span> {line}</li>))}
+          </ul>
+        </div>
+      )
+    }
+
+    <p class="text-xs muted">
+      Facts: Wikipedia, quoted word for word. Schema and wording: drawn by Claude Fable 5.2 from those facts and checked by a second agent. Chances: {judge.name} ({judge.model}){judge.date === null ? '' : `, ${day(judge.date)}`}. <a class="underline" href="/method/">Method</a>
+    </p>
+  </div>
+</Base>
