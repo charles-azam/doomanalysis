@@ -80,7 +80,7 @@ export const countryTables: CountryTableSpec[] = [
     her: true,
     header: '',
     form: 'sections',
-    label: 'Female genital mutilation',
+    label: 'Special discrimination towards women',
   },
   {
     id: 'genital-cutting-law',
@@ -89,7 +89,7 @@ export const countryTables: CountryTableSpec[] = [
     header: 'Country | Criminalised | Since | Notes',
     after: '== Laws by country ==',
     show: 1,
-    label: 'Genital mutilation in criminal law',
+    label: 'Special discrimination towards women, in criminal law',
   },
   {
     id: 'child-marriage',
