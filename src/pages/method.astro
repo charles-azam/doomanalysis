@@ -18,8 +18,8 @@ const spreads = answered.map((question) => ({ question: question, answer: stored
 const sorted = [...spreads].sort((a, b) => b.answer.spread - a.answer.spread)
 const median = sorted.length === 0 ? null : sorted[Math.floor(sorted.length / 2)].answer.spread
 const gaps = [...modelFile.reproduced].sort((a, b) => Math.abs(b.simulated - b.answer) - Math.abs(a.simulated - a.answer))
-const example = questions.find((question) => question.id === 'level_war_without')
-const exampleState = example === undefined || !example.chains.every((id) => chains.some((chain) => chain.id === id)) ? null : stateText({ question: example, chains: chains, extra: [], reversed: false })
+const example = questions.find((question) => question.id === 'levels_without')
+const exampleState = example === undefined || !example.chains.every((id) => chains.some((chain) => chain.id === id)) ? null : stateText({ question: example, chains: chains, extra: outsideFacts.filter((fact) => fact.chains.some((chain) => example.chains.includes(chain))).map((fact) => fact.text), reversed: false })
 const oilShare = chains.find((chain) => chain.id === 'energy')?.facts.find((fact) => fact.id === 'pe_oil')?.written
 const regimeName = { with: `with superintelligence from ${withSiYear}`, without: 'without superintelligence', own: '' }
 ---
@@ -55,10 +55,13 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
     <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Questions</h2>
       <p>
-        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, or one scale: the six danger levels, or five ways of living in 2100. With it Jev receives every quoted fact of the domains the question is about, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
+        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, one scale (five ways of living in 2100), or a pick among the seven causes. With it Jev receives every quoted fact of the domains the question is about, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
       </p>
       <p>
-        Jev answers the same request the same way every time, so asking twice proves nothing. Each question is therefore asked in three forms: as written, with the facts in reverse order, and turned around (the opposite statement, or the scale upside down). The published answer is the average.
+        How bad the century gets is asked for all causes at once, with every quoted fact: one yes or no question per danger level. Then, for each level, Jev picks where the chain of events starts, and each cause gets that share of the level's yearly chance, so that the causes together reach each level as often as Jev said. Asked cause by cause, each answer claimed the whole risk for itself: doom by 2100 came to 81% to 86% over the seven causes. Asked to place the worst catastrophe on the scale, Jev graded how bad one would be: 97% for a war between states killing more than half of humanity. Reaching a level means reaching the levels below it, so a chance that rises from one level to the next is averaged with the level below.
+      </p>
+      <p>
+        Jev answers the same request the same way every time, so asking twice proves nothing. Each question is therefore asked in three forms: as written, with the facts in reverse order, and turned around (the opposite statement, the scale upside down, or the options in reverse order). The published answer is the average.
         {median !== null && <span> Half of the questions move by less than {(median * 100).toFixed(1)} points between forms.</span>}
       </p>
       {
@@ -70,7 +73,7 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
                 {sorted.slice(0, 8).map((entry) => (
                   <tr>
                     <td>{entry.question.ask} <span class="muted">{entry.question.assume.join(' ')}</span></td>
-                    <td class="num">{entry.question.kind === 'noul' ? percent(entry.answer.value[0]) : 'scale'}</td>
+                    <td class="num">{entry.question.kind === 'noul' ? percent(entry.answer.value[0]) : entry.question.kind === 'levels' ? `${percent(entry.answer.value.slice(2).reduce((a, b) => a + b, 0))} level 2 or worse` : 'scale'}</td>
                     <td class="num">{(entry.answer.spread * 100).toFixed(0)} points</td>
                   </tr>
                 ))}
@@ -84,7 +87,7 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
           <details>
             <summary class="cursor-pointer underline">One request in full</summary>
             <p class="mt-2 font-medium">{example.ask}</p>
-            <ol class="list-decimal pl-5" start="0">{(example.criteria ?? []).map((line) => <li>{line}</li>)}</ol>
+            <ol class="list-decimal pl-5">{(example.thresholds ?? []).map((threshold) => <li>{threshold.yes}</li>)}</ol>
             <pre class="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded p-3 text-xs" style="background: var(--surface-2)">{exampleState}</pre>
           </details>
         )

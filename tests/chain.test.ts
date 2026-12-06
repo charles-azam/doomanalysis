@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { combine, forms, stateText, type Question } from '../src/model/ask.ts'
-import { missingAnswers, toAnswers } from '../src/model/assemble.ts'
+import { combine, forms, saidTo, stateText, type Question } from '../src/model/ask.ts'
+import { causeLevels, missingAnswers, splitLevels, toAnswers } from '../src/model/assemble.ts'
 import { chainIds, chainProblems, evaluate, formulaNames, weakestFirst, type Chain } from '../src/model/chain.ts'
 import { buildModel, summarize } from '../src/model/futures.ts'
 import { layout } from '../src/model/schema.ts'
@@ -149,17 +149,54 @@ test('mock chain: an article becomes text, a chain is checked and ranked, placed
   }
   const asked = forms({ question: yesNo, chains: [mock], extra: [], model: 'mock/model' })
   assert.deepEqual(asked.map((form) => form.name), ['plain', 'facts reversed', 'opposite'])
-  assert.deepEqual(asked.map((form) => form.read({ type: 'noul', noul: 0.2 })), [[0.2], [0.2], [0.8]])
-  assert.equal(asked[0].read({ type: 'refusal' }), undefined)
+  assert.deepEqual(asked.map((form) => form.read({ q: { type: 'noul', noul: 0.2 } })), [[0.2], [0.2], [0.8]])
+  assert.equal(asked[0].read({ q: { type: 'refusal' } }), undefined)
   const stored = combine({ question: yesNo, readings: [{ name: 'plain', value: [0.2] }, { name: 'opposite', value: [0.3] }], facts: 5 })
   assert.deepEqual([stored.value, stored.spread], [[0.25], 0.1])
   const scale: Question = { id: 's', kind: 'score', chains: ['materials'], assume: [], ask: 'How bad?', criteria: ['none', 'some', 'all'] }
   const scaled = forms({ question: scale, chains: [mock], extra: [], model: 'mock/model' })
   assert.deepEqual(scaled[2].body.questions.q.criteria, ['all', 'some', 'none'])
   const rounded = (shares: number[] | undefined): number[] => (shares ?? []).map((share) => Number(share.toFixed(6)))
-  assert.deepEqual(rounded(scaled[0].read({ type: 'score', score: 0.4, probabilities: { '0': 0.7, '1': 0.2, '2': 0.1 } })), [0.7, 0.2, 0.1])
-  assert.deepEqual(rounded(scaled[2].read({ type: 'score', score: 1.6, probabilities: { '0': 0.1, '1': 0.2, '2': 0.7 } })), [0.7, 0.2, 0.1])
-  assert.deepEqual(rounded(scaled[0].read({ type: 'score', score: 1.25 })), [0, 0.75, 0.25])
+  assert.deepEqual(rounded(scaled[0].read({ q: { type: 'score', score: 0.4, probabilities: { '0': 0.7, '1': 0.2, '2': 0.1 } } })), [0.7, 0.2, 0.1])
+  assert.deepEqual(rounded(scaled[2].read({ q: { type: 'score', score: 1.6, probabilities: { '0': 0.1, '1': 0.2, '2': 0.7 } } })), [0.7, 0.2, 0.1])
+  assert.deepEqual(rounded(scaled[0].read({ q: { type: 'score', score: 1.25 } })), [0, 0.75, 0.25])
+
+  // Danger levels, for all causes at once: five yes/no questions in one request per form, read back as six levels. A chance that rises
+  // from one level to the next (0.3 then 0.5) is averaged with the level below; the opposite form is turned back.
+  const levels = questions.find((question) => question.id === 'levels_with') as Question
+  const leveled = forms({ question: levels, chains: [{ ...mock, id: 'war' }], extra: [], model: 'mock/model' })
+  assert.deepEqual(leveled.map((form) => form.name), ['plain', 'facts reversed', 'opposite'])
+  assert.deepEqual(Object.keys(leveled[0].body.questions), ['level_1', 'level_2', 'level_3', 'level_4', 'level_5'])
+  assert.equal(leveled[0].body.questions.level_2.instructions, 'Between 2026 and 2100, will there actually be a catastrophe, whatever its cause, that kills or lastingly ruins the lives of at least 1% of humanity? Answer with the chance that there is one, not with how bad it would be.')
+  assert.ok(leveled[2].body.questions.level_5.instructions.startsWith('Will the years 2026 to 2100 actually pass without any catastrophe that ends humanity'))
+  const said = (chances: number[]): Record<string, { type: string; noul: number }> => Object.fromEntries(chances.map((noul, index) => [`level_${index + 1}`, { type: 'noul', noul: noul }]))
+  assert.deepEqual(rounded(leveled[0].read(said([0.6, 0.3, 0.5, 0.1, 0.05]))), [0.4, 0.2, 0, 0.3, 0.05, 0.05])
+  assert.deepEqual(rounded(leveled[2].read(said([0.4, 0.7, 0.8, 0.9, 0.95]))), [0.4, 0.3, 0.1, 0.1, 0.05, 0.05])
+  assert.equal(leveled[0].read({ level_1: { type: 'noul', noul: 0.5 } }), undefined)
+  assert.deepEqual(saidTo({ body: leveled[0].body, answers: said([0.6, 0.3, 0.5, 0.1, 0.05]) }), [0.6, 0.3, 0.5, 0.1, 0.05])
+  assert.deepEqual(saidTo({ body: asked[0].body, answers: { q: { type: 'noul', noul: 0.2 } } }), [])
+  const kept = combine({ question: levels, readings: [{ name: 'plain', value: [0.4, 0.2, 0, 0.3, 0.05, 0.05], said: [0.6, 0.3, 0.5, 0.1, 0.05] }], facts: 3 })
+  assert.deepEqual(kept.forms[0].said, [0.6, 0.3, 0.5, 0.1, 0.05])
+
+  // Where the worst catastrophe starts: one pick among the seven causes, read back by name whatever the order sent.
+  const where = questions.find((question) => question.id === 'cause_5_without') as Question
+  assert.ok(where.assume.includes('Between 2026 and 2100 there is a catastrophe that ends humanity or leaves it with no recovery within a century.'))
+  const picked = forms({ question: where, chains: [mock], extra: [], model: 'mock/model' })
+  assert.deepEqual(picked.map((form) => form.name), ['plain', 'facts reversed', 'options reversed'])
+  const sent = (form: number): string[] => Object.keys(picked[form].body.questions.q.criteria as Record<string, string>)
+  assert.deepEqual(sent(2), [...sent(0)].reverse())
+  const probabilities = { climate: 0.2, resources: 0.1, war: 0.4, civil: 0, disease: 0.1, ai: 0.15, natural: 0.05 }
+  assert.deepEqual(rounded(picked[2].read({ q: { type: 'choice', probabilities: probabilities } })), [0.2, 0.1, 0.4, 0, 0.1, 0.15, 0.05])
+
+  // The overall chance of each level, split between the causes: together they reach each level as often as the
+  // overall answer says, and a cause with no share never reaches it.
+  const split = splitLevels({ overall: [0.2, 0.3, 0.3, 0.1, 0.05, 0.05], shares: [1, 2, 3, 4, 5].map(() => probabilities) })
+  for (const [level, overall] of [[2, 0.5], [5, 0.05]]) {
+    const none = Object.values(split).reduce((product, shares) => product * (1 - shares.slice(level).reduce((a, b) => a + b, 0)), 1)
+    assert.ok(Math.abs(1 - none - overall) < 1e-9, `level ${level}: ${1 - none}`)
+  }
+  assert.deepEqual(rounded(split.civil), [1, 0, 0, 0, 0, 0])
+  assert.ok(split.war[5] > split.ai[5] && split.ai[5] > split.natural[5])
 })
 
 test('mock answers: every question has an answer the simulation can use', () => {
@@ -168,8 +205,12 @@ test('mock answers: every question has an answer the simulation can use', () => 
   assert.equal(missingAnswers({ stored: {}, plan: plan }).length, questions.length)
   for (const question of questions) {
     assert.ok(question.chains.length > 0 && question.chains.every((id) => chainIds.includes(id)), question.id)
-    assert.equal(mockStored[question.id].value.length, question.kind === 'noul' ? 1 : (question.criteria ?? []).length, question.id)
+    assert.equal(mockStored[question.id].value.length, question.kind === 'noul' ? 1 : question.kind === 'levels' ? 6 : question.kind === 'choice' ? (question.options ?? []).length : (question.criteria ?? []).length, question.id)
+    if (question.kind === 'levels') assert.equal(question.thresholds?.length, 5, question.id)
   }
+  const perCause = causeLevels({ stored: mockStored, plan: plan, regime: 'with' })
+  const doomFromAll = 1 - Object.values(perCause).reduce((product, shares) => product * (1 - shares[5]), 1)
+  assert.ok(Math.abs(doomFromAll - 0.03) < 1e-9, `doom from all causes: ${doomFromAll}`)
   const summary = summarize({ model: buildModel({ answers: toAnswers({ stored: mockStored, plan: plan }), futures: 2000, rounds: 5 }), futures: 5000 })
   assert.ok(Math.abs(summary.si - 0.82) < 0.04, `superintelligence in ${summary.si}`)
   assert.ok(summary.outcomes.doom > 0.01 && summary.outcomes.doom < 0.1 && summary.outcomes.abundance > 0.02)

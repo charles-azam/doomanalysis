@@ -8,11 +8,13 @@ import { judge, stored } from '../data/model.ts'
 import { outsideFacts } from '../data/outside.ts'
 import { dangerColors, levelInk } from '../data/palette.ts'
 import { placeOf } from '../data/places.ts'
-import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
+import { plan } from '../data/plan.ts'
+import { causeText, eventText, linkList, questionId, questions, regimes } from '../data/questions.ts'
+import { causeLevels, missingAnswers } from '../model/assemble.ts'
 import { largestMeasure, weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
 import type { LinkEnd } from '../model/futures.ts'
 import { layout } from '../model/schema.ts'
-import type { DangerLevel } from '../model/types.ts'
+import type { DangerLevel, RootCause } from '../model/types.ts'
 import { formatMeasure, formatPercent, rankFigure, revisionUrl } from '../model/world.ts'
 
 export function getStaticPaths() {
@@ -54,8 +56,14 @@ const boxes = schema.boxes.map((box) => {
   }
 })
 
-// The questions this page answers: those that lead with this chain, and the resource level for both of its chains.
-const own = questions.filter((question) => !question.id.startsWith('link_') && !question.id.startsWith('standard_') && (question.chains[0] === chain.id || (question.id.startsWith('level_resources') && question.chains.includes(chain.id))))
+// The questions this page answers: those that lead with this chain. The danger levels are asked for all causes at
+// once; each cause this chain feeds gets its share of them, computed from Jev's answers.
+const own = questions.filter((question) => question.kind === 'noul' && !question.id.startsWith('link_') && question.chains[0] === chain.id)
+const causesHere = (Object.keys(causeText) as RootCause[]).filter((cause) => causeText[cause].chains.includes(chain.id))
+const answered = missingAnswers({ stored: stored, plan: plan }).length === 0
+const levelRows = causesHere.flatMap((cause) =>
+  regimes.map((regime) => ({ cause: cause, assume: questions.find((question) => question.id === questionId.levels(regime))?.assume ?? [], levels: answered ? causeLevels({ stored: stored, plan: plan, regime: regime })[cause] : null })),
+)
 const chainsOf = (end: LinkEnd): ChainId[] => (end === 'si' ? ['ai'] : end === 'robots' || end === 'energy' || end === 'chips' ? [eventText[end].chains[0]] : causeText[end].chains)
 const endName = (end: LinkEnd): string => (end === 'si' ? 'Superintelligence' : end === 'robots' || end === 'energy' || end === 'chips' ? eventText[end].name : causeText[end].name)
 const links = linkList.filter((link) => chainsOf(link.from).includes(chain.id) || chainsOf(link.to).includes(chain.id))
@@ -157,7 +165,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
 
     <div class="card flex min-w-0 flex-col gap-1 p-5">
       <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>What Jev answers</h2>
-      <p class="text-xs muted">Chance by the date in each question · Each is asked in three forms with the facts below; the range between forms follows the answer</p>
+      <p class="text-xs muted">Chance by the date in each question · Each is asked in three forms with the quoted facts; the range between forms follows the answer</p>
       <div class="mt-3 overflow-x-auto">
         <table class="data">
           <thead>
@@ -179,26 +187,41 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
                           {answer.forms.length > 1 && <span class="muted"> · {percent(Math.min(...answer.forms.map((form) => form.value[0])))} to {percent(Math.max(...answer.forms.map((form) => form.value[0])))}</span>}
                         </span>
                       )}
-                      {answer !== undefined && question.kind === 'score' && (
-                        <span class="flex flex-col gap-1">
-                          <StackBar parts={answer.value.map((share, level) => ({ label: `Level ${level}: ${levelText[level]}`, share: share, color: dangerColors[level as DangerLevel], ink: levelInk[level as DangerLevel] }))} height={20} />
-                          <span class="tabular text-xs">
-                            Level 2 or worse <span class="font-semibold">{percent(answer.value.slice(2).reduce((a, b) => a + b, 0))}</span> · level 5 <span class="font-semibold">{percent(answer.value[5] ?? 0)}</span>
-                            {answer.forms.length > 1 && <span class="muted"> · forms differ by up to {(answer.spread * 100).toFixed(0)} points</span>}
-                          </span>
-                        </span>
-                      )}
                     </td>
                   </tr>
                 )
               })
             }
+            {
+              levelRows.map((row) => (
+                <tr>
+                  <td class="min-w-64">The worst catastrophe between 2026 and 2100 that starts with {causeText[row.cause].phrase}: how bad it gets</td>
+                  <td class="min-w-40 text-xs muted">{row.assume.join(' ')}</td>
+                  <td class="min-w-64">
+                    {row.levels === null && <span class="muted">Not asked yet</span>}
+                    {row.levels !== null && (
+                      <span class="flex flex-col gap-1">
+                        <StackBar parts={row.levels.map((share, level) => ({ label: `Level ${level}: ${levelText[level]}`, share: share, color: dangerColors[level as DangerLevel], ink: levelInk[level as DangerLevel] }))} height={20} />
+                        <span class="tabular text-xs">
+                          Level 2 or worse <span class="font-semibold">{percent(row.levels.slice(2).reduce((a, b) => a + b, 0))}</span> · level 5 <span class="font-semibold">{percent(row.levels[5] ?? 0)}</span>
+                          <span class="muted"> · Jev's chance of each level for all causes, split by the share it gives this cause</span>
+                        </span>
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
           </tbody>
         </table>
       </div>
-      <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs muted">
-        {levelText.map((text, level) => <span><span class="square mr-1" style={`background: ${dangerColors[level as DangerLevel]}; outline: 1px solid var(--line)`} />Level {level}: {text}</span>)}
-      </p>
+      {
+        levelRows.length > 0 && (
+          <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs muted">
+            {levelText.map((text, level) => <span><span class="square mr-1" style={`background: ${dangerColors[level as DangerLevel]}; outline: 1px solid var(--line)`} />Level {level}: {text}</span>)}
+          </p>
+        )
+      }
     </div>
 
     {

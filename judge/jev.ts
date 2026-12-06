@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { combine, factCount, forms, type RawAnswer, type Stored } from '../src/model/ask.ts'
+import { combine, factCount, forms, saidTo, type RawAnswer, type Stored } from '../src/model/ask.ts'
 import type { Chain } from '../src/model/chain.ts'
 import { outsideFacts } from '../src/data/outside.ts'
 import { questions } from '../src/data/questions.ts'
@@ -13,6 +13,7 @@ import { questions } from '../src/data/questions.ts'
  *   node --experimental-strip-types judge/jev.ts --resume             (skips the questions already answered, after a run that stopped)
  *   node --experimental-strip-types judge/jev.ts --model <id> --out src/data/answers/bench/<name>.json
  * Needs OPENROUTER_API_KEY. Each question is asked in two or three forms; the stored answer is their average.
+ * A danger-level question sends its five yes/no statements in one request per form.
  */
 const root = resolve(import.meta.dirname, '..')
 const flag = (name: string): string | undefined => {
@@ -45,7 +46,7 @@ if (dry) {
   const sample = chosen[0]
   const list = forms({ question: sample, chains: chains, extra: extraFor(sample.chains), model: model })
   console.log(JSON.stringify(list[0].body, null, 2))
-  const characters = chosen.reduce((total, question) => total + forms({ question: question, chains: chains, extra: extraFor(question.chains), model: model }).reduce((sum, form) => sum + form.body.state.length + form.body.questions.q.instructions.length, 0), 0)
+  const characters = chosen.reduce((total, question) => total + forms({ question: question, chains: chains, extra: extraFor(question.chains), model: model }).reduce((sum, form) => sum + form.body.state.length + Object.values(form.body.questions).reduce((length, asked) => length + asked.instructions.length, 0), 0), 0)
   console.log(`${chosen.length} questions, about ${Math.round(characters / 4 / 1000)} thousand tokens in all`)
   process.exit(0)
 }
@@ -56,10 +57,10 @@ if (key === undefined || key === '') {
   process.exit(1)
 }
 
-async function ask(body: object): Promise<RawAnswer | undefined> {
+async function ask(body: object): Promise<Record<string, RawAnswer>> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch('https://openrouter.ai/api/alpha/decisions', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    if (response.ok) return ((await response.json()) as { answers?: Record<string, RawAnswer> }).answers?.q
+    if (response.ok) return ((await response.json()) as { answers?: Record<string, RawAnswer> }).answers ?? {}
     if ((response.status === 429 || response.status >= 500) && attempt < 5) {
       await wait(5000 * attempt)
       continue
@@ -68,7 +69,8 @@ async function ask(body: object): Promise<RawAnswer | undefined> {
   }
 }
 
-const answers: Record<string, Stored> = { ...previous.answers }
+// Answers to questions that are no longer asked are dropped.
+const answers: Record<string, Stored> = Object.fromEntries(Object.entries(previous.answers).filter(([id]) => questions.some((question) => question.id === id)))
 const failed: string[] = []
 /** Written after every answer, so a run that stops keeps what it has. */
 const save = (): void => {
@@ -80,11 +82,11 @@ async function worker(): Promise<void> {
   while (next < chosen.length) {
     const question = chosen[next++]
     const extra = extraFor(question.chains)
-    const readings: { name: string; value: number[] }[] = []
+    const readings: { name: string; value: number[]; said: number[] }[] = []
     for (const form of forms({ question: question, chains: chains, extra: extra, model: model })) {
-      const answer = await ask(form.body)
-      const value = answer === undefined ? undefined : form.read(answer)
-      if (value !== undefined) readings.push({ name: form.name, value: value })
+      const answers = await ask(form.body)
+      const value = form.read(answers)
+      if (value !== undefined) readings.push({ name: form.name, value: value, said: saidTo({ body: form.body, answers: answers }) })
     }
     if (readings.length === 0) {
       failed.push(question.id)

@@ -1,5 +1,5 @@
 import type { Question } from '../model/ask.ts'
-import type { ChainId } from '../model/chain.ts'
+import { chainIds, type ChainId } from '../model/chain.ts'
 import type { Calm, EventId, LinkEnd, Regime } from '../model/futures.ts'
 import { withSiYear } from '../model/futures.ts'
 import type { RootCause } from '../model/types.ts'
@@ -65,6 +65,27 @@ export const eventText: Record<EventId, { name: string; chains: ChainId[]; years
   },
 }
 
+/** What reaching danger level 1, 2, 3, 4 and 5 means, said of one catastrophe. */
+export const reaching = [
+  'is on the scale of the COVID-19 pandemic or larger',
+  'kills or lastingly ruins the lives of at least 1% of humanity',
+  'kills or lastingly ruins the lives of at least 10% of humanity',
+  'kills or lastingly ruins the lives of more than half of humanity',
+  'ends humanity or leaves it with no recovery within a century',
+]
+/**
+ * How bad it gets is asked once for all causes, with every quote of every chain, and each level is then split
+ * between the causes by a second question: where the chain of events starts. Asked cause by cause, each answer
+ * claimed the whole risk for itself: seven causes at 8% to 42% of doom each, 81% to 86% together.
+ * Each level is a question that names the chance, because a bare statement was read as how bad such a
+ * catastrophe would be (see `src/model/ask.ts`).
+ */
+const thresholds = reaching.map((reach) => ({
+  yes: `Between 2026 and 2100, will there actually be a catastrophe, whatever its cause, that ${reach}? Answer with the chance that there is one, not with how bad it would be.`,
+  no: `Will the years 2026 to 2100 actually pass without any catastrophe that ${reach}, whatever its cause? Answer with the chance that they do, not with how bad such a catastrophe would be.`,
+}))
+const causeOptions = (Object.keys(causeText) as RootCause[]).map((cause) => ({ id: cause, text: `It starts with ${causeText[cause].phrase}.` }))
+
 export const siYears = [2030, 2040, 2100]
 const calmLine: Record<Calm, string> = {
   calm: 'Between 2026 and 2100 no catastrophe hits more than 1% of humanity.',
@@ -112,7 +133,8 @@ export const linkList: { from: Exclude<LinkEnd, 'si'>; to: LinkEnd; label: strin
 export const questionId = {
   si: (year: number): string => `si_${year}`,
   event: (event: EventId, regime: Regime, year: number): string => `${event}_${year}_${regime}`,
-  level: (cause: RootCause, regime: Regime): string => `level_${cause}_${regime}`,
+  levels: (regime: Regime): string => `levels_${regime}`,
+  cause: (level: number, regime: Regime): string => `cause_${level}_${regime}`,
   standard: (regime: Regime, calm: Calm): string => `standard_${calm}_${regime}`,
   link: (from: LinkEnd, to: LinkEnd, side: 'yes' | 'no'): string => `link_${from}_${to}_${side}`,
 }
@@ -122,15 +144,16 @@ export const questions: Question[] = [
   ...(Object.keys(eventText) as EventId[]).flatMap((event) =>
     regimes.flatMap((regime) => eventText[event].years.map((year): Question => ({ id: questionId.event(event, regime, year), kind: 'noul', chains: eventText[event].chains, assume: [regimeLine[regime]], ask: eventText[event].happens(year), askNot: eventText[event].not(year) }))),
   ),
-  ...(Object.keys(causeText) as RootCause[]).flatMap((cause) =>
-    regimes.map(
-      (regime): Question => ({
-        id: questionId.level(cause, regime),
-        kind: 'score',
-        chains: causeText[cause].chains,
-        assume: [regimeLine[regime]],
-        ask: `How bad is the worst catastrophe between 2026 and 2100 that starts with ${causeText[cause].phrase}? Count a catastrophe here only if this is where the chain of events started.`,
-        criteria: dangerCriteria,
+  ...regimes.map((regime): Question => ({ id: questionId.levels(regime), kind: 'levels', chains: [...chainIds], assume: [regimeLine[regime]], ask: 'The worst catastrophe between 2026 and 2100, whatever its cause: is each danger level reached?', criteria: dangerCriteria, thresholds: thresholds })),
+  ...regimes.flatMap((regime) =>
+    reaching.map(
+      (reach, index): Question => ({
+        id: questionId.cause(index + 1, regime),
+        kind: 'choice',
+        chains: [...chainIds],
+        assume: [regimeLine[regime], `Between 2026 and 2100 there is a catastrophe that ${reach}.`],
+        ask: 'Where does the chain of events start that leads to the worst catastrophe between 2026 and 2100?',
+        options: causeOptions,
       }),
     ),
   ),

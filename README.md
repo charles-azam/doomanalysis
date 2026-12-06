@@ -23,6 +23,8 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    `src/model/ask.ts` builds each request (every quote of the chains the question names, the computed figures,
    what to take as given) in three forms.
 3. **Answers** (`src/data/answers/jev.json`): what Jev answered, per question and per form. Written by `npm run judge`.
+   `src/model/assemble.ts` arranges them for the simulation; it splits the danger levels, asked for all causes at
+   once, between the causes.
 4. **Futures** (`src/model/futures.ts`, `src/data/model.json`): the simulation of 100,000 futures to 2100 built from
    the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.
 5. **Pages** (`src/pages/`): home (a future is dealt, then the charts), `/world/` (the globe), one page per chain,

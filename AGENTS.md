@@ -88,13 +88,20 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
   with none of these figures comes last, unranked. A `need` is a demand over a supply and nothing else: a ratio
   that is not one (an efficiency, a share of a whole) must stay below 1 or it takes the first rank.
 - **Questions** (`src/data/questions.ts`): superintelligence by 2030, 2040, 2100; a billion humanoid robots, energy
-  abundance, a stop of leading-edge chip production; the danger level reached by each cause; how people live in
-  2100; and the links between domains, each as "the chance of B if A happens before 2050" and "if A never
-  happens". Every question is asked with and without superintelligence ("exists from 2035"), in three forms
-  (plain, facts reversed, statement or scale turned around), because Jev answers the same request the same way
-  every time. The published answer is the average; the gap between forms is shown. A request carries every quote
-  of the chains its question names, each sentence once (Jev reads 262,144 tokens; the largest request is about
-  23,000, the whole run about 2.2 million).
+  abundance, a stop of leading-edge chip production; how bad the century gets; how people live in 2100; and the
+  links between domains, each as "the chance of B if A happens before 2050" and "if A never happens". Every
+  question is asked with and without superintelligence ("exists from 2035"), in three forms (plain, facts reversed,
+  statement, scale or options turned around), because Jev answers the same request the same way every time. The
+  published answer is the average; the gap between forms is shown. A request carries every quote of the chains
+  its question names, each sentence once (Jev reads 262,144 tokens; a request with all nine chains is about 66,000).
+- **Danger levels** are asked for all causes at once, with all nine chains: one yes/no question per level, "will
+  there actually be a catastrophe, whatever its cause, that…", in one request per form. Then, for each level, a
+  pick among the seven causes: where the chain of events starts. Each cause gets that share of the level's yearly
+  chance (`splitLevels` in `src/model/assemble.ts`), so the causes together reach each level as often as Jev said.
+  Two designs failed on 6 December 2026 and their answers are kept in `research/v0.4/`: a six-level scale per cause
+  (Jev graded how bad a catastrophe would be: 97% for war killing more than half of humanity) and yes/no levels
+  per cause (each cause claimed the whole risk: 81% to 86% doom over the seven). A chance that rises from one
+  level to the next is averaged with the level below.
 - **Futures** (`src/model/futures.ts`): 100,000 futures, year by year to 2100. Each thing has a yearly chance; a
   link multiplies the yearly chance of its target from the year after its trigger; the yearly chances are then
   scaled until every one of Jev's answers comes back out of the simulation, so a link moves what happens together,
@@ -130,9 +137,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 
 ## Open threads
 
-- **The OpenRouter key.** On 6 December 2026 the key in Charles's shell profile answered 401 (expired). Until Jev
-  has answered, the rebuild stays on the branch `rebuild` and `main` keeps v0.3. With a working key:
-  `npm run judge`, `npm run simulate`, the checks, then merge.
+- **The OpenRouter key** in Charles's shell profile is a new one since 6 December 2026 (free tier, $50 limit,
+  expires 5 January 2027). A full `npm run judge` costs about $0.15.
 - **What the ranking misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it:
   oil (31.8% of primary energy, many producers) ranks 15th of 17 in energy, and gallium leads materials. Wikipedia
   gives no uniform figure for how much rests on a box. Charles has not ruled on this.

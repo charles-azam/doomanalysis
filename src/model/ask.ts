@@ -5,30 +5,49 @@ import { formatMeasure, formatPercent } from './world.ts'
  * How a question is put to a decision model, and how its answers are read back.
  * The model receives the quoted facts of the chains the question names, the figures computed from them (it is
  * weak at arithmetic, so the code does the arithmetic), any assumption, and one narrow question: a yes/no
- * statement ("noul") or one ordered scale ("score"). Each question is asked in several forms, because these
- * models answer the same request the same way every time: the spread between forms is the honest error bar.
+ * statement ("noul"), one ordered scale ("score"), one pick among options ("choice"), or one yes/no statement
+ * per danger level ("levels"). Each question is asked in several forms, because these models answer the same
+ * request the same way every time: the spread between forms is the honest error bar.
+ *
+ * A danger level is not asked as a scale. Asked "how bad is the worst catastrophe that starts with war", Jev
+ * graded how bad such a catastrophe would be (a nuclear war: more than half of humanity) and gave no weight to
+ * it not happening. Asked whether each level is reached, it answers with a chance.
  */
 
 export type Question = {
   id: string
-  kind: 'noul' | 'score'
+  kind: 'noul' | 'score' | 'choice' | 'levels'
   /** The chains whose facts are sent. */
   chains: ChainId[]
   /** Lines the model must take as given. */
   assume: string[]
-  /** The statement to judge, or the question the scale answers. */
+  /** The statement to judge, the question the scale answers, or what the levels measure. */
   ask: string
   /** For a yes/no statement: the opposite statement. A yes to it is a no. */
   askNot?: string
   /** For a scale: its levels, from the first index up. */
   criteria?: string[]
+  /** For a pick: the options, in the order the answer is stored. */
+  options?: { id: string; text: string }[]
+  /** For danger levels: that level 1, 2, 3, 4 and 5 is reached, each with its opposite. */
+  thresholds?: { yes: string; no: string }[]
 }
 
-export type RequestBody = { model: string; state: string; questions: { q: { type: 'noul' | 'score'; instructions: string; criteria?: string[] } } }
+type Asked = { type: 'noul' | 'score' | 'choice'; instructions: string; criteria?: string[] | Record<string, string> }
+export type RequestBody = { model: string; state: string; questions: Record<string, Asked> }
 export type RawAnswer = { type: string; noul?: number; score?: number; probabilities?: Record<string, number> }
-export type Form = { name: 'plain' | 'facts reversed' | 'opposite' | 'scale reversed'; body: RequestBody; read: (answer: RawAnswer) => number[] | undefined }
-/** One question's stored answer: a chance of yes (one number) or a chance per level, with each form's reading. */
-export type Stored = { id: string; value: number[]; forms: { name: string; value: number[] }[]; spread: number; facts: number }
+export type Form = { name: 'plain' | 'facts reversed' | 'opposite' | 'scale reversed' | 'options reversed'; body: RequestBody; read: (answers: Record<string, RawAnswer>) => number[] | undefined }
+/**
+ * One question's stored answer: a chance of yes (one number), a chance per level or per option, with each form's reading.
+ * For danger levels a form also keeps what Jev said to each of its five statements, before they are put in order.
+ */
+export type Stored = { id: string; value: number[]; forms: { name: string; value: number[]; said?: number[] }[]; spread: number; facts: number }
+
+/** What a model said to each yes/no statement of a request, in the order they were asked; empty if it is not that. */
+export const saidTo = ({ body, answers }: { body: RequestBody; answers: Record<string, RawAnswer> }): number[] => {
+  const said = Object.keys(body.questions).map((key) => (answers[key]?.type === 'noul' ? answers[key].noul : undefined))
+  return said.length > 1 && said.every((value) => value !== undefined) ? (said as number[]) : []
+}
 
 const definitions = [
   'Superintelligence: AI that outperforms the best humans at virtually every cognitive task.',
@@ -98,12 +117,68 @@ const levels = ({ answer, count }: { answer: RawAnswer; count: number }): number
   return Array.from({ length: count }, (_, index) => (index === low ? 1 - part : index === low + 1 ? part : 0))
 }
 
+/**
+ * Six danger levels from the chances that level 1, 2, 3, 4 and 5 is reached. Reaching a level means reaching every
+ * level below it, so the chances must not rise from one level to the next; where they do, the levels involved
+ * share their average (pool adjacent violators). Level 0 is what is left.
+ */
+export function levelsFromThresholds({ reached }: { reached: number[] }): number[] {
+  const blocks: { sum: number; count: number }[] = []
+  for (const chance of reached.map((value) => Math.min(1, Math.max(0, value)))) {
+    blocks.push({ sum: chance, count: 1 })
+    while (blocks.length > 1 && blocks[blocks.length - 2].sum / blocks[blocks.length - 2].count < blocks[blocks.length - 1].sum / blocks[blocks.length - 1].count) {
+      const last = blocks.pop() as { sum: number; count: number }
+      blocks[blocks.length - 1] = { sum: blocks[blocks.length - 1].sum + last.sum, count: blocks[blocks.length - 1].count + last.count }
+    }
+  }
+  const falling = blocks.flatMap((block) => Array.from({ length: block.count }, () => block.sum / block.count))
+  return [1, ...falling].map((chance, level) => chance - (falling[level] ?? 0))
+}
+
+const thresholdKey = (level: number): string => `level_${level}`
+
 /** The forms a question is asked in. Each form reads its answer back onto the same scale. */
 export function forms({ question, chains, extra, model }: { question: Question; chains: Chain[]; extra: string[]; model: string }): Form[] {
   const state = (reversed: boolean): string => stateText({ question: question, chains: chains, extra: extra, reversed: reversed })
+  const chance = (answer: RawAnswer | undefined): number | undefined => (answer?.type === 'noul' ? answer.noul : undefined)
+  if (question.kind === 'levels') {
+    const thresholds = question.thresholds ?? []
+    const body = (statements: string[], reversed: boolean): RequestBody => ({ model: model, state: state(reversed), questions: Object.fromEntries(statements.map((statement, index) => [thresholdKey(index + 1), { type: 'noul', instructions: statement }])) })
+    const read =
+      (opposite: boolean) =>
+      (answers: Record<string, RawAnswer>): number[] | undefined => {
+        const reached = thresholds.map((_, index) => chance(answers[thresholdKey(index + 1)]))
+        if (reached.some((value) => value === undefined)) return undefined
+        return levelsFromThresholds({ reached: (reached as number[]).map((value) => (opposite ? 1 - value : value)) })
+      }
+    return [
+      { name: 'plain', body: body(thresholds.map((threshold) => threshold.yes), false), read: read(false) },
+      { name: 'facts reversed', body: body(thresholds.map((threshold) => threshold.yes), true), read: read(false) },
+      { name: 'opposite', body: body(thresholds.map((threshold) => threshold.no), false), read: read(true) },
+    ]
+  }
+  if (question.kind === 'choice') {
+    const options = question.options ?? []
+    const body = (list: { id: string; text: string }[], reversed: boolean): RequestBody => ({ model: model, state: state(reversed), questions: { q: { type: 'choice', instructions: question.ask, criteria: Object.fromEntries(list.map((option) => [option.id, option.text])) } } })
+    const read = (answers: Record<string, RawAnswer>): number[] | undefined => {
+      const answer = answers.q
+      if (answer?.type !== 'choice' || answer.probabilities === undefined) return undefined
+      const shares = options.map((option) => answer.probabilities?.[option.id] ?? 0)
+      const total = shares.reduce((a, b) => a + b, 0)
+      return total > 0 ? shares.map((share) => share / total) : undefined
+    }
+    return [
+      { name: 'plain', body: body(options, false), read: read },
+      { name: 'facts reversed', body: body(options, true), read: read },
+      { name: 'options reversed', body: body([...options].reverse(), false), read: read },
+    ]
+  }
   if (question.kind === 'noul') {
-    const yes = (answer: RawAnswer): number[] | undefined => (answer.type === 'noul' && answer.noul !== undefined ? [answer.noul] : undefined)
-    const no = (answer: RawAnswer): number[] | undefined => (answer.type === 'noul' && answer.noul !== undefined ? [1 - answer.noul] : undefined)
+    const yes = (answers: Record<string, RawAnswer>): number[] | undefined => {
+      const value = chance(answers.q)
+      return value === undefined ? undefined : [value]
+    }
+    const no = (answers: Record<string, RawAnswer>): number[] | undefined => yes(answers)?.map((value) => 1 - value)
     const body = (instructions: string, reversed: boolean): RequestBody => ({ model: model, state: state(reversed), questions: { q: { type: 'noul', instructions: instructions } } })
     return [
       { name: 'plain', body: body(question.ask, false), read: yes },
@@ -112,8 +187,8 @@ export function forms({ question, chains, extra, model }: { question: Question; 
     ]
   }
   const criteria = question.criteria ?? []
-  const up = (answer: RawAnswer): number[] | undefined => levels({ answer: answer, count: criteria.length })
-  const down = (answer: RawAnswer): number[] | undefined => levels({ answer: answer, count: criteria.length })?.reverse()
+  const up = (answers: Record<string, RawAnswer>): number[] | undefined => (answers.q === undefined ? undefined : levels({ answer: answers.q, count: criteria.length }))
+  const down = (answers: Record<string, RawAnswer>): number[] | undefined => up(answers)?.reverse()
   const body = (list: string[], reversed: boolean): RequestBody => ({ model: model, state: state(reversed), questions: { q: { type: 'score', instructions: question.ask, criteria: list } } })
   return [
     { name: 'plain', body: body(criteria, false), read: up },
@@ -123,9 +198,16 @@ export function forms({ question, chains, extra, model }: { question: Question; 
 }
 
 /** The average of the forms, and the widest gap between two forms on any one number. */
-export function combine({ question, readings, facts }: { question: Question; readings: { name: string; value: number[] }[]; facts: number }): Stored {
+export function combine({ question, readings, facts }: { question: Question; readings: { name: string; value: number[]; said?: number[] }[]; facts: number }): Stored {
   const width = readings[0]?.value.length ?? 0
   const value = Array.from({ length: width }, (_, index) => readings.reduce((total, reading) => total + reading.value[index], 0) / readings.length)
   const spread = Math.max(0, ...Array.from({ length: width }, (_, index) => Math.max(...readings.map((reading) => reading.value[index])) - Math.min(...readings.map((reading) => reading.value[index]))))
-  return { id: question.id, value: value.map((share) => Number(share.toFixed(5))), forms: readings.map((reading) => ({ name: reading.name, value: reading.value.map((share) => Number(share.toFixed(5))) })), spread: Number(spread.toFixed(5)), facts: facts }
+  const round = (shares: number[]): number[] => shares.map((share) => Number(share.toFixed(5)))
+  return {
+    id: question.id,
+    value: round(value),
+    forms: readings.map((reading) => ({ name: reading.name, value: round(reading.value), ...(reading.said === undefined || reading.said.length === 0 ? {} : { said: round(reading.said) }) })),
+    spread: Number(spread.toFixed(5)),
+    facts: facts,
+  }
 }

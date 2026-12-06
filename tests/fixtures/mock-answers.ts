@@ -5,7 +5,13 @@ import { questions } from '../../src/data/questions.ts'
  * Made-up answers for every question, for tests and for looking at the pages before the decision model has run.
  * They are plausible in shape only. Nothing published may come from this file.
  */
-const levelShares = (two: number, three: number, four: number, five: number): number[] => [0.25, 0.75 - two - three - four - five, two, three, four, five]
+/** Where the worst catastrophe starts, in the order of the causes: climate, resources, war, civil, disease, ai, natural. */
+const causeShares = (level: number, withSi: boolean): number[] => {
+  const ai = withSi ? 0.04 + 0.06 * level : 0.01
+  const rest = [0.26, 0.14, 0.24, 0.14, 0.16, 0, 0.06]
+  const total = rest.reduce((a, b) => a + b, 0)
+  return rest.map((share, index) => (index === 5 ? ai : (share * (1 - ai)) / total))
+}
 
 function value({ id }: { id: string }): number[] {
   const withSi = id.endsWith('_with')
@@ -16,12 +22,8 @@ function value({ id }: { id: string }): number[] {
   if (id.startsWith('robots_2100')) return [withSi ? 0.75 : 0.08]
   if (id.startsWith('energy_')) return [withSi ? 0.45 : 0.1]
   if (id.startsWith('chips_')) return [0.18]
-  if (id.startsWith('level_war')) return withSi ? levelShares(0.2, 0.09, 0.03, 0.008) : levelShares(0.24, 0.11, 0.03, 0.006)
-  if (id.startsWith('level_ai')) return withSi ? levelShares(0.08, 0.05, 0.03, 0.03) : levelShares(0.01, 0.002, 0, 0)
-  if (id.startsWith('level_climate')) return withSi ? levelShares(0.22, 0.07, 0.01, 0.001) : levelShares(0.3, 0.12, 0.02, 0.002)
-  if (id.startsWith('level_disease')) return withSi ? levelShares(0.15, 0.04, 0.008, 0.002) : levelShares(0.2, 0.06, 0.01, 0.002)
-  if (id.startsWith('level_natural')) return levelShares(0.02, 0.005, 0.001, 0.0005)
-  if (id.startsWith('level_')) return withSi ? levelShares(0.1, 0.03, 0.005, 0.001) : levelShares(0.16, 0.06, 0.01, 0.001)
+  if (id.startsWith('levels_')) return withSi ? [0.2, 0.33, 0.3, 0.12, 0.02, 0.03] : [0.18, 0.3, 0.33, 0.14, 0.03, 0.02]
+  if (id.startsWith('cause_')) return causeShares(Number(id.split('_')[1]), withSi)
   if (id.startsWith('standard_calm')) return withSi ? [0.02, 0.06, 0.17, 0.55, 0.2] : [0.03, 0.17, 0.42, 0.37, 0.01]
   if (id.startsWith('standard_level2')) return withSi ? [0.05, 0.15, 0.3, 0.4, 0.1] : [0.1, 0.35, 0.35, 0.2, 0]
   if (id.startsWith('standard_level3')) return withSi ? [0.3, 0.35, 0.22, 0.11, 0.02] : [0.45, 0.35, 0.15, 0.05, 0]
