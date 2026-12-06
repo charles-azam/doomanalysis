@@ -72,6 +72,10 @@ test('from mock Wikipedia text and mock answers to a dressed future', () => {
   assert.ok(sections.rows[0].quote.startsWith('As of 2018, 87% of women'), 'the caption under the heading is skipped')
   assert.ok(sectionArticle.includes(sections.rows[0].quote), 'a section quote is word for word')
   assert.equal(firstSentences({ text: 'One short sentence. Two short sentences. Three.', length: 25 }), 'One short sentence. Two short sentences.')
+  // A decimal point is not the end of a sentence: nothing between the start and the cut is ever dropped.
+  const mali = 'It is prevalent in Mali. The WHO gives a prevalence of 85.2% for women aged 15–49 in 2006. In a 2007 report, 92% had been cut.'
+  assert.equal(firstSentences({ text: mali, length: 30 }), 'It is prevalent in Mali. The WHO gives a prevalence of 85.2% for women aged 15–49 in 2006.')
+  assert.equal(firstSentences({ text: 'No end here', length: 3 }), 'No end here')
 
   // Quoting: both header lines for a list, no header for a section.
   const lines = countryLines({ iso3: 'NOR', name: 'Norway', rows: [...read.rows, ...sections.rows], specs: [growth, cutting], tables: [], chains: [], conflicts: [] })

@@ -147,7 +147,9 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
    no figure of their own. Their reports, with what each was unsure about, are in `research/v0.4/reports/`.
 2. **Check** (`npm run chain -- src/data/chains/*.json`): every quote is found word for word at its pinned
    revision, every formula is evaluated, the graph is connected. `npm run facts` reads the latest revisions and
-   lists the quotes that changed.
+   lists the quotes that changed. `npm run requests` checks what Jev is sent: every quoted line of every request,
+   chains and country rows alike, found character for character at its pinned revision, and the lines from outside
+   Wikipedia listed apart. Run it before judging.
 3. **Judge** (`npm run judge`): sends every question to Jev (`typesafe/jev-1.14`) through OpenRouter's Decisions
    API with the facts of the chains it names. Needs `OPENROUTER_API_KEY`. `--dry` prints one request; `--model`
    and `--out` put the same questions to another decision model, as a benchmark only. `--set places` asks the

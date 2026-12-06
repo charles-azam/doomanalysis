@@ -201,7 +201,14 @@ export function chainTableSpecs({ chains, iso3Of }: { chains: Chain[]; iso3Of: (
         boxes: [box],
         anchor: fact.quote,
         title: node.name,
-        line: totalFact === undefined ? (total === 100 ? `Share of the world, as the table gives it · ${fact.unit}` : `Share of the world total · ${fact.unit}`) : `Share of ${totalFact.label.charAt(0).toLowerCase()}${totalFact.label.slice(1)}${fact.year === null ? '' : `, ${fact.year}`}`,
+        line:
+          totalFact !== undefined
+            ? `Share of ${totalFact.label.charAt(0).toLowerCase()}${totalFact.label.slice(1)}${fact.year === null ? '' : `, ${fact.year}`}`
+            : node.holderLabel !== undefined
+              ? `Share of ${node.holderLabel}`
+              : total === 100
+                ? `Share of the world, as the table gives it · ${fact.unit}`
+                : `Share of the world total · ${fact.unit}`,
         source: fact.source,
         header: fact.header,
         form: 'table',

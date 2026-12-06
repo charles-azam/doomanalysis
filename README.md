@@ -56,6 +56,7 @@ npm run judge -- --set places               # ask Jev about places: where catast
 npm run simulate                           # build the futures from the answers
 npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
 npm run tables                             # read the whole tables behind the boxes, for the world page
+npm run requests                           # check that every line quoted to Jev is in its pinned Wikipedia revision
 ```
 
 ## Updating

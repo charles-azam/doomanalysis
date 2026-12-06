@@ -44,15 +44,16 @@ export function signedNumber({ cell }: { cell: string }): number | null {
   return match === null ? null : Number(match[0].replace(/,/g, '').replace('−', '-'))
 }
 
-/** A paragraph cut at a sentence end once it passes `length` characters: still word for word, only shorter. */
+/**
+ * A paragraph cut where a sentence ends (a full stop, question or exclamation mark, then a space) once it passes
+ * `length` characters. The result is always the paragraph's own opening, character for character: "85.2%" has no
+ * space after its point, so it is never cut there.
+ */
 export function firstSentences({ text, length }: { text: string; length: number }): string {
-  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text]
-  let kept = ''
-  for (const sentence of sentences) {
-    if (kept.length >= length) break
-    kept += sentence
-  }
-  return (kept === '' ? text : kept).trim()
+  const end = /[.!?]["”’)]?\s/g
+  end.lastIndex = Math.min(length, text.length)
+  const found = end.exec(text)
+  return found === null ? text.trim() : text.slice(0, found.index + found[0].length).trim()
 }
 
 /** Each section whose heading is a country, and its first paragraph (a caption under the heading is skipped). */
