@@ -16,13 +16,18 @@ import { formatMeasure, formatPercent } from './world.ts'
 
 export type Question = {
   id: string
-  kind: 'noul' | 'score' | 'choice' | 'levels' | 'grid'
+  kind: 'noul' | 'score' | 'choice' | 'levels' | 'grid' | 'horizons' | 'series'
   /** The chains whose facts are sent. */
   chains: ChainId[]
   /** Lines the model must take as given. */
   assume: string[]
-  /** The statement to judge, the question the scale answers, or what the levels measure. */
+  /**
+   * The statement to judge, the question the scale answers, or what the levels measure. For a grid, what is added to
+   * every case; empty when `note` says it once for all.
+   */
   ask: string
+  /** For a grid: a line said once, after what is taken as given, instead of in every case. */
+  note?: string
   /** For a yes/no statement: the opposite statement. A yes to it is a no. */
   askNot?: string
   /** For a scale: its levels, from the first index up. */
@@ -31,6 +36,13 @@ export type Question = {
   options?: { id: string; text: string }[]
   /** For danger levels: that level 1, 2, 3, 4 and 5 is reached, each with its opposite. */
   thresholds?: { yes: string; no: string }[]
+  /** For horizons: that the thing has happened by each date, earliest first, each with its opposite. The answer is the chance by each date. */
+  horizons?: { yes: string; no: string }[]
+  /**
+   * For a series: several things asked in one request, each with its statements by each date, earliest first (or a
+   * single date). The answer is each thing's chances by each date, one thing after the other.
+   */
+  series?: { id: string; horizons: { yes: string; no: string }[] }[]
   /** For a grid: the same pick among `options`, asked once per case, all in one request. The answer is each case's shares, case after case. */
   cases?: { id: string; text: string }[]
   /** Quoted lines sent besides the chains' facts (a country's rows, a list of conflicts). */
@@ -101,6 +113,7 @@ export function stateText({ question, chains, extra, reversed }: { question: Que
     'Definitions:',
     ...definitions.map((line) => `- ${line}`),
     ...(question.assume.length === 0 ? [] : ['', 'Take as given:', ...question.assume.map((line) => `- ${line}`)]),
+    ...(question.note === undefined ? [] : ['', question.note]),
   ].join('\n')
 }
 
@@ -140,6 +153,23 @@ export function levelsFromThresholds({ reached }: { reached: number[] }): number
 }
 
 const thresholdKey = (level: number): string => `level_${level}`
+const horizonKey = (index: number): string => `by_${index + 1}`
+
+/**
+ * Chances that something has happened by each of several dates, earliest first. A later date can only add to an
+ * earlier one, so where the chances fall they share their average (pool adjacent violators).
+ */
+export function risingChances({ chances }: { chances: number[] }): number[] {
+  const blocks: { sum: number; count: number }[] = []
+  for (const chance of chances.map((value) => Math.min(1, Math.max(0, value)))) {
+    blocks.push({ sum: chance, count: 1 })
+    while (blocks.length > 1 && blocks[blocks.length - 2].sum / blocks[blocks.length - 2].count > blocks[blocks.length - 1].sum / blocks[blocks.length - 1].count) {
+      const last = blocks.pop() as { sum: number; count: number }
+      blocks[blocks.length - 1] = { sum: blocks[blocks.length - 1].sum + last.sum, count: blocks[blocks.length - 1].count + last.count }
+    }
+  }
+  return blocks.flatMap((block) => Array.from({ length: block.count }, () => block.sum / block.count))
+}
 
 /** The forms a question is asked in. Each form reads its answer back onto the same scale. */
 export function forms({ question, chains, extra, model }: { question: Question; chains: Chain[]; extra: string[]; model: string }): Form[] {
@@ -161,13 +191,50 @@ export function forms({ question, chains, extra, model }: { question: Question; 
       { name: 'opposite', body: body(thresholds.map((threshold) => threshold.no), false), read: read(true) },
     ]
   }
+  if (question.kind === 'horizons') {
+    const horizons = question.horizons ?? []
+    const body = (statements: string[], reversed: boolean): RequestBody => ({ model: model, state: state(reversed), questions: Object.fromEntries(statements.map((statement, index) => [horizonKey(index), { type: 'noul', instructions: statement }])) })
+    const read =
+      (opposite: boolean) =>
+      (answers: Record<string, RawAnswer>): number[] | undefined => {
+        const said = horizons.map((_, index) => chance(answers[horizonKey(index)]))
+        if (said.some((value) => value === undefined)) return undefined
+        return risingChances({ chances: (said as number[]).map((value) => (opposite ? 1 - value : value)) })
+      }
+    return [
+      { name: 'plain', body: body(horizons.map((horizon) => horizon.yes), false), read: read(false) },
+      { name: 'facts reversed', body: body(horizons.map((horizon) => horizon.yes), true), read: read(false) },
+      { name: 'opposite', body: body(horizons.map((horizon) => horizon.no), false), read: read(true) },
+    ]
+  }
+  if (question.kind === 'series') {
+    const series = question.series ?? []
+    const key = (thing: number, index: number): string => `s${thing + 1}_by_${index + 1}`
+    const body = (side: 'yes' | 'no', reversed: boolean): RequestBody => ({
+      model: model,
+      state: state(reversed),
+      questions: Object.fromEntries(series.flatMap((thing, at) => thing.horizons.map((horizon, index) => [key(at, index), { type: 'noul', instructions: horizon[side] }]))),
+    })
+    const read =
+      (opposite: boolean) =>
+      (answers: Record<string, RawAnswer>): number[] | undefined => {
+        const things = series.map((thing, at) => thing.horizons.map((_, index) => chance(answers[key(at, index)])))
+        if (things.some((said) => said.some((value) => value === undefined))) return undefined
+        return things.flatMap((said) => risingChances({ chances: (said as number[]).map((value) => (opposite ? 1 - value : value)) }))
+      }
+    return [
+      { name: 'plain', body: body('yes', false), read: read(false) },
+      { name: 'facts reversed', body: body('yes', true), read: read(false) },
+      { name: 'opposite', body: body('no', false), read: read(true) },
+    ]
+  }
   if (question.kind === 'grid') {
     const options = question.options ?? []
     const cases = question.cases ?? []
     const body = (list: { id: string; text: string }[], reversed: boolean): RequestBody => ({
       model: model,
       state: state(reversed),
-      questions: Object.fromEntries(cases.map((entry) => [entry.id, { type: 'choice', instructions: `${entry.text} ${question.ask}`, criteria: Object.fromEntries(list.map((option) => [option.id, option.text])) }])),
+      questions: Object.fromEntries(cases.map((entry) => [entry.id, { type: 'choice', instructions: question.ask === '' ? entry.text : `${entry.text} ${question.ask}`, criteria: Object.fromEntries(list.map((option) => [option.id, option.text])) }])),
     })
     const read = (answers: Record<string, RawAnswer>): number[] | undefined => {
       const rows = cases.map((entry) => {

@@ -35,8 +35,15 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    catastrophe starts, and how a woman of the low or middle class lives in each country today and in 2100, asked
    of Jev with every table row that names the country (`npm run judge -- --set places`). Each dealt future draws
    its places from these answers.
-7. **Pages** (`src/pages/`): home (P(doom), a future is dealt, then the charts), `/world/` (every holder of every box,
-   by category, with a globe), `/domains/`, one page per chain, `/method/`.
+7. **Deep futures** (`src/data/deep/`, `src/model/catalogue.ts`, `src/model/deep.ts`, `src/model/chronicle.ts`):
+   the technologies, diseases, wars, breakdowns of states, tipping points and supply cuts of Wikipedia's lists
+   (`npm run catalogue`, into `src/data/deep/catalogue.json`), Jev's chances for each and the cross effects between
+   them (`npm run judge -- --set deep`, into `src/data/answers/deep.json`), and 500 futures in which they
+   happen year by year, with Jev's judgement of how far each war and catastrophe reaches (`npm run futures`, into
+   `src/data/answers/reach.json`, `src/data/deep/model.json` and `public/deep/`).
+8. **Pages** (`src/pages/`): home (P(doom), a deep future is dealt, then the charts), `/events/` (everything that can
+   happen), `/world/` (the countries), `/domains/`, one page per chain, `/holders/` (every holder of every box, by
+   category, with a globe), `/method/`.
 
 ## Commands (from the repository root)
 
@@ -47,7 +54,7 @@ npm run build
 npx wrangler deploy --dry-run              # check the deploy without deploying
 
 npm run wiki -- search "copper production by country"
-npm run wiki -- read "Copper"              # the article as plain text, tables kept, under research/v0.4/wikipedia/
+npm run wiki -- read "Copper"              # the article as plain text, tables kept, cached under research/v0.4/wikipedia/
 npm run chain -- src/data/chains/*.json    # every quote at its revision, every formula, the ranking
 npm run facts                              # which quotes has Wikipedia changed since?
 npm run judge -- --dry                     # print one request to the decision model
@@ -57,6 +64,9 @@ npm run simulate                           # build the futures from the answers
 npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
 npm run tables                             # read the whole tables behind the boxes, for the world page
 npm run requests                           # check that every line quoted to Jev is in its pinned Wikipedia revision
+npm run catalogue                          # read the lists of the deep futures at their pinned revisions (--fresh: the latest)
+npm run judge -- --set deep --workers 8    # ask Jev about every thing of the catalogue, in stages
+npm run futures                            # scale the deep model, deal 500 futures, ask Jev how far each event reaches
 ```
 
 ## Updating
@@ -64,7 +74,10 @@ npm run requests                           # check that every line quoted to Jev
 1. `npm run facts`. For each quote Wikipedia changed, read the article again and correct the quote in its chain file;
    `npm run chain` must accept the file.
 2. `npm run judge`, then `npm run simulate`, then `npm run tables`.
-3. Run the checks, look at the pages locally, merge into `main`.
+3. For the deep futures: `npm run catalogue -- --fresh` (or change a pin in `src/data/deep/sources.ts`), then
+   `npm run judge -- --set deep`, then `npm run futures`. Jev's answers about reach are kept by request, so only
+   what changed is asked again.
+4. Run the checks, look at the pages locally, merge into `main`.
 
 To research a chain again, run `judge/workflows/chains-research.js` with Claude Code's Workflow tool
 (`args: { root: "<absolute path of this checkout>" }`); the prompts are `research/v0.4/chain-research.md` and

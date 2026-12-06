@@ -11,11 +11,11 @@ import { placeOf } from '../data/places.ts'
 import { plan } from '../data/plan.ts'
 import { causeText, eventText, linkList, questionId, questions, regimes } from '../data/questions.ts'
 import { causeLevels, missingAnswers } from '../model/assemble.ts'
-import { largestMeasure, weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
+import { factFigure, formulaParts, largestMeasure, nodeFigures, weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
 import type { LinkEnd } from '../model/futures.ts'
 import { layout } from '../model/schema.ts'
 import type { DangerLevel, RootCause } from '../model/types.ts'
-import { formatMeasure, formatPercent, rankFigure, revisionUrl } from '../model/world.ts'
+import { boxFigure, formatMeasure, formatPercent, revisionUrl } from '../model/world.ts'
 
 export function getStaticPaths() {
   return chains.map((chain) => ({ params: { domain: chain.id }, props: { chain: chain } }))
@@ -40,17 +40,20 @@ const unranked = ranked.filter((entry) => !entry.ranked).length
 /** Everything a box of the schema shows, worked out here so that the template only prints. */
 const boxes = schema.boxes.map((box) => {
   const rank = rankOf.get(box.id) ?? 0
-  const figures = figuresOf.get(box.id)
+  const node = nodeOf.get(box.id)
+  const figures = figuresOf.get(box.id) ?? (node === undefined ? undefined : nodeFigures({ chain: chain, node: node }))
   const marked = rank >= 1 && rank <= 3 && rankedOf.get(box.id) === true
   const top = box.id === chain.top
   const exposure = figures === undefined ? 0 : largestMeasure({ figures: figures, kind: 'exposure' })
+  const shown = figures === undefined ? { figure: '', what: 'Wikipedia gives no figure' } : boxFigure({ kind: chain.kind, figures: figures, holderLabel: node?.holderLabel, nameOf: (holder) => holder.who ?? placeName(holder.place) })
   return {
     id: box.id,
     name: nodeOf.get(box.id)?.name ?? box.id,
     rank: rank,
     marked: marked,
     top: top,
-    figure: figures === undefined ? '' : rankFigure({ kind: chain.kind, figures: figures, nameOf: (holder) => holder.who ?? placeName(holder.place) }),
+    figure: shown.figure,
+    what: shown.what,
     share: chain.kind === 'cause' && exposure > 0 ? exposure : (figures?.topShare ?? null),
     style: `left: ${box.x}px; top: ${box.y}px; width: ${schema.box.width}px; height: ${schema.box.height}px; border-color: ${marked || top ? meta.color : 'var(--line)'}; border-width: ${marked ? 2 : 1}px;${top ? ` background: ${meta.color}; color: #fff` : ''}`,
   }
@@ -94,12 +97,17 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     <div class="card flex min-w-0 flex-col gap-1 p-5">
       <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>{meta.schema}</h2>
       <p class="text-xs muted">
-        {chain.kind === 'enabler' ? 'Each box needs the boxes to its right · The figure is need over supply when it exceeds 1, otherwise the largest holder and its share of the world · The three weakest are numbered' : 'Each box comes from the boxes to its right · The figure is the largest share of humanity hit, otherwise how often it happens, otherwise who holds it · The three largest are numbered'}
+        {chain.kind === 'enabler' ? 'Each box needs the boxes its arrows come from · Under each figure, what it counts · Need over supply when it exceeds 1, otherwise the largest holder · The three weakest are numbered' : 'Each harm comes from the boxes its arrows come from · Under each figure, what it counts · The largest share of humanity hit, otherwise how often it happens · The three largest are numbered'}
       </p>
       <div class="mt-4 overflow-x-auto pb-2">
         <div class="relative" style={`width: ${schema.width}px; height: ${schema.height}px`}>
           <svg class="absolute inset-0" width={schema.width} height={schema.height} aria-hidden="true">
-            {schema.edges.map((edge) => <path d={edge.path} fill="none" stroke="var(--line)" stroke-width="1.2" />)}
+            <defs>
+              <marker id="into" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L8 4 L0 8 z" fill="#b9b9b9" />
+              </marker>
+            </defs>
+            {schema.edges.map((edge) => <path d={edge.path} fill="none" stroke="var(--line)" stroke-width="1.2" marker-start="url(#into)" />)}
           </svg>
           {
             boxes.map((box) => (
@@ -108,7 +116,10 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
                   <span class="line-clamp-2">{box.name}</span>
                   {box.marked && <span class="tabular flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] text-white" style={`background: ${meta.color}`}>{box.rank}</span>}
                 </span>
-                <span class="truncate text-[11px] leading-tight" style={box.top ? '' : 'color: var(--ink-2)'}>{box.figure}</span>
+                <span class="flex flex-col gap-0.5" title={box.what}>
+                  {box.figure !== '' && <span class="tabular truncate text-[11px] font-semibold leading-tight">{box.figure}</span>}
+                  <span class="line-clamp-2 text-[10.5px] leading-tight" style={box.top ? 'opacity: 0.85' : 'color: var(--ink-muted)'}>{box.what}</span>
+                </span>
                 {box.share !== null && <span class="absolute bottom-0 left-0 h-[3px]" style={`width: ${box.share * 100}%; background: ${box.top ? '#fff' : meta.color}`} />}
               </a>
             ))
@@ -147,12 +158,26 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
                     ))}
                   </td>
                   <td class="min-w-56 text-xs">
-                    {figures.measures.map(({ measure, value }) => (
+                    {figures.measures.map(({ measure, value }) => {
+                      // A figure quoted as it is (a share written as 25%) needs no formula: it links to its quote.
+                      const direct = chain.facts.find((fact) => fact.id === /^\s*([a-z_][a-z0-9_]*)\s*(?:\/\s*100)?\s*$/.exec(measure.formula)?.[1])
+                      const shown = formatMeasure({ kind: measure.kind, value: value })
+                      return (
                       <span class="block leading-5">
-                        {measure.label}: <span class="tabular font-semibold">{formatMeasure({ kind: measure.kind, value: value })}</span>
-                        <span class="block muted" title="The formula, on the numbered facts">= {measure.formula}</span>
+                        {measure.label}: {direct !== undefined ? <a class="tabular font-semibold underline decoration-dotted" href={`#fact-${direct.id}`} title={direct.label}>{shown}</a> : <span class="tabular font-semibold">{shown}</span>}
+                        {direct === undefined && <span class="block muted">
+                          ={' '}
+                          {formulaParts({ formula: measure.formula }).map((part) => {
+                            if (part.kind === 'text') return part.text
+                            const fact = chain.facts.find((entry) => entry.id === part.name)
+                            if (fact !== undefined) return <a class="underline decoration-dotted hover:text-[var(--ink)]" href={`#fact-${fact.id}`} title={fact.label}>{factFigure({ written: fact.written, unit: fact.unit })}</a>
+                            const given = chain.scenario.find((entry) => entry.id === part.name)
+                            return <span title={given?.label}>{given === undefined ? part.name : `${given.value.toLocaleString('en-US')} ${given.value === 1 ? given.unit.replace(/s$/, '') : given.unit}`}</span>
+                          })}
+                        </span>}
                       </span>
-                    ))}
+                      )
+                    })}
                   </td>
                   <td class="min-w-40 text-xs muted">{node.missing.map((line) => <span class="block leading-5">{line}</span>)}</td>
                 </tr>

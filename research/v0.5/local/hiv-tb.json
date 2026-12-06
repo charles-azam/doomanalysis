@@ -1,0 +1,239 @@
+{
+  "family": "hiv-tb: HIV/AIDS, tuberculosis and other big infectious killers",
+  "tables": [
+    {
+      "spec": {
+        "id": "hiv-prevalence",
+        "source": {
+          "article": "HIV adult prevalence rate",
+          "revision": 1389370720,
+          "date": "2026-12-03"
+        },
+        "header": "Country/Region | Adult prevalenceof HIV/AIDS | Number of peoplewith HIV/AIDS | Annual deathsfrom HIV/AIDS | Year of estimate",
+        "value": 1,
+        "label": "Adult HIV prevalence",
+        "unit": "% of ages 15 to 49"
+      },
+      "rows": 196,
+      "covered": 152,
+      "figure": "Share of adults aged 15 to 49 living with HIV, latest estimate (mostly 2024 or 2025, some older, year in the row). The quoted row also carries the number of people with HIV and the deaths a year (e.g. South Africa 14.40%, 9,400,000 people, 80,000 deaths, 2025). Wikipedia's title for 'List of countries by HIV/AIDS adult prevalence rate' is 'HIV adult prevalence rate'. A second read of the same table with value 3 gives deaths a year (tested: SWZ 3001, ZAF 80000, same 196 rows, 152 countries).",
+      "trend": "none in this table; the Africa 2011 and 2001 tables below give a comparison point for Africa only (e.g. South Africa AIDS deaths 270,000 in 2011 against 80,000 now; Zimbabwe 150,000 in 2001, 58,000 in 2011, 28,000 now), but those are in other articles",
+      "sample": [
+        "SWZ value=28.3 | Eswatini | 28.30% | 240,000 | 3,001 | 2024",
+        "ZAF value=14.4 | South Africa | 14.40% | 9,400,000 | 80,000 | 2025",
+        "MOZ value=12.65 | Mozambique | 12.65% | 2,485,000 | 59,100 | 2024"
+      ]
+    },
+    {
+      "spec": {
+        "id": "hivtb-2011",
+        "source": {
+          "article": "HIV/AIDS in Africa",
+          "revision": 1384507931,
+          "date": "2026-11-08"
+        },
+        "header": "Country | ConcurrentHIV/Tuberculosisinfections, 2011(cases per 100,000 population) | ConcurrentHIV/Tuberculosisinfections, 2011(cases) | ConcurrentHIV/Tuberculosisinfections, 2000(cases per 100,000population) | ConcurrentHIV/Tuberculosis infections, 2000(cases)",
+        "value": 1,
+        "label": "HIV and tuberculosis together, 2011",
+        "unit": "cases per 100,000 people"
+      },
+      "rows": 55,
+      "covered": 50,
+      "figure": "People infected with both HIV and tuberculosis in 2011, per 100,000 population, African countries only (the row also gives the number of cases and the 2000 figures). Old (2011) and Africa only; it is the only per-country tuberculosis figure found on English Wikipedia.",
+      "trend": "hivtb-2000: the same rows read at value 3, the 2000 rate per 100,000 (tested: DZA 0.3, EGY 0.1, same 55 rows and 50 countries); 2011 against 2000 is the change",
+      "sample": [
+        "DZA value=1 | Algeria | 1 | 360 | 0.3 | 100",
+        "LBY value=3.4 | Libya | 3.4 | 220 | not available | not available",
+        "SDN value=8.2 | Sudan | 8.2 | 2,800 | 9.3 | 3,200"
+      ]
+    },
+    {
+      "spec": {
+        "id": "hivtb-2000",
+        "source": {
+          "article": "HIV/AIDS in Africa",
+          "revision": 1384507931,
+          "date": "2026-11-08"
+        },
+        "header": "Country | ConcurrentHIV/Tuberculosisinfections, 2011(cases per 100,000 population) | ConcurrentHIV/Tuberculosisinfections, 2011(cases) | ConcurrentHIV/Tuberculosisinfections, 2000(cases per 100,000population) | ConcurrentHIV/Tuberculosis infections, 2000(cases)",
+        "value": 3,
+        "label": "HIV and tuberculosis together, 2000",
+        "unit": "cases per 100,000 people"
+      },
+      "rows": 55,
+      "covered": 50,
+      "figure": "The same rows as hivtb-2011, read at the 2000 rate of people infected with both HIV and tuberculosis per 100,000 population (African countries). It is the earlier point of the trend, 2000 to 2011.",
+      "trend": "this is the trend column for hivtb-2011",
+      "sample": [
+        "DZA value=0.3 | Algeria | 1 | 360 | 0.3 | 100",
+        "EGY value=0.1 | Egypt | <0.1 | 43 | <0.1 | 56",
+        "MOZ and others read the same way; Libya reads '-' because the cell says not available"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "hiv-deaths-fall-tenfold",
+      "tone": "good",
+      "title": "HIV deaths fall tenfold in {country}",
+      "yes": "The yearly number of deaths from HIV/AIDS in {country} falls to a tenth or less of the figure in the latest estimate the table gives, in at least one year between 2026 and the end of {year}.",
+      "no": "The yearly number of deaths from HIV/AIDS in {country} never falls to a tenth or less of the figure in the latest estimate the table gives, in any year between 2026 and the end of {year}.",
+      "applies": "hiv-prevalence rows with adult prevalence of 1% or more and deaths a year of at least 1,000",
+      "tables": [
+        "hiv-prevalence"
+      ]
+    },
+    {
+      "id": "hiv-resurgence",
+      "tone": "bad",
+      "title": "HIV deaths rise again in {country}",
+      "yes": "The yearly number of deaths from HIV/AIDS in {country} is, in at least one year between 2026 and the end of {year}, at least a quarter higher than the figure in the latest estimate the table gives.",
+      "no": "The yearly number of deaths from HIV/AIDS in {country} is never, in any year between 2026 and the end of {year}, at least a quarter higher than the figure in the latest estimate the table gives.",
+      "applies": "hiv-prevalence rows with adult prevalence of 0.5% or more",
+      "tables": [
+        "hiv-prevalence",
+        "hivtb-2011",
+        "hivtb-2000"
+      ]
+    },
+    {
+      "id": "tb-resurgence",
+      "tone": "bad",
+      "title": "Tuberculosis surges in {country}",
+      "yes": "The number of new tuberculosis cases a year per 100,000 people in {country} is, in at least one year between 2026 and the end of {year}, at least a quarter higher than in 2023.",
+      "no": "The number of new tuberculosis cases a year per 100,000 people in {country} is never, in any year between 2026 and the end of {year}, at least a quarter higher than in 2023.",
+      "applies": "all",
+      "tables": [
+        "hiv-prevalence",
+        "hivtb-2011",
+        "hivtb-2000"
+      ]
+    },
+    {
+      "id": "tb-halved",
+      "tone": "good",
+      "title": "Tuberculosis cases halve in {country}",
+      "yes": "The number of new tuberculosis cases a year per 100,000 people in {country} falls to half of its 2023 rate or lower, in at least one year between 2026 and the end of {year}.",
+      "no": "The number of new tuberculosis cases a year per 100,000 people in {country} never falls to half of its 2023 rate or lower, in any year between 2026 and the end of {year}.",
+      "applies": "hiv-prevalence rows with adult prevalence of 0.5% or more, and every country in the hivtb-2011 rows",
+      "tables": [
+        "hiv-prevalence",
+        "hivtb-2011",
+        "hivtb-2000"
+      ]
+    },
+    {
+      "id": "cholera-epidemic",
+      "tone": "bad",
+      "title": "Cholera epidemic in {country}",
+      "yes": "{country} has a cholera outbreak with at least 10,000 suspected cases, beginning in one year between 2026 and the end of {year}.",
+      "no": "{country} has no cholera outbreak with at least 10,000 suspected cases, beginning in any year between 2026 and the end of {year}.",
+      "applies": "all",
+      "tables": [
+        "hiv-prevalence"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Health in {country}",
+    "keywords": "\\b(HIV|AIDS|antiretroviral|tuberculosis|TB|malaria|cholera|measles|vaccin\\w*|immuni[sz]ation|epidemic|outbreak|neglected tropical)",
+    "checked": [
+      "India: Health in India rev 1386802565 (2026-11-20), 191 lines; 8 paragraphs match: drug-resistant TB, 'highest TB burden country in the world', HIV third highest, malaria and dengue.",
+      "Nigeria: Health in Nigeria rev 1388452967 (2026-11-28), 136 lines; 24 paragraphs match, plus a table of causes of death with change since 2009 (HIV/AIDS -25.7, Tuberculosis -15.2, Malaria -35.8), a momentum figure inside the article; has HIV/AIDS section.",
+      "Brazil: Health in Brazil rev 1376658785 (2026-09-25), 63 lines; 5 paragraphs match plus a table with new HIV cases (25.954 against 83.333 in 2017, +221%) and malaria death rate down 94%.",
+      "South Africa: Health in South Africa rev 1340165337 (2026-02-24), 32 lines; 12 paragraphs match (7.8 million with HIV in 2025, PEPFAR cuts, HIV deaths at 50,000+).",
+      "France: Health in France rev 1309242362 (2025-09-02), 17 lines; 5 paragraphs match but all history (BCG, vaccination policy, Third Republic TB); nothing on current HIV or TB. Rich countries are thin on this topic.",
+      "Wikipedia has no article for some countries ('Health in Chad' exists at 9 kB, 'Health in Niger' 28 kB); article quality varies from 17 to 191 lines. Titles with 'the' are handled by code. The Economy of France article is not relevant to this family."
+    ]
+  },
+  "links": [
+    {
+      "from": "hiv-resurgence",
+      "to": "tb-resurgence",
+      "scope": "same country",
+      "why": "Tuberculosis is the leading killer of people with HIV and the case rate rose five to tenfold in countries without treatment after HIV arrived (HIV/AIDS in Africa); more untreated HIV means more active TB."
+    },
+    {
+      "from": "tb-resurgence",
+      "to": "hiv-resurgence",
+      "scope": "same country",
+      "why": "Active TB speeds HIV disease and, untreated, kills most people with both within months."
+    },
+    {
+      "from": "hiv-deaths-fall-tenfold",
+      "to": "tb-halved",
+      "scope": "same country",
+      "why": "Antiretroviral treatment keeps people with HIV from falling ill with TB, so TB cases fall as HIV deaths fall."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "hiv-resurgence",
+      "scope": "same country",
+      "why": "A collapse of clinics and medicine supply stops antiretroviral treatment (PEPFAR cuts are named for South Africa in Health in South Africa)."
+    },
+    {
+      "from": "war",
+      "to": "cholera-epidemic",
+      "scope": "same country",
+      "why": "Conflict destroys water and sanitation (Yemen 2016-2022, Sudan 2024-present outbreaks have their own Wikipedia articles)."
+    },
+    {
+      "from": "war",
+      "to": "tb-resurgence",
+      "scope": "neighbours",
+      "why": "Refugees and broken health systems spread TB across borders."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "cholera-epidemic",
+      "scope": "same country",
+      "why": "Floods and drought worsen unsafe water and sanitation, the named risk factors of cholera."
+    },
+    {
+      "from": "technology",
+      "to": "hiv-deaths-fall-tenfold",
+      "scope": "world",
+      "why": "A cure, vaccine or long-acting drug for HIV would drive deaths down everywhere at once."
+    },
+    {
+      "from": "technology",
+      "to": "tb-halved",
+      "scope": "world",
+      "why": "A new TB vaccine or shorter regimen would lower cases in every high-burden country."
+    },
+    {
+      "from": "pandemic",
+      "to": "tb-resurgence",
+      "scope": "world",
+      "why": "A new pandemic diverts health systems from TB and HIV programmes, as COVID-19 did."
+    },
+    {
+      "from": "tb-resurgence",
+      "to": "pandemic",
+      "scope": "world",
+      "why": "Drug-resistant TB (India reported a totally drug-resistant form in 2011) is a slow pandemic threat of its own."
+    },
+    {
+      "from": "cholera-epidemic",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A large epidemic strains a weak state and its budget."
+    },
+    {
+      "from": "debt-crisis",
+      "to": "hiv-resurgence",
+      "scope": "same country",
+      "why": "Austerity cuts treatment and clinic budgets; link to the other family's debt-crisis event."
+    }
+  ],
+  "missing": [
+    "No per-country table of tuberculosis incidence, prevalence or deaths on English Wikipedia: 'List of countries by tuberculosis incidence' and 'Tuberculosis by country' do not exist; the Tuberculosis article gives world totals and a few sentences for India, Indonesia, China, the Philippines and Lesotho only (e.g. China 67 to 40 per 100,000 from 2010 to 2023, Lesotho 664 per 100,000 in 2023, 1,184 in 2010). The only per-country TB row is HIV plus TB in Africa, 2011 and 2000.",
+    "No per-country table of malaria cases or deaths ('Malaria', 'Eradication of malaria' have none; 'Eradication of malaria' lists malaria-free countries in prose).",
+    "No per-country table of measles cases or vaccination coverage (the Measles article has WHO regions only: Worldwide 260,465 cases in 2023).",
+    "No per-country table of cholera cases or deaths; there are separate articles on outbreaks (Yemen 2016-2022, Sudan 2024-present, Zambia 2023-2024, South Africa 2023-2024, Haiti 2010s) and a world line (7,074 deaths in 2025).",
+    "No per-country table of neglected tropical diseases.",
+    "No trend column for HIV in the current table; deaths 2001 and 2011 exist for Africa only in HIV/AIDS in Africa (two header variants, so two reads would be needed), and 'Epidemiology of HIV/AIDS' has a sparse 2001 to 2014 prevalence table with many NA.",
+    "Zambia, DR Congo, Congo, Syria, Oman, Palestine and Slovenia are not covered by the HIV table (Zambia is only in an older Africa table).",
+    "Antiretroviral coverage, new infections and the share of people on treatment by country: none found."
+  ]
+}

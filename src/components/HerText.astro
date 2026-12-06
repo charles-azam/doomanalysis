@@ -1,0 +1,7 @@
+---
+/** A text in which every "her" and "she" opens why the site judges a country by her life (`WhyHer.astro`). */
+const { text } = Astro.props as { text: string }
+const parts = text.split(/\b([Hh]er|[Ss]he)\b/)
+---
+
+{parts.map((part, index) => (index % 2 === 1 ? <button type="button" popovertarget="why-her" class="why">{part}</button> : part))}

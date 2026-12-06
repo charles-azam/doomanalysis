@@ -3,21 +3,37 @@ import Base from '../layouts/Base.astro'
 import MockBanner from '../components/MockBanner.astro'
 import StackBar from '../components/StackBar.astro'
 import TimeChart from '../components/TimeChart.astro'
+import WhyButton from '../components/WhyButton.astro'
+import WhyPanel from '../components/WhyPanel.astro'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { DeepFilm } from '../components/DeepFilm.tsx'
 import { FutureFilm } from '../components/FutureFilm.tsx'
 import { chainMeta, levelExample, levelText, outcomeOrder, outcomeText } from '../data/chain-meta.ts'
 import { chains } from '../data/chains.ts'
 import { dressing } from '../data/dressing.ts'
 import { filmKinds } from '../data/film.ts'
-import { judge, modelFile, stored } from '../data/model.ts'
+import { isMock, judge, modelFile, stored } from '../data/model.ts'
+import { askedCountries } from '../data/place-questions.ts'
 import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/palette.ts'
 import { placeOf } from '../data/places.ts'
 import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
+import { homeWhys } from '../data/why.ts'
 import { weakestFirst } from '../model/chain.ts'
 import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
 import type { DangerLevel, RootCause } from '../model/types.ts'
 import { rankFigure } from '../model/world.ts'
 
 const { model, summary } = modelFile
+// The deep futures, once `npm run futures` has dealt them; a mock preview plays the skeleton's futures.
+const deepFile = join(process.cwd(), 'public', 'deep', 'catalogue.json')
+const deepTotal = !isMock && existsSync(deepFile) ? (JSON.parse(readFileSync(deepFile, 'utf8')) as { futures: number }).futures : 0
+const deepPlaces = Object.fromEntries(
+  askedCountries.flatMap((country) => {
+    const place = placeOf({ iso3: country.iso3 })
+    return place === undefined ? [] : [[country.iso3, { numeric: place.numeric, name: place.name, point: place.point }]]
+  }),
+)
 const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
 const oneIn = (share: number): string => (share <= 0 ? 'none' : `1 in ${Math.max(1, Math.round(1 / share)).toLocaleString('en-US')}`)
 const facts = chains.reduce((total, chain) => total + chain.facts.length, 0)
@@ -42,10 +58,11 @@ const doomRows =
     ? []
     : [
         { label: 'All futures', note: '', share: summary.outcomes.doom, main: true },
-        { label: 'Superintelligence arrives', note: `· ${percent(summary.si)} of futures`, share: summary.withSi.outcomes.doom, main: false },
-        { label: 'It does not', note: `· ${percent(1 - summary.si)} of futures`, share: summary.withoutSi.outcomes.doom, main: false },
+        { label: 'Superintelligence arrives', note: `${percent(summary.si)} of futures`, share: summary.withSi.outcomes.doom, main: false },
+        { label: 'It does not', note: `${percent(1 - summary.si)} of futures`, share: summary.withoutSi.outcomes.doom, main: false },
       ]
-const doomCauses = summary === null ? [] : causeIds.map((cause) => ({ label: causeText[cause].name, share: summary.byCause[3][cause], color: causeColors[cause] })).sort((a, b) => b.share - a.share)
+const doomCauses = summary === null ? [] : causeIds.map((cause) => ({ cause: cause, label: causeText[cause].name, share: summary.byCause[3][cause], color: causeColors[cause] })).sort((a, b) => b.share - a.share)
+const whys = summary === null ? [] : homeWhys({ stored: stored, summary: summary })
 const doomScale = Math.max(0.0001, ...doomRows.map((row) => row.share)) * 1.1
 const domainCards = chains.map((chain) => {
   const first = weakestFirst({ chain: chain })[0]
@@ -67,41 +84,18 @@ const domainCards = chains.map((chain) => {
     {
       model !== null && summary !== null ? (
         <>
-          <div class="card grid min-w-0 gap-x-10 gap-y-5 p-5 lg:grid-cols-2">
-            <div class="flex min-w-0 flex-col gap-1">
-              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>P(doom) by 2100</h2>
-              <p class="text-xs muted">Share of futures that end in extinction or with no recovery within a century · Lower is better</p>
-              <div class="mt-3 flex flex-col gap-3">
-                {doomRows.map((row) => (
-                  <div class="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-3">
-                    <div>
-                      <p class="mb-1 text-sm">{row.label} <span class="muted">{row.note}</span></p>
-                      <div class="h-3 w-full rounded" style="background: var(--track)">
-                        <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${outcomeColors.doom}`} />
-                      </div>
-                    </div>
-                    <p class={`serif tabular text-right leading-none ${row.main ? 'text-4xl' : 'text-2xl'}`}>{percent(row.share)}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div class="flex min-w-0 flex-col gap-1">
-              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>Where doom starts</h2>
-              <p class="text-xs muted">Share of all futures that end in doom, by the cause that started the chain of events · Lower is better</p>
-              <div class="mt-3 flex flex-col gap-2">
-                {doomCauses.map((row) => (
-                  <div class="grid grid-cols-[9rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
-                    <span class="truncate">{row.label}</span>
-                    <div class="h-3 w-full rounded" style="background: var(--track)">
-                      <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${row.color}`} />
-                    </div>
-                    <span class="tabular text-right font-semibold">{percent(row.share)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
+          {deepTotal > 0 ? (
+            <DeepFilm
+              client:load
+              total={deepTotal}
+              kinds={filmKinds({ chains: chains })}
+              levels={levelText}
+              outcomes={Object.fromEntries(outcomeOrder.map((key) => [key, { name: outcomeText[key].name, color: outcomeColors[key], ink: outcomeInk[key], text: outcomeText[key].text, share: summary.outcomes[key] }]))}
+              seconds={75}
+              dressing={dressing}
+              places={deepPlaces}
+            />
+          ) : (
           <FutureFilm
             client:load
             model={model}
@@ -113,14 +107,51 @@ const domainCards = chains.map((chain) => {
             seconds={45}
             dressing={dressing}
           />
+          )}
           <p class="text-sm muted">
             One future, drawn from the chances Jev gave. {oneIn(summary.outcomes.doom)} visitors watches doom; {oneIn(summary.outcomes.abundance)} watches abundance.
           </p>
 
+          <div class="card grid min-w-0 gap-x-10 gap-y-5 p-5 lg:grid-cols-2">
+            <div class="flex min-w-0 flex-col gap-1">
+              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>P(doom) by 2100</h2>
+              <p class="text-xs muted">Share of futures that end in extinction or with no recovery within a century · Lower is better</p>
+              <div class="mt-3 flex flex-col gap-3">
+                {doomRows.map((row) => (
+                  <div class="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <div>
+                      <p class="mb-1 text-sm">{row.label} {row.note === '' ? null : <span class="muted">· <WhyButton why="si">{row.note}</WhyButton></span>}</p>
+                      <div class="h-3 w-full rounded" style="background: var(--track)">
+                        <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${outcomeColors.doom}`} />
+                      </div>
+                    </div>
+                    <p class={`serif tabular text-right leading-none ${row.main ? 'text-4xl' : 'text-2xl'}`}><WhyButton why="doom">{percent(row.share)}</WhyButton></p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="flex min-w-0 flex-col gap-1">
+              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>Where doom starts</h2>
+              <p class="text-xs muted">Share of all futures that end in doom, by the cause that started the chain of events · Lower is better</p>
+              <div class="mt-3 flex flex-col gap-2">
+                {doomCauses.map((row) => (
+                  <div class="grid grid-cols-[9rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
+                    <WhyButton why={`cause-${row.cause}-5`} class="truncate text-left">{row.label}</WhyButton>
+                    <div class="h-3 w-full rounded" style="background: var(--track)">
+                      <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${row.color}`} />
+                    </div>
+                    <WhyButton why={`cause-${row.cause}-5`} class="tabular text-right font-semibold">{percent(row.share)}</WhyButton>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+
           <div class="grid gap-4 lg:grid-cols-2">
             <div class="card flex min-w-0 flex-col gap-1 p-5">
               <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>How it ends</h2>
-              <p class="text-xs muted">Share of futures by how people live in 2100 · Blue is better</p>
+              <p class="text-xs muted">Share of futures by how most people live in 2100, against 2025 · Blue is better</p>
               <div class="mt-3 flex flex-col gap-3">
                 {
                   [
@@ -135,10 +166,10 @@ const domainCards = chains.map((chain) => {
                   ))
                 }
               </div>
-              <ul class="mt-3 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                 {
                   outcomeOrder.map((key) => (
-                    <li><span class="square mr-1.5" style={`background: ${outcomeColors[key]}`} /><span class="font-semibold">{outcomeText[key].name} {percent(summary.outcomes[key])}</span> <span class="muted">{outcomeText[key].text}</span></li>
+                    <li><span class="square mr-1.5" style={`background: ${outcomeColors[key]}`} /><WhyButton why={key === 'doom' ? 'doom' : `outcome-${key}`}>{outcomeText[key].name} <span class="tabular font-semibold">{percent(summary.outcomes[key])}</span></WhyButton></li>
                   ))
                 }
               </ul>
@@ -153,7 +184,7 @@ const domainCards = chains.map((chain) => {
                     <div>
                       <p class="mb-1 flex justify-between text-sm">
                         <span>Level {level}{level < 5 ? ' or worse' : ''} <span class="muted">· {levelText[level]} · {levelExample[level]}</span></span>
-                        <span class="tabular font-semibold">{percent(summary.atLeast[level - 1])}</span>
+                        <WhyButton why={`level-${level}`} class="tabular font-semibold">{percent(summary.atLeast[level - 1])}</WhyButton>
                       </p>
                       <StackBar scale={Math.max(summary.atLeast[1], 0.0001)} parts={causeIds.map((cause) => ({ label: causeText[cause].name, share: summary.byCause[level - 2][cause], color: causeColors[cause], ink: causeInk[cause] }))} />
                     </div>
@@ -161,7 +192,7 @@ const domainCards = chains.map((chain) => {
                 }
               </div>
               <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                {causeIds.map((cause) => <li><span class="square mr-1.5" style={`background: ${causeColors[cause]}`} />{causeText[cause].name} <span class="tabular muted">{percent(summary.byCause[0][cause])}</span></li>)}
+                {causeIds.map((cause) => <li><span class="square mr-1.5" style={`background: ${causeColors[cause]}`} /><WhyButton why={`cause-${cause}-2`}>{causeText[cause].name} <span class="tabular muted">{percent(summary.byCause[0][cause])}</span></WhyButton></li>)}
               </ul>
             </div>
           </div>
@@ -189,7 +220,7 @@ const domainCards = chains.map((chain) => {
       <div class="mt-3 overflow-x-auto">
         <table class="data">
           <thead>
-            <tr><th>If</th><th>Then</th><th>Why</th><th class="num">If it happens</th><th class="num">If it does not</th></tr>
+            <tr><th>If</th><th>Then</th><th class="num">If it happens</th><th class="num">If it does not</th></tr>
           </thead>
           <tbody>
             {
@@ -199,10 +230,9 @@ const domainCards = chains.map((chain) => {
                 return (
                   <tr>
                     <td class="font-medium">{endName(link.from)}</td>
-                    <td class="font-medium">{endName(link.to)}</td>
-                    <td class="min-w-56 text-xs">{link.label}</td>
-                    <td class="num">{yes === undefined ? 'Not asked yet' : percent(yes)}</td>
-                    <td class="num">{no === undefined ? '' : percent(no)}</td>
+                    <td class="font-medium" title={link.label}>{endName(link.to)}</td>
+                    <td class="num">{yes === undefined ? 'Not asked yet' : <WhyButton why={`link-${link.from}-${link.to}`}>{percent(yes)}</WhyButton>}</td>
+                    <td class="num">{no === undefined ? '' : <WhyButton why={`link-${link.from}-${link.to}`}>{percent(no)}</WhyButton>}</td>
                   </tr>
                 )
               })
@@ -214,7 +244,7 @@ const domainCards = chains.map((chain) => {
 
     <section id="domains" class="scroll-mt-24 pt-6">
       <h2 class="section-title"><span class="square" style="background: #0b0b0b"></span>Domains</h2>
-      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/domains/">Every domain, ranked</a> · <a class="underline" href="/world/">Who holds what, on the globe</a></p>
+      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/domains/">Every domain, ranked</a> · <a class="underline" href="/holders/">Who holds what, on the globe</a></p>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           domainCards.map((card) => (
@@ -230,4 +260,5 @@ const domainCards = chains.map((chain) => {
       </div>
     </section>
   </div>
+  {whys.map((why) => <WhyPanel why={why} />)}
 </Base>

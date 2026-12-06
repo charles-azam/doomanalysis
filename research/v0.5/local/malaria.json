@@ -1,0 +1,121 @@
+{
+  "family": "malaria",
+  "tables": [],
+  "events": [
+    {
+      "id": "malaria-free-certified",
+      "tone": "good",
+      "title": "{country} certified malaria-free",
+      "yes": "The World Health Organization certifies {country} as malaria-free at some point between 2026 and the end of {year}.",
+      "no": "The World Health Organization never certifies {country} as malaria-free at any point between 2026 and the end of {year}.",
+      "applies": "countries where malaria is still transmitted locally in 2025 and that the WHO or Wikipedia names as working towards elimination (for example the E-2025 initiative countries); not countries already certified or never affected (Wikipedia: 47 certified as of July 2025, 60 on the supplemental list). No table backs this: the rule is read from the 'Eradication of malaria' paragraphs sent with the country.",
+      "tables": []
+    },
+    {
+      "id": "malaria-deaths-tenfold",
+      "tone": "good",
+      "title": "Malaria deaths fall tenfold in {country}",
+      "yes": "Between 2026 and the end of {year}, the number of people who die of malaria each year in {country} falls to less than a tenth of its 2024 level, for at least one year.",
+      "no": "Between 2026 and the end of {year}, the number of people who die of malaria each year in {country} never falls to less than a tenth of its 2024 level.",
+      "applies": "countries where malaria deaths are a leading cause of death or where Wikipedia names malaria as endemic (Nigeria, DR Congo, Uganda, Ethiopia, Mozambique carry over half of cases); not countries where it is already absent. Judged from the country's health article paragraphs.",
+      "tables": []
+    },
+    {
+      "id": "malaria-resurgence",
+      "tone": "bad",
+      "title": "Malaria resurges in {country}",
+      "yes": "Between 2026 and the end of {year}, the number of malaria cases in {country} at least doubles from one year to the next, at least once.",
+      "no": "Between 2026 and the end of {year}, the number of malaria cases in {country} never at least doubles from one year to the next.",
+      "applies": "countries where malaria is endemic in 2025 (the WHO counted 80 endemic countries in 2024); the Malaria article cites sharp increases in Ethiopia, Madagascar and Pakistan since 2015.",
+      "tables": []
+    },
+    {
+      "id": "malaria-returns-free-country",
+      "tone": "bad",
+      "title": "Malaria returns to {country}",
+      "yes": "Between 2026 and the end of {year}, {country}, which has had no locally acquired malaria for three years, records malaria transmitted inside its borders again.",
+      "no": "Between 2026 and the end of {year}, {country}, which has had no locally acquired malaria for three years, never records malaria transmitted inside its borders again.",
+      "applies": "countries certified malaria-free or on the WHO supplemental list (the whole WHO European Region since 2015, the United States, Australia, Argentina, Algeria, China, Egypt and others named in 'Eradication of malaria'); Wikipedia notes Anopheles mosquitoes are still present there and warming opens highlands.",
+      "tables": []
+    }
+  ],
+  "topic": {
+    "article": "Health in {country}",
+    "keywords": "malaria|mosquito|vector-borne|endemic|tropical disease|insecticide|bed ?net|dengue|climate change",
+    "checked": [
+      "Nigeria: Health in Nigeria rev 1388452967 (2026-11-28), a '=== Malaria ===' section of 2 paragraphs plus an 11% prevalence row and a rank row (malaria 1 | 4 | -35.8, change in percent since 1990); 5 more paragraphs match, good fit",
+      "Brazil: Health in Brazil rev 1376658785 (2026-09-25), a table row 'Death rates from malaria ( per 100,000 individuals/year) | 0.43 | 0.03 (2017) | -94%' and a paragraph saying the incidence fell over 56% since 2000 while Brazil has the most cases in the Americas; 3 matches",
+      "India: Health in India rev 1386802565 (2026-11-20), 3 passing mentions of malaria (drug resistance, rural health), no figure; weak",
+      "France: Health in France rev 1309242362 (2025-09-02), 18 lines, no mention of malaria at all; the article exists but is useless for this family. Many countries will have no such article or no malaria text, so Jev must also get the Malaria and Eradication of malaria paragraphs, which name countries (Eradication of malaria rev 1388273790 and Malaria rev 1389791005)"
+    ]
+  },
+  "links": [
+    {
+      "from": "malaria-resurgence",
+      "to": "pandemic",
+      "scope": "same country",
+      "why": "Disrupted health services (as in 2020, when deaths rose sharply) and the cases they miss feed other outbreaks."
+    },
+    {
+      "from": "war",
+      "to": "malaria-resurgence",
+      "scope": "same country",
+      "why": "The Malaria article says conflict disrupts health services and displaces people into areas with no prevention."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "malaria-resurgence",
+      "scope": "neighbours",
+      "why": "Funding and nets stop with the state and refugees carry the parasite across borders."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "malaria-returns-free-country",
+      "scope": "same country",
+      "why": "Warming lets Anopheles live at higher altitudes and in previously malaria-free areas, per Wikipedia."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "malaria-resurgence",
+      "scope": "same country",
+      "why": "Floods raised cases eightfold in Pakistan within two years (Wikipedia)."
+    },
+    {
+      "from": "technology",
+      "to": "malaria-deaths-tenfold",
+      "scope": "world",
+      "why": "Malaria vaccines (RTS,S, R21) and new drugs lower deaths where they are rolled out."
+    },
+    {
+      "from": "malaria-deaths-tenfold",
+      "to": "malaria-free-certified",
+      "scope": "same country",
+      "why": "A country must hold three consecutive years of zero local cases, which follows from near-elimination."
+    },
+    {
+      "from": "malaria-free-certified",
+      "to": "malaria-free-certified",
+      "scope": "neighbours",
+      "why": "Border malaria is the main obstacle to elimination, so a neighbour's elimination helps."
+    },
+    {
+      "from": "malaria-resurgence",
+      "to": "malaria-returns-free-country",
+      "scope": "neighbours",
+      "why": "Cases in a neighbour reseed a free country."
+    },
+    {
+      "from": "malaria-deaths-tenfold",
+      "to": "income",
+      "scope": "same country",
+      "why": "Fewer child deaths and sick days raise growth and cut under-five mortality (a link to ask Jev, no chance given)."
+    }
+  ],
+  "missing": [
+    "No per-country table of malaria deaths, cases or incidence exists on English Wikipedia: no 'List of countries by malaria ...' (searched 'malaria deaths by country', 'malaria-free certified', 'infectious disease death rate by country'; reads of 'List of countries by malaria cases', 'Malaria-free countries', 'Epidemiology of malaria' return no article). The Malaria article has only an infobox and a map caption; Eradication of malaria and Malaria vaccine have no table.",
+    "No list of the countries certified malaria-free with their years: Eradication of malaria names only a handful in running text (Argentina, Algeria 2019; El Salvador, China 2021; Paraguay 2018; Azerbaijan, Tajikistan 2023; Belize 2023; Cabo Verde 2024; Egypt Oct 2024) and totals (47 certified, 60 on the supplemental list as of July 2025). It is prose, not rows.",
+    "No national malaria death figures except inside single 'Health in {country}' tables (Nigeria, Brazil), a hit-or-miss set; none for most countries.",
+    "No time series (momentum) per country; only the global statements (282 million cases and 610,000 deaths in 2024, 80 endemic countries, 95% in Africa).",
+    "The reader was slow during this run: about 170 wiki.ts processes from parallel agents contended for its one lock, so each search or read took 10 to 25 minutes. Additional candidates worth one more read if time allows: 'Malaria in Madagascar' (a stub, so country articles exist for a few), 'Diseases of poverty', 'List of human disease case fatality rates' (not per country)."
+  ]
+}

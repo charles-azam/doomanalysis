@@ -1,0 +1,255 @@
+{
+  "family": "governance",
+  "tables": [
+    {
+      "spec": {
+        "id": "cpi",
+        "source": {
+          "article": "List of countries by Corruption Perceptions Index",
+          "revision": 1340242254,
+          "date": "2026-02-24"
+        },
+        "header": "# | Nation or Territory | 2025 | 2024 | 2023 | 2022 | 2021 | 2020",
+        "after": "=== 2020–2025 ===",
+        "value": 2,
+        "label": "Corruption Perceptions Index 2025",
+        "unit": "score out of 100, 100 is very clean"
+      },
+      "rows": 182,
+      "covered": 157,
+      "figure": "Transparency International Corruption Perceptions Index 2025 score (0 highly corrupt to 100 very clean), one row per country; the quoted row also carries the 2024, 2023, 2022, 2021 and 2020 scores with the yearly change, so the 2020 to 2025 trend is in the row. A second read with value 12 gives the 2020 score.",
+      "trend": "Same row: the 2025, 2024, 2023, 2022, 2021 and 2020 scores, each followed by its yearly change (Denmark: 89, 90, 90, 90, 88, 88). Value 12 of the same header reads the 2020 score for an arithmetic change.",
+      "sample": [
+        "DNK value=89 | 1 | Denmark | 89 | – | 90 | – | 90 | – | 90 | – | 88 | – | 88 | –",
+        "FIN value=88 | 2 | Finland | 88 | – | 88 | – | 87 | – | 87 | -1 | 88 | +2 | 85 | –",
+        "SGP value=85 (2020) | 3 | Singapore | 84 | – | 84 | +2 | 83 | – | 83 | -1 | 85 | -1 | 85 | +1"
+      ]
+    },
+    {
+      "spec": {
+        "id": "press-freedom",
+        "source": {
+          "article": "World Press Freedom Index",
+          "revision": 1381083295,
+          "date": "2026-10-19"
+        },
+        "header": "Country | 2026 | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019",
+        "value": 1,
+        "label": "Press freedom rank 2026 (Reporters Without Borders), of 180, 1 is freest",
+        "unit": "rank"
+      },
+      "rows": 178,
+      "covered": 158,
+      "figure": "Reporters Without Borders World Press Freedom Index, 2026 edition: the value column reads the rank (the cell is written \"(001)92.72\", rank in brackets then score), so value is the rank, 1 freest of 180. The quoted row holds rank and score for 2026 back to 2019, so the eight-year trend is in the quote.",
+      "trend": "Same row: rank and score for each edition 2019 to 2026 (Netherlands: (028)77.93 in 2022, (002)88.92 in 2026).",
+      "sample": [
+        "NOR value=1 | Norway | (001)92.72 | (001)92.31 | (001)91.89 | (001)95.18 | (001)92.65 | (001)93.28 | (001)92.16 | (001)92.18",
+        "NLD value=2 | Netherlands | (002)88.92 | (003)88.64 | (004)87.73 | (006)87.00 | (028)77.93 | (006)90.33 | (005)90.04 | (004)91.37",
+        "EST value=3 | Estonia | (003)88.54 | (002)89.46 | (006)86.44 | (008)85.31 | (004)88.83 | (015)84.75 | (014)87.39 | (011)87.73"
+      ]
+    },
+    {
+      "spec": {
+        "id": "coups",
+        "source": {
+          "article": "List of coups and coup attempts since 2010",
+          "revision": 1389267008,
+          "date": "2026-12-02"
+        },
+        "header": "Event | Date | Type | Country | Coup leaders | Head of state/government | Notes | Refs",
+        "every": true,
+        "places": 3,
+        "name": 0,
+        "label": "Coups and coup attempts since 2010",
+        "unit": "events"
+      },
+      "rows": 107,
+      "covered": 53,
+      "figure": "Each coup, coup attempt or plot since 2010 is one event row (a 'conflict' of the places kind, one per event, country in column 3), read from the continent tables. 107 events in 53 of the 159 countries; the most: Mali 7, Libya 6, Burkina Faso 6, Niger 5, Sudan 5, Guinea-Bissau 4. try-table.ts prints 0 rows for a places spec (it lists only plain rows), so the events and country counts were read with readCountryTable directly (conflicts.length 107). Countries absent from the table have no coup since 2010 per the article.",
+      "trend": "Same table: the dates give recency (events counted since 2010); no second table needed. 'List of coups and coup attempts by country' has a section per country but its first paragraph is the oldest coup (1919 for Afghanistan), so it was left out.",
+      "sample": [
+        "2010 Nigerien coup d'état | 18 February 2010 | Coup | Niger | Chef d'éscadron Salou Djibo | President Mamadou Tandja | President kidnapped and opposition leader elected into power.",
+        "2012 Malian coup d'état | 22 March 2012 | Coup | Mali | Capt. Amadou Sanogo | President Amadou Toumani Touré",
+        "2013 Central African Republic coup d'état | 23–24 March 2013 | Coup | Central African Republic | Michel Djotodia | President François Bozizé"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "military-coup",
+      "tone": "bad",
+      "title": "Military coup in {country}",
+      "yes": "In {country}, the armed forces or a group of officers overthrow or force out the head of state or government by force or the threat of force, at some point between 2026 and the end of {year}.",
+      "no": "In {country}, the armed forces or a group of officers do not overthrow or force out the head of state or government by force or the threat of force at any point between 2026 and the end of {year}.",
+      "applies": "countries with a row in the coups table, or with a cpi score below 50",
+      "tables": [
+        "coups",
+        "cpi"
+      ]
+    },
+    {
+      "id": "corruption-topples-government",
+      "tone": "bad",
+      "title": "Corruption scandal topples the government in {country}",
+      "yes": "In {country}, a head of government or head of state resigns, is removed or loses a confidence vote in a corruption scandal, at some point between 2026 and the end of {year}.",
+      "no": "In {country}, no head of government or head of state resigns, is removed or loses a confidence vote in a corruption scandal at any point between 2026 and the end of {year}.",
+      "applies": "all",
+      "tables": [
+        "cpi"
+      ]
+    },
+    {
+      "id": "press-freedom-collapse",
+      "tone": "bad",
+      "title": "Press freedom collapses in {country}",
+      "yes": "{country}'s score in the Reporters Without Borders World Press Freedom Index falls by at least 15 points, from its 2026 edition score to the edition published in {year} or earlier.",
+      "no": "{country}'s score in the Reporters Without Borders World Press Freedom Index does not fall by at least 15 points, from its 2026 edition score to the edition published in {year} or earlier.",
+      "applies": "press-freedom rows ranked 120 or better (value at most 120)",
+      "tables": [
+        "press-freedom"
+      ]
+    },
+    {
+      "id": "democracy-suspended",
+      "tone": "bad",
+      "title": "Democracy suspended in {country}",
+      "yes": "In {country}, elections or the constitution are suspended, or the sitting government stays in power past its legal term, for at least a year, starting between 2026 and the end of {year}.",
+      "no": "In {country}, elections and the constitution are not suspended, and the sitting government does not stay in power past its legal term, for a year or more starting between 2026 and the end of {year}.",
+      "applies": "freedom rows whose Democracy Index 2024 category reads full democracy, flawed democracy or hybrid regime",
+      "tables": [
+        "freedom",
+        "cpi"
+      ]
+    },
+    {
+      "id": "corruption-falls",
+      "tone": "good",
+      "title": "Corruption falls sharply in {country}",
+      "yes": "{country}'s score in the Transparency International Corruption Perceptions Index rises by at least 10 points, from its 2025 score to the edition published in {year} or earlier.",
+      "no": "{country}'s score in the Transparency International Corruption Perceptions Index does not rise by at least 10 points, from its 2025 score to the edition published in {year} or earlier.",
+      "applies": "cpi rows with a score below 60",
+      "tables": [
+        "cpi"
+      ]
+    },
+    {
+      "id": "full-democracy",
+      "tone": "good",
+      "title": "{country} becomes a full democracy",
+      "yes": "{country} is classed as a full democracy in an edition of the Economist Intelligence Unit Democracy Index published between 2026 and the end of {year}.",
+      "no": "{country} is not classed as a full democracy in any edition of the Economist Intelligence Unit Democracy Index published between 2026 and the end of {year}.",
+      "applies": "freedom rows whose Democracy Index 2024 category reads flawed democracy",
+      "tables": [
+        "freedom",
+        "cpi"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Politics of {country}",
+    "keywords": "coup|junta|corrupt|bribe|scandal|impeach|resign|no.confidence|protest|journalist|press freedom|censor|backslid|authoritarian|democra|state of emergency|martial law|term limit",
+    "checked": [
+      "France: Politics of France rev 1386361838 (2026-11-18), 56 kB, 10 of 291 lines match; Corruption in France exists but is 3.8 kB",
+      "Nigeria: Politics of Nigeria rev 1377473558 (2026-09-29), 41 kB, 41 of 236 lines match (military rule 1966-1979 and 1983-1999, impeachment, corrupt practices); Corruption in Nigeria rev 1381192210, 27 kB, 41 of 91 lines match",
+      "India: Politics of India rev 1388114610 (2026-11-26) exists; Corruption in India rev 1389064802 (2026-12-01), 42 kB, 97 of 170 lines match (bribe surveys, scandals)",
+      "Brazil: Politics of Brazil rev 1383487351 (2026-11-02), 29 kB, 26 of 190 lines match; Corruption in Brazil requested but not read before the queue closed",
+      "Other: Politics of Guatemala, Kazakhstan, Senegal and Zambia were already cached, 10, 7, 7 and 16 matching lines, so the article exists for small and poor states; Corruption in {country} is uneven (France 3.8 kB, Ukraine exists, many small states have none) so Politics of {country} is the safer template"
+    ]
+  },
+  "links": [
+    {
+      "from": "military-coup",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A coup removes the government and often begins factional fighting or a junta that the army cannot hold together."
+    },
+    {
+      "from": "military-coup",
+      "to": "military-coup",
+      "scope": "neighbours",
+      "why": "Coups cluster regionally (Mali, Burkina Faso, Niger, Guinea): one success lowers the cost of the next for officers next door."
+    },
+    {
+      "from": "military-coup",
+      "to": "democracy-suspended",
+      "scope": "same country",
+      "why": "A junta suspends elections and the constitution."
+    },
+    {
+      "from": "corruption-topples-government",
+      "to": "military-coup",
+      "scope": "same country",
+      "why": "A discredited government gives officers a reason to act."
+    },
+    {
+      "from": "corruption-topples-government",
+      "to": "corruption-falls",
+      "scope": "same country",
+      "why": "A fallen government is followed by prosecutions and a reforming successor."
+    },
+    {
+      "from": "democracy-suspended",
+      "to": "press-freedom-collapse",
+      "scope": "same country",
+      "why": "Governments that suspend elections also close or intimidate the press."
+    },
+    {
+      "from": "press-freedom-collapse",
+      "to": "corruption-topples-government",
+      "scope": "same country",
+      "why": "Without a free press fewer scandals reach the public, so fewer governments fall to them."
+    },
+    {
+      "from": "corruption-falls",
+      "to": "full-democracy",
+      "scope": "same country",
+      "why": "Cleaner institutions and independent courts are a step toward full democracy."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "military-coup",
+      "scope": "same country",
+      "why": "A government that has lost control invites officers to seize it."
+    },
+    {
+      "from": "war",
+      "to": "military-coup",
+      "scope": "same country",
+      "why": "A lost or drawn-out war discredits the government and arms the officers."
+    },
+    {
+      "from": "war",
+      "to": "democracy-suspended",
+      "scope": "same country",
+      "why": "States of emergency and martial law postpone elections in wartime."
+    },
+    {
+      "from": "military-coup",
+      "to": "economy:debt-crisis",
+      "scope": "same country",
+      "why": "A coup brings sanctions, loss of aid and lenders pulling back, a path to default."
+    },
+    {
+      "from": "military-coup",
+      "to": "migration",
+      "scope": "neighbours",
+      "why": "Coups and the fighting after them push refugees across borders."
+    },
+    {
+      "from": "technology",
+      "to": "press-freedom-collapse",
+      "scope": "world",
+      "why": "Superintelligence and cheap surveillance make censorship and control of information easier, or fake news harder to refute."
+    }
+  ],
+  "missing": [
+    "No per-country table on English Wikipedia for political stability or the Worldwide Governance Indicators: the article 'Worldwide Governance Indicators' has no table, and 'Political stability' is seven lines with no country figures",
+    "No per-country table of coups by count: 'List of coups and coup attempts by country' is one section per country in chronological bullet lists, and 'List of coups and coup attempts since 2010' lists only events since 2010 (53 countries)",
+    "No per-country list of corruption scandals that toppled governments, nor of impeachments or no-confidence votes",
+    "No table of elections held late or suspended, or of leaders overstaying term limits",
+    "No per-country measure of democratic backsliding over time other than the yearly change columns in List of freedom indices (one year) and the multi-year columns of the CPI and RSF tables; the Democracy Index 2024 is already read as 'freedom'",
+    "The press freedom score is already quoted in the existing freedom table's row (List of freedom indices); World Press Freedom Index was kept for its eight-year history, and the figure it gives try-table is the rank because the cell is written '(001)92.72'",
+    "Political stability and violence measure of the World Bank: not on Wikipedia as a table",
+    "Wikipedia reader was queued behind about thirty other agents during this run; Corruption in Brazil was requested but not read"
+  ]
+}

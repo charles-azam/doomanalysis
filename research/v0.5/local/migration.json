@@ -1,0 +1,268 @@
+{
+  "family": "migration",
+  "tables": [
+    {
+      "spec": {
+        "id": "refugees-hosted",
+        "source": {
+          "article": "List of sovereign states by refugee population",
+          "revision": 1317541185,
+          "date": "2025-10-18"
+        },
+        "header": "Country/territory of asylum | 2024 | Refugees per 1,000 inhabitants in mid-2015 | 2022 | 2019 | mid-2016 | mid-2015 | 2014 | 2013 | 2012",
+        "value": 1,
+        "label": "Refugees hosted",
+        "unit": "people, UNHCR 2024"
+      },
+      "rows": 160,
+      "covered": 145,
+      "figure": "UNHCR-registered refugees hosted in the country in 2024, in people. Not covered: Vietnam, Myanmar, North Korea, Taiwan, Haiti, Laos, Serbia, Singapore, Congo, Palestine and others.",
+      "trend": "Same row carries 2022, 2019, mid-2016, mid-2015, 2014, 2013 and 2012 counts, so change since 2012 or 2019 is readable from the rows Jev is shown (Turkey 267,063 in 2012, 3,568,259 in 2022, 2,940,735 in 2024; Germany 589,737, 2,075,445, 2,749,266).",
+      "sample": [
+        "Turkey | 2,940,735 | 23.72 | 3,568,259 | 3,579,531 | 2,869,421 | 1,838,848 | 1,587,374 | 609,938 | 267,063",
+        "Germany | 2,749,266 | 3.10 | 2,075,445 | 1,146,685 | 669,482 | 250,299 | 216,973 | 187,567 | 589,737",
+        "France | 721,771 | 4.13 | 612,934 | 407,923 | 304,546 | 264,972 | 252,264 | 232,487 | 217,865"
+      ]
+    },
+    {
+      "spec": {
+        "id": "refugees-origin",
+        "source": {
+          "article": "List of sovereign states by refugee population",
+          "revision": 1317541185,
+          "date": "2025-10-18"
+        },
+        "header": "Country/territory of origin | 2024 | % of the country's population who were refugees in 2014 | 2014 | 2013 | 2012 | 2011 | 2010",
+        "value": 1,
+        "label": "Refugees who fled the country",
+        "unit": "people, UNHCR 2024"
+      },
+      "rows": 182,
+      "covered": 154,
+      "figure": "UNHCR-registered refugees from the country living abroad in 2024, in people. Not covered: Taiwan, Serbia, Finland, Palestine, Puerto Rico.",
+      "trend": "Same row carries 2014 to 2010 counts (Syria 19,900 in 2014 per the other column order is in the destination table; here Syria 5,952,174 in 2024 against 728,698 in 2014 in the origin rows), so growth since 2014 is readable.",
+      "sample": [
+        "Syria | 5,952,174 | 17.09 | 3,869,626 | 2,457,241 | 728,698 | 19,900 | 18,428",
+        "Afghanistan | 5,766,586 | 7.59 | 2,596,270 | 2,556,502 | 2,586,152 | 2,664,436 | 3,054,709",
+        "Venezuela | 370,169 | 0.03 | 8,009 | 8,395 | 8,208 | 7,577 | 6,701"
+      ]
+    },
+    {
+      "spec": {
+        "id": "net-migration",
+        "source": {
+          "article": "List of countries by net migration",
+          "revision": 1385295751,
+          "date": "2026-11-12"
+        },
+        "header": "Country or territory | Net migration (2022) | Net migration rate per 1,000 people (2023)",
+        "value": 1,
+        "label": "Net migration",
+        "unit": "people, 2022 (negative: more leave than arrive)"
+      },
+      "rows": 218,
+      "covered": 158,
+      "figure": "Net migration in 2022 in people (arrivals minus departures); the row also carries the 2023 rate per 1,000. Only Palestine is missing. Caution: the rate column has the wrong sign for Syria (45.8) and Ukraine (37.3) while the 2022 count is negative (-734,304; -6,673,581), so the count is the value column.",
+      "trend": "none (one year; the 2022 count against the 2023 rate gives two years only)",
+      "sample": [
+        "Ukraine | -6,673,581 | 37.3",
+        "Syria | -734,304 | 45.8",
+        "Venezuela | -297,713 | 13.6"
+      ]
+    },
+    {
+      "spec": {
+        "id": "immigrant-share",
+        "source": {
+          "article": "List of sovereign states by immigrant and emigrant population",
+          "revision": 1385389796,
+          "date": "2026-11-13"
+        },
+        "header": "Country or territory | Immigrants 2024 | Percentage of total population | Percentage female immigrants",
+        "value": 2,
+        "label": "Foreign-born share of population",
+        "unit": "%, UN 2024"
+      },
+      "rows": 223,
+      "covered": 158,
+      "figure": "Foreign-born people as a share of the population in 2024 (UN migrant stock); the row also has the count and the share of women. Only Moldova is missing. The same article has an emigrants-by-origin table (header 'Country or region of origin | Emigrants | Destinations | Article', value 1, 157 of 159 countries, 2019, tested with try-table) that could be a fifth table.",
+      "trend": "none",
+      "sample": [
+        "France | 12,986,757 | 18.80 | 48.5",
+        "Turkey | 7,083,501 | 8.23 | 50.3",
+        "Andorra | 48,408 | 54.36 | 48.8"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "refugee-exodus",
+      "tone": "bad",
+      "title": "Mass exodus from {country}",
+      "yes": "At least a million people from {country} become refugees abroad, registered with the UN refugee agency, in one year between 2026 and the end of {year}.",
+      "no": "Never, between 2026 and the end of {year}, do at least a million people from {country} become refugees abroad, registered with the UN refugee agency, in one year.",
+      "applies": "all",
+      "tables": [
+        "refugees-origin",
+        "net-migration"
+      ]
+    },
+    {
+      "id": "refugee-host-crisis",
+      "tone": "bad",
+      "title": "Refugee crisis in {country}",
+      "yes": "{country} hosts at least a million more refugees at some point between 2026 and the end of {year} than it hosts in 2025.",
+      "no": "{country} never hosts, at any point between 2026 and the end of {year}, at least a million more refugees than it hosts in 2025.",
+      "applies": "refugees-hosted rows with at least 100,000 refugees hosted in 2024, or refugees-origin rows with at least 100,000 refugees abroad, i.e. countries near a conflict or already hosting many",
+      "tables": [
+        "refugees-hosted",
+        "refugees-origin",
+        "net-migration"
+      ]
+    },
+    {
+      "id": "net-emigration-wave",
+      "tone": "bad",
+      "title": "Population drain from {country}",
+      "yes": "In at least one year between 2026 and the end of {year}, more than 1% of the population of {country} leaves the country on net.",
+      "no": "In no year between 2026 and the end of {year} does more than 1% of the population of {country} leave the country on net.",
+      "applies": "all",
+      "tables": [
+        "net-migration",
+        "emigrants-note",
+        "immigrant-share"
+      ]
+    },
+    {
+      "id": "open-doors-wave",
+      "tone": "good",
+      "title": "{country} takes in a million newcomers in a year",
+      "yes": "{country} receives a net inflow of at least a million migrants in a single year between 2026 and the end of {year}.",
+      "no": "{country} never receives a net inflow of at least a million migrants in a single year between 2026 and the end of {year}.",
+      "applies": "net-migration rows with a net migration above 50,000 people in 2022, or immigrant-share rows above 5% of the population",
+      "tables": [
+        "net-migration",
+        "immigrant-share"
+      ]
+    },
+    {
+      "id": "foreign-born-quarter",
+      "tone": "bad",
+      "title": "One in four residents of {country} is foreign-born",
+      "yes": "By the end of {year}, at least a quarter of the people living in {country} were born abroad.",
+      "no": "By the end of {year}, fewer than a quarter of the people living in {country} were born abroad.",
+      "applies": "immigrant-share rows between 5% and 25% in 2024 (not already past a quarter)",
+      "tables": [
+        "immigrant-share",
+        "net-migration"
+      ]
+    },
+    {
+      "id": "return-of-refugees",
+      "tone": "good",
+      "title": "Refugees from {country} go home",
+      "yes": "The number of UN-registered refugees from {country} living abroad falls below half of its 2024 level before the end of {year}.",
+      "no": "The number of UN-registered refugees from {country} living abroad never falls below half of its 2024 level before the end of {year}.",
+      "applies": "refugees-origin rows with at least 100,000 refugees abroad in 2024",
+      "tables": [
+        "refugees-origin",
+        "refugees-hosted"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Immigration to {country}",
+    "keywords": "refugee|asylum|net migration|emigra|exodus|influx|immigrants|migrant|displaced|diaspora|million (people|immigrants|refugees|migrants)",
+    "checked": [
+      "France: Immigration to France rev 1388349557 (2026-11-27), 207 lines; about 13 lines match the keywords, sections History, Origins of immigrants, Statistics, Asylum; 3 paragraphs match.",
+      "Germany: Immigration to Germany rev 1386761010 (2026-11-20), 199 lines; about 37 lines match, sections 2015 migration crisis, Refugees of the Russo-Ukrainian War, Asylum seekers and refugees; strong fit.",
+      "Turkey: Immigration to Turkey rev 1386218813 (2026-11-17), 123 lines; about 15 lines match, covers the 2010s Syrian refugee crisis; strong fit.",
+      "Venezuela: no article 'Emigration from Venezuela' by that name: the title redirects to Venezuelan diaspora (rev 1387014896, 2026-11-22); so a plain 'Immigration to {country}' template misses the biggest exodus; the template would need a fallback such as 'Demographics of {country}'.",
+      "Nigeria, India, Brazil: reads of 'Immigration to Nigeria', 'Immigration to India', 'Immigration to Brazil' were queued behind the shared Wikipedia lock and had not returned when this report was written; unverified whether the articles exist. Immigration articles exist for many rich or host countries but probably not for most poor countries, so coverage will be uneven and Jev should also get the table rows."
+    ]
+  },
+  "links": [
+    {
+      "from": "war",
+      "to": "refugee-exodus",
+      "scope": "same country",
+      "why": "A war on its territory makes its people flee in large numbers (Syria, Ukraine, Afghanistan)."
+    },
+    {
+      "from": "refugee-exodus",
+      "to": "refugee-host-crisis",
+      "scope": "neighbours",
+      "why": "Refugees register in neighbouring states first (Syrians in Turkey, Venezuelans in Colombia)."
+    },
+    {
+      "from": "refugee-exodus",
+      "to": "refugee-host-crisis",
+      "scope": "world",
+      "why": "A large exodus pushes refugees on to rich states with asylum systems (Germany 2015)."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "refugee-exodus",
+      "scope": "same country",
+      "why": "When the state stops working, people leave with no government to keep them."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "net-emigration-wave",
+      "scope": "same country",
+      "why": "Collapse of order drains population even without refugee registration."
+    },
+    {
+      "from": "refugee-host-crisis",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A host with a weak state can be overloaded by a million newcomers (Lebanon, Jordan)."
+    },
+    {
+      "from": "refugee-host-crisis",
+      "to": "open-doors-wave",
+      "scope": "same country",
+      "why": "A host that takes in newcomers records a large net inflow."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "net-emigration-wave",
+      "scope": "world",
+      "why": "Drought, floods and heat push people out of the worst-hit countries."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "refugee-exodus",
+      "scope": "neighbours",
+      "why": "Crop failure and displacement in one region push flows across borders."
+    },
+    {
+      "from": "technology",
+      "to": "foreign-born-quarter",
+      "scope": "same country",
+      "why": "Ageing rich states open skilled-worker routes (Germany's 2019 Skilled Immigration Act) to fill labour gaps."
+    },
+    {
+      "from": "open-doors-wave",
+      "to": "net-emigration-wave",
+      "scope": "trade partners",
+      "why": "A rich state drawing a million migrants pulls people from the countries they leave."
+    },
+    {
+      "from": "return-of-refugees",
+      "to": "refugee-host-crisis",
+      "scope": "neighbours",
+      "why": "Refugees going home empties the host state's camps and eases the pressure."
+    }
+  ],
+  "missing": [
+    "Remittances: Wikipedia has no per-country table of remittances (search for list articles found none; the Remittance article read was still queued), so no remittances-share-of-GDP table and no remittance-collapse event.",
+    "No per-country table of asylum applications or asylum approvals in a year: only stock of refugees, not flows.",
+    "No year-by-year net migration series per country: one year (2022 count, 2023 rate), so momentum for net migration is missing.",
+    "Net migration table: Wikipedia's 2023 rate column has the wrong sign for Syria and Ukraine (positive while the count is negative).",
+    "Refugee table is UNHCR-registered refugees only; UNRWA Palestinians and people not known to the UNHCR are excluded; Palestine, Taiwan, Serbia, Myanmar, Vietnam, North Korea and Haiti are not covered as hosts.",
+    "Internally displaced people table exists in Internally displaced person (header 'Country / Territory | Conflict Internal Displacement | Conflict IDPs | Disaster Internal Displacement | Disaster IDPs | Total IDPs', value 5, rev 1385882162, 2026-11-15, 129 of 159 countries, 2022) but was left out of the four chosen tables since it is a candidate for the famine/disaster family; it is a good fifth table for 'Refugee crisis' events.",
+    "Diaspora size is available only as a 2019 emigrant stock (157 of 159 countries) with no earlier year, so no trend.",
+    "Per-country migration policy changes (quotas, border closures, deals such as the Kenya or Turkey agreements) appear only in prose, not tables."
+  ]
+}

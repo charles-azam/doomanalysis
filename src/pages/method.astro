@@ -8,14 +8,20 @@ import { outsideFacts } from '../data/outside.ts'
 import { placesJudge } from '../data/dressing.ts'
 import { living, livingOrder, whoIsJudged } from '../data/living.ts'
 import { conflicts, smallestAsked } from '../data/place-questions.ts'
-import { floor } from '../model/dress.ts'
 import { countryTables } from '../data/world/country-tables.ts'
 import { linkList, questions } from '../data/questions.ts'
 import { stateText } from '../model/ask.ts'
 import { withSiYear } from '../model/futures.ts'
+import { thingKinds } from '../data/deep/display.ts'
+import { deepCatalogue, deepModelFile } from '../data/deep/pages.ts'
+import { deepSources } from '../data/deep/sources.ts'
+import { spreadOptions } from '../data/deep/questions.ts'
+import { reachChunk } from '../data/deep/reach.ts'
+import { localFamilies, struggles } from '../data/deep/local.ts'
+import { apartYears, type DeepReproduced } from '../model/deep.ts'
+import HerText from '../components/HerText.astro'
+import { quoted } from '../data/quoted.ts'
 
-const facts = chains.reduce((total, chain) => total + chain.facts.length, 0)
-const articles = new Set(chains.flatMap((chain) => chain.facts.map((fact) => fact.source.article))).size
 const nodes = chains.reduce((total, chain) => total + chain.nodes.length, 0)
 const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
 const answered = questions.filter((question) => stored[question.id] !== undefined)
@@ -28,6 +34,45 @@ const exampleState = example === undefined || !example.chains.every((id) => chai
 const oilShare = chains.find((chain) => chain.id === 'energy')?.facts.find((fact) => fact.id === 'pe_oil')?.written
 const countryArticles = [...new Set(countryTables.filter((spec) => spec.places === undefined).map((spec) => spec.source.article))]
 const regimeName = { with: `with superintelligence from ${withSiYear}`, without: 'without superintelligence', own: '' }
+const deepItems = deepCatalogue?.items ?? []
+const deepCounts = Object.entries(thingKinds).map(([kind, meta]) => ({ name: meta.plural.toLowerCase(), count: deepItems.filter((thing) => thing.kind === kind).length })).filter((entry) => entry.count > 0)
+const deepLists = Object.values(deepSources).map((source) => source.article)
+// How many of each a future holds on average: the shares of futures in which each thing happens, added up.
+const perFuture = (kind: string): number => Math.round(deepItems.filter((thing) => thing.kind === kind && !thing.ongoing).reduce((sum, thing) => sum + thing.happened, 0))
+const localThings = deepItems.filter((thing) => thing.kind === 'local')
+const struggleCount = struggles.countries.reduce((sum, country) => sum + country.struggles.length, 0)
+const struggleCountries = struggles.countries.filter((country) => country.struggles.length > 0).length
+const lowerFirst = (text: string): string => (/^[A-Z][a-z]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text)
+const titled = (title: string): string => {
+  const text = title.replaceAll('{country}', 'the country')
+  return text[0].toUpperCase() + text.slice(1)
+}
+const familyNames = localFamilies.map((family) => lowerFirst(family.name))
+const opposites = localFamilies.flatMap((family) => (family.apart ?? []).map(([first, second]) => [first, second].map((id) => titled(family.events.find((event) => event.id === id)?.title ?? id))))
+const breakers = localFamilies.flatMap((family) => family.events.filter((event) => event.breaks === true).map((event) => titled(event.title)))
+const defaultEvent = localFamilies.find((family) => family.id === 'debt')?.events.find((event) => event.id === 'default')
+// Jev's answers no simulation can meet: a chance with superintelligence below the chance it gave by 2035 without it,
+// which a future reaches before superintelligence arrives in 2035.
+const deepRows: DeepReproduced[] = deepModelFile?.reproduced ?? []
+const without2035 = new Map(deepRows.filter((row) => row.regime === 'without' && row.year === 2035).map((row) => [row.id, row.answer]))
+const meetable = (row: DeepReproduced): boolean => !(row.regime === 'with' && row.answer + 0.02 < (without2035.get(row.id) ?? 0))
+const meanGap = deepRows.length === 0 ? 0 : deepRows.reduce((sum, row) => sum + Math.abs(row.simulated - row.answer), 0) / deepRows.length
+const unmeetable = deepRows.filter((row) => !meetable(row)).length
+const widestMeetable = Math.max(0, ...deepRows.filter(meetable).map((row) => Math.abs(row.simulated - row.answer)))
+const everything = quoted()
+const sweden = deepItems.find((thing) => thing.id === 'collapse:SWE')
+const sections = [
+  { id: 'facts', name: 'Sources' },
+  { id: 'chains', name: 'Chains' },
+  { id: 'questions', name: 'Questions' },
+  { id: 'futures', name: 'Futures' },
+  { id: 'her', name: 'Her' },
+  { id: 'deep', name: 'Deep futures' },
+  { id: 'local', name: 'Local news' },
+  { id: 'film', name: 'The film' },
+  { id: 'models', name: 'What a model wrote' },
+  { id: 'limits', name: 'Limits' },
+]
 ---
 
 <Base title="Method" description="How Doom Analysis turns sentences quoted from Wikipedia into chances: the facts, the questions put to a decision model, and the simulation of futures." active="method">
@@ -35,52 +80,65 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
   <section class="pb-6 pt-2">
     <h1 class="serif text-5xl leading-[1.05] tracking-tight">Method</h1>
     <p class="mt-2 text-lg">Two sources: Wikipedia for the facts, Jev for the chances</p>
+    <nav class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm muted">{sections.map((section) => <a class="underline" href={`#${section.id}`}>{section.name}</a>)}</nav>
   </section>
 
   <div class="flex max-w-4xl flex-col gap-4">
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
-      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Facts</h2>
-      <p>
-        Every figure on this site is a sentence or a table row quoted word for word from English Wikipedia: {facts} of them, from {articles} articles. Each quote links to the revision it was read at. A script reads that revision again and refuses any quote that is not in it, character for character.
-      </p>
-      <p>Wikipedia changes every day. The same script reads the latest revision of each article and lists the quotes that changed. A changed quote changes the facts, the facts change what Jev is told, and the chances move.</p>
-      <p>
-        {outsideFacts.length === 1 ? 'One figure is' : `${outsideFacts.length} figures are`} not on Wikipedia: {outsideFacts.map((fact) => fact.source).join(', ')}. It is restated, marked as outside Wikipedia where it appears, and sent to Jev with the rest. When Wikipedia gives no figure for something that matters, the page says so and nothing is estimated in its place.
-      </p>
+    <div id="facts" class="card scroll-mt-24 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Sources</h2>
+      <dl class="spec">
+        <dt>Facts</dt>
+        <dd>{everything.quotes.toLocaleString('en-US')} quotes from {everything.articles.toLocaleString('en-US')} English Wikipedia articles ({everything.parts.map((part) => `${part.name}: ${part.quotes.toLocaleString('en-US')} from ${part.articles.toLocaleString('en-US')}`).join('; ')}), word for word, each pinned to its revision. Code re-reads the revision and refuses a quote not found character for character.</dd>
+        <dt>Outside Wikipedia</dt>
+        <dd>{outsideFacts.map((fact) => <a class="underline" href={fact.url}>{fact.source} Progress Index</a>)}: the best AI model's score at three dates, because the AI chain needs the pace of progress and Wikipedia gives no single score of the best model over time. Sent to Jev with the AI chain, marked where shown.</dd>
+        <dt>Missing</dt>
+        <dd>Where Wikipedia gives no figure, the page says so. Nothing is estimated in its place.</dd>
+        <dt>Chances</dt>
+        <dd>{judge.name} ({judge.model}) only: a decision model that returns a chance, not a text. It is weak at arithmetic, so code does the arithmetic it is sent.</dd>
+        <dt>Updates</dt>
+        <dd>Code lists the quotes whose latest revision changed. A changed quote changes what Jev is told.</dd>
+      </dl>
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+    <div id="chains" class="card scroll-mt-24 p-5">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Chains</h2>
-      <p>
-        Each of the {chains.length} domains is a chain of {nodes} boxes in all. For compute, robots, energy and materials, a box needs the boxes under it, down to mines and machines. For climate, war, pandemics, AI and nature, a box is a way of hurting people and comes from the boxes under it.
-      </p>
-      <p>Every box carries the same kinds of figure, so that boxes can be ranked instead of picked: who holds it and with what share of the world, and arithmetic on the quoted figures (need over supply, years of reserves, the share of humanity hit, how often it happens). The arithmetic is a formula on numbered facts, shown beside each result and evaluated by code.</p>
-      <p>The rule for the ranking is fixed. In a supply chain: first the boxes whose need exceeds supply, then the largest holder's share. In a chain of harm: the share of humanity hit, then how often it happens. A box for which Wikipedia gives no such figure comes last and carries no rank.</p>
+      <dl class="spec">
+        <dt>Boxes</dt>
+        <dd>{chains.length} domains, {nodes} boxes. Supply (compute, robots, energy, materials): a box needs the boxes its arrows come from. Harm (climate, war, pandemics, AI, nature): a box comes from them.</dd>
+        <dt>Figures</dt>
+        <dd>The same kinds in every box: who holds it, with its share of the world; arithmetic on quoted figures (need ÷ supply, years of reserves, share of humanity hit, how often). Each formula is shown with the figures it uses.</dd>
+        <dt>Rank</dt>
+        <dd>Supply: need ÷ supply above 1 first, then the largest holder's share. Harm: share of humanity hit, then how often. A box with none of these comes last, unranked.</dd>
+      </dl>
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+    <div id="questions" class="card scroll-mt-24 p-5">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Questions</h2>
-      <p>
-        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, one scale (five ways of living in 2100), or a pick among the seven causes. With it Jev receives every quoted fact of the domains the question is about, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
-      </p>
-      <p>
-        How bad the century gets is asked for all causes at once, with every quoted fact: one yes or no question per danger level. Then, for each level, Jev picks where the chain of events starts, and each cause gets that share of the level's yearly chance, so that the causes together reach each level as often as Jev said. Asked cause by cause, each answer claimed the whole risk for itself: doom by 2100 came to 81% to 86% over the seven causes. Asked to place the worst catastrophe on the scale, Jev graded how bad one would be: 97% for a war between states killing more than half of humanity. Reaching a level means reaching the levels below it, so a chance that rises from one level to the next is averaged with the level below.
-      </p>
-      <p>
-        Jev answers the same request the same way every time, so asking twice proves nothing. Each question is therefore asked in three forms: as written, with the facts in reverse order, and turned around (the opposite statement, the scale upside down, or the options in reverse order). The published answer is the average.
-        {median !== null && <span> Half of the questions move by less than {(median * 100).toFixed(1)} points between forms.</span>}
-      </p>
+      <dl class="spec">
+        <dt>Asked</dt>
+        <dd>{questions.length} questions: a yes or no statement with a date, a scale (how people live in 2100) or a pick among the seven causes. Each with and without superintelligence from {withSiYear}.</dd>
+        <dt>Sent</dt>
+        <dd>Every quote of the chains the question names, the arithmetic, what to take as given.</dd>
+        <dt>Danger</dt>
+        <dd>One yes or no question per level (1: under 1% of humanity killed or lastingly ruined; 2: 1–10%; 3: 10–50%; 4: over half; 5: doom), all causes at once. Then, per level, where the chain of events starts; each cause gets that share of the level.</dd>
+        <dt>Rules</dt>
+        <dd>AI counts only when it escapes human control. A war over energy or materials starts with energy and materials.</dd>
+        <dt>Dropped</dt>
+        <dd>Cause by cause, each claimed the whole risk: 81% to 86% doom over the seven. As one scale, Jev graded how bad a catastrophe would be: 97% for a war killing half of humanity.</dd>
+        <dt>Forms</dt>
+        <dd>Three per question: as written, facts reversed, turned around (opposite statement, scale or options reversed). The answer is the average{median !== null && <span>; half move less than {(median * 100).toFixed(0)} points between forms</span>}. The forms also average Jev's noise: one request sent four times gave 39%, 41%, 47%, 42%.</dd>
+      </dl>
       {
         sorted.length > 0 && (
-          <div class="overflow-x-auto">
+          <div class="mt-3 overflow-x-auto">
             <table class="data">
-              <thead><tr><th>The questions that depend most on their form</th><th class="num">Answer</th><th class="num">Gap between forms</th></tr></thead>
+              <thead><tr><th>Most moved by their form</th><th class="num">Answer</th><th class="num">Gap</th></tr></thead>
               <tbody>
-                {sorted.slice(0, 8).map((entry) => (
+                {sorted.slice(0, 5).map((entry) => (
                   <tr>
                     <td>{entry.question.ask} <span class="muted">{entry.question.assume.join(' ')}</span></td>
                     <td class="num">{entry.question.kind === 'noul' ? percent(entry.answer.value[0]) : entry.question.kind === 'levels' ? `${percent(entry.answer.value.slice(2).reduce((a, b) => a + b, 0))} level 2 or worse` : 'scale'}</td>
-                    <td class="num">{(entry.answer.spread * 100).toFixed(0)} points</td>
+                    <td class="num">{(entry.answer.spread * 100).toFixed(0)} pts</td>
                   </tr>
                 ))}
               </tbody>
@@ -90,7 +148,7 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
       }
       {
         exampleState !== null && example !== undefined && (
-          <details>
+          <details class="mt-2 text-sm">
             <summary class="cursor-pointer underline">One request in full</summary>
             <p class="mt-2 font-medium">{example.ask}</p>
             <ol class="list-decimal pl-5">{(example.thresholds ?? []).map((threshold) => <li>{threshold.yes}</li>)}</ol>
@@ -100,26 +158,31 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
       }
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+    <div id="futures" class="card scroll-mt-24 p-5">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Futures</h2>
-      <p>The answers become a simulation of {modelFile.futures.toLocaleString('en-US')} futures, year by year from 2026 to 2100. Its rules:</p>
-      <ul class="list-disc pl-5">
-        <li>Each thing that can happen has a chance every year. The chance is the same every year, except for climate and for energy and materials, where it grows through the century.</li>
-        <li>Superintelligence arrives by its own chance. From the year after, the answers "with superintelligence" apply. Jev was asked them as "superintelligence exists from {withSiYear}".</li>
-        <li>There are {linkList.length} links. When the first thing of a link has happened, the yearly chance of the second is multiplied, from the next year. A cause counts as happened when it reaches level 2, which is 1% of humanity.</li>
-        <li>The yearly chances are then scaled until each thing happens, over all futures, exactly as often as Jev answered. The links decide what happens together, not how often each thing happens, so nothing is counted twice.</li>
-        <li>A future's worst level is the worst any cause reached. Level 5 is doom. Level 4 is collapse. Below that, how people live in 2100 is drawn from Jev's answer for that worst level; the answer with superintelligence counts in proportion to how long it has existed.</li>
-        <li>No future reaches abundance without a billion robots.</li>
-        <li>The cause of a catastrophe is where its chain of links started: a war that follows a pandemic counts under pandemics.</li>
-      </ul>
-      <p>A future is drawn from its number alone, so future 48,213 is the same for every visitor, and the shares on the home page are counted over exactly the futures that can be played there.</p>
+      <dl class="spec">
+        <dt>Size</dt>
+        <dd>{modelFile.futures.toLocaleString('en-US')} futures, year by year, 2026 to 2100.</dd>
+        <dt>Yearly</dt>
+        <dd>One chance a year per thing, constant except for climate and for energy and materials, which rise through the century. Superintelligence comes by its own chance; the answers with it apply from the year after.</dd>
+        <dt>Links</dt>
+        <dd>{linkList.length}. Once the first thing happens (a cause: at level 2), the second's yearly chance is multiplied from the next year.</dd>
+        <dt>Scaling</dt>
+        <dd>The yearly chances are scaled until each thing happens as often as Jev said. Links move what happens together, never how often.</dd>
+        <dt>Outcome</dt>
+        <dd>The worst level any cause reached: 5 doom, 4 collapse. Below, how people live in 2100 is drawn from Jev's answer for that level, with superintelligence weighed by the years it existed. No abundance without a billion robots.</dd>
+        <dt>Cause</dt>
+        <dd>Where the chain of links started: a war after a pandemic counts as the pandemic.</dd>
+        <dt>Number</dt>
+        <dd>A future is drawn from its number alone: future 48,213 is the same for everyone.</dd>
+      </dl>
       {
         gaps.length > 0 && (
-          <div class="overflow-x-auto">
+          <div class="mt-3 overflow-x-auto">
             <table class="data">
-              <thead><tr><th>Does the simulation give back what Jev answered? The five widest gaps</th><th class="num">Jev</th><th class="num">Simulated</th></tr></thead>
+              <thead><tr><th>Widest gaps between Jev and the simulation</th><th class="num">Jev</th><th class="num">Simulated</th></tr></thead>
               <tbody>
-                {gaps.slice(0, 5).map((row) => (
+                {gaps.slice(0, 3).map((row) => (
                   <tr>
                     <td>{row.id.replace(':', ', level ')} by {row.year} <span class="muted">{regimeName[row.regime]}</span></td>
                     <td class="num">{percent(row.answer)}</td>
@@ -133,35 +196,125 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
       }
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
-      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Places</h2>
-      <p>Each future also gets places: where each catastrophe starts, and how each country ends. Jev answered these questions on {placesJudge.date ?? 'no date yet'}.</p>
-      <p>Where a catastrophe starts: for each cause, a pick among the boxes of its chains that name countries, plus, for war and civil war, the {conflicts.length} wars Wikipedia lists as ongoing. For climate the question is where it strikes hardest: asked where it starts, Jev named the largest emitters.</p>
-      <p>How a country is judged: by the life of {whoIsJudged}. Half of humanity is women and most people are not rich, so her life says more about a country than its average income. Five grades, the same for every country, today and in 2100:</p>
-      <ul class="list-disc pl-5">
-        {livingOrder.map((key) => <li><span class="square mr-1.5" style={`background: ${living[key].color}`} />{living[key].text}</li>)}
-      </ul>
-      <p>Each of the {placesJudge.asked} countries of at least {(smallestAsked / 1e6).toLocaleString('en-US')} million people is asked eleven times in one request: today, and 2100 under each way the world can end short of doom, with and without a catastrophe striking it. Its request carries every table row, list entry and paragraph that names it in these articles: {countryArticles.join(', ')}; its row in every table behind the chains; and the wars on its soil. Her rights and health come first: the gender gap, genital mutilation, child marriage, the law on rape in marriage, polygamy and abortion, whether women can read, how long they live, and how many mothers and young children die. Jev is told to count where the country is heading, from the trends in those figures, not only where it stands.</p>
-      <p>In a future, each catastrophe's place is drawn from Jev's answer for its cause. A country is struck when a catastrophe of level 2 or worse starts there or names it. Its grade in 2100 is drawn from Jev's answer for how the world ends and whether it was struck. Jev answers in steps of 1% and gives about 1% to most grades it does not believe, so a grade it gave less than {Math.round(floor * 100)}% is not drawn. On the globe, today's colour blends the grades by their chances.</p>
+    <div id="her" class="card scroll-mt-24 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span><HerText text="Her" /></h2>
+      <dl class="spec">
+        <dt>Who</dt>
+        <dd><HerText text={`${whoIsJudged[0].toUpperCase()}${whoIsJudged.slice(1)}. Half of humanity are women and most are not rich: her life says more about a country than its average income.`} /></dd>
+        <dt>Grades</dt>
+        <dd>
+          Five, the same everywhere, absolute: a country that improved is not "better".
+          <ul class="mt-1">
+            {livingOrder.map((key) => <li><span class="square mr-1.5" style={`background: ${living[key].color}`} /><HerText text={living[key].text} /></li>)}
+          </ul>
+        </dd>
+        <dt>Asked</dt>
+        <dd>{placesJudge.asked} countries of at least {(smallestAsked / 1e6).toLocaleString('en-US')} million people, eleven grades in one request: today, and 2100 under each outcome short of doom, struck or spared.</dd>
+        <dt>Sent</dt>
+        <dd>
+          <HerText text="Every row that names the country, her rights and health first: genital cutting, child marriage, rape in marriage, polygamy, abortion, women's literacy and life expectancy, mothers' and children's deaths; then her household: water, poverty, income, inequality. Trends too (growth, maternal deaths since 1985, human development), and Jev counts where the country is heading." />{' '}
+          <details class="inline"><summary class="inline cursor-pointer underline">{countryArticles.length} articles</summary><span class="muted"> {countryArticles.join(' · ')}</span></details>
+        </dd>
+        <dt>Where</dt>
+        <dd>Per cause, where its chain of events starts: a box of its chains that names countries, or one of {conflicts.length} ongoing wars. For climate, where it strikes hardest (asked where it starts, Jev named the emitters).</dd>
+      </dl>
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+    {
+      deepCatalogue !== null && deepModelFile !== null && (
+        <div id="deep" class="card scroll-mt-24 p-5">
+          <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Deep futures</h2>
+          <dl class="spec">
+            <dt>What</dt>
+            <dd>
+              {deepCatalogue.futures.toLocaleString('en-US')} futures of the simulation above, with everything else that happens in them: {deepCounts.map((entry) => `${entry.count.toLocaleString('en-US')} ${entry.name}`).join(', ')}.{' '}
+              <details class="inline"><summary class="inline cursor-pointer underline">{deepLists.length} lists</summary><span class="muted"> {deepLists.join(' · ')}</span></details>
+            </dd>
+            <dt>Jev, once</dt>
+            <dd>Already so in 2025? The chance by 2035, 2050 and 2100, with and without superintelligence. A technology: which country first, and how it spreads ({spreadOptions.map((option) => option.text.split(':')[0].replace(/\.$/, '').toLowerCase()).join('; ')}). Three forms.</dd>
+            <dt>Cross effects</dt>
+            <dd>{deepModelFile.model.links.length.toLocaleString('en-US')}, chosen by rule: a war can break either side's state, cut what either sells, draw either into its other wars; a breakdown can start its wars, spread to neighbours, cut what it sells. Asked as the chance of B by 2100 if A happens before 2050, and if never.</dd>
+            <dt>In a future</dt>
+            <dd>A cross effect multiplies its target's yearly chance from the year after. Of several, only the strongest raise and the strongest lowering count: all multiplied gave 55 wars a future, and a Canada–United States war in 52% of futures where Jev said at most 12%.</dd>
+            <dt>Scaling</dt>
+            <dd>Over {deepModelFile.futures.toLocaleString('en-US')} futures, to Jev's chances by 2035, 2050 and 2100. Never to zero (a zero cannot be raised again). Before 2035, the chances with superintelligence take the scaling without it.</dd>
+            <dt>Catastrophes</dt>
+            <dd>War and civil war happen through a war or breakdown of the catalogue: one under way grows, else one is drawn by Jev's chances. 10% of humanity needs two nuclear powers; 1% needs 1% of humanity among its people.</dd>
+            <dt>Draws</dt>
+            <dd>Per event, from the future's number and the event: first country, spread, place.</dd>
+            <dt>Fit</dt>
+            <dd>Mean gap to Jev {(meanGap * 100).toFixed(1)} points, widest {(widestMeetable * 100).toFixed(0)}.{unmeetable > 0 && <span> {unmeetable} answers no simulation can meet: Jev's chance with superintelligence is below its chance by 2035 without it.</span>}</dd>
+            <dt>A future holds</dt>
+            <dd>{perFuture('war')} wars, {perFuture('collapse')} breakdowns, {perFuture('local').toLocaleString('en-US')} local news, on average.</dd>
+            <dt>Reach</dt>
+            <dd>For each war, breakdown, cut and catastrophe of level 2 or more, Jev judges each country code lists (neighbours, allies, trade partners, at most 40; every country from level 3), {reachChunk} a request, given the event's quotes, borders, trade rows, alliances and the future's last 24 events. Two forms; the likeliest of struck, drawn in, consequences, barely reached. Kept by content: a re-run asks only what changed.</dd>
+            <dt><HerText text="Her 2100" /></dt>
+            <dd>The grade Jev finds likeliest, no draw, for the country's case: outcome × struck, at war, touched or spared × the century's technologies within ten years or not.</dd>
+          </dl>
+        </div>
+      )
+    }
+
+    <div id="local" class="card scroll-mt-24 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Local news</h2>
+      <dl class="spec">
+        <dt>What</dt>
+        <dd>{localThings.length.toLocaleString('en-US')} events: {localFamilies.length} families ({familyNames.join(', ')}) and {struggleCount.toLocaleString('en-US')} struggles of {struggleCountries} countries.</dd>
+        <dt>Families</dt>
+        <dd>The same dated statements in every country where a rule holds: a table figure ("debt above 90% of GDP"), or for malaria, tuberculosis and cholera, the article naming them. Not where a sentence says it is gone: "In 2024, Egypt was officially certified as malaria-free".</dd>
+        <dt>Sent</dt>
+        <dd>The family's table rows for the country and the matching sentences of its own article ("Economy of France").</dd>
+        <dt>Struggles</dt>
+        <dd>Proposed by {struggles.proposedBy} from the country's articles (the ELN in Colombia, pension strikes in France); kept only if every sentence is found character for character ({struggles.dropped.length} dropped); title and tone checked by a second agent. <HerText text="Tone is her life, never politics; neither good nor bad for her stays grey." /></dd>
+        <dt>Jev</dt>
+        <dd>One request per family and country: each event by 2035, 2050, 2100, with and without superintelligence. Then what a breakdown or a war changes, and whether these break the state: {breakers.join('; ')}. They are the only local events that move anything else.</dd>
+        <dt>Apart</dt>
+        <dd>{opposites.length} pairs of opposite events at least {apartYears} years apart in one country{opposites[0] !== undefined && <span>, such as "{opposites[0][0]}" and "{opposites[0][1]}"</span>}.</dd>
+        <dt><HerText text="Her 2100" /></dt>
+        <dd>Local news moves it only by breaking the state.</dd>
+      </dl>
+    </div>
+
+    <div id="film" class="card scroll-mt-24 p-5">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>The film</h2>
+      <dl class="spec">
+        <dt>Globe</dt>
+        <dd><HerText text="Her life today; a country turns red when struck, orange at war or broken down; her life in 2100 at the end. Dashed lines: the countries the event in view reaches." /></dd>
+        <dt>List</dt>
+        <dd>Year by year, weightiest first: catastrophes, steps of the century, wars, breakdowns, cuts, tipping points, cures, technologies. Three for a past year; then local news by country, most populous first.</dd>
+        <dt>Pause</dt>
+        <dd>The pointer over the list holds the film; a click stops it and opens the event: its Wikipedia opening, Jev's chance, what made it likelier, whom it reached.</dd>
+      </dl>
+    </div>
+
+    <div id="models" class="card scroll-mt-24 p-5">
       <h2 class="card-title"><span class="square" style="outline: 2px dashed #0b0b0b; outline-offset: -2px"></span>What a model wrote</h2>
-      <p>The facts are never written by a model. Three things are: the chains (which boxes exist, their names, which fact hangs where), drawn by Claude Fable 5.2 from the quoted facts and checked by a second, independent agent whose task was to find what the first had missed; the wording of the questions; and the list of links. The chances come from {judge.name} ({judge.model}) and from no other model.</p>
+      <dl class="spec">
+        <dt>Never</dt>
+        <dd>A fact or a chance. Every sentence a model picked is found in Wikipedia character for character by code.</dd>
+        <dt>Claude Fable 5.2</dt>
+        <dd>The chains: boxes, names, which quote hangs where; a second agent looked for what the first missed. The wording of the questions and the links.</dd>
+        <dt>{struggles.proposedBy}</dt>
+        <dd>The tables of each family of local news; each country's struggles, and their review.</dd>
+        <dt>GPT-6 Luna</dt>
+        <dd>Picks sentences: wars no list holds (marked on the Events page), the countries leading a technology. Flags the questions whose forms disagree. No number.</dd>
+      </dl>
     </div>
 
-    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+    <div id="limits" class="card scroll-mt-24 p-5">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Limits</h2>
-      <ul class="list-disc pl-5">
-        <li>Jev knows more than the facts it is sent. A changed fact moves its answer; an unchanged fact does not mean an unchanged world.</li>
-        <li>No forecast here has been scored against what happened. The earliest date in a question is 2030.</li>
-        <li>The links are few and chosen by hand. A link the list lacks is a link the futures lack.</li>
-        <li>Wikipedia is sometimes wrong, and sometimes disagrees with itself. The site quotes it as it is and links to the revision.</li>
-        <li>The ranking of a supply chain reads how few hands hold a box, not how much rests on it. Oil is pumped by many countries and ranks low{oilShare === undefined ? '' : `, although it is ${oilShare} of the world's primary energy`}.</li>
-        <li>"Hit" follows each quote. In one box it counts deaths, in another the people who live where the harm falls. The label of each figure says which.</li>
-        <li>Countries enter the futures only as places. No question asks how one country's fate moves another's, and nobody moves between countries: migration is not in the model yet.</li>
+      <ul class="spec-list">
+        <li>Jev knows more than it is sent: an unchanged fact does not mean an unchanged world.</li>
+        <li>Nothing here has been scored against what happened. The earliest date asked is 2030.</li>
+        <li>Some chances are high for stable countries{sweden?.by2100 != null && <span>: {percent(sweden.by2100.without)} that the Swedish state breaks down by 2100</span>}. Shown as Jev gave them.</li>
+        <li>Jev front-loads local news: the first ten years are crowded, the last fifty quiet.</li>
+        <li>A link the lists lack is a link the futures lack.</li>
+        <li>Supply boxes are ranked by how few hands hold them, not by how much rests on them: oil ranks low{oilShare === undefined ? '' : `, yet it is ${oilShare} of primary energy`}.</li>
+        <li>"Hit" follows each quote: deaths in one box, people exposed in another. The words under each figure say which.</li>
+        <li>Nobody migrates: one country moves another only through wars, breakdowns, cuts and reach.</li>
+        <li>Wikipedia is sometimes wrong or disagrees with itself; it is quoted as it is.</li>
       </ul>
-      <p class="muted">Domains: {chains.map((chain, index) => <span>{index > 0 ? ' · ' : ''}<a class="underline" href={`/${chain.id}/`}>{chainMeta[chain.id].name}</a></span>)}</p>
+      <p class="mt-3 text-sm muted">Domains: {chains.map((chain, index) => <span>{index > 0 ? ' · ' : ''}<a class="underline" href={`/${chain.id}/`}>{chainMeta[chain.id].name}</a></span>)}</p>
     </div>
   </div>
 </Base>

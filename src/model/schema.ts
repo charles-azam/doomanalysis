@@ -8,7 +8,7 @@ export type SchemaBox = { id: string; x: number; y: number; depth: number }
 export type Schema = { boxes: SchemaBox[]; edges: { from: string; to: string; path: string }[]; width: number; height: number; box: { width: number; height: number } }
 
 export function layout({ chain, order }: { chain: Chain; order: string[] }): Schema {
-  const box = { width: 196, height: 58 }
+  const box = { width: 212, height: 92 }
   const gap = { x: 64, y: 12 }
   const byId = new Map(chain.nodes.map((node) => [node.id, node]))
   const depth = new Map<string, number>()

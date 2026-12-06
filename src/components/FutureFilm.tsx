@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Globe, type GlobeMark } from './Globe.tsx'
+import { Her, HerText } from './Her.tsx'
 import { living, type LivingKey } from '../data/living.ts'
 import { dressFuture, likeliest, todayScore, type CountryFigure, type CountryOdds, type DressedEvent, type Dressing, type Fate } from '../model/dress.ts'
 import { drawFuture, firstYear, lastYear, type Model } from '../model/futures.ts'
@@ -144,22 +145,19 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
     return colours
   }, [dressing, dressed, year, ended, doomed, outcomes])
 
-  // Where life is best and worst in 2100, the most populous first, and how many countries moved up or down from today.
+  // Where life is best and worst in 2100, the most populous first.
   const ranked = useMemo(() => {
     if (dressing === null || dressed === null || !ended || doomed) return null
     const order = dressing.grades
     const named = dressed.fates.flatMap((fate) => {
       const country = byNumber.get(fate.numeric)
       if (fate.grade === null || country === undefined || country.today === null) return []
-      const now = order.indexOf(likeliest({ shares: country.today, grades: order }).grade)
-      return [{ name: country.name, grade: fate.grade, population: country.population, rank: order.indexOf(fate.grade), moved: now - order.indexOf(fate.grade) }]
+      return [{ name: country.name, grade: fate.grade, population: country.population, rank: order.indexOf(fate.grade) }]
     })
     const best = named.filter((entry) => entry.rank <= 1).sort((a, b) => a.rank - b.rank || b.population - a.population)
     const worst = named.filter((entry) => entry.rank >= 3).sort((a, b) => b.rank - a.rank || b.population - a.population)
     const sum = (entries: { population: number }[]): number => entries.reduce((total, entry) => total + entry.population, 0)
-    const up = named.filter((entry) => entry.moved > 0)
-    const down = named.filter((entry) => entry.moved < 0)
-    return { best: best.slice(0, 6), worst: worst.slice(0, 6), bestCount: best.length, worstCount: worst.length, bestPeople: sum(best), worstPeople: sum(worst), up: up.length, upPeople: sum(up), down: down.length, downPeople: sum(down) }
+    return { best: best.slice(0, 6), worst: worst.slice(0, 6), bestCount: best.length, worstCount: worst.length, bestPeople: sum(best), worstPeople: sum(worst) }
   }, [dressing, dressed, ended, doomed, byNumber])
 
   const card = picked === null ? undefined : byNumber.get(picked.id)
@@ -170,7 +168,9 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
         <Globe marks={marks} arcs={[]} color={recent && kind !== undefined ? kind.color : '#0b0b0b'} focus={recent && marks.length > 0 ? marks[0].point : null} spin={picked === null} onPick={setPicked} land={land} fills={fills} picked={picked?.id ?? null} />
         {dressing !== null && (
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs muted">
-            <span>{ended ? 'In 2100' : 'Today'}, how a woman of the low or middle class lives:</span>
+            <span>
+              {ended ? 'In 2100' : 'Today'}, how <Her>a woman of the low or middle class</Her> lives:
+            </span>
             {dressing.grades.map((key) => (
               <span key={key}>
                 <span className="square mr-1" style={{ background: living[key].color }} />
@@ -243,11 +243,8 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
         </div>
         {ranked !== null && (
           <div className="grid gap-3 text-sm sm:grid-cols-2">
-            <Places title={`Best for her in 2100 · ${ranked.bestCount} countries, ${people(ranked.bestPeople)} people`} entries={ranked.best} />
-            <Places title={`Worst for her in 2100 · ${ranked.worstCount} countries, ${people(ranked.worstPeople)} people`} entries={ranked.worst} />
-            <p className="text-xs muted sm:col-span-2">
-              Against her likeliest life today: better in {ranked.up} countries ({people(ranked.upPeople)} people), worse in {ranked.down} ({people(ranked.downPeople)}).
-            </p>
+            <Places title={<>Best for <Her>her</Her> in 2100 · {ranked.bestCount} countries, {people(ranked.bestPeople)} people</>} entries={ranked.best} />
+            <Places title={<>Worst for <Her>her</Her> in 2100 · {ranked.worstCount} countries, {people(ranked.worstPeople)} people</>} entries={ranked.worst} />
           </div>
         )}
       </div>
@@ -256,7 +253,7 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
   )
 }
 
-function Places({ title, entries }: { title: string; entries: { name: string; grade: LivingKey }[] }) {
+function Places({ title, entries }: { title: ReactNode; entries: { name: string; grade: LivingKey }[] }) {
   return (
     <div>
       <p className="text-xs muted">{title}</p>
@@ -323,7 +320,9 @@ function CountryCard({
           <span className="text-xs muted">Not asked: fewer than a million people</span>
         ) : (
           <>
-            <span className="text-xs muted">Her life today</span>
+            <span className="text-xs muted">
+              <Her>Her</Her> life today
+            </span>
             <span className="rounded px-1.5 py-0.5 text-xs font-semibold" style={{ background: living[now.grade].color, color: living[now.grade].ink }}>
               {living[now.grade].name} {Math.round(now.share * 100)}%
             </span>
@@ -351,7 +350,9 @@ function CountryCard({
         (group) =>
           group.rows.length > 0 && (
             <div key={group.title} className="mt-2">
-              <p className="text-xs font-semibold">{group.title}</p>
+              <p className="text-xs font-semibold">
+                <HerText text={group.title} />
+              </p>
               <dl className="mt-0.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 text-xs">
                 {group.rows.map((figure, index) => (
                   <div key={`${figure.label}-${index}`} className="contents">

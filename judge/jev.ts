@@ -1,7 +1,10 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { combine, factCount, forms, saidTo, type RawAnswer, type Stored } from '../src/model/ask.ts'
+import { askDecisions } from './decisions.ts'
+import { combine, factCount, forms, saidTo, type Question, type RawAnswer, type Stored } from '../src/model/ask.ts'
+import type { CatalogueFile } from '../src/model/catalogue.ts'
 import type { Chain } from '../src/model/chain.ts'
+import { deepQuestions } from '../src/data/deep/questions.ts'
 import { outsideFacts } from '../src/data/outside.ts'
 import { placeQuestions } from '../src/data/place-questions.ts'
 import { questions as worldQuestions } from '../src/data/questions.ts'
@@ -15,6 +18,8 @@ import { questions as worldQuestions } from '../src/data/questions.ts'
  *   node --experimental-strip-types judge/jev.ts --model <id> --out src/data/answers/bench/<name>.json
  *   node --experimental-strip-types judge/jev.ts --set places        (where each cause starts, and each country in 2100,
  *                                                                     into src/data/answers/places.json)
+ *   node --experimental-strip-types judge/jev.ts --set deep          (the things of the catalogue, their cross effects and
+ *                                                                     each country by case, into src/data/answers/deep.json)
  * Needs OPENROUTER_API_KEY. Each question is asked in two or three forms; the stored answer is their average.
  * A danger-level question sends its five yes/no statements in one request per form.
  */
@@ -25,7 +30,8 @@ const flag = (name: string): string | undefined => {
 }
 const model = flag('model') ?? 'typesafe/jev-1.14'
 const set = flag('set') ?? 'world'
-const out = resolve(root, flag('out') ?? (set === 'places' ? 'src/data/answers/places.json' : 'src/data/answers/jev.json'))
+const out = resolve(root, flag('out') ?? (set === 'places' ? 'src/data/answers/places.json' : set === 'deep' ? 'src/data/answers/deep.json' : 'src/data/answers/jev.json'))
+const workerCount = Number(flag('workers') ?? '4')
 const only = flag('only')
 const dry = process.argv.includes('--dry')
 const resume = process.argv.includes('--resume')
@@ -34,13 +40,20 @@ const chainDir = join(root, 'src', 'data', 'chains')
 const chains = readdirSync(chainDir)
   .filter((name) => name.endsWith('.json'))
   .map((name) => JSON.parse(readFileSync(join(chainDir, name), 'utf8')) as Chain)
-const questions = set === 'places' ? placeQuestions({ chains: chains }) : worldQuestions
+const catalogue = set === 'deep' ? (JSON.parse(readFileSync(join(root, 'src', 'data', 'deep', 'catalogue.json'), 'utf8')) as CatalogueFile) : null
+/**
+ * The questions of the set. The deep set is asked in stages: which things are already so today decides what is
+ * asked about them next, so its questions are worked out again from the answers stored so far.
+ */
+const fixed = set === 'places' ? placeQuestions({ chains: chains }) : worldQuestions
+const questionsFor = ({ stored }: { stored: Record<string, Stored> }): Question[] => (catalogue !== null ? deepQuestions({ catalogue: catalogue, chains: chains, stored: stored }) : fixed)
 const extraFor = (ids: string[]): string[] => outsideFacts.filter((fact) => fact.chains.some((chain) => ids.includes(chain))).map((fact) => fact.text)
-const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms))
 
 type File = { model: string; date: string | null; answers: Record<string, Stored>; failed: string[] }
 const previous: File = existsSync(out) ? (JSON.parse(readFileSync(out, 'utf8')) as File) : { model: model, date: null, answers: {}, failed: [] }
-const chosen = questions.filter((question) => (only === undefined || question.id.startsWith(only)) && !(resume && previous.answers[question.id] !== undefined))
+const wanted = (question: Question, stored: Record<string, Stored>): boolean => (only === undefined || question.id.startsWith(only)) && !(resume && stored[question.id] !== undefined)
+// A fresh run of the deep set starts from its first stage; a resumed one from what is stored.
+const chosen = questionsFor({ stored: resume ? previous.answers : {} }).filter((question) => wanted(question, previous.answers))
 const lacking = chosen.filter((question) => question.chains.some((id) => !chains.some((chain) => chain.id === id)))
 if (lacking.length > 0) {
   console.error(`chains missing for ${lacking.map((question) => question.id).join(', ')}`)
@@ -62,30 +75,22 @@ if (key === undefined || key === '') {
   process.exit(1)
 }
 
-async function ask(body: object): Promise<Record<string, RawAnswer>> {
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch('https://openrouter.ai/api/alpha/decisions', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    if (response.ok) return ((await response.json()) as { answers?: Record<string, RawAnswer> }).answers ?? {}
-    if ((response.status === 429 || response.status >= 500) && attempt < 5) {
-      await wait(5000 * attempt)
-      continue
-    }
-    throw new Error(`the Decisions API answered ${response.status}: ${(await response.text()).slice(0, 300)}`)
-  }
-}
+const ask = (body: object): Promise<Record<string, RawAnswer>> => askDecisions({ body: body, key: key })
 
-// Answers to questions that are no longer asked are dropped.
-const answers: Record<string, Stored> = Object.fromEntries(Object.entries(previous.answers).filter(([id]) => questions.some((question) => question.id === id)))
+const answers: Record<string, Stored> = { ...previous.answers }
 const failed: string[] = []
-/** Written after every answer, so a run that stops keeps what it has. */
+/** Written every few seconds and at the end, so a run that stops keeps what it has. Answers to questions no longer asked are dropped. */
 const save = (): void => {
-  const file: File = { model: model, date: new Date().toISOString().slice(0, 10), answers: Object.fromEntries(Object.entries(answers).sort(([a], [b]) => a.localeCompare(b))), failed: [...failed].sort() }
+  const kept = Object.entries(answers).filter(([id]) => catalogue !== null || fixed.some((question) => question.id === id))
+  const file: File = { model: model, date: new Date().toISOString().slice(0, 10), answers: Object.fromEntries(kept.sort(([a], [b]) => a.localeCompare(b))), failed: [...failed].sort() }
   writeFileSync(out, `${JSON.stringify(file, null, 1)}\n`)
 }
+let savedAt = 0
+let batch: Question[] = chosen
 let next = 0
 async function worker(): Promise<void> {
-  while (next < chosen.length) {
-    const question = chosen[next++]
+  while (next < batch.length) {
+    const question = batch[next++]
     const extra = extraFor(question.chains)
     const readings: { name: string; value: number[]; said: number[] }[] = []
     for (const form of forms({ question: question, chains: chains, extra: extra, model: model })) {
@@ -99,11 +104,28 @@ async function worker(): Promise<void> {
       continue
     }
     answers[question.id] = combine({ question: question, readings: readings, facts: factCount({ question: question, chains: chains, extra: extra }) })
-    save()
+    if (Date.now() - savedAt > 5000) {
+      save()
+      savedAt = Date.now()
+    }
     console.log(`${question.id}: ${answers[question.id].value.map((share) => share.toFixed(3)).join(' ')}  (spread ${answers[question.id].spread.toFixed(3)}, ${readings.length} forms)`)
   }
 }
-await Promise.all(Array.from({ length: 4 }, () => worker()))
+const done = new Set<string>()
+let total = 0
+while (batch.length > 0) {
+  for (const question of batch) done.add(question.id)
+  total += batch.length
+  next = 0
+  await Promise.all(Array.from({ length: workerCount }, () => worker()))
+  batch = questionsFor({ stored: answers }).filter((question) => !done.has(question.id) && wanted(question, answers))
+  if (batch.length > 0) console.log(`next stage: ${batch.length} questions`)
+}
+// The deep set drops stale answers only at the end, once every stage is known.
+if (catalogue !== null) {
+  const asked = new Set(questionsFor({ stored: answers }).map((question) => question.id))
+  for (const id of Object.keys(answers)) if (!asked.has(id)) delete answers[id]
+}
 save()
-console.log(`${chosen.length - failed.length} of ${chosen.length} questions answered by ${model}; written to ${out}`)
+console.log(`${total - failed.length} of ${total} questions answered by ${model}; written to ${out}`)
 process.exit(failed.length > 0 ? 1 : 0)

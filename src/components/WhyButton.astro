@@ -1,0 +1,6 @@
+---
+/** A figure or a label that opens where it comes from (`WhyPanel`, rendered once per page). */
+const { why, class: className } = Astro.props as { why: string; class?: string }
+---
+
+<button type="button" popovertarget={`why-${why}`} class:list={['why', className]}><slot /></button>

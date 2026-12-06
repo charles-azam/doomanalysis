@@ -1,0 +1,268 @@
+{
+  "family": "access",
+  "tables": [
+    {
+      "spec": {
+        "id": "electricity",
+        "source": {
+          "article": "List of countries by electrification rate",
+          "revision": 1388813827,
+          "date": "2026-11-30"
+        },
+        "header": "Location | Share of population withaccess to electricity | Year",
+        "value": 1,
+        "label": "Access to electricity",
+        "unit": "% of the population"
+      },
+      "rows": 209,
+      "covered": 158,
+      "figure": "Share of the population with access to electricity, 2023 or 2024 (World Bank); Taiwan is the only country asked that is missing",
+      "trend": "Same article, table under '== Historical development ==': header 'Country | Share of population with access to electricity in % (total population)', columns 1990 to 2020 every five years (value 3 = 2000, 130 of 159 countries, tried and read successfully). Add it as a second table for momentum.",
+      "sample": [
+        "ALB value=100 | Albania | 100 % | 2023",
+        "Namibia | 59.3 % | 98.7 % | 81.3 % | 2024 (same column 1 for rows with urban and rural split)",
+        "Angola | | | 24.2 | 28.2 | 33.4 | 42.0 | 47.0 (historical table, 2000 to 2020)"
+      ]
+    },
+    {
+      "spec": {
+        "id": "internet",
+        "source": {
+          "article": "List of countries by number of Internet users",
+          "revision": 1388075013,
+          "date": "2026-11-26"
+        },
+        "header": "Location | Rate | Year",
+        "value": 1,
+        "label": "Internet users",
+        "unit": "% of the population"
+      },
+      "rows": 218,
+      "covered": 159,
+      "figure": "Share of the population using the internet in 2026 (ITU estimate), per 100 inhabitants",
+      "trend": "none",
+      "sample": [
+        "AFG value=24.4 | Afghanistan | 24.4 | 2026",
+        "ALB value=89.4 | Albania | 89.4 | 2026",
+        "AGO value=40.7 | Angola | 40.7 | 2026"
+      ]
+    },
+    {
+      "spec": {
+        "id": "power-mix",
+        "source": {
+          "article": "List of countries by electricity production",
+          "revision": 1376621083,
+          "date": "2026-09-25"
+        },
+        "header": "Location | % ofworld | Percent of country | Year",
+        "after": "== Total production (percent) ==",
+        "value": 2,
+        "label": "Coal share of electricity",
+        "unit": "% of electricity generated"
+      },
+      "rows": 210,
+      "covered": 159,
+      "figure": "Coal's share of the country's electricity generation in 2025 (Ember); the quoted row also carries the shares of gas, other fossil, nuclear, hydro, wind, solar, bio and other renewables, so Jev sees the whole mix",
+      "trend": "none (the companion article 'List of countries by renewable electricity production', revision 1389857659 of 2026-12-06, has the same shape; spec tried and read 159 of 159 with header 'Location | Renew. | Hydro | Wind | Solar | Bio. | Other | Year', after '== Renewable production (percent) ==', value 1)",
+      "sample": [
+        "CHN value=54.6 | China | 33.36 | 54.6 | 3.0 | 0.8 | 4.6 | 13.2 | 10.7 | 11.1 | 2.0 |  | 2025",
+        "IND value=70.8 | India | 6.56 | 70.8 | 2.3 | 0.2 | 2.6 | 8.5 | 5.0 | 9.4 | 1.1 |  | 2025",
+        "BRA value=2.3 | Brazil | 2.37 | 2.3 | 7.3 | 1.7 | 2.1 | 51.8 | 15.7 | 11.8 | 7.3 |  | 2025"
+      ]
+    },
+    {
+      "spec": {
+        "id": "co2-change",
+        "source": {
+          "article": "List of countries by carbon dioxide emissions",
+          "revision": 1388624678,
+          "date": "2026-11-29"
+        },
+        "header": "Location | % ofglobaltotal | Fossil emissions(1,000,000 tons per year) | % changefrom 2000",
+        "value": 4,
+        "label": "Change in fossil CO2 emissions, 2000 to 2023",
+        "unit": "%"
+      },
+      "rows": 197,
+      "covered": 150,
+      "figure": "Percent change of fossil CO2 emissions from 2000 to 2023 (EDGAR); the quoted row also gives the 2023 and 2000 totals in million tons. France, Italy and Spain appear only merged with Monaco, San Marino or Andorra, so they are missed, as are Sudan, South Sudan, Israel, Switzerland, Serbia, Palestine",
+      "trend": "The value is itself the trend. Per person: same article, header 'Fossil CO2 emissions2023 | Country/Territory/Region/Group | Fossil CO2 emissionsper capita2023', value 2, tried and read 150 of 159 (tCO2 a year, 2023).",
+      "sample": [
+        "CHN value=262 | China | 34.0% | 13,259.64 | 3,666.95 | +262%",
+        "USA value=-21 | United States | 12.0% | 4,682.04 | 5,928.97 | −21%",
+        "RUS value=23 | Russia | 5.3% | 2,069.50 | 1,681.14 | +23%"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "electricity-for-all",
+      "tone": "good",
+      "title": "Electricity reaches almost everyone in {country}",
+      "yes": "{country} reaches electricity access for at least 99% of its population, for the first time, between 2026 and the end of {year}.",
+      "no": "{country} does not reach electricity access for at least 99% of its population between 2026 and the end of {year}.",
+      "applies": "electricity rows with less than 95% of the population with access",
+      "tables": [
+        "electricity"
+      ]
+    },
+    {
+      "id": "weeks-of-blackouts",
+      "tone": "bad",
+      "title": "Blackouts lasting weeks in {country}",
+      "yes": "{country} suffers nationwide scheduled power cuts of at least eight hours a day for at least four weeks in a row, starting between 2026 and the end of {year}.",
+      "no": "{country} does not suffer nationwide scheduled power cuts of at least eight hours a day for at least four weeks in a row, starting between 2026 and the end of {year}.",
+      "applies": "all",
+      "tables": [
+        "electricity",
+        "power-mix"
+      ]
+    },
+    {
+      "id": "coal-exit",
+      "tone": "good",
+      "title": "{country} stops burning coal for electricity",
+      "yes": "Coal generates less than 1% of {country}'s electricity over a full calendar year, for the first time, between 2026 and the end of {year}.",
+      "no": "Coal does not generate less than 1% of {country}'s electricity over any full calendar year between 2026 and the end of {year}.",
+      "applies": "power-mix rows with coal above 5% of electricity",
+      "tables": [
+        "power-mix",
+        "co2-change"
+      ]
+    },
+    {
+      "id": "internet-shutdown",
+      "tone": "bad",
+      "title": "Internet shutdown in {country}",
+      "yes": "The government of {country} cuts off internet access nationwide for at least seven days in a row, starting between 2026 and the end of {year}.",
+      "no": "The government of {country} does not cut off internet access nationwide for at least seven days in a row, starting between 2026 and the end of {year}.",
+      "applies": "all",
+      "tables": [
+        "internet"
+      ]
+    },
+    {
+      "id": "internet-for-most",
+      "tone": "good",
+      "title": "Most of {country} gets online",
+      "yes": "At least 80% of {country}'s population uses the internet, for the first time, between 2026 and the end of {year}.",
+      "no": "Less than 80% of {country}'s population uses the internet in every year between 2026 and the end of {year}.",
+      "applies": "internet rows with less than 60% of the population online",
+      "tables": [
+        "internet"
+      ]
+    },
+    {
+      "id": "emissions-fall",
+      "tone": "good",
+      "title": "Emissions fall by a third in {country}",
+      "yes": "{country}'s fossil CO2 emissions fall to at least a third below their 2023 level in one year between 2026 and the end of {year}.",
+      "no": "{country}'s fossil CO2 emissions do not fall to at least a third below their 2023 level in any year between 2026 and the end of {year}.",
+      "applies": "co2-change rows (every country with a row, so not France, Italy or Spain as merged rows)",
+      "tables": [
+        "co2-change",
+        "power-mix"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Energy in {country}",
+    "keywords": "blackout|power cut|load[- ]?shedding|electricity (access|shortage|supply|demand)|electrification|grid|coal|phase[- ]?out|renewable|solar|wind|hydro|nuclear|import(s|ed)? (of )?(oil|gas|electricity)|energy (security|crisis|poverty)|clean cooking|firewood|biomass|internet|broadband|mobile",
+    "checked": [
+      "France: not read. 'Energy in France' was requested through scripts/wiki.ts but the shared lock had 160+ queued wiki processes from other agents and no turn came within about 50 minutes. Title not checked for existence.",
+      "Nigeria, India, Brazil, South Africa: same, requested and still queued; not read. The regex was therefore not tested on any paragraph.",
+      "Cached copies of 'Energy in Taiwan' exist (not a sample country). No 'Energy in X' article is cached. 'List of countries by electricity access' does not exist; the real title is 'List of countries by electrification rate'."
+    ]
+  },
+  "links": [
+    {
+      "from": "weeks-of-blackouts",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Long power cuts stop water pumping, hospitals and policing, and feed protests, which raises the chance of the state breaking down."
+    },
+    {
+      "from": "weeks-of-blackouts",
+      "to": "war",
+      "scope": "same country",
+      "why": "A country that loses power for weeks may fight over the fuel or the grid that failed, or become a target while weak."
+    },
+    {
+      "from": "war",
+      "to": "weeks-of-blackouts",
+      "scope": "same country",
+      "why": "Strikes on power stations and grids, or lost fuel imports, cut electricity for weeks."
+    },
+    {
+      "from": "electricity-for-all",
+      "to": "internet-for-most",
+      "scope": "same country",
+      "why": "Phones and masts need power, so electricity reaching villages is a precondition for getting online."
+    },
+    {
+      "from": "internet-for-most",
+      "to": "internet-shutdown",
+      "scope": "same country",
+      "why": "The more people depend on the net, the more a government can use a shutdown to suppress unrest."
+    },
+    {
+      "from": "internet-shutdown",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A shutdown signals a state facing unrest and can lead to violence when the population has no information."
+    },
+    {
+      "from": "coal-exit",
+      "to": "emissions-fall",
+      "scope": "same country",
+      "why": "Coal is the largest source of fossil CO2 in electricity, so dropping it removes a large part of national emissions."
+    },
+    {
+      "from": "coal-exit",
+      "to": "weeks-of-blackouts",
+      "scope": "same country",
+      "why": "Closing coal plants before replacements are built can leave the grid short in a bad year."
+    },
+    {
+      "from": "emissions-fall",
+      "to": "climate-tipping",
+      "scope": "world",
+      "why": "Large emitters cutting emissions lower the chance of crossing climate tipping points."
+    },
+    {
+      "from": "technology",
+      "to": "electricity-for-all",
+      "scope": "world",
+      "why": "Cheap solar and batteries make it cheaper to reach rural homes without a grid."
+    },
+    {
+      "from": "technology",
+      "to": "coal-exit",
+      "scope": "world",
+      "why": "Cheaper solar, wind and storage, or new nuclear, replace coal."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "weeks-of-blackouts",
+      "scope": "trade partners",
+      "why": "Droughts cut hydropower and heat waves raise demand, which cause blackouts in countries that depend on hydro."
+    },
+    {
+      "from": "war",
+      "to": "coal-exit",
+      "scope": "trade partners",
+      "why": "A gas or oil supply cut pushes countries back to coal, delaying its end."
+    }
+  ],
+  "missing": [
+    "No per-country table for access to clean cooking (the article 'Clean cooking' was requested but could not be read in time; no 'List of countries by …' for it is known)",
+    "No per-country table for mobile phone subscriptions that was read (the requested 'List of countries by number of mobile phones in use' was still queued)",
+    "Energy use per person is only in 'List of countries by energy consumption per capita' (revision 1345825506, 2026-03-28, tried: 154 of 159 with header 'Country/Territory | World Bank (2022) | Our World in Data(2021/22)', value 2 in kWh), dated March 2026 and 2021/22 data, with a trend table only for 2003 and 2013; left out of the four tables",
+    "No table of net oil or energy import dependence (the requested 'List of countries by net oil imports' did not return in time)",
+    "No per-country table of blackout frequency, hours of power cuts or grid reliability",
+    "No per-country record of internet shutdowns",
+    "No yearly emissions series per country with recent years (only the 2000 and 2023 totals), and no per-country renewable share trend",
+    "France, Italy and Spain appear in the CO2 article only merged with Monaco, San Marino or Andorra"
+  ]
+}

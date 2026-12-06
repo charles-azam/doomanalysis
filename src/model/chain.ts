@@ -85,6 +85,26 @@ function tokens({ formula }: { formula: string }): Token[] {
   return found
 }
 
+/** A formula as a reader sees it: each name a figure to show in its place, the rest as written (÷ and × for / and *). */
+export function formulaParts({ formula }: { formula: string }): ({ kind: 'name'; name: string } | { kind: 'text'; text: string })[] {
+  const signs: Record<string, string> = { '/': ' ÷ ', '*': ' × ', '+': ' + ', '-': ' − ', '(': '(', ')': ')' }
+  return tokens({ formula: formula }).map((token) =>
+    token.kind === 'name' ? { kind: 'name', name: token.name } : { kind: 'text', text: token.kind === 'number' ? token.value.toLocaleString('en-US') : signs[token.symbol] },
+  )
+}
+
+const numberWords = new Set(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'hundred', 'thousand', 'million', 'billion', 'trillion'])
+
+/** A fact's figure as quoted, with its unit unless the quote already says it: "84,533 thousand barrels a day", "25%". */
+export function factFigure({ written, unit }: { written: string; unit: string }): string {
+  const words = written.toLowerCase().split(/\s+/)
+  const says = words.some((word) => /[a-z%]/.test(word) && !numberWords.has(word))
+  if (says || unit.trim() === '') return written
+  const last = words.at(-1) ?? ''
+  const rest = unit.split(/\s+/)
+  return numberWords.has(last) && rest[0]?.toLowerCase() === last ? `${written} ${rest.slice(1).join(' ')}` : `${written} ${unit}`
+}
+
 /** The names a formula uses. */
 export const formulaNames = ({ formula }: { formula: string }): string[] => [...new Set(tokens({ formula: formula }).flatMap((token) => (token.kind === 'name' ? [token.name] : [])))]
 

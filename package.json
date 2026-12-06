@@ -16,6 +16,11 @@
     "judge": "node --experimental-strip-types judge/jev.ts",
     "simulate": "node --experimental-strip-types scripts/simulate.ts",
     "tables": "node --experimental-strip-types scripts/tables.ts",
+    "catalogue": "node --experimental-strip-types scripts/catalogue.ts",
+    "futures": "node --experimental-strip-types scripts/futures.ts",
+    "propose": "node --experimental-strip-types scripts/propose.ts",
+    "struggles": "node --experimental-strip-types scripts/struggles.ts",
+    "review": "node --experimental-strip-types scripts/review.ts",
     "requests": "node --experimental-strip-types scripts/check-requests.ts",
     "data": "cd pipeline && uv run python -m doom_pipeline.run --out-dir ../src/data/generated --raw-dir"
   },

@@ -84,7 +84,7 @@ export const countryCaseId = (world: OutcomeKey, hit: Hit): string => `${world}_
 export const todayCase = 'today'
 export const countryId = (iso3: string): string => `country_${iso3}`
 
-const worldLine: Record<OutcomeKey, string> = {
+export const worldLine: Record<OutcomeKey, string> = {
   abundance: 'nine people in ten live at five times the rich-world average of 2025, or better',
   better: 'most people are more than a quarter richer than in 2025',
   stagnation: 'most people live about as in 2025',

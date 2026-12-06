@@ -47,6 +47,8 @@ export type CountryTableSpec = {
   unit?: string
   /** A figure of her own life (her rights, her safety, her health), not of her household or her country. */
   her?: boolean
+  /** Read for the local news of a country (src/data/deep/local.ts) and shown on its card, not sent with its grade. */
+  local?: boolean
 }
 
 /** A row that names a country: its words, the figure it gives, and (for a law) the words the card shows. */
@@ -171,6 +173,11 @@ export function countriesIn({ text, iso3Of }: { text: string; iso3Of: (name: str
   return found
 }
 
+/** Countries named in prose: as `countriesIn`, with possessives and punctuation set aside ("China's", "Japan,"). */
+export function countriesInProse({ text, iso3Of }: { text: string; iso3Of: (name: string) => string | null }): string[] {
+  return countriesIn({ text: text.replace(/['’]s\b/g, '').replace(/[,;:.!?()"“”]/g, ' '), iso3Of: iso3Of })
+}
+
 /** A conflict's name as a reader knows it: up to its first closing bracket, else its first seven words. */
 export function conflictName({ cell }: { cell: string }): string {
   const close = cell.indexOf(')')
@@ -248,7 +255,7 @@ export function countryLines({
   const computed: string[] = []
   for (const row of rows.filter((entry) => entry.iso3 === iso3)) {
     const spec = specs.find((entry) => entry.id === row.table)
-    if (spec !== undefined) facts.push(quoteLine({ source: spec.source, where: specWhere({ spec: spec }), quote: row.quote }))
+    if (spec !== undefined && spec.local !== true) facts.push(quoteLine({ source: spec.source, where: specWhere({ spec: spec }), quote: row.quote }))
   }
   for (const table of tables) {
     const held = table.rows.filter((entry) => entry.iso3 === iso3)

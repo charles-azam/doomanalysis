@@ -1,0 +1,211 @@
+{
+  "family": "hunger",
+  "tables": [
+    {
+      "spec": {
+        "id": "hunger-index",
+        "source": {
+          "article": "Global Hunger Index",
+          "revision": 1386576970,
+          "date": "2026-11-19"
+        },
+        "header": "Rank in 2026 | Country | 2000 | 2006 | 2012 | 2018 | 2026 | Absolute changesince 2018 | Percent changesince 2018",
+        "value": 6,
+        "label": "Global Hunger Index score",
+        "unit": "points on a 0 to 100 scale, 0 best (2026 report)"
+      },
+      "rows": 127,
+      "covered": 120,
+      "figure": "Global Hunger Index score in the 2026 report (undernourishment, child stunting, child wasting, child mortality; 0 best, 100 worst; 10 moderate, 20 serious, 35 alarming). Countries scoring under 5 are printed '<5' and read as 5. Row columns also give 2000, 2006, 2012, 2018 and the change since 2018.",
+      "trend": "Same table: the row's 2000, 2006, 2012 and 2018 scores and the absolute and percent change since 2018 (columns 2 to 8) give momentum; no extra table needed.",
+      "sample": [
+        "ARM value=5 | 1-24 | Armenia | 20.3 | 14.4 | 7.8 | 6.2 | <5 | — | —",
+        "BIH value=5 | 1-24 | Bosnia and Herzegovina | 9.5 | 6.3 | <5 | <5 | <5 | — | —",
+        "Mongolia: 26 | Mongolia | 29.5 | 21.2 | 11.1 | 6.7 | 5.3 | -1.4 | -20.9 (row 82 of the file; the 'Absolute change' columns are '—' for countries under 5)"
+      ]
+    },
+    {
+      "spec": {
+        "id": "undernourished",
+        "source": {
+          "article": "Epidemiology of malnutrition",
+          "revision": 1382776047,
+          "date": "2026-10-30"
+        },
+        "header": "Rank | Country | Percentage of population undernourished",
+        "subheader": "2021 | 2004–06 | 1990–92",
+        "value": 1,
+        "fromCountry": true,
+        "label": "Population undernourished",
+        "unit": "% (2021 column; the row also gives 2004–06 and 1990–92)"
+      },
+      "rows": 173,
+      "covered": 151,
+      "figure": "Share of the population undernourished (FAO measure: eats less than the minimum food energy), first column labelled 2021, then 2004–06 and 1990–92. A few rows (Eritrea, Burundi) have no 2021 figure, so value is empty.",
+      "trend": "Same table: the 2004–06 and 1990–92 columns of each row show the direction (e.g. Madagascar 51% / 35% / 32%; Ethiopia 22% / 44% / 71%).",
+      "sample": [
+        "MDG value=51 | 3 | Madagascar | 51% | 35% | 32%",
+        "CAF value=49 | 4–5 | Central African Republic | 49% | 41% | 47%",
+        "SOM value=49 | Somalia | 49% |  |"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "famine-declared",
+      "tone": "bad",
+      "title": "Famine declared in {country}",
+      "yes": "A famine, as the Integrated Food Security Phase Classification defines it (phase 5), is declared in at least one part of {country} at some time between 2026 and the end of {year}.",
+      "no": "No famine, as the Integrated Food Security Phase Classification defines it (phase 5), is declared in any part of {country} at any time between 2026 and the end of {year}.",
+      "applies": "hunger-index rows with a score of 20 or more, or undernourished rows with more than 20%",
+      "tables": [
+        "hunger-index",
+        "undernourished"
+      ]
+    },
+    {
+      "id": "hunger-alarming",
+      "tone": "bad",
+      "title": "Hunger turns alarming in {country}",
+      "yes": "{country}'s score on the Global Hunger Index reaches 35 or more (the 'alarming' level) in a report published between 2026 and the end of {year}.",
+      "no": "{country}'s score on the Global Hunger Index does not reach 35 or more (the 'alarming' level) in any report published between 2026 and the end of {year}.",
+      "applies": "hunger-index rows with a score of 10 or more",
+      "tables": [
+        "hunger-index"
+      ]
+    },
+    {
+      "id": "hunger-low",
+      "tone": "good",
+      "title": "Hunger falls to a low level in {country}",
+      "yes": "{country}'s score on the Global Hunger Index falls below 10 (the 'low' level) in a report published between 2026 and the end of {year}.",
+      "no": "{country}'s score on the Global Hunger Index does not fall below 10 (the 'low' level) in any report published between 2026 and the end of {year}.",
+      "applies": "hunger-index rows with a score of 10 or more",
+      "tables": [
+        "hunger-index"
+      ]
+    },
+    {
+      "id": "undernourishment-halved",
+      "tone": "good",
+      "title": "Undernourishment halved in {country}",
+      "yes": "The share of {country}'s population that is undernourished falls to less than half of the 2021 share in the table before the end of {year}.",
+      "no": "The share of {country}'s population that is undernourished does not fall to less than half of the 2021 share in the table before the end of {year}.",
+      "applies": "undernourished rows with a 2021 value above 10%",
+      "tables": [
+        "undernourished"
+      ]
+    },
+    {
+      "id": "food-riots",
+      "tone": "bad",
+      "title": "Food riots in {country}",
+      "yes": "Riots or protests over the price or the lack of food kill at least ten people in {country} in a single year between 2026 and the end of {year}.",
+      "no": "No riots or protests over the price or the lack of food kill ten or more people in {country} in a single year between 2026 and the end of {year}.",
+      "applies": "hunger-index rows with a score of 10 or more, or undernourished rows with more than 10%",
+      "tables": [
+        "hunger-index",
+        "undernourished"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Health in {country}",
+    "keywords": "hunger|famine|malnutrition|malnourish|undernourish|undernutrition|stunt|wasting|food (security|insecurity|shortage|crisis|aid|price|import)|nutrition|starv",
+    "checked": [
+      "Nigeria: Health in Nigeria rev 1388452967 (2026-11-28) exists; it has a '== Food ==' section whose first paragraph says nutrition, especially in northern Nigeria, is often inadequate (fortification of staples, a Gates Foundation grant), so the regex matches at least that paragraph; 7 lines mention nutrition or food.",
+      "Nigeria: Economy of Nigeria rev 1387682879 read from the cache: no sentence matches hunger, famine, malnutrition, undernourish, food security or stunting, so 'Economy of' is a poor home for this family.",
+      "France: Economy of France rev 1389911618 read from the cache: no sentence matches hunger, famine, malnutrition, undernourish, food security or stunting.",
+      "India, Brazil, France (Health in / Agriculture in / Food security in India), Sudan (Famine in Sudan), Nigeria (Agriculture in Nigeria, Hunger in Nigeria): requested through the reader but not read. The reader's lock was starved for over an hour by a queue of about 180 other agent processes, so these reads never returned; whether those titles exist is unknown, to be checked by the next run.",
+      "Global Hunger Index itself (rev 1386576970) has useful regional paragraphs ('Regional and national trends': eight countries alarming in 2026, 32 countries worse than 2018, Nepal, Rwanda, Togo, Uganda and Venezuela improving) but it is one article, not per country."
+    ]
+  },
+  "links": [
+    {
+      "from": "famine-declared",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Mass hunger drives unrest, displacement and the loss of state control over food and aid."
+    },
+    {
+      "from": "famine-declared",
+      "to": "war",
+      "scope": "neighbours",
+      "why": "Refugee flows and fights over grazing, water and aid routes raise tension on the border."
+    },
+    {
+      "from": "famine-declared",
+      "to": "food-riots",
+      "scope": "same country",
+      "why": "Hunger and food prices at their worst bring crowds into the street."
+    },
+    {
+      "from": "food-riots",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Riots that kill can topple a government or split the army."
+    },
+    {
+      "from": "war",
+      "to": "famine-declared",
+      "scope": "same country",
+      "why": "Fighting destroys harvests, blocks aid and cuts markets (Sudan, Yemen)."
+    },
+    {
+      "from": "war",
+      "to": "hunger-alarming",
+      "scope": "trade partners",
+      "why": "A war between exporters of grain or fertiliser lifts food prices for importers (2022–2023 global food crises)."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "famine-declared",
+      "scope": "world",
+      "why": "Droughts, floods and heat cut harvests, hitting the countries that import most food first."
+    },
+    {
+      "from": "famine-declared",
+      "to": "migration",
+      "scope": "neighbours",
+      "why": "People flee famine to the nearest safer country."
+    },
+    {
+      "from": "hunger-low",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A country that feeds its people is less likely to break down (inverse link)."
+    },
+    {
+      "from": "undernourishment-halved",
+      "to": "hunger-low",
+      "scope": "same country",
+      "why": "Fewer undernourished people lowers the main component of the Global Hunger Index."
+    },
+    {
+      "from": "technology",
+      "to": "undernourishment-halved",
+      "scope": "world",
+      "why": "Better crops, storage and logistics raise yields and cut waste."
+    },
+    {
+      "from": "pandemic",
+      "to": "hunger-alarming",
+      "scope": "world",
+      "why": "Lockdowns and trade stops cut incomes and food supply chains (2020 rise in hunger)."
+    },
+    {
+      "from": "debt-crisis",
+      "to": "hunger-alarming",
+      "scope": "same country",
+      "why": "A country that cannot pay for imports cannot buy food or fertiliser; another family's event, to check it exists."
+    }
+  ],
+  "missing": [
+    "No per-country Wikipedia table of famines under way or declared (the 'List of famines' article was requested but not read; famines are history-wide, not per country).",
+    "No per-country table of child stunting or wasting with a recent year found; the Global Hunger Index table holds only the combined score.",
+    "No per-country table of food import dependence or food self-sufficiency found (the lists of cereal production and food energy intake were requested but the reader never returned them).",
+    "No per-country table of food prices or food inflation, and no table of people in emergency-level hunger (IPC phases 4 and 5).",
+    "The 'Epidemiology of malnutrition' table is mixed in vintage: its column labelled 2021 sits beside 2004–06 and 1990–92 and the table's note cites an FAO 2009 report, so it is dated and uneven; Eritrea and Burundi, the highest in older columns, have no 2021 figure.",
+    "Global Hunger Index leaves out 14 countries for lack of data and prints scores under 5 as '<5', so rich countries are missing (United States, Japan, Germany, United Kingdom, France, Italy are not covered) and the readable value is capped at 5."
+  ]
+}

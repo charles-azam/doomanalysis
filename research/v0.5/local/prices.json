@@ -1,0 +1,271 @@
+{
+  "family": "prices",
+  "tables": [
+    {
+      "spec": {
+        "id": "inflation",
+        "source": {
+          "article": "List of countries by inflation rate",
+          "revision": 1350628367,
+          "date": "2026-04-23"
+        },
+        "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+        "value": 1,
+        "label": "Inflation",
+        "unit": "% a year, 2024"
+      },
+      "rows": 186,
+      "covered": 151,
+      "figure": "Annual change of consumer prices in 2024, World Bank data, in percent (negative is deflation). Same table holds ten years, 2015 to 2024.",
+      "trend": "inflation-2022: the same table's 2022 column (the post-COVID and energy peak), to compare with 2024; the 2015-2024 columns sit on each row",
+      "sample": [
+        "ARG value=219.9 | Argentina | 219.9 | 113.49 | 72.43 | 48.41 | 42.02 | 53.55 | 34.28 | 25.68 |  |",
+        "AFG value=-6.6 | Afghanistan | -6.6 | -4.6 | 13.7 | 5.1 | 5.6 | 2.3 | 0.6 | 5.0 | 4.4 | -0.7",
+        "DZA value=4 | Algeria | 4.0 | 9.3 | 9.3 | 7.2 | 2.4 | 2.0 | 4.3 | 5.6 | 6.4 | 4.8"
+      ]
+    },
+    {
+      "spec": {
+        "id": "inflation-2022",
+        "source": {
+          "article": "List of countries by inflation rate",
+          "revision": 1350628367,
+          "date": "2026-04-23"
+        },
+        "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+        "value": 3,
+        "label": "Inflation 2022",
+        "unit": "% a year, 2022"
+      },
+      "rows": 186,
+      "covered": 151,
+      "figure": "Annual change of consumer prices in 2022, World Bank data, in percent; the trend partner of the 2024 column (momentum: did prices cool or heat up since the 2022 peak).",
+      "trend": "is itself the trend column for table inflation",
+      "sample": [
+        "ARG value=72.43 | Argentina | 219.9 | 113.49 | 72.43 | 48.41 | 42.02 | 53.55 | 34.28 | 25.68 |  |",
+        "AFG value=13.7 | Afghanistan | -6.6 | -4.6 | 13.7 | 5.1 | 5.6 | 2.3 | 0.6 | 5.0 | 4.4 | -0.7"
+      ]
+    },
+    {
+      "spec": {
+        "id": "unemployment",
+        "source": {
+          "article": "List of countries by unemployment rate",
+          "revision": 1387289293,
+          "date": "2026-11-23"
+        },
+        "header": "Country/Territory | Unemployment rate (%)",
+        "subheader": "CIA(2024) | WB(2024) | IMF(2026) | GE(2024)",
+        "after": "== List ==",
+        "value": 1,
+        "label": "Unemployment",
+        "unit": "% of the labour force, 2024 (CIA); the row also gives World Bank 2024, IMF 2026 projection and a blend"
+      },
+      "rows": 190,
+      "covered": 156,
+      "figure": "Unemployment rate in 2024 (CIA figure), percent of the labour force. The row also carries the World Bank 2024 value and the IMF projection for 2026, so the direction can be read from the row (IMF 2026 against 2024).",
+      "trend": "the IMF(2026) column of the same row against the 2024 columns; no separate table. Youth unemployment: no per-country list article found (List of countries by youth unemployment rate does not exist; only France's infobox gives it).",
+      "sample": [
+        "AFG value=13.3 | Afghanistan * | 13.3 | 13.3 | – | 13.30",
+        "ALB value=10.3 | Albania * | 10.3 | 10.3 | 8.7 | 10.25",
+        "DZA value=11.5 | Algeria * | 11.5 | 11.4 | – | 11.43",
+        "AGO value=14.5 | Angola * | 14.5 | 14.5 | – | 14.46"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "inflation-surge",
+      "tone": "bad",
+      "title": "Prices surge more than 50% a year in {country}",
+      "yes": "In {country}, consumer prices rise by more than 50% over one calendar year at some point between 2026 and the end of {year}, as the World Bank measures annual inflation.",
+      "no": "In {country}, consumer prices never rise by more than 50% over one calendar year at any point between 2026 and the end of {year}, as the World Bank measures annual inflation.",
+      "applies": "countries whose inflation row (2024) is below 50% a year; the countries already above 50% are left out because for them it is a state, not an event",
+      "tables": [
+        "inflation",
+        "inflation-2022"
+      ]
+    },
+    {
+      "id": "hyperinflation",
+      "tone": "bad",
+      "title": "Hyperinflation in {country}",
+      "yes": "{country} suffers hyperinflation between 2026 and the end of {year}: consumer prices rise by more than 50% in each of at least two consecutive months, the usual definition of hyperinflation.",
+      "no": "{country} never suffers hyperinflation between 2026 and the end of {year}: consumer prices never rise by more than 50% in each of two consecutive months.",
+      "applies": "all countries except those that use the euro or the US dollar as their own currency",
+      "tables": [
+        "inflation",
+        "inflation-2022"
+      ]
+    },
+    {
+      "id": "currency-collapse",
+      "tone": "bad",
+      "title": "{country}'s currency loses half its value",
+      "yes": "The currency of {country} loses at least half of its value against the US dollar within one calendar year, at some point between 2026 and the end of {year}.",
+      "no": "The currency of {country} never loses at least half of its value against the US dollar within one calendar year, at any point between 2026 and the end of {year}.",
+      "applies": "all countries except those that use the euro or the US dollar as their own currency",
+      "tables": [
+        "inflation",
+        "inflation-2022"
+      ]
+    },
+    {
+      "id": "mass-unemployment",
+      "tone": "bad",
+      "title": "Mass unemployment in {country}",
+      "yes": "The unemployment rate of {country} rises above 25% of the labour force for at least one full calendar year, at some point between 2026 and the end of {year}.",
+      "no": "The unemployment rate of {country} never rises above 25% of the labour force for a full calendar year, at any point between 2026 and the end of {year}.",
+      "applies": "unemployment rows (2024) below 15%; countries already above that are left out",
+      "tables": [
+        "unemployment"
+      ]
+    },
+    {
+      "id": "inflation-tamed",
+      "tone": "good",
+      "title": "Inflation tamed in {country}",
+      "yes": "Annual consumer-price inflation in {country} stays below 5% for three calendar years in a row, the third of them ending before the end of {year}.",
+      "no": "Annual consumer-price inflation in {country} never stays below 5% for three calendar years in a row, the third of them ending before the end of {year}.",
+      "applies": "inflation rows (2024) above 10% a year",
+      "tables": [
+        "inflation",
+        "inflation-2022"
+      ]
+    },
+    {
+      "id": "unemployment-halves",
+      "tone": "good",
+      "title": "Unemployment halves in {country}",
+      "yes": "The unemployment rate of {country} falls to half of its 2024 level or less, for at least one full calendar year, between 2026 and the end of {year}.",
+      "no": "The unemployment rate of {country} never falls to half of its 2024 level or less, for a full calendar year, between 2026 and the end of {year}.",
+      "applies": "unemployment rows (2024) above 8%",
+      "tables": [
+        "unemployment"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Economy of {country}",
+    "keywords": "inflation|hyperinflation|deflation|devalu|currency|exchange rate|central bank|unemploy|jobless|labou?r market|cost of living|price controls|subsid|austerity",
+    "checked": [
+      "France: Economy of France rev 1389911618 (2026-12-06), 339 lines; infobox gives Inflation (CPI) 1.5% (2026f), Unemployment 7.7% (March 2026), Youth unemployment 18.9% (2025); 'Central bank and currency' section, a 1980-2031 table with inflation and unemployment columns, and 3 paragraphs on unemployment (lines 256-258) match the regex",
+      "Nigeria: Economy of Nigeria rev 1387682879 (2026-11-25), 376 lines; infobox Inflation 15.69% (April 2026), Unemployment 4.9% (2025 est.); section 'The 2023 Nigerian currency crisis' (naira overvalued 4 to 5 times, petrol prices tripled after subsidy end) and a 1990-2029 table with inflation column match the regex; 4+ paragraphs match",
+      "India: Economy of India read queued behind the shared reader (over 100 requests ahead) and not obtained before I had to return; not checked",
+      "Brazil: Economy of Brazil read queued behind the shared reader and not obtained; not checked. Note the infobox lines (Inflation, Unemployment, Youth unemployment) are table-like lines starting with the label, so the regex also hits them on any article that has the infobox"
+    ]
+  },
+  "links": [
+    {
+      "from": "inflation-surge",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Prices rising faster than wages empty households' savings and trigger riots and loss of confidence in the government."
+    },
+    {
+      "from": "hyperinflation",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Hyperinflation destroys tax revenue and the pay of soldiers and civil servants, so the state cannot hold."
+    },
+    {
+      "from": "hyperinflation",
+      "to": "mass-unemployment",
+      "scope": "same country",
+      "why": "Firms cannot price or borrow and cut jobs when money loses value by the month."
+    },
+    {
+      "from": "currency-collapse",
+      "to": "inflation-surge",
+      "scope": "same country",
+      "why": "A cheaper currency raises the price of imported food and fuel."
+    },
+    {
+      "from": "currency-collapse",
+      "to": "hyperinflation",
+      "scope": "same country",
+      "why": "Collapse of the currency can feed a spiral of price rises and money printing."
+    },
+    {
+      "from": "mass-unemployment",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Large numbers of jobless young people feed unrest and recruitment by armed groups."
+    },
+    {
+      "from": "mass-unemployment",
+      "to": "inflation-tamed",
+      "scope": "same country",
+      "why": "Slack labour markets pull wages and prices down."
+    },
+    {
+      "from": "hyperinflation",
+      "to": "inflation-surge",
+      "scope": "neighbours",
+      "why": "Refugees, smuggling and dollarised trade carry price shocks across borders."
+    },
+    {
+      "from": "war",
+      "to": "inflation-surge",
+      "scope": "world",
+      "why": "War cuts energy, grain and fertiliser supply and raises prices worldwide, as in 2022."
+    },
+    {
+      "from": "war",
+      "to": "currency-collapse",
+      "scope": "same country",
+      "why": "A country at war loses export income and foreign reserves and prints money to pay for the fighting."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "hyperinflation",
+      "scope": "same country",
+      "why": "A state that cannot tax finances itself by printing money."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "inflation-surge",
+      "scope": "world",
+      "why": "Crop failures and heat waves raise food prices."
+    },
+    {
+      "from": "pandemic",
+      "to": "inflation-surge",
+      "scope": "world",
+      "why": "Supply chains break while demand shifts, as after 2020."
+    },
+    {
+      "from": "pandemic",
+      "to": "mass-unemployment",
+      "scope": "world",
+      "why": "Lockdowns and closed borders cost jobs."
+    },
+    {
+      "from": "technology",
+      "to": "mass-unemployment",
+      "scope": "trade partners",
+      "why": "Automation and superintelligence can replace work faster than people find new jobs (Wikipedia: Technological unemployment)."
+    },
+    {
+      "from": "technology",
+      "to": "inflation-tamed",
+      "scope": "world",
+      "why": "Cheaper production by automation can push prices down."
+    },
+    {
+      "from": "inflation-surge",
+      "to": "inflation-surge",
+      "scope": "trade partners",
+      "why": "Importers of a country's goods pay higher prices."
+    }
+  ],
+  "missing": [
+    "No per-country list of youth unemployment on English Wikipedia (the article name does not exist); youth unemployment appears only in single countries' infoboxes (France 18.9%, 2025).",
+    "No per-country list of hyperinflation: 'Hyperinflation' and its episode list are historical, not one row per country with a current figure.",
+    "No per-country table of exchange-rate change or currency devaluation over time; only the list of countries by inflation, which is a proxy.",
+    "No table of wage growth, real wages, or cost-of-living change by country.",
+    "The inflation list is World Bank data to 2024 (no 2025); 8 of the 159 countries are missing (Yemen, North Korea, Taiwan, Somalia, Cuba, Turkmenistan, Eritrea, Puerto Rico), and the unemployment list misses South Sudan, Lebanon and Palestine.",
+    "Unemployment is not measured alike across countries (the article says so), and the list has no multi-year history, so momentum comes only from IMF 2026 against 2024.",
+    "No list of countries by informal employment or underemployment."
+  ]
+}

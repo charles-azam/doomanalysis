@@ -1,15 +1,17 @@
 ---
 import '../styles/pdoom.css'
+import WhyHer from '../components/WhyHer.astro'
 
 type Props = {
   title: string
   description: string
-  active?: 'home' | 'world' | 'domains' | 'method'
+  active?: 'home' | 'events' | 'world' | 'domains' | 'method'
 }
 
 const { title, description, active } = Astro.props
 const nav = [
   { href: '/', label: 'Futures', key: 'home' },
+  { href: '/events/', label: 'Events', key: 'events' },
   { href: '/world/', label: 'World', key: 'world' },
   { href: '/domains/', label: 'Domains', key: 'domains' },
   { href: '/method/', label: 'Method', key: 'method' },
@@ -65,5 +67,6 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
         <span>Doom Analysis, by <a class="underline" href="https://charlesazam.com">Charles Azam</a></span>
       </div>
     </footer>
+    <WhyHer />
   </body>
 </html>

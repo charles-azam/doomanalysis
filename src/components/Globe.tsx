@@ -9,6 +9,10 @@ import type { WorldMark } from '../model/world.ts'
 /** A place marked on the globe: a country (its ISO numeric code, shaded when the map has it) and a dot at `point`. */
 export type GlobeMark = WorldMark
 export type GlobeArc = { from: [number, number]; to: [number, number] }
+/** A small warning triangle on a country, with a few words on why it is unlivable. */
+export type GlobeSign = { point: [number, number]; label: string; color: string }
+/** A small dot of local news on a country (a debt crisis, a peace that holds), in the colour of good or bad news. */
+export type GlobeNews = { point: [number, number]; label: string; color: string }
 
 type Country = Feature<Geometry, { name: string }>
 const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
@@ -35,11 +39,14 @@ export function Globe({
   focus,
   spin,
   onPick,
+  onHover,
   land,
   scale,
   dots,
   picked,
   fills,
+  signs,
+  news,
 }: {
   marks: GlobeMark[]
   arcs: GlobeArc[]
@@ -47,6 +54,8 @@ export function Globe({
   focus: [number, number] | null
   spin: boolean
   onPick?: (place: { id: string; name: string } | null) => void
+  /** The country under the pointer, with the pointer's position in the canvas; null when it leaves. */
+  onHover?: (hover: { id: string; name: string; x: number; y: number } | null) => void
   land?: string
   /** When given, a country is shaded by its share over this one (the largest share gets the full colour), on a square-root scale. */
   scale?: number
@@ -56,17 +65,21 @@ export function Globe({
   picked?: string | null
   /** A colour per country (ISO numeric code), under the marks' shading. */
   fills?: Record<string, string>
+  /** Warning signs with their words, drawn after the marks' dots; a sign whose words find no free place keeps only its triangle. */
+  signs?: GlobeSign[]
+  /** Local news: small dots, labelled last, where there is room. */
+  news?: GlobeNews[]
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0, land: channels({ hex: plainLand }) })
-  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills })
+  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, onHover: onHover, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills, signs: signs ?? [], news: news ?? [] })
   const target = useRef<[number, number] | null>(null)
   const longitude = focus === null ? null : focus[0]
   const latitude = focus === null ? null : focus[1]
 
   // The drawing loop reads what to draw from here, so a new set of marks never restarts it.
   useEffect(() => {
-    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills }
+    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, onHover: onHover, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills, signs: signs ?? [], news: news ?? [] }
   })
 
   // A new focus sets a target the globe eases towards; dragging cancels it.
@@ -202,9 +215,47 @@ export function Globe({
         }
         dots.push({ x: spot[0], y: spot[1], radius: radius, label: mark.label })
       }
+      // Warning signs: a triangle on the country, its words placed with the labels.
+      const signed: { x: number; y: number; radius: number; label: string; small: boolean }[] = []
+      for (const sign of now.signs) {
+        if (geoDistance(sign.point, centre) > 1.4) continue
+        const spot = projection(sign.point)
+        if (spot === null) continue
+        const half = 6
+        context.beginPath()
+        context.moveTo(spot[0], spot[1] - half - 1)
+        context.lineTo(spot[0] + half, spot[1] + half - 1)
+        context.lineTo(spot[0] - half, spot[1] + half - 1)
+        context.closePath()
+        context.fillStyle = sign.color
+        context.fill()
+        context.strokeStyle = '#ffffff'
+        context.lineWidth = 1.5
+        context.stroke()
+        context.fillStyle = '#ffffff'
+        context.fillRect(spot[0] - 0.75, spot[1] - 3, 1.5, 3.5)
+        context.fillRect(spot[0] - 0.75, spot[1] + 1.5, 1.5, 1.5)
+        signed.push({ x: spot[0], y: spot[1], radius: half, label: sign.label, small: true })
+      }
+      // Local news: small dots in the colour of good or bad news.
+      const told: { x: number; y: number; radius: number; label: string; small: boolean }[] = []
+      for (const item of now.news) {
+        if (geoDistance(item.point, centre) > 1.4) continue
+        const spot = projection(item.point)
+        if (spot === null) continue
+        context.beginPath()
+        context.arc(spot[0], spot[1], 3.5, 0, 2 * Math.PI)
+        context.fillStyle = item.color
+        context.fill()
+        context.strokeStyle = '#ffffff'
+        context.lineWidth = 1.2
+        context.stroke()
+        told.push({ x: spot[0], y: spot[1], radius: 3.5, label: item.label, small: true })
+      }
       // Labels after the dots, the first mark first: to the right of its dot, else left, below or above; a label with no free place is left out.
-      const taken: { left: number; top: number; right: number; bottom: number }[] = dots.map((dot) => ({ left: dot.x - dot.radius, top: dot.y - dot.radius, right: dot.x + dot.radius, bottom: dot.y + dot.radius }))
-      for (const dot of dots) {
+      const taken: { left: number; top: number; right: number; bottom: number }[] = [...dots, ...signed, ...told].map((dot) => ({ left: dot.x - dot.radius, top: dot.y - dot.radius, right: dot.x + dot.radius, bottom: dot.y + dot.radius }))
+      for (const dot of [...dots.map((dot) => ({ ...dot, small: false })), ...signed, ...told]) {
+        context.font = dot.small ? '500 11px ui-sans-serif, system-ui, sans-serif' : '600 12px ui-sans-serif, system-ui, sans-serif'
         const width = context.measureText(dot.label).width
         const reach = dot.radius + 4
         const places = [
@@ -236,9 +287,28 @@ export function Globe({
       state.current.lastY = event.clientY
       element.setPointerCapture(event.pointerId)
     }
+    /** The country under a point of the canvas, if any, on the visible side of the globe. */
+    const countryAt = (x: number, y: number): { id: string; name: string } | null => {
+      const point = projection.invert?.([x, y])
+      const view = state.current
+      if (point === undefined || point === null || geoDistance(point, [-view.rotation[0], -view.rotation[1]]) > Math.PI / 2) return null
+      const hit = countries.find((country) => geoContains(country, point))
+      return hit === undefined || hit.id === undefined ? null : { id: String(hit.id), name: hit.properties.name }
+    }
+    let lastHover = 0
     const move = (event: PointerEvent): void => {
       const view = state.current
-      if (!view.dragging) return
+      if (!view.dragging) {
+        const now = performance.now()
+        if (input.current.onHover === undefined || now - lastHover < 60) return
+        lastHover = now
+        const box = element.getBoundingClientRect()
+        const x = event.clientX - box.left
+        const y = event.clientY - box.top
+        const hit = countryAt(x, y)
+        input.current.onHover(hit === null ? null : { ...hit, x: x, y: y })
+        return
+      }
       const dx = event.clientX - view.lastX
       const dy = event.clientY - view.lastY
       if (Math.abs(dx) + Math.abs(dy) > 2) view.moved = true
@@ -254,18 +324,14 @@ export function Globe({
       view.restUntil = performance.now() + 4000
       if (view.moved) return
       const box = element.getBoundingClientRect()
-      const point = projection.invert?.([event.clientX - box.left, event.clientY - box.top])
-      if (point === undefined || point === null || geoDistance(point, [-view.rotation[0], -view.rotation[1]]) > Math.PI / 2) {
-        input.current.onPick?.(null)
-        return
-      }
-      const hit = countries.find((country) => geoContains(country, point))
-      input.current.onPick?.(hit === undefined || hit.id === undefined ? null : { id: String(hit.id), name: hit.properties.name })
+      input.current.onPick?.(countryAt(event.clientX - box.left, event.clientY - box.top))
     }
+    const leave = (): void => input.current.onHover?.(null)
     element.addEventListener('pointerdown', down)
     element.addEventListener('pointermove', move)
     element.addEventListener('pointerup', up)
     element.addEventListener('pointercancel', up)
+    element.addEventListener('pointerleave', leave)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
@@ -273,6 +339,7 @@ export function Globe({
       element.removeEventListener('pointermove', move)
       element.removeEventListener('pointerup', up)
       element.removeEventListener('pointercancel', up)
+      element.removeEventListener('pointerleave', leave)
     }
   }, [])
 

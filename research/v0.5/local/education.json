@@ -1,0 +1,260 @@
+{
+  "family": "education and science",
+  "tables": [
+    {
+      "spec": {
+        "id": "education-index",
+        "source": {
+          "article": "Education Index",
+          "revision": 1350337948,
+          "date": "2026-04-21"
+        },
+        "header": "Country | 2023 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 | 2012 | 2011 | 2010 | 2009 | 2008 | 2007 | 2006 | 2005 | 2004 | 2003 | 2002 | 2001 | 2000 | 1999 | 1998 | 1997 | 1996 | 1995 | 1994 | 1993 | 1992 | 1991 | 1990",
+        "value": 1,
+        "label": "Education Index",
+        "unit": "index from 0 to 1, 2023"
+      },
+      "rows": 185,
+      "covered": 152,
+      "figure": "UNDP Education Index (schooling and expected schooling), 2023, 0 to 1; the same row also holds every year back to 1990",
+      "trend": "same table, same row: the 2010 column (value 11, 152 countries) and the 2000 column (value 21) give change since 2010 or 2000; no second spec needed",
+      "sample": [
+        "AFG value=0.38 | Afghanistan | 0.38 | 0.414 | 0.413 | 0.408 ... 0.372 (2010) ... 0.235 (2000)",
+        "ALB value=0.74 | Albania | 0.74 | 0.746 | 0.743 ... 0.671 (2010)",
+        "DZA value=0.68 | Algeria | 0.68 | 0.672 | 0.668 ... 0.626 (2010)"
+      ]
+    },
+    {
+      "spec": {
+        "id": "youth-literacy",
+        "source": {
+          "article": "List of countries by literacy rate",
+          "revision": 1386215505,
+          "date": "2026-11-17"
+        },
+        "header": "Country | Youth(15 to 24) | Adult(25 to 64) | Elderly(65+) | Youth GenderParity Index",
+        "value": 1,
+        "label": "Youth literacy",
+        "unit": "% of ages 15 to 24, latest year of the row"
+      },
+      "rows": 226,
+      "covered": 158,
+      "figure": "UNESCO literacy rate of people aged 15 to 24, latest year given per country (varies, e.g. 2012 to 2020); elderly (col 5) and adult (col 3) rates sit in the same row, so the gap shows momentum",
+      "trend": "same row: adult rate (value 3) and elderly rate (value 5) against youth rate show how fast literacy has risen across generations; Afghanistan youth 65.0 vs elderly 20.3",
+      "sample": [
+        "AFG value=65 | Afghanistan * | 65.0 | 2020 | 31.7 | 2011 | 20.3 | 2011 | 0.5 | 2011",
+        "ALB value=99.2 | Albania * | 99.2 | 2012 | 97.2 | 2012 | 86.9 | 2012 | 1.0 | 2012"
+      ]
+    },
+    {
+      "spec": {
+        "id": "tertiary",
+        "source": {
+          "article": "List of countries by tertiary education attainment",
+          "revision": 1389824599,
+          "date": "2026-12-05"
+        },
+        "header": "Country/Territory | Year | Age Included | Population | Attained tertiary education | Ref",
+        "after": "== National statistics ==",
+        "value": 5,
+        "label": "Adults with tertiary education",
+        "unit": "% of the adult population, year in the row"
+      },
+      "rows": 196,
+      "covered": 140,
+      "figure": "share of adults with a tertiary degree, national statistics, year and age cut-off vary per row (e.g. Albania 2022, 19.73)",
+      "trend": "none",
+      "sample": [
+        "ALB value=19.73 | Albania | 2022 | ≥ 25 | 1,742,061 | 343,756 | 19.73",
+        "DZA value=7.6 | Algeria | 2008 | ≥ 6 | | | 7.6",
+        "AND value=38.2 | Andorra | 2024 | ≥ 18 | | | 38.2"
+      ]
+    },
+    {
+      "spec": {
+        "id": "rd-gdp",
+        "source": {
+          "article": "List of sovereign states by research and development spending",
+          "revision": 1380048726,
+          "date": "2026-10-13"
+        },
+        "header": "Country | WB | OECD",
+        "after": "== List (% of GDP) ==",
+        "value": 1,
+        "label": "Research and development spending",
+        "unit": "% of GDP, World Bank, year in the row"
+      },
+      "rows": 155,
+      "covered": 136,
+      "figure": "World Bank R&D expenditure as a share of GDP, latest year in the row (e.g. Albania 0.20 in 2022)",
+      "trend": "none",
+      "sample": [
+        "ALB value=0.2 | Albania | 0.20 | 2022",
+        "DZA | Algeria | 0.44 | 2024",
+        "AGO | Angola | 0.03 | 2016"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "education-collapse",
+      "tone": "bad",
+      "title": "Schools shut down in {country}",
+      "yes": "Between 2026 and the end of {year}, schools in {country} are closed to most pupils for a full school year or more, through war, state breakdown, a government ban or a teachers' strike, so that the country's Education Index falls clearly below its 2023 level.",
+      "no": "Between 2026 and the end of {year}, schools in {country} are never closed to most pupils for a full school year or more, through war, state breakdown, a government ban or a teachers' strike, so that the country's Education Index does not fall clearly below its 2023 level.",
+      "applies": "all",
+      "tables": [
+        "education-index",
+        "youth-literacy"
+      ]
+    },
+    {
+      "id": "universal-primary-literacy",
+      "tone": "good",
+      "title": "Every young person in {country} can read",
+      "yes": "By the end of {year}, at least 99% of people aged 15 to 24 in {country} can read and write, and this was not so in 2025.",
+      "no": "By the end of {year}, fewer than 99% of people aged 15 to 24 in {country} can read and write, or this was already so in 2025.",
+      "applies": "youth-literacy rows with a youth literacy rate below 95",
+      "tables": [
+        "youth-literacy",
+        "education-index"
+      ]
+    },
+    {
+      "id": "education-index-jump",
+      "tone": "good",
+      "title": "{country} climbs to a high-education country",
+      "yes": "Between 2026 and the end of {year}, the Education Index of {country} rises to 0.8 or more for the first time.",
+      "no": "Between 2026 and the end of {year}, the Education Index of {country} never rises to 0.8 or more for the first time.",
+      "applies": "education-index rows with a value below 0.8",
+      "tables": [
+        "education-index"
+      ]
+    },
+    {
+      "id": "graduate-boom",
+      "tone": "good",
+      "title": "Universities expand in {country}",
+      "yes": "Between 2026 and the end of {year}, the share of adults in {country} with a tertiary degree rises to at least 30% for the first time.",
+      "no": "Between 2026 and the end of {year}, the share of adults in {country} with a tertiary degree never rises to at least 30% for the first time.",
+      "applies": "tertiary rows with a value below 30",
+      "tables": [
+        "tertiary",
+        "education-index"
+      ]
+    },
+    {
+      "id": "research-surge",
+      "tone": "good",
+      "title": "{country} becomes a research power",
+      "yes": "Between 2026 and the end of {year}, {country} spends at least 2% of its GDP on research and development for the first time.",
+      "no": "Between 2026 and the end of {year}, {country} never spends at least 2% of its GDP on research and development for the first time.",
+      "applies": "rd-gdp rows with a value below 2",
+      "tables": [
+        "rd-gdp"
+      ]
+    },
+    {
+      "id": "brain-drain",
+      "tone": "bad",
+      "title": "Brain drain empties {country}'s universities",
+      "yes": "Between 2026 and the end of {year}, a large part of the university graduates and researchers of {country} leave the country in a few years, and its research spending as a share of GDP falls by a third or more.",
+      "no": "Between 2026 and the end of {year}, no large part of the university graduates and researchers of {country} leaves the country in a few years with its research spending as a share of GDP falling by a third or more.",
+      "applies": "rd-gdp rows with a value above 0.3",
+      "tables": [
+        "rd-gdp",
+        "tertiary",
+        "education-index"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Education in {country}",
+    "keywords": "literacy|enrol|school|dropout|out of school|PISA|compulsory|universit|teacher|strike|closed|ban|girls",
+    "checked": [
+      "France: Education in France rev 1389531519 (2026-12-04), 149 lines; paragraphs on literacy, enrolment table, PISA 2018 rank (26th), school-system structure, compulsory schooling and teachers match",
+      "Nigeria: Education in Nigeria rev 1389525186 (2026-12-04), 134 lines; paragraphs on enrolment by state, Universal Primary Education, informal education and literacy programmes, girls' enrolment match",
+      "India: Education in India rev 1389338451 (2026-12-03), 419 lines; paragraphs on literacy, enrolment (2011), independence-era programmes against low literacy, 2019 policy draft, grades 1-8 enrolment match",
+      "Brazil: read requested but still queued behind the shared reader lock when I stopped, so not checked; no evidence it is missing"
+    ]
+  },
+  "links": [
+    {
+      "from": "education-collapse",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Children out of school for years leave a generation with fewer skills and less trust in the state, which raises the chance of breakdown later."
+    },
+    {
+      "from": "war",
+      "to": "education-collapse",
+      "scope": "same country",
+      "why": "Fighting closes, occupies or destroys schools and drives teachers and families out."
+    },
+    {
+      "from": "state-breakdown",
+      "to": "education-collapse",
+      "scope": "same country",
+      "why": "Without a functioning government, teachers are not paid and schools do not open."
+    },
+    {
+      "from": "universal-primary-literacy",
+      "to": "research-surge",
+      "scope": "same country",
+      "why": "A literate young population is the base from which a country can fund and staff research."
+    },
+    {
+      "from": "education-index-jump",
+      "to": "graduate-boom",
+      "scope": "same country",
+      "why": "More years of schooling feed secondary completion and more entrants to universities."
+    },
+    {
+      "from": "research-surge",
+      "to": "technology",
+      "scope": "world",
+      "why": "A country that spends heavily on research leads or shares new technologies, which the catalogue tracks."
+    },
+    {
+      "from": "brain-drain",
+      "to": "research-surge",
+      "scope": "same country",
+      "why": "Researchers who leave remove the staff that research spending would use."
+    },
+    {
+      "from": "brain-drain",
+      "to": "research-surge",
+      "scope": "neighbours",
+      "why": "Graduates who leave one country often arrive in the nearest richer country, which gains staff for research."
+    },
+    {
+      "from": "education-collapse",
+      "to": "brain-drain",
+      "scope": "same country",
+      "why": "Families with means leave when schools and universities shut."
+    },
+    {
+      "from": "universal-primary-literacy",
+      "to": "hunger-crisis",
+      "scope": "same country",
+      "why": "Literate farmers and workers can use better methods and organise relief, lowering famine risk."
+    },
+    {
+      "from": "debt-crisis",
+      "to": "education-collapse",
+      "scope": "same country",
+      "why": "Public spending on teachers and schools is cut when a government cannot pay its debts."
+    }
+  ],
+  "missing": [
+    "PISA, TIMSS and PIRLS: Wikipedia has only a PISA score table (maths, 2000 to 2022, 79 of the 159 countries asked), none for poor countries, so it is not used",
+    "Mean and expected years of schooling per country (only as a part of HDI, not a separate table)",
+    "School enrolment rates (primary, secondary), completion rates and children out of school: no per-country list found",
+    "University rankings per country: no table; world university rankings list institutions",
+    "Brain drain or emigration of graduates per country: no table",
+    "Education spending as % of GDP: only a list as share of government spending, revision of 2024-12-08, years 2014 to 2017, 117 countries (tried, not kept)",
+    "Teachers' strikes, school closures and attacks on schools by country and year",
+    "Girls banned from school and school closures in Afghanistan appear only in article prose, with no table",
+    "Reading was done by the shared reader only; the Brazil education article was queued and not read, and the reader search command never returned (lock contention), so candidate lists were found by direct article titles"
+  ]
+}

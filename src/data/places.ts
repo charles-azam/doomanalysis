@@ -29,12 +29,15 @@ for (const shape of features) {
 }
 
 /** The place for an ISO 3166-1 alpha-3 code, or undefined if the code is unknown or the map does not have it. */
+const placeCache = new Map<string, Place | undefined>()
 export function placeOf({ iso3 }: { iso3: string }): Place | undefined {
+  if (placeCache.has(iso3)) return placeCache.get(iso3)
   const numeric = countries.alpha3ToNumeric(iso3)
   const shape = numeric === undefined ? undefined : byNumeric.get(numeric)
-  if (numeric === undefined || shape === undefined) return undefined
-  const [lon, lat] = middle({ shape: shape })
-  return { iso3: iso3, numeric: numeric, name: shortNames[shape.properties.name] ?? shape.properties.name, point: [Number(lon.toFixed(2)), Number(lat.toFixed(2))] }
+  const [lon, lat] = shape === undefined ? [0, 0] : middle({ shape: shape })
+  const place = numeric === undefined || shape === undefined ? undefined : { iso3: iso3, numeric: numeric, name: shortNames[shape.properties.name] ?? shape.properties.name, point: [Number(lon.toFixed(2)), Number(lat.toFixed(2))] as [number, number] }
+  placeCache.set(iso3, place)
+  return place
 }
 
 /** Every valid ISO 3166-1 alpha-3 code. */

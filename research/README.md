@@ -9,6 +9,23 @@ they had when written (`pdoom/...`, local temp folders): the site lived in `pdoo
 Downloaded sources (reports, PDFs, datasets, about 1.7 GB) are not stored here. Every number on a card cites its source
 URL, and the data pipeline downloads what it needs (see `../README.md`).
 
+## v0.5 (6 December 2026): deep futures and local news
+
+- `v0.5/design.md`: the design of the deep futures.
+- `v0.5/audit-causes.md` and `.json`: where doom starts, asked in reworded forms and of other decision models
+  (`../scripts/audit-causes.ts`).
+- `v0.5/review-<set>.md`: GPT-6 Luna's reading of the answers whose forms disagree most (`npm run review`).
+- `v0.5/superintelligence.md`: what Wikipedia says of the shapes superintelligence could take, 132 quotes.
+- `v0.5/news-sources.md`: Wikipedia lists for richer news (crime, climate, wars under way).
+- `v0.5/local/<family>.json`: what the Sonnet agents found for each family of local news asked of every country
+  (debt, prices, malaria, HIV and tuberculosis, hunger, access to power and the internet, governance, migration,
+  education): the tables, each checked with `../scripts/try-table.ts`, the events they proposed, the topic article,
+  and what Wikipedia lacks. The families on the site (`../src/data/deep/local.ts`) were taken from them, and crime
+  and the local climate from `v0.5/news-sources.md`.
+- `v0.5/struggles/proposed.json`: each country's own struggles as the research agents proposed them, with the
+  sentences they copied; `v0.5/struggles/review.json`: a second agent's corrections of titles and tones. `npm run
+  struggles` applies them and keeps the struggles whose quotes it finds word for word (`../src/data/deep/struggles.json`).
+
 ## v0.4 (5–6 December 2026), the rebuild
 
 "P(doom), based on Wikipedia and Jev." The facts live in `../src/data/chains/*.json`, each quote pinned to a Wikipedia

@@ -24,8 +24,10 @@ both as a counterforce and as a risk.
   overwrites it.
 - Nothing goes live with a made-up chance. `DOOM_MOCK=1` (`npm run dev:mock`) fills the pages with invented answers
   and a red banner, for previews only. A page built without it shows only what Jev answered.
-- Never edit by hand `src/data/answers/*.json`, `src/data/model.json`, `src/data/world/tables.json` or
-  `src/data/world/countries.json`: they come from `npm run judge`, `npm run simulate` and `npm run tables`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
+- Never edit by hand `src/data/answers/*.json`, `src/data/model.json`, `src/data/world/tables.json`,
+  `src/data/world/countries.json`, `src/data/deep/catalogue.json`, `src/data/deep/proposals.json`,
+  `src/data/deep/model.json` or `public/deep/`: they come from `npm run judge`, `npm run simulate`, `npm run tables`,
+  `npm run catalogue`, `npm run propose` and `npm run futures`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
   Wikipedia, and `npm run chain` must accept it.
 - Show visual changes in the local preview (`npm run dev`) before shipping.
 
@@ -46,7 +48,8 @@ He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 
   and toggles. What he wants is "seeing the world or seeing the future in some way that is very ambitious… we need
   to surprise them", because "people only want to live within their ChatGPT window" and the site must go deep to
   be read at all. He chose the centrepiece: a future is dealt to each visitor. A static schema of dependencies per
-  domain is fine.
+  domain is fine. One slider is wanted (6 December 2026): through the years of the future being played, "back to
+  today, all the way to 2100", with a picker for any future's number and another future at the end.
 - **World first, then countries.** Countries entered the futures on 6 December 2026, as places (below).
 - v0.3 is the Git tag `v0.3`. Its addresses redirect (`worker/index.ts`).
 
@@ -80,7 +83,115 @@ gives more information"). Then he set the yardstick:
   Jev gave under 3% (its floor: about 1% on most grades it does not believe). One luck shared by every country was
   tried and dropped: in a few futures in a hundred it put every country on its best grade, even in a collapse. On the home globe: her life today at
   the start, struck countries in red as the film runs, 2100 grades at the end; a click opens the country's card.
-- Not done: migration ("swarmed by migrants") and how one country's fate moves another's.
+- Not done: migration ("swarmed by migrants").
+- The card's label for genital cutting is "Special discrimination towards women" (Charles, 6 December 2026: the
+  article's name was "a little bit too much"). The quotes stay word for word.
+
+## Deep futures (6 December 2026, decided by Charles)
+
+He asked for futures "way more developed, meaning that each year something should happen, or not": wars between
+countries, breakthroughs made by named countries and "shared with other countries or not, or at least sold", "all
+kinds of diseases" (a list of the diseases to cure), states breaking down, and countries feeling what happens to the
+others: in a Russia–China nuclear war, "I don't see how Europe stays perfectly blue while the others are
+suffering". "Go deep. Take your time. Surprise me." His rules:
+
+- **Wikipedia, Jev, arithmetic.** "Every data point comes from Wikipedia. The core of what we are doing is
+  Wikipedia, Jev, and simple order-of-magnitude computations." A cross probability comes from Jev or from a
+  computation simple enough to state; "for any data we need that we are missing, we'll be asking Jev". Most text on
+  the site is Wikipedia's own: each thing is shown with the opening of its article ("I'm a huge Wikipedia nerd").
+- **Re-runnable.** Part of the result is "deterministically written based on simple but clear and correct
+  reasoning, and the rest is based on one model that can be swapped". Three commands redo it from the pinned
+  revisions: `npm run catalogue`, `npm run propose`, `npm run catalogue` again, `npm run judge -- --set deep`,
+  `npm run futures`.
+- **A language model, for what is not a chance** (6 December 2026, Charles: "you are allowed to use gpt 6 luna";
+  Claude Haiku 5.5 offered too, same price, left aside because it needs a separate Anthropic key). GPT-6 Luna
+  (`openai/gpt-6-luna` through OpenRouter, `judge/luna.ts`) does two jobs and gives no number:
+  - `npm run propose` (`src/data/deep/proposals.json`): it names wars between two states that no list holds, and for
+    each technology the countries that lead it. Each enters only with sentences it copied from the Wikipedia
+    article, found there character for character by code; its own words are kept nowhere. A war it proposed says
+    so on `/events/`.
+  - `npm run review -- --set <set>` (`research/v0.5/review-<set>.md`): it reads the answers whose forms disagree
+    most and says whether a form looks misread. Its first reading of the world set found opposites that were not
+    exact negations ("at the end of 2050" against "before the end of 2050", "ruin" against "lastingly ruin"); they
+    were reworded and the world set asked again (P(doom) 21.1% → 20.0%, part of it Jev's sampling noise).
+- **Five hundred futures, each big.** "100 or 1,000 of them is already enough and should always be big and
+  expensive." He offered $100 of Jev; the key's limit is $50. Judging how far each event reaches costs about $0.07 a
+  future (about 200 requests, each asked in two forms); Charles chose 500 futures asked twice over 1,000 asked once.
+- **Absolute grades.** "I don't really want to see countries doing better. I want to see countries doing good…
+  Libya will likely never be blue." A country's 2100 grade is the one Jev finds likeliest for its case; no draw.
+- **Show the interdependencies** (climate leading to war, one country shutting down and the others): arcs on the
+  globes, "what leads to what" on `/events/`, "reached most often by events in" on `/world/`.
+
+How it works:
+
+- **Catalogue** (`npm run catalogue`, `src/data/deep/sources.ts`, readers in `src/model/catalogue.ts`): the emerging
+  technologies of "List of emerging technologies"; causes of death from "List of causes of death by rate" (injuries
+  left out, under 0.5 deaths per 100,000 a year left out); "Eradication of infectious diseases"; wars between two
+  states (territorial disputes, the war chain's boxes, every pair of nuclear powers in no common alliance); a
+  breakdown for every country asked; the climate tipping elements; a supply cut wherever one country holds half of a
+  box. What joins countries: land borders, military alliances, leading trade partners, research spending, warheads.
+- **Jev, once** (`src/data/deep/questions.ts`, `src/data/answers/deep.json`), in stages: what is already so in
+  2025; the chance by 2035, 2050 and 2100 with and without superintelligence (of the end, for what is already so);
+  a technology's first country and how it spreads; cross effects chosen by rule (`deepLinks`); each country's
+  grade in 2100 by world outcome × ruined / at war / touched / spared × new technologies early / late.
+- **Simulation** (`src/model/deep.ts`): yearly chances on top of the skeleton's futures, scaled until each thing
+  happens as often as Jev said. A skeleton catastrophe of war or civil war happens through a war or breakdown of
+  the catalogue: one under way grows into it, else (from level 2) a new one is drawn by Jev's chances. Size rules: a
+  war of 10% of humanity needs two nuclear powers; a war or breakdown of 1% needs 1% of humanity among its people.
+  Of several cross effects on one thing that have happened, only the strongest raise and the strongest lowering
+  count: Jev judged each pair alone, and multiplied together they made wars snowball (55 a future, a war between
+  Canada and the United States in 52% of futures where Jev said at most 12%; now 36 and 13%). Scaling never sets a
+  stretch of years to zero (a zero cannot be raised again), and up to 2035 the chances with superintelligence take
+  the scaling of the world without it, for futures where it comes before 2035.
+- **Jev in every future** (`src/data/deep/reach.ts`, `src/data/answers/reach.json`, kept by a hash of the request):
+  how far each war, breakdown, cut and catastrophe reaches the countries code lists (neighbours, allies, trade
+  partners; everyone for 10% of humanity or more), with the history of that future, twenty countries a request.
+  A request carries the places' rows of borders and trade, and a listed country's trade row only where it names a
+  place: about 3,500 tokens, so 500 futures cost about $35.
+- **Fates** (`src/model/chronicle.ts`): the likeliest of Jev's answers for each country's case. Output:
+  `public/deep/futures/<n>.json`, `public/deep/catalogue.json`, `public/deep/countries.json`.
+
+## Local news (6 December 2026, decided by Charles)
+
+"I hope the calendar will be more full of local data and local things happening. It could be good or bad. For
+instance, debt crisis in France, Nigeria, reducing malaria." Then: "every country, when going on that page, should
+feel like, okay, we know your situation and your internal struggles… that website was written by a guy from
+Colombia because I'm from Colombia, and I recognize some local problems."
+
+- **Families asked of every country** (`src/data/deep/local.ts`): debt, prices and jobs, malaria, HIV, tuberculosis and
+  cholera, hunger, migration, power and the internet, rule (coups, corruption, press freedom), school, crime, heat,
+  water and floods. Each has its own
+  Wikipedia tables (in `src/data/world/country-tables.ts` with `local: true`: shown folded on the country card, never
+  sent with the country's grade, so the grades Jev gave stay as asked). Each also has the country's own article on
+  the subject ("Economy of France", else the next title listed), whose matching sentences are quoted. Each event has
+  rules for the countries it is asked of, any one enough: a figure in a table ("debt above 90% of GDP"), or, for
+  malaria, tuberculosis and cholera, which have no table by country, the article naming them. No malaria event in
+  Norway; none either where a sentence says the country is free of it ("In 2024, Egypt was officially certified as
+  malaria-free", in its own article or in "Eradication of malaria"): asked there, Jev gave China, certified in
+  2021, a 43% chance of being certified by 2035. The catalogue lists each country left out and why. Sonnet agents found the
+  tables and checked each with the site's reader (`scripts/try-table.ts`); their findings are in
+  `research/v0.5/local/`. Events whose tone would be a political judgment were left out (a share of residents born
+  abroad). The events are statements with {year}, never figures.
+- **Each country's own struggles** (`src/data/deep/struggles.json`, from `npm run struggles`): research agents read
+  each country's Wikipedia articles and proposed its named struggles: the ELN in Colombia, pension strikes in France.
+  The raw proposals are in `research/v0.5/struggles/proposed.json`; a second agent checked each title and tone
+  against its statements (`review.json`, applied by the same command). Each enters only with whole sentences found
+  character for character in the article, pinned to the revision read. Tone is how a low or middle-class woman lives
+  there, never politics: a political event that is not clearly good or bad for her (an independence referendum, an
+  election annulled) stays, grey, with the tone `neutral`.
+- **Jev**: one request per family and country, every event by 2035, 2050 and 2100, with and without
+  superintelligence (question kind `series`). Then, per country, how each event changes if its state breaks down or
+  it goes to war, and whether the events marked `breaks` (a debt crisis, a famine, a coup) break the state. These
+  are cross effects like the others.
+- **Futures**: local news is simulated like every other thing. A future's file keeps it apart, one short row per event
+  (`local` in `DeepFutureFile`). Each country's news and the lines Jev was sent are in `public/deep/countries/<iso3>.json`,
+  fetched when the country is opened. The film lists local news under the world's events and dots the year's news
+  on the globe. The country card and `/world/` show what the country is going through, with Jev's chance by 2100.
+- **Opposite news kept apart**: Jev gives high chances by 2035 to many events at once, so a country could see
+  malaria deaths fall tenfold and malaria resurge in the same year. The pairs of events that tell opposite stories
+  (`apart` in each family) happen at least five years apart in one country (`apartYears` in `src/model/deep.ts`): the
+  second one's chance waits, and scaling still gives back Jev's chances. No pair holds an event that `breaks`, the
+  only local events that move anything else, so the wars, breakdowns and catastrophes of a future do not change.
 
 ## Page rules (Charles's words in quotes)
 
@@ -89,19 +200,44 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - Charts first. Each chart has a title, one grey line (what is measured · Lower/Higher is better) and the chart.
   No prose between charts; explanations belong on the method page.
 - Remove every sentence that is not necessary. No version history, no "Update: …" notes ("nobody cares").
-- Don't open with one big figure ("typical analysis is not starting with one figure"). But P(doom) must be easy to
-  find, as in v0.3: the home page opens on a chart of it (all futures, with and without SI, by cause).
+- The method is taught by small details, not by text (Charles, 6 December 2026, on a block of definitions: "It's
+  already too much text… comments are slop"). Visitors judge the site in five seconds, on the map and the future
+  breaking down year by year. Who is judged is said once, in the legend under the globe ("how a woman of the low or
+  middle class lives"); what a grade means shows on hover; a country where she cannot live carries a warning sign
+  with a few words on why. Definitions go in a chart's grey line or on the method page.
+- Don't open with one big figure ("typical analysis is not starting with one figure"). The home page opens on the
+  future being played (Charles, 6 December 2026: visitors judge in five seconds, so "start with a simulation"); the
+  chart of P(doom) (all futures, with and without SI, by cause) comes right after it.
 - A lean first view; more appears as you scroll. Each domain keeps one colour on every chart; no emoji.
-- Home: P(doom) by 2100 and where doom starts → the dealt future (with its globe of places) → How it ends → How bad, and why → Over time →
-  What leads to what → Domains.
+- **Every figure opens where it comes from** (Charles, 6 December 2026: "I need to be able to click on 20% to understand
+  where that data comes from"; less on screen, more behind a click). On the home page each figure and cause opens a
+  panel (`src/data/why.ts`, `WhyPanel.astro`, native `popover`): Jev's question word for word, the option or what was
+  taken as given, its answer in each form, the facts sent, then the arithmetic or the simulation.
+- Home: the dealt future (a deep future: its globe, its year slider, its chronicle year by year; hovering a country
+  says what has struck it) → P(doom) by 2100 and where doom starts → How it ends → How bad, and why → Over time → What leads to what → Domains.
+- The chronicle (Charles, 6 December 2026: "i need to be able to pause and to click on each event… there are too many
+  events"): one block per year, its weightiest events first (catastrophes, superintelligence and the other steps,
+  wars, breakdowns, cuts, tipping points, cures, technologies), three per past year, more for the year being played,
+  then local news by country, most populous first. "+ N more" or the year opens it in full. The film holds while the
+  pointer is over the list, and stops when a line is clicked or touched.
+- `/events/`: every thing of the catalogue by kind, with Jev's chances and how often it happened; then what leads
+  to what.
 - `/domains/`: the nine domains, each with its five highest-ranked boxes. The nav's "Domains" goes there.
-- `/world/`: "how the world works", by category ("semi conductor we see all companies, petrol we see the shares").
+- `/world/`: the countries (Charles, 6 December 2026: "make the world page the countries page"): her life today and
+  in 2100 side by side, a globe each, and the people in each grade today and in 2100 ("both to see a before / after
+  comparison"); how often each country is struck, its ties, and where the events that reach it start.
+- `/holders/`: what `/world/` was before, "how the world works", by category ("semi conductor we see all companies, petrol we see the shares").
   One card per box that someone holds, in each domain's ranking order: every holder Wikipedia names, the largest
   first, read from the whole table behind the box (`npm run tables`: the table a chain's top holder is quoted from,
   plus the company tables in `src/data/world/extra-tables.ts`), or from the sentences when there is no table. A
   globe beside the list is shaded by the category in view. A table behind several boxes is shown once.
 - `/<domain>/`: the schema, the ranking, what Jev answers, the links, every quoted fact, what Wikipedia does not say.
-  A box shows the figure it is ranked by; a box with no such figure carries no rank.
+  A box shows the figure it is ranked by and, under it, what that figure counts; a box with no such figure carries
+  no rank. A formula is shown with the quoted figures in place of its names, each linking to its quote (Charles: the
+  names of the variables were not worth showing); a figure quoted as it is needs no formula.
+- `/method/` (Charles, 6 December 2026: "it is what I plan on reading to understand your work", then "make it as
+  dense as possible"): one card per step, each a list of a term and one dense line; numbers computed from the data
+  (the quotes it counts are every quote the site uses, `src/data/quoted.ts`).
 - On SI, Charles cares about which domains and technologies it changes, not who gains by country.
 
 ## The model (v0.4)
@@ -127,12 +263,16 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
   abundance, a stop of leading-edge chip production; how bad the century gets; how people live in 2100; and the
   links between domains, each as "the chance of B if A happens before 2050" and "if A never happens". Every
   question is asked with and without superintelligence ("exists from 2035"), in three forms (plain, facts reversed,
-  statement, scale or options turned around), because Jev answers the same request the same way every time. The
-  published answer is the average; the gap between forms is shown. A request carries every quote of the chains
+  statement, scale or options turned around). Jev was deterministic when this was built; on 6 December 2026 the same
+  request sent four times gave 0.39, 0.41, 0.47 and 0.42, so the forms now also average its sampling noise, and a
+  run is re-run from the stored answers, not by asking again. The published answer is the average; the gap between
+  forms is shown. A request carries every quote of the chains
   its question names, each sentence once (Jev reads 262,144 tokens; a request with all nine chains is about 66,000).
 - **Danger levels** are asked for all causes at once, with all nine chains: one yes/no question per level, "will
   there actually be a catastrophe, whatever its cause, that…", in one request per form. Then, for each level, a
-  pick among the seven causes: where the chain of events starts. Each cause gets that share of the level's yearly
+  pick among the seven causes: where the chain of events starts, with two rules taken as given (AI counts only when
+  it escapes human control; a war over energy or materials starts with energy and materials). The option wording
+  moves most of the split (Open threads, "Where doom starts"). Each cause gets that share of the level's yearly
   chance (`splitLevels` in `src/model/assemble.ts`), so the causes together reach each level as often as Jev said.
   Two designs failed on 6 December 2026 and their answers are kept in `research/v0.4/`: a six-level scale per cause
   (Jev graded how bad a catastrophe would be: 97% for war killing more than half of humanity) and yes/no levels
@@ -151,6 +291,10 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
    reads Wikipedia through `npm run wiki`, writes the chain file and checks it with `npm run chain`; a second,
    independent agent looks for what the first missed. The agents choose boxes and hang quotes on them. They write
    no figure of their own. Their reports, with what each was unsure about, are in `research/v0.4/reports/`.
+   The reader sends the site's address in its User-Agent (Charles, 6 December 2026): Wikipedia allows 10 requests
+   a minute to a client it cannot identify, 200 to one with a contact URL. It sends three requests at a time at
+   most and keeps every revision read, the titles Wikipedia lacks and its searches (`research/v0.4/wikipedia/`,
+   not in Git).
 2. **Check** (`npm run chain -- src/data/chains/*.json`): every quote is found word for word at its pinned
    revision, every formula is evaluated, the graph is connected. `npm run facts` reads the latest revisions and
    lists the quotes that changed. `npm run requests` checks what Jev is sent: every quoted line of every request,
@@ -162,6 +306,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
    questions about places instead (`src/data/answers/places.json`, about $0.16 for all of them).
 4. **Simulate** (`npm run simulate`): builds `src/data/model.json` from the answers and prints how closely the
    simulation gives them back.
+5. **Review** (`npm run review -- --set world`): GPT-6 Luna reads the answers whose forms disagree most; a flag is a
+   reason to reword a question and judge again, never a number.
 
 ## Conventions
 
@@ -176,6 +322,15 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 
 ## Open threads
 
+- **Where doom starts, audited** (6 December 2026, Charles: "AI takeover seems like an unlikely risk… wars much more
+  likely… we are already fighting over energy today"). `scripts/audit-causes.ts`, results in
+  `research/v0.5/audit-causes.md`. The published pick of the cause offers "AI escaping human control, or being used to
+  take control of people": Jev gives it 77% of doom with superintelligence and 43% without. Asked with AI as takeover
+  only (people using AI start where that use starts), AI falls to 17% and 11%, war rises to 58% and 57%. Asked with
+  wars over energy or materials counted as energy and materials, that cause rises from 1% to 52% and 56%. Two other
+  decision models on the published wording give AI 2% to 3% of doom without superintelligence; they put P(doom)
+  itself far higher (46% to 65% with superintelligence, Jev 21%). Charles chose both rewordings (`causeRules` and the
+  phrases in `src/data/questions.ts`); the links between domains keep their wording (`harm`).
 - **The OpenRouter key** in Charles's shell profile is a new one since 6 December 2026 (free tier, $50 limit,
   expires 5 January 2027). A full `npm run judge` costs about $0.15.
 - **What the ranking misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it:
@@ -184,7 +339,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - **What the agents were unsure about** is listed per chain in `research/v0.4/reports/`: single contested
   estimates (25% of humanity for an impact winter, 2 billion for a Toba-size eruption), low ends of ranges,
   figures where Wikipedia disagrees with itself, "hit" meaning exposed in one box and dead in another.
-- **Countries, next**: migration, and links between countries (a war in one country moving another's fate).
+- **Countries, next**: migration. Links between countries now go through Jev's reach in the deep futures; a
+  country's fate does not yet move its neighbours' chances of war or breakdown beyond the rules of `deepLinks`.
   `pipeline/` and `src/data/generated/` are the country data of v0.3, kept untouched and read by nothing.
 - **Re-reading on a schedule**: `npm run facts`, then judge and simulate again, so that the headline moves when
   Wikipedia does; not set up yet.

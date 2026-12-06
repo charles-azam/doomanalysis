@@ -1,4 +1,4 @@
-import { largestMeasure, nodeFigures, weakestFirst, type Chain, type ChainId, type ChainNode, type Holder, type MeasureKind, type NodeFigures, type WikiSource } from './chain.ts'
+import { largestMeasure, nodeFigures, weakestFirst, type Chain, type ChainId, type ChainNode, type Holder, type Measure, type MeasureKind, type NodeFigures, type WikiSource } from './chain.ts'
 
 /**
  * The chains flattened into what the globe shows: every node that someone holds, with its holders placed on the
@@ -67,6 +67,23 @@ export function rankFigure({ kind, figures, nameOf }: { kind: Chain['kind']; fig
   }
   const need = largestMeasure({ figures: figures, kind: 'need' })
   return need >= 1 ? `Need ${trim(need, 2)} times supply` : held
+}
+
+/**
+ * What a box of a schema shows: a figure and, under it, what that figure counts, in the words of its label ("Live
+ * where heat and humidity cause excess deaths by 2100"). The figure it is ranked by comes first (`rankFigure`); a box
+ * without one shows the first other figure Wikipedia gives for it, and a box without any says so.
+ */
+export function boxFigure({ kind, figures, holderLabel, nameOf }: { kind: Chain['kind']; figures: NodeFigures; holderLabel: string | undefined; nameOf: (holder: Holder) => string }): { figure: string; what: string } {
+  const largest = (measureKind: MeasureKind): { measure: Measure; value: number } | undefined => figures.measures.filter((entry) => entry.measure.kind === measureKind && entry.value > 0).sort((a, b) => b.value - a.value)[0]
+  // A share of humanity already says what it is divided by.
+  const label = (measure: Measure): string => (measure.kind === 'exposure' ? measure.label.replace(/\s*÷ (?:today's )?world population(?: in \d{4})?$/, '') : measure.label)
+  const shown = (entry: { measure: Measure; value: number } | undefined): { figure: string; what: string } | undefined => (entry === undefined ? undefined : { figure: formatMeasure({ kind: entry.measure.kind, value: entry.value }), what: label(entry.measure) })
+  const top = figures.holders[0]
+  const held = top === undefined ? undefined : { figure: `${nameOf(top.holder)}${top.share === null ? '' : ` ${formatPercent({ share: top.share })}`}`, what: holderLabel === undefined ? '' : `Share of ${holderLabel}` }
+  const need = largest('need')
+  const ranked = kind === 'cause' ? (shown(largest('exposure')) ?? shown(largest('frequency')) ?? held) : need !== undefined && need.value >= 1 ? { figure: `Need ${trim(need.value, 2)} times supply`, what: need.measure.label } : held
+  return ranked ?? shown(figures.measures[0]) ?? { figure: '', what: 'Wikipedia gives no figure' }
 }
 
 /** The names from a node up to the top of its chain, by the shortest way. */

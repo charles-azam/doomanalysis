@@ -1,0 +1,1078 @@
+{
+ "model": "claude-sonnet-5-5",
+ "changes": [
+  {
+   "iso3": "ZMB",
+   "id": "solar-on-kariba",
+   "title": "Floating solar on Lake Kariba and farm solar parks feed Zambia's grid",
+   "why": "Title claims solar ends reliance on rain-fed dams; yes is only 500 MW of solar connected."
+  },
+  {
+   "iso3": "LKA",
+   "id": "power-cuts-fuel-queues",
+   "title": "Long power cuts and fuel queues return to Colombo and Jaffna",
+   "why": "Title says fifteen-hour cuts; yes only requires 10 hours a day for a week."
+  },
+  {
+   "iso3": "KAZ",
+   "id": "critics-restricted",
+   "title": "Courts jail protesters and critics in Kazakhstan for assembly and speech",
+   "why": "Title describes an ongoing state (torture, restrictions); yes is courts sentencing 10+ people to prison in a year."
+  },
+  {
+   "iso3": "KAZ",
+   "id": "north-aral-second-dam",
+   "title": "Work begins on a second dam to bring the North Aral Sea shore back toward Aralsk",
+   "why": "Title says the North Aral Sea comes back; yes is only that construction of a second dam begins."
+  },
+  {
+   "iso3": "SOM",
+   "id": "mass-casualty-bombing",
+   "title": "Al-Shabaab truck bombs in Mogadishu: another attack with over a hundred dead",
+   "why": "Title says hundreds dead; yes requires at least 100 killed in one attack."
+  },
+  {
+   "iso3": "CHL",
+   "id": "million-march",
+   "tone": "neutral",
+   "why": "A mass march with no deaths is political, not clearly bad for her life."
+  },
+  {
+   "iso3": "CHL",
+   "id": "new-constitution",
+   "tone": "neutral",
+   "why": "Adopting a constitution is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "CHL",
+   "id": "deadly-wildfire",
+   "title": "Deadly wildfires sweep the central regions of Chile",
+   "why": "Title describes wildfires, droughts and floods generally; yes is a wildfire killing at least 50."
+  },
+  {
+   "iso3": "SEN",
+   "id": "electricity-for-all",
+   "title": "Wind in Thiès, solar and gas bring the grid to nearly every Senegalese",
+   "why": "Title says the power cuts end; yes is only 95% of the population connected to the grid."
+  },
+  {
+   "iso3": "SEN",
+   "id": "infant-mortality-20",
+   "title": "Fewer babies die in Senegal as infant mortality keeps falling",
+   "why": "Title describes a past trend, not what happens when yes comes true."
+  },
+  {
+   "iso3": "ROU",
+   "id": "half-million-protest",
+   "tone": "neutral",
+   "why": "A mass protest with no deaths is political, not clearly bad for her life."
+  },
+  {
+   "iso3": "ROU",
+   "id": "election-annulled-again",
+   "tone": "neutral",
+   "why": "An annulled election is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "ESP",
+   "id": "catalonia",
+   "title": "Catalonia votes to leave Spain",
+   "tone": "neutral",
+   "why": "Title says Catalonia only tries; yes is a referendum held and passed. An independence vote is political, so neutral."
+  },
+  {
+   "iso3": "ESP",
+   "id": "terror-attack",
+   "title": "A deadly jihadist or separatist attack on Spanish soil",
+   "why": "\"Another Atocha\" (193 dead) claims a far bigger outcome than a yes of 10 dead."
+  },
+  {
+   "iso3": "ESP",
+   "id": "heat-and-drought",
+   "title": "A deadly heat wave grips the Spanish summer",
+   "why": "Title describes a continuing state and adds drought, which yes does not mention; yes is a heat wave killing 2,000 in a year."
+  },
+  {
+   "iso3": "ESP",
+   "id": "gender-violence",
+   "title": "Killings of women by partners and ex-partners rise again in Spain",
+   "why": "Title is a standing description, not what happens when yes comes true."
+  },
+  {
+   "iso3": "ESP",
+   "id": "homes-built",
+   "title": "Spain permits a surge of new homes",
+   "why": "\"Builds the homes its households need\" claims more than 200,000 permits in a year."
+  },
+  {
+   "iso3": "ESP",
+   "id": "tourist-flats",
+   "title": "Tourist numbers soar as Barcelona, the Balearics and the Canaries are swamped",
+   "why": "Title describes the displacement of locals, while yes is tourist numbers passing 100 million."
+  },
+  {
+   "iso3": "DZA",
+   "id": "beyond-hydrocarbons",
+   "title": "Sonatrach oil and gas fall below half of Algeria's exports",
+   "why": "\"Breaks its dependence\" is bigger than hydrocarbons falling just below half of exports."
+  },
+  {
+   "iso3": "DZA",
+   "id": "hirak-returns",
+   "tone": "neutral",
+   "why": "Mass peaceful protest with no deaths is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "ARG",
+   "id": "vaca-muerta",
+   "title": "Vaca Muerta shale oil lifts Argentina's output to a new high",
+   "why": "\"Doubles output\" is a different, bigger outcome than reaching one million barrels a day."
+  },
+  {
+   "iso3": "IRQ",
+   "id": "power-cuts-protests",
+   "title": "Protests over power cuts and dry taps in Basra and Baghdad turn deadly",
+   "why": "Title only says protesters come out; yes needs protests that kill at least 100."
+  },
+  {
+   "iso3": "IRQ",
+   "id": "isis-attacks",
+   "title": "Islamic State kills dozens in one attack in Anbar, Diyala or Nineveh",
+   "why": "Title says cells strike again; yes needs a single attack killing at least 50."
+  },
+  {
+   "iso3": "IRQ",
+   "id": "kurdistan-oil",
+   "title": "Kurdistan holds an independence referendum as Baghdad and Erbil fight over oil",
+   "tone": "neutral",
+   "why": "Title says Erbil goes quiet on independence, the opposite of yes (a referendum is held); a referendum is political, so neutral."
+  },
+  {
+   "iso3": "UGA",
+   "id": "refugees",
+   "title": "Uganda takes in even more refugees as Sudan and Congo burn",
+   "why": "Title describes a standing state; yes is the refugee population passing three million."
+  },
+  {
+   "iso3": "UGA",
+   "id": "rural-poverty",
+   "title": "Poverty falls in Uganda, village by village",
+   "why": "\"Leaves poverty behind\" claims more than poverty falling below 15% nationally."
+  },
+  {
+   "iso3": "UGA",
+   "id": "clean-water",
+   "title": "Nearly every Ugandan has a protected water source",
+   "why": "\"Every village\" claims more than 95% of people with improved water."
+  },
+  {
+   "iso3": "UGA",
+   "id": "mothers-dying",
+   "title": "Fewer women die in childbirth in Uganda",
+   "why": "Title states the opposite of yes (maternal deaths fall below 100 per 100,000)."
+  },
+  {
+   "iso3": "AFG",
+   "id": "girls-school",
+   "title": "Taliban let girls back into secondary schools",
+   "why": "Title adds women back to work, which yes does not say."
+  },
+  {
+   "iso3": "AFG",
+   "id": "hunger",
+   "title": "Hunger worsens in Afghanistan after drought and aid cuts",
+   "why": "Title states 17 million, not the 20 million of yes, and describes a state."
+  },
+  {
+   "iso3": "CAN",
+   "id": "quebec-referendum",
+   "title": "Quebec votes to leave Canada in a third referendum",
+   "tone": "neutral",
+   "why": "Title says only that sovereigntists want a referendum; yes is a referendum where Quebec votes to leave. A referendum is political, so neutral."
+  },
+  {
+   "iso3": "CAN",
+   "id": "housing-prices",
+   "title": "Home prices fall hard from Toronto to Vancouver",
+   "tone": "neutral",
+   "why": "Title says affordability stays out of reach, the opposite of yes (prices fall 25%). Falling prices are not clearly bad for her."
+  },
+  {
+   "iso3": "CAN",
+   "id": "pharmacare",
+   "title": "Pharmacare covers every Canadian",
+   "why": "Title adds dental care, which yes does not cover."
+  },
+  {
+   "iso3": "CAN",
+   "id": "arctic-fires",
+   "title": "The north burns: wildfires force a mass evacuation in Canada",
+   "why": "Title describes a continuing state; yes is wildfires forcing at least 100,000 to evacuate in a year."
+  },
+  {
+   "iso3": "AGO",
+   "id": "cabinda",
+   "title": "Fighting with the FLEC over Cabinda's oil turns deadly",
+   "why": "Title is a standing description; yes is fighting that kills at least 100 in a year."
+  },
+  {
+   "iso3": "AGO",
+   "id": "lunda",
+   "title": "Clashes with Lunda separatists in the diamond provinces turn deadly",
+   "why": "Title is a standing description; yes is clashes that kill at least 50 in a year."
+  },
+  {
+   "iso3": "MAR",
+   "id": "sahara-settlement",
+   "title": "Morocco and the Polisario sign a deal on Western Sahara",
+   "why": "Title says the autonomy plan is accepted, but yes only requires any signed agreement settling the status."
+  },
+  {
+   "iso3": "BGD",
+   "id": "rab-torture-convictions",
+   "title": "Officers of the Rapid Action Battalion are convicted",
+   "why": "Title says they face court (a trial), but yes requires at least 10 convictions."
+  },
+  {
+   "iso3": "BGD",
+   "id": "dhaka-air-deaths",
+   "title": "Dhaka chokes: air pollution deaths climb",
+   "why": "Title describes a continuing state; yes is a threshold of deaths in a single year being reached."
+  },
+  {
+   "iso3": "BRA",
+   "id": "amazon-clearing-below-2000",
+   "title": "Amazon clearing falls to a fraction of today's",
+   "why": "Title claims near-zero deforestation, but yes is only fewer than 2,000 km2 cleared in a year."
+  },
+  {
+   "iso3": "CHN",
+   "id": "population-below-1-3-billion",
+   "tone": "neutral",
+   "why": "A shrinking population is not clearly good or bad for the daily life of a low or middle class woman."
+  },
+  {
+   "iso3": "IDN",
+   "id": "papua-conflict-deaths",
+   "title": "Free Papua Movement and the army: the Highlands war turns deadlier",
+   "why": "Title says the war goes on (a continuing state); yes is a year with at least 200 killed."
+  },
+  {
+   "iso3": "IDN",
+   "id": "jakarta-floods",
+   "title": "Floods drive Jakarta's people from their homes as the city sinks",
+   "why": "Title describes a continuing state (sinking, sea rise); yes is a single flood displacing at least 100,000."
+  },
+  {
+   "iso3": "IND",
+   "id": "caste-violence",
+   "title": "Deadly attack on Dalits: caste violence kills again",
+   "why": "Title says Dalits still face segregation, a continuing state; yes is a single attack or riot killing at least 20."
+  },
+  {
+   "iso3": "MEX",
+   "id": "disappeared-150000",
+   "title": "The disappeared: Mexico's count of missing keeps rising",
+   "why": "Title says 130,000 missing (a current state); yes is the official count reaching 150,000."
+  },
+  {
+   "iso3": "MEX",
+   "id": "cartel-homicides-40000",
+   "title": "Cartels fight over Sinaloa, Jalisco, Guerrero and the border as killings climb",
+   "why": "Title describes an ongoing fight; yes is a year with at least 40,000 homicides."
+  },
+  {
+   "iso3": "MEX",
+   "id": "health-care-access-lost",
+   "title": "More Mexicans are left without access to health services",
+   "why": "Title claims half lack access, but yes is more than 40% reported by the statistics institute."
+  },
+  {
+   "iso3": "NGA",
+   "id": "boko-haram-iswap-killings",
+   "title": "Boko Haram and ISWAP attacks turn deadlier in Borno and Yobe",
+   "why": "Title describes a state that goes on ('keep killing'), not the year the 1,000 toll is reached."
+  },
+  {
+   "iso3": "NGA",
+   "id": "bandit-village-massacres",
+   "title": "Bandits and Lakurawa gunmen massacre villagers in the north-west",
+   "why": "'Raid villages' is a lesser outcome than a single attack killing 100."
+  },
+  {
+   "iso3": "NGA",
+   "id": "farmer-herder-clashes",
+   "title": "Farmer-herder clashes grow deadlier in the Middle Belt",
+   "why": "'Fight' is a continuing state; yes is a year with 1,000 killed."
+  },
+  {
+   "iso3": "NGA",
+   "id": "police-violence-below-500",
+   "title": "Fewer Nigerians die at the hands of the police",
+   "why": "'Stop dying' claims zero; yes only needs fewer than 500 a year."
+  },
+  {
+   "iso3": "PAK",
+   "id": "ttp-bla-attacks",
+   "title": "Pakistani Taliban and Baloch Liberation Army violence turns deadlier in Khyber Pakhtunkhwa and Balochistan",
+   "why": "Title is a standing description; yes is the year the toll reaches 5,000."
+  },
+  {
+   "iso3": "PAK",
+   "id": "honour-killings",
+   "drop": "yes already holds in full in 2025 (roughly 1,000 reported honour killings a year), so it cannot start between 2026 and a date.",
+   "why": "Wikipedia and HRCP already report about 1,000 honour killings a year, so yes already holds in 2025 and cannot first be reached after 2025."
+  },
+  {
+   "iso3": "RUS",
+   "id": "wildfires-permafrost",
+   "title": "Wildfires sweep Siberia's forests",
+   "why": "Title names permafrost thaw, which yes does not say; yes is only a large burned area."
+  },
+  {
+   "iso3": "RUS",
+   "id": "life-expectancy-78",
+   "title": "Russians live longer as life expectancy climbs",
+   "why": "'Men stop dying young' claims a bigger outcome than life expectancy reaching 78."
+  },
+  {
+   "iso3": "RUS",
+   "id": "homicide-below-4",
+   "title": "Russia's murder rate drops further",
+   "why": "'Keeps falling' describes a continuing trend, not the year the rate drops below 4."
+  },
+  {
+   "iso3": "USA",
+   "id": "school-shootings-400",
+   "title": "Shootings on school grounds surge again",
+   "why": "'Keep climbing' is a continuing state; yes is the year a threshold is crossed."
+  },
+  {
+   "iso3": "USA",
+   "id": "homeless-million",
+   "title": "Tent cities and shelters swell as homelessness soars",
+   "why": "'Keeps rising' is a continuing state; yes is the count reaching 1 million."
+  },
+  {
+   "iso3": "JPN",
+   "id": "china-trade-cut",
+   "title": "Takaichi's Taiwan remarks cut Japan's trade with China sharply",
+   "why": "'Cost Japan its biggest trade partner' claims a larger outcome than a one-third fall in trade."
+  },
+  {
+   "iso3": "COD",
+   "id": "rape-in-the-east",
+   "title": "Sexual violence surges in North and South Kivu",
+   "why": "'Remains a weapon' is a continuing state; yes is a UN-recorded surge to 50,000 cases a year."
+  },
+  {
+   "iso3": "PHL",
+   "id": "duterte-convicted",
+   "title": "The ICC convicts Duterte for the drug war killings",
+   "why": "'Judges' does not say conviction, which is what yes requires."
+  },
+  {
+   "iso3": "PHL",
+   "id": "bangsamoro-holds",
+   "title": "A year without killings in the Bangsamoro",
+   "why": "'Governs itself in peace' claims more than one year without killings in clashes."
+  },
+  {
+   "iso3": "ETH",
+   "id": "fano-amhara-war",
+   "title": "The war with Fano militias turns deadlier across the Amhara Region",
+   "why": "'Fight on' is a continuing state; yes is a year with 1,000 killed."
+  },
+  {
+   "iso3": "EGY",
+   "id": "political-prisoners-freed",
+   "title": "Egypt frees thousands of political detainees",
+   "why": "'Empties its prisons' claims far more than the release of 10,000 political prisoners."
+  },
+  {
+   "iso3": "EGY",
+   "id": "delta-flooded",
+   "title": "Flooding drives people from the Nile Delta coast",
+   "why": "'The sea takes the coast' claims more than 100,000 people leaving."
+  },
+  {
+   "iso3": "VNM",
+   "id": "gender-gap-closes",
+   "title": "Vietnam climbs into the world's top 50 on women's equality",
+   "why": "'Close the gap' is bigger than ranking among the 50 smallest gender gaps."
+  },
+  {
+   "iso3": "IRN",
+   "id": "tehran-water-crisis",
+   "title": "Tehran's taps are rationed for a month",
+   "why": "'Runs dry' is bigger than cutting or rationing running water for a month."
+  },
+  {
+   "iso3": "THA",
+   "id": "deep-south-killings",
+   "title": "Insurgent violence surges in Pattani, Yala and Narathiwat",
+   "why": "'Go on' describes a continuing state, not the event of a deadly year."
+  },
+  {
+   "iso3": "THA",
+   "id": "border-displaced",
+   "drop": "Thailand already displaced well over 100,000 people in the 2025 Cambodian border fighting, so 'yes' holds in 2025 and cannot first be reached after 2025.",
+   "why": "'Yes' already holds in full in 2025."
+  },
+  {
+   "iso3": "POL",
+   "id": "last-coal-mine-closes",
+   "title": "Silesia's last hard coal mine closes",
+   "why": "'Coal stops heating Polish homes' claims more than a mine closing."
+  },
+  {
+   "iso3": "POL",
+   "id": "women-strike-protests",
+   "title": "A women's strike fills Polish streets over abortion and women's health",
+   "tone": "neutral",
+   "why": "A mass protest is political and not clearly good or bad for her life; the title also asserted a patient's death that 'yes' does not mention."
+  },
+  {
+   "iso3": "POL",
+   "id": "belarus-border-deaths",
+   "title": "Migrant deaths mount in the forests of the Polish-Belarusian border",
+   "why": "'Keep dying' describes a continuing state, not a cumulative toll being reached."
+  },
+  {
+   "iso3": "SAU",
+   "id": "execution-record",
+   "title": "Executions in Saudi Arabia reach a new yearly high",
+   "why": "Title adds a figure and claims a 'third record' that 'yes' does not state."
+  },
+  {
+   "iso3": "MOZ",
+   "id": "rovuma-lng-exports",
+   "drop": "'Exports its first cargo of LNG from the Rovuma Basin' already happened in 2022, so it cannot be first reached after 2026.",
+   "why": "The first LNG cargo from the Rovuma Basin (Coral Sul FLNG) left in November 2022, so 'yes' already holds in 2025 and cannot first happen between 2026 and a date."
+  },
+  {
+   "iso3": "MYS",
+   "id": "bumiputera-quotas-end",
+   "title": "Bumiputera quotas end for places at government universities",
+   "why": "'Yes' covers only quotas for government universities and educational institutions, not cheap housing."
+  },
+  {
+   "iso3": "GHA",
+   "id": "cocaine-ships-gulf-of-guinea",
+   "title": "Huge cocaine seizure on the Ghanaian coast",
+   "why": "Title describes a continuing state; 'yes' is one large seizure in a single operation."
+  },
+  {
+   "iso3": "YEM",
+   "id": "houthi-government-peace-deal",
+   "title": "The Houthis and the Aden-based government sign a peace deal",
+   "why": "Title claims the deal holds; 'yes' is only that a countrywide agreement is signed."
+  },
+  {
+   "iso3": "YEM",
+   "id": "south-yemen-independence",
+   "tone": "neutral",
+   "why": "A declaration of independence is political, not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "YEM",
+   "id": "qat-replaced-by-coffee",
+   "title": "Qat cultivation ends in the Sanaa Basin",
+   "why": "Title claims farmers swap to coffee and wells last; 'yes' is only that qat is banned or ends in the Sanaa Basin."
+  },
+  {
+   "iso3": "MDG",
+   "id": "poverty-below-half",
+   "title": "Poverty falls below half of Malagasy",
+   "why": "'Yes' is about the national poverty line, not extreme poverty."
+  },
+  {
+   "iso3": "NPL",
+   "id": "hydropower-lights-homes",
+   "title": "Hydropower brings more electricity to Nepal's homes and kitchens",
+   "why": "Title claims a bigger outcome than 'yes', which is only electricity reaching 10% of energy used."
+  },
+  {
+   "iso3": "NPL",
+   "id": "war-disappearances-justice",
+   "drop": "'yes' (a Nepali court convicts someone for a wartime killing or disappearance) is likely already true before 2026, and 'no' ('ever convicts') is then false already, so the event cannot first happen in the simulated years.",
+   "why": "Nepali courts have already convicted people for wartime killings (e.g. the Arjun Lama case, Kavre court, 2020), so 'yes' may already hold in 2025 and cannot first be reached between 2026 and a date; the title also narrows to the disappeared."
+  },
+  {
+   "iso3": "KHM",
+   "id": "scam-compounds-closed",
+   "title": "Cambodia shuts down scam compounds and frees the people held in them",
+   "why": "Title says the compounds (all of them) are shut, but yes is only that at least 50 are closed."
+  },
+  {
+   "iso3": "KHM",
+   "id": "mekong-dams-fish",
+   "title": "Upstream Mekong dams cut Cambodia's fish catch",
+   "why": "Title says rivers are emptied of fish; yes is only a fall of a third in the catch."
+  },
+  {
+   "iso3": "ZWE",
+   "id": "gukurahundi-reparations",
+   "title": "Zimbabwe pays compensation to Matabeleland's Gukurahundi victims",
+   "why": "Title claims justice; yes is only that the government pays compensation."
+  },
+  {
+   "iso3": "ZWE",
+   "id": "sanctions-lifted",
+   "title": "The US repeals ZIDERA sanctions on Zimbabwe",
+   "why": "Title says all Western sanctions are lifted; yes is only that the US repeals ZIDERA."
+  },
+  {
+   "iso3": "BDI",
+   "id": "under-five-deaths",
+   "title": "Fewer Burundian children die before the age of five",
+   "why": "Title describes a state that goes on (one child in ten dies) instead of what happens in yes, the rate falling below 5%."
+  },
+  {
+   "iso3": "BEL",
+   "id": "flemish-independence",
+   "tone": "neutral",
+   "why": "A referendum or declaration of independence is political and not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "BEL",
+   "id": "new-reactor",
+   "title": "Belgium starts building a new nuclear reactor",
+   "why": "The title claims it keeps its reactors and orders new ones, but yes is only that construction of a new reactor starts."
+  },
+  {
+   "iso3": "JOR",
+   "id": "cost-of-living-protests",
+   "tone": "neutral",
+   "why": "A government resigning after street protests is political and not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "JOR",
+   "id": "syrian-refugees-return",
+   "title": "Syrian refugees go home from Jordan, and Zaatari shrinks",
+   "why": "The title says the camps empty, which is bigger than yes (500,000 refugees return)."
+  },
+  {
+   "iso3": "HTI",
+   "id": "election-held",
+   "tone": "neutral",
+   "why": "Holding a presidential election is political and not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "PRT",
+   "id": "nationality-law",
+   "tone": "neutral",
+   "why": "A nationality law passed by parliament is political and not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "BOL",
+   "id": "sanitation-half",
+   "drop": "Yes probably already holds in 2025 (more than half of Bolivians have improved sanitation), so it cannot be first reached between 2026 and a date.",
+   "why": "The threshold looks already met today."
+  },
+  {
+   "iso3": "BOL",
+   "id": "media-luna-vote",
+   "tone": "neutral",
+   "why": "A referendum on autonomy or secession is political and not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "CZE",
+   "id": "dukovany-reactors",
+   "title": "Dukovany's first new Korean reactor feeds the grid",
+   "why": "The title promises two reactors, but yes is only that one new reactor begins producing electricity."
+  },
+  {
+   "iso3": "TJK",
+   "id": "rogun-full",
+   "title": "Rogun's turbines come online and power Tajikistan",
+   "why": "The title claims the winter blackouts end, which is bigger than yes (installed capacity of 3,000 MW)."
+  },
+  {
+   "iso3": "SWE",
+   "id": "child-hitmen",
+   "drop": "Yes probably already holds: children under 15 have already been suspected of gang murders in Sweden, so it cannot be first reached between 2026 and a date.",
+   "why": "The event has already happened and the title describes a continuing state."
+  },
+  {
+   "iso3": "SWE",
+   "id": "new-reactors",
+   "title": "Sweden starts building its first new nuclear reactor in decades",
+   "why": "The title says it builds the reactor, but yes is only that construction starts."
+  },
+  {
+   "iso3": "CMR",
+   "id": "anglophone-ceasefire",
+   "title": "Yaoundé and Ambazonian leaders sign a ceasefire for Bamenda and Buea",
+   "why": "The title says the guns fall silent, but yes is only that a ceasefire or peace agreement is signed."
+  },
+  {
+   "iso3": "VEN",
+   "id": "security-force-killings",
+   "title": "Security forces again kill in cases of \"resistance to authority\"",
+   "why": "Title says 'thousands' but yes is a threshold of 1,000 killings in a year; bigger outcome than yes."
+  },
+  {
+   "iso3": "VEN",
+   "id": "presidential-election",
+   "tone": "neutral",
+   "why": "Holding an election is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "AUS",
+   "id": "voice-second-referendum",
+   "tone": "neutral",
+   "why": "A constitutional referendum passing is political, not clearly good or bad for her daily life."
+  },
+  {
+   "iso3": "AUS",
+   "id": "poverty-falls",
+   "title": "Poverty falls in Australia",
+   "why": "Yes is the poverty rate of the whole population, not child poverty."
+  },
+  {
+   "iso3": "NER",
+   "id": "diffa-boko-haram",
+   "title": "Boko Haram raids in the Diffa Region kill civilians again",
+   "why": "Title describes a continuing state (families on the road), but yes is civilians killed in a year."
+  },
+  {
+   "iso3": "NER",
+   "id": "literacy",
+   "title": "Half of Nigeriens learn to read",
+   "why": "Yes is adult literacy overall reaching 50%; 'women included' claims more than yes."
+  },
+  {
+   "iso3": "SYR",
+   "id": "suweida-druze",
+   "title": "Fighting between the Druze of Suweida and Damascus kills many",
+   "why": "Title names an ongoing insurgency, but yes is at least 500 killed in a month of fighting."
+  },
+  {
+   "iso3": "SYR",
+   "id": "poverty-halves",
+   "title": "Poverty eases for Syrian households after the war years",
+   "why": "'Climb out of poverty' claims more than yes, which is poverty falling below 50%."
+  },
+  {
+   "iso3": "PRK",
+   "id": "seventh-nuclear-test",
+   "title": "A seventh nuclear test shakes Punggye-ri",
+   "why": "'Brings new sanctions' is an outcome yes does not contain."
+  },
+  {
+   "iso3": "MLI",
+   "id": "mopti-militias",
+   "title": "Massacre in Mopti as Dogon and Bambara militias turn on the Fula",
+   "why": "Title describes an ongoing conflict, but yes is a single attack killing at least 100 civilians."
+  },
+  {
+   "iso3": "MLI",
+   "id": "multiparty-vote",
+   "tone": "neutral",
+   "why": "Holding a multi-party election is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "TWN",
+   "id": "wages-lag-tsmc",
+   "title": "Taiwan's average pay climbs as TSMC lifts wages",
+   "why": "Title is about small firms catching up with TSMC; yes is only the average monthly salary exceeding a level."
+  },
+  {
+   "iso3": "TWN",
+   "id": "fertility-below-point-six",
+   "title": "Taiwan's births fall to a new low",
+   "why": "Title describes a state already so (below 0.8); yes is a further fall."
+  },
+  {
+   "iso3": "GRC",
+   "id": "aegean-maritime-deal",
+   "tone": "neutral",
+   "why": "A maritime boundary treaty is political, not clearly good or bad for her life."
+  },
+  {
+   "iso3": "GRC",
+   "id": "migrant-pushbacks",
+   "drop": "'Yes' already holds in full in 2025 (ECtHR ruling A.R.E. v Greece, January 2025), so it cannot be first reached between 2026 and a date.",
+   "why": "The ECtHR already ruled in January 2025 (A.R.E. v Greece) that Greece carried out an illegal pushback, so 'yes' holds in 2025 and cannot be first reached later; the tone is also contestable."
+  },
+  {
+   "iso3": "ISR",
+   "id": "haredi-draft",
+   "tone": "neutral",
+   "why": "Drafting ultra-Orthodox men is a political event, not clearly good or bad for a low or middle-class woman."
+  },
+  {
+   "iso3": "AZE",
+   "id": "jailed-journalists",
+   "drop": "'Yes' (at least 20 journalists held at once) already holds in 2025, so it cannot be first reached between 2026 and a date.",
+   "why": "Azerbaijan already holds at least 20 journalists in prison in 2025, so 'yes' already holds and cannot start later."
+  },
+  {
+   "iso3": "PNG",
+   "id": "bougainville-independence",
+   "tone": "neutral",
+   "why": "Independence is a political event, not clearly good or bad for a woman's life, so it should be neutral."
+  },
+  {
+   "iso3": "AUT",
+   "id": "government-falls-scandal",
+   "tone": "neutral",
+   "why": "A chancellor's fall is a political event, not clearly good or bad for a low or middle-class woman."
+  },
+  {
+   "iso3": "CHE",
+   "id": "free-movement-vote",
+   "tone": "neutral",
+   "why": "A referendum result on free movement is political, not clearly bad for a woman's life."
+  },
+  {
+   "iso3": "CHE",
+   "id": "eu-bilaterals",
+   "tone": "neutral",
+   "why": "Ratifying a treaty package is a political event, not clearly good for a woman's life."
+  },
+  {
+   "iso3": "LAO",
+   "id": "ordnance-casualties-fall",
+   "title": "Far fewer Lao farmers and children are killed by the bombs America dropped",
+   "why": "Title says the bombs stop killing, but yes only needs fewer than 10 casualties a year."
+  },
+  {
+   "iso3": "LAO",
+   "id": "women-literacy-gap",
+   "title": "Nearly all Lao women can read and write",
+   "why": "Title claims women catch up with men, but yes only needs 90% female literacy."
+  },
+  {
+   "iso3": "LAO",
+   "id": "farm-share-falls",
+   "title": "Subsistence farming no longer employs most Lao, as it did eight in ten",
+   "why": "Title says Laos moves beyond subsistence farming, but yes only needs it to fall below half of employment."
+  },
+  {
+   "iso3": "LBY",
+   "id": "derna-style-flood",
+   "title": "Another deadly storm or flood strikes Libya, as Derna was drowned in 2023",
+   "why": "Title claims a dam failure drowning a city, but yes is any flood or storm killing 1,000 people."
+  },
+  {
+   "iso3": "LBY",
+   "id": "male-guardian-law",
+   "title": "Male guardianship for Libyan women becomes law across the country",
+   "why": "Title adds morality police, which yes does not mention; yes is only a guardianship law."
+  },
+  {
+   "iso3": "HKG",
+   "id": "old-age-pension",
+   "title": "Hong Kong gives all its old a pension, as the wage gap widens",
+   "why": "Title says the pension lifts the poor out of the wage gap, a bigger outcome than a universal pension being introduced."
+  },
+  {
+   "iso3": "HKG",
+   "id": "coffin-homes-end",
+   "title": "Far fewer Hong Kongers live in \"coffin homes\", the subdivided flats",
+   "why": "Title says the flats are cleared, but yes only needs the count to fall below 50,000."
+  },
+  {
+   "iso3": "HKG",
+   "id": "typhoon-deaths",
+   "title": "A typhoon kills Hongkongers in floods and landslides on the hillsides",
+   "why": "Title describes floods and landslides, but yes is a typhoon killing at least 10 people."
+  },
+  {
+   "iso3": "KGZ",
+   "id": "kambarata-power",
+   "title": "Kambarata-1 begins generating power, a hope against the winter power cuts",
+   "why": "Title claims the winter power cuts end, but yes only needs the plant to begin generating."
+  },
+  {
+   "iso3": "SRB",
+   "id": "jadar-lithium",
+   "tone": "neutral",
+   "why": "A mine construction start is a contested environmental and political matter, not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "SRB",
+   "id": "population-shrinks",
+   "title": "Serbia shrinks: fewer births than deaths, and the young leave",
+   "why": "Title says Serbia empties out, a bigger outcome than the population falling below 6 million."
+  },
+  {
+   "iso3": "CAF",
+   "id": "witchcraft-decriminalised",
+   "title": "Women and children accused of witchcraft are no longer prosecuted in the Central African Republic",
+   "why": "Title claims the beatings and prosecutions stop, but yes is only repeal of the offence."
+  },
+  {
+   "iso3": "GBR",
+   "id": "nhs-waiting-list-below-5m",
+   "title": "The NHS waiting list in England falls below five million",
+   "why": "Title claims the backlog is cleared, but yes only needs the list to fall below 5 million."
+  },
+  {
+   "iso3": "GBR",
+   "id": "scotland-votes-to-leave",
+   "tone": "neutral",
+   "why": "An independence referendum is political and not clearly good or bad for a low or middle-class woman's life."
+  },
+  {
+   "iso3": "GBR",
+   "id": "northern-ireland-violence",
+   "title": "Deadly political violence flares again in Northern Ireland",
+   "why": "'The Troubles return' claims a far bigger outcome than 10 deaths in one year."
+  },
+  {
+   "iso3": "ITA",
+   "id": "ndrangheta-trial",
+   "drop": "'Yes' already holds in full before 2026: the Rinascita-Scott trial convicted over 200 'Ndrangheta members in 2023, so it cannot be first reached between 2026 and a date.",
+   "why": "The event already happened; a title or tone cannot fix that."
+  },
+  {
+   "iso3": "KEN",
+   "id": "peaceful-election",
+   "title": "Kenya votes with few election deaths",
+   "why": "'Without bloodshed' claims zero deaths, but 'yes' only requires fewer than 10 killed."
+  },
+  {
+   "iso3": "COL",
+   "id": "clan-del-golfo-demobilises",
+   "title": "Clan del Golfo agrees to lay down its arms",
+   "why": "'Lays down its arms' claims the disarmament happened; 'yes' only requires signing an agreement."
+  },
+  {
+   "iso3": "COL",
+   "id": "venezuelans-four-million",
+   "tone": "neutral",
+   "why": "Migration numbers are political and not clearly good or bad for a Colombian low or middle-class woman."
+  },
+  {
+   "iso3": "COL",
+   "id": "landmine-casualties",
+   "title": "Landmines claim more Colombian victims",
+   "why": "'Still maim hundreds a year' describes a continuing state, not the event of reaching 500 casualties in a year."
+  },
+  {
+   "iso3": "GMB",
+   "id": "fgm-ban-repealed",
+   "title": "The Gambia repeals the ban on cutting girls",
+   "why": "Title says parliament only moves to repeal, but yes is the actual repeal of the 2015 ban."
+  },
+  {
+   "iso3": "LSO",
+   "id": "women-live-to-65",
+   "title": "Basotho women live longer",
+   "why": "Title cites a 55-year mark, but yes is life expectancy reaching 65; it should say women live longer."
+  },
+  {
+   "iso3": "LSO",
+   "id": "drought-emergency",
+   "title": "Drought in the Highlands: Lesotho declares a state of emergency",
+   "why": "Title describes hundreds of thousands needing aid, a bigger outcome than yes, which is only an emergency declaration."
+  },
+  {
+   "iso3": "GNB",
+   "id": "cocaine-transshipment",
+   "title": "Another huge cocaine seizure in narco-state Guinea-Bissau",
+   "why": "Title describes a continuing state ('keep ... a narco-state'), not the single seizure of a tonne that yes describes."
+  },
+  {
+   "iso3": "GNB",
+   "id": "radio-attacked",
+   "title": "Another radio station in Bissau attacked, after Rádio Capital FM",
+   "why": "Title names one station (Rádio Capital FM) but yes covers any radio station attacked or shut down."
+  },
+  {
+   "iso3": "SVN",
+   "id": "supplementary-insurance-abolished",
+   "drop": "Yes already holds in 2025: Slovenia abolished supplementary health insurance premiums in 2024.",
+   "why": "Slovenia already abolished voluntary supplementary health insurance premiums (law effective 2024), so yes holds in full in 2025 and cannot first happen between 2026 and a date."
+  },
+  {
+   "iso3": "HRV",
+   "id": "population-below-3-5m",
+   "title": "Croatia's population shrinks to a new low as deaths outnumber births",
+   "why": "Title describes a continuing state; 'yes' is the population being counted below the threshold."
+  },
+  {
+   "iso3": "ERI",
+   "id": "g15-prisoners-freed",
+   "title": "Dawit Isaak or the G-15 officials, held since 2001 without trial, are freed or brought to court",
+   "why": "Title says all G-15 are freed; 'yes' needs only Dawit Isaak or five of them released or shown to a court."
+  },
+  {
+   "iso3": "MNG",
+   "id": "ger-district-piped-water",
+   "title": "Ger districts get piped water at home",
+   "why": "Title adds sewers and full coverage; 'yes' is only fewer than 20% of residents lacking piped water."
+  },
+  {
+   "iso3": "MNG",
+   "id": "coal-exports-china-collapse",
+   "title": "Coal exports from Tavan Tolgoi fall by half",
+   "why": "Title asserts a cause (China stops buying) and a full stop; 'yes' is only exports below half of peak."
+  },
+  {
+   "iso3": "URY",
+   "id": "population-ageing-shrinks",
+   "title": "Uruguay's population shrinks as the young leave and births fall",
+   "why": "Title describes an ongoing state; 'yes' is a census counting fewer people than the last."
+  },
+  {
+   "iso3": "QAT",
+   "id": "migrant-worker-deaths-heat",
+   "title": "Report ties migrant worker deaths in Qatar to working conditions",
+   "why": "Title describes ongoing conditions; 'yes' is a report attributing deaths to working conditions."
+  },
+  {
+   "iso3": "PRI",
+   "id": "population-exodus-below-3m",
+   "title": "Puerto Rico's population sinks as people keep leaving for Florida and the mainland",
+   "why": "Title describes an ongoing state; 'yes' is the population estimated below 3 million."
+  },
+  {
+   "iso3": "NAM",
+   "id": "farmland-resettlement",
+   "title": "Land reform: more commercial farms pass to previously disadvantaged Namibians",
+   "why": "Title claims half of commercial farms; 'yes' is only 2,000 farms, a smaller share."
+  },
+  {
+   "iso3": "LTU",
+   "id": "population-emigration",
+   "title": "Lithuania's population shrinks as its people go abroad",
+   "why": "Title describes an ongoing state; 'yes' is the population estimated below the threshold."
+  },
+  {
+   "iso3": "LTU",
+   "id": "male-life-expectancy-75",
+   "title": "Lithuanian men live longer, narrowing the gap with women",
+   "why": "Title claims the 11-year gap closes; reaching 75 does not close it."
+  },
+  {
+   "iso3": "LTU",
+   "id": "health-ranking-top-20",
+   "drop": "The Euro health consumer index has not been published since 2018, so Lithuania cannot newly rank in it.",
+   "why": "The Euro health consumer index is no longer published (last edition 2018), so 'yes' cannot be first reached after 2025."
+  },
+  {
+   "iso3": "BGR",
+   "id": "government-falls-to-protests",
+   "tone": "neutral",
+   "why": "A government resigning after mass protests is political and not clearly good or bad for a low or middle-class woman's life."
+  },
+  {
+   "iso3": "BHR",
+   "id": "executions",
+   "title": "Bahrain's executions climb, after unfair trials",
+   "why": "Title says executions resume, but yes needs at least 10 in one year, a bigger outcome than a resumption."
+  },
+  {
+   "iso3": "TLS",
+   "id": "greater-sunrise",
+   "title": "Greater Sunrise gas is finally sold",
+   "why": "Title adds a revenue split to Timor-Leste that yes does not state; yes only says the gas is sold for the first time."
+  },
+  {
+   "iso3": "COG",
+   "id": "internet-blackout-arrests",
+   "title": "Congo switches off the internet around elections",
+   "why": "Title adds jailed activists, which 'yes' (a 24-hour nationwide shutdown) does not say."
+  },
+  {
+   "iso3": "PRY",
+   "id": "border-drug-gangs",
+   "title": "Drug traffickers assassinate a prosecutor or journalist, as around Pedro Juan Caballero",
+   "why": "Title is about gangs fighting for a town; 'yes' is an assassination of a prosecutor, judge, journalist or officer."
+  },
+  {
+   "iso3": "SLV",
+   "id": "prison-deaths",
+   "title": "Deaths in CECOT and the other mega-prisons mount",
+   "why": "Title describes ongoing deaths; 'yes' is the toll reaching 1,000."
+  },
+  {
+   "iso3": "SLV",
+   "id": "journalists-jailed-gang-law",
+   "title": "A Salvadoran journalist is jailed for reporting on the gangs",
+   "why": "Title says a law makes it possible; 'yes' is a journalist actually sentenced."
+  },
+  {
+   "iso3": "LBN",
+   "id": "hezbollah-disarms",
+   "title": "Hezbollah hands its heavy weapons to the Lebanese army",
+   "why": "Title says all weapons; 'yes' is only heavy weapons handed to the army."
+  },
+  {
+   "iso3": "LBN",
+   "id": "forest-fires",
+   "title": "Summer wildfires burn Lebanon's forests again",
+   "why": "Title claims the remaining forests burn; 'yes' is 10,000 hectares in a year."
+  },
+  {
+   "iso3": "FIN",
+   "id": "fertility-below-1-1",
+   "title": "Finnish women have even fewer children",
+   "why": "Title describes a standing state; 'yes' is fertility falling below 1.1."
+  },
+  {
+   "iso3": "NOR",
+   "id": "terror-attack",
+   "title": "Another deadly terror attack hits Norway after Utøya",
+   "why": "Title claims Utøya scale (77 dead); 'yes' is 10 deaths."
+  },
+  {
+   "iso3": "SVK",
+   "id": "roma-segregated-schools",
+   "title": "Court finds Slovakia guilty of segregating Roma children in schools",
+   "why": "Title describes ongoing segregation; 'yes' is a court finding Slovakia guilty."
+  },
+  {
+   "iso3": "NZL",
+   "id": "treaty-law",
+   "tone": "neutral",
+   "why": "A law defining the Treaty principles is a political event, not clearly good or bad for a woman's life."
+  },
+  {
+   "iso3": "LBR",
+   "id": "ritual-killings",
+   "title": "Ritual killings, with body parts removed, surge in Liberian communities",
+   "why": "Title describes a continuing state; yes is a rise in police-reported ritual killings."
+  },
+  {
+   "iso3": "LBR",
+   "id": "ebola-returns",
+   "title": "Ebola spreads again in Liberia, a country with 50 doctors for 4.3 million people in 2014",
+   "why": "Title says only that Ebola returns; yes needs an outbreak of at least 100 confirmed cases."
+  },
+  {
+   "iso3": "MRT",
+   "id": "slavery-count",
+   "title": "Slavery grows in Mauritania, already the highest share enslaved in the world",
+   "why": "Title states a present figure that goes on; yes is a higher estimate (200,000)."
+  },
+  {
+   "iso3": "MRT",
+   "id": "fgm-child-marriage",
+   "title": "Mauritania bans female genital mutilation",
+   "why": "Title also claims a child marriage ban; yes covers only a female genital mutilation ban."
+  },
+  {
+   "iso3": "KWT",
+   "id": "citizenship-revoked",
+   "title": "Kuwait strips even more people of citizenship by emir's decree, with no court appeal",
+   "why": "Title gives 200,000 as the outcome; yes is at least 500,000 in total, a different and larger one."
+  },
+  {
+   "iso3": "PAN",
+   "id": "street-protests",
+   "tone": "neutral",
+   "why": "Road blockades by protesters are a political event, not clearly good or bad for her life; yes needs no deaths."
+  },
+  {
+   "iso3": "GEO",
+   "id": "anti-lgbt-law",
+   "drop": "Yes already holds in 2025 (2024 law on family values and protection of minors), so it cannot first happen between 2026 and a date.",
+   "why": "Georgia's 2024 family values law already outlaws LGBT public displays and gender transition recognition, so yes holds in full in 2025."
+  }
+ ]
+}

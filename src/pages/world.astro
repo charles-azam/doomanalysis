@@ -1,58 +1,65 @@
 ---
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import Base from '../layouts/Base.astro'
-import { WorldAtlas, type AtlasDomain } from '../components/WorldAtlas.tsx'
-import { chainMeta, chainOrder } from '../data/chain-meta.ts'
-import { chainOf, chains } from '../data/chains.ts'
-import countryCodes from 'i18n-iso-countries'
+import { CountryAtlas, type AtlasCountry } from '../components/CountryAtlas.tsx'
+import HerText from '../components/HerText.astro'
+import { wikiUrl } from '../data/deep/display.ts'
+import { deepCountries } from '../data/deep/pages.ts'
+import { dressing } from '../data/dressing.ts'
+import { askedCountries } from '../data/place-questions.ts'
 import { placeOf } from '../data/places.ts'
-import worldTables from '../data/world/tables.json'
-import { atlasCategories } from '../model/atlas.ts'
-import type { WorldTable } from '../model/tables.ts'
+import { likeliest } from '../model/dress.ts'
+import type { CatalogueFile } from '../model/catalogue.ts'
 
-const tables = (worldTables as { tables: WorldTable[] }).tables
-const categories = atlasCategories({ chains: chains, tables: tables, placeOf: (iso3) => placeOf({ iso3: iso3 }) })
-const domainLines: Record<string, string> = { enabler: 'Who makes what the future runs on, the narrowest first', cause: 'Who holds what can hurt, the largest share first' }
-const domains: AtlasDomain[] = chainOrder.flatMap((id) => {
-  const chain = chainOf(id)
-  if (chain === undefined) return []
+// What ties each country to the others, from Wikipedia's lists (`npm run catalogue`).
+const catalogueFile = join(process.cwd(), 'src', 'data', 'deep', 'catalogue.json')
+const catalogue = existsSync(catalogueFile) ? (JSON.parse(readFileSync(catalogueFile, 'utf8')) as CatalogueFile) : null
+const tiesOf = new Map((catalogue?.countries ?? []).map((ties) => [ties.iso3, ties]))
+const overviewOf = new Map((deepCountries?.countries ?? []).map((entry) => [entry.iso3, entry]))
+const futures = deepCountries?.futures ?? 0
+const byNumeric = new Map(dressing.countries.map((country) => [country.numeric, country]))
+
+const countries: AtlasCountry[] = askedCountries.flatMap((asked) => {
+  const place = placeOf({ iso3: asked.iso3 })
+  if (place === undefined) return []
+  const ties = tiesOf.get(asked.iso3)
+  const overview = overviewOf.get(asked.iso3)
+  const today = byNumeric.get(place.numeric)?.today ?? null
+  const total = overview === undefined ? 0 : Object.values(overview.hits).reduce((sum, count) => sum + count, 0)
   return [
     {
-      id: id,
-      name: chainMeta[id].name,
-      color: chainMeta[id].color,
-      line: `${chainMeta[id].line} · ${domainLines[chain.kind]}`,
-      categories: categories.filter((category) => category.chain === id),
-      also: categories.filter((category) => category.chain !== id && category.alsoIn.some((box) => box.startsWith(`${id}/`))).map((category) => ({ key: category.key, title: category.title, domain: chainMeta[category.chain].name })),
+      iso3: asked.iso3,
+      numeric: place.numeric,
+      name: place.name,
+      point: place.point,
+      population: asked.population,
+      today: today === null ? null : likeliest({ shares: today, grades: dressing.grades }).grade,
+      grades: overview === undefined || total === 0 ? null : overview.grades.map((count) => Number((count / total).toFixed(3))),
+      hits: overview === undefined || total === 0 ? null : { ruined: overview.hits.ruined / total, war: overview.hits.war / total, touched: overview.hits.touched / total },
+      from: overview?.from ?? [],
+      neighbours: ties?.neighbours ?? [],
+      alliances: ties?.alliances ?? [],
+      exportTo: ties?.exportTo ?? [],
+      importFrom: ties?.importFrom ?? [],
+      research: ties?.research ?? null,
+      warheads: ties?.warheads ?? null,
+      quotes: (ties?.facts ?? []).map((quote) => ({ text: quote.text, article: quote.source.article, url: wikiUrl({ source: quote.source }) })),
     },
   ]
 })
-// Each country's point once, and shares rounded to four figures: the page carries every row of every table.
-const points = Object.fromEntries(
-  [...new Set(categories.flatMap((category) => category.rows.flatMap((row) => (row.numeric === null ? [] : [row.numeric]))))].flatMap((numeric) => {
-    const iso3 = countryCodes.numericToAlpha3(numeric)
-    const place = iso3 === undefined ? undefined : placeOf({ iso3: iso3 })
-    return place === undefined ? [] : [[numeric, place.point]]
-  }),
-)
-for (const category of categories) for (const row of category.rows) row.share = row.share === null ? null : Number(row.share.toPrecision(4))
-const holders = categories.reduce((sum, category) => sum + category.rows.length, 0)
-const countries = new Set(categories.flatMap((category) => category.rows.flatMap((row) => (row.numeric === null ? [] : [row.numeric])))).size
 ---
 
-<Base title="How the world works" description="Who makes what the future runs on, and who holds what can hurt: oil, gas, uranium, chips, metals, weapons and more, every holder ranked by its share of the world, from Wikipedia's tables." active="world">
+<Base title="Countries" description="Every country of at least a million people: how a woman of the low or middle class lives there today and in 2100 across 500 futures, how often it is struck, and what ties it to the others, from Wikipedia." active="world">
   <section class="pb-4 pt-2">
-    <h1 class="serif text-5xl leading-[1.05] tracking-tight">How the world works</h1>
-    <p class="mt-2 text-sm muted">{categories.length} categories · {holders.toLocaleString('en-US')} holders in {countries} countries · read from Wikipedia's tables and sentences</p>
-    <nav class="mt-4 flex flex-wrap gap-1.5">
-      {
-        domains.map((domain) => (
-          <a href={`#${domain.id}`} class="pill pill-solo !px-3 !py-1 !text-xs">
-            <span class="square mr-1.5" style={`background: ${domain.color}`} />
-            {domain.name}
-          </a>
-        ))
-      }
-    </nav>
+    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Countries</h1>
+    <p class="mt-2 text-sm muted">
+      {countries.length} countries of at least a million people · <HerText text="her" /> life today and in 2100 by Jev, over {futures.toLocaleString('en-US')} futures · borders, alliances and trade partners from Wikipedia's lists
+    </p>
   </section>
-  <WorldAtlas client:load domains={domains} points={points} />
+  <section class="card p-5">
+    <h2 class="card-title"><span class="square" style="background: #0b0b0b" />How <HerText text="she" /> lives today and in 2100</h2>
+    <p class="mb-4 text-xs muted">How <button type="button" popovertarget="why-her" class="why">one woman of the low or middle class</button> lives there: today by Jev, in 2100 the grade a country gets most often · Blue is better · A click on a country shows what reaches it</p>
+    <CountryAtlas client:load countries={countries} grades={dressing.grades} futures={futures} />
+  </section>
 </Base>

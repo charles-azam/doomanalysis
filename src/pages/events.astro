@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro'
+import { modelName, thingKinds, wikiUrl, type ShownThing } from '../data/deep/display.ts'
+import { deepCatalogue, deepModelFile } from '../data/deep/pages.ts'
+import { placeOf } from '../data/places.ts'
+import type { ItemKind } from '../model/catalogue.ts'
+
+const percent = (share: number): string => `${(share * 100).toFixed(share > 0 && share < 0.1 ? 1 : 0)}%`
+const nameOf = (iso3: string): string => placeOf({ iso3: iso3 })?.name ?? iso3
+const items = deepCatalogue?.items ?? []
+const futures = deepCatalogue?.futures ?? 0
+const shownFirst = 12
+
+/** How each kind is measured, in one grey line. */
+const lines: Record<ItemKind, string> = {
+  war: 'Chance that the two go to war by 2100 (at least 1,000 battle deaths in a year), or that a war under way in 2025 ends · Lower is better for a war',
+  collapse: 'Chance that the state breaks down by 2100 (civil war, or its government loses most of its territory or people), or that a breakdown under way ends',
+  technology: 'Chance that it comes into routine use somewhere by 2100 (sold or deployed at scale) · Higher is better',
+  disease: 'Chance that its yearly death rate falls below a tenth of its 2017 rate by 2100, worldwide · Higher is better',
+  eradication: 'Chance that it is eradicated worldwide by 2100 · Higher is better',
+  tipping: 'Chance that it passes its tipping point by 2100 · Lower is better',
+  cut: 'Chance that the country holding most of it stops selling it to most of the world for a year or more, by 2100 · Lower is better',
+  local: 'Chance that it happens in its country by 2100 · green is good news, red bad',
+}
+const order: ItemKind[] = ['war', 'collapse', 'technology', 'disease', 'eradication', 'tipping', 'cut']
+const title = (thing: ShownThing): string => {
+  if (thing.kind === 'war') return thing.ongoing ? `${thing.name}: the war under way ends` : thing.name
+  if (thing.kind === 'collapse') return thing.ongoing ? `${thing.name}: the breakdown under way ends` : thing.name
+  if (thing.kind === 'cut') return `${nameOf(thing.places[0] ?? '')}: ${thing.name}`
+  return thing.name
+}
+const sections = order
+  .map((kind) => {
+    const rows = items.filter((thing) => thing.kind === kind && thing.by2100 !== null).sort((a, b) => (b.by2100?.with ?? 0) - (a.by2100?.with ?? 0))
+    const inUse = items.filter((thing) => thing.kind === kind && thing.by2100 === null)
+    return { kind: kind, meta: thingKinds[kind], line: lines[kind], rows: rows, inUse: inUse }
+  })
+  .filter((section) => section.rows.length > 0)
+
+// Cross effects, the strongest first: how much more (or less) likely one thing makes another.
+const model = deepModelFile?.model
+const links = (model?.links ?? [])
+  .map((link) => ({ from: model?.items[link.from].id ?? '', to: model?.items[link.to].id ?? '', ifYes: link.ifYes, ifNo: link.ifNo, multiplier: link.multiplier }))
+  .sort((a, b) => Math.abs(Math.log(b.multiplier)) - Math.abs(Math.log(a.multiplier)))
+const byId = new Map(items.map((thing) => [thing.id, thing]))
+const linkName = (id: string): string => {
+  const thing = byId.get(id)
+  if (thing === undefined) return id
+  if (thing.kind === 'war') return `${thing.name} go to war`
+  if (thing.kind === 'collapse') return `${thing.name} breaks down`
+  if (thing.kind === 'cut') return `${nameOf(thing.places[0] ?? '')} stops selling ${thing.name.toLowerCase()}`
+  return thing.name
+}
+---
+
+<Base title="Events" description="Everything that can happen in a future of Doom Analysis: the emerging technologies, diseases, wars, breakdowns of states, climate tipping points and supply cuts that Wikipedia lists, with the chance Jev gives each by 2100." active="events">
+  <section class="pb-6 pt-2">
+    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Events</h1>
+    <p class="mt-2 text-sm muted">
+      {items.length} things that can happen, each from a Wikipedia list · chances from Jev, with superintelligence (dark) and without (light) · how often each happened in {futures.toLocaleString('en-US')} dealt futures
+    </p>
+  </section>
+  {
+    deepCatalogue === null ? (
+      <p class="text-sm muted">The deep futures have not been dealt yet.</p>
+    ) : (
+      <div class="flex flex-col gap-8">
+        {sections.map((section) => (
+          <section id={section.kind} class="card p-5">
+            <h2 class="card-title"><span class="square" style={`background: ${section.meta.color}`} />{section.meta.plural} · {section.rows.length}</h2>
+            <p class="text-xs muted">{section.line}</p>
+            <div class="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 text-xs muted">
+              <span />
+              <span />
+              <span class="text-right">With SI</span>
+              <span class="text-right">Without</span>
+              <span class="text-right">Futures</span>
+            </div>
+            {[section.rows.slice(0, shownFirst), section.rows.slice(shownFirst)].map((rows, part) =>
+              rows.length === 0 ? null : part === 0 ? (
+                <div class="flex flex-col">
+                  {rows.map((thing) => (
+                    <details class="border-b py-1" style="border-color: var(--line)">
+                      <summary class="grid cursor-pointer grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 text-sm">
+                        <span class="truncate">{title(thing)}{thing.group === null || thing.kind === 'cut' ? '' : <span class="muted"> · {thing.group}</span>}{thing.proposedBy ? <span class="muted"> · proposed by {modelName({ id: thing.proposedBy })}</span> : ''}</span>
+                        <span class="relative h-3 rounded" style="background: var(--track)">
+                          <span class="absolute inset-y-0 left-0 rounded" style={`width: ${(thing.by2100?.without ?? 0) * 100}%; background: ${section.meta.color}; opacity: 0.35`} />
+                          <span class="absolute left-0 top-1 h-1 rounded" style={`width: ${(thing.by2100?.with ?? 0) * 100}%; background: ${section.meta.color}`} />
+                        </span>
+                        <span class="tabular text-right font-semibold">{percent(thing.by2100?.with ?? 0)}</span>
+                        <span class="tabular text-right">{percent(thing.by2100?.without ?? 0)}</span>
+                        <span class="tabular text-right muted">{percent(thing.happened)}</span>
+                      </summary>
+                      <div class="py-2 text-xs">
+                        {thing.lead !== null && thing.article !== null && (
+                          <p>
+                            “{thing.lead}” <a class="muted underline" href={wikiUrl({ source: thing.article })}>Wikipedia, {thing.article.article}</a>
+                          </p>
+                        )}
+                        {thing.places.length > 0 && thing.kind !== 'cut' && <p class="mt-1 muted">{thing.places.map(nameOf).join(', ')}</p>}
+                        {thing.proposedBy !== null && thing.proposedBy !== undefined && <p class="mt-1 muted">No list of Wikipedia holds this war: {modelName({ id: thing.proposedBy })} proposed it, with sentences quoted from Wikipedia.</p>}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              ) : (
+                <details class="mt-2">
+                  <summary class="cursor-pointer text-sm underline">All {section.rows.length}</summary>
+                  <div class="mt-2 flex flex-col">
+                    {rows.map((thing) => (
+                      <div class="grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 border-b py-1 text-sm" style="border-color: var(--line)">
+                        <span class="truncate">
+                          {thing.article === null ? title(thing) : <a class="underline decoration-[var(--line)]" href={wikiUrl({ source: thing.article })}>{title(thing)}</a>}
+                          {thing.proposedBy ? <span class="muted"> · proposed by {modelName({ id: thing.proposedBy })}</span> : ''}
+                        </span>
+                        <span class="relative h-3 rounded" style="background: var(--track)">
+                          <span class="absolute inset-y-0 left-0 rounded" style={`width: ${(thing.by2100?.without ?? 0) * 100}%; background: ${section.meta.color}; opacity: 0.35`} />
+                          <span class="absolute left-0 top-1 h-1 rounded" style={`width: ${(thing.by2100?.with ?? 0) * 100}%; background: ${section.meta.color}`} />
+                        </span>
+                        <span class="tabular text-right font-semibold">{percent(thing.by2100?.with ?? 0)}</span>
+                        <span class="tabular text-right">{percent(thing.by2100?.without ?? 0)}</span>
+                        <span class="tabular text-right muted">{percent(thing.happened)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              ),
+            )}
+            {section.inUse.length > 0 && <p class="mt-3 text-xs muted">Already in routine use in 2025, by Jev: {section.inUse.map((thing) => thing.name).join(', ')}</p>}
+          </section>
+        ))}
+        {links.length > 0 && (
+          <section id="links" class="card p-5">
+            <h2 class="card-title"><span class="square" style="background: #0b0b0b" />What leads to what · {links.length}</h2>
+            <p class="text-xs muted">Chance of the second by 2100 if the first happens before 2050, and if it never does, by Jev · the strongest effects first</p>
+            <div class="mt-3 flex flex-col">
+              {links.slice(0, 40).map((link) => (
+                <div class="grid grid-cols-[minmax(0,1fr)_3rem_3rem] items-baseline gap-x-3 border-b py-1 text-sm" style="border-color: var(--line)">
+                  <span>
+                    {linkName(link.from)} <span class="muted">→</span> {linkName(link.to)}
+                  </span>
+                  <span class="tabular text-right font-semibold">{percent(link.ifYes)}</span>
+                  <span class="tabular text-right muted">{percent(link.ifNo)}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    )
+  }
+</Base>

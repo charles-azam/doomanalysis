@@ -1,0 +1,287 @@
+{
+  "family": "Public debt and sovereign default",
+  "tables": [
+    {
+      "spec": {
+        "id": "debt",
+        "source": {
+          "article": "List of countries by government debt",
+          "revision": 1389608650,
+          "date": "2026-12-04"
+        },
+        "header": "Country or region | Gross debt | Net debt",
+        "value": 1,
+        "label": "Government gross debt",
+        "unit": "% of GDP"
+      },
+      "rows": 196,
+      "covered": 156,
+      "figure": "General government gross debt, IMF 2026 figure (partly staff estimates), % of GDP. Not covered: North Korea, Cuba, Palestine; Afghanistan has an empty cell.",
+      "trend": "none (the same article's per-capita table is 2017 only, with no change column). Momentum can come from the external-debt table's present-value column or from inflation history.",
+      "sample": [
+        "ALB value=49.7 | Albania | 49.7 | 45.5",
+        "DZA value=51.8 | Algeria | 51.8 | 47.2",
+        "AGO value=51.5 | Angola | 51.5 |"
+      ]
+    },
+    {
+      "spec": {
+        "id": "external-debt",
+        "source": {
+          "article": "List of countries by external debt",
+          "revision": 1388744889,
+          "date": "2026-11-29"
+        },
+        "header": "Country | Total debt(billions) | Per capita, $ | % of GDP | % of totalwealth | Last reported",
+        "value": 3,
+        "label": "External debt (public and private, owed to non-residents)",
+        "unit": "% of GDP"
+      },
+      "rows": 208,
+      "covered": 159,
+      "figure": "Gross external debt, public and private, owed to non-residents, as % of GDP, latest report between 2023 and June 2026 (dates in the last column).",
+      "trend": "none",
+      "sample": [
+        "Argentina | 321.7828 | 6,925 | 46.75 | 76.61 | Mar 2026",
+        "Lebanon | 34.6 | 6,301 | 158.82 | 10.03 | Jun 2024",
+        "Zambia | 23.3726 | 1,187 | 56.67 | 86.57 | Dec 2025"
+      ]
+    },
+    {
+      "spec": {
+        "id": "external-debt-gni",
+        "source": {
+          "article": "List of countries by external debt",
+          "revision": 1388744889,
+          "date": "2026-11-29"
+        },
+        "header": "Country | External debt stocks(nominal) | Present value ofexternal debt | Present value to nominal ratio (%)",
+        "value": 2,
+        "label": "External debt stocks, World Bank 2023",
+        "unit": "% of GNI"
+      },
+      "rows": 119,
+      "covered": 101,
+      "figure": "World Bank external debt stocks in 2023 as % of GNI, low- and middle-income countries only (rich countries absent, that is why 101 of 159).",
+      "trend": "none",
+      "sample": [
+        "China | 2,420,211 | 13.7 | 488,114 | 2.8 | 20.2",
+        "India | 646,787 | 18.4 | 212,728 | 6.1 | 32.9",
+        "Brazil | 607,115 | 28.8 | 198,582 | 9.4 | 32.7"
+      ]
+    },
+    {
+      "spec": {
+        "id": "inflation",
+        "source": {
+          "article": "List of countries by inflation rate",
+          "revision": 1350628367,
+          "date": "2026-04-23"
+        },
+        "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+        "value": 1,
+        "label": "Consumer price inflation, 2024",
+        "unit": "% a year"
+      },
+      "rows": 186,
+      "covered": 151,
+      "figure": "Annual consumer price inflation in 2024, with the years 2015 to 2023 in the same row (momentum). Not covered: Yemen, North Korea, Taiwan, Somalia, Cuba, Turkmenistan, Eritrea, Puerto Rico. Inflation is the usual companion of a debt crisis, not debt itself.",
+      "trend": "The row itself carries 2015-2023 columns; code can compare 2024 with 2019 or 2021.",
+      "sample": [
+        "ARG value=219.9 | Argentina | 219.9 | 113.49 | 72.43 | 48.41 | 42.02 | 53.55 | 34.28 | 25.68 |"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "sovereign-default",
+      "tone": "bad",
+      "title": "{country} defaults on its debt",
+      "yes": "{country}'s government fails to pay interest or principal on its sovereign debt when due, or announces it will stop paying (a default, including one on external debt alone), at some time between 2026 and the end of {year}.",
+      "no": "{country}'s government never fails to pay interest or principal on its sovereign debt when due, and never announces it will stop paying (no default, including none on external debt alone), at any time between 2026 and the end of {year}.",
+      "applies": "all countries except those with gross external debt under 10% of GDP and government debt under 40% of GDP",
+      "tables": [
+        "debt",
+        "external-debt",
+        "external-debt-gni",
+        "inflation"
+      ]
+    },
+    {
+      "id": "imf-bailout",
+      "tone": "bad",
+      "title": "{country} turns to the IMF for a rescue loan",
+      "yes": "{country} agrees a new IMF programme for balance-of-payments or debt problems, of an amount above 100% of its IMF quota, at some time between 2026 and the end of {year}.",
+      "no": "{country} never agrees a new IMF programme for balance-of-payments or debt problems of an amount above 100% of its IMF quota, at any time between 2026 and the end of {year}.",
+      "applies": "countries with external debt above 30% of GNI in the external-debt-gni table, or inflation above 10% in 2024",
+      "tables": [
+        "external-debt-gni",
+        "debt",
+        "inflation"
+      ]
+    },
+    {
+      "id": "debt-restructuring",
+      "tone": "bad",
+      "title": "{country} restructures its debt with creditors",
+      "yes": "{country}'s government agrees with its creditors to restructure its sovereign debt (longer maturities, lower interest or a write-off) at some time between 2026 and the end of {year}.",
+      "no": "{country}'s government never agrees with its creditors to restructure its sovereign debt (longer maturities, lower interest or a write-off) at any time between 2026 and the end of {year}.",
+      "applies": "all countries with a government debt figure",
+      "tables": [
+        "debt",
+        "external-debt",
+        "external-debt-gni"
+      ]
+    },
+    {
+      "id": "debt-spiral",
+      "tone": "bad",
+      "title": "Debt spirals out of control in {country}",
+      "yes": "{country}'s government debt rises above 150% of its GDP in at least one year between 2026 and the end of {year}.",
+      "no": "{country}'s government debt stays at or below 150% of its GDP in every year between 2026 and the end of {year}.",
+      "applies": "countries whose gross government debt is between 40% and 150% of GDP in the debt table (above 150% is a state that may already hold)",
+      "tables": [
+        "debt",
+        "external-debt"
+      ]
+    },
+    {
+      "id": "debt-cut",
+      "tone": "good",
+      "title": "{country} brings its debt down",
+      "yes": "{country}'s government debt falls below 60% of its GDP by the end of {year}, from above 90% in 2026.",
+      "no": "{country}'s government debt does not fall below 60% of its GDP by the end of {year}, from above 90% in 2026.",
+      "applies": "gross government debt above 90% of GDP in the debt table",
+      "tables": [
+        "debt"
+      ]
+    },
+    {
+      "id": "hyperinflation",
+      "tone": "bad",
+      "title": "Prices run away in {country}",
+      "yes": "{country}'s consumer price inflation exceeds 50% a year for at least one full year between 2026 and the end of {year}.",
+      "no": "{country}'s consumer price inflation stays at or below 50% a year in every full year between 2026 and the end of {year}.",
+      "applies": "countries with inflation under 50% in 2024 and either government debt above 60% of GDP or external debt above 40% of GNI",
+      "tables": [
+        "inflation",
+        "debt",
+        "external-debt-gni"
+      ]
+    }
+  ],
+  "topic": {
+    "article": "Economy of {country}",
+    "keywords": "public debt|government debt|national debt|sovereign debt|external debt|debt-to-GDP|default|restructur|IMF|International Monetary Fund|credit rating|Paris Club|bailout|bond|deficit|austerity|debt relief|Moody|Fitch|Standard & Poor",
+    "checked": [
+      "France: Economy of France rev 1389911618 (2026-12-06), 13 lines match the debt pattern; the infobox gives government debt 116.5% of GDP (2025) and credit ratings AA-/Aa3/A+ with Scope outlook negative; the prose paragraphs on debt are few, so infobox lines matter",
+      "Nigeria: Economy of Nigeria rev 1387682879 (2026-11-25), 14 lines match; infobox has external debt, government debt 35.0% of GDP (2026 est.), ratings B/B3; prose has the 2006 Paris Club buy-back of about US$12 billion",
+      "India: Economy of India: read launched but the reader queue did not return in time; not checked",
+      "Brazil: Economy of Brazil: read launched but the reader queue did not return in time; not checked",
+      "Also seen: Economy of Taiwan is already cached, so the article template resolves for small economies"
+    ]
+  },
+  "links": [
+    {
+      "from": "sovereign-default",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "A default cuts the state's access to credit and forces cuts to pay and services, which can break its hold on army and civil service."
+    },
+    {
+      "from": "sovereign-default",
+      "to": "hyperinflation",
+      "scope": "same country",
+      "why": "A government that cannot borrow may print money to pay its bills, which drives inflation."
+    },
+    {
+      "from": "hyperinflation",
+      "to": "sovereign-default",
+      "scope": "same country",
+      "why": "Fast inflation and a falling currency raise the cost of debts owed in dollars."
+    },
+    {
+      "from": "sovereign-default",
+      "to": "debt-restructuring",
+      "scope": "same country",
+      "why": "Most defaults end in a negotiated restructuring with creditors."
+    },
+    {
+      "from": "sovereign-default",
+      "to": "sovereign-default",
+      "scope": "trade partners",
+      "why": "Banks and governments that lent to the defaulter lose money and may cut lending to similar borrowers (contagion, as in Europe 2010)."
+    },
+    {
+      "from": "debt-spiral",
+      "to": "sovereign-default",
+      "scope": "same country",
+      "why": "Debt that grows faster than the economy makes interest unpayable."
+    },
+    {
+      "from": "imf-bailout",
+      "to": "debt-cut",
+      "scope": "same country",
+      "why": "IMF programmes come with deficit cuts and reforms that can bring debt down."
+    },
+    {
+      "from": "imf-bailout",
+      "to": "state-breakdown",
+      "scope": "same country",
+      "why": "Austerity conditions can set off protests and unrest."
+    },
+    {
+      "from": "war",
+      "to": "sovereign-default",
+      "scope": "same country",
+      "why": "War spending and lost output push borrowing up while revenue falls."
+    },
+    {
+      "from": "war",
+      "to": "debt-spiral",
+      "scope": "same country",
+      "why": "Wartime deficits are paid by borrowing."
+    },
+    {
+      "from": "climate-tipping",
+      "to": "sovereign-default",
+      "scope": "same country",
+      "why": "Disasters and lost crops hit revenue and force emergency borrowing, as small island and Sahel states show."
+    },
+    {
+      "from": "pandemic",
+      "to": "debt-spiral",
+      "scope": "world",
+      "why": "Emergency health and income support is financed by debt (COVID-19)."
+    },
+    {
+      "from": "sovereign-default",
+      "to": "war",
+      "scope": "neighbours",
+      "why": "A collapsing state next door sends refugees and invites armed groups."
+    },
+    {
+      "from": "technology",
+      "to": "debt-cut",
+      "scope": "world",
+      "why": "Faster growth from superintelligence raises GDP and shrinks the debt ratio even with no repayment."
+    },
+    {
+      "from": "sovereign-default",
+      "to": "energy:energy-import-cut",
+      "scope": "same country",
+      "why": "A defaulting importer cannot pay for fuel or food, so supply to it is cut or rationed (mechanism only; link to the energy family's event if it exists)."
+    }
+  ],
+  "missing": [
+    "No per-country Wikipedia table of past defaults or restructurings; 'List of sovereign debt crises' is a historical list by year (read launched but did not return in time), not one row per country",
+    "No per-country table of credit ratings (they sit only in each Economy of {country} infobox)",
+    "No per-country table of IMF programmes or lending outstanding",
+    "No per-country table of interest payments as a share of revenue or of the budget deficit",
+    "No table of bond spreads or CDS prices by country",
+    "No per-country table of debt-to-GDP change over time: the government debt list has one year only (2026 IMF) and the per-capita table is 2017",
+    "No table of debt held in foreign currency versus local currency",
+    "Government debt of North Korea, Cuba and Palestine is not in the table; external debt covers all 159",
+    "India and Brazil topic articles were not read because the reader queue stalled"
+  ]
+}

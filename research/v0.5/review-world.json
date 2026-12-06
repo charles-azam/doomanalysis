@@ -1,0 +1,207 @@
+{
+ "model": "openai/gpt-6-luna",
+ "date": "2026-12-06",
+ "answers": "src/data/answers/jev.json",
+ "verdicts": [
+  {
+   "id": "link_chips_si_no",
+   "gap": 0.35,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form asks whether no superintelligence exists before 2100, so its answer should correspond to the complement of the plain form. Read back as the chance that superintelligence exists, 0.52 conflicts sharply with the 0.87 and 0.85 answers.",
+   "rewording": ""
+  },
+  {
+   "id": "link_chips_si_yes",
+   "gap": 0.33999999999999997,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form clearly asks whether superintelligence does not exist before 2100, but its read-back probability is far from the other two answers. The model likely missed or mishandled the negation.",
+   "rewording": ""
+  },
+  {
+   "id": "link_war_chips_yes",
+   "gap": 0.28,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite wording is a direct negation of the plain question, but its read-back probability is substantially higher than the plain form’s. This suggests the negation or the conversion back to the plain question’s direction was mishandled.",
+   "rewording": ""
+  },
+  {
+   "id": "link_war_chips_no",
+   "gap": 0.27999999999999997,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form asks whether production never stops for more than a year, so its probability should be converted to the complement when read back as the plain question. Its read-back answer of 0.6 is inconsistent with the other answers and suggests the reversal was mishandled.",
+   "rewording": "Before 2100 ends, will there be any period of more than one year during which no leading-edge chips are produced anywhere in the world?"
+  },
+  {
+   "id": "si_2100",
+   "gap": 0.27,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite statement is clear, but its answer read back as a 0.57 chance of superintelligence conflicts sharply with the 0.84 answer to the plain statement. The opposite form was likely misread or its negation mishandled.",
+   "rewording": ""
+  },
+  {
+   "id": "si_2040",
+   "gap": 0.27,
+   "verdict": "fine",
+   "form": "",
+   "why": "The opposite answer corresponds to about 0.65 for the plain question, close to 0.62; the 0.53 answer can plausibly reflect ordinary variation rather than a misread.",
+   "rewording": ""
+  },
+  {
+   "id": "link_resources_war_no",
+   "gap": 0.27,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form drops “lastingly” from “lastingly ruins,” so it does not state the exact complement of the plain question. That wording change could account for the sharp discrepancy.",
+   "rewording": "Before the end of 2100, war between states, whether nuclear, biological or conventional, does not kill or lastingly ruin the lives of more than 1% of humanity."
+  },
+  {
+   "id": "cause_1_with",
+   "gap": 0.21000000000000002,
+   "verdict": "fine",
+   "form": "",
+   "why": "The shifts between AI and war are plausible differences in uncertain forecasts; none suggests a missed negation, reversed option, or other misreading. The forms ask the same question and the differences do not by themselves indicate that the question was misunderstood.",
+   "rewording": ""
+  },
+  {
+   "id": "chips_2050_without",
+   "gap": 0.20999999999999996,
+   "verdict": "fine",
+   "form": "",
+   "why": "The opposite-form answer of 0.6 corresponds to a 0.4 chance of the event, close to the 0.39 answer. The 0.46 answer is a modest difference consistent with uncertainty, not clear evidence of a misread.",
+   "rewording": ""
+  },
+  {
+   "id": "link_disease_war_no",
+   "gap": 0.20999999999999996,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite wording negates the same event, so when read back to the plain question its chance should align with the other answers. The much higher answer suggests the negation was missed or otherwise misread.",
+   "rewording": "Before the end of 2100, no war between states—whether nuclear, biological, or conventional—kills or lastingly ruins the lives of more than 1% of humanity."
+  },
+  {
+   "id": "link_resources_civil_no",
+   "gap": 0.18000000000000005,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form drops “lastingly” and so does not state the exact negation of the plain question. Its answer may concern a different threshold event.",
+   "rewording": "Before the end of 2100, it is not the case that civil war or the breakdown of states kills or lastingly ruins the lives of more than 1% of humanity."
+  },
+  {
+   "id": "chips_2050_with",
+   "gap": 0.18,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The plain and facts-reversed forms are close, but the opposite form read back as 0.61, rather than roughly 0.4. The opposite statement was likely misread or its negation mishandled.",
+   "rewording": ""
+  },
+  {
+   "id": "link_climate_civil_yes",
+   "gap": 0.18,
+   "verdict": "fine",
+   "form": "",
+   "why": "The opposite form gives a read-back value of 0.45, close to the complement of the plain form’s 0.63. The difference between the two identical forms is plausible forecast variation, not evidence that a form was misread.",
+   "rewording": ""
+  },
+  {
+   "id": "robots_2100_without",
+   "gap": 0.16999999999999998,
+   "verdict": "unclear question",
+   "form": "",
+   "why": "The “opposite” changes both the timing (“at the end” rather than “before the end”) and the threshold boundary: “fewer than” does not include exactly one billion, so it is not the exact opposite. The forecasts therefore concern different propositions, not necessarily a misread.",
+   "rewording": "At any time before 00:00 UTC on 1 January 2101, will more than one billion humanoid robots be in active service worldwide?"
+  },
+  {
+   "id": "standard_level3_without",
+   "gap": 0.16000000000000003,
+   "verdict": "fine",
+   "form": "",
+   "why": "The differences are plausible forecast uncertainty and sensitivity to the order of the score criteria; no answer clearly indicates that a form was misread. The categories are somewhat fuzzy, but the question is understandable.",
+   "rewording": ""
+  },
+  {
+   "id": "link_climate_civil_no",
+   "gap": 0.16000000000000003,
+   "verdict": "fine",
+   "form": "",
+   "why": "The estimates are all in the same general range, and the opposite form’s lower read-back estimate does not by itself show that it was misread. The opposite wording is not perfectly matched to the plain wording, but the difference could reasonably reflect uncertainty rather than a clear reading error.",
+   "rewording": ""
+  },
+  {
+   "id": "link_chips_robots_yes",
+   "gap": 0.16000000000000003,
+   "verdict": "unclear question",
+   "form": "",
+   "why": "The opposite form changes “in service before the end of 2100” to “in service at the end of 2100,” so it is not the exact opposite of the plain question. The small gap between those answers does not indicate a clear misread.",
+   "rewording": "On December 31, 2100, more than one billion humanoid robots are in service."
+  },
+  {
+   "id": "standard_level2_without",
+   "gap": 0.15999999999999998,
+   "verdict": "fine",
+   "form": "",
+   "why": "The answers are broadly similar; the differences among stagnation, decline, and better look like ordinary uncertainty rather than a misread. The facts-reversed form also repeats the same question and does not show a distinct interpretation.",
+   "rewording": ""
+  },
+  {
+   "id": "standard_level3_with",
+   "gap": 0.15000000000000002,
+   "verdict": "fine",
+   "form": "",
+   "why": "The answers differ somewhat, but they shift probability among nearby outcomes without a clear sign that any form was misunderstood. The plain and “facts reversed” question texts are identical, and the differences are consistent with forecast uncertainty.",
+   "rewording": ""
+  },
+  {
+   "id": "levels_without",
+   "gap": 0.14999999999999997,
+   "verdict": "unclear question",
+   "form": "",
+   "why": "The “facts reversed” form is identical to the plain form, and each answer contains six numbers for five levels, so the values cannot be unambiguously matched to the questions. The remaining differences could reflect uncertainty rather than a misread.",
+   "rewording": "Please provide exactly one probability for each of the five levels, in level order, and make the facts-reversed version differ from the plain version only by reversing the order of its facts."
+  },
+  {
+   "id": "link_disease_war_yes",
+   "gap": 0.14,
+   "verdict": "fine",
+   "form": "",
+   "why": "The read-back estimates are fairly close, so the differences look like ordinary uncertainty rather than evidence that a form was misread.",
+   "rewording": ""
+  },
+  {
+   "id": "link_resources_civil_yes",
+   "gap": 0.14,
+   "verdict": "misread",
+   "form": "opposite",
+   "why": "The opposite form asks for the negation of the plain event, so its 0.62 corresponds to only 0.38 for the plain event, far from the 0.75–0.76 estimates. It likely missed or mishandled the negation.",
+   "rewording": "Before the end of 2100, it is not the case that civil war or the breakdown of states kills or lastingly ruins the lives of more than 1% of humanity."
+  },
+  {
+   "id": "robots_2050_without",
+   "gap": 0.13999999999999999,
+   "verdict": "unclear question",
+   "form": "",
+   "why": "The plain form asks whether the number exceeds one billion at some point before the end of 2050, while the opposite asks whether it is below one billion at the end of 2050. Those are not exact opposites, so the difference does not establish that a form was misread.",
+   "rewording": "As of 31 December 2050, will more than 1,000,000,000 humanoid robots be in service worldwide?"
+  },
+  {
+   "id": "cause_5_without",
+   "gap": 0.13999999999999999,
+   "verdict": "misread",
+   "form": "options reversed",
+   "why": "The option-reversed form shifts probability sharply from AI and war to resources, even though the answers are reported in the same option order. That pattern suggests the reordered options were not interpreted or mapped consistently.",
+   "rewording": "Which one of the following is the earliest initiating cause of the worst catastrophe between 2026 and 2100? Choose the single best-fitting category: climate or Earth-system breakdown; resource shortage; war between states; civil war or state breakdown; disease; AI escaping control or used to control people; or a natural disaster or unforeseen cause."
+  },
+  {
+   "id": "cause_2_with",
+   "gap": 0.13999999999999999,
+   "verdict": "unclear question",
+   "form": "",
+   "why": "There is no clear way to rank the “worst” catastrophe when one could kill more people while another could lastingly ruin more lives. The listed starting causes can also overlap, so the intended single category is uncertain.",
+   "rewording": "Among catastrophes occurring between 2026 and 2100 that kill or lastingly ruin the lives of at least 1% of humanity, which catastrophe affects the greatest number of people, counting each person only once? Choose the single primary initiating cause: climate or Earth-system breakdown; resource shortage; war between states; civil war or state breakdown; disease; AI escaping human control or being used to take control of people; or a natural disaster or unforeseeable cause."
+  }
+ ]
+}

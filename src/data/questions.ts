@@ -31,15 +31,26 @@ export const standardCriteria = [
 export const regimes: Regime[] = ['with', 'without']
 const regimeLine: Record<Regime, string> = { with: `Superintelligence exists from ${withSiYear} on.`, without: 'No superintelligence exists before 2100.' }
 
-export const causeText: Record<RootCause, { name: string; phrase: string; chains: ChainId[] }> = {
-  climate: { name: 'Climate', phrase: 'climate change or the breakdown of Earth systems', chains: ['climate'] },
-  resources: { name: 'Energy and materials', phrase: 'a shortage of energy or of materials, fertiliser, water and soil included', chains: ['energy', 'materials'] },
-  war: { name: 'War', phrase: 'war between states, whether nuclear, biological or conventional', chains: ['war'] },
-  civil: { name: 'Civil war', phrase: 'civil war or the breakdown of states', chains: ['war'] },
-  disease: { name: 'Pandemics', phrase: 'a pandemic or another disease, natural or engineered', chains: ['pandemics'] },
-  ai: { name: 'AI takeover', phrase: 'AI escaping human control, or being used to take control of people', chains: ['ai'] },
-  natural: { name: 'Nature', phrase: 'a natural disaster such as an asteroid, a supervolcano or a solar storm, or something nobody foresaw', chains: ['nature'] },
+/**
+ * The seven root causes. `phrase` is where a chain of events starts ("it starts with …"); `harm` is what does the
+ * harm, in the links between domains ("… kills or lastingly ruins"). Charles chose on 6 December 2026, after an audit
+ * (research/v0.5/audit-causes.md), that AI means AI escaping control only, people using AI starting where that use
+ * starts, and that a war fought over energy or materials starts with energy and materials.
+ */
+export const causeText: Record<RootCause, { name: string; phrase: string; harm: string; chains: ChainId[] }> = {
+  climate: { name: 'Climate', phrase: 'climate change or the breakdown of Earth systems', harm: 'climate change or the breakdown of Earth systems', chains: ['climate'] },
+  resources: { name: 'Energy and materials', phrase: 'competition for energy or materials, or a shortage of them, fertiliser, water and soil included', harm: 'a shortage of energy or of materials, fertiliser, water and soil included', chains: ['energy', 'materials'] },
+  war: { name: 'War', phrase: 'war between states, whether nuclear, biological or conventional, AI weapons included', harm: 'war between states, whether nuclear, biological or conventional', chains: ['war'] },
+  civil: { name: 'Civil war', phrase: 'civil war or the breakdown of states', harm: 'civil war or the breakdown of states', chains: ['war'] },
+  disease: { name: 'Pandemics', phrase: 'a pandemic or another disease, natural or engineered', harm: 'a pandemic or another disease, natural or engineered', chains: ['pandemics'] },
+  ai: { name: 'AI takeover', phrase: 'AI systems escaping human control and acting against people on their own', harm: 'AI escaping human control', chains: ['ai'] },
+  natural: { name: 'Nature', phrase: 'a natural disaster such as an asteroid, a supervolcano or a solar storm, or something nobody foresaw', harm: 'a natural disaster such as an asteroid, a supervolcano or a solar storm, or something nobody foresaw', chains: ['nature'] },
 }
+/** How a chain of events is filed under one cause, taken as given wherever Jev picks where one starts. */
+export const causeRules = [
+  'A catastrophe in which people use AI as a weapon or as a tool of control starts where that use starts (a war between states, a civil war, an engineered pandemic), not with AI.',
+  'A war fought over energy or materials starts with energy and materials, not with war.',
+]
 
 export const eventText: Record<EventId, { name: string; chains: ChainId[]; years: number[]; happens: (year: number) => string; not: (year: number) => string }> = {
   robots: {
@@ -47,14 +58,14 @@ export const eventText: Record<EventId, { name: string; chains: ChainId[]; years
     chains: ['robots', 'compute', 'materials'],
     years: [2050, 2100],
     happens: (year) => `More than one billion humanoid robots are in service before the end of ${year}.`,
-    not: (year) => `Fewer than one billion humanoid robots are in service at the end of ${year}.`,
+    not: (year) => `At no time before the end of ${year} are more than one billion humanoid robots in service.`,
   },
   energy: {
     name: 'Energy abundance',
     chains: ['energy', 'materials'],
     years: [2100],
     happens: (year) => `Before the end of ${year}, the world uses more than three times as much energy per person as in 2025, most of it from sources that emit no carbon dioxide.`,
-    not: (year) => `At the end of ${year}, the world uses less than three times as much energy per person as in 2025, or most of its energy still comes from sources that emit carbon dioxide.`,
+    not: (year) => `At no time before the end of ${year} does the world use more than three times as much energy per person as in 2025 with most of it from sources that emit no carbon dioxide.`,
   },
   chips: {
     name: 'Chip production stops',
@@ -96,13 +107,13 @@ export const calms: Calm[] = ['calm', 'level2', 'level3']
 
 /** A trigger as a statement that it happens before 2050, and that it never happens before 2100. */
 const trigger: Record<Exclude<LinkEnd, 'si'>, { yes: string; no: string }> = {
-  climate: { yes: 'Climate change kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'Climate change does not kill or ruin the lives of more than 1% of humanity before 2100.' },
-  resources: { yes: 'A shortage of energy or materials kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No shortage of energy or materials kills or ruins the lives of more than 1% of humanity before 2100.' },
-  war: { yes: 'A war between states kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No war between states kills or ruins the lives of more than 1% of humanity before 2100.' },
-  civil: { yes: 'Civil wars or the breakdown of states kill or lastingly ruin the lives of more than 1% of humanity before 2050.', no: 'Civil wars and the breakdown of states do not kill or ruin the lives of more than 1% of humanity before 2100.' },
+  climate: { yes: 'Climate change kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'Climate change does not kill or lastingly ruin the lives of more than 1% of humanity before 2100.' },
+  resources: { yes: 'A shortage of energy or materials kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No shortage of energy or materials kills or lastingly ruins the lives of more than 1% of humanity before 2100.' },
+  war: { yes: 'A war between states kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No war between states kills or lastingly ruins the lives of more than 1% of humanity before 2100.' },
+  civil: { yes: 'Civil wars or the breakdown of states kill or lastingly ruin the lives of more than 1% of humanity before 2050.', no: 'Civil wars and the breakdown of states do not kill or lastingly ruin the lives of more than 1% of humanity before 2100.' },
   disease: { yes: 'A pandemic kills more than 1% of humanity before 2050.', no: 'No pandemic kills more than 1% of humanity before 2100.' },
-  ai: { yes: 'AI escaping human control kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'AI escaping human control does not kill or ruin the lives of more than 1% of humanity before 2100.' },
-  natural: { yes: 'A natural disaster kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No natural disaster kills or ruins the lives of more than 1% of humanity before 2100.' },
+  ai: { yes: 'AI escaping human control kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'AI escaping human control does not kill or lastingly ruin the lives of more than 1% of humanity before 2100.' },
+  natural: { yes: 'A natural disaster kills or lastingly ruins the lives of more than 1% of humanity before 2050.', no: 'No natural disaster kills or lastingly ruins the lives of more than 1% of humanity before 2100.' },
   robots: { yes: eventText.robots.happens(2050), no: eventText.robots.not(2100) },
   energy: { yes: eventText.energy.happens(2050), no: eventText.energy.not(2100) },
   chips: { yes: eventText.chips.happens(2050), no: eventText.chips.not(2100) },
@@ -112,7 +123,7 @@ const trigger: Record<Exclude<LinkEnd, 'si'>, { yes: string; no: string }> = {
 const target = (end: LinkEnd): { ask: string; askNot: string; chains: ChainId[] } => {
   if (end === 'si') return { ask: 'Superintelligence exists before the end of 2100.', askNot: 'No superintelligence exists before the end of 2100.', chains: ['ai', 'compute'] }
   if (end === 'robots' || end === 'energy' || end === 'chips') return { ask: eventText[end].happens(2100), askNot: eventText[end].not(2100), chains: eventText[end].chains }
-  return { ask: `Before the end of 2100, ${causeText[end].phrase} kills or lastingly ruins the lives of more than 1% of humanity.`, askNot: `Before the end of 2100, ${causeText[end].phrase} does not kill or ruin the lives of more than 1% of humanity.`, chains: causeText[end].chains }
+  return { ask: `Before the end of 2100, ${causeText[end].harm} kills or lastingly ruins the lives of more than 1% of humanity.`, askNot: `Before the end of 2100, ${causeText[end].harm} does not kill or lastingly ruin the lives of more than 1% of humanity.`, chains: causeText[end].chains }
 }
 
 /** The links between domains: what makes what more or less likely. The owner chose most of them; the list is short on purpose. */
@@ -151,7 +162,7 @@ export const questions: Question[] = [
         id: questionId.cause(index + 1, regime),
         kind: 'choice',
         chains: [...chainIds],
-        assume: [regimeLine[regime], `Between 2026 and 2100 there is a catastrophe that ${reach}.`],
+        assume: [regimeLine[regime], `Between 2026 and 2100 there is a catastrophe that ${reach}.`, ...causeRules],
         ask: 'Where does the chain of events start that leads to the worst catastrophe between 2026 and 2100?',
         options: causeOptions,
       }),

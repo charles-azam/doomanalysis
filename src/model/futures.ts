@@ -61,7 +61,8 @@ export type Future = {
   outcome: OutcomeKey
 }
 
-const rate = ({ chance }: { chance: number }): number => -Math.log(1 - Math.min(Math.max(chance, 0), 0.999999))
+/** The yearly rate that adds up to a chance (the cumulative hazard). */
+export const rate = ({ chance }: { chance: number }): number => -Math.log(1 - Math.min(Math.max(chance, 0), 0.999999))
 const clamp = ({ value, low, high }: { value: number; low: number; high: number }): number => Math.min(high, Math.max(low, value))
 
 /** A small seeded generator (mulberry32): the same seed always gives the same numbers. */
@@ -79,14 +80,14 @@ export function generator({ seed }: { seed: number }): () => number {
 const rising = new Set<LinkEnd>(['climate', 'resources'])
 
 /** Yearly chances that add up to each horizon's chance, spread evenly (or rising) inside each stretch of years. */
-function spread({ horizons, target }: { horizons: Horizon[]; target: LinkEnd }): number[] {
+export function spread({ horizons, rises }: { horizons: Horizon[]; rises: boolean }): number[] {
   const hazards = new Array<number>(yearCount).fill(0)
   let from = firstYear
   let before = 0
   for (const horizon of horizons) {
     const total = Math.max(0, rate({ chance: horizon.chance }) - before)
     const years = Array.from({ length: horizon.year - from + 1 }, (_, index) => from + index)
-    const weights = years.map((year) => (rising.has(target) ? year - firstYear + 1 : 1))
+    const weights = years.map((year) => (rises ? year - firstYear + 1 : 1))
     const sum = weights.reduce((a, b) => a + b, 0)
     years.forEach((year, index) => (hazards[year - firstYear] = (total * weights[index]) / sum))
     before = Math.max(before, rate({ chance: horizon.chance }))
@@ -97,23 +98,23 @@ function spread({ horizons, target }: { horizons: Horizon[]; target: LinkEnd }):
 }
 
 /** Chances that never fall as the horizon moves out. */
-const monotone = ({ horizons }: { horizons: Horizon[] }): Horizon[] => {
+export const monotone = ({ horizons }: { horizons: Horizon[] }): Horizon[] => {
   let floor = 0
   return [...horizons].sort((a, b) => a.year - b.year).map((horizon) => ({ year: horizon.year, chance: (floor = Math.max(floor, horizon.chance)) }))
 }
 
 function processes({ answers }: { answers: Answers }): Process[] {
   const si = monotone({ horizons: answers.si })
-  const list: Process[] = [{ id: 'si', target: 'si', level: 0, hazards: { with: spread({ horizons: si, target: 'si' }), without: spread({ horizons: si, target: 'si' }) }, horizons: { with: si, without: si } }]
+  const list: Process[] = [{ id: 'si', target: 'si', level: 0, hazards: { with: spread({ horizons: si, rises: false }), without: spread({ horizons: si, rises: false }) }, horizons: { with: si, without: si } }]
   for (const event of eventIds) {
     const horizons = { with: monotone({ horizons: answers.events[event].with }), without: monotone({ horizons: answers.events[event].without }) }
-    list.push({ id: event, target: event, level: 0, hazards: { with: spread({ horizons: horizons.with, target: event }), without: spread({ horizons: horizons.without, target: event }) }, horizons: horizons })
+    list.push({ id: event, target: event, level: 0, hazards: { with: spread({ horizons: horizons.with, rises: rising.has(event) }), without: spread({ horizons: horizons.without, rises: rising.has(event) }) }, horizons: horizons })
   }
   for (const cause of causeIds) {
     for (let level = 1; level <= 5; level++) {
       const reach = (regime: Regime): Horizon[] => [{ year: lastYear, chance: answers.levels[cause][regime].slice(level).reduce((a, b) => a + b, 0) }]
       const horizons = { with: reach('with'), without: reach('without') }
-      list.push({ id: `${cause}:${level}`, target: cause, level: level, hazards: { with: spread({ horizons: horizons.with, target: cause }), without: spread({ horizons: horizons.without, target: cause }) }, horizons: horizons })
+      list.push({ id: `${cause}:${level}`, target: cause, level: level, hazards: { with: spread({ horizons: horizons.with, rises: rising.has(cause) }), without: spread({ horizons: horizons.without, rises: rising.has(cause) }) }, horizons: horizons })
     }
   }
   return list
@@ -219,8 +220,11 @@ function run({ model, seed, forcedSi }: { model: Model; seed: number; forcedSi?:
   return { happened: happened, future: { seed: seed, events: events, siYear: siYear, worst: worst, worstCause: worstCause, root: root, outcome: outcome } }
 }
 
-/** The future with this seed. */
-export const drawFuture = ({ model, seed }: { model: Model; seed: number }): Future => run({ model: model, seed: seed }).future
+/** The future with this seed; `forcedSi` fixes when superintelligence arrives (null for never), to scale chances that hang on it. */
+export const drawFuture = ({ model, seed, forcedSi }: { model: Model; seed: number; forcedSi?: number | null }): Future => run({ model: model, seed: seed, forcedSi: forcedSi }).future
+
+/** How much a link multiplies its target's yearly chance: the ratio of the yearly rates when the trigger happens and when it does not. */
+export const linkMultiplier = ({ ifYes, ifNo }: { ifYes: number; ifNo: number }): number => clamp({ value: rate({ chance: ifYes }) / Math.max(rate({ chance: ifNo }), 1e-9), low: 0.05, high: 20 })
 
 /**
  * Builds the model from the answers, then scales its yearly chances until simulated futures reproduce each answer:
@@ -229,7 +233,7 @@ export const drawFuture = ({ model, seed }: { model: Model; seed: number }): Fut
 export function buildModel({ answers, futures, rounds }: { answers: Answers; futures: number; rounds: number }): Model {
   const model: Model = {
     processes: processes({ answers: answers }),
-    links: answers.links.map((link) => ({ from: link.from, to: link.to, multiplier: clamp({ value: rate({ chance: link.ifYes }) / Math.max(rate({ chance: link.ifNo }), 1e-9), low: 0.05, high: 20 }) })),
+    links: answers.links.map((link) => ({ from: link.from, to: link.to, multiplier: linkMultiplier({ ifYes: link.ifYes, ifNo: link.ifNo }) })),
     standards: answers.standards,
   }
   const scale = ({ stage }: { stage: 'without' | 'with' | 'si' }): void => {
