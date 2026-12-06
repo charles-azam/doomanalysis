@@ -1,0 +1,1475 @@
+{
+  "id": "climate",
+  "kind": "cause",
+  "top": "harm",
+  "scenario": [
+    {
+      "id": "paris_limit",
+      "label": "2 °C of warming, the upper limit of the Paris Agreement",
+      "value": 2,
+      "unit": "°C"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "harm",
+      "name": "Climate change harms people",
+      "what": "Deaths and lost living conditions from a warmer climate, to 2100.",
+      "needs": [
+        "heat",
+        "harvests",
+        "water",
+        "sea_level",
+        "extreme_weather",
+        "displacement",
+        "acidification",
+        "tipping"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Live in contexts highly vulnerable to climate change, 2021 estimate, top of range ÷ today's world population",
+          "formula": "vulnerable_people / world_population"
+        },
+        {
+          "kind": "exposure",
+          "label": "Premature deaths this century if warming reaches 2 °C, one review ÷ today's world population",
+          "formula": "deaths_review_2c / world_population"
+        },
+        {
+          "kind": "exposure",
+          "label": "Added deaths from climate change by 2050, World Economic Forum ÷ world population in 2050",
+          "formula": "deaths_wef_2050 / world_population_2050"
+        },
+        {
+          "kind": "exposure",
+          "label": "Added deaths in one year, 2030–2050, WHO study ÷ world population in 2050",
+          "formula": "deaths_who / world_population_2050"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths in one year by 2100 if emissions keep rising ÷ world population in 2100",
+          "formula": "deaths_2100_rising / world_population_2100"
+        }
+      ],
+      "missing": [
+        "Deaths from climate change so far, as one world count",
+        "Share of humanity that loses decent living conditions, by level of warming"
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "Heat beyond what people can bear",
+      "what": "Heat and humidity at which the body can no longer cool itself.",
+      "needs": [
+        "warming"
+      ],
+      "holderLabel": "large areas past the human heat limit at 3 °C of warming (no shares given)",
+      "holders": [
+        {
+          "place": "PAK",
+          "share": null,
+          "factId": "heat_countries"
+        },
+        {
+          "place": "IND",
+          "share": null,
+          "factId": "heat_countries"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "heat_countries"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "heat_countries"
+        },
+        {
+          "place": "AUS",
+          "share": null,
+          "factId": "heat_countries"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Live where heat and humidity cause excess deaths by 2100, top of range (50 to 75%)",
+          "formula": "heat_share_2100 / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Exposed to unprecedented heat, outside the human climate niche, at 2.7 °C of warming, top of range (22 to 39%)",
+          "formula": "niche_2_7c / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Live where heat and humidity already cause excess deaths",
+          "formula": "heat_share_now / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Heat-related deaths in one year, 2012–2021 average ÷ world population",
+          "formula": "heat_deaths / world_population"
+        }
+      ],
+      "missing": [
+        "People living where the wet-bulb temperature passes 35 °C, by level of warming"
+      ]
+    },
+    {
+      "id": "harvests",
+      "name": "Failed harvests",
+      "what": "Crops lost to heat, drought and flood, in several grain regions at once.",
+      "needs": [
+        "heat",
+        "water",
+        "extreme_weather"
+      ],
+      "holderLabel": "exporters whose export ban would put 200 million people at risk of starvation (no shares given)",
+      "holders": [
+        {
+          "place": "RUS",
+          "share": null,
+          "factId": "export_ban_starvation"
+        },
+        {
+          "place": "THA",
+          "share": null,
+          "factId": "export_ban_starvation"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "export_ban_starvation"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "At risk of starvation if Russia, Thailand and the United States stop exporting staple crops ÷ world population",
+          "formula": "export_ban_starvation / world_population"
+        },
+        {
+          "kind": "exposure",
+          "label": "Added to those at risk of hunger by 2050, top of range (8 to 80 million) ÷ world population in 2050",
+          "formula": "hunger_added / world_population_2050"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths from malnutrition by 2050 as drought increases, World Economic Forum ÷ world population in 2050",
+          "formula": "drought_deaths_2050 / world_population_2050"
+        },
+        {
+          "kind": "years",
+          "label": "World grain reserves in years of consumption, low estimate (68 to 77 days, 2013 report)",
+          "formula": "grain_reserve_days / 365"
+        }
+      ],
+      "missing": [
+        "People short of food after several grain regions fail in the same year",
+        "The period over which the 54% risk of several maize regions failing at once at 2 °C is counted"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water stress",
+      "what": "Too little fresh water for people and farms.",
+      "needs": [
+        "warming"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "In water insecurity at 4 °C of warming: twice today's top estimate ÷ world population in 2100",
+          "formula": "water_4c_factor * water_insecure / world_population_2100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Live with regular water insecurity today, top of range (1.5 to 2.5 billion) ÷ world population",
+          "formula": "water_insecure / world_population"
+        }
+      ],
+      "missing": [
+        "Share of water stress that comes from warming, not from demand",
+        "People exposed by country"
+      ]
+    },
+    {
+      "id": "sea_level",
+      "name": "Sea-level rise",
+      "what": "Coasts flooded as oceans warm and ice melts.",
+      "needs": [
+        "warming",
+        "ice_sheets"
+      ],
+      "holderLabel": "people exposed to sea-level rise this century: 70% in these nine countries together",
+      "holders": [
+        {
+          "place": "BGD",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "IND",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "IDN",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "JPN",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "PAK",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "PHL",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "THA",
+          "share": null,
+          "factId": "sea_countries"
+        },
+        {
+          "place": "VNM",
+          "share": null,
+          "factId": "sea_countries"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Flooded every year by 2100, highest emissions with ice-sheet loss, 2010 population map ÷ world population in 2010",
+          "formula": "flood_worst_2100 / world_population_2010"
+        }
+      ],
+      "missing": [
+        "People who must move for good by 2100, by scenario"
+      ]
+    },
+    {
+      "id": "extreme_weather",
+      "name": "Extreme weather",
+      "what": "Storms, floods, droughts and fires made stronger or more frequent.",
+      "needs": [
+        "warming"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Affected by the 2022 floods in Pakistan, one event ÷ world population",
+          "formula": "pakistan_floods_2022 / world_population"
+        },
+        {
+          "kind": "exposure",
+          "label": "Displaced by weather events in one year, UNHCR average ÷ world population",
+          "formula": "weather_displaced / world_population"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by natural disasters of all kinds in the ten years of the 2010s ÷ world population in 2010",
+          "formula": "disaster_deaths_2010s / world_population_2010"
+        }
+      ],
+      "missing": [
+        "Deaths from weather disasters a year that are due to warming",
+        "People hit by the largest single weather event at 3 °C"
+      ]
+    },
+    {
+      "id": "displacement",
+      "name": "Displacement",
+      "what": "People forced to move by floods, drought, heat and lost harvests.",
+      "needs": [
+        "sea_level",
+        "extreme_weather",
+        "harvests",
+        "water",
+        "heat"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Displaced by climate change by 2050, most common projection, top of range ÷ world population in 2050",
+          "formula": "displaced_2050 / world_population_2050"
+        }
+      ],
+      "missing": [
+        "People displaced by 2100",
+        "People displaced across borders, by country of origin",
+        "A high estimate of displacement by climate alone (the estimate of 1 billion migrants by 2050 also counts conflict)"
+      ]
+    },
+    {
+      "id": "acidification",
+      "name": "Ocean acidification",
+      "what": "Seawater made more acid by dissolved CO2, which harms shells, reefs and fisheries.",
+      "needs": [
+        "co2"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Livelihoods that acidification could undermine, top of range (470 to 870 million) ÷ world population",
+          "formula": "acid_livelihoods / world_population"
+        }
+      ],
+      "missing": [
+        "Fish catch lost to acidification, in tonnes a year"
+      ]
+    },
+    {
+      "id": "tipping",
+      "name": "Tipping elements",
+      "what": "Parts of the Earth system that shift for good past a warming threshold.",
+      "needs": [
+        "ice_sheets",
+        "amoc",
+        "permafrost",
+        "amazon"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Depend on coral reefs, one of four elements likely to tip at 1.5 °C ÷ world population",
+          "formula": "reef_people / world_population"
+        },
+        {
+          "kind": "years",
+          "label": "Years from the 2016–2025 average to 1.5 °C, where four elements likely tip, at today's rate of warming",
+          "formula": "(tipping_likely_at - warming_now) / (warming_rate / 10)"
+        }
+      ],
+      "missing": [
+        "Chance that each element tips before 2100",
+        "People hit when several elements tip one after another"
+      ]
+    },
+    {
+      "id": "ice_sheets",
+      "name": "Greenland and Antarctic ice sheets",
+      "what": "Land ice that raises the sea as it melts.",
+      "needs": [
+        "warming"
+      ],
+      "holderLabel": "sea-level rise held as ice in the Greenland and Antarctic ice sheets",
+      "holders": [
+        {
+          "place": "ATA",
+          "share": "58.3 / (sle_greenland + 58.3)",
+          "factId": "sle_greenland"
+        },
+        {
+          "place": "GRL",
+          "share": "sle_greenland / (sle_greenland + 58.3)",
+          "factId": "sle_greenland"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "More people flooded each year by Antarctic ice instability, mid emissions ÷ world population",
+          "formula": "ice_floods / world_population"
+        },
+        {
+          "kind": "years",
+          "label": "Years for the West Antarctic ice sheet to collapse once tipped (500 to 13,000)",
+          "formula": "wais_collapse_years"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "amoc",
+      "name": "Atlantic overturning circulation",
+      "what": "The current that carries heat north in the Atlantic and warms Europe.",
+      "needs": [
+        "warming",
+        "ice_sheets"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the most likely collapse year in one statistical study, criticised by others (95% range 2037–2109)",
+          "formula": "amoc_collapse_year - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years to the estimated 4 °C collapse threshold (range 1.4 to 8 °C) at today's rate of warming",
+          "formula": "(amoc_threshold - warming_now) / (warming_rate / 10)"
+        }
+      ],
+      "missing": [
+        "People whose food or winters a collapse would hit",
+        "Chance of collapse before 2100 as one figure"
+      ]
+    },
+    {
+      "id": "permafrost",
+      "name": "Permafrost thaw",
+      "what": "Frozen ground that releases CO2 and methane as it thaws.",
+      "needs": [
+        "warming"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years of today's CO2 emissions added by thaw per 1 °C of warming, top of range",
+          "formula": "permafrost_release / co2_emissions"
+        }
+      ],
+      "missing": [
+        "Permafrost carbon by country"
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon rainforest dieback",
+      "what": "Rainforest that turns to savanna when it dries, releasing its carbon.",
+      "needs": [
+        "warming"
+      ],
+      "holderLabel": "area of the Amazon rainforest",
+      "holders": [
+        {
+          "place": "BRA",
+          "share": "amazon_brazil / 100",
+          "factId": "amazon_brazil"
+        },
+        {
+          "place": "PER",
+          "share": "0.13",
+          "factId": "amazon_brazil"
+        },
+        {
+          "place": "COL",
+          "share": "0.1",
+          "factId": "amazon_brazil"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Live in the Amazon ÷ world population",
+          "formula": "amazon_people / world_population"
+        },
+        {
+          "kind": "years",
+          "label": "Years to the estimated 3.5 °C dieback threshold (range 2 to 6 °C) at today's rate of warming",
+          "formula": "(amazon_threshold - warming_now) / (warming_rate / 10)"
+        }
+      ],
+      "missing": [
+        "People who depend on rain recycled by the forest"
+      ]
+    },
+    {
+      "id": "warming",
+      "name": "Warming by 2100",
+      "what": "Rise in the world's average surface temperature since 1850–1900.",
+      "needs": [
+        "co2"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years from the 2016–2025 average to 2 °C at today's rate of warming",
+          "formula": "(paris_limit - warming_now) / (warming_rate / 10)"
+        },
+        {
+          "kind": "years",
+          "label": "Years from the 2016–2025 average to 2 °C on a straight line to the 3.1 °C of current policies in 2100",
+          "formula": "(paris_limit - warming_now) / ((warming_policies - warming_now) / (2100 - 2021))"
+        }
+      ],
+      "missing": [
+        "Chance of each emissions scenario"
+      ]
+    },
+    {
+      "id": "co2",
+      "name": "CO2 in the air",
+      "what": "The concentration of carbon dioxide in the atmosphere, in parts per million.",
+      "needs": [
+        "emissions"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Yearly rise of CO2 in the air if it keeps the share of emissions it has kept since 1850",
+          "formula": "co2_emissions * (co2_ppm - co2_preindustrial) / co2_emitted_total / co2_ppm"
+        },
+        {
+          "kind": "years",
+          "label": "Years until CO2 is double its pre-industrial level at that rise",
+          "formula": "(2 * co2_preindustrial - co2_ppm) / (co2_emissions * (co2_ppm - co2_preindustrial) / co2_emitted_total)"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "emissions",
+      "name": "Greenhouse gas emissions",
+      "what": "CO2 and other gases released each year by burning fuels, clearing land and farming.",
+      "needs": [
+        "fossil_fuels"
+      ],
+      "holderLabel": "world CO2 emissions from fossil fuels and cement, 2023",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "emissions_china / 100",
+          "factId": "emissions_china"
+        },
+        {
+          "place": "USA",
+          "share": "emissions_usa / 100",
+          "factId": "emissions_usa"
+        },
+        {
+          "place": "IND",
+          "share": "emissions_india / 100",
+          "factId": "emissions_india"
+        },
+        {
+          "place": "RUS",
+          "share": "emissions_russia / 100",
+          "factId": "emissions_russia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years of today's CO2 emissions in the budget for a 50% chance of 1.5 °C, counted from January 2023",
+          "formula": "budget_1_5c / co2_emissions"
+        },
+        {
+          "kind": "years",
+          "label": "Years of today's CO2 emissions in the budget for a 50% chance of 2 °C, counted from January 2023",
+          "formula": "budget_2c / co2_emissions"
+        }
+      ],
+      "missing": [
+        "Emissions from land-use change by country"
+      ]
+    },
+    {
+      "id": "fossil_fuels",
+      "name": "Coal, oil and gas burned",
+      "what": "The fuels whose carbon ends up in the air as CO2.",
+      "needs": [
+        "coal"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years of fossil-fuel CO2, at the level projected for 2026, in the budget for a 50% chance of 2 °C from January 2023",
+          "formula": "budget_2c / fossil_co2_2026"
+        }
+      ],
+      "missing": [
+        "CO2 from oil and from gas a year, as separate figures"
+      ]
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "what": "The fossil fuel that has put the most CO2 in the air.",
+      "needs": [],
+      "holderLabel": "world coal mined",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "coal_china",
+          "factId": "coal_china"
+        },
+        {
+          "place": "IND",
+          "share": "0.1",
+          "factId": "coal_china"
+        }
+      ],
+      "measures": [],
+      "missing": []
+    }
+  ],
+  "facts": [
+    {
+      "id": "vulnerable_people",
+      "label": "People in contexts highly vulnerable to climate change, top of range (2021 estimate)",
+      "value": 3600000000,
+      "unit": "people",
+      "year": 2021,
+      "written": "3.6 billion",
+      "quote": "It has been estimated in 2021 that \"approximately 3.3 to 3.6 billion people live in contexts that are highly vulnerable to climate change\".",
+      "source": {
+        "article": "Climate change vulnerability",
+        "revision": 1384649423,
+        "date": "2026-11-09"
+      }
+    },
+    {
+      "id": "deaths_review_2c",
+      "label": "Premature deaths this century if warming reaches 2 °C, one review",
+      "value": 1000000000,
+      "unit": "deaths",
+      "year": null,
+      "written": "1 billion",
+      "quote": "A review found if warming reaches or exceeds 2 °C this century, roughly 1 billion premature deaths would be caused by anthropogenic global warming.",
+      "source": {
+        "article": "Effects of climate change on human health",
+        "revision": 1388262039,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "deaths_wef_2050",
+      "label": "Added deaths from climate change by 2050, World Economic Forum",
+      "value": 14500000,
+      "unit": "deaths",
+      "year": 2050,
+      "written": "14.5 million",
+      "quote": "According to the World Economic Forum, 14.5 million more deaths are expected due to climate change by 2050.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "deaths_who",
+      "label": "Added deaths a year from climate change, 2030–2050, WHO study",
+      "value": 250000,
+      "unit": "deaths a year",
+      "year": null,
+      "written": "250,000",
+      "quote": "The authors estimated that climate change was projected to cause an additional 250,000 deaths per year between 2030 and 2050 but also stated that \"these numbers do not represent a prediction of the overall impacts of climate change on health, since we could not quantify several important causal pathways\".",
+      "source": {
+        "article": "Effects of climate change on human health",
+        "revision": 1388262039,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "deaths_2100_rising",
+      "label": "Climate-related deaths a year by 2100 if emissions keep rising",
+      "value": 9000000,
+      "unit": "deaths a year",
+      "year": 2100,
+      "written": "9 million",
+      "quote": "If the emissions continue to increase for the rest of century, then over 9 million climate-related deaths would occur annually by 2100.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "warming_now",
+      "label": "Warming above 1850–1900, average of 2016–2025",
+      "value": 1.26,
+      "unit": "°C",
+      "year": null,
+      "written": "1.26 °C",
+      "quote": "The 2016–2025 decade warmed to an average 1.26 °C [1.13–1.36 °C] compared to the pre-industrial baseline (1850–1900).",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "warming_rate",
+      "label": "Rate of warming",
+      "value": 0.2,
+      "unit": "°C per decade",
+      "year": null,
+      "written": "0.2 °C per decade",
+      "quote": "Multiple datasets all show worldwide increases in surface temperature, at a rate of around 0.2 °C per decade.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "warming_policies",
+      "label": "Warming under current policies",
+      "value": 3.1,
+      "unit": "°C",
+      "year": 2100,
+      "written": "3.1 °C",
+      "quote": "When only considering current policies, this raises to 3.1 °C.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "warming_very_high",
+      "label": "Warming, very high emissions, top of range (the quote gives three scenarios)",
+      "value": 5.7,
+      "unit": "°C",
+      "year": 2100,
+      "written": "5.7 °C",
+      "quote": "The IPCC Sixth Assessment Report (2021) included projections that by 2100 global warming is very likely to reach 1.0–1.8 °C under a scenario with very low emissions of greenhouse gases, 2.1–3.5 °C under an intermediate emissions scenario, or 3.3–5.7 °C under a very high emissions scenario.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "climate_sensitivity",
+      "label": "Long-term warming per doubling of CO2, best estimate (range 2.5–4 °C)",
+      "value": 3,
+      "unit": "°C per doubling",
+      "year": null,
+      "written": "3 °C",
+      "quote": "The IPCC Sixth Assessment Report (AR6) stated that there is high confidence that ECS is within the range of 2.5 °C to 4 °C, with a best estimate of 3 °C.",
+      "source": {
+        "article": "Climate sensitivity",
+        "revision": 1389514880,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "heat_share_now",
+      "label": "Share of people living where heat and humidity already cause excess deaths",
+      "value": 30,
+      "unit": "% of world population",
+      "year": null,
+      "written": "30%",
+      "quote": "30% of the global population currently live in areas where extreme heat and humidity are already associated with excess deaths.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "heat_share_2100",
+      "label": "Share of people living where heat and humidity cause excess deaths, top of range",
+      "value": 75,
+      "unit": "% of world population",
+      "year": 2100,
+      "written": "75%",
+      "quote": "By 2100, 50% to 75% of the global population would live in such areas.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "niche_2_7c",
+      "label": "Share of people exposed to unprecedented heat at 2.7 °C of warming, top of range",
+      "value": 39,
+      "unit": "% of world population",
+      "year": null,
+      "written": "39%",
+      "quote": "At 2.7 °C of warming, the current policy trajectory, 22 to 39% of the global population would be exposed to unprecedented heat.",
+      "source": {
+        "article": "Human climate niche",
+        "revision": 1382389235,
+        "date": "2026-10-28"
+      }
+    },
+    {
+      "id": "heat_deaths",
+      "label": "Heat-related deaths a year, 2012–2021 average",
+      "value": 546054,
+      "unit": "deaths a year",
+      "year": null,
+      "written": "546,054",
+      "quote": "A 2025 Countdown report published by The Lancet estimated that heat-related mortality worldwide averaged 546,054 deaths per year between 2012 and 2021, a 63.2% increase from the annual average of 334,672 deaths between 1990 and 1999.",
+      "source": {
+        "article": "Effects of climate change on human health",
+        "revision": 1388262039,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "heat_countries",
+      "label": "Warming at which large areas of these countries pass the human heat limit",
+      "value": 3,
+      "unit": "°C",
+      "year": null,
+      "written": "3 degrees",
+      "quote": "If the global temperature will rise by 3 degrees (the most likely scenario without reducing the use of fossil fuels), temperatures will exceed this limit at large areas in Pakistan, India, China, sub-Saharan Africa, United States, Australia, and South America.",
+      "source": {
+        "article": "Effects of climate change on human health",
+        "revision": 1388262039,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "water_insecure",
+      "label": "People living with regular water insecurity, top of range",
+      "value": 2500000000,
+      "unit": "people",
+      "year": null,
+      "written": "2.5 billion",
+      "quote": "Between 1.5 and 2.5 billion people live in areas with regular water security issues.",
+      "source": {
+        "article": "Effects of climate change",
+        "revision": 1388262390,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "water_4c_factor",
+      "label": "Multiple of people in water insecurity at 4 °C of warming",
+      "value": 2,
+      "unit": "times",
+      "year": null,
+      "written": "twice",
+      "quote": "If global warming reaches 4 °C (7.2 °F), water insecurity would affect about twice as many people.",
+      "source": {
+        "article": "Effects of climate change",
+        "revision": 1388262390,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "hunger_added",
+      "label": "People added to those at risk of hunger, top of range",
+      "value": 80000000,
+      "unit": "people",
+      "year": 2050,
+      "written": "80 million",
+      "quote": "Climate change is expected to add an additional 8 to 80 million people who are at risk of hunger by 2050.",
+      "source": {
+        "article": "Effects of climate change on agriculture",
+        "revision": 1388821040,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "export_ban_starvation",
+      "label": "People at risk of starvation if three exporters ban staple exports",
+      "value": 200000000,
+      "unit": "people",
+      "year": null,
+      "written": "200 million",
+      "quote": "I.e. a ban on export of staple crops from Russia, Thailand and the United States alone would place around 200 million people (90% from Sub-Saharan Africa) at risk of starvation.",
+      "source": {
+        "article": "Effects of climate change on agriculture",
+        "revision": 1388821040,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "breadbasket_risk_2c",
+      "label": "Risk of several maize regions failing at once at 2 °C (6% in the late 20th century)",
+      "value": 54,
+      "unit": "%",
+      "year": null,
+      "written": "54%",
+      "quote": "This corresponds to reaching 1.5 °C (2.7 °F) and 2 °C (3.6 °F) thresholds under that scenario: earlier research suggested that for maize, this would increase risks for multiple simultaneous breadbasket failures (yield loss of 10% or more) from 6% under the late-20th century climate to 40% and 54%, respectively.",
+      "source": {
+        "article": "Effects of climate change on agriculture",
+        "revision": 1388821040,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "yield_drop_2100",
+      "label": "Fall in world yields of four staple crops, highest warming scenario, top of range",
+      "value": 25,
+      "unit": "%",
+      "year": 2100,
+      "written": "25%",
+      "quote": "In 2021, a paper which used an ensemble of 21 climate models estimated that under the most intense climate change scenario used at the time, RCP8.5, global yields of these four crops would decline by between 3–12% around 2050 and by 11–25% by the year 2100.",
+      "source": {
+        "article": "Effects of climate change on agriculture",
+        "revision": 1388821040,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "drought_deaths_2050",
+      "label": "Deaths from malnutrition by 2050 as drought increases, World Economic Forum",
+      "value": 3200000,
+      "unit": "deaths",
+      "year": 2050,
+      "written": "3.2 million",
+      "quote": "According to the World Economic Forum, an increase in drought in certain regions could cause 3.2 million deaths from malnutrition by 2050 and stunting in children.",
+      "source": {
+        "article": "Climate change",
+        "revision": 1387329611,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "grain_reserve_days",
+      "label": "Days the world's grain reserves would last, low estimate (2013 report)",
+      "value": 68,
+      "unit": "days",
+      "year": 2013,
+      "written": "68–77 days",
+      "quote": "World reserves of grain stocks could serve as a buffer to this; however, rough estimates suggest that current reserves would only last approximately 68–77 days.",
+      "source": {
+        "article": "Nuclear famine",
+        "revision": 1374387821,
+        "date": "2026-09-11"
+      }
+    },
+    {
+      "id": "flood_worst_2100",
+      "label": "People in places flooded every year, worst case with ice-sheet loss",
+      "value": 640000000,
+      "unit": "people",
+      "year": 2100,
+      "written": "640 million",
+      "quote": "This could be as much as over two metres (6+1⁄2 ft), This could result in as many as 520 million additional people ending up under the water line during high tide and 640 million in places flooded every year, compared to the 2010 population distribution.",
+      "source": {
+        "article": "Sea level rise",
+        "revision": 1388437700,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "sea_rise_2100",
+      "label": "Sea-level rise, intermediate emissions, top of range",
+      "value": 76,
+      "unit": "cm",
+      "year": 2100,
+      "written": "76 cm",
+      "quote": "The \"moderate\" SSP2-4.5 results in a 44–76 cm (17+1⁄2–30 in) range by 2100 and SSP5-8.5 led to 65–101 cm (25+1⁄2–40 in).",
+      "source": {
+        "article": "Sea level rise",
+        "revision": 1388437700,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "sea_countries",
+      "label": "Share of people exposed to sea-level rise this century in nine Asian countries",
+      "value": 70,
+      "unit": "%",
+      "year": null,
+      "written": "70%",
+      "quote": "Bangladesh, China, India, Indonesia, Japan, Pakistan, the Philippines, Thailand and Vietnam alone account for 70% of people exposed to sea level rise during the 21st century.",
+      "source": {
+        "article": "Sea level rise",
+        "revision": 1388437700,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "pakistan_floods_2022",
+      "label": "People affected by the 2022 floods in Pakistan",
+      "value": 33000000,
+      "unit": "people",
+      "year": 2022,
+      "written": "33 million",
+      "quote": "The floods affected 33 million people in Pakistan and destroyed 897,014 houses and damaged another 1,391,467.",
+      "source": {
+        "article": "2022 Pakistan floods",
+        "revision": 1387652579,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "weather_displaced",
+      "label": "People displaced by weather events a year, UNHCR average",
+      "value": 20000000,
+      "unit": "people a year",
+      "year": null,
+      "written": "20 million",
+      "quote": "The United Nations High Commissioner for Refugees (UNHCR) estimates that an average of 20 million people are forcibly displaced to other areas in countries all over the world by weather-related events every year.",
+      "source": {
+        "article": "Climate migration",
+        "revision": 1388702889,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "disaster_deaths_2010s",
+      "label": "Deaths from natural disasters of all kinds in the 2010s (5.4 million in the 1920s)",
+      "value": 400000,
+      "unit": "deaths in ten years",
+      "year": null,
+      "written": "400,000",
+      "quote": "In the 1920s, 5.4 million people died from natural disasters while in the 2010s, just 400,000 did.",
+      "source": {
+        "article": "Extreme weather",
+        "revision": 1389487950,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "displaced_2050",
+      "label": "People displaced by climate change, most common projection, top of range",
+      "value": 200000000,
+      "unit": "people",
+      "year": 2050,
+      "written": "200 million",
+      "quote": "The most common projection is that the world will have 150–200 million people displaced by climate change by 2050.",
+      "source": {
+        "article": "Climate migration",
+        "revision": 1388702889,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "acid_livelihoods",
+      "label": "People whose livelihoods ocean acidification could undermine, top of range",
+      "value": 870000000,
+      "unit": "people",
+      "year": null,
+      "written": "870 million",
+      "quote": "Several ocean goods and services are likely to be undermined by future ocean acidification potentially affecting the livelihoods of some 470 to 870 million of the world's poorest people, depending upon the greenhouse gas emission scenario.",
+      "source": {
+        "article": "Ocean acidification",
+        "revision": 1388439281,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "tipping_likely_at",
+      "label": "Warming at which four tipping elements likely tip",
+      "value": 1.5,
+      "unit": "°C",
+      "year": null,
+      "written": "1.5 °C",
+      "quote": "Out of those, one regional and three global climate elements will likely pass a tipping point if global warming reaches 1.5 °C (2.7 °F) including the Greenland and West Antarctic ice sheet collapsing, tropical coral reefs die off, and abrupt boreal permafrost will thaw.",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "reef_people",
+      "label": "People who depend on coral reefs for food, income, tourism and coastal protection",
+      "value": 500000000,
+      "unit": "people",
+      "year": null,
+      "written": "500 million",
+      "quote": "Around 500 million people around the world depend on coral reefs for food, income, tourism and coastal protection.",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "sle_greenland",
+      "label": "Sea-level rise held in the Greenland ice sheet (Antarctica: 58.3 m)",
+      "value": 7.4,
+      "unit": "m",
+      "year": null,
+      "written": "7.4 m",
+      "quote": "They store most of the land ice (~99.5%) and have a sea-level equivalent (SLE) of 7.4 m (24 ft 3 in) for Greenland and 58.3 m (191 ft 3 in) for Antarctica.",
+      "source": {
+        "article": "Sea level rise",
+        "revision": 1388437700,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "ice_floods",
+      "label": "More people flooded each year by Antarctic ice instability, mid emissions",
+      "value": 120000000,
+      "unit": "people",
+      "year": null,
+      "written": "120 million",
+      "quote": "The circa 10 metres (33 ft) of sea level rise from the combined melt of Greenland and West Antarctica would require moving many cities inland over the course of centuries, but would also accelerate sea level rise this century, with Antarctic ice sheet instability projected to expose 120 million more people to annual floods in a mid-emissions scenario.",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "wais_collapse_years",
+      "label": "Years for the West Antarctic ice sheet to collapse once tipped, estimate",
+      "value": 2000,
+      "unit": "years",
+      "year": null,
+      "written": "2,000",
+      "quote": "West Antarctic Ice Sheet (collapse) | 1.5 | 1.0 | 3.0 | 2,000 | 500 | 13,000 | 0.05 | 1.0",
+      "header": "Proposed climate tipping element (and tipping point) | Threshold ( °C) | Timescale (years) | Maximum Impact ( °C) Estimated | Minimum | Maximum | Estimated | Minimum | Maximum | Global | Regional",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "amoc_threshold",
+      "label": "Warming at which the Atlantic overturning circulation collapses, estimate",
+      "value": 4.0,
+      "unit": "°C",
+      "year": null,
+      "written": "4.0",
+      "quote": "Atlantic Meridional Overturning Circulation (collapse) | 4.0 | 1.4 | 8.0 | 50 | 15 | 300 | -0.5 | -4 to -10",
+      "header": "Proposed climate tipping element (and tipping point) | Threshold ( °C) | Timescale (years) | Maximum Impact ( °C) Estimated | Minimum | Maximum | Estimated | Minimum | Maximum | Global | Regional",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "amoc_collapse_year",
+      "label": "Most likely year of collapse of the Atlantic circulation, one statistical study",
+      "value": 2065,
+      "unit": "year",
+      "year": null,
+      "written": "2065",
+      "quote": "In 2023, a statistical analysis of output from multiple intermediate-complexity models suggested an AMOC collapse would most likely happen around 2065 (updated from 2057 in August 2025) with 95% confidence of a collapse between 2037 and 2109.",
+      "source": {
+        "article": "Atlantic meridional overturning circulation",
+        "revision": 1388849216,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "permafrost_release",
+      "label": "CO2 and methane released by permafrost per 1 °C of warming, top of range",
+      "value": 175,
+      "unit": "Gt CO2-equivalent per °C",
+      "year": null,
+      "written": "175 billion tonnes",
+      "quote": "The IPCC Sixth Assessment Report estimates that carbon dioxide and methane released from permafrost could amount to the equivalent of 14–175 billion tonnes of carbon dioxide per 1 °C (1.8 °F) of warming.",
+      "source": {
+        "article": "Permafrost",
+        "revision": 1386909495,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "amazon_threshold",
+      "label": "Warming at which the Amazon rainforest dies back, estimate",
+      "value": 3.5,
+      "unit": "°C",
+      "year": null,
+      "written": "3.5",
+      "quote": "Amazon Rainforest (dieback) | 3.5 | 2.0 | 6.0 | 100 | 50 | 200 | 0.1 (partial) 0.2 (total) | 0.4 to 2.0",
+      "header": "Proposed climate tipping element (and tipping point) | Threshold ( °C) | Timescale (years) | Maximum Impact ( °C) Estimated | Minimum | Maximum | Estimated | Minimum | Maximum | Global | Regional",
+      "source": {
+        "article": "Tipping points in the climate system",
+        "revision": 1388785217,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "amazon_brazil",
+      "label": "Share of the Amazon rainforest in Brazil (Peru 13%, Colombia 10%)",
+      "value": 60,
+      "unit": "%",
+      "year": null,
+      "written": "60%",
+      "quote": "The majority of the forest, 60%, is in Brazil, followed by Peru with 13%, Colombia with 10%, and with minor amounts in Bolivia, Ecuador, French Guiana, Guyana, Suriname, and Venezuela.",
+      "source": {
+        "article": "Amazon rainforest",
+        "revision": 1389079199,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "amazon_people",
+      "label": "People who live in the Amazon",
+      "value": 30000000,
+      "unit": "people",
+      "year": null,
+      "written": "30 million",
+      "quote": "More than 30 million people of 350 different ethnic groups live in the Amazon, which are subdivided into 9 different national political systems and 3,344 formally acknowledged indigenous territories.",
+      "source": {
+        "article": "Amazon rainforest",
+        "revision": 1389079199,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "co2_ppm",
+      "label": "CO2 in the air",
+      "value": 432,
+      "unit": "ppm",
+      "year": 2026,
+      "written": "432 ppm",
+      "quote": "In 2026, the concentration of carbon dioxide in the atmosphere reached 432 ppm or 0.0432% (on a molar basis), representing a mass of 3380 gigatonnes.",
+      "source": {
+        "article": "Carbon dioxide in the atmosphere of Earth",
+        "revision": 1385820727,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "co2_preindustrial",
+      "label": "CO2 in the air before industry",
+      "value": 280,
+      "unit": "ppm",
+      "year": null,
+      "written": "280 ppm",
+      "quote": "This is an increase of 54% since the start of the Industrial Revolution, up from 280 ppm during the 10,000 years prior to the mid-18th century.",
+      "source": {
+        "article": "Carbon dioxide in the atmosphere of Earth",
+        "revision": 1385820727,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "co2_emissions",
+      "label": "CO2 emitted by human activity a year",
+      "value": 42,
+      "unit": "Gt CO2 a year",
+      "year": 2024,
+      "written": "42 gigatonnes",
+      "quote": "As of 2024, it is estimated that 2,650 gigatonnes of CO2 have been emitted by human activity since 1850, with annual emissions of 42 gigatonnes per year.",
+      "source": {
+        "article": "Carbon dioxide in the atmosphere of Earth",
+        "revision": 1385820727,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "co2_emitted_total",
+      "label": "CO2 emitted by human activity since 1850",
+      "value": 2650,
+      "unit": "Gt CO2",
+      "year": 2024,
+      "written": "2,650 gigatonnes",
+      "quote": "As of 2024, it is estimated that 2,650 gigatonnes of CO2 have been emitted by human activity since 1850, with annual emissions of 42 gigatonnes per year.",
+      "source": {
+        "article": "Carbon dioxide in the atmosphere of Earth",
+        "revision": 1385820727,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "budget_1_5c",
+      "label": "CO2 left to emit from January 2023 for a 50% chance of staying below 1.5 °C",
+      "value": 250,
+      "unit": "Gt CO2",
+      "year": null,
+      "written": "250 GtCO2",
+      "quote": "They found we can emit 250 GtCO2 or 6 years of emissions at current level starting from January 2023, for having a 50% chance to stay below 1.5 degrees.",
+      "source": {
+        "article": "Carbon budget",
+        "revision": 1387840968,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "budget_2c",
+      "label": "CO2 left to emit from January 2023 for a 50% chance of staying below 2 °C",
+      "value": 1220,
+      "unit": "Gt CO2",
+      "year": null,
+      "written": "1220 GtCO2",
+      "quote": "To have a 50% chance of staying below 2 degrees humanity can emit 1220 GtCO2 or 30 years of emissions at current level.",
+      "source": {
+        "article": "Carbon budget",
+        "revision": 1387840968,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "emissions_china",
+      "label": "China's share of world CO2 emissions from fossil fuels and cement",
+      "value": 34.0,
+      "unit": "%",
+      "year": 2023,
+      "written": "34.0%",
+      "quote": "China | 34.0% | 13,259.64 | 3,666.95 | +262%",
+      "header": "Location | % ofglobaltotal | Fossil emissions(1,000,000 tons per year) | % changefrom 2000 2023 | 2000",
+      "source": {
+        "article": "List of countries by carbon dioxide emissions",
+        "revision": 1388624678,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "emissions_usa",
+      "label": "United States' share of world CO2 emissions from fossil fuels and cement",
+      "value": 12.0,
+      "unit": "%",
+      "year": 2023,
+      "written": "12.0%",
+      "quote": "United States | 12.0% | 4,682.04 | 5,928.97 | −21%",
+      "header": "Location | % ofglobaltotal | Fossil emissions(1,000,000 tons per year) | % changefrom 2000 2023 | 2000",
+      "source": {
+        "article": "List of countries by carbon dioxide emissions",
+        "revision": 1388624678,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "emissions_india",
+      "label": "India's share of world CO2 emissions from fossil fuels and cement",
+      "value": 7.6,
+      "unit": "%",
+      "year": 2023,
+      "written": "7.6%",
+      "quote": "India | 7.6% | 2,955.18 | 995.65 | +197%",
+      "header": "Location | % ofglobaltotal | Fossil emissions(1,000,000 tons per year) | % changefrom 2000 2023 | 2000",
+      "source": {
+        "article": "List of countries by carbon dioxide emissions",
+        "revision": 1388624678,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "emissions_russia",
+      "label": "Russia's share of world CO2 emissions from fossil fuels and cement",
+      "value": 5.3,
+      "unit": "%",
+      "year": 2023,
+      "written": "5.3%",
+      "quote": "Russia | 5.3% | 2,069.50 | 1,681.14 | +23%",
+      "header": "Location | % ofglobaltotal | Fossil emissions(1,000,000 tons per year) | % changefrom 2000 2023 | 2000",
+      "source": {
+        "article": "List of countries by carbon dioxide emissions",
+        "revision": 1388624678,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "emission_sources",
+      "label": "Coal's share of CO2 emitted 1870–2022 (land-use change 31%, oil 24%, gas 10%)",
+      "value": 32,
+      "unit": "%",
+      "year": null,
+      "written": "32%",
+      "quote": "Land-use change, such as deforestation, caused about 31% of cumulative emissions over 1870–2022, coal 32%, oil 24%, and gas 10%.",
+      "source": {
+        "article": "Greenhouse gas emissions",
+        "revision": 1386697529,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "fossil_energy_share",
+      "label": "Share of the world's primary energy that comes from fossil fuels",
+      "value": 77,
+      "unit": "%",
+      "year": 2023,
+      "written": "77%",
+      "quote": "In 2023, 77% of primary energy consumption in the world and over 60% of its electricity supply were from fossil fuels.",
+      "source": {
+        "article": "Fossil fuel",
+        "revision": 1385761699,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "fossil_co2_2026",
+      "label": "CO2 from fossil fuels projected for 2026 (0.4% less than in 2025)",
+      "value": 38.2,
+      "unit": "Gt CO2 a year",
+      "year": 2026,
+      "written": "38.2 billion tons",
+      "quote": "Emissions are projected at around 38.2 billion tons of carbon dioxide in 2026, a decrease of about 0.4 percent from 2025.",
+      "source": {
+        "article": "Fossil fuel",
+        "revision": 1385761699,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "coal_china",
+      "label": "China's share of the world's coal mined (India about a tenth)",
+      "value": 0.5,
+      "unit": "share of world coal mined",
+      "year": null,
+      "written": "almost half",
+      "quote": "The largest consumer and importer of coal is China, which mines almost half the world's coal, followed by India with about a tenth.",
+      "source": {
+        "article": "Coal",
+        "revision": 1389030475,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "world_population",
+      "label": "World population in 2026",
+      "value": 8300000000,
+      "unit": "people",
+      "year": 2026,
+      "written": "8.3 billion",
+      "quote": "As of 2026, the world population is approximately 8.3 billion.",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "world_population_2010",
+      "label": "World population in 2010",
+      "value": 6985603105,
+      "unit": "people",
+      "year": 2010,
+      "written": "6,985,603,105",
+      "quote": "2010 | 6,985,603,105 | 1.27% | 87,297,197 | 47",
+      "header": "Year | Population | Yearly growth | Density(pop/km2) % | Number",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "world_population_2050",
+      "label": "World population in 2050, UN 2024 medium projection",
+      "value": 9660000000,
+      "unit": "people",
+      "year": 2050,
+      "written": "9,660",
+      "quote": "2050 | 9,660 | 5,280 (54.7%) | 2,470 (25.6%) | 703 (7.3%) | 730 (7.6%) | 426 (4.4%) | 57 (0.6%)",
+      "header": "Year | World | Asia | Africa | Europe | Latin Am./Caribbean | Northern America | Oceania",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "world_population_2100",
+      "label": "World population in 2100, UN 2024 medium projection",
+      "value": 10180000000,
+      "unit": "people",
+      "year": 2100,
+      "written": "10,180",
+      "quote": "2100 | 10,180 | 4,610 (45.3%) | 3,810 (37.4%) | 592 (5.8%) | 613 (6.0%) | 475 (4.7%) | 73 (0.7%)",
+      "header": "Year | World | Asia | Africa | Europe | Latin Am./Caribbean | Northern America | Oceania",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    }
+  ]
+}

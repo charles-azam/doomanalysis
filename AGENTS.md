@@ -61,8 +61,11 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - Don't open with one big figure ("typical analysis is not starting with one figure").
 - A lean first view; more appears as you scroll. Each domain keeps one colour on every chart; no emoji.
 - Home: the dealt future → How it ends → How bad, and why → Over time → What leads to what → Domains.
-- `/world/`: the globe, "how the world works": who holds each box of each chain, the narrowest first.
+- `/world/`: the globe, "how the world works": who holds each box of each chain. What the future needs (the
+  narrowest first) is listed apart from what can hurt (the largest share of humanity first). A holding that several
+  chains quote from the same sentence is one row. The tour stops once per country, at the narrowest thing it holds.
 - `/<domain>/`: the schema, the ranking, what Jev answers, the links, every quoted fact, what Wikipedia does not say.
+  A box shows the figure it is ranked by; a box with no such figure carries no rank.
 - On SI, Charles cares about which domains and technologies it changes, not who gains by country.
 
 ## The model (v0.4)
@@ -81,13 +84,17 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
   holders (a country or a company, with its share of the world), measures (a formula on numbered facts: need over
   supply, years of reserves, share of humanity hit, how often) and the figures Wikipedia lacks. Every fact is a
   quote pinned to a revision. `src/model/chain.ts` ranks the boxes: in a supply chain, need over supply above 1
-  first, then the largest holder's share; in a chain of harm, the share of humanity hit, then how often.
+  first, then the largest holder's share; in a chain of harm, the share of humanity hit, then how often. A box
+  with none of these figures comes last, unranked. A `need` is a demand over a supply and nothing else: a ratio
+  that is not one (an efficiency, a share of a whole) must stay below 1 or it takes the first rank.
 - **Questions** (`src/data/questions.ts`): superintelligence by 2030, 2040, 2100; a billion humanoid robots, energy
   abundance, a stop of leading-edge chip production; the danger level reached by each cause; how people live in
   2100; and the links between domains, each as "the chance of B if A happens before 2050" and "if A never
   happens". Every question is asked with and without superintelligence ("exists from 2035"), in three forms
   (plain, facts reversed, statement or scale turned around), because Jev answers the same request the same way
-  every time. The published answer is the average; the gap between forms is shown.
+  every time. The published answer is the average; the gap between forms is shown. A request carries every quote
+  of the chains its question names, each sentence once (Jev reads 262,144 tokens; the largest request is about
+  23,000, the whole run about 2.2 million).
 - **Futures** (`src/model/futures.ts`): 100,000 futures, year by year to 2100. Each thing has a yearly chance; a
   link multiplies the yearly chance of its target from the year after its trigger; the yearly chances are then
   scaled until every one of Jev's answers comes back out of the simulation, so a link moves what happens together,
@@ -100,7 +107,7 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 1. **Research** (`judge/workflows/chains-research.js`, prompts in `research/v0.4/`): one Claude agent per chain
    reads Wikipedia through `npm run wiki`, writes the chain file and checks it with `npm run chain`; a second,
    independent agent looks for what the first missed. The agents choose boxes and hang quotes on them. They write
-   no figure of their own.
+   no figure of their own. Their reports, with what each was unsure about, are in `research/v0.4/reports/`.
 2. **Check** (`npm run chain -- src/data/chains/*.json`): every quote is found word for word at its pinned
    revision, every formula is evaluated, the graph is connected. `npm run facts` reads the latest revisions and
    lists the quotes that changed.
@@ -123,7 +130,14 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 ## Open threads
 
 - **The OpenRouter key.** On 6 December 2026 the key in Charles's shell profile answered 401 (expired). Until Jev
-  has answered, the rebuild stays on the branch `rebuild` and `main` keeps v0.3.
+  has answered, the rebuild stays on the branch `rebuild` and `main` keeps v0.3. With a working key:
+  `npm run judge`, `npm run simulate`, the checks, then merge.
+- **What the ranking misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it:
+  oil (31.8% of primary energy, many producers) ranks 15th of 17 in energy, and gallium leads materials. Wikipedia
+  gives no uniform figure for how much rests on a box. Charles has not ruled on this.
+- **What the agents were unsure about** is listed per chain in `research/v0.4/reports/`: single contested
+  estimates (25% of humanity for an impact winter, 2 billion for a Toba-size eruption), low ends of ranges,
+  figures where Wikipedia disagrees with itself, "hit" meaning exposed in one box and dead in another.
 - **Countries**, phase two: Wikipedia's country lists and one Jev question per country. `pipeline/` and
   `src/data/generated/` are the country data of v0.3, kept untouched and read by nothing.
 - **Re-reading on a schedule**: `npm run facts`, then judge and simulate again, so that the headline moves when

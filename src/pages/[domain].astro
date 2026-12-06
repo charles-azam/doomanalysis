@@ -9,11 +9,11 @@ import { outsideFacts } from '../data/outside.ts'
 import { dangerColors, levelInk } from '../data/palette.ts'
 import { placeOf } from '../data/places.ts'
 import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
-import { weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
+import { largestMeasure, weakestFirst, type Chain, type ChainId } from '../model/chain.ts'
 import type { LinkEnd } from '../model/futures.ts'
 import { layout } from '../model/schema.ts'
 import type { DangerLevel } from '../model/types.ts'
-import { formatMeasure, formatPercent, revisionUrl } from '../model/world.ts'
+import { formatMeasure, formatPercent, rankFigure, revisionUrl } from '../model/world.ts'
 
 export function getStaticPaths() {
   return chains.map((chain) => ({ params: { domain: chain.id }, props: { chain: chain } }))
@@ -32,29 +32,24 @@ const placeName = (iso3: string): string => placeOf({ iso3: iso3 })?.name ?? iso
 const day = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
 
-/** The one figure a box shows: the largest holder's share, or the first computed figure. */
-const boxFigure = (id: string): string => {
-  const figures = figuresOf.get(id)
-  if (figures === undefined) return ''
-  const top = figures.holders[0]
-  if (top !== undefined) return `${top.holder.who ?? placeName(top.holder.place)}${top.share === null ? '' : ` ${formatPercent({ share: top.share })}`}`
-  const first = figures.measures[0]
-  return first === undefined ? '' : formatMeasure({ kind: first.measure.kind, value: first.value })
-}
+const rankedOf = new Map(ranked.map((entry) => [entry.node.id, entry.ranked]))
+const unranked = ranked.filter((entry) => !entry.ranked).length
 
 /** Everything a box of the schema shows, worked out here so that the template only prints. */
 const boxes = schema.boxes.map((box) => {
   const rank = rankOf.get(box.id) ?? 0
-  const marked = rank >= 1 && rank <= 3
+  const figures = figuresOf.get(box.id)
+  const marked = rank >= 1 && rank <= 3 && rankedOf.get(box.id) === true
   const top = box.id === chain.top
+  const exposure = figures === undefined ? 0 : largestMeasure({ figures: figures, kind: 'exposure' })
   return {
     id: box.id,
     name: nodeOf.get(box.id)?.name ?? box.id,
     rank: rank,
     marked: marked,
     top: top,
-    figure: boxFigure(box.id),
-    share: figuresOf.get(box.id)?.topShare ?? null,
+    figure: figures === undefined ? '' : rankFigure({ kind: chain.kind, figures: figures, nameOf: (holder) => holder.who ?? placeName(holder.place) }),
+    share: chain.kind === 'cause' && exposure > 0 ? exposure : (figures?.topShare ?? null),
     style: `left: ${box.x}px; top: ${box.y}px; width: ${schema.box.width}px; height: ${schema.box.height}px; border-color: ${marked || top ? meta.color : 'var(--line)'}; border-width: ${marked ? 2 : 1}px;${top ? ` background: ${meta.color}; color: #fff` : ''}`,
   }
 })
@@ -91,7 +86,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     <div class="card flex min-w-0 flex-col gap-1 p-5">
       <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>{meta.schema}</h2>
       <p class="text-xs muted">
-        {chain.kind === 'enabler' ? 'Each box needs the boxes to its right · The figure is the largest holder and its share of the world · The three weakest are numbered' : 'Each box comes from the boxes to its right · The figure is the largest holder, or the share of humanity hit · The three largest are numbered'}
+        {chain.kind === 'enabler' ? 'Each box needs the boxes to its right · The figure is need over supply when it exceeds 1, otherwise the largest holder and its share of the world · The three weakest are numbered' : 'Each box comes from the boxes to its right · The figure is the largest share of humanity hit, otherwise how often it happens, otherwise who holds it · The three largest are numbered'}
       </p>
       <div class="mt-4 overflow-x-auto pb-2">
         <div class="relative" style={`width: ${schema.width}px; height: ${schema.height}px`}>
@@ -117,7 +112,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     <div class="card flex min-w-0 flex-col gap-1 p-5">
       <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>{chain.kind === 'enabler' ? 'Weakest first' : 'Largest first'}</h2>
       <p class="text-xs muted">
-        {chain.kind === 'enabler' ? 'Ranked by need over supply when it exceeds 1, then by the share of the largest holder · Higher is weaker' : 'Ranked by the share of humanity hit, then by how often it happens · Higher is worse'}
+        {chain.kind === 'enabler' ? 'Ranked by need over supply when it exceeds 1, then by the share of the largest holder · Higher is weaker' : 'Ranked by the share of humanity hit, then by how often it happens · Higher is worse'}{unranked === 0 ? '' : ` · ${unranked} without a number: Wikipedia gives no such figure`}
       </p>
       <div class="mt-3 overflow-x-auto">
         <table class="data">
@@ -126,9 +121,9 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
           </thead>
           <tbody>
             {
-              ranked.map(({ node, figures }, index) => (
+              ranked.map(({ node, figures, ranked: hasRank }, index) => (
                 <tr id={`node-${node.id}`} class="scroll-mt-24 target:bg-[var(--surface-2)]">
-                  <td class="tabular muted">{index + 1}</td>
+                  <td class="tabular muted">{hasRank ? index + 1 : ''}</td>
                   <td class="min-w-48">
                     <span class="font-medium">{node.name}</span>
                     <span class="block text-xs muted">{node.what}</span>

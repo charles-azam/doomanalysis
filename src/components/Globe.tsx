@@ -4,9 +4,10 @@ import { feature, mesh } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry, MultiLineString } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import world from 'world-atlas/countries-110m.json'
+import type { WorldMark } from '../model/world.ts'
 
 /** A place marked on the globe: a country (its ISO numeric code, shaded when the map has it) and a dot at `point`. */
-export type GlobeMark = { place: string; point: [number, number]; share: number | null; label: string }
+export type GlobeMark = WorldMark
 export type GlobeArc = { from: [number, number]; to: [number, number] }
 
 type Country = Feature<Geometry, { name: string }>
@@ -137,6 +138,7 @@ export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks
       const centre: [number, number] = [-view.rotation[0], -view.rotation[1]]
       context.font = '600 12px ui-sans-serif, system-ui, sans-serif'
       context.textBaseline = 'middle'
+      const dots: { x: number; y: number; radius: number; label: string }[] = []
       for (const mark of now.marks) {
         if (geoDistance(mark.point, centre) > 1.45) continue
         const spot = projection(mark.point)
@@ -149,10 +151,30 @@ export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks
         context.strokeStyle = '#ffffff'
         context.lineWidth = 1.5
         context.stroke()
+        dots.push({ x: spot[0], y: spot[1], radius: radius, label: mark.label })
+      }
+      // Labels after the dots, the first mark first: to the right of its dot, else left, below or above; a label with no free place is left out.
+      const taken: { left: number; top: number; right: number; bottom: number }[] = dots.map((dot) => ({ left: dot.x - dot.radius, top: dot.y - dot.radius, right: dot.x + dot.radius, bottom: dot.y + dot.radius }))
+      for (const dot of dots) {
+        const width = context.measureText(dot.label).width
+        const reach = dot.radius + 4
+        const places = [
+          { x: dot.x + reach, y: dot.y },
+          { x: dot.x - reach - width, y: dot.y },
+          { x: dot.x - width / 2, y: dot.y + reach + 8 },
+          { x: dot.x - width / 2, y: dot.y - reach - 8 },
+        ]
+        const free = places.find((place) => {
+          const box = { left: place.x - 2, top: place.y - 8, right: place.x + width + 2, bottom: place.y + 8 }
+          return box.left >= 0 && box.right <= size && !taken.some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)
+        })
+        if (free === undefined) continue
+        taken.push({ left: free.x - 2, top: free.y - 8, right: free.x + width + 2, bottom: free.y + 8 })
         context.lineWidth = 3
-        context.strokeText(mark.label, spot[0] + radius + 4, spot[1])
+        context.strokeStyle = '#ffffff'
+        context.strokeText(dot.label, free.x, free.y)
         context.fillStyle = '#0b0b0b'
-        context.fillText(mark.label, spot[0] + radius + 4, spot[1])
+        context.fillText(dot.label, free.x, free.y)
       }
       frame = requestAnimationFrame(draw)
     }

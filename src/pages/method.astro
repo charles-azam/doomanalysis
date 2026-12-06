@@ -20,6 +20,7 @@ const median = sorted.length === 0 ? null : sorted[Math.floor(sorted.length / 2)
 const gaps = [...modelFile.reproduced].sort((a, b) => Math.abs(b.simulated - b.answer) - Math.abs(a.simulated - a.answer))
 const example = questions.find((question) => question.id === 'level_war_without')
 const exampleState = example === undefined || !example.chains.every((id) => chains.some((chain) => chain.id === id)) ? null : stateText({ question: example, chains: chains, extra: [], reversed: false })
+const oilShare = chains.find((chain) => chain.id === 'energy')?.facts.find((fact) => fact.id === 'pe_oil')?.written
 const regimeName = { with: `with superintelligence from ${withSiYear}`, without: 'without superintelligence', own: '' }
 ---
 
@@ -48,13 +49,13 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
         Each of the {chains.length} domains is a chain of {nodes} boxes in all. For compute, robots, energy and materials, a box needs the boxes under it, down to mines and machines. For climate, war, pandemics, AI and nature, a box is a way of hurting people and comes from the boxes under it.
       </p>
       <p>Every box carries the same kinds of figure, so that boxes can be ranked instead of picked: who holds it and with what share of the world, and arithmetic on the quoted figures (need over supply, years of reserves, the share of humanity hit, how often it happens). The arithmetic is a formula on numbered facts, shown beside each result and evaluated by code.</p>
-      <p>The rule for the ranking is fixed. In a supply chain: first the boxes whose need exceeds supply, then the largest holder's share. In a chain of harm: the share of humanity hit, then how often it happens.</p>
+      <p>The rule for the ranking is fixed. In a supply chain: first the boxes whose need exceeds supply, then the largest holder's share. In a chain of harm: the share of humanity hit, then how often it happens. A box for which Wikipedia gives no such figure comes last and carries no rank.</p>
     </div>
 
     <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
       <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Questions</h2>
       <p>
-        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, or one scale: the six danger levels, or five ways of living in 2100. With it Jev receives the quoted facts of the domain, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
+        Jev is a decision model: it returns a chance, not a text. It is asked {questions.length} questions. A question is a yes or no statement with a date, or one scale: the six danger levels, or five ways of living in 2100. With it Jev receives every quoted fact of the domains the question is about, the figures computed from them (it is weak at arithmetic, so the code does it), and what to take as given.
       </p>
       <p>
         Jev answers the same request the same way every time, so asking twice proves nothing. Each question is therefore asked in three forms: as written, with the facts in reverse order, and turned around (the opposite statement, or the scale upside down). The published answer is the average.
@@ -135,6 +136,8 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
         <li>No forecast here has been scored against what happened. The earliest date in a question is 2030.</li>
         <li>The links are few and chosen by hand. A link the list lacks is a link the futures lack.</li>
         <li>Wikipedia is sometimes wrong, and sometimes disagrees with itself. The site quotes it as it is and links to the revision.</li>
+        <li>The ranking of a supply chain reads how few hands hold a box, not how much rests on it. Oil is pumped by many countries and ranks low{oilShare === undefined ? '' : `, although it is ${oilShare} of the world's primary energy`}.</li>
+        <li>"Hit" follows each quote. In one box it counts deaths, in another the people who live where the harm falls. The label of each figure says which.</li>
         <li>The world is treated as one place. Countries come next.</li>
       </ul>
       <p class="muted">Domains: {chains.map((chain, index) => <span>{index > 0 ? ' · ' : ''}<a class="underline" href={`/${chain.id}/`}>{chainMeta[chain.id].name}</a></span>)}</p>

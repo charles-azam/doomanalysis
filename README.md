@@ -20,7 +20,8 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    evaluated by `src/model/chain.ts`, which also ranks the boxes. `src/data/outside.ts` holds the one source that is
    not Wikipedia.
 2. **Questions** (`src/data/questions.ts`): what is put to the decision model, and the links between domains.
-   `src/model/ask.ts` builds each request (facts, computed figures, what to take as given) in three forms.
+   `src/model/ask.ts` builds each request (every quote of the chains the question names, the computed figures,
+   what to take as given) in three forms.
 3. **Answers** (`src/data/answers/jev.json`): what Jev answered, per question and per form. Written by `npm run judge`.
 4. **Futures** (`src/model/futures.ts`, `src/data/model.json`): the simulation of 100,000 futures to 2100 built from
    the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.

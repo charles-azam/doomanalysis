@@ -1,0 +1,3883 @@
+{
+  "id": "materials",
+  "kind": "enabler",
+  "top": "economy",
+  "scenario": [],
+  "nodes": [
+    {
+      "id": "economy",
+      "name": "Materials for the economy",
+      "what": "The metals, minerals, fertilisers, water and soil that industry and farming are made of.",
+      "needs": [
+        "electrification",
+        "batteries",
+        "construction",
+        "specialty",
+        "fertilisers",
+        "water",
+        "land"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "electrification",
+      "name": "Metals for electrification",
+      "what": "Metals of power lines, motors, generators and solar panels.",
+      "needs": [
+        "copper_refining",
+        "aluminium",
+        "magnets",
+        "polysilicon",
+        "quartz"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": [
+        "Tonnes of copper, aluminium and rare earths in one gigawatt of wind, solar and grid"
+      ]
+    },
+    {
+      "id": "copper_refining",
+      "name": "Copper smelting and refining",
+      "what": "Plants that turn copper concentrate and scrap into pure metal.",
+      "needs": [
+        "copper_mine"
+      ],
+      "holderLabel": "world refined copper production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "copper_refined_china / copper_refined_world",
+          "factId": "copper_refined_china"
+        },
+        {
+          "place": "COD",
+          "share": "copper_refined_congo / copper_refined_world",
+          "factId": "copper_refined_congo"
+        },
+        {
+          "place": "CHL",
+          "share": "copper_refined_chile / copper_refined_world",
+          "factId": "copper_refined_chile"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years to build a new copper smelter, lower end of an estimate made for Chile",
+          "formula": "smelter_build_years"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "copper_mine",
+      "name": "Copper mining",
+      "what": "Open pits and underground mines that dig copper ore.",
+      "needs": [
+        "sulfur"
+      ],
+      "holderLabel": "world copper mine production, 2022–24",
+      "holders": [
+        {
+          "place": "CHL",
+          "share": "copper_mine_chile / copper_mine_world",
+          "factId": "copper_mine_chile"
+        },
+        {
+          "place": "COD",
+          "share": "copper_mine_congo / copper_mine_world",
+          "factId": "copper_mine_congo"
+        },
+        {
+          "place": "PER",
+          "share": "copper_mine_peru / copper_mine_world",
+          "factId": "copper_mine_peru"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves ÷ a year of mine production, 2022–24",
+          "formula": "copper_reserves_world / copper_mine_world"
+        },
+        {
+          "kind": "need",
+          "label": "World copper demand not met by recycled copper ÷ world copper demand, 2023",
+          "formula": "1 - copper_recycled_share / 100"
+        }
+      ],
+      "missing": [
+        "Years from the discovery of a deposit to the first production of a mine, world average",
+        "Average ore grade of copper mines, decade by decade"
+      ]
+    },
+    {
+      "id": "aluminium",
+      "name": "Aluminium smelting",
+      "what": "Plants that split alumina into metal with large amounts of electricity.",
+      "needs": [
+        "alumina"
+      ],
+      "holderLabel": "world primary aluminium production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "aluminium_china / aluminium_world",
+          "factId": "aluminium_china"
+        },
+        {
+          "place": "IND",
+          "share": "aluminium_india / aluminium_world",
+          "factId": "aluminium_india"
+        },
+        {
+          "place": "RUS",
+          "share": "aluminium_russia / aluminium_world",
+          "factId": "aluminium_russia"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Electricity used to smelt one tonne of aluminium",
+        "Share of world aluminium made from scrap"
+      ]
+    },
+    {
+      "id": "alumina",
+      "name": "Alumina refining",
+      "what": "Plants that extract aluminium oxide from bauxite.",
+      "needs": [
+        "bauxite"
+      ],
+      "holderLabel": "world alumina production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "alumina_china / alumina_world",
+          "factId": "alumina_china"
+        },
+        {
+          "place": "AUS",
+          "share": "alumina_australia / alumina_world",
+          "factId": "alumina_australia"
+        },
+        {
+          "place": "BRA",
+          "share": "alumina_brazil / alumina_world",
+          "factId": "alumina_brazil"
+        }
+      ],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "bauxite",
+      "name": "Bauxite mining",
+      "what": "Open pits that dig the ore of aluminium.",
+      "needs": [],
+      "holderLabel": "world bauxite production, 2022–24",
+      "holders": [
+        {
+          "place": "GIN",
+          "share": "bauxite_guinea / bauxite_world",
+          "factId": "bauxite_guinea"
+        },
+        {
+          "place": "AUS",
+          "share": "bauxite_australia / bauxite_world",
+          "factId": "bauxite_australia"
+        },
+        {
+          "place": "CHN",
+          "share": "bauxite_china / bauxite_world",
+          "factId": "bauxite_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves ÷ a year of production, 2022–24",
+          "formula": "bauxite_reserves_world / bauxite_world"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "magnets",
+      "name": "Rare-earth magnets",
+      "what": "Sintered neodymium magnets in the motors of electric cars and the generators of wind turbines.",
+      "needs": [
+        "ree_refining"
+      ],
+      "holderLabel": "world sintered rare-earth magnet production, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.94",
+          "factId": "ree_refining_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Tonnes of rare-earth magnets made outside China a year",
+        "Months of magnets held in stock by car and turbine makers"
+      ]
+    },
+    {
+      "id": "ree_refining",
+      "name": "Rare-earth separation",
+      "what": "Plants that separate the rare-earth elements from each other and refine them into oxides and metals.",
+      "needs": [
+        "ree_mine"
+      ],
+      "holderLabel": "world rare-earth separation and refining, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "ree_refining_china / 100",
+          "factId": "ree_refining_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Rare-earth separation capacity outside China, in tonnes a year",
+        "Years needed to build a separation plant outside China"
+      ]
+    },
+    {
+      "id": "ree_mine",
+      "name": "Rare-earth mining",
+      "what": "Mines of the ores that hold neodymium, dysprosium and the other rare earths.",
+      "needs": [],
+      "holderLabel": "world rare-earth mine supply, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "ree_mine_china / 100",
+          "factId": "ree_mine_china"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "ree_mine_next"
+        },
+        {
+          "place": "AUS",
+          "share": null,
+          "factId": "ree_mine_next"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "China's reserves ÷ China's mine production of 2025",
+          "formula": "ree_reserves_china * 1000000 / ree_mine_china_tonnes"
+        }
+      ],
+      "missing": [
+        "World rare-earth mine production in tonnes, by country, for a recent year",
+        "World rare-earth reserves: the world row of the table does not match its country rows"
+      ]
+    },
+    {
+      "id": "polysilicon",
+      "name": "Polysilicon",
+      "what": "Silicon metal purified to the grade of solar cells and chips.",
+      "needs": [
+        "silicon"
+      ],
+      "holderLabel": "world polysilicon production capacity (companies based in China)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "polysilicon_china / 100",
+          "factId": "polysilicon_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Year of the 90% figure, and polysilicon made by country in tonnes"
+      ]
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon metal",
+      "what": "Quartz reduced with carbon in electric furnaces, for aluminium alloys, silicones and polysilicon.",
+      "needs": [],
+      "holderLabel": "world silicon metal production, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "silicon_metal_china / silicon_metal_world",
+          "factId": "silicon_metal_china"
+        },
+        {
+          "place": "BRA",
+          "share": "silicon_metal_brazil / silicon_metal_world",
+          "factId": "silicon_metal_brazil"
+        },
+        {
+          "place": "NOR",
+          "share": "silicon_metal_norway / silicon_metal_world",
+          "factId": "silicon_metal_norway"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Silicon metal made in the United States: the table withholds it"
+      ]
+    },
+    {
+      "id": "quartz",
+      "name": "High-purity quartz",
+      "what": "Quartz pure enough for the crucibles in which silicon crystals for chips and solar cells grow.",
+      "needs": [],
+      "holderLabel": "world high-purity quartz supply (Spruce Pine district, North Carolina), lower end of 70–90%",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "quartz_spruce_pine / 100",
+          "factId": "quartz_spruce_pine"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Tonnes of high-purity quartz produced a year, and the stocks held by crucible makers"
+      ]
+    },
+    {
+      "id": "batteries",
+      "name": "Battery materials",
+      "what": "Cathode and anode powders of lithium-ion cells, and the metals and carbon they are made from.",
+      "needs": [
+        "cathodes",
+        "graphite_anodes"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": [
+        "Kilograms of lithium, nickel, cobalt and graphite in one kilowatt-hour of cells"
+      ]
+    },
+    {
+      "id": "cathodes",
+      "name": "Battery cathode material",
+      "what": "Powders of lithium with nickel, cobalt, manganese or iron phosphate, for the positive electrode of a cell.",
+      "needs": [
+        "lithium_refining",
+        "cobalt_refining",
+        "nickel"
+      ],
+      "holderLabel": "world cathode active material production",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "battery_china / 100",
+          "factId": "battery_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Cathode material made outside China, by country"
+      ]
+    },
+    {
+      "id": "lithium_refining",
+      "name": "Lithium refining",
+      "what": "Plants that turn brine and hard-rock concentrate into battery-grade lithium chemicals.",
+      "needs": [
+        "lithium_mine"
+      ],
+      "holderLabel": "world lithium refining, 2022",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "lithium_refining_china / 100",
+          "factId": "lithium_refining_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Lithium refining outside China, by country, for a recent year",
+        "End-of-life recycling rate of lithium"
+      ]
+    },
+    {
+      "id": "lithium_mine",
+      "name": "Lithium mining",
+      "what": "Hard-rock mines and salt-lake brines.",
+      "needs": [],
+      "holderLabel": "world lithium mine production, 2022–24",
+      "holders": [
+        {
+          "place": "AUS",
+          "share": "lithium_mine_australia / lithium_mine_world",
+          "factId": "lithium_mine_australia"
+        },
+        {
+          "place": "CHL",
+          "share": "lithium_mine_chile / lithium_mine_world",
+          "factId": "lithium_mine_chile"
+        },
+        {
+          "place": "CHN",
+          "share": "lithium_mine_china / lithium_mine_world",
+          "factId": "lithium_mine_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves ÷ a year of mine production, 2022–24",
+          "formula": "lithium_reserves_world / lithium_mine_world"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "cobalt_refining",
+      "name": "Cobalt refining",
+      "what": "Plants that turn cobalt from the mines into metal and battery chemicals.",
+      "needs": [
+        "cobalt_mine"
+      ],
+      "holderLabel": "world cobalt refining, 2022",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "cobalt_refining_china / 100",
+          "factId": "cobalt_refining_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Cobalt refining outside China, by country, for a recent year"
+      ]
+    },
+    {
+      "id": "cobalt_mine",
+      "name": "Cobalt mining",
+      "what": "Mines of cobalt, most of it dug together with copper or nickel.",
+      "needs": [],
+      "holderLabel": "world cobalt mine supply (DR Congo about 2025; Indonesia and Russia 2022)",
+      "holders": [
+        {
+          "place": "COD",
+          "share": "cobalt_congo_share_2025 / 100",
+          "factId": "cobalt_congo_share_2025"
+        },
+        {
+          "place": "IDN",
+          "share": "cobalt_mine_indonesia / cobalt_mine_world",
+          "factId": "cobalt_mine_indonesia"
+        },
+        {
+          "place": "RUS",
+          "share": "cobalt_mine_russia / cobalt_mine_world",
+          "factId": "cobalt_mine_russia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves ÷ mine production of 2022",
+          "formula": "cobalt_reserves_world / cobalt_mine_world"
+        }
+      ],
+      "missing": [
+        "End-of-life recycling rate of cobalt"
+      ]
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "what": "Metal of stainless steel and of battery cathodes.",
+      "needs": [],
+      "holderLabel": "world nickel mine production, 2024",
+      "holders": [
+        {
+          "place": "IDN",
+          "share": "nickel_mine_indonesia / nickel_mine_world",
+          "factId": "nickel_mine_indonesia"
+        },
+        {
+          "place": "PHL",
+          "share": "nickel_mine_philippines / nickel_mine_world",
+          "factId": "nickel_mine_philippines"
+        },
+        {
+          "place": "RUS",
+          "share": "nickel_mine_russia / nickel_mine_world",
+          "factId": "nickel_mine_russia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves ÷ mine production of 2024",
+          "formula": "nickel_reserves_world / nickel_mine_world"
+        }
+      ],
+      "missing": [
+        "Share of nickel that goes into batteries",
+        "Production of battery-grade nickel by country"
+      ]
+    },
+    {
+      "id": "graphite_anodes",
+      "name": "Battery anode material",
+      "what": "Graphite, natural or synthetic, purified and shaped for the negative electrode of a cell.",
+      "needs": [
+        "graphite"
+      ],
+      "holderLabel": "world anode active material production, lower bound",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.9",
+          "factId": "battery_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of anodes made from synthetic graphite"
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "Natural graphite mining",
+      "what": "Mines of flake and lump graphite.",
+      "needs": [],
+      "holderLabel": "world natural graphite production, 2016",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "graphite_china / graphite_world",
+          "factId": "graphite_china"
+        },
+        {
+          "place": "IND",
+          "share": "graphite_india / graphite_world",
+          "factId": "graphite_china"
+        },
+        {
+          "place": "BRA",
+          "share": "graphite_brazil / graphite_world",
+          "factId": "graphite_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World graphite reserves, and production by country after 2016"
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction materials",
+      "what": "What buildings, roads, bridges and machines are made of.",
+      "needs": [
+        "steel",
+        "cement"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "what": "Iron with a little carbon, made in blast furnaces and electric furnaces.",
+      "needs": [
+        "iron_ore"
+      ],
+      "holderLabel": "world crude steel production, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "steel_china / steel_world",
+          "factId": "steel_china"
+        },
+        {
+          "place": "IND",
+          "share": "steel_india / steel_world",
+          "factId": "steel_india"
+        },
+        {
+          "place": "USA",
+          "share": "steel_usa / steel_world",
+          "factId": "steel_usa"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Coking coal used to make one tonne of steel from ore",
+        "Share of world steel made from scrap"
+      ]
+    },
+    {
+      "id": "iron_ore",
+      "name": "Iron ore mining",
+      "what": "Open pits that dig iron ore.",
+      "needs": [],
+      "holderLabel": "world usable iron ore production, 2024",
+      "holders": [
+        {
+          "place": "AUS",
+          "share": "iron_ore_australia / iron_ore_world",
+          "factId": "iron_ore_australia"
+        },
+        {
+          "place": "BRA",
+          "share": "iron_ore_brazil / iron_ore_world",
+          "factId": "iron_ore_brazil"
+        },
+        {
+          "place": "CHN",
+          "share": "iron_ore_china / iron_ore_world",
+          "factId": "iron_ore_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves, iron content ÷ iron content of the ore mined in a year, 2024",
+          "formula": "iron_reserves_world * 1000 / iron_content_world"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "cement",
+      "name": "Cement and sand",
+      "what": "Limestone burnt into the binder of concrete, then mixed with sand and gravel.",
+      "needs": [],
+      "holderLabel": "world cement production, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "cement_china / cement_world",
+          "factId": "cement_china"
+        },
+        {
+          "place": "IND",
+          "share": "cement_india / cement_world",
+          "factId": "cement_china"
+        },
+        {
+          "place": "VNM",
+          "share": "cement_vietnam / cement_world",
+          "factId": "cement_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Sand and gravel extraction by country",
+        "World reserves of sand fit for concrete"
+      ]
+    },
+    {
+      "id": "specialty",
+      "name": "Specialty elements",
+      "what": "Elements used in small amounts in chips, screens, optics, catalysts, scanner magnets and cutting tools.",
+      "needs": [
+        "pgm",
+        "gallium",
+        "germanium",
+        "indium",
+        "tungsten",
+        "helium"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "pgm",
+      "name": "Platinum-group metals",
+      "what": "Platinum and palladium for catalytic converters, chemical plants and electrolysers.",
+      "needs": [],
+      "holderLabel": "world platinum and palladium mine production, 2024",
+      "holders": [
+        {
+          "place": "ZAF",
+          "share": "(platinum_south_africa + palladium_south_africa) / (platinum_world + palladium_world)",
+          "factId": "platinum_south_africa"
+        },
+        {
+          "place": "RUS",
+          "share": "(platinum_russia + palladium_russia) / (platinum_world + palladium_world)",
+          "factId": "palladium_russia"
+        },
+        {
+          "place": "ZWE",
+          "share": "(platinum_zimbabwe + palladium_zimbabwe) / (platinum_world + palladium_world)",
+          "factId": "platinum_zimbabwe"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World reserves of platinum-group metals and their holders",
+        "Share of platinum and palladium supply that comes from recycled catalysts"
+      ]
+    },
+    {
+      "id": "gallium",
+      "name": "Gallium",
+      "what": "By-product of alumina refining, used in power chips, light-emitting diodes and radars.",
+      "needs": [
+        "alumina"
+      ],
+      "holderLabel": "world low-purity gallium production, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "gallium_china / 100",
+          "factId": "gallium_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "World gallium production of 2024 ÷ the least that bauxite processing could yield a year",
+          "formula": "gallium_world / gallium_potential_bauxite"
+        }
+      ],
+      "missing": [
+        "Gallium recovery capacity outside China, in tonnes a year"
+      ]
+    },
+    {
+      "id": "germanium",
+      "name": "Germanium",
+      "what": "By-product of zinc smelting and of coal ash, used in fibre optics and infrared lenses.",
+      "needs": [
+        "zinc"
+      ],
+      "holderLabel": "world germanium refinery production, 2023",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "germanium_china / germanium_world",
+          "factId": "germanium_china"
+        },
+        {
+          "place": "CAN",
+          "share": "germanium_canada / germanium_world",
+          "factId": "germanium_china"
+        },
+        {
+          "place": "RUS",
+          "share": "germanium_russia / germanium_world",
+          "factId": "germanium_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Germanium demand not met by recycled germanium ÷ germanium demand, 2007",
+          "formula": "1 - germanium_recycled_share / 100"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "indium",
+      "name": "Indium",
+      "what": "By-product of zinc smelting, used in the transparent conductor of flat screens.",
+      "needs": [
+        "zinc"
+      ],
+      "holderLabel": "world indium production, 2016",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "indium_china / indium_world",
+          "factId": "indium_china"
+        },
+        {
+          "place": "KOR",
+          "share": "indium_korea / indium_world",
+          "factId": "indium_china"
+        },
+        {
+          "place": "JPN",
+          "share": "indium_japan / indium_world",
+          "factId": "indium_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "World indium production of 2016 ÷ the least that zinc ores could yield a year",
+          "formula": "indium_world / indium_potential_zinc"
+        }
+      ],
+      "missing": [
+        "Indium production by country after 2016"
+      ]
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc smelting",
+      "what": "Smelters that make zinc for galvanised steel; indium and germanium come from their residues.",
+      "needs": [],
+      "holderLabel": "world zinc smelter production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "zinc_slab_china / zinc_slab_world",
+          "factId": "zinc_slab_china"
+        },
+        {
+          "place": "KOR",
+          "share": "zinc_slab_korea / zinc_slab_world",
+          "factId": "zinc_slab_korea"
+        },
+        {
+          "place": "IND",
+          "share": "zinc_slab_india / zinc_slab_world",
+          "factId": "zinc_slab_india"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World zinc reserves ÷ a year of mine production, 2022–24",
+          "formula": "zinc_reserves_world / zinc_mine_world"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "tungsten",
+      "name": "Tungsten",
+      "what": "Hard metal of cutting tools, drill bits and armour-piercing shells.",
+      "needs": [],
+      "holderLabel": "world tungsten production",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "tungsten_china / 100",
+          "factId": "tungsten_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World tungsten production and reserves in tonnes, by country"
+      ]
+    },
+    {
+      "id": "helium",
+      "name": "Helium",
+      "what": "Gas separated from natural gas, used to cool scanner magnets and to make chips.",
+      "needs": [
+        "natural_gas",
+        "hormuz"
+      ],
+      "holderLabel": "world helium production, 2024",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "helium_shares_2024 / 100",
+          "factId": "helium_shares_2024"
+        },
+        {
+          "place": "QAT",
+          "share": "0.35",
+          "factId": "helium_shares_2024"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves (2021) ÷ world production of 2014",
+          "formula": "helium_reserves_world / (helium_world_2014 * 1000000)"
+        }
+      ],
+      "missing": [
+        "World helium production in cubic metres for a year after 2014"
+      ]
+    },
+    {
+      "id": "fertilisers",
+      "name": "Fertilisers",
+      "what": "Nitrogen, phosphorus and potassium added to fields so that crops keep their yields.",
+      "needs": [
+        "ammonia",
+        "phosphate",
+        "potash",
+        "sulfur",
+        "hormuz"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "World fertiliser use: rise from 2000 to 2023 ÷ 23 years, as a share of the 2000 level",
+          "formula": "fertiliser_use_growth / 100 / (2023 - 2000)"
+        }
+      ],
+      "missing": [
+        "Months of fertiliser held in stock, world",
+        "Fall of world crop yields in a year without mineral fertiliser"
+      ]
+    },
+    {
+      "id": "ammonia",
+      "name": "Nitrogen fertiliser (ammonia)",
+      "what": "Nitrogen from the air joined to hydrogen from natural gas or coal by the Haber–Bosch process.",
+      "needs": [
+        "natural_gas"
+      ],
+      "holderLabel": "world ammonia production, 2023",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "ammonia_china / 100",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "IND",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "USA",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "RUS",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "IDN",
+          "share": "0.04",
+          "factId": "ammonia_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "People supported by food grown with Haber–Bosch ammonia ÷ world population, at most",
+          "formula": "nitrogen_feeds_half / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Ammonia made from natural gas ÷ world ammonia, 2012",
+          "formula": "ammonia_from_gas / 100"
+        }
+      ],
+      "missing": [
+        "Share of world ammonia that is traded across borders"
+      ]
+    },
+    {
+      "id": "natural_gas",
+      "name": "Natural gas",
+      "what": "Source of the hydrogen in most ammonia, and of helium.",
+      "needs": [],
+      "holderLabel": "world marketed natural gas production, 2025",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "gas_usa / gas_world",
+          "factId": "gas_usa"
+        },
+        {
+          "place": "RUS",
+          "share": "gas_russia / gas_world",
+          "factId": "gas_russia"
+        },
+        {
+          "place": "IRN",
+          "share": "gas_iran / gas_world",
+          "factId": "gas_iran"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Natural gas used by the Haber–Bosch process ÷ world natural gas production, upper end",
+          "formula": "gas_for_ammonia / 100"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "phosphate",
+      "name": "Phosphate rock mining",
+      "what": "Mines of the rock that supplies the phosphorus in fertiliser.",
+      "needs": [
+        "phosphate_reserves"
+      ],
+      "holderLabel": "world phosphate rock production, 2019",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "phosphate_china / phosphate_world",
+          "factId": "phosphate_china"
+        },
+        {
+          "place": "MAR",
+          "share": "phosphate_morocco / phosphate_world",
+          "factId": "phosphate_morocco"
+        },
+        {
+          "place": "USA",
+          "share": "phosphate_usa / phosphate_world",
+          "factId": "phosphate_usa"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of the phosphorus in food and sewage that returns to fields"
+      ]
+    },
+    {
+      "id": "phosphate_reserves",
+      "name": "Phosphate rock reserves",
+      "what": "Phosphate rock in the ground that can be mined at a profit.",
+      "needs": [],
+      "holderLabel": "world phosphate rock reserves, 2019",
+      "holders": [
+        {
+          "place": "MAR",
+          "share": "phosphate_reserves_morocco / phosphate_reserves_world",
+          "factId": "phosphate_reserves_morocco"
+        },
+        {
+          "place": "CHN",
+          "share": "phosphate_reserves_china / phosphate_reserves_world",
+          "factId": "phosphate_reserves_china"
+        },
+        {
+          "place": "EGY",
+          "share": "phosphate_reserves_egypt / phosphate_reserves_world",
+          "factId": "phosphate_reserves_egypt"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "World reserves (2023 estimate) ÷ mine production of 2022",
+          "formula": "phosphate_reserves_2023 * 1000 / phosphate_mined_2022"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "potash",
+      "name": "Potash",
+      "what": "Potassium salts mined from old sea beds, for the potassium in fertiliser.",
+      "needs": [],
+      "holderLabel": "world potash extraction, 2024",
+      "holders": [
+        {
+          "place": "CAN",
+          "share": "potash_canada / potash_world",
+          "factId": "potash_canada"
+        },
+        {
+          "place": "RUS",
+          "share": "potash_russia / potash_world",
+          "factId": "potash_russia"
+        },
+        {
+          "place": "CHN",
+          "share": "potash_china / potash_world",
+          "factId": "potash_china"
+        },
+        {
+          "place": "BLR",
+          "share": "potash_belarus / potash_world",
+          "factId": "potash_belarus"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Reserves listed for mines now working (2021), lower bound ÷ world extraction of 2024",
+          "formula": "potash_reserves_world * 1000 / potash_world"
+        }
+      ],
+      "missing": [
+        "Cause of the fall of world potash extraction in 2022: the article gives none"
+      ]
+    },
+    {
+      "id": "sulfur",
+      "name": "Sulfur and sulfuric acid",
+      "what": "By-product of oil and gas processing, made into the acid that turns phosphate rock into fertiliser and leaches copper ore.",
+      "needs": [
+        "hormuz"
+      ],
+      "holderLabel": "exporters that together ship about 45% of the world’s traded sulfur (no share by country)",
+      "holders": [
+        {
+          "place": "QAT",
+          "share": null,
+          "factId": "sulfur_gulf_share"
+        },
+        {
+          "place": "KWT",
+          "share": null,
+          "factId": "sulfur_gulf_share"
+        },
+        {
+          "place": "IRN",
+          "share": null,
+          "factId": "sulfur_gulf_share"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Sulfur produced and exported by Qatar, Kuwait and Iran ÷ world traded sulfur",
+          "formula": "sulfur_gulf_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Copper processing in Chile that depends on sulfuric acid ÷ all copper processing in Chile",
+          "formula": "chile_copper_acid / 100"
+        }
+      ],
+      "missing": [
+        "World sulfur production by country, in tonnes",
+        "Sulfuric acid used to make one tonne of phosphate fertiliser"
+      ]
+    },
+    {
+      "id": "hormuz",
+      "name": "Strait of Hormuz",
+      "what": "Sea passage out of the Persian Gulf for urea, ammonia, sulfur and the helium of Qatar.",
+      "needs": [],
+      "holderLabel": "state that has blocked the strait since 28 February 2026 (no share given)",
+      "holders": [
+        {
+          "place": "IRN",
+          "share": null,
+          "factId": "hormuz_blocked_2026"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Urea exported from the Persian Gulf ÷ world urea exports, 2020s, lower figure",
+          "formula": "hormuz_urea / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Ammonia exported from the Persian Gulf ÷ world ammonia exports, 2020s, lower figure",
+          "formula": "hormuz_ammonia / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Fertiliser shipped through the strait ÷ world fertiliser trade, upper figure",
+          "formula": "hormuz_fertiliser / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Helium production affected by the closure of 2026 ÷ world helium production",
+          "formula": "hormuz_helium / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Aluminium made in the Gulf states ÷ world aluminium production",
+          "formula": "gulf_aluminium / 100"
+        }
+      ],
+      "missing": [
+        "Fall of world crop output caused by the closure of 2026",
+        "Date on which shipping through the strait is free again: it was still restricted in December 2026"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Fresh water",
+      "what": "Water drawn from rivers, lakes and aquifers for fields, industry and homes.",
+      "needs": [],
+      "holderLabel": "world freshwater withdrawals, 2020",
+      "holders": [
+        {
+          "place": "IND",
+          "share": "water_india / water_withdrawal_world",
+          "factId": "water_india"
+        },
+        {
+          "place": "CHN",
+          "share": "water_china / water_withdrawal_world",
+          "factId": "water_china"
+        },
+        {
+          "place": "USA",
+          "share": "water_usa / water_withdrawal_world",
+          "factId": "water_usa"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "World freshwater withdrawals ÷ the world’s renewable freshwater, 2020",
+          "formula": "water_withdrawal_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Withdrawals for agriculture ÷ world freshwater withdrawals, 2020",
+          "formula": "water_agriculture_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Food grown on irrigated land ÷ world food production",
+          "formula": "irrigated_food_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Irrigation supplied by groundwater ÷ world irrigation",
+          "formula": "groundwater_irrigation_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Non-renewable groundwater ÷ groundwater used for agriculture, lower end",
+          "formula": "groundwater_nonrenewable / 100"
+        }
+      ],
+      "missing": [
+        "Years of water left in the large aquifers under farmland"
+      ]
+    },
+    {
+      "id": "land",
+      "name": "Arable land and topsoil",
+      "what": "Land that can be ploughed, and the thin layer of soil in which crops grow.",
+      "needs": [],
+      "holderLabel": "world arable land (countries 2011–2023, world 2011)",
+      "holders": [
+        {
+          "place": "IND",
+          "share": "arable_india / arable_world_km2",
+          "factId": "arable_india"
+        },
+        {
+          "place": "USA",
+          "share": "arable_usa / arable_world_km2",
+          "factId": "arable_usa"
+        },
+        {
+          "place": "CHN",
+          "share": "arable_china / arable_world_km2",
+          "factId": "arable_china"
+        },
+        {
+          "place": "RUS",
+          "share": "arable_russia / arable_world_km2",
+          "factId": "arable_russia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Soil erosion that soil formation does not replace ÷ soil erosion, fields without tillage, lower end",
+          "formula": "1 - 1 / soil_erosion_no_till"
+        },
+        {
+          "kind": "need",
+          "label": "Soil erosion that soil formation does not replace ÷ soil erosion, tilled fields, lower bound",
+          "formula": "1 - 1 / soil_erosion_tillage"
+        },
+        {
+          "kind": "years",
+          "label": "Years for 2.5 cm of topsoil to form naturally, lower end",
+          "formula": "topsoil_formation"
+        }
+      ],
+      "missing": [
+        "Depth or tonnes of topsoil on the world’s arable land, to turn the erosion rate into years of soil left",
+        "Arable land lost each year to erosion, salt and building"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "hormuz_blocked_2026",
+      "label": "Year since which Iran has largely blocked shipping through the strait",
+      "value": 2026,
+      "unit": "year",
+      "year": 2026,
+      "written": "28 February 2026",
+      "quote": "Shipping traffic through the Strait of Hormuz, a major maritime choke point for world energy trade, has been largely blocked by Iran since 28 February 2026, when the United States and Israel launched an air war against Iran.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "fertiliser_removed_2026",
+      "label": "Fertiliser taken off the market by the closure of the strait, by October 2026",
+      "value": 2.7,
+      "unit": "million t",
+      "year": 2026,
+      "written": "2.7 million metric tons",
+      "quote": "The situation has affected nearly 40% of the global fertilizer trade and has removed roughly 2.7 million metric tons of these products from the market.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "urea_price_rise_2026",
+      "label": "Rise of urea prices in the first month of the closure of the strait",
+      "value": 50,
+      "unit": "%",
+      "year": 2026,
+      "written": "50%",
+      "quote": "Urea prices increased by 50% since the start of the war, as of late March 2026, while other fertilizer prices, such as diammonium phosphate, also rose.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hormuz_urea",
+      "label": "Persian Gulf's share of world urea exports in the 2020s, lower figure",
+      "value": 30,
+      "unit": "% of world urea exports",
+      "year": null,
+      "written": "30–35 percent",
+      "quote": "In the 2020s the region has accounted for roughly 30–35 percent of global urea exports and around 20%–30% of ammonia exports.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "hormuz_ammonia",
+      "label": "Persian Gulf's share of world ammonia exports in the 2020s, lower figure",
+      "value": 20,
+      "unit": "% of world ammonia exports",
+      "year": null,
+      "written": "20%–30%",
+      "quote": "In the 2020s the region has accounted for roughly 30–35 percent of global urea exports and around 20%–30% of ammonia exports.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "hormuz_fertiliser",
+      "label": "Share of traded fertiliser that passes through the strait, upper figure",
+      "value": 30,
+      "unit": "% of world fertiliser trade",
+      "year": null,
+      "written": "30%",
+      "quote": "Overall, up to 30% of internationally traded fertilizers normally transit the Strait of Hormuz.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "hormuz_helium",
+      "label": "Share of world helium production affected by the closure of the strait",
+      "value": 33,
+      "unit": "% of world helium production",
+      "year": 2026,
+      "written": "one-third",
+      "quote": "Roughly one-third of the world's helium production is impacted by the crisis, due to both the disruption of LNG production in Qatar and the very time-sensitive nature of helium transportation.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "gulf_aluminium",
+      "label": "Gulf states' share of world aluminium production",
+      "value": 8,
+      "unit": "% of world aluminium production",
+      "year": 2026,
+      "written": "8%",
+      "quote": "Aluminum prices experienced a slight increase, as the Gulf states account of 20% of raw aluminum exports and 8% of aluminum production.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "sulfur_gulf_share",
+      "label": "Share of world traded sulfur produced and exported by Qatar, Kuwait and Iran",
+      "value": 45,
+      "unit": "% of world traded sulfur",
+      "year": 2026,
+      "written": "roughly 45%",
+      "quote": "Qatar, Kuwait and Iran together produce and export roughly 45% of global traded sulfur.",
+      "source": {
+        "article": "Economic impact of the 2026 Iran war",
+        "revision": 1389727893,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "chile_copper_acid",
+      "label": "Share of Chile's copper processing that depends on sulfuric acid",
+      "value": 20,
+      "unit": "% of Chile's copper processing",
+      "year": 2026,
+      "written": "about 20%",
+      "quote": "Copper mining in Chile has been particularly impacted as about 20% of the copper processing in the country depend on the acid much of which is imported from China.",
+      "source": {
+        "article": "Economic impact of the 2026 Iran war",
+        "revision": 1389727893,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "helium_shares_2024",
+      "label": "Shares of world helium production: United States 44%, Qatar 35%",
+      "value": 44,
+      "unit": "% of world helium production",
+      "year": 2024,
+      "written": "44%",
+      "quote": "As of 2024 Qatar produces 35% percent of the world's helium production, second to the USA, with 44% of the world's production.",
+      "source": {
+        "article": "Economic impact of the 2026 Iran war",
+        "revision": 1389727893,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "tungsten_china",
+      "label": "China's share of world tungsten production",
+      "value": 80,
+      "unit": "% of world tungsten production",
+      "year": null,
+      "written": "80%",
+      "quote": "China, the largest producer of tungsten, with 80% of the world production, have restricted export.",
+      "source": {
+        "article": "Economic impact of the 2026 Iran war",
+        "revision": 1389727893,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "soil_erosion_no_till",
+      "label": "Soil erosion on fields without tillage, as a multiple of soil formation (IPCC), lower end",
+      "value": 11,
+      "unit": "times the soil formation rate",
+      "year": 2019,
+      "written": "11 to 20 times",
+      "quote": "Soil erosion from agricultural fields is estimated to be currently 11 to 20 times (no-tillage) to more than 100 times (conventional tillage) higher than the soil formation rate (medium confidence).",
+      "source": {
+        "article": "Land degradation",
+        "revision": 1377296973,
+        "date": "2026-09-28"
+      }
+    },
+    {
+      "id": "soil_erosion_tillage",
+      "label": "Soil erosion on tilled fields, as a multiple of soil formation (IPCC), lower bound",
+      "value": 100,
+      "unit": "times the soil formation rate",
+      "year": 2019,
+      "written": "more than 100 times",
+      "quote": "Soil erosion from agricultural fields is estimated to be currently 11 to 20 times (no-tillage) to more than 100 times (conventional tillage) higher than the soil formation rate (medium confidence).",
+      "source": {
+        "article": "Land degradation",
+        "revision": 1377296973,
+        "date": "2026-09-28"
+      }
+    },
+    {
+      "id": "groundwater_nonrenewable",
+      "label": "Share of the groundwater used for agriculture that is non-renewable, lower end",
+      "value": 16,
+      "unit": "% of the groundwater used for agriculture",
+      "year": null,
+      "written": "16–33%",
+      "quote": "Of the groundwater used for agriculture, 16–33% is non-renewable.",
+      "source": {
+        "article": "Resource depletion",
+        "revision": 1382720802,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "polysilicon_china",
+      "label": "Share of world polysilicon production capacity held by companies based in China",
+      "value": 90,
+      "unit": "% of world polysilicon production capacity",
+      "year": null,
+      "written": "around 90%",
+      "quote": "In the 2010s, production shifted toward China, with China-based companies accounting for seven of the top ten producers and around 90% of total worldwide production capacity of approximately 1,400,000 MT.",
+      "source": {
+        "article": "Polycrystalline silicon",
+        "revision": 1386612173,
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "id": "china_top_producer_count",
+      "label": "Minerals on the United States list of 50 of which China is the largest producer",
+      "value": 30,
+      "unit": "minerals out of 50",
+      "year": null,
+      "written": "30 of the US 50",
+      "quote": "China is the biggest producer of 30 of the US 50 critical minerals as well as being a significant player in downstream processing and manufacture.",
+      "source": {
+        "article": "Critical raw materials",
+        "revision": 1388165303,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "nitrogen_feeds_half",
+      "label": "Share of the world population supported by Haber–Bosch ammonia, at most (\"nearly half\")",
+      "value": 50,
+      "unit": "% of the world population",
+      "year": null,
+      "written": "nearly half",
+      "quote": "It is estimated that a third of annual global food production uses ammonia from the Haber–Bosch process and that this supports nearly half the world's population.",
+      "source": {
+        "article": "Fertilizer",
+        "revision": 1388796793,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "sri_lanka_rice_fall",
+      "label": "Fall of rice production in Sri Lanka after a ban on chemical fertiliser, lower end",
+      "value": 40,
+      "unit": "%",
+      "year": null,
+      "written": "40–50%",
+      "quote": "Sri Lanka was much more harshly affected by the food crisis as it was already facing mass man-made crop failures due to a total ban on chemical fertilizer by President Gotabaya Rajapaksa, resulting in rice production in Sri Lanka falling by 40–50%, while other crops also suffered large losses with some even reaching 70% loss even before it was affected by the Russian crisis.",
+      "source": {
+        "article": "2022–2023 global food crises",
+        "revision": 1387287221,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "north_korea_energy_imports_fall",
+      "label": "Fall of North Korea's energy imports after the Soviet collapse",
+      "value": 75,
+      "unit": "%",
+      "year": 1991,
+      "written": "75%",
+      "quote": "Energy imports fell by 75%.",
+      "source": {
+        "article": "1990s North Korean famine",
+        "revision": 1388613494,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "north_korea_famine_deaths",
+      "label": "Deaths in the North Korean famine, share of the population, lower end",
+      "value": 3,
+      "unit": "% of the population",
+      "year": 1998,
+      "written": "3 to 5 percent",
+      "quote": "In 2001 and 2007, independent groups of researchers have estimated that between 600,000 and 1 million people, or 3 to 5 percent of the pre-crisis population, died due to starvation and hunger-related illness.",
+      "source": {
+        "article": "1990s North Korean famine",
+        "revision": 1388613494,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "magnet_exports_fall_2025",
+      "label": "Fall of China's exports of magnets and some rare earths, May 2025 against May 2024",
+      "value": 74,
+      "unit": "%",
+      "year": 2025,
+      "written": "74%",
+      "quote": "Since April 2025, exporters must obtain a special license to ship certain rare-earth elements like dysprosium and terbium, as well as magnets, with export volumes dropping by around 74% in May compared to the previous year.",
+      "source": {
+        "article": "Neodymium magnet",
+        "revision": 1389727372,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "japan_reliance_2010",
+      "label": "Japan's reliance on China for rare-earth imports in 2010, before it built other supply",
+      "value": 90,
+      "unit": "%",
+      "year": 2010,
+      "written": "roughly 90 percent",
+      "quote": "In 2011, Japanese organizations invested in Lynas to support rare-earth mining and ore processing in Western Australia and rare-earth separation in Malaysia, an alternative supply chain that helped reduce Japan's reliance on China rare-earth imports from roughly 90 percent in 2010 to 60 to 70 percent by late 2025.",
+      "source": {
+        "article": "Rare earths trade dispute",
+        "revision": 1381905822,
+        "date": "2026-10-25"
+      }
+    },
+    {
+      "id": "gallium_germanium_controls",
+      "label": "Year China restricted exports of gallium and germanium",
+      "value": 2023,
+      "unit": "year",
+      "year": 2023,
+      "written": "2023",
+      "quote": "In 2023, China introduced export restrictions on germanium and gallium, and banned the export of certain rare-earth processing technology.",
+      "source": {
+        "article": "Rare-earth industry in China",
+        "revision": 1387943002,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "cobalt_export_suspension",
+      "label": "Length of DR Congo's suspension of cobalt exports",
+      "value": 4,
+      "unit": "months",
+      "year": 2025,
+      "written": "four-month",
+      "quote": "In February 2025, the DRC implemented a four-month suspension of cobalt exports, citing an oversupply of the metal amid a price decline to its lowest level in 21 years.",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "copper_ore_grade",
+      "label": "Average grade of copper ores in the 21st century, upper bound",
+      "value": 0.6,
+      "unit": "% copper",
+      "year": null,
+      "written": "0.6%",
+      "quote": "The average grade of copper ores in the 21st century is below 0.6% copper, with a proportion of economic ore minerals being less than 2% of the total volume of the ore rock.",
+      "source": {
+        "article": "Copper extraction",
+        "revision": 1389245698,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "copper_recycled_share",
+      "label": "Share of world copper demand met by recycled copper",
+      "value": 33,
+      "unit": "%",
+      "year": 2023,
+      "written": "one-third",
+      "quote": "As of 2023, recycled copper supplies about one-third of global demand.",
+      "source": {
+        "article": "Copper",
+        "revision": 1388231606,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "copper_demand_2040",
+      "label": "Projected rise of world copper demand by 2040",
+      "value": 50,
+      "unit": "%",
+      "year": 2040,
+      "written": "50%",
+      "quote": "Global demand for copper is projected to increase by 50% by the year 2040.",
+      "source": {
+        "article": "Copper",
+        "revision": 1388231606,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "steel_recycling_rate",
+      "label": "World recycling rate of steel, lower bound",
+      "value": 60,
+      "unit": "%",
+      "year": null,
+      "written": "over 60%",
+      "quote": "Steel is one of the world's most-recycled materials, with a recycling rate of over 60% globally; in the United States alone, over 82,000,000 metric tons (81,000,000 long tons; 90,000,000 short tons) were recycled in the year 2008, for an overall recycling rate of 83%.",
+      "source": {
+        "article": "Steel",
+        "revision": 1388815537,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "aluminium_recycling_energy",
+      "label": "Energy to recycle aluminium, as a share of the energy to make it from ore",
+      "value": 5,
+      "unit": "%",
+      "year": null,
+      "written": "5%",
+      "quote": "Recycling involves melting the scrap, a process that requires only 5% of the energy used to produce aluminium from ore, though a significant part (up to 15% of the input material) is lost as dross (ash-like oxide).",
+      "source": {
+        "article": "Aluminium",
+        "revision": 1389751969,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "indium_recycling_rate",
+      "label": "End-of-life recycling rate of indium, upper bound",
+      "value": 1,
+      "unit": "%",
+      "year": null,
+      "written": "less than 1%",
+      "quote": "According to the UNEP, indium's end-of-life recycling rate is less than 1%.",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "sand_use_world",
+      "label": "Sand and gravel used in the world each year",
+      "value": 50,
+      "unit": "billion t a year",
+      "year": 2022,
+      "written": "50 billion tons",
+      "quote": "In April 2022, the United Nations Environment Programme (UNEP) published a report stating that 50 billion tons of sand and gravel were being used every year.",
+      "source": {
+        "article": "Sand",
+        "revision": 1387751093,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "water_scarcity_people",
+      "label": "People facing severe water scarcity at least one month a year",
+      "value": 4,
+      "unit": "billion people",
+      "year": null,
+      "written": "four billion",
+      "quote": "Half a billion people live in areas with severe water scarcity throughout the year, and around four billion people face severe water scarcity at least one month per year.",
+      "source": {
+        "article": "Water scarcity",
+        "revision": 1386466439,
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "id": "groundwater_irrigation_share",
+      "label": "Share of world irrigation supplied by groundwater",
+      "value": 40,
+      "unit": "%",
+      "year": null,
+      "written": "40%",
+      "quote": "Roughly 40% of global irrigation is supported by groundwater, and irrigation is the primary activity causing groundwater storage loss across the U.S.",
+      "source": {
+        "article": "Groundwater depletion",
+        "revision": 1385824070,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "ammonia_from_gas",
+      "label": "Share of world ammonia made from natural gas",
+      "value": 72,
+      "unit": "%",
+      "year": 2012,
+      "written": "72%",
+      "quote": "As of 2012, the global production of ammonia produced from natural gas using the steam reforming process was 72%; however, in China as of 2022, natural gas and coal were responsible for 20% and 75% respectively.",
+      "source": {
+        "article": "Haber–Bosch process",
+        "revision": 1389528162,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "ammonia_world",
+      "label": "World ammonia production",
+      "value": 240,
+      "unit": "million t a year",
+      "year": 2023,
+      "written": "240 million",
+      "quote": "Ammonia production takes place worldwide, mostly in large-scale manufacturing plants that produce 240 million metric tonnes of ammonia (2023) annually.",
+      "source": {
+        "article": "Ammonia production",
+        "revision": 1389721450,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "topsoil_formation",
+      "label": "Years for 2.5 cm of topsoil to form naturally, lower end",
+      "value": 500,
+      "unit": "years for 2.5 cm",
+      "year": null,
+      "written": "between 500 and 1,000 years",
+      "quote": "1 inch (2.5 cm) of topsoil can take between 500 and 1,000 years to form naturally, making the rate of topsoil erosion a serious ecological concern.",
+      "source": {
+        "article": "Topsoil",
+        "revision": 1368380554,
+        "date": "2026-08-08"
+      }
+    },
+    {
+      "id": "irrigated_food_share",
+      "label": "Share of world food production grown on irrigated land",
+      "value": 40,
+      "unit": "%",
+      "year": null,
+      "written": "40%",
+      "quote": "The irrigation of 20% of farming land accounts for the production of 40% of food production.",
+      "source": {
+        "article": "Irrigation",
+        "revision": 1388963342,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "cobalt_congo_share_2025",
+      "label": "DR Congo's share of world cobalt supply, about 2025",
+      "value": 75,
+      "unit": "%",
+      "year": 2025,
+      "written": "75 percent",
+      "quote": "The DRC accounts for approximately 75 percent of the global supply.",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "smelter_build_years",
+      "label": "Years to build a new copper smelter, estimate made for Chile, lower end",
+      "value": 5,
+      "unit": "years",
+      "year": null,
+      "written": "5 to 7 years",
+      "quote": "The president of the National Mining Society (Sonami), Diego Hernández, estimates the construction period for a new smelter plant to be 5 to 7 years.",
+      "source": {
+        "article": "Copper extraction",
+        "revision": 1389245698,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "ree_mine_china",
+      "label": "China's share of world rare-earth mine supply",
+      "value": 70,
+      "unit": "%",
+      "year": 2025,
+      "written": "70 percent",
+      "quote": "As of 2025, China was digging up 70 percent of the global supply of rare-earths, but was also processing around 90 of the world supply, refining not only its own ore, but also nearly all of Myanmar's and Australia's, as well as almost half of American production.",
+      "source": {
+        "article": "Rare-earth element",
+        "revision": 1388312895,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "ree_mine_next",
+      "label": "Second and third rare-earth producers",
+      "value": 2025,
+      "unit": "year",
+      "year": 2025,
+      "written": "2025",
+      "quote": "As of 2025, the US and Australia produce the second- and third-highest amounts of REEs, but Brazil has the second-largest reserves of the metals.",
+      "source": {
+        "article": "Rare-earth element",
+        "revision": 1388312895,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "ree_refining_china",
+      "label": "China's shares of rare-earth separation and refining (91%) and of sintered magnets (94%)",
+      "value": 91,
+      "unit": "%",
+      "year": 2024,
+      "written": "91%",
+      "quote": "China is particularly dominant in the midstream separation and refining stages of the rare-earth supply chain and in downstream permanent-magnet manufacturing; the International Energy Agency estimated that China accounted for about 91% of global separation and refining production and 94% of sintered permanent magnet production in 2024.",
+      "source": {
+        "article": "Rare-earth industry in China",
+        "revision": 1387943002,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "ree_reserves_china",
+      "label": "Rare-earth reserves, China, oxide equivalent",
+      "value": 44,
+      "unit": "million t",
+      "year": 2025,
+      "written": "44 million",
+      "quote": "The US Geological Survey's February 2026 report on rare-earth elements placed China first of all countries in the world in both reserves and production of rare-earths, with 44 million metric tons in reserves (REE), and with 2025 production of 270,000 metric tons (rare-earth-oxide equivalent).",
+      "source": {
+        "article": "Rare-earth industry in China",
+        "revision": 1387943002,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "ree_mine_china_tonnes",
+      "label": "Rare-earth mine production, China, oxide equivalent",
+      "value": 270000,
+      "unit": "t a year",
+      "year": 2025,
+      "written": "270,000",
+      "quote": "The US Geological Survey's February 2026 report on rare-earth elements placed China first of all countries in the world in both reserves and production of rare-earths, with 44 million metric tons in reserves (REE), and with 2025 production of 270,000 metric tons (rare-earth-oxide equivalent).",
+      "source": {
+        "article": "Rare-earth industry in China",
+        "revision": 1387943002,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "lithium_refining_china",
+      "label": "China's share of world lithium refining",
+      "value": 72,
+      "unit": "%",
+      "year": 2022,
+      "written": "72%",
+      "quote": "China is a world leader in refining lithium, with a 72% share in global supply as of 2022.",
+      "source": {
+        "article": "Mining industry of China",
+        "revision": 1368575348,
+        "date": "2026-08-09"
+      }
+    },
+    {
+      "id": "cobalt_refining_china",
+      "label": "China's share of world cobalt refining",
+      "value": 68,
+      "unit": "%",
+      "year": 2022,
+      "written": "68%",
+      "quote": "China is a world leader in refining cobalt, with a 68% share in global supply as of 2022.",
+      "source": {
+        "article": "Mining industry of China",
+        "revision": 1368575348,
+        "date": "2026-08-09"
+      }
+    },
+    {
+      "id": "gallium_china",
+      "label": "China's share of world low-purity gallium production",
+      "value": 98,
+      "unit": "%",
+      "year": 2024,
+      "written": "98 percent",
+      "quote": "In 2024, China produced 98 percent of the world's low-purity gallium (source: United States Geological Survey (USGS)).",
+      "source": {
+        "article": "Gallium",
+        "revision": 1388547243,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "gallium_world",
+      "label": "World gallium production",
+      "value": 450,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "450 tonnes",
+      "quote": "Thereafter, it rapidly accelerated, reaching about 450 tonnes per year by 2024.",
+      "source": {
+        "article": "Gallium",
+        "revision": 1388547243,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "gallium_potential_bauxite",
+      "label": "Gallium that bauxite processing could yield each year, at least (estimate of about 2016)",
+      "value": 2100,
+      "unit": "t a year",
+      "year": null,
+      "written": "2,100 t/yr",
+      "quote": "Recent estimates put the supply potential of gallium at a minimum of 2,100 t/yr from bauxite, 85 t/yr from sulfidic zinc ores, and potentially 590 t/yr from coal.",
+      "source": {
+        "article": "Gallium",
+        "revision": 1388547243,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "indium_china",
+      "label": "Indium production, China; same sentence: South Korea, Japan",
+      "value": 290,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "290 tonnes",
+      "quote": "China is a leading producer of indium (290 tonnes in 2016), followed by South Korea (195 t), Japan (70 t) and Canada (65 t).",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "indium_korea",
+      "label": "Indium production, South Korea",
+      "value": 195,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "195 t",
+      "quote": "China is a leading producer of indium (290 tonnes in 2016), followed by South Korea (195 t), Japan (70 t) and Canada (65 t).",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "indium_japan",
+      "label": "Indium production, Japan",
+      "value": 70,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "70 t",
+      "quote": "China is a leading producer of indium (290 tonnes in 2016), followed by South Korea (195 t), Japan (70 t) and Canada (65 t).",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "indium_world",
+      "label": "World indium production",
+      "value": 655,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "655 t",
+      "quote": "These figures are significantly greater than current production (655 t in 2016).",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "indium_potential_zinc",
+      "label": "Indium that zinc ores could yield each year, at least (estimate of about 2016)",
+      "value": 1300,
+      "unit": "t a year",
+      "year": null,
+      "written": "1,300 t/yr",
+      "quote": "Recent estimates put the supply potential of indium at a minimum of 1,300 t/yr from sulfidic zinc ores and 20 t/yr from sulfidic copper ores.",
+      "source": {
+        "article": "Indium",
+        "revision": 1388904117,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "helium_reserves_world",
+      "label": "World helium reserves, a third of them in Qatar",
+      "value": 31000000000,
+      "unit": "m3",
+      "year": 2021,
+      "written": "31,000,000,000",
+      "quote": "As of 2021, the world's helium reserves were estimated at 31,000,000,000 cubic metres (1.1×1012 cu ft), with a third of that being in Qatar.",
+      "source": {
+        "article": "Helium",
+        "revision": 1389311509,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "helium_world_2014",
+      "label": "World helium production in 2014",
+      "value": 180,
+      "unit": "million m3 a year",
+      "year": 2014,
+      "written": "180 million",
+      "quote": "Of the 2014 world helium total production of about 32 million kg (180 million standard cubic meters) of helium per year, the largest use (about 32% of the total in 2014) is in cryogenic applications, most of which involves cooling the superconducting magnets in medical MRI scanners and NMR spectrometers.",
+      "source": {
+        "article": "Helium",
+        "revision": 1389311509,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "helium_usa_2024",
+      "label": "Helium extracted in the United States in 2024; Qatar 64 million",
+      "value": 68,
+      "unit": "million m3 a year",
+      "year": 2024,
+      "written": "68 million SCM",
+      "quote": "In 2024, the United States surpassed Qatar as the world's largest producer of the gas, having extracted 68 million SCM of helium that year compared to Qatar's 64 million SCM.",
+      "source": {
+        "article": "Helium",
+        "revision": 1389311509,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "quartz_spruce_pine",
+      "label": "Share of the world's high-purity quartz from Spruce Pine, lower end",
+      "value": 70,
+      "unit": "%",
+      "year": null,
+      "written": "70–90%",
+      "quote": "The Spruce Pine district supplies approximately 70–90% of the world's high-purity quartz (HPQ), a critical material for semiconductor and solar photovoltaic (PV) manufacturing.",
+      "source": {
+        "article": "Spruce Pine Mining District",
+        "revision": 1387977195,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "cement_world",
+      "label": "World cement production",
+      "value": 3800,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "3,800 megatonnes",
+      "quote": "In 2025, the world production of cement was 3,800 megatonnes (4,200×10^6 short tons).",
+      "source": {
+        "article": "Cement",
+        "revision": 1388212456,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "cement_china",
+      "label": "Cement production, China; same sentence: India, Vietnam",
+      "value": 1700,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "1,700",
+      "quote": "The top three producers were China with 1,700, India with 470, and Vietnam with 100 million tonnes for a total of over half the world total.",
+      "source": {
+        "article": "Cement",
+        "revision": 1388212456,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "cement_india",
+      "label": "Cement production, India",
+      "value": 470,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "470",
+      "quote": "The top three producers were China with 1,700, India with 470, and Vietnam with 100 million tonnes for a total of over half the world total.",
+      "source": {
+        "article": "Cement",
+        "revision": 1388212456,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "cement_vietnam",
+      "label": "Cement production, Vietnam",
+      "value": 100,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "100 million tonnes",
+      "quote": "The top three producers were China with 1,700, India with 470, and Vietnam with 100 million tonnes for a total of over half the world total.",
+      "source": {
+        "article": "Cement",
+        "revision": 1388212456,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "ammonia_china",
+      "label": "Shares of world ammonia production: China, India, United States, Russia, Indonesia",
+      "value": 29,
+      "unit": "%",
+      "year": 2023,
+      "written": "China (29%)",
+      "quote": "Based on the annual production in 2023 the major part (~70%) of the production facilities are based in China (29%), India (9.5%), USA (9.5%), Russia (9.5%), Indonesia (4%), Iran (2.9%), Egypt (2.7%), and middle Saudi Arabia (2.7%).",
+      "source": {
+        "article": "Ammonia production",
+        "revision": 1389721450,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "gas_for_ammonia",
+      "label": "Share of the world's natural gas used by the Haber–Bosch process, upper end",
+      "value": 5,
+      "unit": "%",
+      "year": null,
+      "written": "3–5%",
+      "quote": "The Haber–Bosch process consumes 3–5% of the world's natural gas production (around 1–2% of the world's energy supply).",
+      "source": {
+        "article": "Haber–Bosch process",
+        "revision": 1389528162,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "fertiliser_use_growth",
+      "label": "Rise of world fertiliser use from 2000 to 2023",
+      "value": 41,
+      "unit": "%",
+      "year": 2023,
+      "written": "41%",
+      "quote": "Overall fertilizer use in 2023 was 55 million tonnes (41%) higher than in 2000 (38% higher for nitrogen, 26% higher for phosphorus and 73% higher for potassium).",
+      "source": {
+        "article": "Fertilizer",
+        "revision": 1388796793,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "soil_eroded_world",
+      "label": "Soil eroded from the land each year",
+      "value": 75,
+      "unit": "billion t a year",
+      "year": null,
+      "written": "75 billion tons",
+      "quote": "Each year, about 75 billion tons of soil is eroded from the land, a rate that is about 13–40 times as fast as the natural rate of erosion.",
+      "source": {
+        "article": "Soil erosion",
+        "revision": 1389522521,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "water_gap_2030",
+      "label": "World water demand above supply by 2030, World Economic Forum estimate",
+      "value": 40,
+      "unit": "%",
+      "year": 2030,
+      "written": "40%",
+      "quote": "The World Economic Forum estimates that global water demand will surpass global supply by 40% by 2030.",
+      "source": {
+        "article": "Water scarcity",
+        "revision": 1386466439,
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "id": "battery_china",
+      "label": "China's shares of battery cell capacity (80%), cathode (85%) and anode material (over 90%)",
+      "value": 85,
+      "unit": "%",
+      "year": null,
+      "written": "85%",
+      "quote": "China accounts for approximately 80% of global lithium-ion battery cell production capacity, as well as an estimated 85% of cathode active material production and more than 90% of anode active material production.",
+      "source": {
+        "article": "Lithium-ion battery",
+        "revision": 1389652184,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "graphite_china",
+      "label": "Natural graphite production, China; same sentence: world, India, Brazil",
+      "value": 780000,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "China (780,000 t)",
+      "quote": "According to the United States Geological Survey (USGS), world production of natural graphite in 2016 was 1,200,000 tonnes, of which the following major exporters are: China (780,000 t), India (170,000 t), Brazil (80,000 t), Turkey (32,000 t) and North Korea (6,000 t).",
+      "source": {
+        "article": "Graphite",
+        "revision": 1386738757,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "graphite_world",
+      "label": "World natural graphite production",
+      "value": 1200000,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "1,200,000 tonnes",
+      "quote": "According to the United States Geological Survey (USGS), world production of natural graphite in 2016 was 1,200,000 tonnes, of which the following major exporters are: China (780,000 t), India (170,000 t), Brazil (80,000 t), Turkey (32,000 t) and North Korea (6,000 t).",
+      "source": {
+        "article": "Graphite",
+        "revision": 1386738757,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "graphite_india",
+      "label": "Natural graphite production, India",
+      "value": 170000,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "India (170,000 t)",
+      "quote": "According to the United States Geological Survey (USGS), world production of natural graphite in 2016 was 1,200,000 tonnes, of which the following major exporters are: China (780,000 t), India (170,000 t), Brazil (80,000 t), Turkey (32,000 t) and North Korea (6,000 t).",
+      "source": {
+        "article": "Graphite",
+        "revision": 1386738757,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "graphite_brazil",
+      "label": "Natural graphite production, Brazil",
+      "value": 80000,
+      "unit": "t a year",
+      "year": 2016,
+      "written": "Brazil (80,000 t)",
+      "quote": "According to the United States Geological Survey (USGS), world production of natural graphite in 2016 was 1,200,000 tonnes, of which the following major exporters are: China (780,000 t), India (170,000 t), Brazil (80,000 t), Turkey (32,000 t) and North Korea (6,000 t).",
+      "source": {
+        "article": "Graphite",
+        "revision": 1386738757,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "alumina_world",
+      "label": "World alumina production",
+      "value": 142000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "142,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "alumina_china",
+      "label": "Alumina production, China",
+      "value": 84000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "84,000",
+      "quote": "China | 43,000 | 84,000 | 93,000 | 680,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "alumina_australia",
+      "label": "Alumina production, Australia",
+      "value": 18000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "18,000",
+      "quote": "Australia | 1,500 | 18,000 | 100,000 | 3,500,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "alumina_brazil",
+      "label": "Alumina production, Brazil",
+      "value": 11000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "11,000",
+      "quote": "Brazil | 1,100 | 11,000 | 33,000 | 2,700,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_recycling_rate",
+      "label": "World recycling efficiency rate of aluminium",
+      "value": 76,
+      "unit": "%",
+      "year": 2020,
+      "written": "76%",
+      "quote": "According to 2020 data from the International Aluminium Institute, the global recycling efficiency rate is 76%.",
+      "source": {
+        "article": "Aluminium recycling",
+        "revision": 1389753625,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "germanium_recycled_share",
+      "label": "Share of germanium demand met by recycled germanium",
+      "value": 35,
+      "unit": "%",
+      "year": 2007,
+      "written": "35%",
+      "quote": "In 2007 35% of the demand was met by recycled germanium.",
+      "source": {
+        "article": "Germanium",
+        "revision": 1387339318,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "phosphate_reserves_2023",
+      "label": "World phosphate rock reserves, 2023 estimate",
+      "value": 72,
+      "unit": "billion t",
+      "year": 2023,
+      "written": "72 billion tons",
+      "quote": "In 2023, the United States Geological Survey (USGS) estimated that economically extractable phosphate rock reserves worldwide are 72 billion tons, while world mining production in 2022 was 220 million tons.",
+      "source": {
+        "article": "Phosphorus",
+        "revision": 1389585752,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "phosphate_mined_2022",
+      "label": "World phosphate rock mine production",
+      "value": 220,
+      "unit": "million t a year",
+      "year": 2022,
+      "written": "220 million tons",
+      "quote": "In 2023, the United States Geological Survey (USGS) estimated that economically extractable phosphate rock reserves worldwide are 72 billion tons, while world mining production in 2022 was 220 million tons.",
+      "source": {
+        "article": "Phosphorus",
+        "revision": 1389585752,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "fertiliser_use_world",
+      "label": "World farm use of inorganic fertiliser, as nutrients",
+      "value": 190,
+      "unit": "million t a year",
+      "year": 2023,
+      "written": "190 million tonnes",
+      "quote": "Total agricultural use of inorganic fertilizers, expressed as the sum of the three nutrients nitrogen (N), phosphorus (expressed as P2 O5 ) and potassium (expressed as K2 O), was 190 million tonnes in 2023, up 1% compared with 2022.",
+      "source": {
+        "article": "Fertilizer",
+        "revision": 1388796793,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "water_india",
+      "label": "Freshwater withdrawals, India",
+      "value": 647500,
+      "unit": "million m3 a year",
+      "year": 2020,
+      "written": "647500.0",
+      "quote": "India | 647500.0 | 44.78% | 7.36% | 2.23% | 90.41% | 551.45 | 66.49%",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "water_china",
+      "label": "Freshwater withdrawals, China",
+      "value": 568480,
+      "unit": "million m3 a year",
+      "year": 2020,
+      "written": "568480.0",
+      "quote": "China | 568480.0 | 20.21% | 20.13% | 17.73% | 62.14% | 395.09 | 41.52%",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "water_usa",
+      "label": "Freshwater withdrawals, United States",
+      "value": 444396.1,
+      "unit": "million m3 a year",
+      "year": 2020,
+      "written": "444396.1",
+      "quote": "United States | 444396.1 | 15.77% | 13.14% | 47.20% | 39.66% | 1342.26 | 28.16%",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "water_withdrawal_world",
+      "label": "World freshwater withdrawals",
+      "value": 3895525.3,
+      "unit": "million m3 a year",
+      "year": 2020,
+      "written": "3895525.3",
+      "quote": "WORLD | 3895525.3 | 9.11% | 13.08% | 15.37% | 71.31% |  | ",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "water_withdrawal_share",
+      "label": "World freshwater withdrawals as a share of renewable freshwater (column Total, %)",
+      "value": 9.11,
+      "unit": "%",
+      "year": 2020,
+      "written": "9.11%",
+      "quote": "WORLD | 3895525.3 | 9.11% | 13.08% | 15.37% | 71.31% |  | ",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "water_agriculture_share",
+      "label": "Share of world freshwater withdrawals taken by agriculture",
+      "value": 71.31,
+      "unit": "%",
+      "year": 2020,
+      "written": "71.31%",
+      "quote": "WORLD | 3895525.3 | 9.11% | 13.08% | 15.37% | 71.31% |  | ",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "arable_india",
+      "label": "Arable land, India",
+      "value": 1656780,
+      "unit": "km2",
+      "year": 2020,
+      "written": "1,656,780",
+      "quote": "India | 1,765,260 | 53.7 | 1,656,780 | 50.4 | 1.2 | 108,479 | 3.3 | 2020",
+      "header": "Country | Cultivated land | Arable land | Permanent crops | Highly grown crops | Date (km2) | (%) | (km2) | (%) | Per capita | (km2) | (%)",
+      "source": {
+        "article": "Land use statistics by country",
+        "revision": 1367981871,
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "arable_usa",
+      "label": "Arable land, United States",
+      "value": 1652028,
+      "unit": "km2",
+      "year": 2020,
+      "written": "1,652,028",
+      "quote": "United States | 1,681,826 | 17.1 | 1,652,028 | 16.8 | 4.9 | 29,798 | 0.3 | 2020",
+      "header": "Country | Cultivated land | Arable land | Permanent crops | Highly grown crops | Date (km2) | (%) | (km2) | (%) | Per capita | (km2) | (%)",
+      "source": {
+        "article": "Land use statistics by country",
+        "revision": 1367981871,
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "arable_china",
+      "label": "Arable land, China",
+      "value": 1275799,
+      "unit": "km2",
+      "year": 2023,
+      "written": "1,275,799",
+      "quote": "China | 1,476,925 | 15.4 | 1,275,799 | 13.3 | 0.9 | 201,126 | 2.1 | 2023",
+      "header": "Country | Cultivated land | Arable land | Permanent crops | Highly grown crops | Date (km2) | (%) | (km2) | (%) | Per capita | (km2) | (%)",
+      "source": {
+        "article": "Land use statistics by country",
+        "revision": 1367981871,
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "arable_russia",
+      "label": "Arable land, Russia",
+      "value": 1248169,
+      "unit": "km2",
+      "year": 2011,
+      "written": "1,248,169",
+      "quote": "Russia | 1,265,267 | 7.4 | 1,248,169 | 7.3 | 8.6 | 17,098 | 0.1 | 2011",
+      "header": "Country | Cultivated land | Arable land | Permanent crops | Highly grown crops | Date (km2) | (%) | (km2) | (%) | Per capita | (km2) | (%)",
+      "source": {
+        "article": "Land use statistics by country",
+        "revision": 1367981871,
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "arable_world_km2",
+      "label": "The world's arable land",
+      "value": 15827534,
+      "unit": "km2",
+      "year": 2011,
+      "written": "15,827,534",
+      "quote": "World | 17,235,800 | 11.6 | 15,827,534 | 10.7 | 1.9 | 1,549,600 | 1.0 | 2011",
+      "header": "Country | Cultivated land | Arable land | Permanent crops | Highly grown crops | Date (km2) | (%) | (km2) | (%) | Per capita | (km2) | (%)",
+      "source": {
+        "article": "Land use statistics by country",
+        "revision": 1367981871,
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "copper_mine_world",
+      "label": "World copper mine production",
+      "value": 23000000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "23,000,000",
+      "quote": "World | 70,769,394 | 23,000,000 | 27,000,000 | 20,769,394 | 980,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_mine_chile",
+      "label": "Copper mine production, Chile",
+      "value": 5300000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "5,300,000",
+      "quote": "Chile | 8,312,400 | 5,300,000 | 1,900,000 | 1,112,400 | 190,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_mine_congo",
+      "label": "Copper mine production, DR Congo",
+      "value": 3300000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "3,300,000",
+      "quote": "Congo (Kinshasa) | 5,964,441 | 3,300,000 | 2,500,000 | 164,441 | 80,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_mine_peru",
+      "label": "Copper mine production, Peru",
+      "value": 2600000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "2,600,000",
+      "quote": "Peru | 3,314,136 | 2,600,000 | 390,000 | 324,136 | 100,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_reserves_world",
+      "label": "World copper reserves",
+      "value": 980000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "980,000,000",
+      "quote": "World | 70,769,394 | 23,000,000 | 27,000,000 | 20,769,394 | 980,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_refined_world",
+      "label": "World refined copper production",
+      "value": 27000000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "27,000,000",
+      "quote": "World | 70,769,394 | 23,000,000 | 27,000,000 | 20,769,394 | 980,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_refined_china",
+      "label": "Refined copper production, China",
+      "value": 12000000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "12,000,000",
+      "quote": "China | 24,190,000 | 1,800,000 | 12,000,000 | 10,390,000 | 41,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_refined_congo",
+      "label": "Refined copper production, DR Congo",
+      "value": 2500000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "2,500,000",
+      "quote": "Congo (Kinshasa) | 5,964,441 | 3,300,000 | 2,500,000 | 164,441 | 80,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "copper_refined_chile",
+      "label": "Refined copper production, Chile",
+      "value": 1900000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "1,900,000",
+      "quote": "Chile | 8,312,400 | 5,300,000 | 1,900,000 | 1,112,400 | 190,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_world",
+      "label": "World primary aluminium production",
+      "value": 72000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "72,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_china",
+      "label": "Primary aluminium production, China",
+      "value": 43000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "43,000",
+      "quote": "China | 43,000 | 84,000 | 93,000 | 680,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_india",
+      "label": "Primary aluminium production, India",
+      "value": 4200,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "4,200",
+      "quote": "India | 4,200 | 7,600 | 25,000 | 650,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_russia",
+      "label": "Primary aluminium production, Russia",
+      "value": 3800,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "3,800",
+      "quote": "Russia | 3,800 | 2,900 | 6,300 | 480,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "bauxite_world",
+      "label": "World bauxite production",
+      "value": 450000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "450,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "bauxite_reserves_world",
+      "label": "World bauxite reserves",
+      "value": 29000000,
+      "unit": "thousand t",
+      "year": 2024,
+      "written": "29,000,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "bauxite_guinea",
+      "label": "Bauxite production, Guinea",
+      "value": 130000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "130,000",
+      "quote": "Guinea | – | 300 | 130,000 | 7,400,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "bauxite_australia",
+      "label": "Bauxite production, Australia",
+      "value": 100000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "100,000",
+      "quote": "Australia | 1,500 | 18,000 | 100,000 | 3,500,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "bauxite_china",
+      "label": "Bauxite production, China",
+      "value": 93000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "93,000",
+      "quote": "China | 43,000 | 84,000 | 93,000 | 680,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_ore_world",
+      "label": "World usable iron ore production",
+      "value": 2500000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "2,500,000",
+      "quote": "World | 2,500,000 | ≈ 1,366,000 | 1,600,000 | 200,000 | 88,000",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_ore_australia",
+      "label": "Usable iron ore production, Australia",
+      "value": 930000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "930,000",
+      "quote": "Australia | 930,000 | 3,700 | 580,000 | 58,000 | 27,000",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_ore_brazil",
+      "label": "Usable iron ore production, Brazil",
+      "value": 440000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "440,000",
+      "quote": "Brazil | 440,000 | 25,700 | 280,000 | 34,000 | 15,000",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_ore_china",
+      "label": "Usable iron ore production, China",
+      "value": 270000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "270,000",
+      "quote": "China | 270,000 | 871,000 | 170,000 | 20,000 | 6,900",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_content_world",
+      "label": "Iron content of world iron ore production",
+      "value": 1600000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "1,600,000",
+      "quote": "World | 2,500,000 | ≈ 1,366,000 | 1,600,000 | 200,000 | 88,000",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "iron_reserves_world",
+      "label": "World iron ore reserves, iron content",
+      "value": 88000,
+      "unit": "million t",
+      "year": 2024,
+      "written": "88,000",
+      "quote": "World | 2,500,000 | ≈ 1,366,000 | 1,600,000 | 200,000 | 88,000",
+      "header": "Country | Production (thousand tonnes) | Reserves (million tonnes) Usableiron ore | Pigiron | Ironcontent | Crudeore | Ironcontent",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_mine_world",
+      "label": "World nickel mine production",
+      "value": 3700000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "3,700,000",
+      "quote": "World | 3,700,000 | 3,200,000 | 130,000,000 | 2024",
+      "header": "Country | Production | Reserves | Year Mine | Smelter /refinery",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_reserves_world",
+      "label": "World nickel reserves",
+      "value": 130000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "130,000,000",
+      "quote": "World | 3,700,000 | 3,200,000 | 130,000,000 | 2024",
+      "header": "Country | Production | Reserves | Year Mine | Smelter /refinery",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_mine_indonesia",
+      "label": "Nickel mine production, Indonesia",
+      "value": 2200000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "2,200,000",
+      "quote": "Indonesia | 2,200,000 | 1,225,090 | 55,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Smelter /refinery",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_mine_philippines",
+      "label": "Nickel mine production, Philippines",
+      "value": 330000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "330,000",
+      "quote": "Philippines | 330,000 | – | 4,800,000 | 2024",
+      "header": "Country | Production | Reserves | Year Mine | Smelter /refinery",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_mine_russia",
+      "label": "Nickel mine production, Russia",
+      "value": 210000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "210,000",
+      "quote": "Russia | 210,000 | 143,000 | 8,300,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Smelter /refinery",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "lithium_mine_world",
+      "label": "World lithium mine production",
+      "value": 240000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "240,000",
+      "quote": "World | 240,000 | 30,000,000 | 115,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_reserves_world",
+      "label": "World lithium reserves",
+      "value": 30000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "30,000,000",
+      "quote": "World | 240,000 | 30,000,000 | 115,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_mine_australia",
+      "label": "Lithium mine production, Australia",
+      "value": 88000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "88,000",
+      "quote": "Australia | 88,000 | 7,000,000 | 8,900,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_mine_chile",
+      "label": "Lithium mine production, Chile",
+      "value": 49000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "49,000",
+      "quote": "Chile | 49,000 | 9,300,000 | 11,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_mine_china",
+      "label": "Lithium mine production, China",
+      "value": 41000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "41,000",
+      "quote": "China | 41,000 | 3,000,000 | 6,800,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "cobalt_mine_world",
+      "label": "World cobalt mine production",
+      "value": 190000,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "190,000",
+      "quote": "World total | 190,000 | 8,300,000",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_reserves_world",
+      "label": "World cobalt reserves",
+      "value": 8300000,
+      "unit": "t",
+      "year": 2022,
+      "written": "8,300,000",
+      "quote": "World total | 190,000 | 8,300,000",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_mine_congo",
+      "label": "Cobalt mine production, DR Congo",
+      "value": 130000,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "130,000",
+      "quote": "DR Congo | 130,000 | 4,000,000",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_mine_indonesia",
+      "label": "Cobalt mine production, Indonesia",
+      "value": 10000,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "10,000",
+      "quote": "Indonesia | 10,000 | 600,000",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_mine_russia",
+      "label": "Cobalt mine production, Russia",
+      "value": 8900,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "8,900",
+      "quote": "Russia | 8,900 | 250,000",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "silicon_metal_world",
+      "label": "World silicon metal production",
+      "value": 4600,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "4600",
+      "quote": "World | 5100 | 4600 | 9700",
+      "header": "Country / region | Ferrosiliconproduction | Silicon metalproduction | Total siliconproduction",
+      "source": {
+        "article": "List of countries by silicon production",
+        "revision": 1382703566,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "silicon_metal_china",
+      "label": "Silicon metal production, China",
+      "value": 3900,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "3900",
+      "quote": "China | 3500 | 3900 | 7400",
+      "header": "Country / region | Ferrosiliconproduction | Silicon metalproduction | Total siliconproduction",
+      "source": {
+        "article": "List of countries by silicon production",
+        "revision": 1382703566,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "silicon_metal_brazil",
+      "label": "Silicon metal production, Brazil",
+      "value": 190,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "190",
+      "quote": "Brazil | 200 | 190 | 390",
+      "header": "Country / region | Ferrosiliconproduction | Silicon metalproduction | Total siliconproduction",
+      "source": {
+        "article": "List of countries by silicon production",
+        "revision": 1382703566,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "silicon_metal_norway",
+      "label": "Silicon metal production, Norway",
+      "value": 120,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "120",
+      "quote": "Norway | 180 | 120 | 300",
+      "header": "Country / region | Ferrosiliconproduction | Silicon metalproduction | Total siliconproduction",
+      "source": {
+        "article": "List of countries by silicon production",
+        "revision": 1382703566,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "steel_world",
+      "label": "World crude steel production",
+      "value": 1849.4,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "1,849.4",
+      "quote": "World | 1,849.4 | 1,886.3 | 1,904.1 | 1,889.2 | 1,962.5 | 1,883.3 | 1,874.4 | 1,808.4 | 1,674.8 | 1,606.3 | 1,620.4",
+      "header": "Country/Region | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+      "source": {
+        "article": "List of countries by steel production",
+        "revision": 1382704044,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "steel_china",
+      "label": "Crude steel production, China",
+      "value": 960.8,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "960.8",
+      "quote": "China | 960.8 | 1,005.1 | 1,028.9 | 1,018.0 | 1,035.2 | 1,064.8 | 995.4 | 920.0 | 831.7 | 786.9 | 803.8",
+      "header": "Country/Region | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+      "source": {
+        "article": "List of countries by steel production",
+        "revision": 1382704044,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "steel_india",
+      "label": "Crude steel production, India",
+      "value": 164.9,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "164.9",
+      "quote": "India | 164.9 | 149.4 | 140.8 | 125.3 | 118.2 | 100.3 | 111.4 | 109.3 | 101.5 | 95.5 | 89.6",
+      "header": "Country/Region | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+      "source": {
+        "article": "List of countries by steel production",
+        "revision": 1382704044,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "steel_usa",
+      "label": "Crude steel production, United States",
+      "value": 82,
+      "unit": "million t a year",
+      "year": 2025,
+      "written": "82.0",
+      "quote": "United States | 82.0 | 79.5 | 81.4 | 80.5 | 85.8 | 72.7 | 87.8 | 86.6 | 81.6 | 78.5 | 78.9",
+      "header": "Country/Region | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015",
+      "source": {
+        "article": "List of countries by steel production",
+        "revision": 1382704044,
+        "date": "2026-10-29"
+      }
+    },
+    {
+      "id": "platinum_world",
+      "label": "World platinum mine production",
+      "value": 170000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "170,000",
+      "quote": "World | 170,000 | 2024",
+      "header": "Country | Production (kg) | Year",
+      "source": {
+        "article": "Platinum",
+        "revision": 1385958347,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "platinum_south_africa",
+      "label": "Platinum mine production, South Africa",
+      "value": 120000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "120,000",
+      "quote": "South Africa | 120,000 | 2024",
+      "header": "Country | Production (kg) | Year",
+      "source": {
+        "article": "Platinum",
+        "revision": 1385958347,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "platinum_zimbabwe",
+      "label": "Platinum mine production, Zimbabwe",
+      "value": 19000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "19,000",
+      "quote": "Zimbabwe | 19,000 | 2024",
+      "header": "Country | Production (kg) | Year",
+      "source": {
+        "article": "Platinum",
+        "revision": 1385958347,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "platinum_russia",
+      "label": "Platinum mine production, Russia",
+      "value": 18000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "18,000",
+      "quote": "Russia | 18,000 | 2024",
+      "header": "Country | Production (kg) | Year",
+      "source": {
+        "article": "Platinum",
+        "revision": 1385958347,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "palladium_world",
+      "label": "World palladium mine production",
+      "value": 190000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "190,000",
+      "quote": "World | 190,000 | 203,328",
+      "header": "Country | 2024 | 2022",
+      "source": {
+        "article": "List of countries by palladium production",
+        "revision": 1311938653,
+        "date": "2025-09-17"
+      }
+    },
+    {
+      "id": "palladium_russia",
+      "label": "Palladium mine production, Russia",
+      "value": 75000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "75,000",
+      "quote": "Russia * | 75,000 | 86,779",
+      "header": "Country | 2024 | 2022",
+      "source": {
+        "article": "List of countries by palladium production",
+        "revision": 1311938653,
+        "date": "2025-09-17"
+      }
+    },
+    {
+      "id": "palladium_south_africa",
+      "label": "Palladium mine production, South Africa",
+      "value": 72000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "72,000",
+      "quote": "South Africa * | 72,000 | 73,104",
+      "header": "Country | 2024 | 2022",
+      "source": {
+        "article": "List of countries by palladium production",
+        "revision": 1311938653,
+        "date": "2025-09-17"
+      }
+    },
+    {
+      "id": "palladium_zimbabwe",
+      "label": "Palladium mine production, Zimbabwe",
+      "value": 15000,
+      "unit": "kg a year",
+      "year": 2024,
+      "written": "15,000",
+      "quote": "Zimbabwe | 15,000 | 13,935",
+      "header": "Country | 2024 | 2022",
+      "source": {
+        "article": "List of countries by palladium production",
+        "revision": 1311938653,
+        "date": "2025-09-17"
+      }
+    },
+    {
+      "id": "potash_world",
+      "label": "World potash extraction, K2O",
+      "value": 46700,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "46,700",
+      "quote": "Total | 44,700 | 46,100 | 39,800 | 45,500 | 46,700",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_canada",
+      "label": "Potash extraction, Canada, K2O",
+      "value": 14394,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "14,394",
+      "quote": "1 | Canada | 13,772 | 14,276 | 14,393 | 14,043 | 14,394",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_russia",
+      "label": "Potash extraction, Russia, K2O",
+      "value": 10000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "10,000",
+      "quote": "2 | Russia | 8,114 | 9,101 | 5,930 | 7,930 | 10,000",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_china",
+      "label": "Potash extraction, China, K2O",
+      "value": 6300,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "6,300",
+      "quote": "3 | China | 5,570 | 5,190 | 5,890 | 6,320 | 6,300",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_belarus",
+      "label": "Potash extraction, Belarus, K2O",
+      "value": 5000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "5,000",
+      "quote": "4 | Belarus | 7,562 | 8,000 | 3,694 | 6,609 | 5,000",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_world_2022",
+      "label": "World potash extraction in 2022, K2O; the same row gives 46,100 for 2021",
+      "value": 39800,
+      "unit": "thousand t a year",
+      "year": 2022,
+      "written": "39,800",
+      "quote": "Total | 44,700 | 46,100 | 39,800 | 45,500 | 46,700",
+      "header": "Rank | Country | Extraction in thousand metric tons K2O equivalent 2020 | 2021 | 2022 | 2023 | 2024",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "potash_reserves_world",
+      "label": "Potash reserves listed for mines now working, K2O, lower bound",
+      "value": 3300,
+      "unit": "million t",
+      "year": 2021,
+      "written": "3,300",
+      "quote": "World total | 46.3 (100.00%) | >3,300 (100.00%)",
+      "header": "Country | Production | Reserves",
+      "source": {
+        "article": "Potash",
+        "revision": 1389170289,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "phosphate_world",
+      "label": "World phosphate rock production",
+      "value": 227000,
+      "unit": "million kg a year",
+      "year": 2019,
+      "written": "227,000",
+      "quote": "Total | 227,000 | 100 | 71,000,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_china",
+      "label": "Phosphate rock production, China",
+      "value": 95000,
+      "unit": "million kg a year",
+      "year": 2019,
+      "written": "95,000",
+      "quote": "China | 95,000 | 44.83 | 3,200,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_morocco",
+      "label": "Phosphate rock production, Morocco with Western Sahara",
+      "value": 35500,
+      "unit": "million kg a year",
+      "year": 2019,
+      "written": "35,500",
+      "quote": "Morocco (WS included) | 35,500 | 13.45 | 50,000,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_usa",
+      "label": "Phosphate rock production, United States",
+      "value": 23300,
+      "unit": "million kg a year",
+      "year": 2019,
+      "written": "23,300",
+      "quote": "United States | 23,300 | 12.37 | 1,000,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_reserves_world",
+      "label": "World phosphate rock reserves",
+      "value": 71000000,
+      "unit": "million kg",
+      "year": 2019,
+      "written": "71,000,000",
+      "quote": "Total | 227,000 | 100 | 71,000,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_reserves_morocco",
+      "label": "Phosphate rock reserves, Morocco with Western Sahara",
+      "value": 50000000,
+      "unit": "million kg",
+      "year": 2019,
+      "written": "50,000,000",
+      "quote": "Morocco (WS included) | 35,500 | 13.45 | 50,000,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_reserves_china",
+      "label": "Phosphate rock reserves, China",
+      "value": 3200000,
+      "unit": "million kg",
+      "year": 2019,
+      "written": "3,200,000",
+      "quote": "China | 95,000 | 44.83 | 3,200,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "phosphate_reserves_egypt",
+      "label": "Phosphate rock reserves, Egypt",
+      "value": 2800000,
+      "unit": "million kg",
+      "year": 2019,
+      "written": "2,800,000",
+      "quote": "Egypt | 5,000 | 2.47 | 2,800,000",
+      "header": "Country | Production (millions kg) | Share of global production (%) | Reserves(millions kg)",
+      "source": {
+        "article": "Phosphate",
+        "revision": 1389821562,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "germanium_world",
+      "label": "World germanium refinery production",
+      "value": 243,
+      "unit": "t a year",
+      "year": 2023,
+      "written": "243",
+      "quote": "2023 | ~200 | ~27 | ~7 | ~3 | ~2 | 243 | \"These estimates include both primary and secondary production.\" | ",
+      "header": "Year | China (t) | Canada (t) | Russia (t) | Other (t) | U.S. refinery (t) | World total (t) | Comment | Source",
+      "source": {
+        "article": "Germanium",
+        "revision": 1387339318,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "germanium_china",
+      "label": "Germanium refinery production, China; same row: Canada, Russia, world",
+      "value": 200,
+      "unit": "t a year",
+      "year": 2023,
+      "written": "~200",
+      "quote": "2023 | ~200 | ~27 | ~7 | ~3 | ~2 | 243 | \"These estimates include both primary and secondary production.\" | ",
+      "header": "Year | China (t) | Canada (t) | Russia (t) | Other (t) | U.S. refinery (t) | World total (t) | Comment | Source",
+      "source": {
+        "article": "Germanium",
+        "revision": 1387339318,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "germanium_canada",
+      "label": "Germanium refinery production, Canada",
+      "value": 27,
+      "unit": "t a year",
+      "year": 2023,
+      "written": "~27",
+      "quote": "2023 | ~200 | ~27 | ~7 | ~3 | ~2 | 243 | \"These estimates include both primary and secondary production.\" | ",
+      "header": "Year | China (t) | Canada (t) | Russia (t) | Other (t) | U.S. refinery (t) | World total (t) | Comment | Source",
+      "source": {
+        "article": "Germanium",
+        "revision": 1387339318,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "germanium_russia",
+      "label": "Germanium refinery production, Russia",
+      "value": 7,
+      "unit": "t a year",
+      "year": 2023,
+      "written": "~7",
+      "quote": "2023 | ~200 | ~27 | ~7 | ~3 | ~2 | 243 | \"These estimates include both primary and secondary production.\" | ",
+      "header": "Year | China (t) | Canada (t) | Russia (t) | Other (t) | U.S. refinery (t) | World total (t) | Comment | Source",
+      "source": {
+        "article": "Germanium",
+        "revision": 1387339318,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "zinc_slab_world",
+      "label": "World zinc smelter production",
+      "value": 13338278,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "13,338,278",
+      "quote": "World | 12,000,000 | 13,338,278 | 230,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "zinc_slab_china",
+      "label": "Zinc smelter production, China",
+      "value": 6358100,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "6,358,100",
+      "quote": "China | 4,000,000 | 6,358,100 | 46,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "zinc_slab_korea",
+      "label": "Zinc smelter production, South Korea",
+      "value": 980000,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "980,000",
+      "quote": "South Korea | 3,959 | 980,000 | – | 2022",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "zinc_slab_india",
+      "label": "Zinc smelter production, India",
+      "value": 683903,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "683,903",
+      "quote": "India | 860,000 | 683,903 | 9,800,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "zinc_mine_world",
+      "label": "World zinc mine production",
+      "value": 12000000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "12,000,000",
+      "quote": "World | 12,000,000 | 13,338,278 | 230,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "zinc_reserves_world",
+      "label": "World zinc reserves",
+      "value": 230000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "230,000,000",
+      "quote": "World | 12,000,000 | 13,338,278 | 230,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year Mine | Slab",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "gas_world",
+      "label": "World marketed natural gas production",
+      "value": 4341520,
+      "unit": "million m3 a year",
+      "year": 2025,
+      "written": "4,341,520",
+      "quote": "World total | 4,341,520 | ",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_usa",
+      "label": "Natural gas production, United States",
+      "value": 1116097,
+      "unit": "million m3 a year",
+      "year": 2025,
+      "written": "1,116,097",
+      "quote": "United States | 1,116,097 | North America",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_russia",
+      "label": "Natural gas production, Russia",
+      "value": 624737,
+      "unit": "million m3 a year",
+      "year": 2025,
+      "written": "624,737",
+      "quote": "Russia | 624,737 | Europe/Asia",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_iran",
+      "label": "Natural gas production, Iran",
+      "value": 280387,
+      "unit": "million m3 a year",
+      "year": 2025,
+      "written": "280,387",
+      "quote": "Iran | 280,387 | Asia",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    }
+  ]
+}

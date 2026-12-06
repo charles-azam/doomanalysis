@@ -1,0 +1,1401 @@
+{
+  "id": "robots",
+  "kind": "enabler",
+  "top": "humanoids",
+  "scenario": [
+    {
+      "id": "robots",
+      "label": "One billion humanoid robots",
+      "value": 1000000000,
+      "unit": "robots"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "humanoids",
+      "name": "Humanoid robots at scale",
+      "what": "A billion general-purpose robots shaped like people: built, powered and controlled.",
+      "needs": [
+        "assembly",
+        "electricity",
+        "software"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "assembly",
+      "name": "Final assembly",
+      "what": "Plants where actuators, batteries, chips and frames become a finished robot.",
+      "needs": [
+        "factories",
+        "actuators",
+        "battery",
+        "computer",
+        "sensors",
+        "structure"
+      ],
+      "holderLabel": "humanoid robots delivered, built or in use, by the counts Wikipedia gives (no world shares)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "china_humanoids_half"
+        },
+        {
+          "place": "CHN",
+          "who": "Unitree Robotics",
+          "share": null,
+          "factId": "unitree_shipped"
+        },
+        {
+          "place": "CHN",
+          "who": "AgiBot",
+          "share": null,
+          "factId": "agibot_units"
+        },
+        {
+          "place": "USA",
+          "who": "Figure AI",
+          "share": null,
+          "factId": "figure_operating"
+        },
+        {
+          "place": "USA",
+          "who": "Tesla",
+          "share": null,
+          "factId": "tesla_line_long"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "A billion robots ÷ humanoid robots China delivered in a year (over 40,000 in the first half of 2026, × 2)",
+          "formula": "robots / (china_humanoids_half * 2)"
+        },
+        {
+          "kind": "need",
+          "label": "A billion robots ÷ industrial robots supplied worldwide in a year (2024)",
+          "formula": "robots / robots_installed"
+        },
+        {
+          "kind": "need",
+          "label": "A billion robots ÷ every industrial robot in operation (2024)",
+          "formula": "robots / robots_stock"
+        },
+        {
+          "kind": "years",
+          "label": "Years to build a billion robots at the 10 million a year Tesla plans",
+          "formula": "robots / tesla_line_long"
+        },
+        {
+          "kind": "years",
+          "label": "Years to build one robot per person at 10 million a year",
+          "formula": "world_population / tesla_line_long"
+        }
+      ],
+      "missing": [
+        "World production of humanoid robots a year (only China's deliveries are given)",
+        "Humanoid robots in service worldwide",
+        "Service life of a humanoid robot in years",
+        "Industrial robots installed a year, by country"
+      ]
+    },
+    {
+      "id": "factories",
+      "name": "Mass-manufacturing plants",
+      "what": "Lines that build a complex machine by the million. Car plants are the reference used here.",
+      "needs": [],
+      "holderLabel": "world motor-vehicle production, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "vehicles_china / vehicles_world",
+          "factId": "vehicles_china"
+        },
+        {
+          "place": "USA",
+          "share": "vehicles_usa / vehicles_world",
+          "factId": "vehicles_usa"
+        },
+        {
+          "place": "JPN",
+          "share": "vehicles_japan / vehicles_world",
+          "factId": "vehicles_japan"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "A billion robots ÷ motor vehicles built worldwide in a year (2025)",
+          "formula": "robots / vehicles_world"
+        }
+      ],
+      "missing": [
+        "Factory floor, tooling and workers needed per humanoid robot"
+      ]
+    },
+    {
+      "id": "actuators",
+      "name": "Actuators",
+      "what": "An electric motor with a gear or screw at each joint; 23 to 43 in one Unitree G1.",
+      "needs": [
+        "magnets",
+        "reducers"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Joint motors for a billion robots (23 each, Unitree G1) ÷ electric motors sold in a year (2022 estimate)",
+          "formula": "robots * g1_actuators / motors_world"
+        },
+        {
+          "kind": "need",
+          "label": "Joint motors for a billion robots (23 each) ÷ small motors made in a year by one maker, Mabuchi Motor",
+          "formula": "robots * g1_actuators / mabuchi_motors"
+        }
+      ],
+      "missing": [
+        "World production of electric motors of every size (the 800 million estimate is below one maker's 1.4 billion small motors)",
+        "Electric-motor production by country",
+        "Makers of humanoid joint actuators and their shares",
+        "Copper in one humanoid robot's motors"
+      ]
+    },
+    {
+      "id": "magnets",
+      "name": "Neodymium magnets",
+      "what": "Neodymium-iron-boron permanent magnets inside each joint motor.",
+      "needs": [
+        "rare_earths",
+        "dysprosium"
+      ],
+      "holderLabel": "world output of neodymium-iron-boron magnets, 2024 (China: at least)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.85",
+          "factId": "magnets_china"
+        },
+        {
+          "place": "JPN",
+          "share": "0.07",
+          "factId": "magnets_japan"
+        },
+        {
+          "place": "VNM",
+          "share": "0.01",
+          "factId": "magnets_vietnam"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Magnet mass in one humanoid robot",
+        "Neodymium in one humanoid robot"
+      ]
+    },
+    {
+      "id": "rare_earths",
+      "name": "Rare-earth mining and refining",
+      "what": "Digging ore and separating it into neodymium, praseodymium, dysprosium and terbium.",
+      "needs": [],
+      "holderLabel": "world refined output of the four magnet rare earths, 2024 (China mines 60%)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.91",
+          "factId": "magnet_re_refined_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World production of neodymium in tonnes a year",
+        "Rare-earth mine and refinery output by country other than China"
+      ]
+    },
+    {
+      "id": "dysprosium",
+      "name": "Dysprosium",
+      "what": "A heavy rare earth added to magnets so they keep their strength when hot.",
+      "needs": [],
+      "holderLabel": "world capacity to process heavy rare earths",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.99",
+          "factId": "hree_processing_china"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Dysprosium in one humanoid robot's motors",
+        "Heavy rare-earth processing capacity outside China, in tonnes a year"
+      ]
+    },
+    {
+      "id": "reducers",
+      "name": "Precision reducers and screws",
+      "what": "Strain wave gears and planetary roller screws that turn a fast motor into a strong, exact joint.",
+      "needs": [],
+      "holderLabel": "makers of strain wave gears named by Wikipedia (no shares)",
+      "holders": [
+        {
+          "place": "JPN",
+          "who": "Harmonic Drive Systems (formerly Hasegawa Gear Works)",
+          "share": null,
+          "factId": "swg_hasegawa"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World production of strain wave gears a year, and makers' shares",
+        "World production of planetary roller screws a year, and makers' shares",
+        "Reducers and screws in one humanoid robot",
+        "Grinding machines needed to make them"
+      ]
+    },
+    {
+      "id": "battery",
+      "name": "Battery cells",
+      "what": "Lithium-ion cells that carry the energy for a shift of work.",
+      "needs": [
+        "lithium",
+        "cobalt",
+        "nickel",
+        "graphite"
+      ],
+      "holderLabel": "world lithium-ion cell production capacity",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.8",
+          "factId": "li_ion_china_share"
+        },
+        {
+          "place": "JPN",
+          "share": null,
+          "factId": "li_ion_east_asia"
+        },
+        {
+          "place": "KOR",
+          "share": null,
+          "factId": "li_ion_east_asia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Batteries for a billion robots (795 Wh each, as in the Pepper robot) ÷ world battery demand in a year (2024)",
+          "formula": "robots * pepper_battery / (li_ion_demand * 1000000000000)"
+        }
+      ],
+      "missing": [
+        "Battery capacity of a two-legged humanoid robot in kilowatt-hours",
+        "Lithium, cobalt, nickel and graphite per kilowatt-hour of cell"
+      ]
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "what": "The light metal whose ions carry the charge in the cells.",
+      "needs": [],
+      "holderLabel": "world lithium mine production, 2022–24",
+      "holders": [
+        {
+          "place": "AUS",
+          "share": "lithium_australia / lithium_world",
+          "factId": "lithium_australia"
+        },
+        {
+          "place": "CHL",
+          "share": "lithium_chile / lithium_world",
+          "factId": "lithium_chile"
+        },
+        {
+          "place": "CHN",
+          "share": "lithium_china / lithium_world",
+          "factId": "lithium_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Lithium reserves ÷ a year of mine production (2022–24)",
+          "formula": "lithium_reserves / lithium_world"
+        }
+      ],
+      "missing": [
+        "Lithium per kilowatt-hour of cell"
+      ]
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "what": "A cathode metal in some lithium-ion cells, mostly a by-product of copper and nickel mining.",
+      "needs": [],
+      "holderLabel": "world cobalt production, 2024 (DR Congo: more than)",
+      "holders": [
+        {
+          "place": "COD",
+          "share": "0.8",
+          "factId": "cobalt_world"
+        },
+        {
+          "place": "IDN",
+          "share": "cobalt_indonesia / cobalt_world",
+          "factId": "cobalt_indonesia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Cobalt reserves ÷ a year of production (2024)",
+          "formula": "cobalt_reserves / cobalt_world"
+        }
+      ],
+      "missing": [
+        "Cobalt per kilowatt-hour of cell"
+      ]
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "what": "A cathode metal in energy-dense lithium-ion cells.",
+      "needs": [],
+      "holderLabel": "world nickel mine production, 2024",
+      "holders": [
+        {
+          "place": "IDN",
+          "share": "nickel_indonesia / nickel_world",
+          "factId": "nickel_indonesia"
+        },
+        {
+          "place": "PHL",
+          "share": "nickel_philippines / nickel_world",
+          "factId": "nickel_philippines"
+        },
+        {
+          "place": "RUS",
+          "share": "nickel_russia / nickel_world",
+          "factId": "nickel_russia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Nickel reserves ÷ a year of mine production (2024)",
+          "formula": "nickel_reserves / nickel_world"
+        }
+      ],
+      "missing": [
+        "Nickel per kilowatt-hour of cell"
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "what": "The anode material of lithium-ion cells, mined or made from petroleum coke.",
+      "needs": [],
+      "holderLabel": "world production of anode active material (more than)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.9",
+          "factId": "li_ion_china_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Graphite mine production by country after 2016",
+        "Graphite per kilowatt-hour of cell"
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "On-board computer and chips",
+      "what": "Processors inside the robot that run vision and control.",
+      "needs": [],
+      "holderLabel": "world semiconductor foundry market",
+      "holders": [
+        {
+          "place": "TWN",
+          "who": "TSMC",
+          "share": "0.7",
+          "factId": "tsmc_share"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "One computer for each of a billion robots ÷ smartphones shipped in a year (first quarter of 2024 × 4)",
+          "formula": "robots / (smartphones_quarter * 4)"
+        }
+      ],
+      "missing": [
+        "Electric power drawn by a humanoid robot's computer",
+        "Chips of this class made a year"
+      ]
+    },
+    {
+      "id": "sensors",
+      "name": "Sensors",
+      "what": "Cameras, lidar, and force and touch sensors that let the robot see and feel.",
+      "needs": [],
+      "holderLabel": "world revenue from CMOS image sensors, 2025",
+      "holders": [
+        {
+          "place": "JPN",
+          "who": "Sony",
+          "share": "0.5",
+          "factId": "sony_sensor_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World production of image sensors a year (a Figure 02 carries six cameras)",
+        "Makers of lidar, force and touch sensors and their shares"
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "Frame and shell",
+      "what": "The aluminium, steel and plastic parts that make up the body.",
+      "needs": [],
+      "holderLabel": "world primary aluminium production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "aluminium_china / aluminium_world",
+          "factId": "aluminium_china"
+        },
+        {
+          "place": "IND",
+          "share": "aluminium_india / aluminium_world",
+          "factId": "aluminium_india"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Whole mass of a billion robots (57 kg each, Optimus) ÷ a year of world primary aluminium",
+          "formula": "robots * robot_mass / (aluminium_world * 1000000)"
+        }
+      ],
+      "missing": [
+        "Shares of aluminium, steel and plastics in a humanoid robot's mass"
+      ]
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "what": "Power to charge the robots, every day.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "A billion robots each using 75 W, a labourer's output, all year ÷ world electricity consumption (2022)",
+          "formula": "robots * labourer_power * 8760 / (world_electricity * 1000000000000)"
+        }
+      ],
+      "missing": [
+        "Average electric power drawn by a humanoid robot"
+      ]
+    },
+    {
+      "id": "software",
+      "name": "Control software",
+      "what": "Models that turn camera images and spoken orders into joint movements.",
+      "needs": [],
+      "holderLabel": "makers of robot control models named by Wikipedia (no shares)",
+      "holders": [
+        {
+          "place": "GBR",
+          "who": "Google DeepMind",
+          "share": null,
+          "factId": "vla_first"
+        },
+        {
+          "place": "USA",
+          "who": "Nvidia",
+          "share": null,
+          "factId": "groot_release"
+        },
+        {
+          "place": "USA",
+          "who": "Figure AI",
+          "share": null,
+          "factId": "figure_vs_human"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of manual jobs a humanoid robot does without a person steering it",
+        "Hours of robot training data collected so far"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "china_humanoids_half",
+      "label": "Humanoid robots China delivered in the first half of 2026 (more than)",
+      "value": 40000,
+      "unit": "robots in half a year",
+      "year": 2026,
+      "written": "40,000",
+      "quote": "In the first half of 2026, China delivered over 40,000 humanoid robots.",
+      "source": {
+        "article": "Robotics",
+        "revision": 1389412634,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "unitree_shipped",
+      "label": "Humanoid robots Unitree shipped in 2025 (more than)",
+      "value": 5500,
+      "unit": "robots a year",
+      "year": 2025,
+      "written": "5,500",
+      "quote": "Figure AI's Figure 02 supported production of over 30,000 vehicles at BMW's Spartanburg plant, while Unitree Robotics shipped more than 5,500 units globally.",
+      "source": {
+        "article": "Humanoid robot",
+        "revision": 1389063195,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "agibot_units",
+      "label": "Robots AgiBot had built by 15 December 2024, the month it began mass production",
+      "value": 962,
+      "unit": "robots",
+      "year": 2024,
+      "written": "962",
+      "quote": "As of December 15, 2024, AgiBot had manufactured 962 units.",
+      "source": {
+        "article": "AgiBot",
+        "revision": 1386319436,
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "id": "figure_operating",
+      "label": "Robots Figure AI had operating at the end of June 2026 (about)",
+      "value": 740,
+      "unit": "robots",
+      "year": 2026,
+      "written": "740",
+      "quote": "By the end of June 2026, the company had about 740 robots operating, as opposed to only 600 humans.",
+      "source": {
+        "article": "Figure AI",
+        "revision": 1380142782,
+        "date": "2026-10-14"
+      }
+    },
+    {
+      "id": "tesla_line_long",
+      "label": "Yearly output Tesla's planned Texas line is designed for",
+      "value": 10000000,
+      "unit": "robots a year",
+      "year": 2027,
+      "written": "10 million robots",
+      "quote": "Tesla said \"First-generation production lines for Optimus are being installed\" in Fremont \"in anticipation of volume production\", designed for 1 million robots a year, and a second-generation production line in Gigafactory Texas is being designed to deliver a long-term annual production of 10 million robots starting in 2027.",
+      "source": {
+        "article": "Optimus (robot)",
+        "revision": 1385935089,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "robots_installed",
+      "label": "Industrial robots supplied worldwide in a year",
+      "value": 542076,
+      "unit": "robots a year",
+      "year": 2024,
+      "written": "542,076",
+      "quote": "2024 | 542,076",
+      "header": "Year | Supply",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "robots_stock",
+      "label": "Industrial robots in operation worldwide",
+      "value": 4663698,
+      "unit": "robots",
+      "year": 2024,
+      "written": "4,663,698",
+      "quote": "In the year 2024, an estimated 4,663,698 industrial robots were in operation worldwide according to the International Federation of Robotics (IFR).",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "world_population",
+      "label": "World population",
+      "value": 8300000000,
+      "unit": "people",
+      "year": 2026,
+      "written": "8.3 billion",
+      "quote": "As of 2026, the world population is approximately 8.3 billion.",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "vehicles_world",
+      "label": "Motor vehicles built worldwide",
+      "value": 96383650,
+      "unit": "vehicles a year",
+      "year": 2025,
+      "written": "96,383,650",
+      "quote": "World | 96,383,650 | 92,504,338 | 93,546,599 | 85,016,728 | 80,145,988 | 77,621,582 | 97,302,534 | 2017",
+      "header": "Country | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | Peak",
+      "source": {
+        "article": "List of countries by motor vehicle production",
+        "revision": 1389033303,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "vehicles_china",
+      "label": "Motor vehicles built in China",
+      "value": 34530738,
+      "unit": "vehicles a year",
+      "year": 2025,
+      "written": "34,530,738",
+      "quote": "China | 34,530,738 | 31,281,592 | 30,160,966 | 27,020,615 | 26,082,220 | 25,225,242 | 34,778,000 | 2025",
+      "header": "Country | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | Peak",
+      "source": {
+        "article": "List of countries by motor vehicle production",
+        "revision": 1389033303,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "vehicles_usa",
+      "label": "Motor vehicles built in the United States",
+      "value": 10243844,
+      "unit": "vehicles a year",
+      "year": 2025,
+      "written": "10,243,844",
+      "quote": "United States | 10,243,844 | 10,562,188 | 10,611,555 | 10,060,339 | 9,167,214 | 8,822,399 | 13,024,978 | 1999",
+      "header": "Country | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | Peak",
+      "source": {
+        "article": "List of countries by motor vehicle production",
+        "revision": 1389033303,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "vehicles_japan",
+      "label": "Motor vehicles built in Japan",
+      "value": 8410232,
+      "unit": "vehicles a year",
+      "year": 2025,
+      "written": "8,410,232",
+      "quote": "Japan | 8,410,232 | 8,234,681 | 8,997,440 | 7,835,519 | 7,846,955 | 8,067,557 | 13,486,796 | 1990",
+      "header": "Country | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | Peak",
+      "source": {
+        "article": "List of countries by motor vehicle production",
+        "revision": 1389033303,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "g1_actuators",
+      "label": "Joint actuators in one Unitree G1 humanoid (lowest count)",
+      "value": 23,
+      "unit": "actuators per robot",
+      "year": 2024,
+      "written": "23",
+      "quote": "The G1 utilizes a configuration of 23 to 43 permanent magnet synchronous motor (PMSM) rotary joint actuators capable of peak knee torque ratings between 90 N.m and 120 N.m depending on the variant.",
+      "source": {
+        "article": "Unitree Robotics",
+        "revision": 1389176828,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "motors_world",
+      "label": "Electric motors sold in a year, as estimated (growing 10% a year)",
+      "value": 800000000,
+      "unit": "motors a year",
+      "year": 2022,
+      "written": "800 million",
+      "quote": "In 2022, electric motor sales were estimated to be 800 million units, increasing by 10% annually.",
+      "source": {
+        "article": "Electric motor",
+        "revision": 1389722918,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "mabuchi_motors",
+      "label": "Small electric motors made in a year by Mabuchi Motor, the largest maker by volume",
+      "value": 1400000000,
+      "unit": "motors a year",
+      "year": null,
+      "written": "1.4 billion",
+      "quote": "It is the world's largest manufacturer by volume of small electric motors, producing over 1.4 billion motors annually.",
+      "source": {
+        "article": "Mabuchi Motor",
+        "revision": 1388061702,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "pepper_made",
+      "label": "Pepper semi-humanoid robots built from 2014 until production paused in June 2021",
+      "value": 27000,
+      "unit": "robots",
+      "year": 2021,
+      "written": "27,000",
+      "quote": "At the time, an estimated 27,000 units had been manufactured.",
+      "source": {
+        "article": "Pepper (robot)",
+        "revision": 1388272449,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "china_robot_stock",
+      "label": "Industrial robots in operation in China (growing by more than 20% a year)",
+      "value": 1500000,
+      "unit": "robots",
+      "year": 2022,
+      "written": "1.5 million",
+      "quote": "As of 2022, China had the greatest number of industrial robots in operation with 1.5 million units and was increasing that figure by more than 20% annually.",
+      "source": {
+        "article": "Robotics",
+        "revision": 1389412634,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "robots_china_share",
+      "label": "China's share of world industrial-robot production",
+      "value": 0.43,
+      "unit": "share",
+      "year": 2024,
+      "written": "43%",
+      "quote": "As of 2024, China accounted for 43% of the production of industrial robots in the world.",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "figure_delivered",
+      "label": "Figure 03 robots delivered by April 2026 (more than); output then one robot an hour",
+      "value": 350,
+      "unit": "robots",
+      "year": 2026,
+      "written": "350",
+      "quote": "By April 2026, the company had delivered over 350 Figure 03 models and increased its production output to one robot every hour.",
+      "source": {
+        "article": "Figure AI",
+        "revision": 1380142782,
+        "date": "2026-10-14"
+      }
+    },
+    {
+      "id": "g1_price",
+      "label": "Price of a Unitree G1 humanoid robot at its release (about)",
+      "value": 16000,
+      "unit": "US dollars",
+      "year": 2024,
+      "written": "US$16,000",
+      "quote": "In August 2024, Unitree released the G1, an upgraded version of the H1, for mass production at a price point of about US$16,000.",
+      "source": {
+        "article": "Unitree Robotics",
+        "revision": 1389176828,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "unitree_research_share",
+      "label": "Share of Unitree's humanoid revenue from research and education buyers",
+      "value": 0.736,
+      "unit": "share",
+      "year": 2025,
+      "written": "73.6%",
+      "quote": "According to Unitree's responses to the Shanghai Stock Exchange listing inquiry, about 73.6% of its humanoid-related revenue in the first three quarters of 2025 came from research and education customers, with 9.0% from industrial applications.",
+      "source": {
+        "article": "Unitree Robotics",
+        "revision": 1389176828,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "magnets_china",
+      "label": "China's share of world neodymium-magnet output (at least)",
+      "value": 0.85,
+      "unit": "share",
+      "year": 2024,
+      "written": "85%",
+      "quote": "Production of neodymium–iron–boron (NdFeB) permanent magnets is highly concentrated in East Asia: in 2024, analysts estimated global output at roughly 220,000–240,000 tonnes, with at least 85% manufactured in China; most of the remainder is made in Japan and Vietnam.",
+      "source": {
+        "article": "Neodymium magnet",
+        "revision": 1389727372,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "magnets_japan",
+      "label": "Japan's share of the world neodymium-magnet market",
+      "value": 0.07,
+      "unit": "share",
+      "year": null,
+      "written": "7%",
+      "quote": "Japan is the second-largest producer with about 7% of the global market.",
+      "source": {
+        "article": "Neodymium magnet",
+        "revision": 1389727372,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "magnets_vietnam",
+      "label": "Vietnam's share of world neodymium-magnet output (around)",
+      "value": 0.01,
+      "unit": "share",
+      "year": 2023,
+      "written": "1%",
+      "quote": "Vietnam's output is still small (around 1% in 2023) but is expanding as new factories come online.",
+      "source": {
+        "article": "Neodymium magnet",
+        "revision": 1389727372,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "magnet_exports_2025",
+      "label": "Fall in China's rare-earth magnet exports after licences began, May 2025",
+      "value": 0.74,
+      "unit": "share",
+      "year": 2025,
+      "written": "74%",
+      "quote": "Since April 2025, exporters must obtain a special license to ship certain rare-earth elements like dysprosium and terbium, as well as magnets, with export volumes dropping by around 74% in May compared to the previous year.",
+      "source": {
+        "article": "Neodymium magnet",
+        "revision": 1389727372,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "magnet_re_refined_china",
+      "label": "China's share of world refined output of the four magnet rare earths",
+      "value": 0.91,
+      "unit": "share",
+      "year": 2024,
+      "written": "91%",
+      "quote": "According to the International Energy Agency, China accounted for 60% of global mined output and 91% of refined output of neodymium, praseodymium, dysprosium and terbium combined in 2024.",
+      "source": {
+        "article": "Neodymium",
+        "revision": 1389406859,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "hree_processing_china",
+      "label": "China's share of world capacity to process heavy rare earths",
+      "value": 0.99,
+      "unit": "share",
+      "year": null,
+      "written": "99%",
+      "quote": "A Reuters analysis indicates that China will continue to lead global processing of HREEs in 2030, since it controls approximately 99% of the world's capacity.",
+      "source": {
+        "article": "Rare-earth industry in China",
+        "revision": 1387943002,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "dysprosium_world",
+      "label": "World dysprosium production (China 40%, Myanmar 31%, Australia 20%)",
+      "value": 3100,
+      "unit": "t a year",
+      "year": 2021,
+      "written": "3100",
+      "quote": "About 3100 tonnes of dysprosium were produced worldwide in 2021, with 40% of that total produced in China, 31% in Myanmar, and 20% in Australia.",
+      "source": {
+        "article": "Dysprosium",
+        "revision": 1387161673,
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "id": "swg_hasegawa",
+      "label": "First use of strain wave gearing, later licensed to Hasegawa Gear Works of Japan",
+      "value": 1960,
+      "unit": "year",
+      "year": 1960,
+      "written": "1960",
+      "quote": "It was first used successfully in 1960 by USM Co. and later by Japanese firm Hasegawa Gear Works under license.",
+      "source": {
+        "article": "Strain wave gearing",
+        "revision": 1387277168,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "atlas_roller_screws",
+      "label": "Year Atlas went electric, with planetary roller screws and neodymium magnets",
+      "value": 2024,
+      "unit": "year",
+      "year": 2024,
+      "written": "2024",
+      "quote": "The transition to the electric platform in 2024 was enabled by the adoption of custom high-power actuators utilizing technologies such as planetary roller screws and high-density neodymium magnets.",
+      "source": {
+        "article": "Atlas (robot)",
+        "revision": 1385002309,
+        "date": "2026-11-11"
+      }
+    },
+    {
+      "id": "li_ion_china_share",
+      "label": "China's share of world lithium-ion cell production capacity",
+      "value": 0.8,
+      "unit": "share",
+      "year": null,
+      "written": "80%",
+      "quote": "China accounts for approximately 80% of global lithium-ion battery cell production capacity, as well as an estimated 85% of cathode active material production and more than 90% of anode active material production.",
+      "source": {
+        "article": "Lithium-ion battery",
+        "revision": 1389652184,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "li_ion_east_asia",
+      "label": "Share of world lithium-battery production in China, Japan and South Korea together",
+      "value": 0.95,
+      "unit": "share",
+      "year": null,
+      "written": "95%",
+      "quote": "Combined with Japan and Korea, the countries account for 95% of lithium battery production in the world.",
+      "source": {
+        "article": "Lithium batteries in China",
+        "revision": 1389472696,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "li_ion_demand",
+      "label": "World demand for lithium-ion batteries",
+      "value": 1,
+      "unit": "TWh a year",
+      "year": 2024,
+      "written": "1 terawatt-hour",
+      "quote": "In late 2024, global demand passed 1 terawatt-hour per year, while production capacity was more than twice that.",
+      "source": {
+        "article": "Lithium-ion battery",
+        "revision": 1389652184,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "pepper_battery",
+      "label": "Battery energy of one Pepper, a semi-humanoid robot",
+      "value": 795,
+      "unit": "Wh",
+      "year": null,
+      "written": "795Wh",
+      "quote": "Battery | Lithium-ion batteryCapacity: 30.0Ah/795WhOperation time: approx. 12hrs (when used at shop)",
+      "header": "Pepper",
+      "source": {
+        "article": "Pepper (robot)",
+        "revision": 1388272449,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "china_refining_shares",
+      "label": "China's share of world cobalt refining (lithium 59%, nickel 68%)",
+      "value": 0.73,
+      "unit": "share",
+      "year": null,
+      "written": "73%",
+      "quote": "It refines 68% of nickel globally, 40% of copper, 59% of lithium, and 73% of cobalt.",
+      "source": {
+        "article": "Rare earths trade dispute",
+        "revision": 1381905822,
+        "date": "2026-10-25"
+      }
+    },
+    {
+      "id": "lithium_world",
+      "label": "World lithium mine production",
+      "value": 240000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "240,000",
+      "quote": "World | 240,000 | 30,000,000 | 115,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_australia",
+      "label": "Lithium mined in Australia",
+      "value": 88000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "88,000",
+      "quote": "Australia | 88,000 | 7,000,000 | 8,900,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_chile",
+      "label": "Lithium mined in Chile",
+      "value": 49000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "49,000",
+      "quote": "Chile | 49,000 | 9,300,000 | 11,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_china",
+      "label": "Lithium mined in China",
+      "value": 41000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "41,000",
+      "quote": "China | 41,000 | 3,000,000 | 6,800,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "lithium_reserves",
+      "label": "World lithium reserves",
+      "value": 30000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "30,000,000",
+      "quote": "World | 240,000 | 30,000,000 | 115,000,000",
+      "header": "Country | Production | Reserves | Resources",
+      "source": {
+        "article": "List of countries by lithium production",
+        "revision": 1353845846,
+        "date": "2026-05-12"
+      }
+    },
+    {
+      "id": "cobalt_world",
+      "label": "World cobalt production (more than)",
+      "value": 300000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "300,000",
+      "quote": "In 2024, production exceeded 300,000 tons, of which DRC accounted for more than 80%.",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_indonesia",
+      "label": "Cobalt produced in Indonesia",
+      "value": 20500,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "20,500",
+      "quote": "Cobalt production increased from 1,300 tons to 20,500 tons between 2015 and 2024 due to the Indonesian government's strategic initiative to develop a robust domestic supply chain for electric vehicles.",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "cobalt_reserves",
+      "label": "World cobalt reserves",
+      "value": 11000000,
+      "unit": "t",
+      "year": null,
+      "written": "11,000,000",
+      "quote": "The United States Geological Survey estimates world reserves of cobalt at 11,000,000 metric tons.",
+      "source": {
+        "article": "Cobalt",
+        "revision": 1387522454,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "nickel_world",
+      "label": "World nickel mine production",
+      "value": 3700000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "3,700,000",
+      "quote": "World | 3,700,000 | 3,200,000 | 130,000,000 | 2024",
+      "header": "Country | Production | Reserves | Year",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_indonesia",
+      "label": "Nickel mined in Indonesia",
+      "value": 2200000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "2,200,000",
+      "quote": "Indonesia | 2,200,000 | 1,225,090 | 55,000,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_philippines",
+      "label": "Nickel mined in the Philippines",
+      "value": 330000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "330,000",
+      "quote": "Philippines | 330,000 | – | 4,800,000 | 2024",
+      "header": "Country | Production | Reserves | Year",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_russia",
+      "label": "Nickel mined in Russia",
+      "value": 210000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "210,000",
+      "quote": "Russia | 210,000 | 143,000 | 8,300,000 | 2022/24",
+      "header": "Country | Production | Reserves | Year",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "nickel_reserves",
+      "label": "World nickel reserves",
+      "value": 130000000,
+      "unit": "t",
+      "year": 2024,
+      "written": "130,000,000",
+      "quote": "World | 3,700,000 | 3,200,000 | 130,000,000 | 2024",
+      "header": "Country | Production | Reserves | Year",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "tsmc_share",
+      "label": "TSMC's share of the world semiconductor foundry market",
+      "value": 0.7,
+      "unit": "share",
+      "year": null,
+      "written": "70%",
+      "quote": "It holds a commanding majority in the semiconductor foundry market, accounting for approximately 70% of the global market share.",
+      "source": {
+        "article": "TSMC",
+        "revision": 1389782270,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "smartphones_quarter",
+      "label": "Smartphones shipped worldwide in the first quarter of 2024",
+      "value": 289400000,
+      "unit": "phones a quarter",
+      "year": 2024,
+      "written": "289.4 million",
+      "quote": "In the first quarter of 2024, global smartphone shipments rose by 7.8% to 289.4 million units.",
+      "source": {
+        "article": "Smartphone",
+        "revision": 1389282468,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "sony_sensor_share",
+      "label": "Sony's share of world revenue from CMOS image sensors",
+      "value": 0.5,
+      "unit": "share",
+      "year": 2025,
+      "written": "50 percent",
+      "quote": "As of 2025, Sony is the world's largest manufacturer of CMOS image sensors, with around 50 percent of global revenue, as its chips are widely used in digital cameras, tablet computers, smartphones, drones and more recently, self-driving systems in automobiles.",
+      "source": {
+        "article": "Sony",
+        "revision": 1389811841,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "robot_mass",
+      "label": "Planned mass of Tesla's Optimus",
+      "value": 57,
+      "unit": "kg",
+      "year": null,
+      "written": "57 kg",
+      "quote": "Optimus is planned to measure 5 ft 8 in (173 cm) tall and weigh 125 lb (57 kg).",
+      "source": {
+        "article": "Optimus (robot)",
+        "revision": 1385935089,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "aluminium_world",
+      "label": "World primary aluminium production",
+      "value": 72000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "72,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_china",
+      "label": "Primary aluminium made in China",
+      "value": 43000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "43,000",
+      "quote": "China | 43,000 | 84,000 | 93,000 | 680,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "aluminium_india",
+      "label": "Primary aluminium made in India",
+      "value": 4200,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "4,200",
+      "quote": "India | 4,200 | 7,600 | 25,000 | 650,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "world_electricity",
+      "label": "World electricity consumption",
+      "value": 24398,
+      "unit": "TWh a year",
+      "year": 2022,
+      "written": "24,398",
+      "quote": "The global electricity consumption in 2022 was 24,398 terawatt-hours (TWh), almost exactly three times the amount of consumption in 1981 (8,132 TWh).",
+      "source": {
+        "article": "Electric energy consumption",
+        "revision": 1386401310,
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "id": "labourer_power",
+      "label": "Mechanical power a manual labourer sustains over an 8-hour shift",
+      "value": 75,
+      "unit": "W",
+      "year": null,
+      "written": "75 watts",
+      "quote": "Over an 8-hour work shift, an average, healthy, well-fed and motivated manual laborer may sustain a mechanical power output of around 75 watts.",
+      "source": {
+        "article": "Human power",
+        "revision": 1388014813,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "vla_first",
+      "label": "Year Google DeepMind's RT-2 opened vision-language-action models",
+      "value": 2023,
+      "unit": "year",
+      "year": 2023,
+      "written": "2023",
+      "quote": "The concept was pioneered in July 2023 by Google DeepMind with RT-2, a VLM adapted for end-to-end manipulation tasks, capable of unifying perception, reasoning and control.",
+      "source": {
+        "article": "Vision–language–action model",
+        "revision": 1380965842,
+        "date": "2026-10-19"
+      }
+    },
+    {
+      "id": "groot_release",
+      "label": "Year Nvidia released GR00T N1, a control model for humanoid robots",
+      "value": 2025,
+      "unit": "year",
+      "year": 2025,
+      "written": "2025",
+      "quote": "GR00T N1, released by NVIDIA in March 2025, is a VLA for humanoid robots that adopts the same dual-system architecture employed by Helix.",
+      "source": {
+        "article": "Vision–language–action model",
+        "revision": 1380965842,
+        "date": "2026-10-19"
+      }
+    },
+    {
+      "id": "figure_vs_human",
+      "label": "A Figure 03's output against a person's over 10 hours of handling packages",
+      "value": 0.985,
+      "unit": "share",
+      "year": 2026,
+      "written": "98.5%",
+      "quote": "Additionally, a group of Figure 03 robots was livestreamed processing packages for almost a full week, inspiring a 10-hour competition between their product and a person; the robot performed 98.5% as well as the human.",
+      "source": {
+        "article": "Figure AI",
+        "revision": 1380142782,
+        "date": "2026-10-14"
+      }
+    }
+  ]
+}

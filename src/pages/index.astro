@@ -14,7 +14,7 @@ import { causeText, eventText, linkList, questionId, questions } from '../data/q
 import { weakestFirst } from '../model/chain.ts'
 import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
 import type { DangerLevel, RootCause } from '../model/types.ts'
-import { formatMeasure, formatPercent } from '../model/world.ts'
+import { rankFigure } from '../model/world.ts'
 
 const { model, summary } = modelFile
 const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
@@ -37,9 +37,7 @@ const series =
 const shortSeries = series.map((entry) => ({ ...entry, label: entry.label.replace('Superintelligence exists', 'SI exists').replace(' or worse', '+') }))
 const domainCards = chains.map((chain) => {
   const first = weakestFirst({ chain: chain })[0]
-  const top = first?.figures.holders[0]
-  const measure = first?.figures.measures[0]
-  const figure = top !== undefined && top.share !== null ? `${top.holder.who ?? placeOf({ iso3: top.holder.place })?.name ?? top.holder.place} ${formatPercent({ share: top.share })}` : measure !== undefined ? formatMeasure({ kind: measure.measure.kind, value: measure.value }) : ''
+  const figure = first === undefined ? '' : rankFigure({ kind: chain.kind, figures: first.figures, nameOf: (holder) => holder.who ?? placeOf({ iso3: holder.place })?.name ?? holder.place })
   return { id: chain.id, meta: chainMeta[chain.id], kind: chain.kind, first: first?.node.name ?? '', figure: figure, facts: chain.facts.length }
 })
 ---

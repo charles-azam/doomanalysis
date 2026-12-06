@@ -1,0 +1,1229 @@
+{
+  "id": "compute",
+  "kind": "enabler",
+  "top": "ai_compute",
+  "scenario": [],
+  "nodes": [
+    {
+      "id": "ai_compute",
+      "name": "AI compute",
+      "what": "The chips and data centres that train and run frontier AI models.",
+      "needs": [
+        "accelerators",
+        "data_centres",
+        "capital"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Doubling time of AI training compute since the early 2010s, in years",
+          "formula": "train_doubling_months / 12"
+        },
+        {
+          "kind": "growth",
+          "label": "Demand for AI-ready data-centre capacity, projected yearly growth to 2030",
+          "formula": "ai_capacity_growth / 100"
+        }
+      ],
+      "missing": [
+        "Installed AI compute in the world and its yearly growth, in one physical unit",
+        "Split of AI compute between training models and running them"
+      ]
+    },
+    {
+      "id": "accelerators",
+      "name": "AI accelerators",
+      "what": "Chips that do the arithmetic of neural networks: GPUs and custom chips.",
+      "needs": [
+        "fabrication",
+        "hbm",
+        "packaging"
+      ],
+      "holderLabel": "market for GPUs used to train and run AI models, 2025",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "Nvidia",
+          "share": "nvidia_ai_gpu_share / 100",
+          "factId": "nvidia_ai_gpu_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "AI accelerators shipped a year, in units",
+        "Shares of AMD, Google, Amazon and Huawei accelerators",
+        "Lead time from order to delivery today"
+      ]
+    },
+    {
+      "id": "fabrication",
+      "name": "Leading-edge chip fabrication",
+      "what": "Plants that make the most advanced logic chips.",
+      "needs": [
+        "euv",
+        "wafers",
+        "process_chemicals",
+        "neon"
+      ],
+      "holderLabel": "advanced AI chips made, 2026 (Taiwan); the most advanced generation of chips, early 2020s (TSMC)",
+      "holders": [
+        {
+          "place": "TWN",
+          "share": "taiwan_ai_chips_share / 100",
+          "factId": "taiwan_ai_chips_share"
+        },
+        {
+          "place": "TWN",
+          "who": "TSMC",
+          "share": "tsmc_most_advanced_share / 100",
+          "factId": "tsmc_most_advanced_share"
+        },
+        {
+          "place": "KOR",
+          "who": "Samsung",
+          "share": null,
+          "factId": "samsung_5nm_year"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Construction start to production, TSMC plant in Kumamoto, Japan (22/28 nm, older than leading-edge), in years",
+          "formula": "fab_build_years"
+        },
+        {
+          "kind": "years",
+          "label": "Time for a burnt chip plant to return to normal production, the maker's estimate (Renesas, 2021), in years",
+          "formula": "renesas_recovery_days / 365"
+        },
+        {
+          "kind": "years",
+          "label": "Taiwan's safety stock of imported liquefied natural gas, a fuel of its power plants (2017), in years",
+          "formula": "taiwan_lng_stock_days / 365"
+        }
+      ],
+      "missing": [
+        "Shares of South Korea and the United States in chips at 5 nm and below",
+        "Leading-edge wafer capacity a month, by country",
+        "Time to rebuild a leading-edge plant after its loss",
+        "Makers' shares of the other chip-making machines (deposition, etching, inspection) after 2017",
+        "Taiwan's stock of liquefied natural gas after 2017, in days, and the electricity its chip plants use"
+      ]
+    },
+    {
+      "id": "euv",
+      "name": "EUV lithography machines",
+      "what": "Machines that print the finest chip layers with extreme ultraviolet light.",
+      "needs": [],
+      "holderLabel": "commercial makers of EUV lithography machines, 2026 (Zeiss supplies the optics)",
+      "holders": [
+        {
+          "place": "NLD",
+          "who": "ASML",
+          "share": "1 / euv_makers",
+          "factId": "euv_makers"
+        },
+        {
+          "place": "DEU",
+          "who": "Zeiss",
+          "share": null,
+          "factId": "zeiss_sole"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Development time before production EUV machines shipped",
+          "formula": "euv_dev_years"
+        }
+      ],
+      "missing": [
+        "EUV machines ASML ships a year, and the number shipped in total after 2022",
+        "Installed EUV machines by country",
+        "Parts of an EUV machine that have a single supplier"
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Memory chips (DRAM)",
+      "what": "The working memory of every server and accelerator.",
+      "needs": [
+        "wafers",
+        "process_chemicals",
+        "neon"
+      ],
+      "holderLabel": "DRAM revenue by maker's home country, first quarter of 2026",
+      "holders": [
+        {
+          "place": "KOR",
+          "share": "(dram_samsung + dram_skhynix) / 100",
+          "factId": "dram_samsung"
+        },
+        {
+          "place": "USA",
+          "share": "dram_micron / 100",
+          "factId": "dram_micron"
+        },
+        {
+          "place": "CHN",
+          "share": "dram_cxmt / 100",
+          "factId": "dram_cxmt"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Share of world memory production bought for AI data centres, fiscal 2026",
+          "formula": "memory_ai_share / 100"
+        }
+      ],
+      "missing": [
+        "DRAM wafer starts a month, by country of the plant"
+      ]
+    },
+    {
+      "id": "hbm",
+      "name": "High-bandwidth memory",
+      "what": "Stacks of DRAM chips mounted next to the accelerator.",
+      "needs": [
+        "memory",
+        "packaging"
+      ],
+      "holderLabel": "high-bandwidth memory revenue, first quarter of 2026",
+      "holders": [
+        {
+          "place": "KOR",
+          "who": "SK Hynix",
+          "share": "hbm_skhynix / 100",
+          "factId": "hbm_skhynix"
+        },
+        {
+          "place": "KOR",
+          "who": "Samsung",
+          "share": "hbm_samsung / 100",
+          "factId": "hbm_samsung"
+        },
+        {
+          "place": "USA",
+          "who": "Micron",
+          "share": "hbm_micron / 100",
+          "factId": "hbm_micron"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "High-bandwidth memory made a year, in bits or wafers, against demand"
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Advanced packaging",
+      "what": "Joining logic and memory chips on one interposer and substrate.",
+      "needs": [],
+      "holderLabel": "insulating build-up film in the packages of high-performance processors (Ajinomoto); outsourced chip assembly and test, undated Gartner figure (ASE); glass cloth for chip substrates (Nitto Boseki)",
+      "holders": [
+        {
+          "place": "JPN",
+          "who": "Ajinomoto",
+          "share": "abf_share / 100",
+          "factId": "abf_share"
+        },
+        {
+          "place": "TWN",
+          "who": "ASE",
+          "share": "ase_osat_share / 100",
+          "factId": "ase_osat_share"
+        },
+        {
+          "place": "JPN",
+          "who": "Nitto Boseki",
+          "share": null,
+          "factId": "glass_cloth_monopoly"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "TSMC's share of chip-on-wafer-on-substrate (CoWoS) packaging, and its capacity in wafers a month",
+        "Nitto Boseki's share of glass cloth for chip substrates"
+      ]
+    },
+    {
+      "id": "wafers",
+      "name": "Silicon wafers",
+      "what": "Discs of single-crystal silicon on which chips are built.",
+      "needs": [
+        "polysilicon",
+        "quartz"
+      ],
+      "holderLabel": "world silicon wafer production, 2013",
+      "holders": [
+        {
+          "place": "JPN",
+          "who": "Shin-Etsu",
+          "share": null,
+          "factId": "sumco_share"
+        },
+        {
+          "place": "JPN",
+          "who": "SUMCO",
+          "share": "sumco_share / 100",
+          "factId": "sumco_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Shin-Etsu's share, and the five largest makers' shares after 2013",
+        "300 mm wafers made a year against demand"
+      ]
+    },
+    {
+      "id": "polysilicon",
+      "name": "Polysilicon",
+      "what": "Purified silicon, the feedstock of wafers and solar cells.",
+      "needs": [],
+      "holderLabel": "world polysilicon production capacity, solar and electronic grades together",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "polysilicon_china_share / 100",
+          "factId": "polysilicon_china_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Electronic-grade polysilicon by country; solar grade is most of the total"
+      ]
+    },
+    {
+      "id": "quartz",
+      "name": "High-purity quartz",
+      "what": "Quartz for the crucibles in which silicon crystals are pulled.",
+      "needs": [],
+      "holderLabel": "world supply of high-purity quartz, low end of the quoted 70–90%",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "hpq_low / 100",
+          "factId": "hpq_low"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Time for a stop at Spruce Pine to halt chip production, one author's estimate, in years",
+          "formula": "hpq_halt_months / 12"
+        }
+      ],
+      "missing": [
+        "Tonnes of high-purity quartz mined a year, at Spruce Pine and in the world",
+        "Stock of crucibles held by wafer makers, in months of use"
+      ]
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "what": "Gas for the lasers of deep-ultraviolet lithography.",
+      "needs": [],
+      "holderLabel": "world neon supply; Ukraine made about 70% before the 2022 invasion, and Wikipedia gives no later share",
+      "holders": [
+        {
+          "place": "UKR",
+          "share": null,
+          "factId": "neon_ukraine_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Neon supply by country after 2022",
+        "Share of neon recycled inside chip plants"
+      ]
+    },
+    {
+      "id": "process_chemicals",
+      "name": "Photoresist and hydrogen fluoride",
+      "what": "The light-sensitive coating and the etching acid used at each patterning step.",
+      "needs": [],
+      "holderLabel": "world photoresist production, as stated in the article on the 2019 Japan–South Korea trade dispute",
+      "holders": [
+        {
+          "place": "JPN",
+          "share": "photoresist_japan_share / 100",
+          "factId": "photoresist_japan_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Makers' shares of photoresist for EUV",
+        "Fluorspar mined by country for chip-grade hydrogen fluoride"
+      ]
+    },
+    {
+      "id": "gallium",
+      "name": "Gallium and germanium",
+      "what": "Metals for the lasers and optical fibre that link servers, and for power chips.",
+      "needs": [],
+      "holderLabel": "world low-purity gallium production, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "gallium_china_share / 100",
+          "factId": "gallium_china_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Gallium and germanium used a year in AI servers and their optical links"
+      ]
+    },
+    {
+      "id": "data_centres",
+      "name": "Data centres",
+      "what": "Buildings that house, power and cool the servers.",
+      "needs": [
+        "electricity",
+        "cooling_water",
+        "gallium"
+      ],
+      "holderLabel": "world hyperscale data-centre capacity, end of 2024",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "us_hyperscale_share / 100",
+          "factId": "us_hyperscale_share"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Data-centre electricity use, yearly growth over the five years to 2024",
+          "formula": "dc_growth_past / 100"
+        }
+      ],
+      "missing": [
+        "Shares of China and Europe in data-centre capacity",
+        "Data-centre capacity in gigawatts, world and by country",
+        "Data-centre capacity wanted against capacity built, for the world, in gigawatts",
+        "Years of wait for a grid connection, by country"
+      ]
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity supply",
+      "what": "Power plants and grids that feed the data centres.",
+      "needs": [
+        "grid_equipment"
+      ],
+      "holderLabel": "world electricity generation, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "china_elec_2025 / world_elec_2025",
+          "factId": "china_elec_2025"
+        },
+        {
+          "place": "USA",
+          "share": "usa_elec_2025 / world_elec_2025",
+          "factId": "usa_elec_2025"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Data centres' share of world electricity generation, 2025",
+          "formula": "dc_twh_2025 / world_elec_2025"
+        },
+        {
+          "kind": "need",
+          "label": "Data centres in 2030 (IEA base case) against world electricity generation in 2025",
+          "formula": "dc_twh_2030 / world_elec_2025"
+        }
+      ],
+      "missing": [
+        "Data centres' share of world electricity in 2050",
+        "Share of data-centre electricity that goes to AI",
+        "Data centres' share of United States electricity, today and projected"
+      ]
+    },
+    {
+      "id": "grid_equipment",
+      "name": "Transformers and gas turbines",
+      "what": "Equipment that links new power plants and data centres to the grid.",
+      "needs": [],
+      "holderLabel": "gas-turbine makers; GE Vernova is the largest in the United States",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "GE Vernova",
+          "share": null,
+          "factId": "gas_turbine_backlog"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Average lead time for a power transformer, low end of the quoted range, in years",
+          "formula": "transformer_lead_weeks / 52"
+        }
+      ],
+      "missing": [
+        "Gas turbines made a year against orders, and the makers' shares of the world",
+        "Power transformers made a year, by country"
+      ]
+    },
+    {
+      "id": "cooling_water",
+      "name": "Cooling water",
+      "what": "Water evaporated to carry heat away from servers and power plants.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Data centres' yearly water footprint against world freshwater withdrawal in 2020 (1 billion litres = 1 million m3)",
+          "formula": "dc_water_world / freshwater_world"
+        }
+      ],
+      "missing": [
+        "Water used by data centres in each water-stressed basin against local supply"
+      ]
+    },
+    {
+      "id": "capital",
+      "name": "Capital spending",
+      "what": "Money spent each year on chips, buildings and power for AI.",
+      "needs": [],
+      "holderLabel": "capital spending of five major cloud companies, fiscal 2026",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "Alphabet, Amazon, Meta, Microsoft, Oracle",
+          "share": null,
+          "factId": "hyperscaler_capex_growth"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "AI investment as a share of United States gross domestic product, 2026",
+          "formula": "ai_investment_gdp / 100"
+        },
+        {
+          "kind": "growth",
+          "label": "Capital spending of five hyperscalers, growth from fiscal 2025 to 2026 (over)",
+          "formula": "hyperscaler_capex_growth / 100"
+        }
+      ],
+      "missing": [
+        "World AI spending against world investment",
+        "Revenue earned from AI against the yearly spending, all companies"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "nvidia_ai_gpu_share",
+      "label": "Nvidia's share of GPUs used to train and run AI models (more than)",
+      "value": 80,
+      "unit": "%",
+      "year": 2025,
+      "written": "80%",
+      "quote": "By 2025, Nvidia controlled more than 80% of the market for GPUs used in training and deploying AI models, and provided chips for over 75% of the world's TOP500 supercomputers.",
+      "source": {
+        "article": "Nvidia",
+        "revision": 1389790282,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "taiwan_ai_chips_share",
+      "label": "Taiwan's share of the world's advanced AI chips (over)",
+      "value": 90,
+      "unit": "%",
+      "year": 2026,
+      "written": "90%",
+      "quote": "As of 2026, Taiwan manufactures over 90% of the world's advanced AI chips.",
+      "source": {
+        "article": "Economy of Taiwan",
+        "revision": 1389655143,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "tsmc_most_advanced_share",
+      "label": "TSMC's share of the most advanced generation of chips, early 2020s (over)",
+      "value": 90,
+      "unit": "%",
+      "year": null,
+      "written": "90%",
+      "quote": "As a whole, Taiwanese manufacturers accounted for about 60% of all semiconductors manufactured globally in the early 2020s, by multiple estimates, and TSMC produced over 90% of the most advanced generation of chips.",
+      "source": {
+        "article": "Silicon shield",
+        "revision": 1366164267,
+        "date": "2026-07-26"
+      }
+    },
+    {
+      "id": "tsmc_foundry_share",
+      "label": "TSMC's share of the world market for contract chip-making (approximately)",
+      "value": 70,
+      "unit": "%",
+      "year": null,
+      "written": "70%",
+      "quote": "It holds a commanding majority in the semiconductor foundry market, accounting for approximately 70% of the global market share.",
+      "source": {
+        "article": "TSMC",
+        "revision": 1389782270,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "samsung_5nm_year",
+      "label": "Year Samsung and TSMC began volume production of 5 nm chips",
+      "value": 2020,
+      "unit": "year",
+      "year": 2020,
+      "written": "2020",
+      "quote": "In 2020, Samsung and TSMC entered volume production of \"5 nm\" chips, manufactured for companies including Apple, Huawei, Mediatek, Qualcomm and Marvell.",
+      "source": {
+        "article": "5 nm process",
+        "revision": 1384919666,
+        "date": "2026-11-10"
+      }
+    },
+    {
+      "id": "fab_build_years",
+      "label": "Construction start to production, TSMC plant in Kumamoto, Japan (22/28 nm)",
+      "value": 2,
+      "unit": "years",
+      "year": 2024,
+      "written": "two years",
+      "quote": "Construction of the fabrication plant started in 2022, with production beginning two years later in 2024.",
+      "source": {
+        "article": "TSMC",
+        "revision": 1389782270,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "resin_plant_1993",
+      "label": "Share of the world's chip resin made by the one plant that exploded in July 1993",
+      "value": 60,
+      "unit": "%",
+      "year": 1993,
+      "written": "60%",
+      "quote": "A 1993 dynamic random-access memory (DRAM) chip famine was caused by a factory explosion on July 4 of that year at the factory which produced 60% of the world's supply of resin used in chips.",
+      "source": {
+        "article": "Chip shortage",
+        "revision": 1387330290,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "renesas_recovery_days",
+      "label": "Time for a burnt Renesas chip plant to return to normal production (at least)",
+      "value": 100,
+      "unit": "days",
+      "year": 2021,
+      "written": "100 days",
+      "quote": "Another Japanese factory owned by Renesas Electronics, which supplies 30% of the global market for microcontroller units used in cars, caught fire in March 2021; Renesas said it would take at least 100 days for them to get back to normal production.",
+      "source": {
+        "article": "2020–2023 global chip shortage",
+        "revision": 1385668005,
+        "date": "2026-11-14"
+      }
+    },
+    {
+      "id": "taiwan_energy_imports",
+      "label": "Share of Taiwan's energy needs met by imports (over)",
+      "value": 97,
+      "unit": "%",
+      "year": 2024,
+      "written": "97%",
+      "quote": "As of 2024, imports make up over 97% of Taiwan’s energy needs.",
+      "source": {
+        "article": "Energy in Taiwan",
+        "revision": 1380617605,
+        "date": "2026-10-16"
+      }
+    },
+    {
+      "id": "taiwan_lng_stock_days",
+      "label": "Taiwan's safety stock of imported liquefied natural gas",
+      "value": 7,
+      "unit": "days",
+      "year": 2017,
+      "written": "seven days",
+      "quote": "As of 2017, the safety stock of LNG imported to Taiwan is seven days.",
+      "source": {
+        "article": "Energy in Taiwan",
+        "revision": 1380617605,
+        "date": "2026-10-16"
+      }
+    },
+    {
+      "id": "euv_makers",
+      "label": "Commercial makers of EUV lithography machines in the world",
+      "value": 1,
+      "unit": "makers",
+      "year": 2026,
+      "written": "only",
+      "quote": "It is the largest supplier to the semiconductor industry and, as of 2026, the world's only commercial manufacturer of extreme ultraviolet (EUV) lithography machines, which are required to manufacture the most advanced semiconductor chips.",
+      "source": {
+        "article": "ASML",
+        "revision": 1389617873,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "zeiss_sole",
+      "label": "Suppliers, Zeiss with ASML, of lithography systems for the latest chips",
+      "value": 1,
+      "unit": "suppliers",
+      "year": null,
+      "written": "sole",
+      "quote": "Together with the company ASML and its subsidiaries and partners Zeiss is the sole supplier of the lithography systems that are able to manufacture core layers of the latest semiconductor chips.",
+      "source": {
+        "article": "Zeiss (company)",
+        "revision": 1387349890,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "euv_dev_years",
+      "label": "Development time before ASML shipped production EUV machines in 2018",
+      "value": 20,
+      "unit": "years",
+      "year": 2018,
+      "written": "two decades",
+      "quote": "ASML shipped the first pre-production EUV machine in 2013 and, after two decades of development, started shipping production EUV machines in 2018.",
+      "source": {
+        "article": "ASML",
+        "revision": 1389617873,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "asml_euv_shipped",
+      "label": "EUV machines ASML had shipped in total (around)",
+      "value": 140,
+      "unit": "machines",
+      "year": 2022,
+      "written": "140",
+      "quote": "As of 2022, ASML has shipped around 140 EUV systems.",
+      "source": {
+        "article": "ASML",
+        "revision": 1389617873,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "china_euv_first_chips",
+      "label": "Earliest year China's prototype EUV machine is expected to make working chips",
+      "value": 2028,
+      "unit": "year",
+      "year": 2028,
+      "written": "2028",
+      "quote": "In December 2025, Reuters reported that China had secretly completed a prototype EUV machine in Shenzhen, which was expected to produce working chips between 2028 and 2030.",
+      "source": {
+        "article": "EUV lithography",
+        "revision": 1387412660,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "dram_samsung",
+      "label": "Samsung's share of DRAM revenue, first quarter of 2026",
+      "value": 38,
+      "unit": "%",
+      "year": 2026,
+      "written": "38%",
+      "quote": "Samsung Electronics – 38%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "dram_skhynix",
+      "label": "SK Hynix's share of DRAM revenue, first quarter of 2026",
+      "value": 29,
+      "unit": "%",
+      "year": 2026,
+      "written": "29%",
+      "quote": "SK Hynix – 29%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "dram_micron",
+      "label": "Micron's share of DRAM revenue, first quarter of 2026",
+      "value": 22,
+      "unit": "%",
+      "year": 2026,
+      "written": "22%",
+      "quote": "Micron Technology – 22%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "dram_cxmt",
+      "label": "ChangXin Memory's share of DRAM revenue, first quarter of 2026",
+      "value": 8,
+      "unit": "%",
+      "year": 2026,
+      "written": "8%",
+      "quote": "ChangXin Memory Technologies – 8%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "hbm_skhynix",
+      "label": "SK Hynix's share of high-bandwidth memory revenue, first quarter of 2026",
+      "value": 58,
+      "unit": "%",
+      "year": 2026,
+      "written": "58%",
+      "quote": "SK Hynix – 58%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "hbm_samsung",
+      "label": "Samsung's share of high-bandwidth memory revenue, first quarter of 2026",
+      "value": 21,
+      "unit": "%",
+      "year": 2026,
+      "written": "21%",
+      "quote": "Samsung Electronics – 21%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "hbm_micron",
+      "label": "Micron's share of high-bandwidth memory revenue, first quarter of 2026",
+      "value": 21,
+      "unit": "%",
+      "year": 2026,
+      "written": "21%",
+      "quote": "Micron Technology – 21%",
+      "source": {
+        "article": "List of DRAM manufacturers",
+        "revision": 1361130517,
+        "date": "2026-06-25"
+      }
+    },
+    {
+      "id": "memory_ai_share",
+      "label": "Share of world computer memory production bought for AI data centres",
+      "value": 70,
+      "unit": "%",
+      "year": 2026,
+      "written": "70%",
+      "quote": "About 70% of global computer memory production in the 2026 fiscal year has been purchased for AI data centers.",
+      "source": {
+        "article": "AI data center",
+        "revision": 1389809088,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "shortage_until",
+      "label": "Year until which the memory shortage is expected to last (at least)",
+      "value": 2030,
+      "unit": "year",
+      "year": 2030,
+      "written": "2030",
+      "quote": "According to a 2026 Kearney PERLab analysis, the shortage is expected to last at least until 2030.",
+      "source": {
+        "article": "2025–present global memory supply shortage",
+        "revision": 1389672356,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "ase_osat_share",
+      "label": "ASE's share of outsourced chip assembly and test (Gartner, undated)",
+      "value": 19,
+      "unit": "%",
+      "year": null,
+      "written": "19 percent",
+      "quote": "According to the market research firm Gartner, ASE is the largest Outsourced Semiconductor Assembly and Test (OSAT) provider, with 19 percent market share.",
+      "source": {
+        "article": "ASE Group",
+        "revision": 1389348826,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "abf_share",
+      "label": "Ajinomoto build-up film's share of insulating film in high-performance CPU packages",
+      "value": 90,
+      "unit": "%",
+      "year": null,
+      "written": "90%",
+      "quote": "ABF holds 90% of the market for this product.",
+      "source": {
+        "article": "Ajinomoto",
+        "revision": 1389447861,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "glass_cloth_monopoly",
+      "label": "Firms holding a monopoly on glass cloth for chip substrates (Nitto Boseki)",
+      "value": 1,
+      "unit": "firms",
+      "year": null,
+      "written": "monopoly",
+      "quote": "Nitto Boseki, a Japanese firm having overwhelming monopoly in its production, is not able to meet increased demands, making chip-makers such as Qualcomm, Apple, Nvidia, and AMD compete for securing supply.",
+      "source": {
+        "article": "2025–present global memory supply shortage",
+        "revision": 1389672356,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "sumco_share",
+      "label": "SUMCO's share of silicon wafers, second after Shin-Etsu",
+      "value": 30,
+      "unit": "%",
+      "year": 2013,
+      "written": "30%",
+      "quote": "The company was established in 1999 as a joint venture between Mitsubishi Materials Corporation and Sumitomo Metal Industries and as of 2013 is the second largest silicon wafer producer in the world, after Shin-Etsu Handotai, with a market share of 30%.",
+      "source": {
+        "article": "SUMCO",
+        "revision": 1389024568,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "polysilicon_china_share",
+      "label": "China-based companies' share of world polysilicon production capacity (around)",
+      "value": 90,
+      "unit": "%",
+      "year": null,
+      "written": "90%",
+      "quote": "In the 2010s, production shifted toward China, with China-based companies accounting for seven of the top ten producers and around 90% of total worldwide production capacity of approximately 1,400,000 MT.",
+      "source": {
+        "article": "Polycrystalline silicon",
+        "revision": 1386612173,
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "id": "hpq_low",
+      "label": "Spruce Pine's share of the world's high-purity quartz, low end of the quoted 70–90%",
+      "value": 70,
+      "unit": "%",
+      "year": null,
+      "written": "70",
+      "quote": "The Spruce Pine district supplies approximately 70–90% of the world's high-purity quartz (HPQ), a critical material for semiconductor and solar photovoltaic (PV) manufacturing.",
+      "source": {
+        "article": "Spruce Pine Mining District",
+        "revision": 1387977195,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "hpq_halt_months",
+      "label": "Time for a stop at Spruce Pine to halt world chip production, one author",
+      "value": 6,
+      "unit": "months",
+      "year": 2023,
+      "written": "six months",
+      "quote": "Industry analysts describe Spruce Pine as a \"single point of failure\" for the semiconductor supply chain, with Ed Conway’s Material World (2023) suggesting disruption could halt global chip production within six months.",
+      "source": {
+        "article": "Spruce Pine Mining District",
+        "revision": 1387977195,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "neon_ukraine_share",
+      "label": "Ukraine's share of world neon supply before the 2022 invasion (about)",
+      "value": 70,
+      "unit": "%",
+      "year": 2021,
+      "written": "70%",
+      "quote": "Before the 2022 Russian invasion of Ukraine, about 70% of the global neon supply was produced in Ukraine as a by-product of steel production in Russia.",
+      "source": {
+        "article": "Neon",
+        "revision": 1386652904,
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "id": "photoresist_japan_share",
+      "label": "Japanese firms' share of world photoresist (and 70% of hydrogen fluoride)",
+      "value": 90,
+      "unit": "%",
+      "year": null,
+      "written": "90%",
+      "quote": "In Japan, 3 companies (JSR Corporation, Showa Denko, and Shin-Etsu Chemical) as well as Kanto Denka Kogyo, produce 90% of the world's Fluorinated polyimide and Photoresist, both of which are used for LCD and OLED displays, and 70% of Hydrogen Fluoride, used to make LSI, DRAM and NAND flash memory.",
+      "source": {
+        "article": "Japan–South Korea trade dispute",
+        "revision": 1387406556,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "gallium_china_share",
+      "label": "China's share of the world's low-purity gallium",
+      "value": 98,
+      "unit": "%",
+      "year": 2024,
+      "written": "98 percent",
+      "quote": "In 2024, China produced 98 percent of the world's low-purity gallium (source: United States Geological Survey (USGS)).",
+      "source": {
+        "article": "Gallium",
+        "revision": 1388547243,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "dc_growth_past",
+      "label": "Yearly growth of data-centre electricity use over the five years to 2024",
+      "value": 12,
+      "unit": "% a year",
+      "year": 2024,
+      "written": "12%",
+      "quote": "The International Energy Agency (IEA) estimated that electricity consumption from these data centers amounted to around 415 terawatt hours (TWh), about 1.5% of global electricity consumption in 2024, with a growth rate of 12% per year over the previous five years.",
+      "source": {
+        "article": "Data center",
+        "revision": 1389712323,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "dc_twh_2030",
+      "label": "Data-centre electricity use in 2030, IEA base case (just under 3% of world use)",
+      "value": 945,
+      "unit": "TWh a year",
+      "year": 2030,
+      "written": "945",
+      "quote": "Due to accelerated demand from AI, global data center electricity consumption is projected to more than double to around 945 TWh by 2030 in the IEA's base-case scenario, representing just under 3% of 2030 total global electricity consumption.",
+      "source": {
+        "article": "Data center",
+        "revision": 1389712323,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "dc_twh_2025",
+      "label": "Electricity used by data centres worldwide (IEA)",
+      "value": 485,
+      "unit": "TWh a year",
+      "year": 2025,
+      "written": "485",
+      "quote": "The International Energy Agency estimated that data centers worldwide consumed 485 TWh of electricity in 2025 and projected that they would consume about 950 TWh in 2030.",
+      "source": {
+        "article": "AI boom",
+        "revision": 1389645577,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "us_hyperscale_share",
+      "label": "United States' share of world hyperscale data-centre capacity (about)",
+      "value": 54,
+      "unit": "%",
+      "year": 2024,
+      "written": "54%",
+      "quote": "By the end of 2024, there were 1,136 operational hyperscale data centers globally, a figure that doubled over the previous five years, with the U.S. accounting for approximately 54% of total hyperscale capacity.",
+      "source": {
+        "article": "Data center",
+        "revision": 1389712323,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "ai_capacity_growth",
+      "label": "Projected yearly growth in demand for AI-ready data-centre capacity to 2030",
+      "value": 33,
+      "unit": "% a year",
+      "year": 2030,
+      "written": "33%",
+      "quote": "A 2024 McKinsey analysis projected that global demand for AI-ready data center capacity would grow at approximately 33% annually through 2030, with AI workloads consuming roughly 70% of total data center capacity by the decade's end.",
+      "source": {
+        "article": "2025–present global memory supply shortage",
+        "revision": 1389672356,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "world_elec_2025",
+      "label": "World electricity generation",
+      "value": 31746.92,
+      "unit": "TWh a year",
+      "year": 2025,
+      "written": "31,746.92",
+      "quote": "World | 31,746.92 | 10,491.47 | 6,903.64 | 823.92 | 2,813.09 | 4,433.08 | 2,711.33 | 2,778.23 | 702.83 | 89.33 | 2025",
+      "header": "Location | Total(TWh) | Fossil fuels (TWh) | Nuclear(TWh) | Renewables (TWh) | Year",
+      "source": {
+        "article": "List of countries by electricity production",
+        "revision": 1376621083,
+        "date": "2026-09-25"
+      }
+    },
+    {
+      "id": "china_elec_2025",
+      "label": "China's electricity generation",
+      "value": 10579.7,
+      "unit": "TWh a year",
+      "year": 2025,
+      "written": "10,579.70",
+      "quote": "China | 10,579.70 | 5,773.02 | 317.94 | 88.71 | 487.35 | 1,395.70 | 1,135.44 | 1,174.92 | 206.62 |  | 2025",
+      "header": "Location | Total(TWh) | Fossil fuels (TWh) | Nuclear(TWh) | Renewables (TWh) | Year",
+      "source": {
+        "article": "List of countries by electricity production",
+        "revision": 1376621083,
+        "date": "2026-09-25"
+      }
+    },
+    {
+      "id": "usa_elec_2025",
+      "label": "United States' electricity generation",
+      "value": 4519.79,
+      "unit": "TWh a year",
+      "year": 2025,
+      "written": "4,519.79",
+      "quote": "United States | 4,519.79 | 737.15 | 1,807.34 | 31.72 | 784.78 | 241.70 | 464.39 | 388.82 | 46.19 | 17.70 | 2025",
+      "header": "Location | Total(TWh) | Fossil fuels (TWh) | Nuclear(TWh) | Renewables (TWh) | Year",
+      "source": {
+        "article": "List of countries by electricity production",
+        "revision": 1376621083,
+        "date": "2026-09-25"
+      }
+    },
+    {
+      "id": "dc_water_world",
+      "label": "World water footprint of data centres",
+      "value": 560,
+      "unit": "billion litres a year",
+      "year": null,
+      "written": "560 billion litres",
+      "quote": "The global water footprint of data centers is estimated at 560 billion litres (150×10^9 US gal) annually, a figure projected to double by 2030 due to increasing AI demand.",
+      "source": {
+        "article": "Data center",
+        "revision": 1389712323,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "freshwater_world",
+      "label": "World freshwater withdrawal, surface water and groundwater",
+      "value": 3895525.3,
+      "unit": "million m3 a year",
+      "year": 2020,
+      "written": "3895525.3",
+      "quote": "WORLD | 3895525.3 | 9.11% | 13.08% | 15.37% | 71.31% |  |",
+      "header": "Country/Territory/Region/Group | Annual freshwater withdrawals | Per capita withdrawal | Withdrawalintensity Total | Domestic | Industry | Agriculture (mil. m3) | (%) | (%) | (%) | (%) | (m3/inhab/year) | (%)",
+      "source": {
+        "article": "List of sovereign states by freshwater withdrawal",
+        "revision": 1368883709,
+        "date": "2026-08-11"
+      }
+    },
+    {
+      "id": "hyperscaler_capex_growth",
+      "label": "Growth of five hyperscalers' capital spending to over $690 billion in fiscal 2026 (over)",
+      "value": 80,
+      "unit": "% a year",
+      "year": 2026,
+      "written": "80%",
+      "quote": "A FactSet analysis cited in the same reporting found that combined capital expenditure by five major hyperscalers – Alphabet, Amazon, Meta, Microsoft and Oracle – was on track to exceed $690 billion in fiscal 2026, over 80% higher year-on-year, with free cash flow at most of the five approaching zero or turning negative as AI-related costs were front-loaded.",
+      "source": {
+        "article": "AI build-out financing",
+        "revision": 1389378539,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "ai_investment_gdp",
+      "label": "AI investment as a share of United States gross domestic product",
+      "value": 3.6,
+      "unit": "%",
+      "year": 2026,
+      "written": "3.6%",
+      "quote": "AI investment was estimated to comprise 3.6% of gross domestic product, compared to 2.2% for the railroad projects of the 1800s, 1.1% for the interstate highway system of the 1950s, and 1.1% for the Internet build-out of 1996 through 2003.",
+      "source": {
+        "article": "AI bubble",
+        "revision": 1389375605,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "transformer_lead_weeks",
+      "label": "Average lead time for a power transformer, low end of the quoted 128 to 160 weeks",
+      "value": 128,
+      "unit": "weeks",
+      "year": 2026,
+      "written": "128",
+      "quote": "By 2026, rapid electricity demand growth from hyperscale AI data centers, renewable energy and aging power grids leads to a global power transformer shortage, industry data indicates an average lead time of 128 to 160 weeks .",
+      "source": {
+        "article": "Sieyuan Electric",
+        "revision": 1388229142,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "gas_turbine_backlog",
+      "label": "GE Vernova's gas-turbine backlog, with delivery quoted for the early 2030s (exceeding)",
+      "value": 100,
+      "unit": "GW",
+      "year": 2026,
+      "written": "100 GW",
+      "quote": "According to the marketplace Fluxco, a typical customer waited two to three years for power transformers and generator step-up units, with little improvement expected before 2027; GE Vernova, the largest US gas-turbine maker, was quoting delivery dates in the early 2030s for a backlog exceeding 100 GW.",
+      "source": {
+        "article": "AI build-out financing",
+        "revision": 1389378539,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "dc_on_schedule_share",
+      "label": "Planned data-centre capacity expected online on schedule, high end of 50–60% (Goldman)",
+      "value": 60,
+      "unit": "%",
+      "year": 2026,
+      "written": "60%",
+      "quote": "In May 2026 Goldman Sachs estimated that only 50–60% of planned data-centre capacity would come online as scheduled over the following two years because of delays and cancellations, and Wood Mackenzie reported that the 36 GW added to the US development pipeline in the first quarter of 2026 was 19% lower than in the last quarter of 2025.",
+      "source": {
+        "article": "AI build-out financing",
+        "revision": 1389378539,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "train_doubling_months",
+      "label": "Doubling time of AI training compute since the early 2010s (about)",
+      "value": 6,
+      "unit": "months",
+      "year": null,
+      "written": "six months",
+      "quote": "A study of historical machine-learning systems estimated that training compute doubled about every six months after the emergence of deep learning in the early 2010s, although trends vary by model class and time period.",
+      "source": {
+        "article": "AI infrastructure",
+        "revision": 1389357827,
+        "date": "2026-12-03"
+      }
+    }
+  ]
+}

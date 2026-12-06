@@ -1,0 +1,2051 @@
+{
+  "id": "energy",
+  "kind": "enabler",
+  "top": "energy",
+  "scenario": [
+    {
+      "id": "storage_days",
+      "label": "Hold one day of world electricity in storage",
+      "value": 1,
+      "unit": "days"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "energy",
+      "name": "Energy for eight billion people",
+      "what": "The coal, oil, gas, uranium, water, wind and sunlight the world turns into heat, motion, electricity and fertiliser.",
+      "needs": [
+        "oil",
+        "coal",
+        "gas",
+        "nuclear",
+        "hydro",
+        "wind",
+        "solar",
+        "grid",
+        "fertiliser",
+        "fusion"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Coal, oil and gas ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "(pe_coal + pe_oil + pe_gas) / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Wind and solar ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "(pe_wind + pe_solar) / 100"
+        },
+        {
+          "kind": "need",
+          "label": "World final energy use if everyone used what a United States resident uses ÷ actual use, 2018",
+          "formula": "tfc_pp_usa / tfc_pp_world"
+        },
+        {
+          "kind": "growth",
+          "label": "World energy supply per person: rise a year, 1990 to 2021 (change ÷ mean level ÷ 31 years)",
+          "formula": "(tes_2021 / pop_2021 - tes_1990 / pop_1990) / ((tes_2021 / pop_2021 + tes_1990 / pop_1990) / 2) / (2021 - 1990)"
+        },
+        {
+          "kind": "growth",
+          "label": "World energy supply: rise a year, 1990 to 2021 (change ÷ mean level ÷ 31 years)",
+          "formula": "(tes_2021 - tes_1990) / ((tes_2021 + tes_1990) / 2) / (2021 - 1990)"
+        }
+      ],
+      "missing": [
+        "World energy supply per person, year by year, and its largest fall on record"
+      ]
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "what": "Liquid fuel for road vehicles, ships and aircraft.",
+      "needs": [
+        "hormuz"
+      ],
+      "holderLabel": "world crude oil production, January 2026",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "oil_usa / oil_world",
+          "factId": "oil_usa"
+        },
+        {
+          "place": "SAU",
+          "share": "oil_sau / oil_world",
+          "factId": "oil_sau"
+        },
+        {
+          "place": "RUS",
+          "share": "oil_rus / oil_world",
+          "factId": "oil_rus"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Proven reserves ÷ production at the rate of January 2026",
+          "formula": "oil_reserves * 1000000 / (oil_world * 1000 * 365)"
+        },
+        {
+          "kind": "need",
+          "label": "Oil ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_oil / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Proven reserves of Venezuela, Saudi Arabia and Iran ÷ world proven reserves",
+          "formula": "(oil_reserves_ven + oil_reserves_sau + oil_reserves_irn) / oil_reserves"
+        },
+        {
+          "kind": "need",
+          "label": "Crude oil from the eleven OPEC members ÷ world crude oil production, January 2026",
+          "formula": "opec_production_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Oil ÷ all fuel used by vehicles (the article gives no year or place)",
+          "formula": "oil_vehicle_share / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Oil shipped through the Strait of Malacca ÷ oil transported by sea, 2024 (lower figure)",
+          "formula": "malacca_oil / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned, all oil liquids, forecast for 2050",
+          "formula": "1 / eroi_oil_2050"
+        },
+        {
+          "kind": "growth",
+          "label": "Yearly fall of output in 800 of the world's largest oil fields (2008 report)",
+          "formula": "oil_field_decline / 100"
+        }
+      ],
+      "missing": [
+        "Oil discovered in a recent year, to set against the oil used that year",
+        "Share of proven reserves that is conventional oil",
+        "Yearly fall of output from fields already in production, measured after 2008",
+        "Share of world transport energy that comes from oil, with its year"
+      ]
+    },
+    {
+      "id": "hormuz",
+      "name": "Strait of Hormuz",
+      "what": "The only sea passage out of the Persian Gulf for oil, liquefied gas and fertiliser.",
+      "needs": [],
+      "holderLabel": "state that has blocked the strait since 28 February 2026 (no share given)",
+      "holders": [
+        {
+          "place": "IRN",
+          "share": null,
+          "factId": "hormuz_blocked_2026"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Oil that can pass through the strait ÷ capacity of the pipelines that bypass it",
+          "formula": "hormuz_capacity / hormuz_bypass"
+        },
+        {
+          "kind": "need",
+          "label": "Oil shipped through the strait ÷ world seaborne oil trade, 2023–2025",
+          "formula": "hormuz_seaborne / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Liquefied natural gas shipped through the strait ÷ world liquefied natural gas, 2023–2025",
+          "formula": "hormuz_lng / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Fertiliser shipped through the strait ÷ world fertiliser trade, upper figure",
+          "formula": "hormuz_fertiliser / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Gulf oil production cut by 12 March 2026 (lower figure) ÷ world crude oil production of January 2026",
+          "formula": "gulf_cut_2026 * 1000 / oil_world"
+        },
+        {
+          "kind": "need",
+          "label": "Oil flow through the strait before the war ÷ flow in the week to 18 October 2026",
+          "formula": "100 / hormuz_flow_oct_2026"
+        },
+        {
+          "kind": "need",
+          "label": "Middle Eastern oil exports by all routes before the war ÷ exports in the week to 18 October 2026 (lower figure)",
+          "formula": "me_exports_prewar / me_exports_oct_2026"
+        }
+      ],
+      "missing": [
+        "Date on which shipping through the strait is free again"
+      ]
+    },
+    {
+      "id": "gas",
+      "name": "Natural gas",
+      "what": "Fuel for heat and power plants, and the feedstock of nitrogen fertiliser.",
+      "needs": [
+        "hormuz"
+      ],
+      "holderLabel": "world marketed natural gas production, 2025",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "gas_usa / gas_world",
+          "factId": "gas_usa"
+        },
+        {
+          "place": "RUS",
+          "share": "gas_rus / gas_world",
+          "factId": "gas_rus"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Proven reserves (2024) ÷ production of 2025",
+          "formula": "gas_reserves * 1000 / gas_world"
+        },
+        {
+          "kind": "need",
+          "label": "Natural gas ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_gas / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned, natural gas, forecast for 2050",
+          "formula": "1 / eroi_gas_2050"
+        }
+      ],
+      "missing": [
+        "Liquefied natural gas exports by country, with shares, recent year"
+      ]
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "what": "Solid fuel for power plants and steel furnaces.",
+      "needs": [],
+      "holderLabel": "world coal production, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "coal_chn / coal_world",
+          "factId": "coal_chn"
+        },
+        {
+          "place": "IND",
+          "share": "coal_ind / coal_world",
+          "factId": "coal_ind"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Proven reserves (2018) ÷ production of 2024",
+          "formula": "coal_reserves / coal_world"
+        },
+        {
+          "kind": "need",
+          "label": "Coal ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_coal / 100"
+        }
+      ],
+      "missing": [
+        "Energy returned per unit of energy invested, for coal"
+      ]
+    },
+    {
+      "id": "nuclear",
+      "name": "Nuclear fission",
+      "what": "Reactors that split uranium to make electricity.",
+      "needs": [
+        "enrichment",
+        "grid"
+      ],
+      "holderLabel": "world nuclear electricity generation (the table gives no year)",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "nuc_usa / nuc_world",
+          "factId": "nuc_usa"
+        },
+        {
+          "place": "CHN",
+          "share": "nuc_chn / nuc_world",
+          "factId": "nuc_chn"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Nuclear fission ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_nuclear / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned at the lowest return quoted (returns range from 20 to 81)",
+          "formula": "1 / eroi_nuclear_low"
+        }
+      ],
+      "missing": [
+        "Years from first concrete to grid connection for a new reactor, world median",
+        "Makers of reactor pressure vessels, with shares"
+      ]
+    },
+    {
+      "id": "enrichment",
+      "name": "Uranium enrichment",
+      "what": "Centrifuge plants that raise the share of uranium-235 so that reactors can use the fuel.",
+      "needs": [
+        "uranium"
+      ],
+      "holderLabel": "world market for enrichment services (Rosatom in 2019, Urenco in 2011)",
+      "holders": [
+        {
+          "place": "RUS",
+          "who": "Rosatom",
+          "share": "rosatom_enrichment / 100",
+          "factId": "rosatom_enrichment"
+        },
+        {
+          "place": "GBR",
+          "who": "Urenco",
+          "share": "urenco_share / 100",
+          "factId": "urenco_share"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "World enrichment capacity by country, in separative work units, recent year"
+      ]
+    },
+    {
+      "id": "uranium",
+      "name": "Uranium mining",
+      "what": "Mines that supply natural uranium.",
+      "needs": [],
+      "holderLabel": "world uranium mine production, 2022",
+      "holders": [
+        {
+          "place": "KAZ",
+          "share": "u_kaz / u_world",
+          "factId": "u_kaz"
+        },
+        {
+          "place": "CAN",
+          "share": "u_can / u_world",
+          "factId": "u_can"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Uranium demand ÷ uranium from mines, 2017 (the rest came from stocks, weapons and reprocessing)",
+          "formula": "1 / (1 - u_secondary / 100)"
+        },
+        {
+          "kind": "years",
+          "label": "Identified resources (2019) ÷ mine production of 2022",
+          "formula": "u_resources / u_world"
+        },
+        {
+          "kind": "years",
+          "label": "Identified resources (2019) ÷ world uranium requirements of 2017",
+          "formula": "u_resources / u_requirements"
+        }
+      ],
+      "missing": [
+        "World uranium requirements and the share met by mines, after 2017"
+      ]
+    },
+    {
+      "id": "hydro",
+      "name": "Hydropower",
+      "what": "Dams and rivers that turn turbines.",
+      "needs": [
+        "grid"
+      ],
+      "holderLabel": "world hydroelectric generation, 2022",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "hydro_shares / 100",
+          "factId": "hydro_shares"
+        },
+        {
+          "place": "BRA",
+          "share": "0.1",
+          "factId": "hydro_shares"
+        },
+        {
+          "place": "CAN",
+          "share": "0.092",
+          "factId": "hydro_shares"
+        },
+        {
+          "place": "USA",
+          "share": "0.058",
+          "factId": "hydro_shares"
+        },
+        {
+          "place": "RUS",
+          "share": "0.046",
+          "factId": "hydro_shares"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Hydropower ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_hydro / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned, plant run for about 100 years",
+          "formula": "1 / eroi_hydro"
+        }
+      ],
+      "missing": [
+        "Share of the world’s usable hydropower sites already built"
+      ]
+    },
+    {
+      "id": "solar",
+      "name": "Solar power",
+      "what": "Panels that turn sunlight into electricity.",
+      "needs": [
+        "wafers",
+        "grid",
+        "storage"
+      ],
+      "holderLabel": "world production of solar panels",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "solar_panels_china / 100",
+          "factId": "solar_panels_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Capacity added in 2025 ÷ capacity at the start of 2025",
+          "formula": "solar_added / (solar_capacity - solar_added)"
+        },
+        {
+          "kind": "need",
+          "label": "Solar power ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_solar / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned at the lowest return quoted (returns range from 8.7 to 34.2, 2015 review)",
+          "formula": "1 / eroi_pv_low"
+        }
+      ],
+      "missing": [
+        "Silver and glass in one gigawatt of panels"
+      ]
+    },
+    {
+      "id": "wafers",
+      "name": "Polysilicon and solar wafers",
+      "what": "Purified silicon, sliced into the wafers that become solar cells.",
+      "needs": [],
+      "holderLabel": "world production of solar wafers",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "0.98",
+          "factId": "solar_panels_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "China's polysilicon ÷ world polysilicon production, 2021",
+          "formula": "polysilicon_china / 100"
+        }
+      ],
+      "missing": [
+        "China's share of world polysilicon production after 2021",
+        "Months needed to build a wafer plant outside China"
+      ]
+    },
+    {
+      "id": "wind",
+      "name": "Wind power",
+      "what": "Turbines that turn wind into electricity.",
+      "needs": [
+        "grid",
+        "storage"
+      ],
+      "holderLabel": "world installed wind capacity, 2025",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "wind_cap_chn / wind_cap_world",
+          "factId": "wind_cap_chn"
+        },
+        {
+          "place": "USA",
+          "share": "wind_cap_usa / wind_cap_world",
+          "factId": "wind_cap_usa"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Growth of world wind capacity in 2025",
+          "formula": "wind_growth / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Wind power ÷ world primary energy use, 2024 (substitution method)",
+          "formula": "pe_wind / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Energy invested ÷ energy returned, operating turbines, 2018 data",
+          "formula": "1 / eroi_wind"
+        }
+      ],
+      "missing": [
+        "Wind turbine makers, with their shares of the world market",
+        "Rare-earth magnets in one offshore turbine"
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "Electricity grids",
+      "what": "Lines, cables and transformers that carry electricity from plants to users.",
+      "needs": [
+        "aluminium",
+        "copper"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Electricity ÷ world final energy use, 2018",
+          "formula": "elec_share_final / 100"
+        },
+        {
+          "kind": "years",
+          "label": "Average wait for a power transformer, low end of the quoted 128 to 160 weeks, 2026",
+          "formula": "transformer_lead_weeks / 52"
+        }
+      ],
+      "missing": [
+        "Makers of large power transformers, with shares",
+        "Grain-oriented electrical steel production by country",
+        "Length of the world’s transmission lines and what must be added by 2050"
+      ]
+    },
+    {
+      "id": "aluminium",
+      "name": "Aluminium",
+      "what": "The metal of overhead power lines and solar panel frames.",
+      "needs": [],
+      "holderLabel": "world primary aluminium production, 2022–24",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "al_chn / al_world",
+          "factId": "al_chn"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of aluminium that goes into power lines"
+      ]
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "what": "The metal of cables, generators and transformer windings.",
+      "needs": [],
+      "holderLabel": "world copper mine production, 2022–24",
+      "holders": [
+        {
+          "place": "CHL",
+          "share": "cu_chl / cu_world",
+          "factId": "cu_chl"
+        },
+        {
+          "place": "COD",
+          "share": "cu_cod / cu_world",
+          "factId": "cu_cod"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Copper in one kilometre of high-voltage line and in one large transformer"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Electricity storage",
+      "what": "Pumped-storage dams and batteries that hold electricity for later.",
+      "needs": [],
+      "holderLabel": "world lithium-ion battery cell production capacity",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "battery_cells_china / 100",
+          "factId": "battery_cells_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "One day of world electricity ÷ energy all pumped-storage plants can hold",
+          "formula": "storage_days * elec_total * 1000000 / 365 / psh_energy"
+        }
+      ],
+      "missing": [
+        "Energy that all grid batteries in the world can hold, recent year"
+      ]
+    },
+    {
+      "id": "fusion",
+      "name": "Nuclear fusion",
+      "what": "Fusing hydrogen nuclei to release heat, as the Sun does.",
+      "needs": [],
+      "holderLabel": "fusion experiments quoted here (no share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "National Ignition Facility",
+          "share": null,
+          "factId": "nif_grid"
+        },
+        {
+          "place": "FRA",
+          "who": "ITER",
+          "share": null,
+          "factId": "iter_dt"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "Fusion energy released ÷ grid energy drawn by the lasers, National Ignition Facility, December 2022",
+          "formula": "nif_out / nif_grid"
+        }
+      ],
+      "missing": [
+        "Year a fusion plant first delivers electricity to a grid",
+        "Tritium that one fusion power plant burns in a year"
+      ]
+    },
+    {
+      "id": "fertiliser",
+      "name": "Nitrogen fertiliser",
+      "what": "Ammonia made from natural gas or coal and air, spread on fields to grow food.",
+      "needs": [
+        "gas",
+        "coal",
+        "hormuz"
+      ],
+      "holderLabel": "world ammonia production, 2023",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "ammonia_china / 100",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "IND",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "USA",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "RUS",
+          "share": "0.095",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "IDN",
+          "share": "0.04",
+          "factId": "ammonia_china"
+        },
+        {
+          "place": "IRN",
+          "share": "0.029",
+          "factId": "ammonia_china"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "need",
+          "label": "People fed by artificial fertilisers (lower figure) ÷ world population, 2015",
+          "formula": "fed_by_fertiliser / pop_2015"
+        },
+        {
+          "kind": "need",
+          "label": "Ammonia made from natural gas ÷ world ammonia, 2012",
+          "formula": "ammonia_from_gas / 100"
+        },
+        {
+          "kind": "need",
+          "label": "Natural gas used to make ammonia ÷ world natural gas production, upper figure",
+          "formula": "gas_for_ammonia / 100"
+        }
+      ],
+      "missing": [
+        "Months of fertiliser held in stock, world"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "oil_reserves",
+      "label": "World proven oil reserves (OPEC figures)",
+      "value": 1566869,
+      "unit": "million barrels",
+      "year": null,
+      "written": "1,566,869",
+      "quote": "World | 1,720,000 | 1,566,869 | 1,732,400 | 1,740,264 | | 84,568 | ~51",
+      "header": "Country | U.S. EIA | OPEC | BP | Eni | Others | Oil production2025Y(thousands of bbl/day) | Years ofproductionin reserve",
+      "source": {
+        "article": "List of countries by proven oil reserves",
+        "revision": 1373322550,
+        "date": "2026-09-05"
+      }
+    },
+    {
+      "id": "conventional_peak",
+      "label": "Year conventional oil production peaked",
+      "value": 2005,
+      "unit": "year",
+      "year": 2005,
+      "written": "2005",
+      "quote": "It has been recognized that conventional oil production has peaked around 2005–2006.",
+      "source": {
+        "article": "Peak oil",
+        "revision": 1389728029,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "oil_field_decline",
+      "label": "Yearly fall of output in 800 of the world's largest oil fields",
+      "value": 5.1,
+      "unit": "% a year",
+      "year": 2008,
+      "written": "5.1%",
+      "quote": "An annual rate of decline of 5.1% in 800 of the world's largest oil fields was reported by the International Energy Agency in their World Energy Outlook 2008.",
+      "source": {
+        "article": "Peak oil",
+        "revision": 1389728029,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "fossil_share_decades",
+      "label": "Share of fossil fuels in world energy supply over recent decades (IEA outlook of 2023)",
+      "value": 80,
+      "unit": "%",
+      "year": null,
+      "written": "80%",
+      "quote": "The share of fossil fuel in global energy supply – stuck for decades around 80% – starts to edge downwards and reaches 73% by 2030.",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "fed_by_fertiliser",
+      "label": "People fed by artificial fertilisers (lower figure)",
+      "value": 3500000000,
+      "unit": "people",
+      "year": 2015,
+      "written": "3.5 billion",
+      "quote": "According to Our World in Data, artificial fertilizers feed over 3.5 billion people as of 2015.",
+      "source": {
+        "article": "Peak oil",
+        "revision": 1389728029,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "gulf_cut_2026",
+      "label": "Oil production cut by the Gulf Arab states by 12 March 2026 (lower figure)",
+      "value": 10,
+      "unit": "million barrels a day",
+      "year": 2026,
+      "written": "10 million barrels per day",
+      "quote": "As of 12 March the Gulf Arab states cut their production by at least 10 million barrels per day.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hormuz_flow_oct_2026",
+      "label": "Oil flow through the strait in mid-October 2026 as a share of the flow before the war",
+      "value": 82,
+      "unit": "%",
+      "year": 2026,
+      "written": "82%",
+      "quote": "However, preliminary estimates put flows through Hormuz, including offshore transfers in the Gulf of Oman, at approximately 14 million barrels per day, or 82% of pre-war levels.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "oil_discoveries_passed",
+      "label": "Year since which yearly oil production has exceeded yearly oil discoveries",
+      "value": 1980,
+      "unit": "year",
+      "year": 1980,
+      "written": "1980",
+      "quote": "The peak of oil discoveries was in 1965, and oil production per year has surpassed oil discoveries every year since 1980.",
+      "source": {
+        "article": "Petroleum",
+        "revision": 1388903785,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "eroi_oil_2050",
+      "label": "Energy returned per unit invested, all oil liquids, forecast for 2050",
+      "value": 6.7,
+      "unit": "units of energy",
+      "year": 2050,
+      "written": "6.7",
+      "quote": "The weighted average standard EROI of all oil liquids (including coal-to-liquids, gas-to-liquids, biofuels, etc.) is expected to decrease from 44.4 in 1950 to 6.7 in 2050.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "pe_oil",
+      "label": "Share of oil in world primary energy use (substitution method)",
+      "value": 31.8,
+      "unit": "%",
+      "year": 2024,
+      "written": "31.8%",
+      "quote": "- Oil (31.8%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_coal",
+      "label": "Share of coal in world primary energy use (substitution method)",
+      "value": 26.4,
+      "unit": "%",
+      "year": 2024,
+      "written": "26.4%",
+      "quote": "- Coal (26.4%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_gas",
+      "label": "Share of natural gas in world primary energy use (substitution method)",
+      "value": 23.7,
+      "unit": "%",
+      "year": 2024,
+      "written": "23.7%",
+      "quote": "- Natural Gas (23.7%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_nuclear",
+      "label": "Share of nuclear fission in world primary energy use (substitution method)",
+      "value": 3.95,
+      "unit": "%",
+      "year": 2024,
+      "written": "3.95%",
+      "quote": "- Nuclear (3.95%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_hydro",
+      "label": "Share of hydropower in world primary energy use (substitution method)",
+      "value": 6.25,
+      "unit": "%",
+      "year": 2024,
+      "written": "6.25%",
+      "quote": "- Hydro (renewables) (6.25%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_wind",
+      "label": "Share of wind power in world primary energy use (substitution method)",
+      "value": 3.52,
+      "unit": "%",
+      "year": 2024,
+      "written": "3.52%",
+      "quote": "- Wind (renewables) (3.52%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pe_solar",
+      "label": "Share of solar power in world primary energy use (substitution method)",
+      "value": 2.96,
+      "unit": "%",
+      "year": 2024,
+      "written": "2.96%",
+      "quote": "- Solar (renewables) (2.96%)",
+      "header": "World total primary energy consumption by type in 2024 (substitution method)",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "elec_share_final",
+      "label": "Share of electricity in world final energy use",
+      "value": 22,
+      "unit": "%",
+      "year": 2018,
+      "written": "22%",
+      "quote": "This energy consists of fuel (78%) and electricity (22%).",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "tfc_pp_world",
+      "label": "World final energy use per person",
+      "value": 1.2,
+      "unit": "tonnes of oil equivalent a year",
+      "year": 2018,
+      "written": "1.2",
+      "quote": "World | 7,050 | 14% | 1,970 | 30% | 1.2",
+      "header": "Final consumption in most using countries and per person (as of 2018) | FuelMtoe | of whichrenewable | ElectricityMtoe | of whichrenewable | TFC pptoe",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "tfc_pp_usa",
+      "label": "Final energy use per person in the United States",
+      "value": 4.4,
+      "unit": "tonnes of oil equivalent a year",
+      "year": 2018,
+      "written": "4.4",
+      "quote": "United States | 1,106 | 8% | 339 | 19% | 4.4",
+      "header": "Final consumption in most using countries and per person (as of 2018) | FuelMtoe | of whichrenewable | ElectricityMtoe | of whichrenewable | TFC pptoe",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "tes_1990",
+      "label": "World total energy supply in 1990",
+      "value": 8700,
+      "unit": "Mtoe a year",
+      "year": 1990,
+      "written": "8,700",
+      "quote": "1990 | 8,700",
+      "header": "Year | TES",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "tes_2021",
+      "label": "World total energy supply in 2021",
+      "value": 14500,
+      "unit": "Mtoe a year",
+      "year": 2021,
+      "written": "14,500",
+      "quote": "2021 | 14,500",
+      "header": "Year | TES",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1990",
+      "label": "World population in 1990",
+      "value": 5316175862,
+      "unit": "people",
+      "year": 1990,
+      "written": "5,316,175,862",
+      "quote": "1990 | 5,316,175,862 | 1.77% | 92,471,554 | 36",
+      "header": "Year | Population | Yearly growth | Density(pop/km2) % | Number",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "pop_2021",
+      "label": "World population in 2021",
+      "value": 7909295151,
+      "unit": "people",
+      "year": 2021,
+      "written": "7,909,295,151",
+      "quote": "2021 | 7,909,295,151 | 0.87% | 68,342,271 | 53",
+      "header": "Year | Population | Yearly growth | Density(pop/km2) % | Number",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "pop_2015",
+      "label": "World population in 2015",
+      "value": 7426597537,
+      "unit": "people",
+      "year": 2015,
+      "written": "7,426,597,537",
+      "quote": "2015 | 7,426,597,537 | 1.19% | 87,584,118 | 50",
+      "header": "Year | Population | Yearly growth | Density(pop/km2) % | Number",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "elec_total",
+      "label": "World electricity generation",
+      "value": 30.85,
+      "unit": "PWh a year",
+      "year": 2024,
+      "written": "30.85",
+      "quote": "Total generation was 30.85 petawatt-hours.",
+      "header": "2024 world electricity generation by source in terawatt-hours (TWh).",
+      "source": {
+        "article": "World energy supply and consumption",
+        "revision": 1386973556,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "oil_world",
+      "label": "World crude oil production",
+      "value": 84533,
+      "unit": "thousand barrels a day",
+      "year": 2026,
+      "written": "84,533",
+      "quote": "World total | 84,533 |",
+      "header": "Country | Crude oil extractedJanuary 2026(thousand bbl/day) | Continent",
+      "source": {
+        "article": "List of countries by oil extraction",
+        "revision": 1389411368,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "oil_usa",
+      "label": "Crude oil production of the United States",
+      "value": 13246,
+      "unit": "thousand barrels a day",
+      "year": 2026,
+      "written": "13,246",
+      "quote": "United States | 13,246 | North America",
+      "header": "Country | Crude oil extractedJanuary 2026(thousand bbl/day) | Continent",
+      "source": {
+        "article": "List of countries by oil extraction",
+        "revision": 1389411368,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "oil_sau",
+      "label": "Crude oil production of Saudi Arabia",
+      "value": 10110,
+      "unit": "thousand barrels a day",
+      "year": 2026,
+      "written": "10,110",
+      "quote": "Saudi Arabia (OPEC) | 10,110 | Asia",
+      "header": "Country | Crude oil extractedJanuary 2026(thousand bbl/day) | Continent",
+      "source": {
+        "article": "List of countries by oil extraction",
+        "revision": 1389411368,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "oil_rus",
+      "label": "Crude oil production of Russia",
+      "value": 10027,
+      "unit": "thousand barrels a day",
+      "year": 2026,
+      "written": "10,027",
+      "quote": "Russia (OPEC+) | 10,027 | Asia/Europe",
+      "header": "Country | Crude oil extractedJanuary 2026(thousand bbl/day) | Continent",
+      "source": {
+        "article": "List of countries by oil extraction",
+        "revision": 1389411368,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "oil_reserves_ven",
+      "label": "Proven oil reserves of Venezuela (OPEC figures)",
+      "value": 303221,
+      "unit": "million barrels",
+      "year": null,
+      "written": "303,221",
+      "quote": "Venezuela *(OPEC) | 304,000 | 303,221 | 303,800 | 303,806 | | 968 | 858",
+      "header": "Country | U.S. EIA | OPEC | BP | Eni | Others | Oil production2025Y(thousands of bbl/day) | Years ofproductionin reserve",
+      "source": {
+        "article": "List of countries by proven oil reserves",
+        "revision": 1373322550,
+        "date": "2026-09-05"
+      }
+    },
+    {
+      "id": "oil_reserves_sau",
+      "label": "Proven oil reserves of Saudi Arabia (OPEC figures)",
+      "value": 267200,
+      "unit": "million barrels",
+      "year": null,
+      "written": "267,200",
+      "quote": "Saudi Arabia *(OPEC) | 267,000 | 267,200 | 297,500 | 258,481 | | 9,556 | 77",
+      "header": "Country | U.S. EIA | OPEC | BP | Eni | Others | Oil production2025Y(thousands of bbl/day) | Years ofproductionin reserve",
+      "source": {
+        "article": "List of countries by proven oil reserves",
+        "revision": 1373322550,
+        "date": "2026-09-05"
+      }
+    },
+    {
+      "id": "oil_reserves_irn",
+      "label": "Proven oil reserves of Iran (OPEC figures)",
+      "value": 208600,
+      "unit": "million barrels",
+      "year": null,
+      "written": "208,600",
+      "quote": "Iran *(OPEC) | 209,000 | 208,600 | 157,800 | 208,600 | | 4,194 | 136",
+      "header": "Country | U.S. EIA | OPEC | BP | Eni | Others | Oil production2025Y(thousands of bbl/day) | Years ofproductionin reserve",
+      "source": {
+        "article": "List of countries by proven oil reserves",
+        "revision": 1373322550,
+        "date": "2026-09-05"
+      }
+    },
+    {
+      "id": "opec_production_share",
+      "label": "Share of world crude oil production from the eleven OPEC members",
+      "value": 32,
+      "unit": "%",
+      "year": 2026,
+      "written": "32%",
+      "quote": "Approximately 73% of this total was produced by the ten largest producing countries, while about 32% came from the eleven members of OPEC.",
+      "source": {
+        "article": "List of countries by oil extraction",
+        "revision": 1389411368,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "oil_vehicle_share",
+      "label": "Share of vehicle fuel that is oil (no year or place given)",
+      "value": 89,
+      "unit": "%",
+      "year": null,
+      "written": "89 percent",
+      "quote": "About 89 percent of vehicular fuel needs are met by oil.",
+      "source": {
+        "article": "Petroleum",
+        "revision": 1388903785,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "malacca_oil",
+      "label": "Share of oil transported by sea that passes through the Strait of Malacca (lower figure)",
+      "value": 35,
+      "unit": "%",
+      "year": 2024,
+      "written": "35%",
+      "quote": "As of 2024, over 35% of oil transported by sea and 20% of gas flows through the strait.",
+      "source": {
+        "article": "Strait of Malacca",
+        "revision": 1387692086,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "hormuz_blocked_2026",
+      "label": "Year since which Iran has largely blocked shipping through the strait",
+      "value": 2026,
+      "unit": "year",
+      "year": 2026,
+      "written": "28 February 2026",
+      "quote": "Shipping traffic through the Strait of Hormuz, a major maritime choke point for world energy trade, has been largely blocked by Iran since 28 February 2026, when the United States and Israel launched an air war against Iran.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hormuz_capacity",
+      "label": "Oil that can pass through the Strait of Hormuz",
+      "value": 20,
+      "unit": "million barrels a day",
+      "year": 2026,
+      "written": "20 million barrels per day",
+      "quote": "The combined capacity of these pipelines is about nine million barrels per day, less than the roughly 20 million barrels per day that can pass through the strait.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hormuz_bypass",
+      "label": "Combined capacity of the pipelines that bypass the Strait of Hormuz",
+      "value": 9,
+      "unit": "million barrels a day",
+      "year": 2026,
+      "written": "nine million barrels per day",
+      "quote": "The combined capacity of these pipelines is about nine million barrels per day, less than the roughly 20 million barrels per day that can pass through the strait.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hormuz_seaborne",
+      "label": "Share of seaborne oil trade that passes through the strait",
+      "value": 25,
+      "unit": "%",
+      "year": 2025,
+      "written": "25%",
+      "quote": "During 2023–2025, 20% of the world's liquefied natural gas and 25% of seaborne oil trade passed through the strait annually.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "hormuz_lng",
+      "label": "Share of world liquefied natural gas that passes through the strait",
+      "value": 20,
+      "unit": "%",
+      "year": 2025,
+      "written": "20%",
+      "quote": "During 2023–2025, 20% of the world's liquefied natural gas and 25% of seaborne oil trade passed through the strait annually.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "hormuz_fertiliser",
+      "label": "Share of traded fertiliser that passes through the strait, upper figure",
+      "value": 30,
+      "unit": "%",
+      "year": null,
+      "written": "30%",
+      "quote": "Overall, up to 30% of internationally traded fertilizers normally transit the Strait of Hormuz.",
+      "source": {
+        "article": "Strait of Hormuz",
+        "revision": 1388435688,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "me_exports_prewar",
+      "label": "Middle Eastern oil exports by all routes before the war of 2026",
+      "value": 23.3,
+      "unit": "million barrels a day",
+      "year": null,
+      "written": "23.3 million",
+      "quote": "As of 21 October, the Middle Eastern oil exports, including shipments through the Strait of Hormuz and alternative routes, had averaged more than 24 million barrels per day in the week ending 18 October, exceeding the pre-war level of 23.3 million, according to Kpler.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "me_exports_oct_2026",
+      "label": "Middle Eastern oil exports by all routes, week to 18 October 2026 (lower figure)",
+      "value": 24,
+      "unit": "million barrels a day",
+      "year": 2026,
+      "written": "24 million barrels per day",
+      "quote": "As of 21 October, the Middle Eastern oil exports, including shipments through the Strait of Hormuz and alternative routes, had averaged more than 24 million barrels per day in the week ending 18 October, exceeding the pre-war level of 23.3 million, according to Kpler.",
+      "source": {
+        "article": "2026 Strait of Hormuz crisis",
+        "revision": 1389744978,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "gas_world",
+      "label": "World marketed natural gas production",
+      "value": 4341520,
+      "unit": "million cubic metres a year",
+      "year": 2025,
+      "written": "4,341,520",
+      "quote": "World total | 4,341,520 |",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_usa",
+      "label": "Natural gas production of the United States",
+      "value": 1116097,
+      "unit": "million cubic metres a year",
+      "year": 2025,
+      "written": "1,116,097",
+      "quote": "United States | 1,116,097 | North America",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_rus",
+      "label": "Natural gas production of Russia",
+      "value": 624737,
+      "unit": "million cubic metres a year",
+      "year": 2025,
+      "written": "624,737",
+      "quote": "Russia | 624,737 | Europe/Asia",
+      "header": "Country | Natural Gas Production2025 (million cubic meters) | Continent",
+      "source": {
+        "article": "List of countries by natural gas production",
+        "revision": 1365992966,
+        "date": "2026-07-25"
+      }
+    },
+    {
+      "id": "gas_reserves",
+      "label": "World proven natural gas reserves (OPEC figures)",
+      "value": 208890,
+      "unit": "billion cubic metres",
+      "year": 2024,
+      "written": "208,890",
+      "quote": "World | 205,500 (2020) | 208,890 (2024) | 188,100 (end of 2020) | 208,400 (start of 2011) | 4,218 (2024) | 50",
+      "header": "Country | U.S. EIA(2021) | OPEC(2018-2024) | BP(end of 2020) | CIA World Factbook (2006–18) | Production(2024) | Years ofproductionin reserve",
+      "source": {
+        "article": "List of countries by natural gas proven reserves",
+        "revision": 1367322361,
+        "date": "2026-08-02"
+      }
+    },
+    {
+      "id": "eroi_gas_2050",
+      "label": "Energy returned per unit invested, natural gas, forecast for 2050",
+      "value": 16.8,
+      "unit": "units of energy",
+      "year": 2050,
+      "written": "16.8",
+      "quote": "The standard EROI for natural gas is estimated to decrease from 141.5 in 1950 to an apparent plateau of 16.8 in 2050.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "coal_world",
+      "label": "World coal production",
+      "value": 8797.2,
+      "unit": "million tonnes a year",
+      "year": 2024,
+      "written": "8,797.2",
+      "quote": "World | 8,797.2 | 8,694.9 | 8,360.4 | 8,065.3 | 7,687.1",
+      "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020",
+      "source": {
+        "article": "List of countries by coal production",
+        "revision": 1353656961,
+        "date": "2026-05-11"
+      }
+    },
+    {
+      "id": "coal_chn",
+      "label": "Coal production of China",
+      "value": 4402.5,
+      "unit": "million tonnes a year",
+      "year": 2024,
+      "written": "4,402.5",
+      "quote": "China | 4,402.5 | 4,362.1 | 4,152.7 | 4,126.0 | 3,901.6",
+      "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020",
+      "source": {
+        "article": "List of countries by coal production",
+        "revision": 1353656961,
+        "date": "2026-05-11"
+      }
+    },
+    {
+      "id": "coal_ind",
+      "label": "Coal production of India",
+      "value": 1012.9,
+      "unit": "million tonnes a year",
+      "year": 2024,
+      "written": "1,012.9",
+      "quote": "India | 1,012.9 | 968.8 | 863.2 | 766.5 | 719.8",
+      "header": "Country | 2024 | 2023 | 2022 | 2021 | 2020",
+      "source": {
+        "article": "List of countries by coal production",
+        "revision": 1353656961,
+        "date": "2026-05-11"
+      }
+    },
+    {
+      "id": "coal_reserves",
+      "label": "World proven coal reserves",
+      "value": 1054782,
+      "unit": "million tonnes",
+      "year": 2018,
+      "written": "1,054,782",
+      "quote": "World | 734,903 | 100% | 319,879 | 100% | 1,054,782 | 100%",
+      "header": "Country | Anthracite & bituminous | Subbituminous & lignite | Total Tonnes(mil) | % | Tonnes(mil) | % | Tonnes(mil) | %",
+      "source": {
+        "article": "List of countries by coal reserves",
+        "revision": 1364507958,
+        "date": "2026-07-17"
+      }
+    },
+    {
+      "id": "nuc_world",
+      "label": "World nuclear electricity generation",
+      "value": 2617530,
+      "unit": "GWh a year",
+      "year": null,
+      "written": "2,617,530",
+      "quote": "World | 428 | 23 | 75 | 379,000 | 2,617,530 | 8.5% | 84.6% |",
+      "header": "Country | Reactors | Capacity(MW) | Generation(GWh) | % total | Capacityfactor | Notes In use | Suspended | Being built",
+      "source": {
+        "article": "Nuclear power by country",
+        "revision": 1389419043,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "nuc_usa",
+      "label": "Nuclear electricity generation of the United States",
+      "value": 781945,
+      "unit": "GWh a year",
+      "year": null,
+      "written": "781,945",
+      "quote": "United States | 94 | 0 | 0 | 96,952 | 781,945 | 18.2% | 92.5% |",
+      "header": "Country | Reactors | Capacity(MW) | Generation(GWh) | % total | Capacityfactor | Notes In use | Suspended | Being built",
+      "source": {
+        "article": "Nuclear power by country",
+        "revision": 1389419043,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "nuc_chn",
+      "label": "Nuclear electricity generation of China",
+      "value": 438628,
+      "unit": "GWh a year",
+      "year": null,
+      "written": "438,628",
+      "quote": "China | 61 | 0 | 36 | 59,892 | 438,628 | 5.0% | 92.25% |",
+      "header": "Country | Reactors | Capacity(MW) | Generation(GWh) | % total | Capacityfactor | Notes In use | Suspended | Being built",
+      "source": {
+        "article": "Nuclear power by country",
+        "revision": 1389419043,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "eroi_nuclear_low",
+      "label": "Energy returned per unit invested, nuclear plants, lowest of the range quoted",
+      "value": 20,
+      "unit": "units of energy",
+      "year": null,
+      "written": "20",
+      "quote": "The EROI for nuclear plants ranges from 20 to 81.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "u_world",
+      "label": "World uranium mine production",
+      "value": 49355,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "49,355",
+      "quote": "World | 49,355 | 100.00%",
+      "header": "Country/Region | Uranium production(2022) (tonnes U) | Percentage of WorldProduction (2022)",
+      "source": {
+        "article": "List of countries by uranium production",
+        "revision": 1346138931,
+        "date": "2026-03-30"
+      }
+    },
+    {
+      "id": "u_kaz",
+      "label": "Uranium mine production of Kazakhstan",
+      "value": 21227,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "21,227",
+      "quote": "Kazakhstan | 21,227 | 43.01%",
+      "header": "Country/Region | Uranium production(2022) (tonnes U) | Percentage of WorldProduction (2022)",
+      "source": {
+        "article": "List of countries by uranium production",
+        "revision": 1346138931,
+        "date": "2026-03-30"
+      }
+    },
+    {
+      "id": "u_can",
+      "label": "Uranium mine production of Canada",
+      "value": 7351,
+      "unit": "t a year",
+      "year": 2022,
+      "written": "7,351",
+      "quote": "Canada | 7,351 | 14.89%",
+      "header": "Country/Region | Uranium production(2022) (tonnes U) | Percentage of WorldProduction (2022)",
+      "source": {
+        "article": "List of countries by uranium production",
+        "revision": 1346138931,
+        "date": "2026-03-30"
+      }
+    },
+    {
+      "id": "u_resources",
+      "label": "World identified uranium resources recoverable below US$260 a kilogram",
+      "value": 8070400,
+      "unit": "t",
+      "year": 2019,
+      "written": "8,070,400",
+      "quote": "Total | | 8,070,400 | 2,818,415",
+      "header": "Country | Continent | Reserves as of2019 (tonnes) | Historical productionto 2014 (tonnes)",
+      "source": {
+        "article": "List of countries by uranium reserves",
+        "revision": 1387212336,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "u_requirements",
+      "label": "World uranium requirements",
+      "value": 65014,
+      "unit": "t a year",
+      "year": 2017,
+      "written": "65,014",
+      "quote": "World uranium requirements increased steadily to 65,014 tonnes (140 million pounds) in 2017.",
+      "source": {
+        "article": "Uranium market",
+        "revision": 1370581245,
+        "date": "2026-08-21"
+      }
+    },
+    {
+      "id": "u_secondary",
+      "label": "Share of uranium demand met from stocks, weapons and reprocessing rather than mines",
+      "value": 7,
+      "unit": "%",
+      "year": 2017,
+      "written": "7%",
+      "quote": "In 2017, about 7% of uranium demand was met from secondary resources.",
+      "source": {
+        "article": "Uranium mining",
+        "revision": 1389127593,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "rosatom_enrichment",
+      "label": "Rosatom's share of world uranium enrichment services",
+      "value": 36,
+      "unit": "%",
+      "year": 2019,
+      "written": "36%",
+      "quote": "Rosatom has a 38% world market share and in 2019 led in global uranium enrichment services (36%) and covers 17% of the global nuclear fuel market.",
+      "source": {
+        "article": "Rosatom",
+        "revision": 1388308008,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "urenco_share",
+      "label": "Urenco's share of the world market for enrichment services",
+      "value": 29,
+      "unit": "%",
+      "year": 2011,
+      "written": "29%",
+      "quote": "It supplies nuclear power stations in about 15 countries, and states that it had a 29% share of the global market for enrichment services in 2011.",
+      "source": {
+        "article": "Urenco Group",
+        "revision": 1389436395,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "hydro_shares",
+      "label": "China's share of world hydroelectric generation",
+      "value": 30,
+      "unit": "%",
+      "year": 2022,
+      "written": "30%",
+      "quote": "Of the world total, China (30%) produced the most, followed by Brazil (10%), Canada (9.2%), the United States (5.8%) and Russia (4.6%).",
+      "source": {
+        "article": "Hydroelectricity",
+        "revision": 1389724427,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "eroi_hydro",
+      "label": "Energy returned per unit invested, hydropower plant run for about 100 years",
+      "value": 110,
+      "unit": "units of energy",
+      "year": null,
+      "written": "110",
+      "quote": "The EROI for hydropower plants averages about 110 when it is run for about 100 years.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "solar_panels_china",
+      "label": "China's share of world solar panel production",
+      "value": 85,
+      "unit": "%",
+      "year": null,
+      "written": "85%",
+      "quote": "China is currently the largest producer and installer of solar power capacity; globally, it produces 98% of solar wafers, 92% of solar cells and 85% of solar panels, and accounted for more than 55% of global installed solar capacity in the first half of 2025.",
+      "source": {
+        "article": "Solar power",
+        "revision": 1389729340,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "polysilicon_china",
+      "label": "China's share of world polysilicon production",
+      "value": 80,
+      "unit": "%",
+      "year": 2021,
+      "written": "80%",
+      "quote": "In 2021 China produced about 80% of the polysilicon, 95% of wafers, 80% of cells and 70% of modules.",
+      "source": {
+        "article": "List of photovoltaics companies",
+        "revision": 1377138923,
+        "date": "2026-09-28"
+      }
+    },
+    {
+      "id": "solar_added",
+      "label": "Solar capacity added worldwide in one year",
+      "value": 600,
+      "unit": "GW a year",
+      "year": 2025,
+      "written": "600 GW",
+      "quote": "According to the International Energy Agency (IEA), annual global solar PV capacity additions increased by approximately 12% in 2025, surpassing 600 GW in a single year for the first time and bringing cumulative global installed solar PV capacity to around 2,800 GW (2.8 TW), making solar PV the power generation technology with the largest installed capacity worldwide.",
+      "source": {
+        "article": "Solar power",
+        "revision": 1389729340,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "solar_capacity",
+      "label": "Solar capacity installed worldwide",
+      "value": 2800,
+      "unit": "GW",
+      "year": 2025,
+      "written": "2,800 GW",
+      "quote": "According to the International Energy Agency (IEA), annual global solar PV capacity additions increased by approximately 12% in 2025, surpassing 600 GW in a single year for the first time and bringing cumulative global installed solar PV capacity to around 2,800 GW (2.8 TW), making solar PV the power generation technology with the largest installed capacity worldwide.",
+      "source": {
+        "article": "Solar power",
+        "revision": 1389729340,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "eroi_pv_low",
+      "label": "Energy returned per unit invested, solar panels, lowest mean in a 2015 review",
+      "value": 8.7,
+      "unit": "units of energy",
+      "year": 2015,
+      "written": "8.7",
+      "quote": "In this study, which uses an insolation of 1700 kWh/m2/yr and a system lifetime of 30 years, mean harmonised EROIs between 8.7 and 34.2 were found.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "wind_cap_world",
+      "label": "Wind capacity installed worldwide",
+      "value": 1291.23,
+      "unit": "GW",
+      "year": 2025,
+      "written": "1291.23",
+      "quote": "World | 2711.90 | 8.55 | 1291.23 | 14.0 | 24%",
+      "header": "Country | Gen(TWh) | %gen. | Cap.(GW) | % cap.growth | Cap.fac.",
+      "source": {
+        "article": "Wind power by country",
+        "revision": 1377863329,
+        "date": "2026-10-01"
+      }
+    },
+    {
+      "id": "wind_growth",
+      "label": "Growth of world wind capacity in one year",
+      "value": 14,
+      "unit": "% a year",
+      "year": 2025,
+      "written": "14.0",
+      "quote": "World | 2711.90 | 8.55 | 1291.23 | 14.0 | 24%",
+      "header": "Country | Gen(TWh) | %gen. | Cap.(GW) | % cap.growth | Cap.fac.",
+      "source": {
+        "article": "Wind power by country",
+        "revision": 1377863329,
+        "date": "2026-10-01"
+      }
+    },
+    {
+      "id": "wind_cap_chn",
+      "label": "Wind capacity installed in China",
+      "value": 640.63,
+      "unit": "GW",
+      "year": 2025,
+      "written": "640.63",
+      "quote": "China | 1135.43 | 10.73 | 640.63 | 22.9 | 20%",
+      "header": "Country | Gen(TWh) | %gen. | Cap.(GW) | % cap.growth | Cap.fac.",
+      "source": {
+        "article": "Wind power by country",
+        "revision": 1377863329,
+        "date": "2026-10-01"
+      }
+    },
+    {
+      "id": "wind_cap_usa",
+      "label": "Wind capacity installed in the United States",
+      "value": 158.83,
+      "unit": "GW",
+      "year": 2025,
+      "written": "158.83",
+      "quote": "United States | 464.39 | 10.27 | 158.83 | 4.1 | 33%",
+      "header": "Country | Gen(TWh) | %gen. | Cap.(GW) | % cap.growth | Cap.fac.",
+      "source": {
+        "article": "Wind power by country",
+        "revision": 1377863329,
+        "date": "2026-10-01"
+      }
+    },
+    {
+      "id": "eroi_wind",
+      "label": "Energy returned per unit invested, operating wind turbines",
+      "value": 19.8,
+      "unit": "units of energy",
+      "year": 2018,
+      "written": "19.8",
+      "quote": "Data collected in 2018 found that the EROI of operational wind turbines averaged 19.8 with high variability depending on wind conditions and wind turbine size.",
+      "source": {
+        "article": "Energy return on investment",
+        "revision": 1378571525,
+        "date": "2026-10-05"
+      }
+    },
+    {
+      "id": "transformer_lead_weeks",
+      "label": "Average lead time for a power transformer, low end of the quoted 128 to 160 weeks",
+      "value": 128,
+      "unit": "weeks",
+      "year": 2026,
+      "written": "128",
+      "quote": "By 2026, rapid electricity demand growth from hyperscale AI data centers, renewable energy and aging power grids leads to a global power transformer shortage, industry data indicates an average lead time of 128 to 160 weeks .",
+      "source": {
+        "article": "Sieyuan Electric",
+        "revision": 1388229142,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "al_world",
+      "label": "World primary aluminium production",
+      "value": 72000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "72,000",
+      "quote": "World | 72,000 | 142,000 | 450,000 | 29,000,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "al_chn",
+      "label": "Primary aluminium production of China",
+      "value": 43000,
+      "unit": "thousand t a year",
+      "year": 2024,
+      "written": "43,000",
+      "quote": "China | 43,000 | 84,000 | 93,000 | 680,000",
+      "header": "Country | Primaryaluminium | Aluminiumoxide | Bauxite Production | Reserves",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "cu_world",
+      "label": "World copper mine production",
+      "value": 23000000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "23,000,000",
+      "quote": "World | 70,769,394 | 23,000,000 | 27,000,000 | 20,769,394 | 980,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "cu_chl",
+      "label": "Copper mine production of Chile",
+      "value": 5300000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "5,300,000",
+      "quote": "Chile | 8,312,400 | 5,300,000 | 1,900,000 | 1,112,400 | 190,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "cu_cod",
+      "label": "Copper mine production of the Democratic Republic of the Congo",
+      "value": 3300000,
+      "unit": "t a year",
+      "year": 2024,
+      "written": "3,300,000",
+      "quote": "Congo (Kinshasa) | 5,964,441 | 3,300,000 | 2,500,000 | 164,441 | 80,000,000",
+      "header": "Country | Production | Reserves Total | Mine | Refinery | Smelter",
+      "source": {
+        "article": "Lists of countries by mineral production",
+        "revision": 1385439452,
+        "date": "2026-11-13"
+      }
+    },
+    {
+      "id": "battery_cells_china",
+      "label": "China's share of world lithium-ion battery cell production capacity",
+      "value": 80,
+      "unit": "%",
+      "year": null,
+      "written": "80%",
+      "quote": "China accounts for approximately 80% of global lithium-ion battery cell production capacity, as well as an estimated 85% of cathode active material production and more than 90% of anode active material production.",
+      "source": {
+        "article": "Lithium-ion battery",
+        "revision": 1389652184,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "psh_energy",
+      "label": "Energy that all pumped-storage plants can hold",
+      "value": 9000,
+      "unit": "GWh",
+      "year": 2025,
+      "written": "9000 GWh",
+      "quote": "As of 2025, according to International Hydropower Association, worldwide PSH provides 200 GW power and 9000 GWh energy storage, while the Battery energy storage system market is catching up very fast in terms of power generation capacity.",
+      "source": {
+        "article": "Pumped-storage hydroelectricity",
+        "revision": 1378829469,
+        "date": "2026-10-06"
+      }
+    },
+    {
+      "id": "nif_out",
+      "label": "Fusion energy released in the National Ignition Facility shot of December 2022",
+      "value": 3.15,
+      "unit": "MJ",
+      "year": 2022,
+      "written": "3.15 MJ",
+      "quote": "The reaction of hydrogen fuel at the facility produced about 3.15 MJ of energy while consuming 2.05 MJ of input.",
+      "source": {
+        "article": "Fusion power",
+        "revision": 1389723769,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "nif_grid",
+      "label": "Grid energy drawn by the lasers for that shot",
+      "value": 322,
+      "unit": "MJ",
+      "year": 2022,
+      "written": "322 MJ",
+      "quote": "However, while the fusion reactions may have produced more than 3 megajoules of energy—more than was delivered to the target—NIF's 192 lasers consumed 322 MJ of grid energy in the conversion process.",
+      "source": {
+        "article": "Fusion power",
+        "revision": 1389723769,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "nif_2025",
+      "label": "Fusion energy reached in National Ignition Facility tests in 2025",
+      "value": 8.6,
+      "unit": "MJ",
+      "year": 2025,
+      "written": "8.6 MJ",
+      "quote": "In 2025, tests reached 8.6 MJ.",
+      "source": {
+        "article": "National Ignition Facility",
+        "revision": 1389727230,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "iter_dt",
+      "label": "Year ITER plans to start deuterium–tritium operation",
+      "value": 2039,
+      "unit": "year",
+      "year": 2039,
+      "written": "2039",
+      "quote": "In July 2024, ITER announced a new schedule which included full plasma current in 2034, the start of operations with a deuterium-deuterium plasma in 2035, and deuterium-tritium operations in 2039.",
+      "source": {
+        "article": "ITER",
+        "revision": 1388411580,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "tritium_supply",
+      "label": "World supply of tritium, one of the two fuels of a fusion reactor",
+      "value": 20,
+      "unit": "kg a year",
+      "year": null,
+      "written": "20 kilograms per year",
+      "quote": "The second isotope, tritium, only occurs in trace amounts in nature and the estimated world's supply (mainly produced by the heavy-water CANDU fission reactors) is just 20 kilograms per year, insufficient for power plants.",
+      "source": {
+        "article": "ITER",
+        "revision": 1388411580,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "ammonia_china",
+      "label": "China's share of world ammonia production",
+      "value": 29,
+      "unit": "%",
+      "year": 2023,
+      "written": "29%",
+      "quote": "Based on the annual production in 2023 the major part (~70%) of the production facilities are based in China (29%), India (9.5%), USA (9.5%), Russia (9.5%), Indonesia (4%), Iran (2.9%), Egypt (2.7%), and middle Saudi Arabia (2.7%).",
+      "source": {
+        "article": "Ammonia production",
+        "revision": 1389721450,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "ammonia_from_gas",
+      "label": "Share of world ammonia made from natural gas",
+      "value": 72,
+      "unit": "%",
+      "year": 2012,
+      "written": "72%",
+      "quote": "As of 2012, the global production of ammonia produced from natural gas using the steam reforming process was 72%; however, in China as of 2022, natural gas and coal were responsible for 20% and 75% respectively.",
+      "source": {
+        "article": "Haber–Bosch process",
+        "revision": 1389528162,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "gas_for_ammonia",
+      "label": "Share of world natural gas production used by the Haber–Bosch process, upper figure",
+      "value": 5,
+      "unit": "%",
+      "year": null,
+      "written": "3–5%",
+      "quote": "The Haber–Bosch process consumes 3–5% of the world's natural gas production (around 1–2% of the world's energy supply).",
+      "source": {
+        "article": "Haber–Bosch process",
+        "revision": 1389528162,
+        "date": "2026-12-04"
+      }
+    }
+  ]
+}

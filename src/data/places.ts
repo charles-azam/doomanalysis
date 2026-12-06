@@ -20,7 +20,13 @@ function middle({ shape }: { shape: Feature<Geometry, { name: string }> }): [num
   return geoCentroid(largest)
 }
 
-const byNumeric = new Map(features.filter((shape) => shape.id !== undefined).map((shape) => [String(shape.id), shape]))
+// The map gives some territories their state's code (the Ashmore and Cartier Islands carry Australia's): the largest shape is the country.
+const byNumeric = new Map<string, Feature<Geometry, { name: string }>>()
+for (const shape of features) {
+  if (shape.id === undefined) continue
+  const known = byNumeric.get(String(shape.id))
+  if (known === undefined || geoArea(shape) > geoArea(known)) byNumeric.set(String(shape.id), shape)
+}
 
 /** The place for an ISO 3166-1 alpha-3 code, or undefined if the code is unknown or the map does not have it. */
 export function placeOf({ iso3 }: { iso3: string }): Place | undefined {

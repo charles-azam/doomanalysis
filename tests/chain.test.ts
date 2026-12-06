@@ -8,7 +8,7 @@ import { chainIds, chainProblems, evaluate, formulaNames, weakestFirst, type Cha
 import { buildModel, summarize } from '../src/model/futures.ts'
 import { layout } from '../src/model/schema.ts'
 import { htmlToText } from '../src/model/wikitext.ts'
-import { formatMeasure, formatPercent, worldThings } from '../src/model/world.ts'
+import { formatMeasure, formatPercent, holderMarks, largestHolders, rankFigure, worldThings } from '../src/model/world.ts'
 import { isoCodes, placeOf } from '../src/data/places.ts'
 import { plan } from '../src/data/plan.ts'
 import { questions } from '../src/data/questions.ts'
@@ -91,6 +91,22 @@ test('mock chain: an article becomes text, a chain is checked and ranked, placed
   assert.equal(ranked[0].figures.topHolder?.place, 'CHL')
   assert.ok(Math.abs((ranked[0].figures.topShare ?? 0) - 0.6) < 1e-9)
   assert.deepEqual(ranked[0].figures.measures.map((entry) => entry.value), [20, 0.1])
+  // A box shows the figure it is ranked by; a box with no such figure carries no rank.
+  const named = (holder: { place: string; who?: string }): string => holder.who ?? holder.place
+  assert.deepEqual(ranked.map((entry) => [entry.ranked, rankFigure({ kind: 'enabler', figures: entry.figures, nameOf: named })]), [[true, 'CHL 60%'], [false, 'Refino']])
+  const harm: Chain = {
+    id: 'war',
+    kind: 'cause',
+    top: 'harm',
+    scenario: [],
+    nodes: [
+      { id: 'harm', name: 'Harm', what: 'People hurt.', needs: ['rumour', 'blast'], holders: [], measures: [], missing: [] },
+      { id: 'rumour', name: 'Rumour', what: 'Nothing counted.', needs: [], holders: [], measures: [{ kind: 'years', label: 'Since the last one', formula: 'per_robot / 2' }], missing: [] },
+      { id: 'blast', name: 'Blast', what: 'A blast.', needs: [], holderLabel: 'where it happened', holders: [{ place: 'CHL', share: null, factId: 'mine_chile' }], measures: [{ kind: 'exposure', label: 'People hit', formula: 'per_robot / 100' }], missing: [] },
+    ],
+    facts: mock.facts,
+  }
+  assert.deepEqual(weakestFirst({ chain: harm }).map((entry) => [entry.node.id, entry.ranked, rankFigure({ kind: 'cause', figures: entry.figures, nameOf: named })]), [['blast', true, '2% of humanity'], ['rumour', false, '']])
 
   // On the globe: holders placed, largest first, with what each goes into.
   const things = worldThings({ chains: [mock], placeOf: (iso3) => placeOf({ iso3: iso3 }) })
@@ -101,11 +117,22 @@ test('mock chain: an article becomes text, a chain is checked and ranked, placed
   assert.deepEqual(things[0].measures, ["Reserves at today's production: 20 years", 'A billion robots against a year of production: 10%'])
   assert.equal(things[1].holders[0].who, 'Refino')
   assert.equal(placeOf({ iso3: 'TWN' })?.name, 'Taiwan')
+  assert.equal(placeOf({ iso3: 'AUS' })?.name, 'Australia')
   const france = placeOf({ iso3: 'FRA' })?.point ?? [0, 0]
   assert.ok(france[0] > -5 && france[0] < 9 && france[1] > 42 && france[1] < 51, 'France is placed in Europe')
   assert.equal(formatPercent({ share: 0.074 }), '7.4%')
   assert.equal(formatMeasure({ kind: 'need', value: 2.74 }), '2.7 times')
   assert.equal(formatMeasure({ kind: 'exposure', value: 0.03 }), '3% of humanity')
+  assert.equal(formatMeasure({ kind: 'years', value: 1 }), '1 year')
+  assert.deepEqual(holderMarks({ holders: things[0].holders, most: 5 }).map((mark) => mark.label), ['Chile 60%', 'Peru 20%'])
+  // The same mine quoted by a second chain is one thing on the globe, kept under the first chain; a harm carries its share of humanity.
+  const twin: Chain = { ...mock, id: 'energy', nodes: mock.nodes.map((node) => (node.id === 'widgetite' ? { ...node, name: 'Widgetite wire' } : node)) }
+  const merged = worldThings({ chains: [mock, twin, harm], placeOf: (iso3) => placeOf({ iso3: iso3 }) })
+  assert.deepEqual(merged.map((thing) => thing.key), ['materials/widgetite', 'materials/refining', 'energy/refining', 'war/blast'])
+  assert.deepEqual(merged[0].also, [{ chain: 'energy', name: 'Widgetite wire', path: ['Widgetite wire', 'The economy'] }])
+  assert.deepEqual(merged[2].from, ['materials/widgetite'])
+  assert.deepEqual([merged[3].kind, merged[3].exposure, merged[3].rank], ['cause', 0.02, 1])
+  assert.deepEqual(largestHolders({ things: merged }).map((entry) => [entry.name, entry.things.length]), [['Chile', 1]])
 
   // Drawn: the top on the left, each box in the column of its longest way down, an edge per need, no two boxes on each other.
   const schema = layout({ chain: mock, order: ranked.map((entry) => entry.node.id) })
@@ -117,7 +144,7 @@ test('mock chain: an article becomes text, a chain is checked and ranked, placed
   // Put to a model: the facts, the computed figures and the assumption are in the state; each form reads back onto one scale.
   const yesNo: Question = { id: 'q', kind: 'noul', chains: ['materials'], assume: ['No superintelligence exists before 2100.'], ask: 'Widgetite runs short before 2100.', askNot: 'Widgetite never runs short before 2100.' }
   const state = stateText({ question: yesNo, chains: [mock], extra: ['An outside fact.'], reversed: false })
-  for (const expected of ['[2] Wikipedia, "Widgetite" (2026-01-01), table row under [Country | Tonnes]: Chile | 12,000,000', 'An outside fact.', 'Widgetite: CHL holds 60% of world mine production in 2024.', "Widgetite. Reserves at today's production: 20 years.", 'Take as given:\n- No superintelligence exists before 2100.']) {
+  for (const expected of ['[2] Wikipedia, "Widgetite" (2026-01-01), table row under [Country | Tonnes]: Chile | 12,000,000', 'An outside fact.', 'Widgetite: CHL holds 60% of world mine production in 2024.', 'Widgetite: PER holds 20% of world mine production in 2024.', "Widgetite. Reserves at today's production: 20 years.", 'Take as given:\n- No superintelligence exists before 2100.']) {
     assert.ok(state.includes(expected), `the state lacks: ${expected}\n${state}`)
   }
   const asked = forms({ question: yesNo, chains: [mock], extra: [], model: 'mock/model' })
@@ -151,6 +178,7 @@ test('mock answers: every question has an answer the simulation can use', () => 
 test('real data: every chain on the site is sound', () => {
   const directory = join(import.meta.dirname, '..', 'src', 'data', 'chains')
   const files = readdirSync(directory).filter((name) => name.endsWith('.json'))
+  assert.deepEqual([...files].sort(), chainIds.map((id) => `${id}.json`).sort())
   for (const name of files) {
     const chain = JSON.parse(readFileSync(join(directory, name), 'utf8')) as Chain
     assert.equal(`${chain.id}.json`, name)

@@ -1,0 +1,1513 @@
+{
+  "id": "nature",
+  "kind": "cause",
+  "top": "nature",
+  "scenario": [],
+  "nodes": [
+    {
+      "id": "nature",
+      "name": "Nature kills",
+      "what": "Deaths and lost living conditions from natural disasters, 2026 to 2100.",
+      "needs": [
+        "harvests",
+        "grid",
+        "impacts",
+        "large_impacts",
+        "eruptions",
+        "supervolcanoes",
+        "earthquakes",
+        "tsunamis",
+        "floods_storms",
+        "cosmic",
+        "climate_swings",
+        "mass_extinctions",
+        "unknown"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Killed by the famines of the 1877–1878 El Niño, the largest recorded toll in this chain",
+          "formula": "el_nino_share / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by natural disasters over the ten years of the 2010s (5.4 million in the 1920s), against the 2013 population",
+          "formula": "disaster_deaths_2010s / pop_2013"
+        }
+      ],
+      "missing": [
+        "Deaths from natural disasters per decade before 1900, as a share of humanity",
+        "Chance that two large disasters fall in the same decade"
+      ]
+    },
+    {
+      "id": "harvests",
+      "name": "Failed harvests and famine",
+      "what": "Crops lost to cold, drought or flood until food runs out.",
+      "needs": [
+        "winter",
+        "el_nino",
+        "climate_swings",
+        "floods_storms",
+        "grid"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Killed by the Great European Famine of 1315–1317, against the world population of 1300",
+          "formula": "great_famine_deaths / pop_1300"
+        }
+      ],
+      "missing": [
+        "World grain stocks, in days of consumption",
+        "Share of the world harvest lost in 1816, as one figure",
+        "People who would starve if world yields fell by 38–48%"
+      ]
+    },
+    {
+      "id": "winter",
+      "name": "Volcanic and impact winter",
+      "what": "Sulfur and dust in the stratosphere dim the Sun and cool the Earth for years.",
+      "needs": [
+        "eruptions",
+        "supervolcanoes",
+        "large_impacts"
+      ],
+      "holderLabel": "where the famine of 1601–1603 followed an eruption in Peru (no world share given)",
+      "holders": [
+        {
+          "place": "RUS",
+          "share": null,
+          "factId": "russian_famine_deaths"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Share of humans an impact winter could kill, at most; the size of the impact is not given",
+          "formula": "impact_winter_kill_share / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by the Russian famine of 1601–1603, linked to a VEI 6 eruption in Peru, against the 1600 population",
+          "formula": "russian_famine_deaths / pop_1600"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths blamed on the cooling of 1816 after Tambora, against the 1820 population",
+          "formula": "cooling_1816_deaths / pop_1820"
+        },
+        {
+          "kind": "years",
+          "label": "Years with no full temperature recovery after a Toba-size sulfate load, at least (climate models)",
+          "formula": "toba_recovery_years"
+        }
+      ],
+      "missing": [
+        "Famine deaths of 1816–1817 by region",
+        "Deaths worldwide after the Laki eruption of 1783, as one count",
+        "Human population before and after the Toba eruption"
+      ]
+    },
+    {
+      "id": "el_nino",
+      "name": "El Niño droughts",
+      "what": "Warm Pacific years that bring drought to Asia, Africa and South America at once.",
+      "needs": [],
+      "holderLabel": "deaths in the famines of 1876–1879 (no shares given)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "china_famine_deaths"
+        },
+        {
+          "place": "IND",
+          "share": null,
+          "factId": "india_famine_deaths"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Killed by the famines of the 1877–1878 El Niño, more than 50 million people",
+          "formula": "el_nino_share / 100"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed in the northern China and India famines of 1876–1879 alone, high estimates, against the 1875 population",
+          "formula": "(china_famine_deaths + india_famine_deaths) / pop_1875"
+        },
+        {
+          "kind": "exposure",
+          "label": "Short of food in the El Niño of 2015–2016, against the 2015 population",
+          "formula": "el_nino_2015_people / pop_2015"
+        }
+      ],
+      "missing": [
+        "How often an El Niño as strong as that of 1877–1878 occurs",
+        "Share of the 1876–1879 famine deaths due to drought alone, not to policy",
+        "Deaths in Brazil and Africa in 1877–1879"
+      ]
+    },
+    {
+      "id": "climate_swings",
+      "name": "Natural cooling and ice ages",
+      "what": "Cold spells of decades to millennia, from abrupt shifts to glacial periods.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Glacial cycles per century: one every 100,000 years over the last 800,000 years",
+          "formula": "100 / glacial_cycle_years"
+        },
+        {
+          "kind": "years",
+          "label": "Years before the next glacial period would begin, at least (orbital forcing)",
+          "formula": "next_glacial_years"
+        }
+      ],
+      "missing": [
+        "Deaths from the Little Ice Age, as one world count",
+        "Chance of an abrupt cooling such as the Younger Dryas before 2100"
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "Power grid failure",
+      "what": "High-voltage transformers damaged by the currents a geomagnetic storm induces in long lines.",
+      "needs": [
+        "solar_storms"
+      ],
+      "holderLabel": "country of the 130 million people in the 2008 study (no world share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "metatech_people"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Left without power in the United States by a storm the size of 1921, one 2008 study, disputed",
+          "formula": "metatech_people / pop_2008"
+        },
+        {
+          "kind": "exposure",
+          "label": "Left without power for nine hours in Quebec by the storm of March 1989, against the 1989 population",
+          "formula": "quebec_1989_people / pop_1989"
+        },
+        {
+          "kind": "years",
+          "label": "Recovery time after a Carrington-size storm, long end of four to ten years",
+          "formula": "storm_recovery_years"
+        }
+      ],
+      "missing": [
+        "High-voltage transformers in the world, and how many are made a year",
+        "People without power for more than a month after a Carrington-size storm, world count"
+      ]
+    },
+    {
+      "id": "solar_storms",
+      "name": "Geomagnetic storms",
+      "what": "Eruptions of the Sun that strike the Earth's magnetic field, as in the Carrington Event of 1859 and the near miss of July 2012.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Carrington-size storms per century, from ice cores: about one per 500 years",
+          "formula": "100 / carrington_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Carrington-class storms per century, from a 0.46%–1.88% chance in 2018–2027, top of range",
+          "formula": "storm_chance_decade / 100 * 10"
+        }
+      ],
+      "missing": [
+        "Chance per decade from studies other than the 2019 one",
+        "Deaths from any geomagnetic storm on record"
+      ]
+    },
+    {
+      "id": "impacts",
+      "name": "Airbursts and impacts under 1 km",
+      "what": "Asteroids from tens to hundreds of metres, such as Chelyabinsk in 2013 and Tunguska in 1908.",
+      "needs": [
+        "near_earth_objects"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Airbursts of 20 m objects per century (Chelyabinsk size): about one every 60 years",
+          "formula": "100 / airburst_20m_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Tunguska-size events per century: about one every thousand years",
+          "formula": "100 / tunguska_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Impacts of objects of 140 m or more per century: about one in 30,000 years",
+          "formula": "100 / neo_140m_interval"
+        },
+        {
+          "kind": "exposure",
+          "label": "Injured by the Chelyabinsk airburst of 2013; no deaths",
+          "formula": "chelyabinsk_injured / pop_2013"
+        }
+      ],
+      "missing": [
+        "Deaths expected from a Tunguska-size airburst over a large city"
+      ]
+    },
+    {
+      "id": "large_impacts",
+      "name": "Impacts of 1 km and more",
+      "what": "Asteroids or comets large enough to cool the whole planet, such as Chicxulub.",
+      "needs": [
+        "near_earth_objects"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Impacts of 1 km asteroids per century: one every 500,000 years on average",
+          "formula": "100 / impact_1km_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Impacts that would end humanity: one chance in a million before 2100, taken as one century",
+          "formula": "1 / impact_extinction_odds"
+        },
+        {
+          "kind": "years",
+          "label": "Years since the last known impact of 10 km or more (Chicxulub)",
+          "formula": "last_10km_impact"
+        }
+      ],
+      "missing": [
+        "Share of humanity killed by an impact, by size of the object",
+        "Chance of an impact of 1 km or more before 2100 from the objects already tracked"
+      ]
+    },
+    {
+      "id": "near_earth_objects",
+      "name": "Near-Earth objects",
+      "what": "Asteroids and comets whose orbits come close to the Earth's, found or not yet found.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Impacts per century by an object of 140 m or more not yet found, if 38% are found as in 2023",
+          "formula": "(100 - neo_140m_found) / 100 * 100 / neo_140m_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Impacts per century by a 1 km asteroid not yet found, if 911 of 981 are found as in 2021",
+          "formula": "(neo_1km_total - neo_1km_known) / neo_1km_total * 100 / impact_1km_interval"
+        }
+      ],
+      "missing": [
+        "Long-period comets: how many cross the Earth's orbit, and with how much warning"
+      ]
+    },
+    {
+      "id": "eruptions",
+      "name": "Large volcanic eruptions (VEI 6 and 7)",
+      "what": "Eruptions one or two steps below the largest class, such as Tambora in 1815.",
+      "needs": [],
+      "holderLabel": "site of the Tambora eruption of 1815, VEI 7 (no share given)",
+      "holders": [
+        {
+          "place": "IDN",
+          "share": null,
+          "factId": "tambora_deaths"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Eruptions of VEI 6 per century: one every 50–100 years, short end",
+          "formula": "100 / vei6_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Eruptions of VEI 7 per century: one every 500–1,000 years, short end",
+          "formula": "100 / vei7_interval"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by the Tambora eruption of 1815, low end of 71,000–121,000, against the 1820 population",
+          "formula": "tambora_deaths / pop_1820"
+        }
+      ],
+      "missing": [
+        "Deaths expected from a VEI 7 eruption with today's population"
+      ]
+    },
+    {
+      "id": "supervolcanoes",
+      "name": "Supervolcanic eruptions (VEI 8)",
+      "what": "Eruptions of the largest class, such as Toba, Taupō and Yellowstone.",
+      "needs": [],
+      "holderLabel": "three of the sites of VEI 8 eruptions in the last million years, largest first (no shares given)",
+      "holders": [
+        {
+          "place": "IDN",
+          "share": null,
+          "factId": "toba_years_ago"
+        },
+        {
+          "place": "NZL",
+          "share": null,
+          "factId": "oruanui_years_ago"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "yellowstone_years_ago"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "People whose crops a Toba-size ash fall on India could destroy for one or two seasons, against the 2015 population",
+          "formula": "toba_ash_people / pop_2015"
+        },
+        {
+          "kind": "frequency",
+          "label": "Supervolcanic eruptions per century: a 2024 estimate of 0.67% per century",
+          "formula": "supervolcano_chance_century / 100"
+        },
+        {
+          "kind": "frequency",
+          "label": "VEI 8 eruptions per century: on the order of one every 50,000 years",
+          "formula": "100 / vei8_interval"
+        },
+        {
+          "kind": "years",
+          "label": "Years since the last VEI 8 eruption (Oruanui, New Zealand)",
+          "formula": "oruanui_years_ago"
+        }
+      ],
+      "missing": [
+        "Share of humanity a VEI 8 eruption would kill",
+        "Chance of a VEI 8 eruption before 2100, by volcano"
+      ]
+    },
+    {
+      "id": "earthquakes",
+      "name": "Earthquakes",
+      "what": "Ground shaking along faults that brings buildings down.",
+      "needs": [],
+      "holderLabel": "where the earthquakes of 1976 and 2004 killed most (no shares given)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "tangshan_deaths"
+        },
+        {
+          "place": "IDN",
+          "share": null,
+          "factId": "tsunami_deaths_indonesia"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Dead or moved away after the Shaanxi earthquake of 1556 (about 100,000 direct deaths), against the 1600 population",
+          "formula": "shaanxi_lost / pop_1600"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by the Tangshan earthquake of 1976, scholars' estimate",
+          "formula": "tangshan_deaths / pop_1976"
+        }
+      ],
+      "missing": [
+        "How often an earthquake kills more than 100,000 people",
+        "People living in large cities on active faults"
+      ]
+    },
+    {
+      "id": "tsunamis",
+      "name": "Tsunamis",
+      "what": "Sea waves raised by an earthquake, an eruption or a landslide that flood coasts.",
+      "needs": [
+        "earthquakes",
+        "eruptions"
+      ],
+      "holderLabel": "estimated deaths in the Indian Ocean tsunami of 2004",
+      "holders": [
+        {
+          "place": "IDN",
+          "share": "tsunami_deaths_indonesia / tsunami_deaths",
+          "factId": "tsunami_deaths_indonesia"
+        },
+        {
+          "place": "LKA",
+          "share": "tsunami_deaths_sri_lanka / tsunami_deaths",
+          "factId": "tsunami_deaths_sri_lanka"
+        },
+        {
+          "place": "IND",
+          "share": "tsunami_deaths_india / tsunami_deaths",
+          "factId": "tsunami_deaths_india"
+        },
+        {
+          "place": "THA",
+          "share": "tsunami_deaths_thailand / tsunami_deaths",
+          "factId": "tsunami_deaths_thailand"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Killed by the Indian Ocean earthquake and tsunami of 2004",
+          "formula": "tsunami_deaths / pop_2004"
+        }
+      ],
+      "missing": [
+        "How often a tsunami kills more than 100,000 people",
+        "People living on coasts that face a subduction zone"
+      ]
+    },
+    {
+      "id": "floods_storms",
+      "name": "Floods and cyclones",
+      "what": "River floods and tropical storms over crowded plains and deltas.",
+      "needs": [],
+      "holderLabel": "sites of the deadliest flood and the deadliest tropical cyclone listed (no shares given)",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "china_floods_deaths"
+        },
+        {
+          "place": "BGD",
+          "share": null,
+          "factId": "bhola_deaths"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Affected by the 1931 China floods, upper estimate of later historians, against the 1930 population",
+          "formula": "china_floods_affected_high / pop_1930"
+        },
+        {
+          "kind": "exposure",
+          "label": "Affected by the 1931 China floods, government estimate of the time, against the 1930 population",
+          "formula": "china_floods_affected / pop_1930"
+        },
+        {
+          "kind": "exposure",
+          "label": "Killed by the 1931 China floods, high end of 422,499–4,000,000, against the 1930 population",
+          "formula": "china_floods_deaths / pop_1930"
+        }
+      ],
+      "missing": [
+        "People living on flood plains and deltas, world count"
+      ]
+    },
+    {
+      "id": "cosmic",
+      "name": "Gamma-ray bursts and nearby supernovae",
+      "what": "Stellar explosions close enough to strip the ozone layer.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Supernovae within 10 parsecs per century: one every 240 million years, one estimate",
+          "formula": "100 / supernova_interval"
+        },
+        {
+          "kind": "frequency",
+          "label": "Gamma-ray bursts from dangerously close supernovae per century: two or more per billion years",
+          "formula": "grb_per_billion_years / 10000000"
+        }
+      ],
+      "missing": [
+        "Share of humanity killed if half the ozone layer were lost"
+      ]
+    },
+    {
+      "id": "mass_extinctions",
+      "name": "Mass extinctions",
+      "what": "Times when a large share of all species died out: the base rate for the worst case.",
+      "needs": [
+        "large_impacts",
+        "supervolcanoes",
+        "cosmic",
+        "climate_swings"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Major mass extinctions per century: five in the last 540 million years, the low count",
+          "formula": "mass_extinctions_count / (mass_extinctions_span / 100)"
+        }
+      ],
+      "missing": [
+        "Share of humans who would survive an event the size of the five mass extinctions"
+      ]
+    },
+    {
+      "id": "unknown",
+      "name": "The unknown",
+      "what": "Natural risks not listed here, bounded by how long humans have survived them.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Upper bound on natural extinction risk, as events per century: less than 1 in 14,000 a year",
+          "formula": "100 / natural_risk_bound"
+        }
+      ],
+      "missing": [
+        "Chance of a natural event of a kind never yet observed"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "pop_1300",
+      "label": "World population in 1300 (Gapminder column)",
+      "value": 432000000,
+      "unit": "people",
+      "year": 1300,
+      "written": "432M",
+      "quote": "1300 | 500M |  |  | 392M | 432M | 360M | 400M |  |  | 432M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1600",
+      "label": "World population in 1600 (Gapminder column)",
+      "value": 579000000,
+      "unit": "people",
+      "year": 1600,
+      "written": "579M",
+      "quote": "1600 | 600M |  | 556M | 554M | 579M | 545M |  |  | 498M | 579M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1820",
+      "label": "World population in 1820 (Gapminder column)",
+      "value": 1093000000,
+      "unit": "people",
+      "year": 1820,
+      "written": "1,093M",
+      "quote": "1820 |  |  | 1,042M |  |  |  |  |  |  | 1,093M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1875",
+      "label": "World population in 1875 (Gapminder column)",
+      "value": 1383000000,
+      "unit": "people",
+      "year": 1875,
+      "written": "1,383M",
+      "quote": "1875 |  |  |  |  |  | 1,325M |  |  |  | 1,383M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1930",
+      "label": "World population in 1930 (Gapminder column)",
+      "value": 2100000000,
+      "unit": "people",
+      "year": 1930,
+      "written": "2,100M",
+      "quote": "1930 |  | 2,070M |  | 2,092M |  |  |  |  | 2,145M | 2,100M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1976",
+      "label": "World population in 1976 (United Nations column)",
+      "value": 4146135850,
+      "unit": "people",
+      "year": 1976,
+      "written": "4,146,135,850",
+      "quote": "1976 | 4,160,185,010 |  | 4,146,135,850 | 4,122,922,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1989",
+      "label": "World population in 1989 (United Nations column)",
+      "value": 5230000000,
+      "unit": "people",
+      "year": 1989,
+      "written": "5,230,000,000",
+      "quote": "1989 | 5,201,440,110 |  | 5,230,000,000 | 5,153,239,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_2004",
+      "label": "World population in 2004 (United Nations column)",
+      "value": 6435705595,
+      "unit": "people",
+      "year": 2004,
+      "written": "6,435,705,595",
+      "quote": "2004 | 6,395,699,509 | 6,396,000,000 | 6,435,705,595 | 6,361,171,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_2008",
+      "label": "World population in 2008 (United Nations column)",
+      "value": 6753649228,
+      "unit": "people",
+      "year": 2008,
+      "written": "6,753,649,228",
+      "quote": "2008 | 6,709,049,780 | 6,705,000,000 | 6,753,649,228 | 6,681,610,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_2013",
+      "label": "World population in 2013 (United Nations column)",
+      "value": 7162119434,
+      "unit": "people",
+      "year": 2013,
+      "written": "7,162,119,434",
+      "quote": "2013 | 7,092,128,094 | 7,136,796,000 | 7,162,119,434 | 7,093,643,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_2015",
+      "label": "World population in 2015 (United Nations column), the latest in the table",
+      "value": 7349472000,
+      "unit": "people",
+      "year": 2015,
+      "written": "7,349,472,000",
+      "quote": "2015 | 7,247,892,788 | 7,336,435,000 | 7,349,472,000 | 7,263,546,000 |  |  |  |  |  |",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "disaster_deaths_2010s",
+      "label": "Deaths from natural disasters in the 2010s (5.4 million in the 1920s)",
+      "value": 400000,
+      "unit": "deaths in ten years",
+      "year": null,
+      "written": "400,000",
+      "quote": "In the 1920s, 5.4 million people died from natural disasters while in the 2010s, just 400,000 did.",
+      "source": {
+        "article": "Extreme weather",
+        "revision": 1389487950,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "airburst_20m_interval",
+      "label": "Years between airbursts of 20 m objects, the size of Chelyabinsk",
+      "value": 60,
+      "unit": "years",
+      "year": null,
+      "written": "60 years",
+      "quote": "It is estimated that the frequency of airbursts from objects 20 metres (66 ft) across is about once in every 60 years.",
+      "source": {
+        "article": "Chelyabinsk meteor",
+        "revision": 1388814576,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "chelyabinsk_injured",
+      "label": "People injured by the Chelyabinsk airburst; no deaths",
+      "value": 1491,
+      "unit": "people",
+      "year": 2013,
+      "written": "1,491",
+      "quote": "1,491 people were injured seriously enough to seek medical treatment.",
+      "source": {
+        "article": "Chelyabinsk meteor",
+        "revision": 1388814576,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "tunguska_interval",
+      "label": "Years between Tunguska-size events, recent estimates",
+      "value": 1000,
+      "unit": "years",
+      "year": null,
+      "written": "thousand years",
+      "quote": "More recent estimates place Tunguska-sized events at about once every thousand years, with five-kiloton air bursts averaging about once per year.",
+      "source": {
+        "article": "Tunguska event",
+        "revision": 1389349994,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "impact_1km_interval",
+      "label": "Years between impacts of 1 km asteroids, on average",
+      "value": 500000,
+      "unit": "years",
+      "year": null,
+      "written": "500,000 years",
+      "quote": "Asteroids with a 1 km (3,280 ft) diameter strike Earth every 500,000 years on average.",
+      "source": {
+        "article": "Impact event",
+        "revision": 1389168930,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "last_10km_impact",
+      "label": "Years since the last known impact of 10 km or more (Chicxulub)",
+      "value": 66000000,
+      "unit": "years",
+      "year": null,
+      "written": "66 million years ago",
+      "quote": "The last known impact of an object of 10 km (6.2 mi) or more in diameter was at the Cretaceous–Paleogene extinction event 66 million years ago.",
+      "source": {
+        "article": "Impact event",
+        "revision": 1389168930,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "impact_extinction_odds",
+      "label": "Chance of an impact that ends humanity before 2100: one in this many",
+      "value": 1000000,
+      "unit": "one in",
+      "year": null,
+      "written": "one in a million",
+      "quote": "For example, a comet or asteroid impact event sufficient in scale to cause an impact winter that would cause human extinction before the year 2100 has been estimated at one in a million.",
+      "source": {
+        "article": "Human extinction",
+        "revision": 1377696976,
+        "date": "2026-09-30"
+      }
+    },
+    {
+      "id": "impact_winter_kill_share",
+      "label": "Share of the human population an impact winter could kill, at most",
+      "value": 25,
+      "unit": "% of humans",
+      "year": null,
+      "written": "25%",
+      "quote": "This lack of food would ultimately lead to other mass extinctions of other animals that are higher up on the food chain and possibly kill up to 25% of the human population.",
+      "source": {
+        "article": "Impact winter",
+        "revision": 1388393660,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "neo_1km_total",
+      "label": "Estimated number of near-Earth asteroids larger than 1 km, 2021 study",
+      "value": 981,
+      "unit": "asteroids",
+      "year": 2021,
+      "written": "981±19",
+      "quote": "A September 2021 study revised the estimated number of NEAs with a diameter larger than 1 km (using both WISE data and the absolute brightness lower than 17.75 as proxy) slightly upwards to 981±19, of which 911 were discovered at the time, but reduced the estimated number of asteroids brighter than absolute magnitude of 22.0 (as proxy for a diameter of 140 m) to under 20,000, of which about half were discovered at the time.",
+      "source": {
+        "article": "Near-Earth object",
+        "revision": 1388933585,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "neo_1km_known",
+      "label": "Near-Earth asteroids larger than 1 km that had been found, 2021 study",
+      "value": 911,
+      "unit": "asteroids",
+      "year": 2021,
+      "written": "911",
+      "quote": "A September 2021 study revised the estimated number of NEAs with a diameter larger than 1 km (using both WISE data and the absolute brightness lower than 17.75 as proxy) slightly upwards to 981±19, of which 911 were discovered at the time, but reduced the estimated number of asteroids brighter than absolute magnitude of 22.0 (as proxy for a diameter of 140 m) to under 20,000, of which about half were discovered at the time.",
+      "source": {
+        "article": "Near-Earth object",
+        "revision": 1388933585,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "neo_140m_interval",
+      "label": "Years between impacts of objects of 140 m or more",
+      "value": 30000,
+      "unit": "years",
+      "year": 2020,
+      "written": "30,000 years",
+      "quote": "In September 2020, it was estimated that about half of these have been found, but objects of this size hit the Earth only about once in 30,000 years.",
+      "source": {
+        "article": "Near-Earth object",
+        "revision": 1388933585,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "neo_140m_found",
+      "label": "Share of near-Earth objects of 140 m or more that had been found by 2023",
+      "value": 38,
+      "unit": "%",
+      "year": 2023,
+      "written": "38%",
+      "quote": "In December 2023, using a lower absolute brightness estimate for smaller asteroids, the ratio of discovered NEOs with diameters of 140 m (460 ft) or greater was estimated at 38%.",
+      "source": {
+        "article": "Near-Earth object",
+        "revision": 1388933585,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "vei6_interval",
+      "label": "Years between eruptions of VEI 6, short end of 50–100",
+      "value": 50,
+      "unit": "years",
+      "year": null,
+      "written": "50–100 years",
+      "quote": "6 | ≥ 10 km3 | Plinian / Ultra-Plinian | Colossal | > 30 km | 50–100 years | substantial | substantial",
+      "header": "VEI | Ejecta volume(bulk) | Classification | Description | Plume | Periodicity | Troposphericinjection | Stratosphericinjection",
+      "source": {
+        "article": "Volcanic explosivity index",
+        "revision": 1380834975,
+        "date": "2026-10-18"
+      }
+    },
+    {
+      "id": "vei7_interval",
+      "label": "Years between eruptions of VEI 7, short end of 500–1,000",
+      "value": 500,
+      "unit": "years",
+      "year": null,
+      "written": "500–1,000 years",
+      "quote": "7 | ≥ 100 km3 | Ultra-Plinian | Super-colossal | > 40 km | 500–1,000 years | substantial | substantial",
+      "header": "VEI | Ejecta volume(bulk) | Classification | Description | Plume | Periodicity | Troposphericinjection | Stratosphericinjection",
+      "source": {
+        "article": "Volcanic explosivity index",
+        "revision": 1380834975,
+        "date": "2026-10-18"
+      }
+    },
+    {
+      "id": "vei8_interval",
+      "label": "Years between VEI 8 eruptions, order of magnitude",
+      "value": 50000,
+      "unit": "years",
+      "year": null,
+      "written": "50,000 years",
+      "quote": "Considering the estimated frequency is on the order of once in 50,000 years, there are likely many such eruptions in the last 132 Mya that are not yet known.",
+      "source": {
+        "article": "Volcanic explosivity index",
+        "revision": 1380834975,
+        "date": "2026-10-18"
+      }
+    },
+    {
+      "id": "supervolcano_chance_century",
+      "label": "Chance of a supervolcanic eruption per century, 2024 estimate (0.0067% a year)",
+      "value": 0.67,
+      "unit": "% per century",
+      "year": 2024,
+      "written": "0.67% per century",
+      "quote": "On November 13, 2024, the American Enterprise Institute estimated an annual probability of supervolcanic eruption around 0.0067% (0.67% per century on average).",
+      "source": {
+        "article": "Human extinction",
+        "revision": 1377696976,
+        "date": "2026-09-30"
+      }
+    },
+    {
+      "id": "tambora_deaths",
+      "label": "Deaths from the Tambora eruption of 1815, low end of 71,000–121,000",
+      "value": 71000,
+      "unit": "deaths",
+      "year": 1815,
+      "written": ">71,000–121,000",
+      "quote": "1815 eruption of Mount Tambora | Indonesia / Dutch East-Indies | Ring of Fire | 1815 | 43 | 7 | −0.5 | >71,000–121,000",
+      "header": "Eruptions | Country | Location | Year | Column height (km) | Volcanic Explosivity Index | N. Hemisphere summer anomaly (°C) | Fatalities",
+      "source": {
+        "article": "1815 eruption of Mount Tambora",
+        "revision": 1388638730,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "cooling_1816_deaths",
+      "label": "Deaths blamed on the cooling of 1816, the Year Without a Summer",
+      "value": 90000,
+      "unit": "deaths",
+      "year": 1816,
+      "written": "90,000",
+      "quote": "This cooling directly or indirectly caused 90,000 deaths.",
+      "source": {
+        "article": "1815 eruption of Mount Tambora",
+        "revision": 1388638730,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "russian_famine_deaths",
+      "label": "Deaths in the Russian famine of 1601–1603, linked to the 1600 Huaynaputina eruption",
+      "value": 2000000,
+      "unit": "deaths",
+      "year": 1602,
+      "written": "two million",
+      "quote": "The Russian famine of 1601–1603, Russia's worst famine in terms of proportional effect on the population, killed perhaps two million people: about 30% of the Russian people.",
+      "source": {
+        "article": "Russian famine of 1601–1603",
+        "revision": 1381433468,
+        "date": "2026-10-22"
+      }
+    },
+    {
+      "id": "oruanui_years_ago",
+      "label": "Years since the Oruanui eruption of Taupō, the last VEI 8 eruption",
+      "value": 26500,
+      "unit": "years",
+      "year": null,
+      "written": "26,500",
+      "quote": "Oruanui eruption | Taupō Volcanic Zone | North Island, New Zealand | Taupō Volcano (Lake Taupō) | 26,500 | 1,170 km3 |",
+      "header": "Name | Zone | Location | Notes | Years ago (approx.) | Ejecta bulk volume (approx.) | Reference",
+      "source": {
+        "article": "Supervolcano",
+        "revision": 1384695340,
+        "date": "2026-11-09"
+      }
+    },
+    {
+      "id": "toba_years_ago",
+      "label": "Years since the Toba eruption in Sumatra (2,800–13,200 km3)",
+      "value": 74000,
+      "unit": "years",
+      "year": null,
+      "written": "74,000",
+      "quote": "Youngest Toba eruption | Toba Caldera, North Sumatra | Sumatra, Indonesia | Produced 439–631 million tons of sulfuric acid. Largest eruption in the last 25 million years. | 74,000 | 2,800–13,200 km3 |",
+      "header": "Name | Zone | Location | Notes | Years ago (approx.) | Ejecta bulk volume (approx.) | Reference",
+      "source": {
+        "article": "Supervolcano",
+        "revision": 1384695340,
+        "date": "2026-11-09"
+      }
+    },
+    {
+      "id": "yellowstone_years_ago",
+      "label": "Years since the Lava Creek eruption of Yellowstone",
+      "value": 640000,
+      "unit": "years",
+      "year": null,
+      "written": "640,000",
+      "quote": "Lava Creek eruption | Yellowstone hotspot | Idaho, Montana, and Wyoming, United States | Lava Creek Tuff; consisted of two distinct eruptions separated by years | 640,000 | 1,000 km3 |",
+      "header": "Name | Zone | Location | Notes | Years ago (approx.) | Ejecta bulk volume (approx.) | Reference",
+      "source": {
+        "article": "Supervolcano",
+        "revision": 1384695340,
+        "date": "2026-11-09"
+      }
+    },
+    {
+      "id": "toba_ash_people",
+      "label": "People whose crops a Toba-size ash fall on India could destroy for one or two seasons",
+      "value": 2000000000,
+      "unit": "people",
+      "year": null,
+      "written": "two billion people",
+      "quote": "If that happened in some densely populated agricultural area, such as India, it could destroy one or two seasons of crops for two billion people.",
+      "source": {
+        "article": "Global catastrophe scenarios",
+        "revision": 1388592000,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "toba_recovery_years",
+      "label": "Years with no full recovery after a Toba-size sulfate load (models, cooling 2.3–4.1 K)",
+      "value": 10,
+      "unit": "years",
+      "year": null,
+      "written": "10 years",
+      "quote": "Global climate models simulate peak global mean cooling of 2.3 to 4.1 K for this amount of erupted sulfate aerosols, and complete temperature recovery does not occur within 10 years.",
+      "source": {
+        "article": "Volcanic winter",
+        "revision": 1385846598,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "carrington_interval",
+      "label": "Years between storms as strong as the Carrington Event, from ice cores",
+      "value": 500,
+      "unit": "years",
+      "year": null,
+      "written": "500 years",
+      "quote": "Ice cores show evidence that events of similar intensity recur at an average rate of approximately once per 500 years.",
+      "source": {
+        "article": "Geomagnetic storm",
+        "revision": 1388239986,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "storm_chance_decade",
+      "label": "Chance of a Carrington-class storm hitting Earth in 2018–2027, top of 0.46%–1.88%",
+      "value": 1.88,
+      "unit": "% in ten years",
+      "year": 2019,
+      "written": "1.88%",
+      "quote": "In 2019, researchers used an alternative method (Weibull distribution) and estimated the chance of Earth being hit by a Carrington-class storm between 2018 and 2027 to be between 0.46% and 1.88%.",
+      "source": {
+        "article": "Coronal mass ejection",
+        "revision": 1382215972,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "metatech_people",
+      "label": "People in the United States left without power by a storm the size of 1921, 2008 study",
+      "value": 130000000,
+      "unit": "people",
+      "year": 2008,
+      "written": "130 million",
+      "quote": "A 2008 study by Metatech corporation concluded that a storm with a strength comparable to that of 1921 would destroy more than 300 transformers and leave over 130 million people without power in the United States, costing several trillion dollars.",
+      "source": {
+        "article": "Geomagnetic storm",
+        "revision": 1388239986,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "quebec_1989_people",
+      "label": "People left without power for nine hours in Quebec by the storm of March 1989",
+      "value": 6000000,
+      "unit": "people",
+      "year": 1989,
+      "written": "Six million",
+      "quote": "Six million people were left without power for nine hours.",
+      "source": {
+        "article": "Geomagnetic storm",
+        "revision": 1388239986,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "storm_recovery_years",
+      "label": "Recovery time after a Carrington-size storm, long end of four to ten years",
+      "value": 10,
+      "unit": "years",
+      "year": 2012,
+      "written": "four to ten years",
+      "quote": "Ying D. Liu, professor at China's State Key Laboratory of Space Weather, estimated that the recovery time from such a disaster would have been about four to ten years.",
+      "source": {
+        "article": "July 2012 solar storm",
+        "revision": 1369616627,
+        "date": "2026-08-16"
+      }
+    },
+    {
+      "id": "storm_yield_loss",
+      "label": "World crop yields lost after a large geomagnetic storm cuts farm inputs, at most",
+      "value": 48,
+      "unit": "% of yields",
+      "year": null,
+      "written": "38–48%",
+      "quote": "This has been estimated to potentially reduce yields by 38–48% globally, with yield losses of up to 75% in some areas like Central Europe.",
+      "source": {
+        "article": "Carrington Event",
+        "revision": 1389407487,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "tangshan_deaths",
+      "label": "Deaths in the Tangshan earthquake of 1976, scholars' estimate",
+      "value": 300000,
+      "unit": "deaths",
+      "year": 1976,
+      "written": "300,000+",
+      "quote": "1976 Tangshan earthquake | July 27, 1976 | Hebei, China | 300,000+ | 7.6 | Internal Tangshan reports found 263,299 local deaths. Official nationwide deaths stated to be 242,769. Scholars estimated >300,000.",
+      "header": "Event | Date | Location | Fatal­ities | Magni­tude | Notes on fatalities",
+      "source": {
+        "article": "Lists of earthquakes",
+        "revision": 1389711640,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "shaanxi_lost",
+      "label": "People gone from the registers after the 1556 Shaanxi earthquake: dead or moved away",
+      "value": 830000,
+      "unit": "people",
+      "year": 1556,
+      "written": "830,000",
+      "quote": "Modern estimates by China Earthquake Administration's publications put the direct deaths from the earthquake to be roughly 100,000, while 730,000 either migrated away or died from famine and plagues, which summed up to a total reduction of 830,000 people in Imperial hukou registration.",
+      "source": {
+        "article": "1556 Shaanxi earthquake",
+        "revision": 1389444643,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "tsunami_deaths",
+      "label": "Estimated deaths in the Indian Ocean earthquake and tsunami of 2004",
+      "value": 227898,
+      "unit": "deaths",
+      "year": 2004,
+      "written": "227,898",
+      "quote": "Total estimates | 184,167 | 227,898 | 125,000 | 43,789 | 1,740,000 |",
+      "header": "Affected country[a] | Confirmed deaths | Estimated deaths[b] | Injured | Missing | Displaced | Ref",
+      "source": {
+        "article": "2004 Indian Ocean earthquake and tsunami",
+        "revision": 1388978643,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "tsunami_deaths_indonesia",
+      "label": "Estimated deaths in Indonesia, 2004 earthquake and tsunami",
+      "value": 167540,
+      "unit": "deaths",
+      "year": 2004,
+      "written": "167,540",
+      "quote": "Indonesia | 130,736 | 167,540 |  | 37,063 | 500,000+ |",
+      "header": "Affected country[a] | Confirmed deaths | Estimated deaths[b] | Injured | Missing | Displaced | Ref",
+      "source": {
+        "article": "2004 Indian Ocean earthquake and tsunami",
+        "revision": 1388978643,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "tsunami_deaths_sri_lanka",
+      "label": "Estimated deaths in Sri Lanka, 2004 tsunami",
+      "value": 35322,
+      "unit": "deaths",
+      "year": 2004,
+      "written": "35,322",
+      "quote": "Sri Lanka | 35,322[c] | 35,322 | 21,411 |  | 516,150 |",
+      "header": "Affected country[a] | Confirmed deaths | Estimated deaths[b] | Injured | Missing | Displaced | Ref",
+      "source": {
+        "article": "2004 Indian Ocean earthquake and tsunami",
+        "revision": 1388978643,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "tsunami_deaths_india",
+      "label": "Estimated deaths in India, 2004 tsunami",
+      "value": 16269,
+      "unit": "deaths",
+      "year": 2004,
+      "written": "16,269",
+      "quote": "India | 12,405 | 16,269 |  | 3,874 | 647,599 |",
+      "header": "Affected country[a] | Confirmed deaths | Estimated deaths[b] | Injured | Missing | Displaced | Ref",
+      "source": {
+        "article": "2004 Indian Ocean earthquake and tsunami",
+        "revision": 1388978643,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "tsunami_deaths_thailand",
+      "label": "Estimated deaths in Thailand, 2004 tsunami",
+      "value": 8212,
+      "unit": "deaths",
+      "year": 2004,
+      "written": "8,212",
+      "quote": "Thailand | 5,395[d] | 8,212 | 8,457 | 2,817 | 7,000 |",
+      "header": "Affected country[a] | Confirmed deaths | Estimated deaths[b] | Injured | Missing | Displaced | Ref",
+      "source": {
+        "article": "2004 Indian Ocean earthquake and tsunami",
+        "revision": 1388978643,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "china_floods_deaths",
+      "label": "Deaths in the 1931 China floods, high end of 422,499–4,000,000",
+      "value": 4000000,
+      "unit": "deaths",
+      "year": 1931,
+      "written": "422,499–4,000,000",
+      "quote": "1. | 422,499–4,000,000 | 1931 China floods | China | 1931",
+      "header": "Rank | Death toll | Event | Location | Date",
+      "source": {
+        "article": "List of natural disasters by death toll",
+        "revision": 1386845564,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "china_floods_affected",
+      "label": "People affected by the 1931 China floods, government estimate of the time",
+      "value": 25000000,
+      "unit": "people",
+      "year": 1931,
+      "written": "25 million",
+      "quote": "At the time the government estimated that 25 million people had been affected by the flood.",
+      "source": {
+        "article": "1931 China floods",
+        "revision": 1382281276,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "china_floods_affected_high",
+      "label": "People affected by the 1931 China floods, upper estimate of later historians",
+      "value": 53000000,
+      "unit": "people",
+      "year": 1931,
+      "written": "53 million",
+      "quote": "Historians since have suggested that the true number may have been as many as 53 million.",
+      "source": {
+        "article": "1931 China floods",
+        "revision": 1382281276,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "bhola_deaths",
+      "label": "Deaths in the 1970 Bhola cyclone, the deadliest tropical cyclone listed",
+      "value": 500000,
+      "unit": "deaths",
+      "year": 1970,
+      "written": "500,000+",
+      "quote": "1. | 500,000+ | 1970 Bhola cyclone | East Pakistan (now Bangladesh) | November 13, 1970",
+      "header": "Rank | Death toll | Event | Location | Date",
+      "source": {
+        "article": "List of natural disasters by death toll",
+        "revision": 1386845564,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "el_nino_share",
+      "label": "Share of humanity killed by the famines of the 1877–1878 El Niño (over 50 million people)",
+      "value": 3,
+      "unit": "% of world population",
+      "year": 1878,
+      "written": "3%",
+      "quote": "The event led to famines that killed more than 50 million people, about 3% of the global population of the time.",
+      "source": {
+        "article": "1877–1878 El Niño event",
+        "revision": 1388690064,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "china_famine_deaths",
+      "label": "Deaths in the Northern Chinese Famine of 1876–1879, high end",
+      "value": 13000000,
+      "unit": "deaths",
+      "year": 1878,
+      "written": "9,000,000–13,000,000",
+      "quote": "3. | 9,000,000–13,000,000 | Northern Chinese Famine of 1876–1879 | 1876–1879",
+      "header": "Rank | Death toll | Event | Location | Date",
+      "source": {
+        "article": "List of natural disasters by death toll",
+        "revision": 1386845564,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "india_famine_deaths",
+      "label": "Deaths in the Indian Great Famine of 1876–1878",
+      "value": 8200000,
+      "unit": "deaths",
+      "year": 1877,
+      "written": "8,200,000",
+      "quote": "10. | 8,200,000 | Indian Great Famine of 1876–1878 | British India | 1876–1878",
+      "header": "Rank | Death toll | Event | Location | Date",
+      "source": {
+        "article": "List of natural disasters by death toll",
+        "revision": 1386845564,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "el_nino_2015_people",
+      "label": "People short of food in the El Niño of 2015–2016",
+      "value": 60000000,
+      "unit": "people",
+      "year": 2016,
+      "written": "60 million",
+      "quote": "In 2015/2016, this caused food shortages affecting over 60 million people.",
+      "source": {
+        "article": "El Niño–Southern Oscillation",
+        "revision": 1389170683,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "great_famine_deaths",
+      "label": "Deaths in the Great European Famine of 1315–1317",
+      "value": 7500000,
+      "unit": "deaths",
+      "year": 1316,
+      "written": "7,500,000",
+      "quote": "7. | 7,500,000 | Great European Famine | Europe | 1315–1317",
+      "header": "Rank | Death toll | Event | Location | Date",
+      "source": {
+        "article": "List of natural disasters by death toll",
+        "revision": 1386845564,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "supernova_interval",
+      "label": "Years between supernovae within 10 parsecs of the Earth, one estimate",
+      "value": 240000000,
+      "unit": "years",
+      "year": null,
+      "written": "240 million years",
+      "quote": "An example is that on average, one supernova explosion occurs within 10 parsecs (33 light-years) of the Earth every 240 million years.",
+      "source": {
+        "article": "Near-Earth supernova",
+        "revision": 1388844260,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "grb_per_billion_years",
+      "label": "Gamma-ray bursts from dangerously close supernovae per billion years, at least",
+      "value": 2,
+      "unit": "per billion years",
+      "year": null,
+      "written": "two or more times per billion years",
+      "quote": "Gamma ray bursts from \"dangerously close\" supernova explosions occur two or more times per billion years, and this has been proposed as the cause of the end-Ordovician extinction, which resulted in the death of nearly 60% of the oceanic life on Earth.",
+      "source": {
+        "article": "Near-Earth supernova",
+        "revision": 1388844260,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "mass_extinctions_count",
+      "label": "Major mass extinctions in the last 540 million years, the low count",
+      "value": 5,
+      "unit": "events",
+      "year": null,
+      "written": "as few as five",
+      "quote": "Estimates of the number of major mass extinctions in the last 540 million years range from as few as five to more than twenty.",
+      "source": {
+        "article": "Extinction event",
+        "revision": 1389453749,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "mass_extinctions_span",
+      "label": "Span of time over which those mass extinctions are counted",
+      "value": 540000000,
+      "unit": "years",
+      "year": null,
+      "written": "540 million years",
+      "quote": "Estimates of the number of major mass extinctions in the last 540 million years range from as few as five to more than twenty.",
+      "source": {
+        "article": "Extinction event",
+        "revision": 1389453749,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "natural_risk_bound",
+      "label": "Upper bound on the yearly risk of natural extinction: one chance in this many years",
+      "value": 14000,
+      "unit": "years",
+      "year": null,
+      "written": "1 in 14,000 per year",
+      "quote": "Based on a formalization of this argument, researchers have concluded that we can be confident that natural risk is lower than 1 in 14,000 per year (equivalent to 1 in 140 per century, on average).",
+      "source": {
+        "article": "Human extinction",
+        "revision": 1377696976,
+        "date": "2026-09-30"
+      }
+    },
+    {
+      "id": "glacial_cycle_years",
+      "label": "Years in one glacial cycle, over the last 800,000 years",
+      "value": 100000,
+      "unit": "years",
+      "year": null,
+      "written": "100,000 years",
+      "quote": "In particular, during the last 800,000 years, the dominant period of glacial–interglacial oscillation has been 100,000 years, which corresponds to changes in Earth's orbital eccentricity and orbital inclination.",
+      "source": {
+        "article": "Ice age",
+        "revision": 1383894898,
+        "date": "2026-11-05"
+      }
+    },
+    {
+      "id": "next_glacial_years",
+      "label": "Years before the next glacial period would begin, at least (orbital forcing)",
+      "value": 50000,
+      "unit": "years",
+      "year": null,
+      "written": "50,000 years",
+      "quote": "Predicted changes in orbital forcing suggest that the next glacial period would begin at least 50,000 years from now.",
+      "source": {
+        "article": "Ice age",
+        "revision": 1383894898,
+        "date": "2026-11-05"
+      }
+    }
+  ]
+}

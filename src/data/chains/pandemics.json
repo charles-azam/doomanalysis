@@ -1,0 +1,1581 @@
+{
+  "id": "pandemics",
+  "kind": "cause",
+  "top": "disease",
+  "scenario": [],
+  "nodes": [
+    {
+      "id": "disease",
+      "name": "Disease kills",
+      "what": "The ways infection takes a share of humanity: pandemics that arise, pathogens made in laboratories, and drugs that stop working.",
+      "needs": [
+        "natural",
+        "engineered",
+        "amr",
+        "spillover",
+        "defence"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "natural",
+      "name": "Natural pandemics",
+      "what": "Pathogens that reach the whole world on their own. The record holds 21 with at least a million deaths.",
+      "needs": [
+        "flu",
+        "plague",
+        "crossover",
+        "virgin"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Pandemics with at least a million deaths a century, over the years since the Antonine Plague began",
+          "formula": "pandemics_over_million / (2026 - antonine_year) * 100"
+        }
+      ],
+      "missing": [
+        "A count of pandemics with at least a million deaths by century, so the rate can be read over time instead of as one average."
+      ]
+    },
+    {
+      "id": "flu",
+      "name": "Influenza pandemics",
+      "what": "A virus that reassorts every year and has gone pandemic four times since 1918.",
+      "needs": [
+        "h5n1"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Deaths in the 1918 pandemic, upper estimate, against the world's people in 1918",
+          "formula": "flu_1918_deaths_high / flu_1918_pop"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths in the 1918 pandemic, middle estimate, against the world's people in 1918",
+          "formula": "flu_1918_deaths_mid / flu_1918_pop"
+        },
+        {
+          "kind": "frequency",
+          "label": "Influenza pandemics a century: the three recorded in the 20th century",
+          "formula": "flu_pandemics_20c"
+        }
+      ],
+      "missing": [
+        "The share of the world infected in the 1957 and 1968 pandemics; Wikipedia gives only lower bounds of more than 500 million."
+      ]
+    },
+    {
+      "id": "h5n1",
+      "name": "H5N1 avian influenza",
+      "what": "A bird influenza: 993 confirmed human cases and 477 deaths since 2003, and it does not pass between people.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Recorded H5N1 deaths from 2003 to 2025, against the world's people",
+          "formula": "h5n1_deaths / pop_now"
+        }
+      ],
+      "missing": [
+        "Confirmed H5N1 human cases by country, so the holders can be drawn.",
+        "The case fatality a bird influenza would have if it passed between people; the article says the recorded 48% is presumably too high.",
+        "Any count of people infected by H5N1 without being confirmed."
+      ]
+    },
+    {
+      "id": "plague",
+      "name": "Plague pandemics",
+      "what": "Yersinia pestis, which has gone pandemic three times since AD 541 and killed the largest shares of humanity in the record.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "First plague pandemic deaths over two centuries, upper estimate, against the world's people in AD 600",
+          "formula": "plague_first_deaths_high * 1000000 / pop_600"
+        },
+        {
+          "kind": "exposure",
+          "label": "Black Death deaths, upper estimate of 50 million, against the world's people in 1340",
+          "formula": "plague_black_deaths / pop_1340"
+        },
+        {
+          "kind": "exposure",
+          "label": "First plague pandemic deaths over two centuries, lower estimate, against the world's people in AD 600",
+          "formula": "plague_first_deaths_low * 1000000 / pop_600"
+        },
+        {
+          "kind": "frequency",
+          "label": "Plague pandemics a century, from the three since AD 541: 541, 1346 and 1855",
+          "formula": "3 / (2026 - justinian_year) * 100"
+        }
+      ],
+      "missing": [
+        "A death toll for the Black Death outside Europe; the Black Death article and the epidemics list give 25 to 50 million, the Pandemic article 75 to 200 million.",
+        "Deaths in the third plague pandemic outside India.",
+        "Plague deaths a year now, with and without antibiotics.",
+        "The people who lived over the two centuries the first pandemic ran; its toll is set against the world of AD 600 alone."
+      ]
+    },
+    {
+      "id": "crossover",
+      "name": "New viruses crossing from animals",
+      "what": "Viruses that crossed to humans and stayed: HIV from 1981, SARS-CoV-2 from 2019.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "HIV/AIDS deaths since 1981, against the world's people",
+          "formula": "hiv_deaths / pop_now"
+        },
+        {
+          "kind": "exposure",
+          "label": "COVID-19 deaths, excess-mortality estimate, against the world's people",
+          "formula": "covid_deaths_est / pop_now"
+        },
+        {
+          "kind": "exposure",
+          "label": "COVID-19 confirmed deaths, against the world's people",
+          "formula": "covid_deaths_reported / pop_now"
+        },
+        {
+          "kind": "frequency",
+          "label": "Viruses crossing to humans and killing over a million a century, from HIV in 1981 and COVID-19 in 2019",
+          "formula": "2 / (2026 - 1981) * 100"
+        }
+      ],
+      "missing": [
+        "How many of the people now living with HIV would die without antiretroviral treatment."
+      ]
+    },
+    {
+      "id": "virgin",
+      "name": "Disease reaching people with no immunity",
+      "what": "Smallpox killed about 30% of the people it infected: 300 million in the 20th century, and much of the Americas after 1492.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "The fall of the indigenous population of the Americas after 1492, against the world's people in 1500",
+          "formula": "(americas_before - americas_after) / pop_1500"
+        },
+        {
+          "kind": "exposure",
+          "label": "Smallpox deaths in the 20th century, upper estimate, against the world's people in 1950",
+          "formula": "smallpox_20c_deaths / pop_1950"
+        }
+      ],
+      "missing": [
+        "The share of the fall in the Americas that was disease rather than war and famine; Wikipedia says the majority without a figure.",
+        "How many people alive today have been vaccinated against smallpox."
+      ]
+    },
+    {
+      "id": "engineered",
+      "name": "Pathogens held and remade in laboratories",
+      "what": "Two declared stocks of the smallpox virus remain, one in the United States and one in Russia.",
+      "needs": [
+        "labs",
+        "leaks"
+      ],
+      "holderLabel": "the two declared stocks of variola virus, the cause of smallpox",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "0.5",
+          "factId": "variola_stocks"
+        },
+        {
+          "place": "RUS",
+          "share": "0.5",
+          "factId": "variola_stocks"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "The price of synthesising DNA, now or over time; Wikipedia's article on gene synthesis gives no cost at all.",
+        "Any count of orders screened or refused by DNA synthesis firms.",
+        "Any figure for what AI tools change about pathogen design; Wikipedia records the concern and no number.",
+        "Any count of states running a biological weapons programme now; Wikipedia names past programmes without a current count.",
+        "A count of gain-of-function experiments in the world; Wikipedia counts only the studies one United States funding pause touched."
+      ]
+    },
+    {
+      "id": "labs",
+      "name": "High-containment laboratories",
+      "what": "Where the pathogens with no vaccine are worked on: 110 at the highest biosafety level in 34 countries.",
+      "needs": [],
+      "holderLabel": "the world's 110 laboratories at biosafety level 4 in 2025; only the United States has a count, the others are named by one laboratory each",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "bsl4_us / bsl4_world",
+          "factId": "bsl4_us"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "wuhan_year"
+        },
+        {
+          "place": "FRA",
+          "share": null,
+          "factId": "france_irba_year"
+        },
+        {
+          "place": "IND",
+          "share": null,
+          "factId": "india_pune_year"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "A laboratory count per country; Wikipedia lists the facilities but counts only the United States.",
+        "A count for an earlier year on the same basis as the 110 of 2025; the 2021 figure counts 42 facilities, not laboratories.",
+        "How many of the world's laboratories at biosafety level 3 are outside the countries that publish a register."
+      ]
+    },
+    {
+      "id": "leaks",
+      "name": "Laboratory accidents",
+      "what": "Pathogens that left containment: infections, mistaken shipments and releases, recorded since 1903.",
+      "needs": [],
+      "holderLabel": "countries with recorded laboratory incidents, by the incident quoted",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "us_anthrax_exposed"
+        },
+        {
+          "place": "RUS",
+          "share": null,
+          "factId": "sverdlovsk_deaths"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "lanzhou_infected"
+        },
+        {
+          "place": "GBR",
+          "share": null,
+          "factId": "uk_smallpox_1978"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Potential exposures to select agents outside US containment a century, at the rate of one annual report",
+          "formula": "leak_select_agent * 100"
+        },
+        {
+          "kind": "frequency",
+          "label": "Releases of foot-and-mouth virus from European laboratories a century, at the rate of 1960 to 1993",
+          "formula": "leak_fmd_releases / (1993 - 1960) * 100"
+        }
+      ],
+      "missing": [
+        "A world count of laboratory-acquired infections a year; the list in Wikipedia is of notable incidents only.",
+        "How many recorded incidents involved a pathogen that can start a pandemic."
+      ]
+    },
+    {
+      "id": "amr",
+      "name": "Antimicrobial resistance",
+      "what": "Bacteria that antibiotics no longer kill: 1.27 million deaths attributed in 2019, 4.95 million deaths associated a year.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "exposure",
+          "label": "Deaths at the projected 2050 rate over the 74 years to 2100, against the world's people today",
+          "formula": "amr_deaths_2050 * 74 / pop_now"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths a year associated with resistant infections, against the world's people",
+          "formula": "amr_deaths_assoc / pop_now"
+        },
+        {
+          "kind": "exposure",
+          "label": "Deaths a year attributed to resistance, against the world's people",
+          "formula": "amr_deaths_2019 / pop_now"
+        },
+        {
+          "kind": "growth",
+          "label": "Rise a year, simple rate, from the 1.27 million deaths attributed in 2019 to the 10 million projected for 2050",
+          "formula": "(amr_deaths_2050 - amr_deaths_2019) / amr_deaths_2019 / 31"
+        }
+      ],
+      "missing": [
+        "Deaths from resistant infections by country; Wikipedia gives world totals, world regions per 100,000, and United States figures.",
+        "How many tuberculosis deaths a year are of infections that resist the first-line drugs.",
+        "Antibiotics in the pipeline against the resistant pathogens that kill most."
+      ]
+    },
+    {
+      "id": "spillover",
+      "name": "Spillover from animals",
+      "what": "Where new human pathogens come from: up to 75% of emerging human infectious diseases start in animals.",
+      "needs": [
+        "livestock",
+        "wild",
+        "travel"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Rise in spillover events a year, simple rate, from a tripling every decade since 1980",
+          "formula": "(spillover_tripling - 1) / 10"
+        }
+      ],
+      "missing": [
+        "A count of spillover events a year, which the tripling is a rise in.",
+        "How many animal viruses could spread between people once they reach a person."
+      ]
+    },
+    {
+      "id": "livestock",
+      "name": "Farmed animals",
+      "what": "The reservoir next to people: about 16 billion chickens, and more than 60 billion of them killed for food a year.",
+      "needs": [],
+      "holderLabel": "chickens held by country, 2019 for China and Indonesia, 2008 for the United States",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "chickens_china"
+        },
+        {
+          "place": "IDN",
+          "share": null,
+          "factId": "chickens_indonesia"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "chickens_us"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "The world's chickens against the number killed in a year: how long a bird lives",
+          "formula": "chickens_world / chickens_killed"
+        }
+      ],
+      "missing": [
+        "A world count of chickens for the same year as the country counts; the world figure is 2002 and the country figures 2019.",
+        "Pigs and cattle by country.",
+        "Outbreaks of avian influenza in poultry by country and year."
+      ]
+    },
+    {
+      "id": "wild",
+      "name": "Forest cleared and wildlife traded",
+      "what": "The contact spillover needs: 10.9 million hectares of forest cleared a year, and US$3 billion of live animals and parts imported.",
+      "needs": [],
+      "holderLabel": "the world's forest area; these five countries hold 54% of it, largest first",
+      "holders": [
+        {
+          "place": "RUS",
+          "share": null,
+          "factId": "forest_five_share"
+        },
+        {
+          "place": "BRA",
+          "share": null,
+          "factId": "forest_five_share"
+        },
+        {
+          "place": "CAN",
+          "share": null,
+          "factId": "forest_five_share"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "forest_five_share"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "forest_five_share"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "The world's forest at today's rate of clearing",
+          "formula": "forest_world / forest_loss_rate"
+        }
+      ],
+      "missing": [
+        "Forest cleared a year by country.",
+        "A count of wild animals traded a year; Wikipedia gives the trade in money only.",
+        "A count of live-animal markets, or of people working in them.",
+        "Wildlife imports by country; the customs analysis gives the world total only."
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Air travel",
+      "what": "What turns an outbreak into a pandemic in weeks: 9.5 billion passengers in 2024, 11% of people flying in a year.",
+      "needs": [],
+      "holderLabel": "the busiest airport of each country, passengers in 2025; no share of the world, since an airport counts each passenger at both ends of a flight",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "airport_atl"
+        },
+        {
+          "place": "ARE",
+          "share": null,
+          "factId": "airport_dxb"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "airport_pvg"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "The world's people against air passengers in a year: how long flying takes to carry as many people as exist",
+          "formula": "pop_now / air_passengers"
+        }
+      ],
+      "missing": [
+        "Passengers a year by country; Wikipedia gives the world count and counts by airport, which are not the same measure.",
+        "The growth rate of air passengers a year."
+      ]
+    },
+    {
+      "id": "defence",
+      "name": "What is set against disease",
+      "what": "Vaccines, surveillance and an agreement. Ending smallpox took worldwide vaccination from 1958 to 1977.",
+      "needs": [
+        "vaccines",
+        "watch"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years of worldwide vaccination to wipe out smallpox, 1958 to 1977",
+          "formula": "smallpox_campaign_end - smallpox_campaign_start"
+        }
+      ],
+      "missing": [
+        "What the world spends on pandemic preparedness a year against what it spends on armies.",
+        "Hospital beds, oxygen and intensive care by country."
+      ]
+    },
+    {
+      "id": "vaccines",
+      "name": "Vaccines",
+      "what": "A vaccine usually takes up to 15 years, took 11 months against COVID-19, and the target is 100 days.",
+      "needs": [],
+      "holderLabel": "vaccine makers: the largest by doses a year, then the firms named as having the highest market share in production",
+      "holders": [
+        {
+          "place": "IND",
+          "who": "Serum Institute of India",
+          "share": null,
+          "factId": "sii_doses"
+        },
+        {
+          "place": "USA",
+          "who": "Merck",
+          "share": null,
+          "factId": "vaccine_sales_share"
+        },
+        {
+          "place": "FRA",
+          "who": "Sanofi",
+          "share": null,
+          "factId": "vaccine_sales_share"
+        },
+        {
+          "place": "GBR",
+          "who": "GlaxoSmithKline",
+          "share": null,
+          "factId": "vaccine_sales_share"
+        },
+        {
+          "place": "CHE",
+          "who": "Novartis",
+          "share": null,
+          "factId": "vaccine_sales_share"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "The usual time to develop a vaccine, upper end of the range",
+          "formula": "vaccine_years"
+        },
+        {
+          "kind": "years",
+          "label": "Time to a working COVID-19 vaccine, in years",
+          "formula": "covid_vaccine_months / 12"
+        },
+        {
+          "kind": "years",
+          "label": "The target time to a new vaccine, in years: CEPI's 100 days",
+          "formula": "vaccine_target_days / 365"
+        },
+        {
+          "kind": "years",
+          "label": "Time to design an mRNA vaccine once the virus is sequenced, in years: Moderna's 2 days",
+          "formula": "mrna_design_days / 365"
+        }
+      ],
+      "missing": [
+        "Doses made a year by country; Wikipedia gives one firm's doses and a share of sales in money.",
+        "How many doses the world can make in the first year of a pandemic.",
+        "The time from designing a vaccine to the first dose given, apart from the COVID-19 case."
+      ]
+    },
+    {
+      "id": "watch",
+      "name": "Surveillance and the pandemic agreement",
+      "what": "Influenza laboratories covering 91% of the world's people, and an agreement 124 states adopted in 2025.",
+      "needs": [],
+      "holderLabel": "countries the 2019 Global Health Security Index put in its most-prepared category, in score order",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "ghs_us_score"
+        },
+        {
+          "place": "GBR",
+          "share": null,
+          "factId": "ghs_us_score"
+        },
+        {
+          "place": "NLD",
+          "share": null,
+          "factId": "ghs_us_score"
+        },
+        {
+          "place": "AUS",
+          "share": null,
+          "factId": "ghs_us_score"
+        },
+        {
+          "place": "CAN",
+          "share": null,
+          "factId": "ghs_us_score"
+        },
+        {
+          "place": "THA",
+          "share": null,
+          "factId": "ghs_us_score"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "How late an outbreak is seen in the countries outside the influenza surveillance network.",
+        "How many states have ratified the WHO Pandemic Agreement; the annex on sharing pathogen information is not finished.",
+        "Index scores for every country in a recent year; the published scores are from 2019."
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "pop_now",
+      "label": "The world's people",
+      "value": 8300000000,
+      "unit": "people",
+      "year": 2026,
+      "written": "8.3 billion",
+      "quote": "As of 2026, the world population is approximately 8.3 billion.",
+      "source": {
+        "article": "World population",
+        "revision": 1382312430,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "pop_600",
+      "label": "The world's people in AD 600, Biraben's estimate",
+      "value": 206000000,
+      "unit": "people",
+      "year": 600,
+      "written": "206M",
+      "quote": "600 | | | | 213M | 206M | 200M | | | 237M | 200M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1340",
+      "label": "The world's people in 1340, Biraben's estimate",
+      "value": 443000000,
+      "unit": "people",
+      "year": 1340,
+      "written": "443M",
+      "quote": "1340 | | | | | 443M | | | | 378M | 443M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1500",
+      "label": "The world's people in 1500, Biraben's estimate",
+      "value": 425000000,
+      "unit": "people",
+      "year": 1500,
+      "written": "425M",
+      "quote": "1500 | 600M | 500M | 438M | 461M | 425M | | | 440–540M | 427M | 460M",
+      "header": "Year | PRB(1973–2016) | UN(2015) | Maddison(2010 and 2023) | HYDE(2010) | Biraben(1980) | McEvedy &Jones (1978) | Thomlinson(1975) | Durand(1974) | Clark(1967) | Gapminder",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pop_1950",
+      "label": "The world's people in 1950, US Census Bureau estimate",
+      "value": 2557628654,
+      "unit": "people",
+      "year": 1950,
+      "written": "2,557,628,654",
+      "quote": "1950 | 2,557,628,654 | 2,516,000,000 | 2,525,149,000 | 2,518,196,000 | 2,527,960,000 | 2,527,000,000 | 2,500,000,000 | 2,400,000,000 | | 2,486,000,000",
+      "header": "Year | United States Census Bureau (2017) | Population Reference Bureau (1973–2016) | United Nations Department of Economic and Social Affairs (2015) | Maddison (2023) | HYDE (2007) | Biraben (1980) | McEvedy & Jones (1978) | Thomlinson (1975) | Durand (1974) | Clark (1967)",
+      "source": {
+        "article": "Estimates of historical world population",
+        "revision": 1387006910,
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "pandemics_over_million",
+      "label": "Pandemics with at least a million deaths: the last rank in the list",
+      "value": 21,
+      "unit": "pandemics listed",
+      "year": 2026,
+      "written": "21",
+      "quote": "21 | 1889–1890 pandemic | Influenza or human coronavirus OC43 | 1 | ? | 1889–1890 | Worldwide",
+      "header": "Rank | Epidemics/pandemics | Disease | Death toll (million) | Percentage of population lost | Years | Location",
+      "source": {
+        "article": "List of epidemics and pandemics",
+        "revision": 1389511715,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "antonine_year",
+      "label": "The year the Antonine Plague began, the oldest pandemic in the million-death list",
+      "value": 165,
+      "unit": "year it began",
+      "year": 165,
+      "written": "165",
+      "quote": "8 | Antonine Plague | Smallpox or measles | 5–10 | 25–33% of Roman population | 165–180 (possibly up to 190) | Roman Empire",
+      "header": "Rank | Epidemics/pandemics | Disease | Death toll (million) | Percentage of population lost | Years | Location",
+      "source": {
+        "article": "List of epidemics and pandemics",
+        "revision": 1389511715,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "flu_1918_pop",
+      "label": "The world's people during the 1918 influenza pandemic",
+      "value": 1800000000,
+      "unit": "people",
+      "year": 1918,
+      "written": "1.80 billion",
+      "quote": "Spanish flu | 1918–20 | 1.80 billion | H1N1 | 1.80 (IQR, 1.47–2.27) | 33% (500 million) or >56% (>1 billion) | 17–100 million | 2–3%, or ~4%, or ~10% | 5",
+      "header": "Name | Date | World pop. | Subtype | Reproduction number | Infected (est.) | Deaths worldwide | Case fatality rate | Pandemic severity",
+      "source": {
+        "article": "Spanish flu",
+        "revision": 1379623881,
+        "date": "2026-10-11"
+      }
+    },
+    {
+      "id": "flu_1918_deaths_mid",
+      "label": "Deaths in the 1918 influenza pandemic, 2005 estimate",
+      "value": 50000000,
+      "unit": "deaths",
+      "year": 1918,
+      "written": "50 million",
+      "quote": "A 2005 estimate put the death toll at 50 million, and possibly as high as 100 million.",
+      "source": {
+        "article": "Spanish flu",
+        "revision": 1379623881,
+        "date": "2026-10-11"
+      }
+    },
+    {
+      "id": "flu_1918_deaths_high",
+      "label": "Deaths in the 1918 influenza pandemic, upper estimate",
+      "value": 100000000,
+      "unit": "deaths",
+      "year": 1918,
+      "written": "100 million",
+      "quote": "A 2005 estimate put the death toll at 50 million, and possibly as high as 100 million.",
+      "source": {
+        "article": "Spanish flu",
+        "revision": 1379623881,
+        "date": "2026-10-11"
+      }
+    },
+    {
+      "id": "flu_1918_infected",
+      "label": "People infected in the 1918 influenza pandemic",
+      "value": 500000000,
+      "unit": "people",
+      "year": 1918,
+      "written": "500 million",
+      "quote": "The Spanish flu infected around 500 million people, about one-third of the world's population.",
+      "source": {
+        "article": "Spanish flu",
+        "revision": 1379623881,
+        "date": "2026-10-11"
+      }
+    },
+    {
+      "id": "h5n1_deaths",
+      "label": "Deaths among confirmed human H5N1 cases, 2003 to 2025",
+      "value": 477,
+      "unit": "deaths",
+      "year": 2025,
+      "written": "477",
+      "quote": "Between 2003 and December 2025, the World Health Organization has recorded 993 cases of confirmed H5N1 influenza, leading to 477 deaths.",
+      "source": {
+        "article": "Influenza A virus subtype H5N1",
+        "revision": 1386049875,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "h5n1_cfr",
+      "label": "Case fatality among confirmed human H5N1 cases, 2003 to 2025",
+      "value": 0.48,
+      "unit": "share of confirmed cases",
+      "year": 2025,
+      "written": "48%",
+      "quote": "Total | 993 | 477 | 48%",
+      "header": "Year | Cases | Deaths | CFR",
+      "source": {
+        "article": "Influenza A virus subtype H5N1",
+        "revision": 1386049875,
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "id": "plague_black_deaths",
+      "label": "Black Death deaths, upper estimate in the article on it",
+      "value": 50000000,
+      "unit": "deaths",
+      "year": 1346,
+      "written": "50 million",
+      "quote": "It was one of the most fatal pandemics in human history, leading to the death of up to 50 million people, around 30% to 60% of the European population and approximately 33% of the Middle Eastern population.",
+      "source": {
+        "article": "Black Death",
+        "revision": 1389362009,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "plague_first_deaths_low",
+      "label": "First plague pandemic deaths over two centuries, lower estimate",
+      "value": 15,
+      "unit": "million deaths",
+      "year": 541,
+      "written": "15",
+      "quote": "Some historians believe the first plague pandemic was one of the deadliest pandemics in history, resulting in the deaths of an estimated 15 to 100 million people during two centuries of recurrence, a death toll equivalent to 25 to 60% of Europe's population at the time of the first outbreak.",
+      "source": {
+        "article": "Plague of Justinian",
+        "revision": 1387612233,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "plague_first_deaths_high",
+      "label": "First plague pandemic deaths over two centuries, upper estimate",
+      "value": 100,
+      "unit": "million deaths",
+      "year": 541,
+      "written": "100 million",
+      "quote": "Some historians believe the first plague pandemic was one of the deadliest pandemics in history, resulting in the deaths of an estimated 15 to 100 million people during two centuries of recurrence, a death toll equivalent to 25 to 60% of Europe's population at the time of the first outbreak.",
+      "source": {
+        "article": "Plague of Justinian",
+        "revision": 1387612233,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "justinian_year",
+      "label": "The year the first plague pandemic began",
+      "value": 541,
+      "unit": "year it began",
+      "year": 541,
+      "written": "541",
+      "quote": "The plague of Justinian or Justinianic plague (AD 541–549) was an epidemic of plague that afflicted the entire Mediterranean Basin, Europe, and the Near East, especially the Sasanian Empire and the Byzantine Empire.",
+      "source": {
+        "article": "Plague of Justinian",
+        "revision": 1387612233,
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "covid_deaths_reported",
+      "label": "Confirmed COVID-19 deaths",
+      "value": 7118264,
+      "unit": "deaths",
+      "year": 2026,
+      "written": "7,118,264",
+      "quote": "As of 28 November 2026, COVID-19 has caused 7,118,264 confirmed deaths and 18.5 to 35.2 million estimated deaths.",
+      "source": {
+        "article": "COVID-19 pandemic",
+        "revision": 1389717828,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "covid_deaths_est",
+      "label": "COVID-19 deaths by excess mortality, central estimate",
+      "value": 27400000,
+      "unit": "deaths",
+      "year": 2024,
+      "written": "27.4 million",
+      "quote": "estimates of the true number of deaths from COVID-19 worldwide have included a range from 18.5 to 35.2 million (≈27.4 million) by 25 January 2024 by The Economist",
+      "source": {
+        "article": "COVID-19 pandemic",
+        "revision": 1389717828,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hiv_deaths",
+      "label": "HIV/AIDS deaths since 1981",
+      "value": 44200000,
+      "unit": "deaths",
+      "year": 2025,
+      "written": "44.2 million",
+      "quote": "Deaths | 44.2 million total deaths (cumulative since 1981) 570,000 (2025)",
+      "source": {
+        "article": "HIV/AIDS",
+        "revision": 1389712768,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "americas_before",
+      "label": "The indigenous population of the Americas before 1492",
+      "value": 60000000,
+      "unit": "people",
+      "year": 1492,
+      "written": "60 million",
+      "quote": "It is estimated that over the 100 years after European arrival in 1492, the indigenous population of the Americas dropped from 60 million to only 6 million, due to a combination of disease, war, and famine.",
+      "source": {
+        "article": "Pandemic",
+        "revision": 1383849624,
+        "date": "2026-11-05"
+      }
+    },
+    {
+      "id": "americas_after",
+      "label": "The indigenous population of the Americas a century after 1492",
+      "value": 6000000,
+      "unit": "people",
+      "year": 1592,
+      "written": "6 million",
+      "quote": "It is estimated that over the 100 years after European arrival in 1492, the indigenous population of the Americas dropped from 60 million to only 6 million, due to a combination of disease, war, and famine.",
+      "source": {
+        "article": "Pandemic",
+        "revision": 1383849624,
+        "date": "2026-11-05"
+      }
+    },
+    {
+      "id": "smallpox_20c_deaths",
+      "label": "Smallpox deaths in the 20th century, upper estimate",
+      "value": 300000000,
+      "unit": "deaths",
+      "year": 1950,
+      "written": "300 million",
+      "quote": "Smallpox is estimated to have killed up to 300 million people in the 20th century and around 500 million people in the last 100 years of its existence.",
+      "source": {
+        "article": "Smallpox",
+        "revision": 1384376471,
+        "date": "2026-11-07"
+      }
+    },
+    {
+      "id": "variola_stocks",
+      "label": "Declared stocks of live variola major virus",
+      "value": 2,
+      "unit": "stocks",
+      "year": null,
+      "written": "Two",
+      "quote": "Two live samples of the variola major virus remain, one in the United States at the CDC in Atlanta, and one at the Vector Institute in Koltsovo, Russia.",
+      "source": {
+        "article": "Smallpox",
+        "revision": 1384376471,
+        "date": "2026-11-07"
+      }
+    },
+    {
+      "id": "bsl4_world",
+      "label": "Laboratories at biosafety level 4 in the world",
+      "value": 110,
+      "unit": "laboratories",
+      "year": 2025,
+      "written": "110",
+      "quote": "Likewise, as of 2025, there were at least 110 BSL-4 laboratories across 34 middle- and high-income countries, 17 of which were in the United States.",
+      "source": {
+        "article": "Biosafety level",
+        "revision": 1389460936,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "bsl4_us",
+      "label": "Laboratories at biosafety level 4 in the United States",
+      "value": 17,
+      "unit": "laboratories",
+      "year": 2025,
+      "written": "17",
+      "quote": "Likewise, as of 2025, there were at least 110 BSL-4 laboratories across 34 middle- and high-income countries, 17 of which were in the United States.",
+      "source": {
+        "article": "Biosafety level",
+        "revision": 1389460936,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "wuhan_year",
+      "label": "The year China's laboratory at biosafety level 4 in Wuhan opened",
+      "value": 2015,
+      "unit": "year it opened",
+      "year": 2015,
+      "written": "2015",
+      "quote": "China | Wuhan, Hubei | Wuhan Institute of Virology of the Chinese Academy of Sciences | 2015",
+      "header": "Country | Location | Name | Dateestablished | Description",
+      "source": {
+        "article": "Biosafety level",
+        "revision": 1389460936,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "france_irba_year",
+      "label": "The year a French military laboratory at biosafety level 4 opened",
+      "value": 2015,
+      "unit": "year it opened",
+      "year": 2015,
+      "written": "2015",
+      "quote": "France | Brétigny-sur-Orge, Essonne | French Armed Biomedical Research Institute, French Defence Health Service | 2015",
+      "header": "Country | Location | Name | Dateestablished | Description",
+      "source": {
+        "article": "Biosafety level",
+        "revision": 1389460936,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "india_pune_year",
+      "label": "The year India's laboratory at biosafety level 4 in Pune opened",
+      "value": 2012,
+      "unit": "year it opened",
+      "year": 2012,
+      "written": "2012",
+      "quote": "Pune, Maharashtra | National Institute of Virology | 2012 | India's most advanced BSL-4 category lab.",
+      "header": "Country | Location | Name | Dateestablished | Description",
+      "source": {
+        "article": "Biosafety level",
+        "revision": 1389460936,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "leak_select_agent",
+      "label": "Potential exposures to select agents outside US containment in one annual report",
+      "value": 233,
+      "unit": "potential exposures a year",
+      "year": null,
+      "written": "233",
+      "quote": "Also, 233 potential exposures of select biological agents outside of the primary barriers of the biocontainment in the US were described by the annual report of the Federal Select Agent Program.",
+      "source": {
+        "article": "Biological warfare",
+        "revision": 1388334124,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "leak_fmd_releases",
+      "label": "Releases of foot-and-mouth virus from European laboratories, 1960 to 1993",
+      "value": 13,
+      "unit": "releases",
+      "year": 1993,
+      "written": "13 times",
+      "quote": "Foot-and-mouth disease virus accidentally released at least 13 times from European laboratories, including those producing FMDV vaccines, between 1960 and 1993 causing nearby foot-and-mouth disease outbreaks.",
+      "source": {
+        "article": "List of laboratory biosecurity incidents",
+        "revision": 1387321086,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "sverdlovsk_deaths",
+      "label": "Deaths from the anthrax released at Sverdlovsk",
+      "value": 100,
+      "unit": "deaths",
+      "year": 1979,
+      "written": "approximately 100 deaths",
+      "quote": "Spores of anthrax were accidentally released from a Soviet military research facility near the city of Sverdlovsk, Russia (now Yekaterinburg), resulting in approximately 100 deaths",
+      "source": {
+        "article": "List of laboratory biosecurity incidents",
+        "revision": 1387321086,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "lanzhou_infected",
+      "label": "Workers infected with brucellosis at the Lanzhou Veterinary Research Institute",
+      "value": 65,
+      "unit": "people infected",
+      "year": 2019,
+      "written": "65 workers",
+      "quote": "An accident in a laboratory at the Lanzhou Veterinary Research Institute caused 65 workers to become infected with brucellosis.",
+      "source": {
+        "article": "List of laboratory biosecurity incidents",
+        "revision": 1387321086,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "uk_smallpox_1978",
+      "label": "The year smallpox escaped a laboratory in Birmingham",
+      "value": 1978,
+      "unit": "year",
+      "year": 1978,
+      "written": "1978",
+      "quote": "The 1978 smallpox outbreak in the United Kingdom occurred due to accidental exposure of a strain of smallpox virus that had been grown in a research laboratory",
+      "source": {
+        "article": "List of laboratory biosecurity incidents",
+        "revision": 1387321086,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "us_anthrax_exposed",
+      "label": "People exposed to viable anthrax at a CDC campus",
+      "value": 75,
+      "unit": "people exposed",
+      "year": 2014,
+      "written": "75 personnel",
+      "quote": "Accidental exposure of viable anthrax to 75 personnel at CDC's Roybal Campus.",
+      "source": {
+        "article": "List of laboratory biosecurity incidents",
+        "revision": 1387321086,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "amr_deaths_2019",
+      "label": "Deaths attributed to bacterial antimicrobial resistance",
+      "value": 1270000,
+      "unit": "deaths a year",
+      "year": 2019,
+      "written": "1.27 million",
+      "quote": "The World Health Organization (WHO) claims that AMR is one of the top global public health and development threats, estimating that bacterial AMR was directly responsible for 1.27 million global deaths in 2019 and contributed to over 4 million deaths in 2021.",
+      "source": {
+        "article": "Antimicrobial resistance",
+        "revision": 1389045320,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "amr_deaths_assoc",
+      "label": "Deaths a year associated with bacterial antimicrobial resistance",
+      "value": 4950000,
+      "unit": "deaths a year",
+      "year": 2024,
+      "written": "4.95 million",
+      "quote": "world leaders approved a political declaration committing to a clear set of targets and actions, including reducing the estimated 4.95 million human deaths associated with bacterial AMR annually by 10% by 2030",
+      "source": {
+        "article": "Antimicrobial resistance",
+        "revision": 1389045320,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "amr_deaths_2050",
+      "label": "Deaths a year from antimicrobial resistance projected for 2050",
+      "value": 10000000,
+      "unit": "deaths a year",
+      "year": 2050,
+      "written": "10 million",
+      "quote": "Moreover, the WHO and other international bodies warn that AMR could lead to up to 10 million deaths annually by 2050 unless actions are taken.",
+      "source": {
+        "article": "Antimicrobial resistance",
+        "revision": 1389045320,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "zoonotic_emerging_share",
+      "label": "Share of emerging human infectious diseases that come from animals",
+      "value": 0.75,
+      "unit": "share of diseases",
+      "year": null,
+      "written": "75%",
+      "quote": "It is estimated that approximately 60% of known human infectious diseases and up to 75% of emerging infectious diseases are zoonotic in origin.",
+      "source": {
+        "article": "Zoonosis",
+        "revision": 1385847119,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "spillover_tripling",
+      "label": "How much spillover events multiply every decade since 1980",
+      "value": 3,
+      "unit": "× a decade",
+      "year": 2020,
+      "written": "tripling",
+      "quote": "Such spillover events have been tripling every decade since 1980.",
+      "source": {
+        "article": "Zoonosis",
+        "revision": 1385847119,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "chickens_world",
+      "label": "Chickens in the world",
+      "value": 16000000000,
+      "unit": "chickens",
+      "year": 2002,
+      "written": "sixteen billion",
+      "quote": "The Food and Agriculture Organization of the United Nations estimated that in 2002 there were nearly sixteen billion chickens in the world.",
+      "source": {
+        "article": "Poultry farming",
+        "revision": 1387387976,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "chickens_china",
+      "label": "Chickens in China",
+      "value": 5140000000,
+      "unit": "chickens",
+      "year": 2019,
+      "written": "5.14 billion",
+      "quote": "In 2019, China had over 5.14 billion chickens, a higher amount than any other country in the world, followed by Indonesia with approx 3.7 billion chickens.",
+      "source": {
+        "article": "Poultry farming",
+        "revision": 1387387976,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "chickens_indonesia",
+      "label": "Chickens in Indonesia",
+      "value": 3700000000,
+      "unit": "chickens",
+      "year": 2019,
+      "written": "3.7 billion",
+      "quote": "In 2019, China had over 5.14 billion chickens, a higher amount than any other country in the world, followed by Indonesia with approx 3.7 billion chickens.",
+      "source": {
+        "article": "Poultry farming",
+        "revision": 1387387976,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "chickens_us",
+      "label": "Chickens in the United States",
+      "value": 2000000000,
+      "unit": "chickens",
+      "year": 2008,
+      "written": "2 billion",
+      "quote": "In 2008, China had the largest number of chickens in the world, with approximately 4.6 billion, followed by the US with more than 2 billion, and then Indonesia, Brazil, and Mexico.",
+      "source": {
+        "article": "Poultry farming",
+        "revision": 1387387976,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "chickens_killed",
+      "label": "Chickens killed for food a year",
+      "value": 60000000000,
+      "unit": "chickens a year",
+      "year": null,
+      "written": "60 billion",
+      "quote": "More than 60 billion chickens are killed for consumption annually.",
+      "source": {
+        "article": "Poultry farming",
+        "revision": 1387387976,
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "id": "forest_world",
+      "label": "The world's forest area",
+      "value": 4140000000,
+      "unit": "hectares",
+      "year": 2020,
+      "written": "4.14 billion hectares",
+      "quote": "The world has a total forest area of 4.14 billion hectares (ha), which is 32% of the global land area and equivalent to 0.50 ha of forest per person.",
+      "source": {
+        "article": "Deforestation",
+        "revision": 1385822082,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "forest_loss_rate",
+      "label": "Forest cleared a year, 2015 to 2025",
+      "value": 10900000,
+      "unit": "hectares a year",
+      "year": 2025,
+      "written": "10.9 million ha",
+      "quote": "The deforestation rate was estimated at 10.9 million ha per year in 2015–2025, down from 13.6 million ha per year in 2000–2015 and 17.6 million ha per year in 1990–2000.",
+      "source": {
+        "article": "Deforestation",
+        "revision": 1385822082,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "forest_five_share",
+      "label": "Share of the world's forest in five countries",
+      "value": 0.54,
+      "unit": "share of the world",
+      "year": 2020,
+      "written": "54%",
+      "quote": "More than half (54%) of the world’s forests is in only five countries (in descending order by area).; Russia, Brazil, Canada, the United States of America and China.",
+      "source": {
+        "article": "Deforestation",
+        "revision": 1385822082,
+        "date": "2026-11-15"
+      }
+    },
+    {
+      "id": "wildlife_animal_imports",
+      "label": "World imports of live animals, parts and derivatives, not fisheries",
+      "value": 3000000000,
+      "unit": "US$ a year",
+      "year": 2012,
+      "written": "$3 billion",
+      "quote": "According to an analysis on the 2012 Harmonized System customs statistics, global import of wildlife products amounted to US$187 billion, of which fisheries commodities accounted for $113 billion; plants and forestry products for $71 billion; non-fishery animal for $3 billion including live animals, parts and derivatives.",
+      "source": {
+        "article": "Wildlife trade",
+        "revision": 1389520433,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "air_passengers",
+      "label": "Air passengers in the world in a year",
+      "value": 9500000000,
+      "unit": "passengers a year",
+      "year": 2024,
+      "written": "9.5 billion",
+      "quote": "In 2024, there were 9.5 billion passengers worldwide according to the ICAO.",
+      "source": {
+        "article": "Aviation",
+        "revision": 1388855957,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "air_share_people",
+      "label": "Share of the world's people who travelled by air in a year",
+      "value": 0.11,
+      "unit": "share of people",
+      "year": 2018,
+      "written": "11%",
+      "quote": "As of 2018, estimates suggest that 11% of the world's population traveled by air, with up to 4% taking international flights.",
+      "source": {
+        "article": "Aviation",
+        "revision": 1388855957,
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "id": "airport_atl",
+      "label": "Passengers at Atlanta, the busiest airport in the United States",
+      "value": 106302208,
+      "unit": "passengers a year",
+      "year": 2025,
+      "written": "106,302,208",
+      "quote": "01. | Hartsfield–Jackson Atlanta International Airport | Atlanta, Georgia | United States | ATL/KATL | 106,302,208 | | 01.6%",
+      "header": "Rank | Airport | Location | Country | Code(IATA/ICAO) | Totalpassengers | Rankchange | %change",
+      "source": {
+        "article": "List of busiest airports by passenger traffic",
+        "revision": 1386297076,
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "id": "airport_dxb",
+      "label": "Passengers at Dubai, the busiest airport in the United Arab Emirates",
+      "value": 95192160,
+      "unit": "passengers a year",
+      "year": 2025,
+      "written": "095,192,160",
+      "quote": "02. | Dubai International Airport | Garhoud, Dubai, Dubai | United Arab Emirates | DXB/OMDB | 095,192,160 | | 03.1%",
+      "header": "Rank | Airport | Location | Country | Code(IATA/ICAO) | Totalpassengers | Rankchange | %change",
+      "source": {
+        "article": "List of busiest airports by passenger traffic",
+        "revision": 1386297076,
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "id": "airport_pvg",
+      "label": "Passengers at Shanghai Pudong, the busiest airport in China",
+      "value": 84994548,
+      "unit": "passengers a year",
+      "year": 2025,
+      "written": "084,994,548",
+      "quote": "05. | Shanghai Pudong International Airport | Pudong, Shanghai | China | PVG/ZSPD | 084,994,548 | 05 | 010.7%",
+      "header": "Rank | Airport | Location | Country | Code(IATA/ICAO) | Totalpassengers | Rankchange | %change",
+      "source": {
+        "article": "List of busiest airports by passenger traffic",
+        "revision": 1386297076,
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "id": "smallpox_campaign_start",
+      "label": "The year the worldwide smallpox vaccination campaign began",
+      "value": 1958,
+      "unit": "year",
+      "year": 1958,
+      "written": "1958",
+      "quote": "From 1958 to 1977, the World Health Organization (WHO) conducted a global vaccination campaign that eradicated smallpox, making it the only human disease to be eradicated.",
+      "source": {
+        "article": "Smallpox",
+        "revision": 1384376471,
+        "date": "2026-11-07"
+      }
+    },
+    {
+      "id": "smallpox_campaign_end",
+      "label": "The year the worldwide smallpox vaccination campaign ended",
+      "value": 1977,
+      "unit": "year",
+      "year": 1977,
+      "written": "1977",
+      "quote": "From 1958 to 1977, the World Health Organization (WHO) conducted a global vaccination campaign that eradicated smallpox, making it the only human disease to be eradicated.",
+      "source": {
+        "article": "Smallpox",
+        "revision": 1384376471,
+        "date": "2026-11-07"
+      }
+    },
+    {
+      "id": "vaccine_years",
+      "label": "Time to develop a vaccine, upper end of the usual range",
+      "value": 15,
+      "unit": "years",
+      "year": null,
+      "written": "15 years",
+      "quote": "Vaccine manufacturing plants require large capital investments ($50 million up to $300 million) and may take between 4 and 6 years to construct, with the full process of vaccine development taking between 10 and 15 years.",
+      "source": {
+        "article": "Vaccine",
+        "revision": 1389146660,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "vaccine_sales_share",
+      "label": "Share of world vaccine sales that is in the EU or US",
+      "value": 0.7,
+      "unit": "share of sales",
+      "year": 2013,
+      "written": "70%",
+      "quote": "The companies with the highest market share in vaccine production are Merck, Sanofi, GlaxoSmithKline, Pfizer and Novartis, with 70% of vaccine sales concentrated in the EU or US as of 2013.",
+      "source": {
+        "article": "Vaccine",
+        "revision": 1389146660,
+        "date": "2026-12-02"
+      }
+    },
+    {
+      "id": "covid_vaccine_months",
+      "label": "Time to a safe and effective COVID-19 vaccine",
+      "value": 11,
+      "unit": "months",
+      "year": 2020,
+      "written": "11 months",
+      "quote": "Virologist Paul Offit commented that, in hindsight, the development of a safe and effective vaccine within 11 months was a remarkable feat.",
+      "source": {
+        "article": "COVID-19 vaccine",
+        "revision": 1389523417,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "vaccine_target_days",
+      "label": "CEPI's target time for a new vaccine",
+      "value": 100,
+      "unit": "days",
+      "year": 2026,
+      "written": "100 days",
+      "quote": "The Coalition for Epidemic Preparedness Innovations (CEPI) is developing a program as part of their 2022–2026 pandemic plan to condense new vaccine development timelines to 100 days, less than a third of the time it took to develop a COVID-19 vaccine.",
+      "source": {
+        "article": "Pandemic",
+        "revision": 1383849624,
+        "date": "2026-11-05"
+      }
+    },
+    {
+      "id": "sii_doses",
+      "label": "Vaccine doses a year from the world's largest producer, in India",
+      "value": 1900000000,
+      "unit": "doses a year",
+      "year": 2023,
+      "written": "1.9 billion",
+      "quote": "As of 2023, the company is the world's largest vaccine producer by number of doses produced, manufacturing around 1.9 billion doses of vaccines each year with plans to produce 4 billion doses of vaccines.",
+      "source": {
+        "article": "Serum Institute of India",
+        "revision": 1388157987,
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "id": "gisrs_pop_share",
+      "label": "Share of the world's people in the influenza surveillance network's countries",
+      "value": 0.91,
+      "unit": "share of people",
+      "year": null,
+      "written": "91%",
+      "quote": "More than two million respiratory specimens are tested by GISRS annually to monitor the spread and evolution of influenza viruses through a network of about 150 laboratories in 114 countries representing 91% of the world's population.",
+      "source": {
+        "article": "Pandemic",
+        "revision": 1383849624,
+        "date": "2026-11-05"
+      }
+    },
+    {
+      "id": "ghs_us_score",
+      "label": "The highest score in the 2019 Global Health Security Index, out of 100",
+      "value": 83.5,
+      "unit": "points out of 100",
+      "year": 2019,
+      "written": "83.5",
+      "quote": "The countries in the category \"most prepared\" were, in overall score order, the United States, the United Kingdom, the Netherlands, Australia, Canada, Thailand, Sweden, Denmark, South Korea, Finland, France, Slovenia, and Switzerland. The United States was ranked first with an index value of 83.5 out of 100.",
+      "source": {
+        "article": "Global Health Security Index",
+        "revision": 1329616815,
+        "date": "2025-12-27"
+      }
+    },
+    {
+      "id": "who_agreement_votes",
+      "label": "WHO members that adopted the Pandemic Agreement",
+      "value": 124,
+      "unit": "states",
+      "year": 2025,
+      "written": "124",
+      "quote": "On 20 May 2025 at the World Health Assembly (WHA), 124 members of the WHO adopted WHOPA, while 11 countries, including Poland, Israel, Italy, Russia, Slovakia and Iran, abstained.",
+      "source": {
+        "article": "WHO Pandemic Agreement",
+        "revision": 1378471311,
+        "date": "2026-10-04"
+      }
+    },
+    {
+      "id": "who_agreement_ratifications",
+      "label": "Ratifications the WHO Pandemic Agreement needs to enter into force",
+      "value": 60,
+      "unit": "ratifications",
+      "year": 2025,
+      "written": "60 ratifications",
+      "quote": "Condition | 60 ratifications",
+      "source": {
+        "article": "WHO Pandemic Agreement",
+        "revision": 1378471311,
+        "date": "2026-10-04"
+      }
+    },
+    {
+      "id": "gof_studies_paused",
+      "label": "Studies a United States gain-of-function funding pause affected, 2014 to 2017",
+      "value": 18,
+      "unit": "studies",
+      "year": 2014,
+      "written": "18",
+      "quote": "The NIH has said 18 studies were affected by the moratorium.",
+      "source": {
+        "article": "Gain-of-function research",
+        "revision": 1386343651,
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "id": "flu_pandemics_20c",
+      "label": "Influenza pandemics recorded in the 20th century",
+      "value": 3,
+      "unit": "pandemics in the 20th century",
+      "year": null,
+      "written": "Three",
+      "quote": "Three influenza pandemics occurred during the 20th century and killed tens of millions of people, with each of these pandemics being caused by the appearance of a new strain of the virus in humans.",
+      "source": {
+        "article": "Influenza pandemic",
+        "revision": 1388684686,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "smallpox_cfr",
+      "label": "Share of people with smallpox who died",
+      "value": 0.3,
+      "unit": "share of cases",
+      "year": null,
+      "written": "30%",
+      "quote": "The risk of death was about 30%, with higher rates among babies.",
+      "source": {
+        "article": "Smallpox",
+        "revision": 1384376471,
+        "date": "2026-11-07"
+      }
+    },
+    {
+      "id": "mrna_design_days",
+      "label": "Time to design the first mRNA vaccine against COVID-19",
+      "value": 2,
+      "unit": "days",
+      "year": 2020,
+      "written": "2 days",
+      "quote": "Moderna designed their mRNA-1273 vaccine for COVID-19 in 2 days.",
+      "source": {
+        "article": "mRNA vaccine",
+        "revision": 1387971486,
+        "date": "2026-11-26"
+      }
+    }
+  ]
+}

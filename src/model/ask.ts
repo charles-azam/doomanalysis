@@ -1,4 +1,4 @@
-import { weakestFirst, type Chain, type ChainId } from './chain.ts'
+import { nodeFigures, weakestFirst, type Chain, type ChainId } from './chain.ts'
 import { formatMeasure, formatPercent } from './world.ts'
 
 /**
@@ -35,31 +35,39 @@ const definitions = [
   'A catastrophe is measured by the share of humanity that it kills or leaves lastingly without decent living conditions.',
 ]
 
-/** The facts of one chain as numbered lines, the figures hanging on a node first, then the figures computed from them. */
-export function factLines({ chain, limit }: { chain: Chain; limit: number }): { facts: string[]; computed: string[] } {
+/**
+ * Every fact of one chain as a line, the figures that name a holder first (weakest node first), then the figures
+ * computed from them: each holder's share and each measure, the top node first, then the nodes weakest first.
+ * Nothing is left out: the model reads every quote the chain's page shows.
+ */
+export function factLines({ chain }: { chain: Chain }): { facts: string[]; computed: string[] } {
   const ranked = weakestFirst({ chain: chain })
+  const top = chain.nodes.find((node) => node.id === chain.top)
+  const nodes = [...(top === undefined ? [] : [{ node: top, figures: nodeFigures({ chain: chain, node: top }) }]), ...ranked]
   const order = new Map<string, number>()
   for (const { node } of ranked) for (const holder of node.holders) if (!order.has(holder.factId)) order.set(holder.factId, order.size)
   const facts = [...chain.facts]
     .sort((a, b) => (order.get(a.id) ?? 1e6) - (order.get(b.id) ?? 1e6))
-    .slice(0, limit)
     .map((fact) => `Wikipedia, "${fact.source.article}" (${fact.source.date})${fact.header === undefined ? '' : `, table row under [${fact.header}]`}: ${fact.quote}`)
   const computed: string[] = []
-  for (const { node, figures } of ranked) {
-    const top = figures.holders[0]
-    if (top !== undefined && top.share !== null && node.holderLabel !== undefined) computed.push(`${node.name}: ${top.holder.who ?? top.holder.place} holds ${formatPercent({ share: top.share })} of ${node.holderLabel}.`)
+  for (const { node, figures } of nodes) {
+    for (const { holder, share } of figures.holders) if (share !== null && node.holderLabel !== undefined) computed.push(`${node.name}: ${holder.who ?? holder.place} holds ${formatPercent({ share: share })} of ${node.holderLabel}.`)
     for (const { measure, value } of figures.measures) computed.push(`${node.name}. ${measure.label}: ${formatMeasure({ kind: measure.kind, value: value })}.`)
   }
-  return { facts: facts, computed: computed.slice(0, limit) }
+  return { facts: facts, computed: computed }
 }
 
+const chainsOf = ({ question, chains }: { question: Question; chains: Chain[] }): Chain[] => question.chains.map((id) => chains.find((chain) => chain.id === id)).filter((chain): chain is Chain => chain !== undefined)
+
+/** The quoted lines a question sends, each once: a sentence that carries two figures, or sits in two chains, is one line. */
+export const quotedLines = ({ question, chains, extra }: { question: Question; chains: Chain[]; extra: string[] }): string[] => [
+  ...new Set([...chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).facts), ...extra]),
+]
+
 export function stateText({ question, chains, extra, reversed }: { question: Question; chains: Chain[]; extra: string[]; reversed: boolean }): string {
-  const used = question.chains.map((id) => chains.find((chain) => chain.id === id)).filter((chain): chain is Chain => chain !== undefined)
-  const limit = used.length > 1 ? 30 : 60
-  const lines = used.map((chain) => factLines({ chain: chain, limit: limit }))
-  const facts = [...lines.flatMap((entry) => entry.facts), ...extra]
+  const facts = quotedLines({ question: question, chains: chains, extra: extra })
   const ordered = reversed ? [...facts].reverse() : facts
-  const computed = lines.flatMap((entry) => entry.computed)
+  const computed = [...new Set(chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).computed))]
   return [
     'Facts quoted word for word from English Wikipedia. Read them with what you know.',
     ...ordered.map((line, index) => `[${index + 1}] ${line}`),
@@ -73,9 +81,8 @@ export function stateText({ question, chains, extra, reversed }: { question: Que
   ].join('\n')
 }
 
-/** The number of quoted facts a question sends. */
-export const factCount = ({ question, chains, extra }: { question: Question; chains: Chain[]; extra: string[] }): number =>
-  question.chains.reduce((total, id) => total + Math.min(question.chains.length > 1 ? 30 : 60, chains.find((chain) => chain.id === id)?.facts.length ?? 0), extra.length)
+/** The number of quoted lines a question sends. */
+export const factCount = ({ question, chains, extra }: { question: Question; chains: Chain[]; extra: string[] }): number => quotedLines({ question: question, chains: chains, extra: extra }).length
 
 const levels = ({ answer, count }: { answer: RawAnswer; count: number }): number[] | undefined => {
   if (answer.type !== 'score') return undefined

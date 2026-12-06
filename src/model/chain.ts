@@ -153,16 +153,22 @@ export function nodeFigures({ chain, node }: { chain: Chain; node: ChainNode }):
  * The nodes from weakest to strongest, by one stated rule.
  * Enabler: first the nodes whose need exceeds supply, largest first; then by the top holder's share.
  * Cause: by the largest share of humanity exposed, then by how often it happens.
+ * `ranked` is false for a node Wikipedia gives no such figure for.
  */
-export function weakestFirst({ chain }: { chain: Chain }): { node: ChainNode; figures: NodeFigures; score: number[] }[] {
-  const largest = (figures: NodeFigures, kind: MeasureKind): number => Math.max(0, ...figures.measures.filter((entry) => entry.measure.kind === kind).map((entry) => entry.value))
+export type Ranked = { node: ChainNode; figures: NodeFigures; score: number[]; ranked: boolean }
+
+/** The largest value among a node's measures of one kind, 0 when it has none. */
+export const largestMeasure = ({ figures, kind }: { figures: NodeFigures; kind: MeasureKind }): number => Math.max(0, ...figures.measures.filter((entry) => entry.measure.kind === kind).map((entry) => entry.value))
+
+export function weakestFirst({ chain }: { chain: Chain }): Ranked[] {
   return chain.nodes
     .filter((node) => node.id !== chain.top)
     .map((node) => {
       const figures = nodeFigures({ chain: chain, node: node })
-      const need = largest(figures, 'need')
-      const score = chain.kind === 'enabler' ? [need >= 1 ? need : 0, figures.topShare ?? 0, need] : [largest(figures, 'exposure'), largest(figures, 'frequency'), 0]
-      return { node: node, figures: figures, score: score }
+      const need = largestMeasure({ figures: figures, kind: 'need' })
+      const score = chain.kind === 'enabler' ? [need >= 1 ? need : 0, figures.topShare ?? 0, need] : [largestMeasure({ figures: figures, kind: 'exposure' }), largestMeasure({ figures: figures, kind: 'frequency' }), 0]
+      // A node with no figure of the kinds the rule reads keeps the order of the file and carries no rank.
+      return { node: node, figures: figures, score: score, ranked: score.some((value) => value > 0) }
     })
     .sort((a, b) => b.score[0] - a.score[0] || b.score[1] - a.score[1] || b.score[2] - a.score[2])
 }

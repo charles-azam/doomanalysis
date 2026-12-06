@@ -18,7 +18,10 @@ revision; nothing here is read by the site.
 - `v0.4/chain-check.md`: the task of the second, independent agent that looked for what the first had missed.
 - `v0.4/wikipedia/`: the articles as plain text, one file per revision read (not in Git; `npm run wiki` and
   `npm run chain` download them again).
-- The workflow that ran both agents over the nine chains is `../judge/workflows/chains-research.js`.
+- `v0.4/reports/<chain>.md`: what the two agents reported for each chain on 6 December 2026: what they ranked first,
+  what Wikipedia does not give, and what they were unsure about. Read these before changing a chain.
+- The workflow that ran both agents over the nine chains is `../judge/workflows/chains-research.js` (18 agents;
+  700 quotes from 237 articles, all found word for word by `npm run chain`).
 
 ## v0.3 (25–26 November 2026), kept as the Git tag `v0.3`
 

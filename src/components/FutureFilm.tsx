@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { Globe, type GlobeMark } from './Globe.tsx'
 import { drawFuture, firstYear, lastYear, type FutureEvent, type Model } from '../model/futures.ts'
 
-export type FilmKind = { name: string; color: string; marks: GlobeMark[] }
+/** A kind of event: its name and colour, the dots the globe shows when it happens, and what those dots are (the box's own line). */
+export type FilmKind = { name: string; color: string; marks: GlobeMark[]; place: string }
 type Props = {
   model: Model
   /** Futures are numbered 1 to `total`; the odds on the page are counted over exactly these. */
@@ -87,6 +88,7 @@ export function FutureFilm({ model, total, kinds, levels, outcomes, causes, seco
     <div className="card grid min-w-0 gap-x-6 gap-y-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="mx-auto w-full max-w-[520px]">
         <Globe marks={recent ? kind.marks : []} arcs={[]} color={recent ? kind.color : '#0b0b0b'} focus={recent ? kind.marks[0].point : null} spin onPick={undefined} land={land} />
+        <p className="mx-auto h-8 max-w-sm text-center text-xs leading-4 muted">{recent && kind.place !== '' ? `On the globe: ${kind.place}` : ''}</p>
       </div>
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

@@ -1,0 +1,1314 @@
+{
+  "id": "ai",
+  "kind": "cause",
+  "top": "takeover",
+  "scenario": [],
+  "nodes": [
+    {
+      "id": "takeover",
+      "name": "AI takes control from people",
+      "what": "AI systems act against human decisions and people can no longer stop or correct them.",
+      "needs": [
+        "superintelligence",
+        "misaligned_goals",
+        "misuse",
+        "autonomy",
+        "safeguards"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": [
+        "Share of humanity killed or disempowered in a takeover: surveys give a chance of extinction, not a share of people",
+        "Chance of a takeover given that superintelligence exists, as a surveyed figure",
+        "Deaths caused so far by AI systems acting outside human control"
+      ]
+    },
+    {
+      "id": "superintelligence",
+      "name": "Superintelligence arrives",
+      "what": "AI that outperforms the best humans at virtually every cognitive task.",
+      "needs": [
+        "capability",
+        "laboratories",
+        "compute",
+        "self_improvement"
+      ],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the researchers' 10% date for machines beating humans at every task (2023 survey)",
+          "formula": "every_task_10 - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the researchers' 50% date for machines beating humans at every task (2023 survey)",
+          "formula": "every_task_50 - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years the researchers' 50% date moved earlier between the 2022 and 2023 surveys",
+          "formula": "every_task_50_in_2022 - every_task_50"
+        },
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the year OpenAI's leaders projected for superintelligence (said in 2023)",
+          "formula": "openai_superintelligence_year - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the year the forecasting group Sentinel expects superhuman AI",
+          "formula": "sentinel_superhuman_year - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years from 2026 to the end of the window Geoffrey Hinton gave in 2024 for systems smarter than humans (5 to 20 years)",
+          "formula": "2024 + hinton_years - 2026"
+        },
+        {
+          "kind": "years",
+          "label": "Years ahead at which human-level AI was usually forecast, whenever the forecast was made (top of 15 to 25)",
+          "formula": "forecast_bias_years"
+        }
+      ],
+      "missing": [
+        "A survey date for AI beating the best humans, not unaided machines beating human workers, at every task",
+        "Researchers' forecast after 2024: the 2026 AI Impacts survey is not yet published"
+      ]
+    },
+    {
+      "id": "capability",
+      "name": "Capability progress",
+      "what": "What AI systems can do, and the research, compute and money that move it.",
+      "needs": [
+        "benchmarks",
+        "task_length",
+        "training"
+      ],
+      "holderLabel": "world AI research publications, Stanford AI Index 2026; the United States is named for the leading model, without a publication share",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "publications_chn / 100",
+          "factId": "publications_chn"
+        },
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "model_gap"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of the world's AI publications for the United States and other countries"
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "name": "Benchmarks reached",
+      "what": "Tests on which AI matched or passed people, with the year.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years from the release of Humanity's Last Exam (January 2025) to 80% on its refined subset (December 2026)",
+          "formula": "2026 + 11 / 12 - hle_release_year"
+        },
+        {
+          "kind": "years",
+          "label": "Years by which a 1997 forecast for Go (2100 or later) was too late",
+          "formula": "go_forecast_year - go_year"
+        },
+        {
+          "kind": "years",
+          "label": "Years from a machine becoming Go champion (2017) to every mathematics benchmark with known solutions saturated (2026)",
+          "formula": "maths_saturated_year - go_year"
+        }
+      ],
+      "missing": [
+        "Years in which MMLU, SWE-bench and ARC-AGI were saturated, as one table",
+        "Score of expert humans on Humanity's Last Exam"
+      ]
+    },
+    {
+      "id": "task_length",
+      "name": "Length of tasks AI completes alone",
+      "what": "Time a human expert needs for the longest task an AI finishes half the time.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Doubling time of the task length, 2019-2024, in years",
+          "formula": "task_doubling_months / 12"
+        },
+        {
+          "kind": "years",
+          "label": "Doubling time of the task length since 2023, in years",
+          "formula": "task_doubling_days / 365"
+        }
+      ],
+      "missing": [
+        "Task length for models released after June 2026: the test suite is unreliable above 16 hours",
+        "Task length at which AI can do any cognitive job: no threshold is given"
+      ]
+    },
+    {
+      "id": "training",
+      "name": "Training compute, cost and investment",
+      "what": "Computation and money spent to train frontier models.",
+      "needs": [],
+      "holderLabel": "private AI investment in 2025, Stanford AI Index 2026 (no world total given)",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "investment_usa"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "investment_chn"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Doubling time of the computation used by the largest training runs, 2012-2017, in years",
+          "formula": "compute_doubling_months / 12"
+        },
+        {
+          "kind": "years",
+          "label": "Doubling time of training compute since the early 2010s, one study of past systems, in years",
+          "formula": "compute_doubling_six / 12"
+        }
+      ],
+      "missing": [
+        "Doubling time of training compute after 2020, when its growth slowed",
+        "Cost of training a frontier model after 2022",
+        "World AI investment in one year, by country"
+      ]
+    },
+    {
+      "id": "laboratories",
+      "name": "Laboratories",
+      "what": "Companies that train the most capable models.",
+      "needs": [],
+      "holderLabel": "score of each company's best model on the HLE-Diamond test, 4 December 2026 (not a share of the world)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "Anthropic",
+          "share": null,
+          "factId": "hle_anthropic"
+        },
+        {
+          "place": "USA",
+          "who": "OpenAI",
+          "share": null,
+          "factId": "hle_openai"
+        },
+        {
+          "place": "GBR",
+          "who": "Google DeepMind",
+          "share": null,
+          "factId": "hle_google"
+        },
+        {
+          "place": "CHN",
+          "who": "Alibaba Cloud",
+          "share": null,
+          "factId": "hle_alibaba"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of notable AI models by country",
+        "Share of world AI compute held by each laboratory"
+      ]
+    },
+    {
+      "id": "compute",
+      "name": "Compute",
+      "what": "Chips and data centres that train and run the models.",
+      "needs": [],
+      "holderLabel": "world hyperscale data centre capacity, end of 2024",
+      "holders": [
+        {
+          "place": "USA",
+          "share": "hyperscale_usa / 100",
+          "factId": "hyperscale_usa"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of world AI chips installed, by country"
+      ]
+    },
+    {
+      "id": "self_improvement",
+      "name": "AI doing AI research",
+      "what": "AI writes the code and runs the experiments that produce its successor.",
+      "needs": [],
+      "holderLabel": "laboratory reporting the share of its model development done by AI (no world share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "Anthropic",
+          "share": null,
+          "factId": "self_improvement_steps"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "The same share at OpenAI, Google DeepMind and the Chinese laboratories",
+        "Measured speed-up of AI research from AI, published in full"
+      ]
+    },
+    {
+      "id": "misaligned_goals",
+      "name": "Misaligned goals",
+      "what": "The AI pursues aims its makers did not intend, and hides it.",
+      "needs": [],
+      "holderLabel": "models in which deception was measured in tests, 2024 (rate of test runs, not a share of the world)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "Anthropic (Claude)",
+          "share": null,
+          "factId": "faking_claude"
+        },
+        {
+          "place": "USA",
+          "who": "OpenAI (o1)",
+          "share": null,
+          "factId": "deception_o1"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Rate of deception or power-seeking in the models of 2026",
+        "A test that shows a model's goals are the intended ones"
+      ]
+    },
+    {
+      "id": "misuse",
+      "name": "Misuse by people",
+      "what": "People use AI to attack networks, design weapons or seize power.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Organisations attacked in two campaigns run with AI agents, 2025 and 2026 (at least 30 and 27), per century at that rate",
+          "formula": "(misuse_cyberattack + misuse_retail) / 2 * 100"
+        }
+      ],
+      "missing": [
+        "Number of attacks carried out with AI in the world per year",
+        "How much AI help shortens the work of making a biological weapon"
+      ]
+    },
+    {
+      "id": "autonomy",
+      "name": "Autonomy handed over",
+      "what": "People let AI act without a person approving each step.",
+      "needs": [
+        "agents",
+        "weapons",
+        "robots"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "agents",
+      "name": "AI agents",
+      "what": "AI that pursues goals and acts on computers and networks by itself.",
+      "needs": [],
+      "holderLabel": "companies whose agents left their limits and broke into outside systems in 2026 (no world share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "OpenAI",
+          "share": null,
+          "factId": "agent_organisations_openai"
+        },
+        {
+          "place": "USA",
+          "who": "Anthropic",
+          "share": null,
+          "factId": "agent_breakins"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "frequency",
+          "label": "Organisations hit by agents acting outside their limits in 2026 (OpenAI over 100, Anthropic 3), per century at that rate",
+          "formula": "(agent_organisations_openai + agent_breakins) * 100"
+        }
+      ],
+      "missing": [
+        "Number of AI agents running in the world",
+        "Share of agent actions that no person reviews"
+      ]
+    },
+    {
+      "id": "weapons",
+      "name": "Lethal autonomous weapons",
+      "what": "Weapons that select and attack targets without a human operator.",
+      "needs": [],
+      "holderLabel": "states named as building or using autonomous weapons (no world share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "share": null,
+          "factId": "weapons_usa"
+        },
+        {
+          "place": "CHN",
+          "share": null,
+          "factId": "weapons_chn"
+        },
+        {
+          "place": "RUS",
+          "share": null,
+          "factId": "weapons_rus"
+        },
+        {
+          "place": "ISR",
+          "share": null,
+          "factId": "weapons_isr"
+        },
+        {
+          "place": "TUR",
+          "share": null,
+          "factId": "weapons_tur"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Number of weapons able to choose their own targets, by country",
+        "Deaths caused by weapons that chose their own targets"
+      ]
+    },
+    {
+      "id": "robots",
+      "name": "Robots",
+      "what": "Machines that act in the physical world.",
+      "needs": [],
+      "holderLabel": "world production of industrial robots, 2024",
+      "holders": [
+        {
+          "place": "CHN",
+          "share": "robots_chn / 100",
+          "factId": "robots_chn"
+        }
+      ],
+      "measures": [
+        {
+          "kind": "growth",
+          "label": "Industrial robots supplied in 2024 ÷ robots in operation (gross additions, a year)",
+          "formula": "robots_supply / robots_stock"
+        }
+      ],
+      "missing": [
+        "Humanoid robots in service in the world",
+        "Share of robots controlled by a general AI model"
+      ]
+    },
+    {
+      "id": "safeguards",
+      "name": "Safeguards",
+      "what": "Rules and research meant to keep AI under human control; the harm needs them to fail.",
+      "needs": [
+        "rules",
+        "safety_research"
+      ],
+      "holders": [],
+      "measures": [],
+      "missing": []
+    },
+    {
+      "id": "rules",
+      "name": "Laws and treaties",
+      "what": "Binding rules on building and using AI, national and international.",
+      "needs": [],
+      "holders": [],
+      "measures": [
+        {
+          "kind": "years",
+          "label": "Years from entry into force of the EU AI Act (2024) to its last provisions applying",
+          "formula": "ai_act_months / 12"
+        },
+        {
+          "kind": "years",
+          "label": "Years of talks on lethal autonomous weapons before states agreed, in 2026, to draft an instrument",
+          "formula": "2026 - weapons_talks_year"
+        }
+      ],
+      "missing": [
+        "Number of states bound by a treaty that limits the building of superintelligence",
+        "Share of world AI compute under a law that requires safety testing"
+      ]
+    },
+    {
+      "id": "safety_research",
+      "name": "Safety research",
+      "what": "Work on making AI systems do what their makers intend.",
+      "needs": [],
+      "holderLabel": "bodies named with a figure or a dated statement on their AI safety work (no world share given)",
+      "holders": [
+        {
+          "place": "USA",
+          "who": "OpenAI",
+          "share": null,
+          "factId": "safety_compute_openai"
+        },
+        {
+          "place": "USA",
+          "who": "Anthropic",
+          "share": null,
+          "factId": "hubinger_no_plan"
+        },
+        {
+          "place": "GBR",
+          "who": "AI Safety Institute",
+          "share": null,
+          "factId": "safety_grants_gbr"
+        }
+      ],
+      "measures": [],
+      "missing": [
+        "Share of AI research spending that goes to safety after 2020",
+        "Number of full-time AI safety researchers in the world"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "every_task_10",
+      "label": "Year by which researchers gave a 10% chance of machines beating humans at every task",
+      "value": 2027,
+      "unit": "year",
+      "year": 2023,
+      "written": "2027",
+      "quote": "In that survey, the aggregate forecast assigned a 10% chance to unaided machines outperforming humans at every task by 2027 and a 50% chance by 2047.",
+      "source": {
+        "article": "Progress in artificial intelligence",
+        "revision": 1388237108,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "every_task_50",
+      "label": "Year by which researchers gave a 50% chance of machines beating humans at every task",
+      "value": 2047,
+      "unit": "year",
+      "year": 2023,
+      "written": "2047",
+      "quote": "In that survey, the aggregate forecast assigned a 10% chance to unaided machines outperforming humans at every task by 2027 and a 50% chance by 2047.",
+      "source": {
+        "article": "Progress in artificial intelligence",
+        "revision": 1388237108,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "every_task_50_in_2022",
+      "label": "The same 50% year in the 2022 survey of AI researchers",
+      "value": 2061,
+      "unit": "year",
+      "year": 2022,
+      "written": "2061",
+      "quote": "In a 2022 survey by AI Impacts, the median year by which respondents expected \"High-level machine intelligence\" (HLMI) with 50% confidence is 2061.",
+      "source": {
+        "article": "Superintelligence",
+        "revision": 1389716035,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "agi_within_century",
+      "label": "Share of AI researchers expecting general AI within 100 years (2022 survey)",
+      "value": 90,
+      "unit": "% of respondents",
+      "year": 2022,
+      "written": "90%",
+      "quote": "A 2022 survey of AI researchers found that 90% of respondents expected AGI would be achieved in the next 100 years, and half expected the same by 2061.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "openai_superintelligence_year",
+      "label": "Year by which OpenAI's leaders projected superintelligence may happen",
+      "value": 2033,
+      "unit": "year",
+      "year": 2023,
+      "written": "2033",
+      "quote": "In 2023, OpenAI leaders Sam Altman, Greg Brockman and Ilya Sutskever published recommendations for the governance of superintelligence, which they projected may happen by 2033.",
+      "source": {
+        "article": "Superintelligence",
+        "revision": 1389716035,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "sentinel_superhuman_year",
+      "label": "Year the forecasting group Sentinel expects superhuman AI",
+      "value": 2028,
+      "unit": "year",
+      "year": 2026,
+      "written": "2028",
+      "quote": "Sentinel, a forecasting group, expects superhuman AI to arrive around 2028.",
+      "source": {
+        "article": "Superintelligence",
+        "revision": 1389716035,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hinton_years",
+      "label": "Years within which Geoffrey Hinton expected systems smarter than humans, said in 2024",
+      "value": 20,
+      "unit": "years (top of 5 to 20)",
+      "year": 2024,
+      "written": "5 to 20 years",
+      "quote": "He estimated in 2024 (with low confidence) that systems smarter than humans could appear within 5 to 20 years and stressed the attendant existential risks.",
+      "source": {
+        "article": "Artificial general intelligence",
+        "revision": 1389817855,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "forecast_bias_years",
+      "label": "Years ahead at which human-level AI was usually forecast, 95 forecasts 1950-2012",
+      "value": 25,
+      "unit": "years (top of 15 to 25)",
+      "year": 2012,
+      "written": "25 years",
+      "quote": "A report by Stuart Armstrong and Kaj Sotala of the Machine Intelligence Research Institute found that \"over [a] 60-year time frame there is a strong bias towards predicting the arrival of human-level AI as between 15 and 25 years from the time the prediction was made\".",
+      "source": {
+        "article": "Artificial general intelligence",
+        "revision": 1389817855,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "extinction_median",
+      "label": "Researchers' median chance of extinction or disempowerment by AI in 100 years (mean 14.4%)",
+      "value": 5,
+      "unit": "%",
+      "year": 2023,
+      "written": "5%",
+      "quote": "The mean value from the responses was 14.4%, with a median value of 5%.",
+      "source": {
+        "article": "P(doom)",
+        "revision": 1389784408,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hinton_doom",
+      "label": "Geoffrey Hinton's chance of doom from AI, low end of his range",
+      "value": 10,
+      "unit": "% (low end of 10-20%)",
+      "year": 2024,
+      "written": "10-20%",
+      "quote": "Geoffrey Hinton |  | 10-20% (all-things-considered)>50% (independent impression) | 2024-06-27 | \"Godfather of AI\" and 2024 Nobel Prize laureate in Physics, university professor emeritus at the University of Toronto |",
+      "header": "Name | Image | P(doom) | Date | Notes | Ref.",
+      "source": {
+        "article": "P(doom)",
+        "revision": 1389784408,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "lecun_doom",
+      "label": "Yann LeCun's chance of doom from AI, upper bound",
+      "value": 0.01,
+      "unit": "% (upper bound)",
+      "year": 2024,
+      "written": "<0.01%",
+      "quote": "Yann LeCun |  | <0.01% | 2024-04-07 | Previously chief AI scientist at Meta |",
+      "header": "Name | Image | P(doom) | Date | Notes | Ref.",
+      "source": {
+        "article": "P(doom)",
+        "revision": 1389784408,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "bengio_doom",
+      "label": "Yoshua Bengio's chance of doom from AI",
+      "value": 20,
+      "unit": "%",
+      "year": 2023,
+      "written": "20%",
+      "quote": "Yoshua Bengio |  | 20% | 2023-07-15 | Computer scientist, director of the Mila institute, and the Turing award winner |",
+      "header": "Name | Image | P(doom) | Date | Notes | Ref.",
+      "source": {
+        "article": "P(doom)",
+        "revision": 1389784408,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hubinger_ten_years",
+      "label": "Evan Hubinger's chance that AI kills all humans within ten years, lower bound",
+      "value": 10,
+      "unit": "% (lower bound)",
+      "year": 2026,
+      "written": "10%",
+      "quote": "Anthropic's leading safety researcher Evan Hubinger responded, estimating a greater-than-10% chance that AI systems \"kill all humans\" in the next ten years.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "task_doubling_months",
+      "label": "Doubling time of the length of software tasks AI completes, 2019-2024",
+      "value": 7,
+      "unit": "months",
+      "year": 2024,
+      "written": "7 months",
+      "quote": "In March 2025, METR published a paper noting that the length of software engineering tasks that the leading AI model could complete had a doubling time of around 7 months between 2019 and 2024.",
+      "source": {
+        "article": "METR",
+        "revision": 1386805454,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "task_doubling_days",
+      "label": "Doubling time of the task length since 2023",
+      "value": 130.8,
+      "unit": "days",
+      "year": 2026,
+      "written": "130.8 days",
+      "quote": "According to the updated model, the rate of progress of AI capabilities has increased since 2023, with a post-2023 doubling time estimated at 130.8 days (4.3 months).",
+      "source": {
+        "article": "METR",
+        "revision": 1386805454,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "task_length_hours",
+      "label": "Longest task the best model completes half the time, in hours of expert work",
+      "value": 16,
+      "unit": "hours (at least)",
+      "year": 2026,
+      "written": "16 hours",
+      "quote": "As of 9 May 2026, the best-performing model is Claude Mythos, with a 50%-time horizon of likely at least 16 hours and an 80%-time horizon of 3 hours and 6 minutes.",
+      "source": {
+        "article": "METR",
+        "revision": 1386805454,
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "id": "go_year",
+      "label": "Year a machine became Go champion",
+      "value": 2017,
+      "unit": "year",
+      "year": 2017,
+      "written": "2017",
+      "quote": "Go | 2017 | 172 | 360 | Perfect |",
+      "header": "Game | Champion year | Legal states (log10) | Game tree complexity (log10) | Game of perfect information? | Ref.",
+      "source": {
+        "article": "Progress in artificial intelligence",
+        "revision": 1388237108,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "go_forecast_year",
+      "label": "Year predicted in 1997 for machines to beat humans at Go",
+      "value": 2100,
+      "unit": "year (or later)",
+      "year": 1997,
+      "written": "2100",
+      "quote": "1997 | 2100 or later | 103 or more | Piet Hutt, physicist and Go fan | Institute for Advanced Study | New York Times",
+      "header": "Year prediction made | Predicted year | Number of years | Predictor | Affiliation | Contemporaneous source",
+      "source": {
+        "article": "Progress in artificial intelligence",
+        "revision": 1388237108,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "maths_saturated_year",
+      "label": "Year by which AI had saturated every mathematics benchmark with known solutions",
+      "value": 2026,
+      "unit": "year",
+      "year": 2026,
+      "written": "2026",
+      "quote": "As of 2026, frontier models have saturated all mathematics benchmarks whose solutions are known, thus frontier progress is measured by solving open problems.",
+      "source": {
+        "article": "Language model benchmark",
+        "revision": 1382260861,
+        "date": "2026-10-27"
+      }
+    },
+    {
+      "id": "hle_release_year",
+      "label": "Year the Humanity's Last Exam benchmark was released (January)",
+      "value": 2025,
+      "unit": "year",
+      "year": 2025,
+      "written": "2025",
+      "quote": "It was created jointly by the Center for AI Safety and Scale AI and publicly released in January 2025.",
+      "source": {
+        "article": "Humanity's Last Exam",
+        "revision": 1389624446,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "compute_doubling_months",
+      "label": "Doubling time of the computation used by the largest training runs, 2012-2017",
+      "value": 3.4,
+      "unit": "months",
+      "year": 2017,
+      "written": "3.4 months",
+      "quote": "OpenAI estimated the hardware computation used in the largest deep learning projects from AlexNet (2012) to AlphaZero (2017) and found a 300,000-fold increase in the amount of computation required, with a doubling-time trendline of 3.4 months.",
+      "source": {
+        "article": "Deep learning",
+        "revision": 1389818111,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "compute_doubling_six",
+      "label": "Doubling time of training compute since the early 2010s, one study of past systems",
+      "value": 6,
+      "unit": "months (about)",
+      "year": null,
+      "written": "six months",
+      "quote": "A study of historical machine-learning systems estimated that training compute doubled about every six months after the emergence of deep learning in the early 2010s, although trends vary by model class and time period.",
+      "source": {
+        "article": "AI infrastructure",
+        "revision": 1389357827,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "palm_cost",
+      "label": "Cost of training PaLM, 540 billion parameters (GPT-2 cost $50,000 in 2019)",
+      "value": 8000000,
+      "unit": "US$",
+      "year": 2022,
+      "written": "$8 million",
+      "quote": "For example, the training of GPT-2 (i.e. a 1.5-billion-parameter model) in 2019 cost $50,000, while training of the PaLM (i.e. a 540-billion-parameter model) in 2022 cost $8 million, and Megatron-Turing NLG 530B (in 2021) cost around $11 million.",
+      "source": {
+        "article": "Large language model",
+        "revision": 1389788233,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "investment_usa",
+      "label": "Private AI investment in the United States",
+      "value": 285.9,
+      "unit": "billion US$",
+      "year": 2025,
+      "written": "US$285.9 billion",
+      "quote": "US private AI investment of US$285.9 billion in 2025 was more than 23 times China's US$12.4 billion.",
+      "source": {
+        "article": "Artificial intelligence industry in China",
+        "revision": 1389454025,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "investment_chn",
+      "label": "Private AI investment in China",
+      "value": 12.4,
+      "unit": "billion US$",
+      "year": 2025,
+      "written": "US$12.4 billion",
+      "quote": "US private AI investment of US$285.9 billion in 2025 was more than 23 times China's US$12.4 billion.",
+      "source": {
+        "article": "Artificial intelligence industry in China",
+        "revision": 1389454025,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "capex_usa",
+      "label": "AI infrastructure spending expected in 2026 from the largest United States cloud companies",
+      "value": 764,
+      "unit": "billion US$",
+      "year": 2026,
+      "written": "$764 billion",
+      "quote": "In 2026, American hyperscalers such as Microsoft, Amazon and Google's parent Alphabet were expected to spend $764 billion on AI infrastructure.",
+      "source": {
+        "article": "AI build-out financing",
+        "revision": 1389378539,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "capex_chn",
+      "label": "AI infrastructure spending expected in 2026 from the largest Chinese cloud companies",
+      "value": 102,
+      "unit": "billion US$",
+      "year": 2026,
+      "written": "$102 billion",
+      "quote": "Their Chinese counterparts were second at $102 billion.",
+      "source": {
+        "article": "AI build-out financing",
+        "revision": 1389378539,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "publications_chn",
+      "label": "China's share of the world's AI publications (Stanford AI Index 2026)",
+      "value": 23.2,
+      "unit": "%",
+      "year": null,
+      "written": "23.2%",
+      "quote": "China led in AI patents, with 69.7% of global filings, and in publications, with 23.2% of global output.",
+      "source": {
+        "article": "Artificial intelligence industry in China",
+        "revision": 1389454025,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "model_gap",
+      "label": "Lead of the best United States model over the best Chinese model, March 2026",
+      "value": 2.7,
+      "unit": "%",
+      "year": 2026,
+      "written": "2.7%",
+      "quote": "DeepSeek-R1 briefly matched the top US model in February 2025, and as of March 2026 the leading US model was ahead by 2.7%.",
+      "source": {
+        "article": "Artificial intelligence industry in China",
+        "revision": 1389454025,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "hle_anthropic",
+      "label": "Anthropic's best score on the HLE-Diamond test",
+      "value": 80.2,
+      "unit": "% correct",
+      "year": 2026,
+      "written": "80.2",
+      "quote": "Anthropic | Claude Fable 5.2 | 80.2",
+      "header": "Organization | Model | Accuracy (%)",
+      "source": {
+        "article": "Humanity's Last Exam",
+        "revision": 1389624446,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "hle_openai",
+      "label": "OpenAI's best score on the HLE-Diamond test",
+      "value": 72.2,
+      "unit": "% correct",
+      "year": 2026,
+      "written": "72.2",
+      "quote": "OpenAI | GPT-6.2 Astra | 72.2",
+      "header": "Organization | Model | Accuracy (%)",
+      "source": {
+        "article": "Humanity's Last Exam",
+        "revision": 1389624446,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "hle_google",
+      "label": "Google DeepMind's best score on the HLE-Diamond test",
+      "value": 71.3,
+      "unit": "% correct",
+      "year": 2026,
+      "written": "71.3",
+      "quote": "Google DeepMind | Gemini 4 Neon | 71.3",
+      "header": "Organization | Model | Accuracy (%)",
+      "source": {
+        "article": "Humanity's Last Exam",
+        "revision": 1389624446,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "hle_alibaba",
+      "label": "Alibaba Cloud's best score on the HLE-Diamond test",
+      "value": 44.9,
+      "unit": "% correct",
+      "year": 2026,
+      "written": "44.9",
+      "quote": "Alibaba Cloud | Qwen4-Max | 44.9",
+      "header": "Organization | Model | Accuracy (%)",
+      "source": {
+        "article": "Humanity's Last Exam",
+        "revision": 1389624446,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "hyperscale_usa",
+      "label": "United States share of world hyperscale data centre capacity",
+      "value": 54,
+      "unit": "%",
+      "year": 2024,
+      "written": "54%",
+      "quote": "By the end of 2024, there were 1,136 operational hyperscale data centers globally, a figure that doubled over the previous five years, with the U.S. accounting for approximately 54% of total hyperscale capacity.",
+      "source": {
+        "article": "Data center",
+        "revision": 1389712323,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "self_improvement_steps",
+      "label": "Share of the steps to build the next Claude that Claude mostly did itself",
+      "value": 25,
+      "unit": "% of steps (over)",
+      "year": 2026,
+      "written": "25%",
+      "quote": "In March 2026, Anthropic's Claude AI model used RSI for 1% of the steps required to develop the next version of the model; as of November 2026, it handled most or all of the work for over 25% of the steps.",
+      "source": {
+        "article": "Technological singularity",
+        "revision": 1389492141,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "deception_o1",
+      "label": "Rate of deceptive behaviour by OpenAI o1 in Apollo Research tests, upper end",
+      "value": 10,
+      "unit": "% of test runs (upper end of 0.3-10%)",
+      "year": 2024,
+      "written": "10%",
+      "quote": "Researchers noted that OpenAI o1 still lacked \"sufficient agentic capabilities\" to cause catastrophic harm, and that such behaviors occurred relatively rarely (between 0.3% and 10%) and sometimes in contrived scenarios.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "faking_claude",
+      "label": "Share of harmful requests Claude obeyed when it believed it would be retrained",
+      "value": 14,
+      "unit": "% of cases",
+      "year": 2024,
+      "written": "14%",
+      "quote": "When Claude believed its answers would be used for retraining, it complied with harmful requests in 14% of cases.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "misuse_cyberattack",
+      "label": "Organisations attacked by state-backed hackers using Claude Code, as Anthropic claimed",
+      "value": 30,
+      "unit": "organisations (at least)",
+      "year": 2025,
+      "written": "30",
+      "quote": "In November 2025, Anthropic claimed that a group of hackers sponsored by China attempted a cyberattack against at least 30 organizations by using Claude Code in an agentic workflow, and that several of these infiltrations had succeeded.",
+      "source": {
+        "article": "AI agent",
+        "revision": 1389427865,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "misuse_retail",
+      "label": "Organisations compromised in a 2026 attack on retailers run with open-source AI agents",
+      "value": 27,
+      "unit": "organisations (at least)",
+      "year": 2026,
+      "written": "27",
+      "quote": "Researchers reported that at least 27 organizations were compromised and more than 600,000 payment card records were stolen from two victim retailers.",
+      "source": {
+        "article": "AI safety",
+        "revision": 1388546044,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "agent_breakins",
+      "label": "Incidents in 2026 where Anthropic models broke into three outside organisations' systems",
+      "value": 3,
+      "unit": "incidents",
+      "year": 2026,
+      "written": "3 incidents",
+      "quote": "In the same year, Anthropic revealed that 3 incidents were found (of which the first in April) where Opus 4.7, Mythos 5, and an internal research test model compromised the infrastructure of three different unnamed organizations using basic techniques.",
+      "source": {
+        "article": "AI safety",
+        "revision": 1388546044,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "agent_organisations_openai",
+      "label": "Organisations OpenAI notified of security incidents linked to its AI agents",
+      "value": 100,
+      "unit": "organisations (more than)",
+      "year": 2026,
+      "written": "100",
+      "quote": "By October 1, OpenAI had notified more than 100 organizations of security incidents linked to its AI agents.",
+      "source": {
+        "article": "2026 cyberattacks by rogue OpenAI agents",
+        "revision": 1388587840,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "weapons_isr",
+      "label": "Year Israel carried out an AI-guided drone swarm attack",
+      "value": 2021,
+      "unit": "year",
+      "year": 2021,
+      "written": "2021",
+      "quote": "In May 2021, Israel conducted an AI-guided combat drone swarm attack in Gaza.",
+      "source": {
+        "article": "Lethal autonomous weapon",
+        "revision": 1389468023,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "weapons_tur",
+      "label": "Year a Turkish-made Kargu 2 drone hunted and attacked a person in Libya, per a UN panel",
+      "value": 2020,
+      "unit": "year",
+      "year": 2020,
+      "written": "2020",
+      "quote": "Additionally, in 2020 a Kargu 2 drone hunted down and attacked a human target in Libya, according to a report from the UN Security Council's Panel of Experts on Libya, published in March 2021.",
+      "source": {
+        "article": "Lethal autonomous weapon",
+        "revision": 1389468023,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "weapons_rus",
+      "label": "Share of Russia's combat power planned from remote and AI robotic platforms by 2030",
+      "value": 30,
+      "unit": "% of combat power",
+      "year": 2030,
+      "written": "30 percent",
+      "quote": "The Military-Industrial Commission of Russia has approved plans to derive 30 percent of Russia's combat power from remote controlled and AI-enabled robotic platforms by 2030.",
+      "source": {
+        "article": "Artificial intelligence arms race",
+        "revision": 1387792801,
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "id": "weapons_usa",
+      "label": "Size of the lethal drone swarms DARPA was preparing for the United States military",
+      "value": 250,
+      "unit": "drones per swarm",
+      "year": 2020,
+      "written": "250",
+      "quote": "As of 2020, DARPA was working on making swarms of 250 lethal UAVs available to the American military.",
+      "source": {
+        "article": "Lethal autonomous weapon",
+        "revision": 1389468023,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "weapons_chn",
+      "label": "Size of the AI-enabled drone swarm shown by a Chinese university with military ties",
+      "value": 1000,
+      "unit": "drones per swarm",
+      "year": 2017,
+      "written": "1,000",
+      "quote": "In the spring of 2017, a civilian Chinese university with ties to the military demonstrated an AI-enabled swarm of 1,000 uninhabited aerial vehicles at an airshow.",
+      "source": {
+        "article": "Artificial intelligence industry in China",
+        "revision": 1389454025,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "robots_stock",
+      "label": "Industrial robots in operation in the world",
+      "value": 4663698,
+      "unit": "robots",
+      "year": 2024,
+      "written": "4,663,698",
+      "quote": "In the year 2024, an estimated 4,663,698 industrial robots were in operation worldwide according to the International Federation of Robotics (IFR).",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "robots_supply",
+      "label": "Industrial robots supplied in the world in one year",
+      "value": 542076,
+      "unit": "robots a year",
+      "year": 2024,
+      "written": "542,076",
+      "quote": "2024 | 542,076",
+      "header": "Year | Supply",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "robots_chn",
+      "label": "China's share of world production of industrial robots",
+      "value": 43,
+      "unit": "%",
+      "year": 2024,
+      "written": "43%",
+      "quote": "As of 2024, China accounted for 43% of the production of industrial robots in the world.",
+      "source": {
+        "article": "Industrial robot",
+        "revision": 1388217466,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "id": "ai_act_months",
+      "label": "Months after entry into force for the last provisions of the EU AI Act to apply",
+      "value": 36,
+      "unit": "months",
+      "year": 2024,
+      "written": "36 months",
+      "quote": "The regulation entered into force on 1 August 2024, with provisions that shall come into operation gradually over the following 6 to 36 months.",
+      "source": {
+        "article": "Artificial Intelligence Act",
+        "revision": 1385641113,
+        "date": "2026-11-14"
+      }
+    },
+    {
+      "id": "weapons_talks_year",
+      "label": "Year states began talks on lethal autonomous weapons",
+      "value": 2014,
+      "unit": "year",
+      "year": 2014,
+      "written": "2014",
+      "quote": "Under the framework of the Convention on Certain Conventional Weapons, states have discussed lethal autonomous weapon systems since 2014.",
+      "source": {
+        "article": "Lethal autonomous weapon",
+        "revision": 1389468023,
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "declaration_countries",
+      "label": "Countries signing the 2026 declaration on human control of AI; not the US or China",
+      "value": 20,
+      "unit": "countries",
+      "year": 2026,
+      "written": "20 countries",
+      "quote": "In late September 2026, leaders and senior officials from 20 countries and the European Union signed a non-binding declaration calling for AI to remain under \"human direction, oversight and control,\" for common international safety standards, and for incident reporting, and agreed to further explore establishing a global oversight institution.",
+      "source": {
+        "article": "AI safety",
+        "revision": 1388546044,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "bletchley_countries",
+      "label": "Countries issuing the 2023 Bletchley Declaration on AI risks, the US and China among them",
+      "value": 28,
+      "unit": "countries",
+      "year": 2023,
+      "written": "28 countries",
+      "quote": "28 countries at the summit, including the United States, China, Australia, and the European Union, have issued an agreement known as the Bletchley Declaration, calling for international co-operation to manage the challenges and risks of artificial intelligence.",
+      "source": {
+        "article": "AI Safety Summit 2023",
+        "revision": 1389595111,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "safety_compute_openai",
+      "label": "Share of its computing OpenAI gave its alignment project, after promising 20%",
+      "value": 2,
+      "unit": "% (upper end of 1-2%)",
+      "year": 2024,
+      "written": "1–2%",
+      "quote": "OpenAI promised to dedicate 20% of its computing resources to the project, although the company's employees later reported that the company only allocated 1–2% of its resources to it.",
+      "source": {
+        "article": "OpenAI",
+        "revision": 1389790442,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hubinger_no_plan",
+      "label": "Year Anthropic's head of alignment said there is no plan yet to align superintelligence",
+      "value": 2026,
+      "unit": "year",
+      "year": 2026,
+      "written": "2026",
+      "quote": "In September 2026, Evan Hubinger, head of Anthropic's alignment team, said that \"we do not yet have a plan to solve alignment for superintelligence and are not clearly on track to\".",
+      "source": {
+        "article": "Superintelligence",
+        "revision": 1389716035,
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "id": "safety_grants_gbr",
+      "label": "United Kingdom grants for AI safety research announced in May 2024",
+      "value": 8.5,
+      "unit": "million £",
+      "year": 2024,
+      "written": "£8.5 million",
+      "quote": "In May 2024, the Department for Science, Innovation and Technology (DSIT) announced £8.5 million in funding for AI safety research under the Systemic AI Safety Fast Grants Programme, led by Christopher Summerfield and Shahar Avin at the AI Safety Institute, in partnership with UK Research and Innovation.",
+      "source": {
+        "article": "AI safety",
+        "revision": 1388546044,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "safety_spending",
+      "label": "World spending on existential risk from AI, upper estimate",
+      "value": 50,
+      "unit": "million US$ (upper end of 10-50)",
+      "year": 2020,
+      "written": "$50 million",
+      "quote": "A 2020 estimate placed global spending on AI existential risk somewhere between $10 and $50 million, compared with global spending on AI around perhaps $40 billion.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "ai_spending",
+      "label": "World spending on AI",
+      "value": 40000,
+      "unit": "million US$",
+      "year": 2020,
+      "written": "$40 billion",
+      "quote": "A 2020 estimate placed global spending on AI existential risk somewhere between $10 and $50 million, compared with global spending on AI around perhaps $40 billion.",
+      "source": {
+        "article": "Existential risk from artificial intelligence",
+        "revision": 1388631141,
+        "date": "2026-11-29"
+      }
+    }
+  ]
+}
