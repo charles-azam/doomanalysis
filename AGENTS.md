@@ -70,8 +70,9 @@ gives more information"). Then he set the yardstick:
   hardest: asked where it starts, Jev named the emitters); per country of at least a million people, her grade
   today and in 2100 under each world outcome short of doom, struck or spared, eleven picks in one request.
 - In a future (`src/model/dress.ts`): a catastrophe's place is drawn from Jev's pick; a country is struck by a
-  catastrophe of level 2 or more that names it; every country's 2100 grade is drawn with one shared luck per
-  future, so the map stays coherent and each country keeps exactly Jev's odds. On the home globe: her life today at
+  catastrophe of level 2 or more that names it; each country's 2100 grade is drawn on its own, leaving out grades
+  Jev gave under 3% (its floor: about 1% on most grades it does not believe). One luck shared by every country was
+  tried and dropped: in a few futures in a hundred it put every country on its best grade, even in a collapse. On the home globe: her life today at
   the start, struck countries in red as the film runs, 2100 grades at the end; a click opens the country's card.
 - Not done: migration ("swarmed by migrants") and how one country's fate moves another's.
 

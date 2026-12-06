@@ -8,6 +8,7 @@ import { outsideFacts } from '../data/outside.ts'
 import { placesJudge } from '../data/dressing.ts'
 import { living, livingOrder, whoIsJudged } from '../data/living.ts'
 import { conflicts, smallestAsked } from '../data/place-questions.ts'
+import { floor } from '../model/dress.ts'
 import { countryTables } from '../data/world/country-tables.ts'
 import { linkList, questions } from '../data/questions.ts'
 import { stateText } from '../model/ask.ts'
@@ -141,7 +142,7 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
         {livingOrder.map((key) => <li><span class="square mr-1.5" style={`background: ${living[key].color}`} />{living[key].text}</li>)}
       </ul>
       <p>Each of the {placesJudge.asked} countries of at least {(smallestAsked / 1e6).toLocaleString('en-US')} million people is asked eleven times in one request: today, and 2100 under each way the world can end short of doom, with and without a catastrophe striking it. Its request carries every row that names it in these articles: {countryArticles.join(', ')}; its row in every table behind the chains; and the wars on its soil. Jev is told to count where the country is heading, from the trends in those figures, not only where it stands.</p>
-      <p>In a future, each catastrophe's place is drawn from Jev's answer for its cause. A country is struck when a catastrophe of level 2 or worse starts there or names it. Its grade in 2100 is drawn from Jev's answer for how the world ends and whether it was struck. One draw serves every country of a future: when luck runs well, it runs well everywhere. Each country still gets each grade as often as Jev said. On the globe, today's colour blends the grades by their chances.</p>
+      <p>In a future, each catastrophe's place is drawn from Jev's answer for its cause. A country is struck when a catastrophe of level 2 or worse starts there or names it. Its grade in 2100 is drawn from Jev's answer for how the world ends and whether it was struck. Jev answers in steps of 1% and gives about 1% to most grades it does not believe, so a grade it gave less than {Math.round(floor * 100)}% is not drawn. On the globe, today's colour blends the grades by their chances.</p>
     </div>
 
     <div class="card flex flex-col gap-2 p-5 text-sm leading-6">

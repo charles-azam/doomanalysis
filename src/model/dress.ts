@@ -46,6 +46,16 @@ const pick = ({ weights, draw }: { weights: number[]; draw: number }): number =>
   return weights.length - 1
 }
 
+/**
+ * Jev answers in steps of 1% and gives about 1% to most grades it does not believe. A grade under `floor` is not
+ * drawn, so a future does not show a collapsed world where one country is great, or Ethiopia as great in 2100.
+ */
+export const floor = 0.03
+export function withoutFloor({ shares }: { shares: number[] }): number[] {
+  const kept = shares.map((share) => (share < floor ? 0 : share))
+  return kept.some((share) => share > 0) ? kept : shares
+}
+
 export function dressFuture({ future, dressing }: { future: Future; dressing: Dressing }): DressedFuture {
   // Another stream than the simulation's, from the same number.
   const random = generator({ seed: future.seed * 7919 + 17 })
@@ -63,15 +73,12 @@ export function dressFuture({ future, dressing }: { future: Future; dressing: Dr
       if (known === undefined || event.level > known.level) struckBy.set(place, event)
     }
   }
-  // One draw for every country: each is drawn at the same point of its own odds, from great to unlivable, so luck
-  // runs the same way everywhere in one future. Each country still gets each grade exactly as often as Jev said, and
-  // a country whose odds lean better than another's at every grade is never drawn worse off than it.
-  const luck = random()
   const fates = dressing.countries.map((country): Fate => {
     const struck = struckBy.get(country.numeric) ?? null
+    const draw = random()
     if (future.outcome === 'doom') return { numeric: country.numeric, grade: 'unlivable', struck: struck }
     const odds = country.odds?.[`${future.outcome}_${struck === null ? 'spared' : 'struck'}`]
-    return { numeric: country.numeric, grade: odds === undefined ? null : dressing.grades[pick({ weights: odds, draw: luck })], struck: struck }
+    return { numeric: country.numeric, grade: odds === undefined ? null : dressing.grades[pick({ weights: withoutFloor({ shares: odds }), draw: draw })], struck: struck }
   })
   return { events: events, fates: fates }
 }

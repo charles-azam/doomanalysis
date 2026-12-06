@@ -98,7 +98,7 @@ test('from mock Wikipedia text and mock answers to a dressed future', () => {
     assert.deepEqual(value.slice(5, 10), [0, 0, 1, 0, 0])
   }
 
-  // Dressing: places only for catastrophes, struck countries from level 2, one luck for every country, doom everywhere.
+  // Dressing: places only for catastrophes, struck countries from level 2, Jev's floor never drawn, doom everywhere.
   const dressing: Dressing = {
     scenes: { war: { options: [{ name: 'A war in the north', places: ['578'] }], weights: [1] } },
     countries: [country({ numeric: '578', name: 'Norway', shares: [0.5, 0.5, 0, 0, 0] }), country({ numeric: '050', name: 'Bangladesh', shares: [0, 0.2, 0.3, 0.5, 0] })],
@@ -126,12 +126,11 @@ test('from mock Wikipedia text and mock answers to a dressed future', () => {
   const bangladesh = dressed.fates.find((fate) => fate.numeric === '050')
   assert.equal(norway?.struck?.year, 2050)
   assert.equal(bangladesh?.struck, null)
-  // Norway's odds lean better at every grade, so with one luck it is never drawn worse off.
-  for (let seed = 1; seed <= 200; seed++) {
-    const fates = dressFuture({ future: { ...future, seed: seed }, dressing: dressing }).fates
-    const [a, b] = fates.map((fate) => livingOrder.indexOf(fate.grade ?? 'unlivable'))
-    assert.ok(a <= b, `future ${seed}`)
-  }
+  // A grade Jev gave under 3% is never drawn; the others are, about as often as Jev said.
+  const tails: Dressing = { ...dressing, countries: [country({ numeric: '578', name: 'Norway', shares: [0.02, 0.5, 0.48, 0, 0] })] }
+  const drawn = Array.from({ length: 2000 }, (_, index) => dressFuture({ future: { ...future, events: [], seed: index + 1 }, dressing: tails }).fates[0].grade)
+  assert.ok(!drawn.includes('great'))
+  assert.ok(Math.abs(drawn.filter((grade) => grade === 'good').length / drawn.length - 0.5 / 0.98) < 0.05)
   const doomed = dressFuture({ future: { ...future, outcome: 'doom' }, dressing: dressing })
   assert.ok(doomed.fates.every((fate) => fate.grade === 'unlivable'))
   assert.equal(todayScore({ today: [0, 0.2, 0.3, 0.5, 0] }), 2.3)
