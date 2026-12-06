@@ -84,9 +84,9 @@ function pathToTop({ chain, node }: { chain: Chain; node: ChainNode }): string[]
 }
 
 /**
- * Every held node of every chain, the largest holder's share first. A holding quoted from the same sentence in
- * two chains of the same kind (gallium under compute and under materials) is one thing, listed under the first
- * chain, with the other chains kept in `also`.
+ * Every held node of every chain, the largest holder's share first. A holding with the same share from the
+ * same sentence in two chains of the same kind (gallium under compute and under materials) is one thing,
+ * listed under the first chain, with the other chains kept in `also`.
  */
 export function worldThings({ chains, placeOf }: { chains: Chain[]; placeOf: (iso3: string) => MapPlace | undefined }): WorldThing[] {
   const things: WorldThing[] = []
@@ -127,10 +127,11 @@ export function worldThings({ chains, placeOf }: { chains: Chain[]; placeOf: (is
         also: [],
         quotes: quoted,
       }
-      // The same holder named by the same sentence, in another chain of the same kind: one thing.
+      // The same holder with the same share from the same sentence, in another chain of the same kind: one thing.
+      // The share counts: one table row gives China's aluminium and its alumina, and they are two things.
       const top = holders[0]
-      const quote = top === undefined ? undefined : facts.get(top.factId)?.quote
-      const same = top === undefined || top.share === null || quote === undefined ? undefined : `${chain.kind}|${top.numeric}|${top.who ?? ''}|${quote}`
+      const named = top === undefined ? undefined : facts.get(top.factId)
+      const same = top === undefined || top.share === null || named === undefined ? undefined : `${chain.kind}|${top.numeric}|${top.who ?? ''}|${named.quote}|${top.share.toFixed(3)}`
       const kept = same === undefined ? undefined : firstWith.get(same)
       if (kept !== undefined && kept.chain !== chain.id) {
         kept.also.push({ chain: chain.id, name: node.name, path: thing.path })

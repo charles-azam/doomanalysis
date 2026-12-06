@@ -45,7 +45,9 @@ export function WorldMachine({ things, chains }: { things: WorldThing[]; chains:
   }, [things, chains])
   const holders = useMemo(() => largestHolders({ things: things }), [things])
   const tours = useMemo(() => ({ enabler: holders.map((entry) => entry.things[0]).sort((a, b) => (b.topShare ?? 0) - (a.topShare ?? 0)).slice(0, 16), cause: lists.cause.filter((thing) => thing.exposure !== null).slice(0, 12) }), [holders, lists])
-  const shown = chain === 'all' ? lists[group] : lists[group].filter((thing) => thing.chain === chain)
+  // A thing that several chains share is listed under each of them, under the name that chain gives it.
+  const shown = chain === 'all' ? lists[group] : lists[group].filter((thing) => thing.chain === chain || thing.also.some((way) => way.chain === chain))
+  const nameIn = (thing: WorldThing): string => (chain === 'all' || thing.chain === chain ? thing.name : (thing.also.find((way) => way.chain === chain)?.name ?? thing.name))
   const tour = tours[group]
 
   useEffect(() => {
@@ -264,7 +266,7 @@ export function WorldMachine({ things, chains }: { things: WorldThing[]; chains:
         </div>
         <p className="text-xs muted">{groupText[group].line}</p>
         <div className="flex flex-wrap gap-1.5">
-          {[{ id: 'all', name: 'All', color: ink }, ...chains.filter((entry) => entry.kind === group && things.some((item) => item.chain === entry.id))].map((entry) => (
+          {[{ id: 'all', name: 'All', color: ink }, ...chains.filter((entry) => entry.kind === group && things.some((item) => item.chain === entry.id || item.also.some((way) => way.chain === entry.id)))].map((entry) => (
             <button key={entry.id} type="button" className="pill pill-solo !px-2.5 !py-1 !text-xs" aria-pressed={chain === entry.id} onClick={() => setChain(entry.id)}>
               <span className="square mr-1" style={{ background: entry.color }} />
               {entry.name}
@@ -280,8 +282,10 @@ export function WorldMachine({ things, chains }: { things: WorldThing[]; chains:
               <li key={entry.key}>
                 <button type="button" className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md px-2 py-2 text-left hover:bg-[var(--surface-2)]" style={active ? { background: 'var(--surface-2)' } : undefined} aria-pressed={active} onClick={() => choose({ kind: 'thing', key: entry.key })}>
                   <span className="min-w-0 truncate text-sm font-medium">
-                    <span className="square mr-1.5" style={{ background: colorOf[entry.chain] ?? ink }} />
-                    {entry.name}
+                    {[entry.chain, ...entry.also.map((way) => way.chain)].map((id) => (
+                      <span key={id} className="square mr-1.5" style={{ background: colorOf[id] ?? ink }} title={nameOf[id]} />
+                    ))}
+                    {nameIn(entry)}
                   </span>
                   <span className="tabular text-sm">{figure === null ? '' : formatPercent({ share: figure })}</span>
                   <span className="min-w-0 truncate text-xs muted">
