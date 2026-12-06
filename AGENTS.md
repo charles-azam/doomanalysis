@@ -65,6 +65,12 @@ gives more information"). Then he set the yardstick:
 - **"Momentum is also important"**: each country's request carries the trends Wikipedia gives (growth 2013–2025,
   maternal deaths since 1985, change in human development and fragility), and Jev is told to count where the
   country is heading.
+- **Her life, from Wikipedia** (`src/data/world/country-tables.ts`, Charles: "take data from the associated
+  wikipedia page, as well as any other relevant data for how people live"): genital mutilation (the prevalence the
+  article's infobox lists for ages 15–49 and 0–14, each country's paragraph, the law), child marriage, rape in
+  marriage, polygamy, abortion, women's literacy and life expectancy, the gender gap since 2006, maternal and
+  under-five deaths; then her household: safe water, poverty, median income, inequality (Gini, inequality-adjusted
+  HDI). The country card shows them in two groups, hers first. Jev re-answered every country with them.
 - The questions (`src/data/place-questions.ts`, `npm run judge -- --set places`, answers in
   `src/data/answers/places.json`): per cause, where the chain of events starts (for climate, where it strikes
   hardest: asked where it starts, Jev named the emitters); per country of at least a million people, her grade

@@ -41,7 +41,7 @@ for (const question of asked) {
   }
 }
 
-const shape = /^Wikipedia, "(.+?)" \((\d{4}-\d{2}-\d{2})\)(?:, table row under \[(.*?)\])?: ([\s\S]*)$/
+const shape = /^Wikipedia, "(.+?)" \((\d{4}-\d{2}-\d{2})\)(?:, (?:table row|listed) under \[(.*?)\])?: ([\s\S]*)$/
 const squeeze = (text: string): string => text.replace(/\s+/g, ' ')
 const texts = new Map<string, string>()
 let exact = 0

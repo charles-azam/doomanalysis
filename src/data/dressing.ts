@@ -37,8 +37,10 @@ const figuresOf = ({ iso3 }: { iso3: string }): CountryFigure[] =>
     if (spec.label === undefined) return []
     const row = countryRows.find((entry) => entry.table === spec.id && entry.iso3 === iso3)
     if (row === undefined) return []
-    if (spec.form === 'sections') return [{ label: spec.label, value: null, unit: null, quote: row.quote }]
-    return row.value === null ? [] : [{ label: spec.label, value: Number(row.value.toPrecision(4)), unit: spec.unit ?? null, quote: null }]
+    const her = spec.her === true
+    if (spec.form === 'sections') return [{ label: spec.label, value: null, unit: null, text: null, quote: row.quote, her: her }]
+    if (row.text !== null) return [{ label: spec.label, value: null, unit: null, text: row.text, quote: null, her: her }]
+    return row.value === null ? [] : [{ label: spec.label, value: Number(row.value.toPrecision(4)), unit: spec.unit ?? null, text: null, quote: null, her: her }]
   })
 
 const countries = countryRows

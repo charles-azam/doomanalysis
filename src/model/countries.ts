@@ -23,16 +23,34 @@ export type CountryTableSpec = {
   deaths?: number
   /** The column of a figure stored with the row (the population), read with its sign. */
   value?: number
+  /** Count `value` from the country's cell, not from the row's start: in some tables tied rows drop their rank. */
+  fromCountry?: boolean
+  /** The column whose words the card shows, for a table of laws ("Yes", "Prohibited"). */
+  show?: number
   /** The second line of a header that spans two ("/km2 | /mi2"), quoted with the first. */
   subheader?: string
-  /** 'sections': no table, one section per country ("=== Egypt ==="); its first paragraph is quoted. */
-  form?: 'table' | 'sections'
+  /** The same header heads one table per section ("== A ==", "== B =="): read them all. */
+  every?: boolean
+  /**
+   * 'table' (the default): rows of cells under `header`.
+   * 'sections': no table, one section per country ("=== Egypt ==="); its first paragraph is quoted.
+   * 'inline': one line that starts with `header` and runs "Somalia (98%)Guinea (97%)…"; each entry is quoted.
+   * 'list': the items ("- Kenya: …") from the heading `after` to the next heading of its level; each item is quoted.
+   */
+  form?: 'table' | 'sections' | 'inline' | 'list'
+  /** For 'inline' and 'list': what the quote is listed under, as the request names it. */
+  context?: string
+  /** For 'list': what being in the list means, as the card shows it ("recognised"). */
+  listed?: string
   /** What the stored figure is, as the country card shows it ("Girls married before 18"), and its unit. */
   label?: string
   unit?: string
+  /** A figure of her own life (her rights, her safety, her health), not of her household or her country. */
+  her?: boolean
 }
 
-export type CountryRow = { table: string; iso3: string; quote: string; value: number | null }
+/** A row that names a country: its words, the figure it gives, and (for a law) the words the card shows. */
+export type CountryRow = { table: string; iso3: string; quote: string; value: number | null; text: string | null }
 export type Conflict = { table: string; quote: string; name: string; places: string[]; deaths: number | null }
 export type CountryLines = { facts: string[]; computed: string[] }
 
@@ -72,8 +90,11 @@ function countrySections({ text, iso3Of }: { text: string; iso3Of: (name: string
   return found
 }
 
-/** The rows under a header, through the end of its section: tables split by a line of text ("Medium human development") are read whole. */
-function sectionRows({ text, header, after }: { text: string; header: string; after?: string }): string[] {
+/**
+ * The rows under a header, through the end of its section: tables split by a line of text ("Medium human
+ * development") are read whole. With `every`, each later table under the same header is read too.
+ */
+function sectionRows({ text, header, after, every }: { text: string; header: string; after?: string; every?: boolean }): string[] {
   const lines = text.split('\n')
   const start = after === undefined ? 0 : lines.findIndex((line) => line === after)
   if (start < 0) return []
@@ -85,10 +106,49 @@ function sectionRows({ text, header, after }: { text: string; header: string; af
       continue
     }
     if (!inside) continue
-    if (line.startsWith('=')) break
+    if (line.startsWith('=')) {
+      if (every === true) {
+        inside = false
+        continue
+      }
+      break
+    }
     if (line.includes(' | ')) rows.push(line.trim())
   }
   return rows
+}
+
+/** The entries of a line that lists countries with a share, "Ages 15–49 Somalia (98%)Guinea (97%)…": "Egypt (87%)" → EGY, 87. */
+function inlineEntries({ text, start, iso3Of }: { text: string; start: string; iso3Of: (name: string) => string | null }): { iso3: string; quote: string; value: number }[] {
+  const line = text.split('\n').find((entry) => entry.startsWith(`${start} `))
+  if (line === undefined) return []
+  const found: { iso3: string; quote: string; value: number }[] = []
+  for (const match of line.slice(start.length + 1).matchAll(/(.+?) \((\d[\d.]*)%[^)]*\)/g)) {
+    const iso3 = iso3Of(cleanName({ cell: match[1].trim() }))
+    if (iso3 === null || found.some((entry) => entry.iso3 === iso3)) continue
+    found.push({ iso3: iso3, quote: match[0].trim(), value: Number(match[2]) })
+  }
+  return found
+}
+
+/** The items of a list from a heading to the next heading of its level: "- Kenya: Polygamy legal…" → KEN and the item, cut after a few sentences. */
+function listItems({ text, heading, iso3Of }: { text: string; heading: string; iso3Of: (name: string) => string | null }): { iso3: string; quote: string }[] {
+  const lines = text.split('\n')
+  const start = lines.findIndex((line) => line === heading)
+  if (start < 0) return []
+  const level = (heading.match(/^=+/) ?? [''])[0].length
+  const found: { iso3: string; quote: string }[] = []
+  for (const line of lines.slice(start + 1)) {
+    const deeper = line.match(/^(=+) /)
+    if (deeper !== null && deeper[1].length <= level) break
+    if (!line.startsWith('- ')) continue
+    const item = line.slice(2).trim()
+    // The country is the item's opening: up to a colon, a bracket, a comma or " is ".
+    const iso3 = iso3Of(cleanName({ cell: item.split(/:|\(|,| is /)[0].trim() }))
+    if (iso3 === null || found.some((entry) => entry.iso3 === iso3)) continue
+    found.push({ iso3: iso3, quote: firstSentences({ text: item, length: 300 }) })
+  }
+  return found
 }
 
 /** The countries named in a run of text, longest names first: "Sudan South Sudan Chad" → SDN, SSD, TCD. */
@@ -124,9 +184,15 @@ export function readCountryTable({ text, spec, iso3Of }: { text: string; spec: C
   const rows: CountryRow[] = []
   const conflicts: Conflict[] = []
   if (spec.form === 'sections') {
-    return { rows: countrySections({ text: text, iso3Of: iso3Of }).map((entry) => ({ table: spec.id, iso3: entry.iso3, quote: entry.quote, value: null })), conflicts: [] }
+    return { rows: countrySections({ text: text, iso3Of: iso3Of }).map((entry) => ({ table: spec.id, iso3: entry.iso3, quote: entry.quote, value: null, text: null })), conflicts: [] }
   }
-  for (const line of sectionRows({ text: text, header: spec.header, after: spec.after })) {
+  if (spec.form === 'inline') {
+    return { rows: inlineEntries({ text: text, start: spec.header, iso3Of: iso3Of }).map((entry) => ({ table: spec.id, iso3: entry.iso3, quote: entry.quote, value: entry.value, text: null })), conflicts: [] }
+  }
+  if (spec.form === 'list') {
+    return { rows: listItems({ text: text, heading: spec.after ?? '', iso3Of: iso3Of }).map((entry) => ({ table: spec.id, iso3: entry.iso3, quote: entry.quote, value: null, text: spec.listed ?? null })), conflicts: [] }
+  }
+  for (const line of sectionRows({ text: text, header: spec.header, after: spec.after, every: spec.every })) {
     const cells = cellsOf({ line: line })
     if (spec.places !== undefined) {
       const places = countriesIn({ text: cells[spec.places] ?? '', iso3Of: iso3Of })
@@ -135,17 +201,26 @@ export function readCountryTable({ text, spec, iso3Of }: { text: string; spec: C
       continue
     }
     // The first cell that is a country names the row; a rank or a footnote mark before it is skipped.
-    const iso3 = cells.map((cell) => iso3Of(cleanName({ cell: cell }))).find((code) => code !== null)
-    if (iso3 === undefined || iso3 === null) continue
+    const codes = cells.map((cell) => iso3Of(cleanName({ cell: cell })))
+    const at = codes.findIndex((code) => code !== null)
+    const iso3 = codes[at]
+    if (at < 0 || iso3 === null) continue
     if (rows.some((row) => row.iso3 === iso3)) continue
-    rows.push({ table: spec.id, iso3: iso3, quote: line, value: spec.value === undefined ? null : signedNumber({ cell: cells[spec.value] ?? '' }) })
+    const column = spec.value === undefined ? undefined : spec.fromCountry === true ? at + spec.value : spec.value
+    const shown = spec.show === undefined ? '' : (cells[spec.show] ?? '').replace(/\[[^\]]*\]/g, '').trim()
+    rows.push({ table: spec.id, iso3: iso3, quote: line, value: column === undefined ? null : signedNumber({ cell: cells[column] ?? '' }), text: shown === '' ? null : shown })
   }
   return { rows: rows, conflicts: conflicts }
 }
 
-const quoteLine = ({ source, header, quote }: { source: WikiSource; header?: string; quote: string }): string => `Wikipedia, "${source.article}" (${source.date})${header === undefined ? '' : `, table row under [${header}]`}: ${quote}`
-/** A country list's header as quoted: both lines of a two-line header; none for sections. */
-const specHeader = ({ spec }: { spec: CountryTableSpec }): string | undefined => (spec.form === 'sections' ? undefined : spec.subheader === undefined ? spec.header : `${spec.header} / ${spec.subheader}`)
+const quoteLine = ({ source, where, quote }: { source: WikiSource; where?: string; quote: string }): string => `Wikipedia, "${source.article}" (${source.date})${where === undefined ? '' : `, ${where}`}: ${quote}`
+const underHeader = ({ header }: { header?: string }): string | undefined => (header === undefined ? undefined : `table row under [${header}]`)
+/** Where a country list's quote sits: under both lines of a table's header, under what a line or list is about, nowhere for sections. */
+const specWhere = ({ spec }: { spec: CountryTableSpec }): string | undefined => {
+  if (spec.form === 'sections') return undefined
+  if (spec.form === 'inline' || spec.form === 'list') return `listed under [${spec.context ?? spec.header}]`
+  return underHeader({ header: spec.subheader === undefined ? spec.header : `${spec.header} / ${spec.subheader}` })
+}
 
 /**
  * Everything quoted about one country: its rows in the country lists, its row in every table behind the chains
@@ -173,13 +248,13 @@ export function countryLines({
   const computed: string[] = []
   for (const row of rows.filter((entry) => entry.iso3 === iso3)) {
     const spec = specs.find((entry) => entry.id === row.table)
-    if (spec !== undefined) facts.push(quoteLine({ source: spec.source, header: specHeader({ spec: spec }), quote: row.quote }))
+    if (spec !== undefined) facts.push(quoteLine({ source: spec.source, where: specWhere({ spec: spec }), quote: row.quote }))
   }
   for (const table of tables) {
     const held = table.rows.filter((entry) => entry.iso3 === iso3)
     if (held.length === 0) continue
     // A plant count quotes one row per plant: the first stands for them.
-    for (const entry of held) facts.push(quoteLine({ source: table.spec.source, header: table.spec.form === 'list' ? undefined : table.spec.header, quote: entry.quotes[0] }))
+    for (const entry of held) facts.push(quoteLine({ source: table.spec.source, where: underHeader({ header: table.spec.form === 'list' ? undefined : table.spec.header }), quote: entry.quotes[0] }))
     const share = held.reduce((sum, entry) => sum + entry.share, 0)
     const companies = table.spec.place !== undefined || table.spec.form === 'list'
     const who = companies ? `${name} (${held.map((entry) => entry.name).join(', ')})` : name
@@ -192,14 +267,14 @@ export function countryLines({
       for (const { holder, share } of figures.holders) {
         if (holder.place !== iso3) continue
         const fact = quoted.get(holder.factId)
-        if (fact !== undefined) facts.push(quoteLine({ source: fact.source, header: fact.header, quote: fact.quote }))
+        if (fact !== undefined) facts.push(quoteLine({ source: fact.source, where: underHeader({ header: fact.header }), quote: fact.quote }))
         if (share !== null && node.holderLabel !== undefined) computed.push(`${node.name}: ${holder.who ?? name} holds ${formatPercent({ share: share })} of ${node.holderLabel}.`)
       }
     }
   }
   for (const conflict of conflicts.filter((entry) => entry.places.includes(iso3))) {
     const spec = specs.find((entry) => entry.id === conflict.table)
-    if (spec !== undefined) facts.push(quoteLine({ source: spec.source, header: spec.header, quote: conflict.quote }))
+    if (spec !== undefined) facts.push(quoteLine({ source: spec.source, where: underHeader({ header: spec.header }), quote: conflict.quote }))
   }
   return { facts: [...new Set(facts)], computed: [...new Set(computed)] }
 }

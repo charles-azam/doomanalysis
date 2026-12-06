@@ -47,6 +47,8 @@ const nameAliases: Record<string, string> = {
   'DR Congo': 'COD',
   'DRC': 'COD',
   'Congo, Democratic Republic of the': 'COD',
+  'Democratic Republic of Congo': 'COD',
+  'Congo, Rep.': 'COG',
   'Congo-Kinshasa': 'COD',
   'Congo-Brazzaville': 'COG',
   Congo: 'COG',

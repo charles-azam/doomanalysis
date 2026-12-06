@@ -37,6 +37,34 @@ const sectionArticle = [
   '=== Norway ===',
   'Cutting is punishable as a criminal offense under Norwegian law, even abroad.',
 ].join('\n')
+/** A mock infobox line, a list under headings, a table repeated under each letter, and a ranked table whose tied rows drop their rank. */
+const lawArticle = [
+  'Prevalence | ',
+  'Ages 15–49 Egypt (87%)Atlantis (50%)United Republic of Tanzania (10%)Bangladesh (0.5%, 2019)',
+  '== Countries that recognize it ==',
+  '=== Africa ===',
+  '- Egypt',
+  '- Atlantis: an island',
+  '=== Asia ===',
+  '- Bangladesh (only in some districts)',
+  '== Countries that do not recognize it ==',
+  '- Norway: Banned since 1902. Punished by a fine.',
+  '== A ==',
+  'Country | Criminalised | Notes',
+  'Atlantis | Yes | Long ago.',
+  '== B ==',
+  'Country | Criminalised | Notes',
+  'Bangladesh | No[1] | The law excludes wives.',
+  '== Water ==',
+  'Rank | Country | Share | Year',
+  '1 | Norway | 98.82% | 2022',
+  'Egypt | 98.82% | 2022',
+].join('\n')
+const lawSource = { article: 'Laws', revision: 3, date: '2026-01-03' }
+const cut: CountryTableSpec = { id: 'cut', source: lawSource, header: 'Ages 15–49', form: 'inline', context: 'Prevalence, Ages 15–49', label: 'Women cut', unit: '%' }
+const recognised: CountryTableSpec = { id: 'recognised', source: lawSource, header: '', after: '== Countries that recognize it ==', form: 'list', context: 'Countries that recognize it', listed: 'recognised', label: 'It' }
+const rape: CountryTableSpec = { id: 'rape', source: lawSource, header: 'Country | Criminalised | Notes', every: true, show: 1, label: 'Rape in marriage a crime' }
+const water: CountryTableSpec = { id: 'water', source: lawSource, header: 'Rank | Country | Share | Year', value: 1, fromCountry: true, label: 'Water', unit: '%' }
 const growth: CountryTableSpec = { id: 'growth', source: { article: 'Growth', revision: 1, date: '2026-01-01' }, header: 'Country | Growth | Density', subheader: '% a year | /km2', value: 1, label: 'Growth', unit: '%' }
 const cutting: CountryTableSpec = { id: 'cutting', source: { article: 'Cutting', revision: 2, date: '2026-01-02' }, header: '', form: 'sections', label: 'Cutting' }
 
@@ -76,6 +104,43 @@ test('from mock Wikipedia text and mock answers to a dressed future', () => {
   const mali = 'It is prevalent in Mali. The WHO gives a prevalence of 85.2% for women aged 15–49 in 2006. In a 2007 report, 92% had been cut.'
   assert.equal(firstSentences({ text: mali, length: 30 }), 'It is prevalent in Mali. The WHO gives a prevalence of 85.2% for women aged 15–49 in 2006.')
   assert.equal(firstSentences({ text: 'No end here', length: 3 }), 'No end here')
+  // An infobox line: each entry with its share, the names Wikipedia uses mapped to codes.
+  const cutRows = readCountryTable({ text: lawArticle, spec: cut, iso3Of: iso3Of }).rows
+  assert.deepEqual(
+    cutRows.map((row) => [row.iso3, row.quote, row.value]),
+    [
+      ['EGY', 'Egypt (87%)', 87],
+      ['TZA', 'United Republic of Tanzania (10%)', 10],
+      ['BGD', 'Bangladesh (0.5%, 2019)', 0.5],
+    ],
+  )
+  // A list runs to the next heading of its level, through its subheadings; the item is quoted, the card shows what the list means.
+  const listRows = readCountryTable({ text: lawArticle, spec: recognised, iso3Of: iso3Of }).rows
+  assert.deepEqual(
+    listRows.map((row) => [row.iso3, row.quote, row.text]),
+    [
+      ['EGY', 'Egypt', 'recognised'],
+      ['BGD', 'Bangladesh (only in some districts)', 'recognised'],
+    ],
+  )
+  // A header repeated under each letter is read every time; a law cell's words are kept without the footnote mark.
+  const rapeRows = readCountryTable({ text: lawArticle, spec: rape, iso3Of: iso3Of }).rows
+  assert.deepEqual(
+    rapeRows.map((row) => [row.iso3, row.text]),
+    [['BGD', 'No']],
+  )
+  // Counted from the country's cell, a tied row without its rank gives the same figure.
+  const waterRows = readCountryTable({ text: lawArticle, spec: water, iso3Of: iso3Of }).rows
+  assert.deepEqual(
+    waterRows.map((row) => [row.iso3, row.value]),
+    [
+      ['NOR', 98.82],
+      ['EGY', 98.82],
+    ],
+  )
+  for (const row of [...cutRows, ...listRows, ...rapeRows, ...waterRows]) assert.ok(lawArticle.includes(row.quote), 'every quote is word for word')
+  const egypt = countryLines({ iso3: 'EGY', name: 'Egypt', rows: [...cutRows, ...listRows], specs: [cut, recognised], tables: [], chains: [], conflicts: [] })
+  assert.deepEqual(egypt.facts, ['Wikipedia, "Laws" (2026-01-03), listed under [Prevalence, Ages 15–49]: Egypt (87%)', 'Wikipedia, "Laws" (2026-01-03), listed under [Countries that recognize it]: Egypt'])
 
   // Quoting: both header lines for a list, no header for a section.
   const lines = countryLines({ iso3: 'NOR', name: 'Norway', rows: [...read.rows, ...sections.rows], specs: [growth, cutting], tables: [], chains: [], conflicts: [] })

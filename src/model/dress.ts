@@ -13,8 +13,8 @@ import type { RootCause } from './types.ts'
 
 /** Where a catastrophe starts: its name on the page and the countries it names (ISO numeric codes). */
 export type Scene = { name: string; places: string[] }
-/** A figure of today from one of Wikipedia's country lists, or (`quote`) a sentence where the article has no table. */
-export type CountryFigure = { label: string; value: number | null; unit: string | null; quote: string | null }
+/** A figure of today from one of Wikipedia's country lists, the words of a law (`text`: "Prohibited"), or (`quote`) a sentence where the article has no table. */
+export type CountryFigure = { label: string; value: number | null; unit: string | null; text: string | null; quote: string | null; her: boolean }
 export type CountryOdds = {
   numeric: string
   name: string

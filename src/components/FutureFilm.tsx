@@ -308,7 +308,8 @@ function CountryCard({
   const now = card.today === null ? null : likeliest({ shares: card.today, grades: dressing.grades })
   const struck = fate?.struck !== null && fate?.struck !== undefined && fate.struck.year <= year ? fate.struck : null
   const later = ended && fate !== undefined && fate.grade !== null ? fate.grade : null
-  const numbers = card.figures.filter((figure) => figure.value !== null)
+  // Figures and the words of laws, in the order of Wikipedia's lists, in two groups: hers, then her household's and country's.
+  const numbers = card.figures.filter((figure) => figure.value !== null || figure.text !== null)
   const sentences = card.figures.filter((figure) => figure.quote !== null)
   return (
     <div className="rounded-md p-3 text-sm" style={{ background: 'var(--surface-2)' }}>
@@ -343,15 +344,24 @@ function CountryCard({
           {struck.scene === null ? '' : `, ${struck.scene.name}`}, level {struck.level} · {levels[struck.level]}
         </p>
       )}
-      {numbers.length > 0 && (
-        <dl className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 text-xs">
-          {numbers.map((figure) => (
-            <div key={figure.label} className="contents">
-              <dt className="muted">{figure.label}</dt>
-              <dd className="tabular text-right">{figureText({ figure: figure })}</dd>
+      {[
+        { title: 'Her rights and health', rows: numbers.filter((figure) => figure.her) },
+        { title: 'Her household and country', rows: numbers.filter((figure) => !figure.her) },
+      ].map(
+        (group) =>
+          group.rows.length > 0 && (
+            <div key={group.title} className="mt-2">
+              <p className="text-xs font-semibold">{group.title}</p>
+              <dl className="mt-0.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 text-xs">
+                {group.rows.map((figure, index) => (
+                  <div key={`${figure.label}-${index}`} className="contents">
+                    <dt className="muted">{figure.label}</dt>
+                    <dd className={figure.text === null ? 'tabular text-right' : 'max-w-28 text-right sm:max-w-48'}>{figure.text ?? figureText({ figure: figure })}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-          ))}
-        </dl>
+          ),
       )}
       {sentences.map((figure) => (
         <p key={figure.label} className="mt-2 text-xs">
