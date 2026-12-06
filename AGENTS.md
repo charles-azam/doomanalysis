@@ -123,7 +123,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - Python 3.13 (`pipeline/`, unused by v0.4): full typing without `Any`, keyword arguments at every call, absolute
   imports, no logic in `__init__.py`, no `try/except` unless necessary.
 - Tests: end-to-end with mock data first, then checks on the real data (`tests/`), plain functions with `node:test`.
-- Astro templates: keep comparisons with `<` in the frontmatter; the compiler reads them as tags.
+- Astro templates: keep comparisons with `<` in the frontmatter; the compiler reads them as tags. Check them with
+  `npm run build`: `npx astro check` stops on a prompt to install a package.
 - Prose on the site: plain words, short sentences, no hedging; one figure per claim, with its source.
 - Wikipedia is quoted word for word (CC BY-SA 4.0), never rewritten, and every quote links to its revision.
 
