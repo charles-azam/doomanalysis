@@ -6,6 +6,7 @@ import TimeChart from '../components/TimeChart.astro'
 import { FutureFilm } from '../components/FutureFilm.tsx'
 import { chainMeta, levelExample, levelText, outcomeOrder, outcomeText } from '../data/chain-meta.ts'
 import { chains } from '../data/chains.ts'
+import { dressing } from '../data/dressing.ts'
 import { filmKinds } from '../data/film.ts'
 import { judge, modelFile, stored } from '../data/model.ts'
 import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/palette.ts'
@@ -110,6 +111,7 @@ const domainCards = chains.map((chain) => {
             outcomes={Object.fromEntries(outcomeOrder.map((key) => [key, { name: outcomeText[key].name, color: outcomeColors[key], ink: outcomeInk[key], text: outcomeText[key].text, share: summary.outcomes[key] }]))}
             causes={Object.fromEntries(causeIds.map((cause) => [cause, causeText[cause].name]))}
             seconds={45}
+            dressing={dressing}
           />
           <p class="text-sm muted">
             One future, drawn from the chances Jev gave. {oneIn(summary.outcomes.doom)} visitors watches doom; {oneIn(summary.outcomes.abundance)} watches abundance.

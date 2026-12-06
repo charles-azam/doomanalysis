@@ -16,7 +16,7 @@ import { formatMeasure, formatPercent } from './world.ts'
 
 export type Question = {
   id: string
-  kind: 'noul' | 'score' | 'choice' | 'levels'
+  kind: 'noul' | 'score' | 'choice' | 'levels' | 'grid'
   /** The chains whose facts are sent. */
   chains: ChainId[]
   /** Lines the model must take as given. */
@@ -31,6 +31,12 @@ export type Question = {
   options?: { id: string; text: string }[]
   /** For danger levels: that level 1, 2, 3, 4 and 5 is reached, each with its opposite. */
   thresholds?: { yes: string; no: string }[]
+  /** For a grid: the same pick among `options`, asked once per case, all in one request. The answer is each case's shares, case after case. */
+  cases?: { id: string; text: string }[]
+  /** Quoted lines sent besides the chains' facts (a country's rows, a list of conflicts). */
+  quotes?: string[]
+  /** Figures computed from those lines, sent with the chains' computed figures. */
+  computed?: string[]
 }
 
 type Asked = { type: 'noul' | 'score' | 'choice'; instructions: string; criteria?: string[] | Record<string, string> }
@@ -80,19 +86,17 @@ const chainsOf = ({ question, chains }: { question: Question; chains: Chain[] })
 
 /** The quoted lines a question sends, each once: a sentence that carries two figures, or sits in two chains, is one line. */
 export const quotedLines = ({ question, chains, extra }: { question: Question; chains: Chain[]; extra: string[] }): string[] => [
-  ...new Set([...chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).facts), ...extra]),
+  ...new Set([...chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).facts), ...(question.quotes ?? []), ...extra]),
 ]
 
 export function stateText({ question, chains, extra, reversed }: { question: Question; chains: Chain[]; extra: string[]; reversed: boolean }): string {
   const facts = quotedLines({ question: question, chains: chains, extra: extra })
   const ordered = reversed ? [...facts].reverse() : facts
-  const computed = [...new Set(chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).computed))]
+  const computed = [...new Set([...chainsOf({ question: question, chains: chains }).flatMap((chain) => factLines({ chain: chain }).computed), ...(question.computed ?? [])])]
   return [
     'Facts quoted word for word from English Wikipedia. Read them with what you know.',
     ...ordered.map((line, index) => `[${index + 1}] ${line}`),
-    '',
-    'Figures computed from these facts by arithmetic:',
-    ...computed.map((line) => `- ${line}`),
+    ...(computed.length === 0 ? [] : ['', 'Figures computed from these facts by arithmetic:', ...computed.map((line) => `- ${line}`)]),
     '',
     'Definitions:',
     ...definitions.map((line) => `- ${line}`),
@@ -155,6 +159,30 @@ export function forms({ question, chains, extra, model }: { question: Question; 
       { name: 'plain', body: body(thresholds.map((threshold) => threshold.yes), false), read: read(false) },
       { name: 'facts reversed', body: body(thresholds.map((threshold) => threshold.yes), true), read: read(false) },
       { name: 'opposite', body: body(thresholds.map((threshold) => threshold.no), false), read: read(true) },
+    ]
+  }
+  if (question.kind === 'grid') {
+    const options = question.options ?? []
+    const cases = question.cases ?? []
+    const body = (list: { id: string; text: string }[], reversed: boolean): RequestBody => ({
+      model: model,
+      state: state(reversed),
+      questions: Object.fromEntries(cases.map((entry) => [entry.id, { type: 'choice', instructions: `${entry.text} ${question.ask}`, criteria: Object.fromEntries(list.map((option) => [option.id, option.text])) }])),
+    })
+    const read = (answers: Record<string, RawAnswer>): number[] | undefined => {
+      const rows = cases.map((entry) => {
+        const answer = answers[entry.id]
+        if (answer?.type !== 'choice' || answer.probabilities === undefined) return undefined
+        const shares = options.map((option) => answer.probabilities?.[option.id] ?? 0)
+        const total = shares.reduce((a, b) => a + b, 0)
+        return total > 0 ? shares.map((share) => share / total) : undefined
+      })
+      return rows.some((row) => row === undefined) ? undefined : (rows as number[][]).flat()
+    }
+    return [
+      { name: 'plain', body: body(options, false), read: read },
+      { name: 'facts reversed', body: body(options, true), read: read },
+      { name: 'options reversed', body: body([...options].reverse(), false), read: read },
     ]
   }
   if (question.kind === 'choice') {

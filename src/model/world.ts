@@ -32,7 +32,7 @@ export type WorldThing = {
   quotes: WorldQuote[]
 }
 /** A dot on the globe: a country (its ISO numeric code), where to put the dot, and what to write beside it. */
-export type WorldMark = { place: string; point: [number, number]; share: number | null; label: string }
+export type WorldMark = { place: string; point: [number, number]; share: number | null; label: string; pulse?: boolean }
 
 export const revisionUrl = ({ source }: { source: WikiSource }): string => `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(source.article.replace(/ /g, '_'))}&oldid=${source.revision}`
 

@@ -29,8 +29,13 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.
 5. **Tables** (`src/data/world/tables.json`): the whole Wikipedia table behind each box whose largest holder is
    quoted from a table row, and the company tables named in `src/data/world/extra-tables.ts`, read at their pinned
-   revisions by `npm run tables` (`src/model/tables.ts`). Only the world page reads them; Jev never sees them.
-6. **Pages** (`src/pages/`): home (P(doom), a future is dealt, then the charts), `/world/` (every holder of every box,
+   revisions by `npm run tables` (`src/model/tables.ts`). The same command reads Wikipedia's country lists
+   (`src/data/world/country-tables.ts`) into `src/data/world/countries.json`.
+6. **Places** (`src/data/place-questions.ts`, `src/data/answers/places.json`, `src/model/dress.ts`): where each
+   catastrophe starts, and how a woman of the low or middle class lives in each country today and in 2100, asked
+   of Jev with every table row that names the country (`npm run judge -- --set places`). Each dealt future draws
+   its places from these answers.
+7. **Pages** (`src/pages/`): home (P(doom), a future is dealt, then the charts), `/world/` (every holder of every box,
    by category, with a globe), `/domains/`, one page per chain, `/method/`.
 
 ## Commands (from the repository root)
@@ -47,6 +52,7 @@ npm run chain -- src/data/chains/*.json    # every quote at its revision, every 
 npm run facts                              # which quotes has Wikipedia changed since?
 npm run judge -- --dry                     # print one request to the decision model
 npm run judge                              # ask Jev everything (needs OPENROUTER_API_KEY)
+npm run judge -- --set places               # ask Jev about places: where catastrophes start, each country's grades
 npm run simulate                           # build the futures from the answers
 npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
 npm run tables                             # read the whole tables behind the boxes, for the world page

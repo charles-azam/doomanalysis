@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { countryCode } from '../src/data/places.ts'
+import { countryTables } from '../src/data/world/country-tables.ts'
 import { extraTables } from '../src/data/world/extra-tables.ts'
+import { readCountryTable, type Conflict, type CountryRow } from '../src/model/countries.ts'
 import { nodeFigures, type Chain } from '../src/model/chain.ts'
 import { chainTableSpecs, readTable, type WorldTable } from '../src/model/tables.ts'
 import { readArticle } from './wiki.ts'
@@ -52,4 +54,23 @@ for (const spec of [...specs, ...extraTables]) {
 for (const line of missed) console.log(`not read: ${line}`)
 writeFileSync(resolve(import.meta.dirname, '..', 'src', 'data', 'world', 'tables.json'), `${JSON.stringify({ tables: tables }, null, 1)}\n`)
 console.log(`${tables.length} tables, ${tables.reduce((sum, table) => sum + table.rows.length, 0)} holders`)
+
+// The country lists and the lists of conflicts.
+const rows: CountryRow[] = []
+const conflicts: Conflict[] = []
+for (const spec of countryTables) {
+  const article = await readArticle({ title: spec.source.article, revision: spec.source.revision })
+  const read = readCountryTable({ text: article.text, spec: spec, iso3Of: iso3Of })
+  console.log(`${spec.id}: ${read.rows.length} countries, ${read.conflicts.length} conflicts`)
+  if (read.rows.length + read.conflicts.length < 5) {
+    console.log('  PROBLEM fewer than five rows read')
+    failed = true
+  }
+  for (const conflict of read.conflicts) console.log(`  ${conflict.name} · ${conflict.places.join(' ')} · ${conflict.deaths ?? '?'} deaths in 2025`)
+  rows.push(...read.rows)
+  conflicts.push(...read.conflicts)
+}
+writeFileSync(resolve(import.meta.dirname, '..', 'src', 'data', 'world', 'countries.json'), `${JSON.stringify({ rows: rows, conflicts: conflicts }, null, 1)}\n`)
+const populous = rows.filter((row) => row.table === 'population' && (row.value ?? 0) >= 10_000_000)
+console.log(`${populous.length} countries of at least 10 million people`)
 process.exit(failed ? 1 : 0)

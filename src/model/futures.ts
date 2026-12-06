@@ -65,7 +65,7 @@ const rate = ({ chance }: { chance: number }): number => -Math.log(1 - Math.min(
 const clamp = ({ value, low, high }: { value: number; low: number; high: number }): number => Math.min(high, Math.max(low, value))
 
 /** A small seeded generator (mulberry32): the same seed always gives the same numbers. */
-function generator({ seed }: { seed: number }): () => number {
+export function generator({ seed }: { seed: number }): () => number {
   let state = (seed * 0x9e3779b1) >>> 0
   return () => {
     state = (state + 0x6d2b79f5) >>> 0

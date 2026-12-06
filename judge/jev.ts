@@ -3,7 +3,8 @@ import { join, resolve } from 'node:path'
 import { combine, factCount, forms, saidTo, type RawAnswer, type Stored } from '../src/model/ask.ts'
 import type { Chain } from '../src/model/chain.ts'
 import { outsideFacts } from '../src/data/outside.ts'
-import { questions } from '../src/data/questions.ts'
+import { placeQuestions } from '../src/data/place-questions.ts'
+import { questions as worldQuestions } from '../src/data/questions.ts'
 
 /**
  * Puts every question to a decision model through OpenRouter's Decisions API and stores the answers.
@@ -12,6 +13,8 @@ import { questions } from '../src/data/questions.ts'
  *   node --experimental-strip-types judge/jev.ts --only link_         (only the questions whose id starts so)
  *   node --experimental-strip-types judge/jev.ts --resume             (skips the questions already answered, after a run that stopped)
  *   node --experimental-strip-types judge/jev.ts --model <id> --out src/data/answers/bench/<name>.json
+ *   node --experimental-strip-types judge/jev.ts --set places        (where each cause starts, and each country in 2100,
+ *                                                                     into src/data/answers/places.json)
  * Needs OPENROUTER_API_KEY. Each question is asked in two or three forms; the stored answer is their average.
  * A danger-level question sends its five yes/no statements in one request per form.
  */
@@ -21,7 +24,8 @@ const flag = (name: string): string | undefined => {
   return at >= 0 ? process.argv[at + 1] : undefined
 }
 const model = flag('model') ?? 'typesafe/jev-1.14'
-const out = resolve(root, flag('out') ?? 'src/data/answers/jev.json')
+const set = flag('set') ?? 'world'
+const out = resolve(root, flag('out') ?? (set === 'places' ? 'src/data/answers/places.json' : 'src/data/answers/jev.json'))
 const only = flag('only')
 const dry = process.argv.includes('--dry')
 const resume = process.argv.includes('--resume')
@@ -30,6 +34,7 @@ const chainDir = join(root, 'src', 'data', 'chains')
 const chains = readdirSync(chainDir)
   .filter((name) => name.endsWith('.json'))
   .map((name) => JSON.parse(readFileSync(join(chainDir, name), 'utf8')) as Chain)
+const questions = set === 'places' ? placeQuestions({ chains: chains }) : worldQuestions
 const extraFor = (ids: string[]): string[] => outsideFacts.filter((fact) => fact.chains.some((chain) => ids.includes(chain))).map((fact) => fact.text)
 const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms))
 

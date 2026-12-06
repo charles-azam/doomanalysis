@@ -5,6 +5,10 @@ import { chainMeta } from '../data/chain-meta.ts'
 import { chains } from '../data/chains.ts'
 import { judge, modelFile, stored } from '../data/model.ts'
 import { outsideFacts } from '../data/outside.ts'
+import { placesJudge } from '../data/dressing.ts'
+import { living, livingOrder, whoIsJudged } from '../data/living.ts'
+import { conflicts, smallestAsked } from '../data/place-questions.ts'
+import { countryTables } from '../data/world/country-tables.ts'
 import { linkList, questions } from '../data/questions.ts'
 import { stateText } from '../model/ask.ts'
 import { withSiYear } from '../model/futures.ts'
@@ -21,6 +25,7 @@ const gaps = [...modelFile.reproduced].sort((a, b) => Math.abs(b.simulated - b.a
 const example = questions.find((question) => question.id === 'levels_without')
 const exampleState = example === undefined || !example.chains.every((id) => chains.some((chain) => chain.id === id)) ? null : stateText({ question: example, chains: chains, extra: outsideFacts.filter((fact) => fact.chains.some((chain) => example.chains.includes(chain))).map((fact) => fact.text), reversed: false })
 const oilShare = chains.find((chain) => chain.id === 'energy')?.facts.find((fact) => fact.id === 'pe_oil')?.written
+const countryArticles = [...new Set(countryTables.filter((spec) => spec.places === undefined).map((spec) => spec.source.article))]
 const regimeName = { with: `with superintelligence from ${withSiYear}`, without: 'without superintelligence', own: '' }
 ---
 
@@ -128,6 +133,18 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
     </div>
 
     <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
+      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Places</h2>
+      <p>Each future also gets places: where each catastrophe starts, and how each country ends. Jev answered these questions on {placesJudge.date ?? 'no date yet'}.</p>
+      <p>Where a catastrophe starts: for each cause, a pick among the boxes of its chains that name countries, plus, for war and civil war, the {conflicts.length} wars Wikipedia lists as ongoing. For climate the question is where it strikes hardest: asked where it starts, Jev named the largest emitters.</p>
+      <p>How a country is judged: by the life of {whoIsJudged}. Half of humanity is women and most people are not rich, so her life says more about a country than its average income. Five grades, the same for every country, today and in 2100:</p>
+      <ul class="list-disc pl-5">
+        {livingOrder.map((key) => <li><span class="square mr-1.5" style={`background: ${living[key].color}`} />{living[key].text}</li>)}
+      </ul>
+      <p>Each of the {placesJudge.asked} countries of at least {(smallestAsked / 1e6).toLocaleString('en-US')} million people is asked eleven times in one request: today, and 2100 under each way the world can end short of doom, with and without a catastrophe striking it. Its request carries every row that names it in these articles: {countryArticles.join(', ')}; its row in every table behind the chains; and the wars on its soil. Jev is told to count where the country is heading, from the trends in those figures, not only where it stands.</p>
+      <p>In a future, each catastrophe's place is drawn from Jev's answer for its cause. A country is struck when a catastrophe of level 2 or worse starts there or names it. Its grade in 2100 is drawn from Jev's answer for how the world ends and whether it was struck. One draw serves every country of a future: when luck runs well, it runs well everywhere. Each country still gets each grade as often as Jev said. On the globe, today's colour blends the grades by their chances.</p>
+    </div>
+
+    <div class="card flex flex-col gap-2 p-5 text-sm leading-6">
       <h2 class="card-title"><span class="square" style="outline: 2px dashed #0b0b0b; outline-offset: -2px"></span>What a model wrote</h2>
       <p>The facts are never written by a model. Three things are: the chains (which boxes exist, their names, which fact hangs where), drawn by Claude Fable 5.2 from the quoted facts and checked by a second, independent agent whose task was to find what the first had missed; the wording of the questions; and the list of links. The chances come from {judge.name} ({judge.model}) and from no other model.</p>
     </div>
@@ -141,7 +158,7 @@ const regimeName = { with: `with superintelligence from ${withSiYear}`, without:
         <li>Wikipedia is sometimes wrong, and sometimes disagrees with itself. The site quotes it as it is and links to the revision.</li>
         <li>The ranking of a supply chain reads how few hands hold a box, not how much rests on it. Oil is pumped by many countries and ranks low{oilShare === undefined ? '' : `, although it is ${oilShare} of the world's primary energy`}.</li>
         <li>"Hit" follows each quote. In one box it counts deaths, in another the people who live where the harm falls. The label of each figure says which.</li>
-        <li>The world is treated as one place. Countries come next.</li>
+        <li>Countries enter the futures only as places. No question asks how one country's fate moves another's, and nobody moves between countries: migration is not in the model yet.</li>
       </ul>
       <p class="muted">Domains: {chains.map((chain, index) => <span>{index > 0 ? ' · ' : ''}<a class="underline" href={`/${chain.id}/`}>{chainMeta[chain.id].name}</a></span>)}</p>
     </div>

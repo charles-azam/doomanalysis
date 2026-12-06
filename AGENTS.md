@@ -24,8 +24,8 @@ both as a counterforce and as a risk.
   overwrites it.
 - Nothing goes live with a made-up chance. `DOOM_MOCK=1` (`npm run dev:mock`) fills the pages with invented answers
   and a red banner, for previews only. A page built without it shows only what Jev answered.
-- Never edit by hand `src/data/answers/*.json`, `src/data/model.json` or `src/data/world/tables.json`: they come
-  from `npm run judge`, `npm run simulate` and `npm run tables`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
+- Never edit by hand `src/data/answers/*.json`, `src/data/model.json`, `src/data/world/tables.json` or
+  `src/data/world/countries.json`: they come from `npm run judge`, `npm run simulate` and `npm run tables`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
   Wikipedia, and `npm run chain` must accept it.
 - Show visual changes in the local preview (`npm run dev`) before shipping.
 
@@ -47,9 +47,33 @@ He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 
   to surprise them", because "people only want to live within their ChatGPT window" and the site must go deep to
   be read at all. He chose the centrepiece: a future is dealt to each visitor. A static schema of dependencies per
   domain is fine.
-- **World first, then countries.** Countries come back later, from Wikipedia's country lists and one Jev question
-  per country.
+- **World first, then countries.** Countries entered the futures on 6 December 2026, as places (below).
 - v0.3 is the Git tag `v0.3`. Its addresses redirect (`worker/index.ts`).
+
+## Places in the futures (6 December 2026, decided by Charles)
+
+He asked for "a globe with some great places to live in and awful places" in each future, a chain of events with
+places ("war with that country… lost access to energy… climate disaster"), each country's population, how happy
+its people are and why doom reached it, and the state of every country visible without a click ("clicking only
+gives more information"). Then he set the yardstick:
+
+- **A country is judged by "how one woman from the low/middle class would live"** there, today and in 2100, on five
+  grades the same everywhere (`src/data/living.ts`): great, good, hard, harsh, unlivable. Not relative to today:
+  "you need to be realistic… nobody wants to live in a country like Bangladesh with over population, great natural
+  risks, low economy and disastrous woman (and yes half of the world are woman)"; Egypt, "where 60% of woman are
+  genitally mutilated" (Wikipedia: 87% of women and girls aged 15 to 49).
+- **"Momentum is also important"**: each country's request carries the trends Wikipedia gives (growth 2013–2025,
+  maternal deaths since 1985, change in human development and fragility), and Jev is told to count where the
+  country is heading.
+- The questions (`src/data/place-questions.ts`, `npm run judge -- --set places`, answers in
+  `src/data/answers/places.json`): per cause, where the chain of events starts (for climate, where it strikes
+  hardest: asked where it starts, Jev named the emitters); per country of at least a million people, her grade
+  today and in 2100 under each world outcome short of doom, struck or spared, eleven picks in one request.
+- In a future (`src/model/dress.ts`): a catastrophe's place is drawn from Jev's pick; a country is struck by a
+  catastrophe of level 2 or more that names it; every country's 2100 grade is drawn with one shared luck per
+  future, so the map stays coherent and each country keeps exactly Jev's odds. On the home globe: her life today at
+  the start, struck countries in red as the film runs, 2100 grades at the end; a click opens the country's card.
+- Not done: migration ("swarmed by migrants") and how one country's fate moves another's.
 
 ## Page rules (Charles's words in quotes)
 
@@ -61,7 +85,7 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - Don't open with one big figure ("typical analysis is not starting with one figure"). But P(doom) must be easy to
   find, as in v0.3: the home page opens on a chart of it (all futures, with and without SI, by cause).
 - A lean first view; more appears as you scroll. Each domain keeps one colour on every chart; no emoji.
-- Home: P(doom) by 2100 and where doom starts → the dealt future → How it ends → How bad, and why → Over time →
+- Home: P(doom) by 2100 and where doom starts → the dealt future (with its globe of places) → How it ends → How bad, and why → Over time →
   What leads to what → Domains.
 - `/domains/`: the nine domains, each with its five highest-ranked boxes. The nav's "Domains" goes there.
 - `/world/`: "how the world works", by category ("semi conductor we see all companies, petrol we see the shares").
@@ -125,7 +149,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
    lists the quotes that changed.
 3. **Judge** (`npm run judge`): sends every question to Jev (`typesafe/jev-1.14`) through OpenRouter's Decisions
    API with the facts of the chains it names. Needs `OPENROUTER_API_KEY`. `--dry` prints one request; `--model`
-   and `--out` put the same questions to another decision model, as a benchmark only.
+   and `--out` put the same questions to another decision model, as a benchmark only. `--set places` asks the
+   questions about places instead (`src/data/answers/places.json`, about $0.16 for all of them).
 4. **Simulate** (`npm run simulate`): builds `src/data/model.json` from the answers and prints how closely the
    simulation gives them back.
 
@@ -150,8 +175,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - **What the agents were unsure about** is listed per chain in `research/v0.4/reports/`: single contested
   estimates (25% of humanity for an impact winter, 2 billion for a Toba-size eruption), low ends of ranges,
   figures where Wikipedia disagrees with itself, "hit" meaning exposed in one box and dead in another.
-- **Countries**, phase two: Wikipedia's country lists and one Jev question per country. `pipeline/` and
-  `src/data/generated/` are the country data of v0.3, kept untouched and read by nothing.
+- **Countries, next**: migration, and links between countries (a war in one country moving another's fate).
+  `pipeline/` and `src/data/generated/` are the country data of v0.3, kept untouched and read by nothing.
 - **Re-reading on a schedule**: `npm run facts`, then judge and simulate again, so that the headline moves when
   Wikipedia does; not set up yet.
 - **A benchmark of decision models** on the same questions (OpenRouter lists 48); the runner supports it, no run yet.

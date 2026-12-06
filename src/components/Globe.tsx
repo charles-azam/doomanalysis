@@ -39,6 +39,7 @@ export function Globe({
   scale,
   dots,
   picked,
+  fills,
 }: {
   marks: GlobeMark[]
   arcs: GlobeArc[]
@@ -53,17 +54,19 @@ export function Globe({
   dots?: number
   /** A country (ISO numeric code) outlined in black. */
   picked?: string | null
+  /** A colour per country (ISO numeric code), under the marks' shading. */
+  fills?: Record<string, string>
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0, land: channels({ hex: plainLand }) })
-  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null })
+  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills })
   const target = useRef<[number, number] | null>(null)
   const longitude = focus === null ? null : focus[0]
   const latitude = focus === null ? null : focus[1]
 
   // The drawing loop reads what to draw from here, so a new set of marks never restarts it.
   useEffect(() => {
-    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null }
+    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null, fills: fills }
   })
 
   // A new focus sets a target the globe eases towards; dragging cancels it.
@@ -135,7 +138,8 @@ export function Globe({
         context.beginPath()
         path(country)
         const strength = now.scale === undefined ? 0.3 + 0.7 * Math.min(1, share ?? 0) : 0.14 + 0.86 * Math.sqrt(Math.min(1, (share ?? 0) / Math.max(now.scale, 1e-9)))
-        context.fillStyle = share === undefined ? landFill : `rgba(${rgb}, ${strength})`
+        const own = now.fills?.[String(country.id)]
+        context.fillStyle = share !== undefined ? `rgba(${rgb}, ${strength})` : (own ?? landFill)
         context.fill()
       }
       context.beginPath()
@@ -185,6 +189,17 @@ export function Globe({
         context.strokeStyle = '#ffffff'
         context.lineWidth = 1.5
         context.stroke()
+        // A place just struck sends out rings.
+        if (mark.pulse === true) {
+          for (const offset of [0, 0.5]) {
+            const phase = ((time / 1400 + offset) % 1 + 1) % 1
+            context.beginPath()
+            context.arc(spot[0], spot[1], radius + 4 + phase * 26, 0, 2 * Math.PI)
+            context.strokeStyle = `rgba(${rgb}, ${0.85 * (1 - phase)})`
+            context.lineWidth = 2.5 * (1 - phase) + 0.5
+            context.stroke()
+          }
+        }
         dots.push({ x: spot[0], y: spot[1], radius: radius, label: mark.label })
       }
       // Labels after the dots, the first mark first: to the right of its dot, else left, below or above; a label with no free place is left out.
