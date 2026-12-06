@@ -35,6 +35,17 @@ const series =
         ...[0, 1, 2, 3].map((at) => ({ label: `Level ${at + 2}${at < 3 ? ' or worse' : ''}`, color: dangerColors[Math.min(5, at + 2) as DangerLevel] === '#f4aaa5' ? '#e58a84' : dangerColors[(at + 2) as DangerLevel], values: summary.timeline.map((point) => point.atLeast[at]), dash: '' })),
       ]
 const shortSeries = series.map((entry) => ({ ...entry, label: entry.label.replace('Superintelligence exists', 'SI exists').replace(' or worse', '+') }))
+// The headline: the share of futures that end in doom, overall, with and without superintelligence, and by cause.
+const doomRows =
+  summary === null
+    ? []
+    : [
+        { label: 'All futures', note: '', share: summary.outcomes.doom, main: true },
+        { label: 'Superintelligence arrives', note: `· ${percent(summary.si)} of futures`, share: summary.withSi.outcomes.doom, main: false },
+        { label: 'It does not', note: `· ${percent(1 - summary.si)} of futures`, share: summary.withoutSi.outcomes.doom, main: false },
+      ]
+const doomCauses = summary === null ? [] : causeIds.map((cause) => ({ label: causeText[cause].name, share: summary.byCause[3][cause], color: causeColors[cause] })).sort((a, b) => b.share - a.share)
+const doomScale = Math.max(0.0001, ...doomRows.map((row) => row.share)) * 1.1
 const domainCards = chains.map((chain) => {
   const first = weakestFirst({ chain: chain })[0]
   const figure = first === undefined ? '' : rankFigure({ kind: chain.kind, figures: first.figures, nameOf: (holder) => holder.who ?? placeOf({ iso3: holder.place })?.name ?? holder.place })
@@ -55,6 +66,41 @@ const domainCards = chains.map((chain) => {
     {
       model !== null && summary !== null ? (
         <>
+          <div class="card grid min-w-0 gap-x-10 gap-y-5 p-5 lg:grid-cols-2">
+            <div class="flex min-w-0 flex-col gap-1">
+              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>P(doom) by 2100</h2>
+              <p class="text-xs muted">Share of futures that end in extinction or with no recovery within a century · Lower is better</p>
+              <div class="mt-3 flex flex-col gap-3">
+                {doomRows.map((row) => (
+                  <div class="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <div>
+                      <p class="mb-1 text-sm">{row.label} <span class="muted">{row.note}</span></p>
+                      <div class="h-3 w-full rounded" style="background: var(--track)">
+                        <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${outcomeColors.doom}`} />
+                      </div>
+                    </div>
+                    <p class={`serif tabular text-right leading-none ${row.main ? 'text-4xl' : 'text-2xl'}`}>{percent(row.share)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="flex min-w-0 flex-col gap-1">
+              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>Where doom starts</h2>
+              <p class="text-xs muted">Share of all futures that end in doom, by the cause that started the chain of events · Lower is better</p>
+              <div class="mt-3 flex flex-col gap-2">
+                {doomCauses.map((row) => (
+                  <div class="grid grid-cols-[9rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
+                    <span class="truncate">{row.label}</span>
+                    <div class="h-3 w-full rounded" style="background: var(--track)">
+                      <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${row.color}`} />
+                    </div>
+                    <span class="tabular text-right font-semibold">{percent(row.share)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <FutureFilm
             client:load
             model={model}
@@ -166,7 +212,7 @@ const domainCards = chains.map((chain) => {
 
     <section id="domains" class="scroll-mt-24 pt-6">
       <h2 class="section-title"><span class="square" style="background: #0b0b0b"></span>Domains</h2>
-      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/world/">See them on the globe</a></p>
+      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/domains/">Every domain, ranked</a> · <a class="underline" href="/world/">Who holds what, on the globe</a></p>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           domainCards.map((card) => (

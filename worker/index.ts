@@ -34,8 +34,8 @@ export function movedPath({ path }: { path: string }): { path: string; permanent
   const [first, second] = parts
   if (first === 'methodology') return { path: '/method/', permanent: true }
   if (first === 'superintelligence') return { path: '/ai/', permanent: true }
-  if (first === 'factors' || first === 'learn') return { path: '/#domains', permanent: true }
-  if (first === 'causes') return { path: (second === undefined ? undefined : causePages[second]) ?? '/#domains', permanent: true }
+  if (first === 'factors' || first === 'learn') return { path: '/domains/', permanent: true }
+  if (first === 'causes') return { path: (second === undefined ? undefined : causePages[second]) ?? '/domains/', permanent: true }
   if (first === 'countries' || first === 'regions') return { path: '/world/', permanent: false }
   return undefined
 }

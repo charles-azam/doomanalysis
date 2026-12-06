@@ -27,8 +27,11 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    once, between the causes.
 4. **Futures** (`src/model/futures.ts`, `src/data/model.json`): the simulation of 100,000 futures to 2100 built from
    the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.
-5. **Pages** (`src/pages/`): home (a future is dealt, then the charts), `/world/` (the globe), one page per chain,
-   `/method/`.
+5. **Tables** (`src/data/world/tables.json`): the whole Wikipedia table behind each box whose largest holder is
+   quoted from a table row, and the company tables named in `src/data/world/extra-tables.ts`, read at their pinned
+   revisions by `npm run tables` (`src/model/tables.ts`). Only the world page reads them; Jev never sees them.
+6. **Pages** (`src/pages/`): home (P(doom), a future is dealt, then the charts), `/world/` (every holder of every box,
+   by category, with a globe), `/domains/`, one page per chain, `/method/`.
 
 ## Commands (from the repository root)
 
@@ -46,13 +49,14 @@ npm run judge -- --dry                     # print one request to the decision m
 npm run judge                              # ask Jev everything (needs OPENROUTER_API_KEY)
 npm run simulate                           # build the futures from the answers
 npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
+npm run tables                             # read the whole tables behind the boxes, for the world page
 ```
 
 ## Updating
 
 1. `npm run facts`. For each quote Wikipedia changed, read the article again and correct the quote in its chain file;
    `npm run chain` must accept the file.
-2. `npm run judge`, then `npm run simulate`.
+2. `npm run judge`, then `npm run simulate`, then `npm run tables`.
 3. Run the checks, look at the pages locally, merge into `main`.
 
 To research a chain again, run `judge/workflows/chains-research.js` with Claude Code's Workflow tool

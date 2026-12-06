@@ -24,8 +24,8 @@ both as a counterforce and as a risk.
   overwrites it.
 - Nothing goes live with a made-up chance. `DOOM_MOCK=1` (`npm run dev:mock`) fills the pages with invented answers
   and a red banner, for previews only. A page built without it shows only what Jev answered.
-- Never edit by hand `src/data/answers/*.json` or `src/data/model.json`: they come from `npm run judge` and
-  `npm run simulate`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
+- Never edit by hand `src/data/answers/*.json`, `src/data/model.json` or `src/data/world/tables.json`: they come
+  from `npm run judge`, `npm run simulate` and `npm run tables`. A fact in `src/data/chains/*.json` may be edited by hand only as a quote copied from
   Wikipedia, and `npm run chain` must accept it.
 - Show visual changes in the local preview (`npm run dev`) before shipping.
 
@@ -58,12 +58,17 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - Charts first. Each chart has a title, one grey line (what is measured · Lower/Higher is better) and the chart.
   No prose between charts; explanations belong on the method page.
 - Remove every sentence that is not necessary. No version history, no "Update: …" notes ("nobody cares").
-- Don't open with one big figure ("typical analysis is not starting with one figure").
+- Don't open with one big figure ("typical analysis is not starting with one figure"). But P(doom) must be easy to
+  find, as in v0.3: the home page opens on a chart of it (all futures, with and without SI, by cause).
 - A lean first view; more appears as you scroll. Each domain keeps one colour on every chart; no emoji.
-- Home: the dealt future → How it ends → How bad, and why → Over time → What leads to what → Domains.
-- `/world/`: the globe, "how the world works": who holds each box of each chain. What the future needs (the
-  narrowest first) is listed apart from what can hurt (the largest share of humanity first). A holding that several
-  chains quote from the same sentence is one row. The tour stops once per country, at the narrowest thing it holds.
+- Home: P(doom) by 2100 and where doom starts → the dealt future → How it ends → How bad, and why → Over time →
+  What leads to what → Domains.
+- `/domains/`: the nine domains, each with its five highest-ranked boxes. The nav's "Domains" goes there.
+- `/world/`: "how the world works", by category ("semi conductor we see all companies, petrol we see the shares").
+  One card per box that someone holds, in each domain's ranking order: every holder Wikipedia names, the largest
+  first, read from the whole table behind the box (`npm run tables`: the table a chain's top holder is quoted from,
+  plus the company tables in `src/data/world/extra-tables.ts`), or from the sentences when there is no table. A
+  globe beside the list is shaded by the category in view. A table behind several boxes is shown once.
 - `/<domain>/`: the schema, the ranking, what Jev answers, the links, every quoted fact, what Wikipedia does not say.
   A box shows the figure it is ranked by; a box with no such figure carries no rank.
 - On SI, Charles cares about which domains and technologies it changes, not who gains by country.

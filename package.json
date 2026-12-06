@@ -15,6 +15,7 @@
     "facts": "node --experimental-strip-types scripts/check-facts.ts",
     "judge": "node --experimental-strip-types judge/jev.ts",
     "simulate": "node --experimental-strip-types scripts/simulate.ts",
+    "tables": "node --experimental-strip-types scripts/tables.ts",
     "data": "cd pipeline && uv run python -m doom_pipeline.run --out-dir ../src/data/generated --raw-dir"
   },
   "dependencies": {

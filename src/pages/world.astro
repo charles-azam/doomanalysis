@@ -1,24 +1,58 @@
 ---
 import Base from '../layouts/Base.astro'
-import { WorldMachine } from '../components/WorldMachine.tsx'
+import { WorldAtlas, type AtlasDomain } from '../components/WorldAtlas.tsx'
 import { chainMeta, chainOrder } from '../data/chain-meta.ts'
 import { chainOf, chains } from '../data/chains.ts'
+import countryCodes from 'i18n-iso-countries'
 import { placeOf } from '../data/places.ts'
-import { worldThings } from '../model/world.ts'
+import worldTables from '../data/world/tables.json'
+import { atlasCategories } from '../model/atlas.ts'
+import type { WorldTable } from '../model/tables.ts'
 
-const things = worldThings({ chains: chains, placeOf: (iso3) => placeOf({ iso3: iso3 }) })
-const places = new Set(things.flatMap((thing) => thing.holders.map((holder) => holder.numeric))).size
-const quotes = new Set(things.flatMap((thing) => thing.quotes.map((quote) => quote.id))).size
+const tables = (worldTables as { tables: WorldTable[] }).tables
+const categories = atlasCategories({ chains: chains, tables: tables, placeOf: (iso3) => placeOf({ iso3: iso3 }) })
+const domainLines: Record<string, string> = { enabler: 'Who makes what the future runs on, the narrowest first', cause: 'Who holds what can hurt, the largest share first' }
+const domains: AtlasDomain[] = chainOrder.flatMap((id) => {
+  const chain = chainOf(id)
+  if (chain === undefined) return []
+  return [
+    {
+      id: id,
+      name: chainMeta[id].name,
+      color: chainMeta[id].color,
+      line: `${chainMeta[id].line} · ${domainLines[chain.kind]}`,
+      categories: categories.filter((category) => category.chain === id),
+      also: categories.filter((category) => category.chain !== id && category.alsoIn.some((box) => box.startsWith(`${id}/`))).map((category) => ({ key: category.key, title: category.title, domain: chainMeta[category.chain].name })),
+    },
+  ]
+})
+// Each country's point once, and shares rounded to four figures: the page carries every row of every table.
+const points = Object.fromEntries(
+  [...new Set(categories.flatMap((category) => category.rows.flatMap((row) => (row.numeric === null ? [] : [row.numeric]))))].flatMap((numeric) => {
+    const iso3 = countryCodes.numericToAlpha3(numeric)
+    const place = iso3 === undefined ? undefined : placeOf({ iso3: iso3 })
+    return place === undefined ? [] : [[numeric, place.point]]
+  }),
+)
+for (const category of categories) for (const row of category.rows) row.share = row.share === null ? null : Number(row.share.toPrecision(4))
+const holders = categories.reduce((sum, category) => sum + category.rows.length, 0)
+const countries = new Set(categories.flatMap((category) => category.rows.flatMap((row) => (row.numeric === null ? [] : [row.numeric])))).size
 ---
 
-<Base title="How the world works" description="A globe of who makes what the future runs on, and who holds what can end it: chips, machines, metals, energy, weapons and laboratories, by share of the world, from Wikipedia." active="world">
-  <section class="pb-6 pt-2">
+<Base title="How the world works" description="Who makes what the future runs on, and who holds what can hurt: oil, gas, uranium, chips, metals, weapons and more, every holder ranked by its share of the world, from Wikipedia's tables." active="world">
+  <section class="pb-4 pt-2">
     <h1 class="serif text-5xl leading-[1.05] tracking-tight">How the world works</h1>
-    <p class="mt-2 text-lg">Who makes what the future runs on, and who holds what can end it</p>
-    <p class="mt-1 text-sm muted">{things.length} things · {places} countries · {quotes} quotes from Wikipedia · Turn the globe, pick a country or a line</p>
+    <p class="mt-2 text-sm muted">{categories.length} categories · {holders.toLocaleString('en-US')} holders in {countries} countries · read from Wikipedia's tables and sentences</p>
+    <nav class="mt-4 flex flex-wrap gap-1.5">
+      {
+        domains.map((domain) => (
+          <a href={`#${domain.id}`} class="pill pill-solo !px-3 !py-1 !text-xs">
+            <span class="square mr-1.5" style={`background: ${domain.color}`} />
+            {domain.name}
+          </a>
+        ))
+      }
+    </nav>
   </section>
-  <WorldMachine client:load things={things} chains={chainOrder.flatMap((id) => (chainOf(id) === undefined ? [] : [{ id: id, name: chainMeta[id].name, color: chainMeta[id].color, kind: chainOf(id)?.kind ?? 'enabler' }]))} />
-  <p class="mt-4 text-xs muted">
-    Shares are computed from sentences and table rows quoted from Wikipedia; each quote links to the revision it was read at. A line joins the largest holder of one thing to the largest holder of what it goes into. A holding that several domains quote from the same sentence is listed once. <a class="underline" href="/method/">Method</a>
-  </p>
+  <WorldAtlas client:load domains={domains} points={points} />
 </Base>

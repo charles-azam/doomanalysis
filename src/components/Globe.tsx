@@ -28,17 +28,42 @@ const plainLand = '#dfdfda'
  * to `focus`. It spins slowly while `spin` is true and nobody is dragging it. A click on a country calls `onPick`
  * with its ISO numeric code and name (or null on the sea). `land` is the colour of unmarked land; a new colour fades in.
  */
-export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks: GlobeMark[]; arcs: GlobeArc[]; color: string; focus: [number, number] | null; spin: boolean; onPick?: (place: { id: string; name: string } | null) => void; land?: string }) {
+export function Globe({
+  marks,
+  arcs,
+  color,
+  focus,
+  spin,
+  onPick,
+  land,
+  scale,
+  dots,
+  picked,
+}: {
+  marks: GlobeMark[]
+  arcs: GlobeArc[]
+  color: string
+  focus: [number, number] | null
+  spin: boolean
+  onPick?: (place: { id: string; name: string } | null) => void
+  land?: string
+  /** When given, a country is shaded by its share over this one (the largest share gets the full colour), on a square-root scale. */
+  scale?: number
+  /** When given, only the first marks get a dot and a label; the others are only shaded. */
+  dots?: number
+  /** A country (ISO numeric code) outlined in black. */
+  picked?: string | null
+}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const state = useRef({ rotation: [20, -15] as [number, number], dragging: false, moved: false, lastX: 0, lastY: 0, restUntil: 0, land: channels({ hex: plainLand }) })
-  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand })
+  const input = useRef({ marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null })
   const target = useRef<[number, number] | null>(null)
   const longitude = focus === null ? null : focus[0]
   const latitude = focus === null ? null : focus[1]
 
   // The drawing loop reads what to draw from here, so a new set of marks never restarts it.
   useEffect(() => {
-    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand }
+    input.current = { marks: marks, arcs: arcs, color: color, spin: spin, onPick: onPick, land: land ?? plainLand, scale: scale, dots: dots, picked: picked ?? null }
   })
 
   // A new focus sets a target the globe eases towards; dragging cancels it.
@@ -109,7 +134,8 @@ export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks
         const share = shares.get(String(country.id))
         context.beginPath()
         path(country)
-        context.fillStyle = share === undefined ? landFill : `rgba(${rgb}, ${0.3 + 0.7 * Math.min(1, share)})`
+        const strength = now.scale === undefined ? 0.3 + 0.7 * Math.min(1, share ?? 0) : 0.14 + 0.86 * Math.sqrt(Math.min(1, (share ?? 0) / Math.max(now.scale, 1e-9)))
+        context.fillStyle = share === undefined ? landFill : `rgba(${rgb}, ${strength})`
         context.fill()
       }
       context.beginPath()
@@ -117,6 +143,14 @@ export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks
       context.strokeStyle = '#ffffff'
       context.lineWidth = 0.6
       context.stroke()
+      const outlined = now.picked === null ? undefined : countries.find((country) => String(country.id) === now.picked)
+      if (outlined !== undefined) {
+        context.beginPath()
+        path(outlined)
+        context.strokeStyle = '#0b0b0b'
+        context.lineWidth = 1.6
+        context.stroke()
+      }
       context.beginPath()
       path({ type: 'Sphere' })
       context.strokeStyle = '#c9c9c4'
@@ -139,11 +173,11 @@ export function Globe({ marks, arcs, color, focus, spin, onPick, land }: { marks
       context.font = '600 12px ui-sans-serif, system-ui, sans-serif'
       context.textBaseline = 'middle'
       const dots: { x: number; y: number; radius: number; label: string }[] = []
-      for (const mark of now.marks) {
+      for (const mark of now.marks.slice(0, now.dots ?? now.marks.length)) {
         if (geoDistance(mark.point, centre) > 1.45) continue
         const spot = projection(mark.point)
         if (spot === null) continue
-        const radius = 3 + 7 * Math.sqrt(Math.min(1, mark.share ?? 0.1))
+        const radius = now.scale === undefined ? 3 + 7 * Math.sqrt(Math.min(1, mark.share ?? 0.1)) : 3 + 5 * Math.sqrt(Math.min(1, (mark.share ?? 0) / Math.max(now.scale, 1e-9)))
         context.beginPath()
         context.arc(spot[0], spot[1], radius, 0, 2 * Math.PI)
         context.fillStyle = `rgba(${rgb}, 0.95)`

@@ -39,3 +39,71 @@ export function placeOf({ iso3 }: { iso3: string }): Place | undefined {
 
 /** Every valid ISO 3166-1 alpha-3 code. */
 export const isoCodes = new Set(Object.keys(countries.getAlpha3Codes()))
+
+/** Names Wikipedia's tables use that the ISO list does not know. */
+const nameAliases: Record<string, string> = {
+  Korea: 'KOR',
+  'Republic of Korea': 'KOR',
+  'DR Congo': 'COD',
+  'DRC': 'COD',
+  'Congo, Democratic Republic of the': 'COD',
+  'Congo-Kinshasa': 'COD',
+  'Congo-Brazzaville': 'COG',
+  Congo: 'COG',
+  Syria: 'SYR',
+  Laos: 'LAO',
+  Brunei: 'BRN',
+  Moldova: 'MDA',
+  'East Timor': 'TLS',
+  'Timor-Leste': 'TLS',
+  Micronesia: 'FSM',
+  'Federated States of Micronesia': 'FSM',
+  'Türkiye': 'TUR',
+  'Côte d\'Ivoire': 'CIV',
+  'Cote d\'Ivoire': 'CIV',
+  'Republic of China': 'TWN',
+  'People\'s Republic of China': 'CHN',
+  'Mainland China': 'CHN',
+  'Hong Kong': 'HKG',
+  Macau: 'MAC',
+  'Vatican City': 'VAT',
+  'São Tomé and Príncipe': 'STP',
+  'Sao Tome and Principe': 'STP',
+  'Saint Kitts and Nevis': 'KNA',
+  'Saint Vincent and the Grenadines': 'VCT',
+  'Saint Lucia': 'LCA',
+  'Gambia': 'GMB',
+  'Bahamas, The': 'BHS',
+  'Gambia, The': 'GMB',
+  'Burma': 'MMR',
+  'Swaziland': 'SWZ',
+  'Macedonia': 'MKD',
+  'Czechia': 'CZE',
+  'U.S.': 'USA',
+  'US': 'USA',
+  'USA': 'USA',
+  'UK': 'GBR',
+  'Great Britain': 'GBR',
+  'Russian Federation': 'RUS',
+  'Iran, Islamic Republic of': 'IRN',
+  'Venezuela, Bolivarian Republic of': 'VEN',
+  'Bolivia, Plurinational State of': 'BOL',
+  'Tanzania, United Republic of': 'TZA',
+  'Viet Nam': 'VNM',
+  'Lao PDR': 'LAO',
+  'Kyrgyz Republic': 'KGZ',
+  'Slovak Republic': 'SVK',
+  'Egypt, Arab Rep.': 'EGY',
+  'Yemen, Rep.': 'YEM',
+  'Korea, Rep.': 'KOR',
+  "Korea, Dem. People's Rep.": 'PRK',
+  'Sudan (former)': 'SDN',
+}
+
+/** The ISO 3166-1 alpha-3 code of a country as a table names it, or null when the name is no country. */
+export function countryCode({ name }: { name: string }): string | null {
+  const plain = name.replace(/^the /i, '').trim()
+  if (plain === '') return null
+  const known = nameAliases[plain] ?? countries.getAlpha3Code(plain, 'en')
+  return known ?? null
+}

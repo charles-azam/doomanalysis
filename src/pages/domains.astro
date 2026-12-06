@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro'
+import { chainMeta, chainOrder } from '../data/chain-meta.ts'
+import { chainOf } from '../data/chains.ts'
+import { placeOf } from '../data/places.ts'
+import { weakestFirst, type Chain } from '../model/chain.ts'
+import { rankFigure } from '../model/world.ts'
+
+const shown = 5
+const cardOf = ({ chain }: { chain: Chain }) => {
+  const ranked = weakestFirst({ chain: chain })
+  return {
+    id: chain.id,
+    meta: chainMeta[chain.id],
+    boxes: ranked.length,
+    facts: chain.facts.length,
+    top: ranked.slice(0, shown).map((entry) => ({
+      name: entry.node.name,
+      figure: rankFigure({ kind: chain.kind, figures: entry.figures, nameOf: (holder) => holder.who ?? placeOf({ iso3: holder.place })?.name ?? holder.place }),
+    })),
+  }
+}
+const chainsIn = ({ kind }: { kind: Chain['kind'] }): Chain[] => chainOrder.flatMap((id) => (chainOf(id)?.kind === kind ? [chainOf(id) as Chain] : []))
+const groups = [
+  { title: 'What a good future needs', line: 'Each domain\'s boxes, the narrowest first: need over supply, then the share of the largest holder', cards: chainsIn({ kind: 'enabler' }).map((chain) => cardOf({ chain: chain })) },
+  { title: 'How people get hurt', line: 'Each domain\'s boxes, the worst first: the share of humanity hit, then how often', cards: chainsIn({ kind: 'cause' }).map((chain) => cardOf({ chain: chain })) },
+]
+---
+
+<Base title="Domains" description="The nine domains of Doom Analysis, each a chain of boxes quoted from Wikipedia and ranked: compute, robots, energy, materials, climate, war, pandemics, AI and nature." active="domains">
+  <section class="pb-6 pt-2">
+    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Domains</h1>
+    <p class="mt-2 text-sm muted">Nine chains of boxes, every figure quoted from Wikipedia · <a class="underline" href="/world/">Who holds each box, on the globe</a></p>
+  </section>
+  <div class="flex flex-col gap-8">
+    {
+      groups.map((group) => (
+        <section>
+          <h2 class="section-title"><span class="square" style="background: #0b0b0b" />{group.title}</h2>
+          <p class="mb-4 mt-1 text-xs muted">{group.line}</p>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {group.cards.map((card) => (
+              <a href={`/${card.id}/`} class="card flex min-w-0 flex-col gap-1 p-5 hover:bg-[var(--surface-2)]">
+                <h3 class="card-title"><span class="square" style={`background: ${card.meta.color}`} />{card.meta.name}</h3>
+                <p class="text-xs muted">{card.meta.line}</p>
+                <ol class="mt-3 flex flex-col gap-1.5 text-sm">
+                  {card.top.map((box, index) => (
+                    <li class="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-1">
+                      <span class="tabular muted">{index + 1}</span>
+                      <span>
+                        <span class="font-medium">{box.name}</span>
+                        {box.figure === '' ? '' : <span class="tabular ink-2"> · {box.figure}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p class="mt-auto pt-3 text-xs muted">{card.boxes} boxes · {card.facts} facts from Wikipedia</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
