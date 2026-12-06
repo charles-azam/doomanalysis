@@ -282,7 +282,7 @@ export function WorldMachine({ things, chains }: { things: WorldThing[]; chains:
               <li key={entry.key}>
                 <button type="button" className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md px-2 py-2 text-left hover:bg-[var(--surface-2)]" style={active ? { background: 'var(--surface-2)' } : undefined} aria-pressed={active} onClick={() => choose({ kind: 'thing', key: entry.key })}>
                   <span className="min-w-0 truncate text-sm font-medium">
-                    {[entry.chain, ...entry.also.map((way) => way.chain)].map((id) => (
+                    {[...new Set([entry.chain, ...entry.also.map((way) => way.chain)])].map((id) => (
                       <span key={id} className="square mr-1.5" style={{ background: colorOf[id] ?? ink }} title={nameOf[id]} />
                     ))}
                     {nameIn(entry)}
