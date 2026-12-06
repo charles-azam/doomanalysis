@@ -19,6 +19,7 @@ import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/pa
 import { placeOf } from '../data/places.ts'
 import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
 import { homeWhys } from '../data/why.ts'
+import { askedOfJev, quoted } from '../data/quoted.ts'
 import { weakestFirst } from '../model/chain.ts'
 import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
 import type { DangerLevel, RootCause } from '../model/types.ts'
@@ -36,8 +37,8 @@ const deepPlaces = Object.fromEntries(
 )
 const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
 const oneIn = (share: number): string => (share <= 0 ? 'none' : `1 in ${Math.max(1, Math.round(1 / share)).toLocaleString('en-US')}`)
-const facts = chains.reduce((total, chain) => total + chain.facts.length, 0)
-const articles = new Set(chains.flatMap((chain) => chain.facts.map((fact) => fact.source.article))).size
+const everything = quoted()
+const asked = askedOfJev()
 const endName = (end: LinkEnd): string => (end === 'si' ? 'Superintelligence' : end === 'robots' || end === 'energy' || end === 'chips' ? eventText[end].name : causeText[end].name)
 const chance = (id: string): number | undefined => stored[id]?.value[0]
 const outcomeParts = (shares: Record<string, number>) => outcomeOrder.map((key) => ({ label: outcomeText[key].name, share: shares[key], color: outcomeColors[key], ink: outcomeInk[key] }))
@@ -76,7 +77,7 @@ const domainCards = chains.map((chain) => {
   <section class="pb-6 pt-2">
     <h1 class="serif text-5xl leading-[1.05] tracking-tight">P(doom), based on Wikipedia and Jev</h1>
     <p class="mt-2 text-sm muted">
-      {facts} facts quoted from {articles} Wikipedia articles · {questions.length} questions put to Jev{judge.date === null ? '' : ` on ${new Date(judge.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`} · {modelFile.futures.toLocaleString('en-US')} futures simulated to 2100
+      {everything.quotes.toLocaleString('en-US')} quotes from {everything.articles.toLocaleString('en-US')} Wikipedia articles · {asked.questions.toLocaleString('en-US')} questions put to Jev{asked.last === null ? '' : `, last on ${new Date(asked.last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`} · {modelFile.futures.toLocaleString('en-US')} futures simulated to 2100{deepTotal === 0 ? '' : `, ${deepTotal.toLocaleString('en-US')} of them in full`}
     </p>
   </section>
 

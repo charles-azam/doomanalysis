@@ -53,3 +53,16 @@ export function quoted(): Quoted {
   const all = count(groups.flatMap((group) => group.lines))
   return { quotes: all.quotes, articles: all.articles, parts: groups.map((group) => ({ name: group.name, ...count(group.lines) })) }
 }
+
+/** Every question put to Jev, each counted once whatever its forms: the world, the places, the deep futures, and how far each event reaches in each future. */
+export function askedOfJev(): { questions: number; last: string | null } {
+  const files = ['jev', 'places', 'deep', 'reach'].map((name) => read<{ date: string | null; answers: Record<string, { key?: string }> }>(`src/data/answers/${name}.json`))
+  const questions = files.reduce((sum, file) => {
+    if (file === null) return sum
+    const answers = Object.values(file.answers)
+    // Reach answers are filed under every id that asks the same request: count the requests.
+    return sum + (answers.every((answer) => answer.key !== undefined) ? new Set(answers.map((answer) => answer.key)).size : answers.length)
+  }, 0)
+  const dates = files.flatMap((file) => (file?.date == null ? [] : [file.date])).sort()
+  return { questions: questions, last: dates.at(-1) ?? null }
+}
