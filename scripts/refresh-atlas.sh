@@ -1,0 +1,12 @@
+#!/bin/sh
+# Regenerate the statistical snapshots. Forecast registers are deliberately separate.
+set -eu
+cache=${ATLAS_CACHE:-${TMPDIR:-/tmp}/doom-atlas}
+mkdir -p "$cache"
+cache=$(cd "$cache" && pwd)
+cd "$(dirname "$0")/../pipeline"
+uv run python -m doom_pipeline.atlas --archive "$cache/doom-WDI_CSV.zip"
+uv run python -m doom_pipeline.trade --cache "$cache/doom-trade"
+uv run python -m doom_pipeline.balances --cache "$cache/atlas-balances"
+uv run python -m doom_pipeline.population --cache "$cache/atlas-balances"
+uv run python -m doom_pipeline.debt --cache "$cache/doom-debt"

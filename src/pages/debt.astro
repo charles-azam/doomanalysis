@@ -1,0 +1,158 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO } from '../atlas/data.ts'
+import { debt, debtCase, debtSource, yearsAhead, rateShock } from '../atlas/debt.ts'
+import Spark from '../components/atlas/Spark.astro'
+
+const cases = Object.entries(debt).map(([iso, rows]) => {
+  const values = debtCase({ rows })
+  if (!values) throw new Error('Review the last pair of years for ' + iso)
+  return { iso, place: byISO[iso], rows, ...values }
+}).sort((a,b) => b.start - a.start)
+const france = cases.find(c => c.iso === 'FRA')!
+const { prior, last, base, shock } = france
+const horizon = last.year + yearsAhead
+const pct = (n: number | undefined, digits = 1) => n === undefined ? '—' : (n * 100).toFixed(digits) + '%'
+const amount = (n: number | undefined) => n === undefined ? '—' : n.toLocaleString('en-US', {maximumFractionDigits: 2})
+const points = france.rows.map(r => [r.year, r.ratio / 100])
+const axisMaximum = Math.ceil(Math.max(...shock, ...base, ...points.map(p => p[1])) * 2) / 2
+const first = points[0][0]
+const x = (year: number) => 51 + 485 * (year - first) / (horizon - first)
+const y = (value: number) => 235 - 205 * value / axisMaximum
+const lines = [
+  { path: points, colour: 'var(--ink)' },
+  { path: base.map((v,i) => [last.year + i, v]), colour: 'var(--sea)' },
+  { path: shock.map((v,i) => [last.year + i, v]), colour: '#a94b28' },
+]
+const csv = ['iso3,year,consolidated_debt_pct_gdp,debt_million_national_currency,net_lending_mn,interest_mn,gdp_mn,break',
+  ...cases.flatMap(c => c.rows.map(r => [c.iso,r.year,r.ratio,r.stock,r.balance,r.interest,r.gdp,r.break?'b':''].join(',')))].join('\n')
+---
+<Atlas title="General government debt">
+  <div class="overline"><a href="/systems/finance/">Public finances</a><span>Eurostat · {cases.length} EU countries</span></div>
+  <h1>General government debt</h1>
+  <p class="note">Consolidated gross debt at year-end as a share of GDP · <a class="link" href="#compare">Compare countries</a> · <a class="link" href="#method">Calculation</a></p>
+
+  <section class="block">
+    <h2>France through {horizon}</h2>
+    <p class="note">Observed to {last.year} · Two conditional paths with fixed rates · Neither path has a probability</p>
+    <div class="duo">
+      <a href="#FRA" aria-label="France’s annual figures and scenario inputs">
+        <svg viewBox="0 0 562 269" role="img" aria-label={'French gross debt was ' + pct(france.start) + ' of GDP in ' + last.year + '. Fixed inputs give ' + pct(base[yearsAhead]) + ' in ' + horizon + ', or ' + pct(shock[yearsAhead]) + ' at the higher rate.'}>
+          <rect x={x(last.year)} y="30" width={x(horizon)-x(last.year)} height="205" fill="var(--mist)"/>
+          {Array.from({ length: 5 }, (_, i) => axisMaximum * i / 4).map(n => <g>
+            <path d={'M51,'+y(n)+'H536'} stroke="var(--hair)"/>
+            <text x="44" y={y(n)+5} text-anchor="end">{pct(n, 0)}</text>
+          </g>)}
+          {[first, first+10, first+20, last.year, horizon].map(year => <text x={x(year)} y="258" text-anchor="middle">{year}</text>)}
+          <text x={x(last.year)-6} y="19" text-anchor="end">Observed</text>
+          <text x={x(last.year)+6} y="19">Scenarios</text>
+          {lines.map(({ path, colour }) => <g>
+            <polyline stroke={colour} stroke-width="2.8" stroke-linejoin="round" fill="none" points={path.map(([t,v]) => x(t)+','+y(v)).join(' ')}/>
+            <circle cx={x(path[path.length-1][0])} cy={y(path[path.length-1][1])} r="4" fill={colour}/>
+          </g>)}
+        </svg>
+      </a>
+      <div class="key">
+        {[
+          { year: last.year, name: 'Observed debt', value: france.start },
+          { year: horizon, name: 'Repeat ' + last.year + ' rates', value: base[yearsAhead] },
+          { year: horizon, name: 'Interest rate higher by one point', value: shock[yearsAhead] },
+        ].map((row, i) => <a class="simple" href="#FRA"><span><i style={{ background: lines[i].colour }}></i>{row.name} · {row.year}</span><b>{pct(row.value)}</b></a>)}
+        <p class="note">Both paths repeat France’s <a class="link" href="#FRA">{pct(france.growth,2)} nominal GDP growth</a> and <a class="link" href="#FRA">{pct(france.primary,2)} primary balance relative to GDP</a>. The average interest rate is <a class="link" href="#FRA">{pct(france.rate,2)}</a> or <a class="link" href="#FRA">{pct(france.rate+rateShock,2)}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <h2>What would hold debt steady?</h2>
+    <p class="note">Required primary balance at {last.year} rates · Positive means a surplus · Select a country for the annual figures and both paths</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>History</th><th>Debt / GDP</th><th>Primary / GDP</th><th>To hold steady</th><th>Repeat · {horizon}</th><th>+1 point · {horizon}</th></tr></thead>
+        <tbody>
+          {cases.map(c => <tr>
+            <td><a href={'#'+c.iso}>{c.place.name}</a></td>
+            <td><a href={'#'+c.iso} aria-label={c.place.name+' history'}><Spark points={c.rows.map(r => [r.year, r.ratio])} width={110} height={26}/></a></td>
+            {[c.start,c.primary,c.stable,c.base[yearsAhead],c.shock[yearsAhead]].map((v,i) =>
+              <td><a href={'#'+c.iso}>{pct(v, i===1 || i===2 ? 2 : 1)}</a></td>)}
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each trend has its own scale · A dash in {horizon} means the path would have crossed below zero gross debt. The calculation stops there.</p>
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>The calculation</h2>
+    <p>Next year’s debt ratio = current ratio × (1 + interest rate) ÷ (1 + nominal GDP growth) − primary balance as a share of GDP.</p>
+    <dl>
+      <dt>Starting stock</dt><dd>Eurostat’s published {last.year} debt ratio. The general government covers central, state and local government and social security funds. Holdings within the sector are consolidated. The atlas also lists a separate central government series.</dd>
+      <dt>Rates</dt><dd>Interest expense ÷ opening debt gives an effective rate proxy. Nominal GDP growth uses the change in national currency. The primary balance adds interest back to net lending. The paths repeat these rates for {yearsAhead} years.</dd>
+      <dt>Higher rate</dt><dd>Add one percentage point to the effective rate immediately on the full debt stock. This tests sensitivity. Actual refinancing takes time and depends on maturities.</dd>
+      <dt>To hold steady</dt><dd>Starting debt ratio × (interest rate − growth) ÷ (1 + growth). A primary balance equal to this value holds the ratio constant in the calculation.</dd>
+      <dt>Omitted</dt><dd>Set all other changes in debt to zero, including asset transactions and exchange-rate effects. Policy, growth and interest do not respond to rising debt. The paths say nothing about the chance of default.</dd>
+      <dt>Source</dt><dd><a href={debtSource.url}>Eurostat · gov_10dd_edpt1</a>, {debtSource.updated.slice(0,10)} release, accessed {debtSource.retrieved}. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/gov_10dd_esms.htm">Definitions</a> · <a href="https://ec.europa.eu/eurostat/help/copyright-notice">Reuse</a>. Calculations by Doom Analysis.</dd>
+      <dt>Raw API data</dt><dd><a href={debtSource.urls.ratio}>Debt ratios</a> · <a href={debtSource.urls.national}>Government amounts</a> · <a href={debtSource.urls.gdp}>Nominal GDP</a>. These links follow the latest Eurostat release. <a href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)} download="eurostat-debt-2026-10.csv">Download this snapshot ↓</a></dd>
+    </dl>
+  </section>
+  <section class="block">
+    <h2>Annual figures and assumptions</h2>
+    <p class="note">National currency in millions · Debt ratios in % of GDP · Missing entries shown as — · An asterisk marks a break in the series</p>
+    {cases.map(c => <details class="debt-case" id={c.iso}>
+      <summary><span>{c.place.name}</span><b>{pct(c.start)}</b></summary>
+      <div class="between"><a class="action" href={c.place.url}>Explore {c.place.name} →</a><a class="action" href="#compare">Comparison ↑</a></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Input</th><th>Calculation</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Nominal GDP growth</td><td>{amount(c.last.gdp)} ÷ {amount(c.prior.gdp)} − 1</td><td>{pct(c.growth,3)}</td></tr>
+            <tr><td>Interest / opening debt</td><td>{amount(c.last.interest)} ÷ {amount(c.prior.stock)}</td><td>{pct(c.rate,3)}</td></tr>
+            <tr><td>Primary balance / GDP</td><td>({amount(c.last.balance)} + {amount(c.last.interest)}) ÷ {amount(c.last.gdp)}</td><td>{pct(c.primary,3)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Inputs from {prior.year} and {last.year} · Rates shown rounded · <a class="link" href="#method">Formula</a></p>
+      <div class="duo">
+        <div><h3>Observed</h3><div class="table-wrap history" tabindex="0">
+          <table>
+            <thead><tr><th>Year</th><th>Debt / GDP</th><th>Debt</th><th>GDP</th><th>Net lending</th><th>Interest</th></tr></thead>
+            <tbody>{c.rows.slice().reverse().map(r => <tr><td>{r.year}{r.break?'*':''}</td><td>{r.ratio.toFixed(1)}%</td><td>{amount(r.stock)}</td><td>{amount(r.gdp)}</td><td>{amount(r.balance)}</td><td>{amount(r.interest)}</td></tr>)}</tbody>
+          </table>
+        </div></div>
+        <div><h3>Conditional debt / GDP</h3><div class="table-wrap">
+          <table>
+            <thead><tr><th>Year</th><th>Repeat</th><th>+1 point</th></tr></thead>
+            <tbody>{Array.from({length:yearsAhead},(_,i)=>i+1).map(i => <tr><td>{last.year+i}</td><td>{pct(c.base[i])}</td><td>{pct(c.shock[i])}</td></tr>)}</tbody>
+          </table>
+        </div></div>
+      </div>
+    </details>)}
+  </section>
+</Atlas>
+<script>
+  function showDebt() {
+    const target = document.getElementById(location.hash.slice(1))
+    if (target instanceof HTMLDetailsElement && target.classList.contains('debt-case')) {
+      target.open = true
+      target.scrollIntoView()
+    }
+  }
+  window.addEventListener('hashchange', showDebt)
+  showDebt()
+</script>
+<style>
+  svg { width:100%; display:block }
+  text { fill:var(--quiet); font-size:14px }
+  .key { align-self:center }
+  .key i { display:inline-block; width:12px; height:12px; margin-right:10px }
+  .key b { font:28px var(--book) }
+  .key p { margin-bottom:0 }
+  .debt-case { border-top:1px solid var(--hair) }
+  .debt-case summary { padding:14px 0; font-weight:550 }
+  .debt-case summary b { float:right }
+  .debt-case .between { padding:8px 0 }
+  .debt-case .duo { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); margin:24px 0 }
+  .history { max-height:448px }
+  .history th { position:sticky; top:0; background:#fcfdfb }
+  @media(max-width:850px) { .debt-case .duo { grid-template-columns:minmax(0,1fr) } }
+</style>

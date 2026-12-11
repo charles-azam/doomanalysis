@@ -1,0 +1,61 @@
+---
+import { byISO, type Balance, type Sheet } from '../../atlas/data.ts'
+import { numberText } from '../../atlas/format.ts'
+type Props = { s: Balance; row: Sheet; iso: string; country?: string }
+const { s, row, iso, country } = Astro.props
+const status: Record<string, string> = { A: 'Official', I: 'Imputed', E: 'Estimated', P: 'Provisional', X: 'External' }
+const key = s.terms.find((t) => t.id === 'netShare' && row.values[t.id] != null) ?? s.terms.find((t) => row.values[t.id] != null)
+---
+
+<details class="sheet" id={country ? iso : 'balance-' + s.id}>
+  <summary
+    ><span>{country ?? s.name}</span><small>{row.year}</small>
+    <span class="num"
+      >{
+        key && (
+          <span>{numberText(row.values[key.id])} {key.unit ?? s.unit}
+            <small>{key.name}</small></span>
+        )
+      }</span
+    ><span class="plus">+</span></summary
+  >
+  <div class="reveal">
+    <div>
+      <p>{s.definition}</p>
+      {row.flags?.map((f) => <p class="note">{f}</p>)}
+      <p><a class="link" href={s.url}>{s.source} ↗</a></p>
+      {
+        country ? (
+          <a class="action" href={byISO[iso]?.url ?? '/'}>
+            {country} →
+          </a>
+        ) : (
+          <a class="action" href={'/balance/' + s.id + '/#' + iso}>
+            Compare places →
+          </a>
+        )
+      }
+    </div>
+    <table>
+      <thead><tr><th>Component</th><th>Amount</th></tr></thead><tbody>
+        {
+          s.terms.map(
+            (t) =>
+              row.values[t.id] != null && (
+                <tr>
+                    <td>
+                      {t.name}
+                      {t.formula && <small>{t.formula}</small>}
+                      {row.status?.[t.id] && <small>{status[row.status[t.id]] ?? row.status[t.id]}</small>}
+                    </td>
+                    <td>
+                      {numberText(row.values[t.id])} {t.unit ?? s.unit}
+                    </td>
+                </tr>
+              ),
+          )
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

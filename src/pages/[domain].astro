@@ -111,7 +111,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
           </svg>
           {
             boxes.map((box) => (
-              <a href={`#node-${box.id}`} class="absolute flex flex-col justify-between overflow-hidden rounded-md border bg-white px-2.5 py-1.5 hover:bg-[var(--surface-2)]" style={box.style}>
+              <a href={box.top ? undefined : `#node-${box.id}`} class="absolute flex flex-col justify-between overflow-hidden rounded-md border bg-white px-2.5 py-1.5 hover:bg-[var(--surface-2)]" style={box.style}>
                 <span class="flex items-start justify-between gap-1 text-xs font-semibold leading-tight">
                   <span class="line-clamp-2">{box.name}</span>
                   {box.marked && <span class="tabular flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] text-white" style={`background: ${meta.color}`}>{box.rank}</span>}
@@ -344,7 +344,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     }
 
     <p class="text-xs muted">
-      Facts: Wikipedia, quoted word for word. Schema and wording: drawn by Claude Fable 5.2 from those facts and checked by a second agent. Chances: {judge.name} ({judge.model}){judge.date === null ? '' : `, ${day(judge.date)}`}. <a class="underline" href="/method/">Method</a>
+      Facts: Wikipedia, quoted word for word. Schema and wording: drawn by Claude Fable 5.2 from those facts and checked by a second agent. Chances: {judge.name} ({judge.model}){judge.date === null ? '' : `, ${day(judge.date)}`}. <a class="underline" href="/experiment/">Method</a>
     </p>
   </div>
 </Base>

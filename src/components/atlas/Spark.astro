@@ -1,0 +1,13 @@
+---
+import { pathData, type Point } from '../../atlas/format.ts'
+type Props = { points: Point[]; height?: number; width?: number }
+const { points, width = 160, height = 44 } = Astro.props
+const { d, xy } = pathData({ points, width, height })
+const last = xy[xy.length - 1]
+---
+
+<svg class="spark" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  <path d={d} fill="none" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke"></path>
+  {xy.map(([x, y], i) => (i === 0 || points[i - 1][0] + 1 !== points[i][0]) && <circle cx={x} cy={y} r={1.6} fill="currentColor" />)}
+  <circle cx={last[0]} cy={last[1]} r="2.4" fill="currentColor"></circle>
+</svg>

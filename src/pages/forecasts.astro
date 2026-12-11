@@ -1,0 +1,185 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO, countries, indicatorMap, load, places, release } from '../atlas/data.ts'
+import { indicatorURL } from '../atlas/format.ts'
+import { calibration, forecastPanel, protocol, replay, scores, type Ledger } from '../atlas/forecast.ts'
+
+const ledger = load<Ledger>('forecast-2027')
+if (ledger.release.sha256 !== release.sha256 || ledger.protocol.id !== protocol.id) {
+  throw new Error('Rebuild historical scores from the archived forecast vintage before updating the atlas.')
+}
+const { cohort } = ledger
+const panel = forecastPanel({ countries })
+const { results, issued } = replay({ panel })
+const bins = calibration({ results })
+const summary = scores({ results })
+const yearly = Array.from({ length: protocol.lastTest - protocol.firstTest + 1 }, (_, index) => {
+  const year = protocol.firstTest + index
+  return { year, ...scores({ results: results.filter(row => row.target === year) }) }
+})
+const hardest = yearly.reduce((worst, row) => Math.abs(row.mean - row.rate) > Math.abs(worst.mean - worst.rate) ? row : worst)
+const wins = yearly.filter(row => row.blended < row.pooled).length
+const perPlace = places.flatMap(({iso})=>{
+  const sample=results.filter(row=>row.iso===iso)
+  return sample.length?[scores({results:sample})]:[]
+})
+const benchmarks = [
+  { label: 'Equal blend', value: summary.blended },
+  { label: 'All economies pooled', value: summary.pooled },
+  { label: 'Local history alone', value: summary.local },
+  { label: 'Repeat last known outcome', value: summary.persistence },
+]
+const scale = Math.ceil(10 * Math.max(...benchmarks.map(row => row.value))) / 10
+const pct = (p: number) => (100 * p).toFixed(1) + '%'
+const count = (n: number) => n.toLocaleString('en-US')
+const predictions = new Map(cohort.predictions.map(row => [row.iso, row]))
+const rows = places.map(({ iso }) => {
+  const data = panel[iso]
+  const window = Array.from({ length: protocol.window }, (_, i) => cohort.first + i)
+  const missing = window.filter(year => !data.has(year))
+  const declines = window.filter(year => (data.get(year) ?? 0) < 0)
+  return { place: byISO[iso], prediction: predictions.get(iso), missing, declines }
+})
+const download = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(ledger))
+const scoreCSV = ['target,iso3,negative_years,local,pooled,blend,persistence,decline', ...results.map(r => [r.target,r.iso,r.declines,r.local,r.pooled,r.probability,r.persistence,r.outcome].join(','))].join('\n')
+const replayDownload = 'data:text/csv;charset=utf-8,' + encodeURIComponent(scoreCSV)
+const growth = indicatorMap[protocol.indicator]
+---
+<Atlas title="Forecasts">
+  <div class="overline"><span>Economic forecasts</span><span>11 December 2026</span></div>
+  <h1>Will real GDP per person fall in 2027?</h1>
+  <p class="note">A historical baseline for {cohort.predictions.length} economies · <a href="#economies">Find an economy ↓</a> · <a href="#rule">Calculation</a></p>
+
+  <section class="block">
+    <h2>How often did declines happen?</h2>
+    <p class="note">2006–2025 replay · Mean forecast and actual share of economies with falling output per person</p>
+    <div class="key"><span>Forecast</span><span>Actual</span><small>Largest miss · {hardest.year} · {pct(hardest.mean)} forecast, {pct(hardest.rate)} actual</small></div>
+    <div class="years">
+      {yearly.map(row => (
+        <a class="year" href={'#test-' + row.year} title={row.year + ' · Forecast ' + pct(row.mean) + ' · Actual ' + pct(row.rate)}>
+          <div class="bars">
+            <i style={{ height: pct(row.mean) }}></i>
+            <i style={{ height: pct(row.rate) }}></i>
+          </div>
+          <span>{String(row.year).slice(2)}</span>
+        </a>
+      ))}
+    </div>
+    <p class="note">Scale 0–100% · Select a year for the counts. Shared shocks can move many economies together.</p>
+    <details id="years">
+      <summary>Annual results</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Declines / scored</th><th>Forecast</th><th>Actual</th><th>Blend Brier</th><th>Pooled Brier</th></tr></thead>
+          <tbody>{yearly.map(row => <tr id={'test-' + row.year}><td>{row.year}</td><td>{row.declines} / {row.n}</td><td>{pct(row.mean)}</td><td>{pct(row.rate)}</td><td>{row.blended.toFixed(4)}</td><td>{row.pooled.toFixed(4)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div class="evaluation">
+    <section class="block">
+      <h2>Forecast error</h2>
+      <p class="note">Brier score · Mean squared probability error · Lower is better</p>
+      <div class="score">
+        {benchmarks.map(row => <div><span>{row.label}</span><b>{row.value.toFixed(4)}</b><i style={{ width: pct(row.value / scale) }}></i></div>)}
+      </div>
+      <p class="note">Scale 0–{scale} · Always forecasting 50% scores 0.25. All rules use the same {count(summary.n)} observed outcomes. {issued - summary.n} further cases lack an outcome.</p>
+      <p class="note">The blend beat the pooled rate in {wins} of {yearly.length} years and {perPlace.filter(p=>p.blended < p.pooled).length} of {perPlace.length} economies. The replay uses revised data from one release. Earlier vintages could give different results. <a href={replayDownload} download="gdp-declines-2006-2025.csv">Download scored cases ↓</a></p>
+    </section>
+    <section class="block">
+      <h2>Calibration</h2>
+      <p class="note">Similar probabilities grouped together · Small groups are noisy</p>
+      <div class="table-wrap">
+        <table class="bins">
+          <thead><tr><th>Band</th><th>Mean</th><th>Actual</th><th>Declines / scored</th></tr></thead>
+          <tbody>{bins.map(bin => <tr><td>{bin.lower}–{bin.upper}%</td><td>{pct(bin.mean)}</td><td>{pct(bin.rate)}</td><td>{bin.declines} / {count(bin.n)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <section class="block" id="rule">
+    <h2>The calculation</h2>
+    <p class="note">Equal weight for the local decline rate and the pooled rate · No inputs from a language model</p>
+    <div class="rule">
+      <div><strong>Event</strong><span>World Bank <a href={indicatorURL(protocol.indicator)}>annual real GDP growth per person</a> falls below zero. Zero growth counts as no decline.</span></div>
+      <div><strong>Local rate</strong><span>Count negative years in {cohort.first}–{cohort.last} and divide by {protocol.window}. A missing year excludes the economy.</span></div>
+      <div><strong>Pooled rate</strong><span>{count(cohort.totalDeclines)} declines ÷ {count(cohort.observations)} observations = {pct(cohort.pooled)}. All eligible economies count equally, including the economy being forecast.</span></div>
+      <div><strong>Forecast</strong><span>Average the two rates. This fixed rule ignores current policy, growth magnitude and common shocks. It makes no claim to predict a shock's timing.</span></div>
+      <div><strong>Replay</strong><span>For each target year, use 15 years ending two years earlier. This leaves out the year still in progress at issue. Compare the probability to 1 for a decline or 0 otherwise, then square the difference.</span></div>
+      <div><strong>Resolution</strong><span>Use the first <a href={growth.url}>WDI {protocol.code}</a> bulk release dated on or after 1 December 2028. Leave missing 2027 figures unresolved. <a href={download} download="gdp-declines-2027.json">Download the frozen forecast ↓</a></span></div>
+    </div>
+  </section>
+
+  <section class="block" id="economies">
+    <div class="between">
+      <h2>Chance of a decline in 2027</h2>
+      <input type="search" aria-label="Filter economies" placeholder="Find an economy" data-filter="predictions"/>
+    </div>
+    <p class="note">Select the rate for the historical series · Only the years with declines are listed</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Economy</th><th>Forecast</th><th>Local rate</th><th>Years of decline</th></tr></thead>
+        <tbody id="predictions">
+          {rows.map(({ place, prediction, declines, missing }) => (
+            <tr id={place.iso} data-search={place.name + ' ' + place.iso}>
+              <td><a href={place.url}>{place.name}</a></td>
+              {prediction ? <>
+                <td><a href="#rule"><strong>{pct(prediction.probability)}</strong></a></td>
+                <td><a href={place.url + '#' + protocol.indicator}>{prediction.declines} / {protocol.window} · {pct(prediction.local)}</a></td>
+                <td>{declines.join(', ') || 'None'}</td>
+              </> : <td colspan="3">No forecast · {missing.length} missing {missing.length === 1 ? 'year' : 'years'}</td>}
+            </tr>
+          ))}
+          <tr data-empty hidden><td colspan="4">No matching economy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Atlas>
+<script>
+  const showYear = () => {
+    const details = document.querySelector<HTMLDetailsElement>('#years')
+    if (details && /^#test-\d{4}$/.test(location.hash)) {
+      details.open = true
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    }
+  }
+  window.addEventListener('hashchange', showYear)
+  showYear()
+</script>
+<style>
+  .evaluation { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem }
+  .rule > div { display:grid; grid-template-columns: 9rem 1fr; gap: .75rem; border-top: 1px solid var(--hair); padding: .8rem 0 }
+  .rule { margin-top:1rem; line-height:1.55; font-size:.94rem }
+  .note a, .rule a, td a { text-decoration: underline; text-decoration-color:#aacfc7; text-underline-offset:.2em }
+  .years,.key,.bars {display:flex;align-items:end}
+  .years { gap:1%; width:100%; margin-bottom:.8rem }
+  .key { flex-wrap:wrap; align-items:center; gap:.3rem 1.25rem; font-size:.82rem; padding:.75rem 0 }
+  .key span::before { content:""; display:inline-block; width:.65rem; height:.65rem; background:#8bbfb3; margin-right:.4rem }
+  .key span + span::before, .bars i + i { background:var(--sea) }
+  .year { flex:1; min-width:0; text-align:center; font-variant-numeric:tabular-nums; color:#5f6972; font-size:.78rem }
+  .bars { gap:1px; height:190px; border-bottom:1px solid #b5c2d1; background:linear-gradient(to bottom,#e7ebef 1px,transparent 1px) 0 0/100% 25%; margin-bottom:.4rem }
+  .bars i { width:50%; background:#8bbfb3 }
+  .year:hover .bars { background-color:var(--mist) }
+  .score { margin:1.45rem 0 }
+  .score div { display:grid;grid-template-columns:1fr auto; gap:.3rem; margin:.9rem 0 }
+  .score i { grid-column:1/-1; background:#8bbfb3; height:.6rem }
+  .score div:first-child i { background:var(--sea) }
+  .score b { font-variant-numeric:tabular-nums }
+  tr:target { background:#fff0ce }
+  tr, section {scroll-margin-top:6rem}
+  summary {cursor:pointer; padding:.75rem 0}
+  .bins td,.bins th { white-space:nowrap }
+  #predictions td:last-child { white-space:normal; text-align:left }
+  #predictions td:first-child { min-width:7rem }
+  #predictions td:last-child, #economies th:last-child { min-width:9rem; text-align:left }
+  @media(max-width:780px) {
+    .evaluation { grid-template-columns: 1fr; gap:0 }
+    .year { font-size:.65rem }
+    .years { gap:.45% }
+    .rule > div { grid-template-columns:1fr; gap:.25rem }
+    .bars {height:155px}
+    #economies .between {flex-wrap:wrap}
+  }
+</style>

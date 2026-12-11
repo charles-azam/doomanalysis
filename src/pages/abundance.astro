@@ -1,0 +1,120 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { balances, indicatorMap, load, richWorldConsumption, world } from '../atlas/data.ts'
+import { indicatorURL } from '../atlas/format.ts'
+import { abundance, goal } from '../atlas/abundance.ts'
+const population = load<{countries:{WLD:{series:{year:number;population:number}[]}}}>('population')
+const projected = population.countries.WLD.series.find(row=>row.year === goal.year)
+if (!projected) throw new Error('Missing UN medium population projection')
+const a = abundance({ highIncome: richWorldConsumption, consumption: world.series.consumption,
+  population: world.series.population, energyTJ: balances.worldPrimaryTJ, population2100: projected.population })
+const {base, first} = a
+const fmt = (n: number) => n.toLocaleString('en-US', {maximumFractionDigits: 0})
+const money = (n: number) => '$' + fmt(n)
+const pct = (n: number) => (n * 100).toFixed(2).replace('-', '−') + '%'
+const bn = (n: number) => (n / 1e9).toFixed(2) + ' billion'
+const multiple = (n: number) => n.toFixed(2) + '×'
+const consumption = indicatorMap.consumption.url
+const energy = balances.systems.find(s => s.id === 'primary')!.url
+const wpp = 'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz'
+const series = [
+  {name:'World average', value:base.mean, url:indicatorURL('consumption')},
+  {name:'High-income average', value:base.rich, url:consumption+'?locations=XD'},
+  {name:'Target per person', value:a.target, url:'#target'},
+  {name:'Minimum world average', value:a.floor, url:'#target'},
+]
+const growth = [
+  {name:`${first.year}–${base.year} observed`, value:a.historicalGrowth},
+  {name:`${base.year}–2100 required`, value:a.annualGrowth},
+]
+const annualAtPastRate = base.mean * (1+a.historicalGrowth) ** a.remaining
+const csv = ['year,world_consumption_ppp_2021_per_capita,high_income_consumption_ppp_2021_per_capita,world_population,primary_energy_TJ,primary_energy_MJ_per_2021_international_dollar',
+  ...a.years.map(r => [r.year,r.mean,r.rich,r.n,r.energy,r.intensity].join(','))].join('\n')
+const download = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)
+---
+<Atlas title="Abundance" description="What would it take for nine people in ten to consume five times the high-income average by 2100?">
+ <div class="overline"><a href="/systems/">Conditions for abundance</a><span>Conditional calculation · 2100</span></div>
+ <h1>What would abundance take?</h1>
+ <p>Suppose nine people in ten each consume at least five times the high-income average by 2100. The world average would have to reach at least <a class="link" href="#target">{multiple(a.ratio)}</a> its {base.year} level.</p>
+ <div class="duo">
+  <section class="feature">
+   <h2>Annual consumption per person</h2>
+   <p class="note">Households and nonprofits serving them · Constant 2021 international dollars</p>
+   {series.map(item=><a href={item.url} class="row"><span>{item.name}</span><b>{money(item.value)}</b><i style={`--size:${item.value / a.target * 100}%`}></i></a>)}
+  </section>
+  <section class="feature">
+   <h2>Growth in the world average</h2>
+   <p class="note">Compound annual change per person · Higher means faster growth</p>
+   {growth.map(item=><a href="#target" class="row"><span>{item.name}</span><b>{pct(item.value)}</b><i style={`--size:${item.value / Math.max(...growth.map(g=>g.value))*100}%`}></i></a>)}
+   <p>If the historical pace continued for {a.remaining} years, average consumption would reach <a class="link" href="#target">{money(annualAtPastRate)}</a> in 2100.</p>
+  </section>
+ </div>
+ <section class="block" id="target">
+  <h2>Why this is a minimum</h2>
+  <p class="note">The original target used {goal.reference}. The latest common observation is {base.year}, so the calculation uses that earlier benchmark.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Quantity</th><th>Calculation · rounded inputs shown</th><th>Result</th></tr></thead>
+    <tbody>
+     <tr><td>Individual threshold</td><td>{goal.multiple} × <a href={consumption+'?locations=XD'}>{money(base.rich)}</a></td><td>{money(a.target)}</td></tr>
+     <tr><td>Minimum world mean</td><td>{100*goal.fraction}% × {money(a.target)} + 10% × $0</td><td>{money(a.floor)}</td></tr>
+     <tr><td>Growth factor</td><td>{money(a.floor)} ÷ <a href={indicatorURL('consumption')}>{money(base.mean)}</a></td><td>{multiple(a.ratio)}</td></tr>
+     <tr><td>Annual growth required</td><td>{a.ratio.toFixed(3)}<sup>1/{a.remaining}</sup> − 1</td><td>{pct(a.annualGrowth)}</td></tr>
+     <tr><td>Annual growth observed</td><td>(<a href={consumption+'?locations=1W'}>{money(base.mean)} ÷ {money(first.mean)}</a>)<sup>1/{a.elapsed}</sup> − 1</td><td>{pct(a.historicalGrowth)}</td></tr>
+     <tr><td>Historical pace continued</td><td>{money(base.mean)} × (1 + {pct(a.historicalGrowth)})<sup>{a.remaining}</sup></td><td>{money(annualAtPastRate)}</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p>The lower bound assigns zero consumption to the remaining tenth. Any positive amount raises it. Even at this average, consumption could be concentrated among far fewer people.</p>
+ </section>
+ <section class="block" id="power">
+  <h2>How much primary energy?</h2>
+  <p class="note">Annual world use at the minimum average · Exajoules (EJ) · Three assumptions about energy per dollar of consumption</p>
+  <div class="duo">
+   <div>
+    {a.scenarios.map(s=><a href="#energy-math" class="row">
+     <span>{s.label}<small>{pct(s.change)} a year in energy intensity</small></span>
+     <b>{fmt(s.energyEJ)} EJ<small>{multiple(s.energyRatio)} {base.year} use</small></b><i style={`--size:${100*s.energyRatio/Math.max(...a.scenarios.map(item=>item.energyRatio))}%`}></i>
+    </a>)}
+   </div>
+   <div class="feature">
+    <h3>What has to change?</h3>
+    <p>At the <a href={wpp} class="link">UN medium projection of {bn(a.population2100)} people</a>, total consumption would have to rise at least {multiple(a.totalRatio)}.</p>
+    <p>To keep primary energy use level, each dollar of consumption would have to take {pct(-a.breakEven)} less energy each year. From {first.year} to {base.year} the ratio fell {pct(-a.historicalIntensity)} a year.</p>
+   </div>
+  </div>
+  <details id="energy-math" open>
+   <summary>Energy arithmetic</summary>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>World observation</th><th>{first.year}</th><th>{base.year}</th></tr></thead>
+     <tbody>
+      <tr><td><a href={indicatorURL('population')}>Population</a></td>{[first,base].map(p=><td>{fmt(p.n)}</td>)}</tr>
+      <tr><td><a href={energy}>Primary energy</a></td>{[first,base].map(p=><td>{(p.energy/1e6).toFixed(2)} EJ</td>)}</tr>
+      <tr><td><a href={indicatorURL('consumption')}>Consumption per person</a></td>{[first,base].map(p=><td>{money(p.mean)}</td>)}</tr>
+      <tr><td>Energy ÷ (population × consumption per person)</td>{[first,base].map(p=><td>{p.intensity.toFixed(2)} MJ/$</td>)}</tr>
+     </tbody>
+    </table>
+   </div>
+   <p class="note">Total consumption factor = {multiple(a.ratio)} × ({bn(a.population2100)} ÷ {bn(base.n)}). Historical intensity change = ({base.intensity.toFixed(2)} ÷ {first.intensity.toFixed(2)})<sup>1/{a.elapsed}</sup> − 1. Energy in 2100 = {(base.energy/1e6).toFixed(2)} EJ × {a.totalRatio.toFixed(2)} × (1 + annual intensity change)<sup>{a.remaining}</sup>.</p>
+  </details>
+  <p>The numerator includes energy used across the entire economy. The denominator counts household consumption and services from nonprofits. The ratio can fall through efficiency, changes in what people buy or changes in how primary energy is counted. None of these paths establishes what is physically feasible.</p>
+ </section>
+ <section class="block">
+  <h2>Inputs and scope</h2>
+  <p class="note">Real consumption is a proxy for material living standards. Health, safety, rights and free time require separate measures.</p>
+  <a class="simple" href={consumption+'?locations=XD-1W'}>World Bank · Household consumption per person, PPP <small>NE.CON.PCAP.PP.KD ↗</small></a>
+  <a class="simple" href={indicatorMap.population.url}>World Bank · Population <small>SP.POP.TOTL ↗</small></a>
+  <a class="simple" href={energy}>US Energy Information Administration · Annual primary energy consumption <small>TJ ÷ 1,000,000 = EJ ↗</small></a>
+  <a class="simple" href={wpp}>UN DESA · World Population Prospects 2024, medium variant, 1 July 2100 <small>CSV.gz ↗</small></a>
+  <a class="simple" href={download} download="abundance-inputs.csv">Download historical inputs <small>{first.year}–{base.year} · CSV ↓</small></a>
+ </section>
+</Atlas>
+<style>
+ .row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 12px;margin:17px 0}
+ .row i{grid-column:1/-1;background:linear-gradient(to right,var(--sea) var(--size),var(--mist) var(--size));height:9px;border-radius:2px}
+ .row b{text-align:right}
+ .duo{row-gap:16px}
+ #energy-math{margin:24px 0}
+ #energy-math summary{padding:10px 0}
+</style>

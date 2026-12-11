@@ -1,0 +1,41 @@
+---
+import { focus } from '../../atlas/focus.ts'
+
+type Props = { iso: string }
+const cards = focus({ iso: Astro.props.iso })
+---
+{cards.length > 0 &&
+  <section class="block" id="focus">
+    <h2>In focus</h2>
+    <p class="note">Selected measures · Current US$ for trade · Negative net imports mean net exports</p>
+    <div class="duo topics">
+      {cards.map(({ name, lead, facts }) => {
+        const formulas = [lead, ...facts].filter(f => f.math)
+        return <article class="feature">
+          <h3>{name}</h3>
+          <a class="focus-row lead" href={lead.href}>
+            <span>{lead.name}<small>{lead.when}</small></span><b>{lead.value}</b>
+          </a>
+          {facts.map(f => <a class="focus-row" href={f.href}>
+            <span>{f.name} <span class="year">{f.when}</span></span><b>{f.value}</b>
+          </a>)}
+          {formulas.length > 0 && <details>
+            <summary class="action">Calculation</summary>
+            {formulas.map(f => <a class="note" href={f.href}>{f.name} · {f.math}</a>)}
+          </details>}
+        </article>
+      })}
+    </div>
+  </section>
+}
+<style>
+  .topics { gap:16px }
+  .focus-row { display:grid; grid-template-columns:minmax(0,1fr) fit-content(45%); gap:14px; align-items:center; font-size:14px; padding:8px 0; border-top:1px solid var(--hair) }
+  .focus-row b { text-align:right; font-weight:550; overflow-wrap:anywhere }
+  .year { color:var(--quiet); font-size:12px; margin-left:4px; white-space:nowrap }
+  .lead { border:0; padding:4px 0 14px }
+  .lead b { font:clamp(24px, 2.4vw, 32px)/1.05 var(--book); letter-spacing:-.03em; color:var(--sea) }
+  summary.action { margin-top:6px; font-size:13px; display:list-item }
+  details a.note { display:block; margin-top:6px; overflow-wrap:anywhere }
+  @media(max-width:520px) { .focus-row { font-size:13px; gap:9px } }
+</style>

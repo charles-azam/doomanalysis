@@ -1,0 +1,67 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import { trade, byISO, tradeName, directions } from '../../atlas/data.ts'
+import { short } from '../../atlas/format.ts'
+export function getStaticPaths() {
+  return Object.keys({ ...trade.products, ...trade.essentials?.products }).map((id) => ({ params: { id } }))
+}
+
+const id = Astro.params.id!
+const set = id.length === 2 ? trade : trade.essentials!
+const columns = directions.map((dir) =>
+  Object.entries(set.countries)
+    .flatMap(([iso, c]) => {
+      const p = c[dir].products.find((p) => p[0] === id)
+      return p ? [{ iso, n: p[1], partner: p[2], amount: p[3] }] : []
+    })
+    .sort((a, b) => b.n - a.n),
+)
+const total = columns[0].reduce((s, c) => s + c.n, 0)
+---
+
+<Atlas title={set.products[id]}>
+  <div class="overline"><a href="/goods/">Global trade / HS {id}</a><a href={trade.url}>{trade.source} ↗</a></div>
+  <h1>{set.products[id]}</h1>
+  <p class="note">
+    US$ {total.toLocaleString('en-US')} · {trade.year} provisional · Current export prices · Top partner share of each place’s flow
+  </p>
+  <div class="between intro">
+    <a class="link" href="/method/#trade">Definitions & coverage</a><input
+      type="search"
+      aria-label="Filter countries"
+      data-filter="flows"
+      placeholder="Filter places"
+    />
+  </div>
+  <div class="duo" id="flows">
+    {
+      columns.map((rows, i) => (
+        <section>
+            <h2>{i ? 'Exporters' : 'Importers'}</h2>
+            <div class="table-wrap">
+              <table>
+                  <thead>
+                    <tr>
+                        <th>Place</th>
+                        <th>US$</th>
+                        <th>Top {i ? 'buyer' : 'supplier'}</th>
+                        <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr id={directions[i] + '-' + r.iso} data-search={tradeName(r.iso) + ' ' + r.iso}>
+                        <td>{byISO[r.iso] ? <a href={byISO[r.iso].url + '?' + directions[i] + '=' + id + '#exchange'}>{tradeName(r.iso)}</a> : tradeName(r.iso)}</td>
+                        <td>{short(r.n)}</td>
+                        <td>{tradeName(r.partner)}</td>
+                        <td>{short((r.amount / r.n) * 100)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+              </table>
+            </div>
+        </section>
+      ))
+    }<p data-empty hidden>No matching places</p>
+  </div>
+</Atlas>

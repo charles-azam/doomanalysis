@@ -1,0 +1,94 @@
+---
+import { History } from '../../components/atlas/History.tsx'
+import Atlas from '../../layouts/Atlas.astro'
+import { MapView } from '../../components/atlas/Map.tsx'
+import Row from '../../components/atlas/Row.astro'
+import Spark from '../../components/atlas/Spark.astro'
+import { indicators, places, world, countries, commonYear, comparisons } from '../../atlas/data.ts'
+import { groupURL, groups, reported, isWaterShare } from '../../atlas/format.ts'
+export function getStaticPaths() {
+  return indicators.map((i) => ({ params: { id: i.id.replaceAll('_', '-') }, props: { i } }))
+}
+
+const { i } = Astro.props
+const year = commonYear({ id: i.id })
+const rows = comparisons({ id: i.id, year }).filter((r) => !isWaterShare(i.id) || (r.value >= 0 && r.value <= 100))
+const series = world.series[i.id]
+const all = places
+  .flatMap((p) => {
+    const points = countries[p.iso].series[i.id]
+    if (!points) return []
+    return [{ ...p, points, latest: points[points.length - 1], v: points.find((pair) => pair[0] === year)?.[1] }]
+  })
+  .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity))
+const traces = places.flatMap((p) =>
+  countries[p.iso].series[i.id] ? [{ name: p.name, iso: p.iso, points: countries[p.iso].series[i.id] }] : [],
+)
+if (series) traces.push({ name: 'World', iso: 'WLD', points: series })
+const valid = (points: [number, number][]) => points.filter(([, v]) => !isWaterShare(i.id) || (v >= 0 && v <= 100))
+const layer = { year, rows, name: i.name, unit: i.unit, id: i.id }
+---
+
+<Atlas title={i.name}>
+  <div class="overline"><a href={groupURL(i.group)}>{groups[i.group]} / Indicator</a><span>{i.code}</span></div>
+  <h1>{i.name}</h1>
+  <div class="hero">
+    {rows.length > 0 && <MapView client:load layers={[layer]} />}
+    <section class="pulse">
+      <h2>{i.unit}</h2><p>{i.definition}</p>
+      {
+        isWaterShare(i.id) && (
+          <p class="warning">
+            The source includes inconsistent sector shares. Values outside 0–100% are flagged and omitted from charts. Open the place for
+            the original figure.
+          </p>
+        )
+      }
+      {i.id === 'undernourishment' && <p>Charts and map colours place all values at or below 2.5% at that reporting floor.</p>}
+      <p class="note"><a class="link" href={i.url}>{i.source} ↗</a></p>
+      <details>
+        <summary>Original series & limitations</summary><p>{i.originalName}</p><p>{i.provider}</p><p>{i.limitations}</p><a
+          class="link"
+          href="/method/">Release and licence</a>
+      </details>
+      {
+        series && (
+          <div class="block">
+              <h3>World</h3>
+              <Row indicator={i} points={series} />
+          </div>
+        )
+      }
+    </section>
+  </div>
+  <History client:load id={i.id} unit={i.unit} traces={traces} />
+  <section class="block" id="comparison">
+    <div class="between">
+      <h2>Countries & territories</h2><input placeholder="Filter places" type="search" aria-label="Filter places" data-filter="list" />
+    </div>
+    <p class="note">{rows.length} places in {year} · Most recent year with at least 80% of peak coverage · Each trend has its own scale{i.id === 'undernourishment' && ' · Reporting floor at 2.5%'}</p>
+    <div class="table-wrap" id="list">
+      <table>
+        <thead><tr><th>Place</th><th>{year}</th><th>Latest</th><th>Year</th><th>History</th></tr></thead><tbody>
+          {
+            all.map((p) => (
+              <tr id={p.iso} data-search={p.iso + ' ' + p.name}>
+                  <td>
+                    <a href={p.url + '#' + i.id}>{p.name}</a>
+                  </td>
+                  <td>{p.v === undefined ? '—' : reported({ id: i.id, value: p.v })}</td>
+                  <td>{reported({ id: i.id, value: p.latest[1] })}</td>
+                  <td>{p.latest[0]}</td>
+                <td>
+                  <a href={p.url + '#' + i.id} aria-label={'History for ' + p.name}>
+                    {valid(p.points).length > 0 && <Spark points={valid(p.points)} width={110} height={28} />}
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table><p data-empty hidden>No matching places</p>
+    </div>
+  </section>
+</Atlas>

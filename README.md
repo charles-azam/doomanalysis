@@ -1,19 +1,50 @@
-# Doom Analysis: P(doom), based on Wikipedia and Jev
+# Doom Analysis · World atlas
 
-An Astro site, deployed to `doomanalysis.com` as a Cloudflare Worker (named `doom`) that serves the static build.
-`www.doomanalysis.com` and the original `doom.charlesazam.com` redirect there, and so do the addresses of v0.3
-(`worker/index.ts`). Before working on it, read `AGENTS.md`: the owner's decisions, the page rules and what is open.
+Explore [countries](https://doomanalysis.com/world/), [systems](https://doomanalysis.com/systems/) and [trade](https://doomanalysis.com/goods/). Each country uses the same indicator definitions, balance identities and trade accounting. An observation can be a statistical estimate. The site keeps reported history, arithmetic, published projections, conditional scenarios and scored probabilities separate.
 
-**Deploys go through Git.** Cloudflare Workers Builds deploys `main` to production. Contributors with write access merge
-into `main` themselves once the checks pass; never run `wrangler deploy` by hand, the next Git build would overwrite it.
+Start with [the method](research/v1/methodology.md), [source registers and audits](research/README.md) and [repository instructions](AGENTS.md). The atlas uses no decision model. The earlier Wikipedia and Jev experiment remains available at /futures/, /future-world/ and /experiment/.
 
-```bash
-npm install
-npm run dev        # http://localhost:4321, the real answers only
-npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, to work on the pages
+## Run and verify
+
+Use Node 24. A normal build reads committed snapshots, needs no API keys and makes no statistical data requests.
+
+```sh
+npm ci
+npm run dev                         # http://localhost:4321
+npm test
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run check:atlas                 # internal links, fragments, search and trade details
+npx wrangler deploy --dry-run
+npm run preview                     # compiled site
 ```
 
-## Layers
+Preview visual changes locally. A push to main triggers Cloudflare Workers Builds for the Worker named doom. Never deploy manually. The Worker serves the static build and redirects old addresses.
+
+## Reproduce the inputs
+
+With Python 3.13 and uv, run these from the root after npm ci. Allow space for the raw archives. The first run downloads missing inputs. Later runs use the same local files.
+
+```sh
+ATLAS_CACHE="$HOME/.cache/doom-atlas" npm run atlas:refresh
+(cd pipeline && uv run python -m pytest -q)
+```
+
+The five importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
+
+## Extend the atlas
+
+- A new cross-country series starts in `pipeline/doom_pipeline/atlas_catalog.py`. Supply a code, group, label and unit. The WDI reader checks metadata and coverage. The atlas then builds the country rows, search, shared history and comparison page.
+- A balance or bilateral flow needs a source register, explicit units and boundaries, input verification and accounting tests. Use `balances.py` and `trade.py` as examples. Keep overlapping categories separate.
+- Curate country questions in `src/atlas/focus.ts`. Compute each fact from a linked observation, trade row or physical balance. Absent evidence stays absent. A theme is an editorial choice.
+- [Projection](research/v1/population.md), [debt scenario](research/v1/debt.md), [abundance calculation](research/v1/abundance.md) and [forecast](research/v1/forecasting.md) illustrate distinct types of claims. Only the last assigns a probability.
+
+## Archived simulation
+
+The following commands and architecture describe the original experiment. They are unnecessary for atlas updates. `npm run dev:mock` is for local simulation previews only.
+
+### Layers
 
 1. **Facts** (`src/data/chains/<id>.json`): nine chains of boxes. Every figure is a sentence or a table row quoted
    word for word from English Wikipedia at a pinned revision. Shares and ratios are formulas on those figures,
@@ -45,7 +76,7 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
    happen), `/world/` (the countries), `/domains/`, one page per chain, `/holders/` (every holder of every box, by
    category, with a globe), `/method/`.
 
-## Commands (from the repository root)
+### Commands (from the repository root)
 
 ```bash
 npm test                                   # end-to-end on mock data, then checks on the real chains and answers
@@ -69,7 +100,7 @@ npm run judge -- --set deep --workers 8    # ask Jev about every thing of the ca
 npm run futures                            # scale the deep model, deal 500 futures, ask Jev how far each event reaches
 ```
 
-## Updating
+### Updating
 
 1. `npm run facts`. For each quote Wikipedia changed, read the article again and correct the quote in its chain file;
    `npm run chain` must accept the file.
@@ -83,7 +114,7 @@ To research a chain again, run `judge/workflows/chains-research.js` with Claude 
 (`args: { root: "<absolute path of this checkout>" }`); the prompts are `research/v0.4/chain-research.md` and
 `research/v0.4/chain-check.md`.
 
-## What is left of v0.3
+### What is left of v0.3
 
 The Git tag `v0.3` holds the site as it was until the rebuild: 76 cards, forecasts judged by Claude agents, pages per
 country and region. `pipeline/` (Python) and `src/data/generated/` are its country data, kept for the day countries

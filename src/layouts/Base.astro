@@ -10,11 +10,11 @@ type Props = {
 
 const { title, description, active } = Astro.props
 const nav = [
-  { href: '/', label: 'Futures', key: 'home' },
+  { href: '/futures/', label: 'Futures', key: 'home' },
   { href: '/events/', label: 'Events', key: 'events' },
-  { href: '/world/', label: 'World', key: 'world' },
+  { href: '/future-world/', label: 'World', key: 'world' },
   { href: '/domains/', label: 'Domains', key: 'domains' },
-  { href: '/method/', label: 'Method', key: 'method' },
+  { href: '/experiment/', label: 'Method', key: 'method' },
 ]
 const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
 ---
@@ -58,12 +58,13 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
         }
       </nav>
     </header>
+    <aside class="mx-auto max-w-[1320px] px-5 py-3 text-sm bg-amber-50">Archived experiment · Jev’s judgments and simulated events · <a class="underline" href="/">Explore the current atlas</a></aside>
     <main class="mx-auto max-w-[1320px] px-5 pb-16 pt-6">
       <slot />
     </main>
     <footer class="border-t py-8 text-sm" style="border-color: var(--line)">
       <div class="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-2 px-5 muted">
-        <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/method/">Method</a></span>
+        <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/experiment/">Method</a></span>
         <span>Doom Analysis, by <a class="underline" href="https://charlesazam.com">Charles Azam</a></span>
       </div>
     </footer>

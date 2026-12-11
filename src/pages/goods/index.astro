@@ -1,0 +1,66 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import { trade, tradeURL, tradeName } from '../../atlas/data.ts'
+import { short } from '../../atlas/format.ts'
+const sets = [trade, ...(trade.essentials ? [trade.essentials] : [])].map((set) =>
+  Object.entries(set.products)
+    .map(([id, name]) => {
+      const xs = Object.entries(set.countries)
+        .flatMap(([iso, c]) => {
+          const v = c.exports.products.find((p) => p[0] === id)
+          return v ? [{ iso, n: v[1] }] : []
+        })
+        .sort((a, b) => b.n - a.n)
+      return { id, name, total: xs.reduce((s, x) => s + x.n, 0), top: xs[0] }
+    })
+    .filter((p) => p.total > 0)
+    .sort((a, b) => b.total - a.total),
+)
+---
+
+<Atlas title="Global trade">
+  <div class="overline"><a href="/">World atlas</a><a href={trade.url}>{trade.source} ↗</a></div>
+  <div class="between headline">
+    <h1>Global trade</h1><input type="search" data-filter="goods" aria-label="Filter products" placeholder="Product or HS code" />
+  </div>
+  <p class="note">
+    ${short(trade.total)} of merchandise · {trade.year} provisional · Current US$ at export prices · <a class="link" href="/method/#trade"
+      >Method</a>
+  </p>
+  <div id="goods">
+    {
+      sets.map((rows, index) => (
+        <section class="block">
+          <h2>{index ? 'Selected products' : 'All chapters'}</h2>
+          {index === 1 && <p class="note">Subsets of the chapters above · Do not add to chapter totals</p>}
+          <div class="table-wrap">
+            <table>
+                <thead>
+                  <tr>
+                      <th>HS · Product</th>
+                      <th>Traded</th>
+                      <th>Top exporter</th>
+                      <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((p) => (
+                    <tr data-search={p.name + ' ' + p.id}>
+                      <td>
+                        <a href={tradeURL(p.id)}>
+                          {p.id} · {p.name}
+                        </a>
+                      </td>
+                      <td>${short(p.total)}</td>
+                      <td>{tradeName(p.top.iso)}</td>
+                      <td>{short((100 * p.top.n) / p.total)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }<p data-empty hidden>No matching products</p>
+  </div>
+</Atlas>

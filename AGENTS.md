@@ -1,3 +1,11 @@
+# Doom Analysis v1 — the world atlas
+
+Charles approved the new direction on 11 December 2026. This section supersedes conflicting instructions below. The earlier notes document the archived experiment only. Keep its URLs and generated files separate. The atlas starts with measured conditions, cross-border flows and physical constraints. Do not use Jev, generated claims or invented chances in the atlas. P(doom) is suspended. Use trustworthy primary statistical data and attributed quotations. Open research/v1/methodology.md before extending it. Preserve reproducibility, source links, years and units, gaps, testable formulas and comparable history. No arbitrary aggregate scores. Research agents may search, code and audit. Their prose and judgments are not data.
+
+The previous shipping checks, local preview requirement, Git-based deployment, generated-file protections and strict typing still apply. Keep forecast evaluation separate from historical observations. Use the README for rebuild steps.
+
+## Historical decisions through 6 December 2026
+
 # Doom Analysis: context for agents
 
 doomanalysis.com estimates the chance of doom, collapse, decline, stagnation, a better life and abundance by 2100,

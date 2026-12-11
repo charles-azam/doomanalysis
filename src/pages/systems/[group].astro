@@ -1,0 +1,68 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import Row from '../../components/atlas/Row.astro'
+import { families, world, balances, coverage } from '../../atlas/data.ts'
+import { indicatorURL } from '../../atlas/format.ts'
+export function getStaticPaths() {
+  return families.map((f) => ({ params: { group: f.id }, props: { f } }))
+}
+
+const { f } = Astro.props
+const sheets = balances.systems.filter((s) => s.group === f.id)
+---
+
+<Atlas title={f.name}>
+  <div class="overline"><a href="/systems/">All systems</a><span>{f.items.length} indicators</span></div>
+  <h1>{f.name}</h1>
+  {
+    f.id === 'people' && (
+      <a class="action" href="/population/">
+        UN population projections to 2100 →
+      </a>
+    )
+  }
+  {
+    f.id === 'finance' && (
+      <a class="action" href="/debt/">
+        EU debt dynamics to 2035 →
+      </a>
+    )
+  }
+  {
+    ['living', 'energy'].includes(f.id) && (
+      <a class="action" href="/abundance/">
+        What would abundance take? →
+      </a>
+    )
+  }
+  {
+    sheets.length > 0 && (
+      <section class="block" id="balances">
+          <h2>Physical balances</h2>
+          <div class="directory">
+            {sheets.map((s) => (
+              <a href={'/balance/' + s.id + '/'}>
+                {s.name}
+                <small>{s.unit} →</small>
+              </a>
+            ))}
+          </div>
+      </section>
+    )
+  }
+  <section class="block">
+    <h2>World series</h2><p class="note">Latest value · Open a row for definitions, sources and comparisons</p>
+    {
+      f.items.map((i) =>
+        world.series[i.id] ? (
+          <Row indicator={i} points={world.series[i.id]} />
+        ) : (
+          <a class="simple" href={indicatorURL(i.id)}>
+            {i.name}
+            <small>{coverage({ id: i.id }).n} places · No global series →</small>
+          </a>
+        ),
+      )
+    }
+  </section>
+</Atlas>

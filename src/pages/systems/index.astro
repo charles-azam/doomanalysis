@@ -1,0 +1,47 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import { families, coverage, balances } from '../../atlas/data.ts'
+import { groupURL, indicatorURL } from '../../atlas/format.ts'
+---
+
+<Atlas title="Systems">
+  <div class="overline"><a href="/">World atlas</a><span>Statistical series & physical balances</span></div>
+  <div class="between headline">
+    <h1>Systems</h1><input type="search" aria-label="Filter indicators" data-filter="list" placeholder="Find an indicator" />
+  </div>
+  <div class="jump">{families.map((f) => <a href={groupURL(f.id)}>{f.name}</a>)}</div>
+  <div id="list">
+    {
+      families.map((f) => (
+        <section class="block">
+          <h2>
+            <a href={groupURL(f.id)}>{f.name} ↗</a>
+          </h2>
+          {balances.systems.some((s) => s.group === f.id) && (
+            <a class="action" href={groupURL(f.id) + '#balances'}>
+              Physical balances →
+            </a>
+          )}
+          <div class="directory">
+            {f.items.map((i) => {
+              const c = coverage({ id: i.id })
+              return (
+                <a data-search={f.name + ' ' + i.name + ' ' + i.id} href={indicatorURL(i.id)}>
+                  {i.name}
+                  <small>
+                    {c.n} places · {c.first} – {c.last}
+                  </small>
+                </a>
+              )
+            })}
+          </div>
+        </section>
+      ))
+    }<p data-empty hidden>No matching indicators</p>
+  </div>
+</Atlas>
+<style>
+  section:has(.directory):not(:has([data-search]:not([hidden]))) {
+    display: none;
+  }
+</style>

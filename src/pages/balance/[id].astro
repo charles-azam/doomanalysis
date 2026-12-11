@@ -1,0 +1,36 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import Balance from '../../components/atlas/Balance.astro'
+import { balances, places } from '../../atlas/data.ts'
+import { groups, groupURL } from '../../atlas/format.ts'
+export function getStaticPaths() {
+  return balances.systems.map((s) => ({ params: { id: s.id }, props: { s } }))
+}
+
+const { s } = Astro.props
+const rows = [{ iso: 'WLD', name: 'World' }, ...places].flatMap((p) => {
+  const row = balances.countries[p.iso]?.[s.id]
+  return row ? [{ ...p, row }] : []
+})
+---
+
+<Atlas title={s.name}>
+  <div class="overline"><a href={groupURL(s.group)}>{groups[s.group]} / Physical balances</a><span>{s.unit}</span></div>
+  <h1>{s.name}</h1>
+  <p>{s.definition}</p><p class="note">
+    <a class="link" href={s.url}>{s.source} ↗</a> · Latest available balances · <a class="link" href="/method/#physical">Source notes</a>
+  </p>
+  <section id="list" class="block">
+    <div class="between">
+      <h2>By place</h2><input type="search" placeholder="Filter places" aria-label="Filter places" data-filter="list" />
+    </div>
+    {
+      rows.map((p) => (
+        <div data-search={p.name + ' ' + p.iso}>
+          <Balance s={s} row={p.row} iso={p.iso} country={p.name} />
+        </div>
+      ))
+    }
+    <p data-empty hidden>No matching places</p>
+  </section>
+</Atlas>

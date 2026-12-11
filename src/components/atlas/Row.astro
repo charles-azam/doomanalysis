@@ -1,0 +1,51 @@
+---
+import { world } from '../../atlas/data.ts'
+import { indicatorURL, numberText, reported, isWaterShare, type Indicator, type Point } from '../../atlas/format.ts'
+import Spark from './Spark.astro'
+type Props = { indicator: Indicator; points: Point[]; iso?: string }
+const { indicator: i, points, iso = 'WLD' } = Astro.props
+const [year, value] = points[points.length - 1]
+const invalid = isWaterShare(i.id) ? points.filter(([, v]) => v > 100 || v < 0) : []
+const valid = points.filter((p) => !invalid.includes(p))
+const ref = world.series[i.id]?.find((p) => p[0] === year)
+---
+
+<details class="metric" id={i.id}>
+  <summary
+    ><span class="measure">{i.name}<small>{i.unit}{i.id === 'undernourishment' && ' · Chart floor 2.5%'}</small></span>
+    <span class="curve">{valid.length > 0 && <Spark points={valid} />}<small>{points[0][0]} – {year}</small></span>
+    <span class="num"><b>{reported({ id: i.id, value })}</b><small>{year}</small></span>
+    <span class="num ref"
+      >{iso === 'WLD' ? points.length : ref ? reported({ id: i.id, value: ref[1], compact: true }) : '—'}<small
+        >{iso === 'WLD' ? 'years' : 'World'}</small
+      ></span
+    ><span class="plus" aria-hidden="true">+</span></summary
+  >
+  <div class="reveal">
+    <div>
+      {
+        invalid.length > 0 && (
+          <p class="warning">
+            Outside 0–100%. Omitted from the chart. Source values · {invalid.map(([y, v]) => y + ' · ' + numberText(v) + '%').join(', ')}
+          </p>
+        )
+      }
+      {i.id === 'undernourishment' && <p>2.5% is a reporting floor.</p>}
+      <p>{i.definition}</p><p><a class="link" href={i.url}>{i.source} ↗</a></p>
+      <a class="action" href={indicatorURL(i.id) + (iso === 'WLD' ? '' : '?place=' + iso + '#history')}>Compare countries →</a>
+    </div>
+    <div class="observations" tabindex="0">
+      <table>
+        <thead><tr><th>Year</th><th>{i.unit}</th></tr></thead><tbody>
+          {
+            [...points].reverse().map(([y, v]) => (
+              <tr>
+                  <td>{y}</td>
+                  <td>{reported({ id: i.id, value: v })}</td>
+              </tr>
+            ))
+          }</tbody>
+      </table>
+    </div>
+  </div>
+</details>

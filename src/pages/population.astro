@@ -1,0 +1,129 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO } from '../atlas/data.ts'
+import { ageGroups, ageShares, milestones, population } from '../atlas/population.ts'
+import { short } from '../atlas/format.ts'
+
+const world = population.countries.WLD
+const entries = Object.entries(population.countries).map(([iso,area]) => {
+  const name = byISO[iso]?.name ?? area.name
+  return { iso, area, name, url: byISO[iso]?.url, selected: milestones({area}) }
+}).sort((a,b) => a.iso === b.iso ? 0 : a.iso === 'WLD' ? -1 : b.iso === 'WLD' ? 1 : a.name.localeCompare(b.name, 'en'))
+const max = Math.max(...world.series.map(row => row.population))
+const exact = (n: number) => n.toLocaleString('en-US')
+const ageDecades = world.series.filter(row => row.year !== 2024 && row.year !== 2040)
+const projected = (year: number) => year > population.lastEstimate
+---
+<Atlas title="Population through 2100">
+  <div class="overline"><a href="/systems/people/">Population / UN projections</a><a href="#sources">World Population Prospects 2024 ↗</a></div>
+  <h1>How many people, at what ages?</h1>
+  <p class="note">1 July population · UN estimates through {population.lastEstimate} · Medium projection from 2024 · <a class="link" href="#places">Find a country ↓</a></p>
+  <div class="duo">
+    <section class="block">
+      <h2>World population</h2>
+      <p class="note">People · Bars start at zero · Selected years</p>
+      {ageDecades.map(row => (
+        <a href="#WLD" class:list={['striprow',{future:projected(row.year)}]}>
+          <span>{row.year}</span>
+          <div class="volume"><i style={{width:100*row.population/max+'%'}}></i></div>
+          <b>{short(row.population)}</b>
+        </a>
+      ))}
+    </section>
+    <section class="block">
+      <h2>World age structure</h2>
+      <p class="note">Share of people by age · <a class="link" href="#WLD">See underlying counts ↓</a></p>
+      {ageDecades.map(row => (
+        <a href="#WLD" class:list={['striprow','split',{future:projected(row.year)}]}>
+          <span>{row.year}</span>
+          <div class="stack">
+            {ageShares({row}).map(group => (
+              <span style={{width:group.percent+'%',background:group.color,color:group.ink}} title={group.label+' · '+exact(group.value)}>
+                {Math.round(group.percent)}%
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+      <div class="key">{ageGroups.map(group => <span><i style={{background:group.color}}></i>{group.label}</span>)}</div>
+    </section>
+  </div>
+  <div class="phase-key"><span>Estimate through 2023</span><span>Medium projection from 2024</span></div>
+
+  <section class="block" id="places">
+    <div class="between"><h2>Countries and areas</h2><input type="search" data-filter="areas" aria-label="Filter places" placeholder="Country or area"/></div>
+    <p class="note">One published UN projection per place · No probability is assigned to this path · Select a place for its age groups, births, deaths and migration</p>
+    <div class="grid label"><span>{entries.length-1} areas + world</span><span>2023<small>Estimate</small></span><span>2050<small>Projected</small></span><span>2100<small>Projected</small></span><span></span></div>
+    <div id="areas">
+    {entries.map(({iso,area,name,url,selected}) => (
+      <details id={iso} data-search={iso+' '+name+' '+area.name}>
+        <summary class="grid">
+          <span>{name}</span>{selected.map(row => <span>{short(row.population)}</span>)}<span class="plus">+</span>
+        </summary>
+        <div class="detail">
+          <div class="between">
+            <h3>{area.name}</h3>
+            {url && <a class="action" href={url}>Country profile →</a>}
+            {iso==='WLD' && <a class="action" href="/">World overview →</a>}
+          </div>
+          <p class="note">UN geographic coverage can differ from the World Bank series. People on 1 July · Age in years · Fertility in births per woman · Births, deaths and net migration over the year</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Year</th><th>Population</th><th>0–14</th><th>15–64</th><th>65+</th><th>Median age</th><th>Fertility</th><th>Births</th><th>Deaths</th><th>Net migration</th></tr></thead>
+              <tbody>
+                {area.series.map(row => <tr class:list={{future:projected(row.year)}}>
+                  <td>{row.year}<small>{projected(row.year)?'Projected':'Estimate'}</small></td>
+                  <td>{exact(row.population)}</td>
+                  {ageShares({row}).map(group => <td>{exact(group.value)}<small>{group.percent.toFixed(1)}%</small></td>)}
+                  <td>{row.medianAge.toFixed(1)}</td><td>{row.fertility.toFixed(2)}</td><td>{exact(row.births)}</td><td>{exact(row.deaths)}</td><td>{exact(row.migration)}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+          <a class="link note" href="#sources">UN tables, units and rounding ↓</a>
+        </div>
+      </details>
+    ))}
+    <p data-search="CHI Channel Islands" class="note" id="CHI">Channel Islands · The UN reports <a class="link" href="#GGY">Guernsey</a> and <a class="link" href="#JEY">Jersey</a> separately.</p>
+    <p data-empty hidden>No matching areas</p>
+    </div>
+  </section>
+  <section class="block prose" id="sources">
+    <h2>Sources and definitions</h2>
+    <p><a href={population.url}>{population.source}</a> Retrieved {population.retrieved} · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a></p>
+    <dl>
+      <dt>Population</dt><dd><a href={population.files[0].url}>UN demographic indicators, compressed CSV</a>. Selected years and the publisher’s world total. Historical estimates and medium projections come from the same 2024 edition, even for years with more recent observations elsewhere in the atlas.</dd>
+      <dt>Age structure</dt><dd><a href={population.files[1].url}>UN population by age, compressed CSV</a>. Sum five-year bands, including the open-ended 100+ group. Divide each age count by the corresponding 1 July population.</dd>
+      <dt>Precision</dt><dd>Counts in thousands multiplied by 1,000. Independently rounded groups can differ slightly from the total. Displayed digits reproduce source values and do not measure forecast certainty.</dd>
+      <dt>Scope</dt><dd>Annual flows cannot be added directly to a midyear population to get the next midyear total. No projection intervals appear in these two medium-variant files. Outcomes depend on future fertility, mortality and migration.</dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .striprow { display:grid; grid-template-columns:3rem 1fr 4rem; align-items:center; gap:9px; font-size:13px; padding:6px 5px }
+  .striprow b {text-align:right}
+  .split {grid-template-columns:3rem 1fr}
+  .volume,.stack {display:flex;height:22px}
+  .volume i {background:var(--sea)}
+  .stack span {font-size:11px;display:grid;place-items:center}
+  .future {background:var(--mist)}
+  .key,.phase-key {display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--quiet);margin-top:12px}
+  .key i {width:10px;height:10px;display:inline-block;margin-right:5px}
+  .phase-key span {padding:4px 8px;border:1px solid var(--hair)}
+  .phase-key span+span {background:var(--mist)}
+  .grid {display:grid;grid-template-columns: minmax(0,2fr) repeat(3,minmax(0,1fr)) 25px;align-items:center;gap:12px;padding:12px 8px;border-top:1px solid var(--hair)}
+  .grid span:not(:first-child) {text-align:right}
+  .label {color:var(--quiet);font-size:13px}
+  summary:hover { background:var(--mist) }
+  .detail {padding:1rem 0 1.6rem}
+  td,th {min-width:80px}
+  th:first-child,td:first-child {position:sticky;left:0;background:#fcfdfb}
+  .future td:first-child {background:var(--mist)}
+  @media(max-width:760px) {
+    .grid {grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr)) 14px;gap:4px;padding:10px 0;font-size:12px;overflow-wrap:anywhere}
+    .label small {font-size:10px}
+    .stack span {font-size:10px}
+    .striprow {padding-inline:0}
+    .duo {gap:0}
+  }
+</style>

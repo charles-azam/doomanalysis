@@ -1,0 +1,188 @@
+---
+import { debt } from '../../atlas/debt.ts'
+import Focus from '../../components/atlas/Focus.astro'
+import Atlas from '../../layouts/Atlas.astro'
+import { places, trade, tradeName, countries, byISO, balances, families, quotes, indicatorMap } from '../../atlas/data.ts'
+import { groupURL, short } from '../../atlas/format.ts'
+import Spark from '../../components/atlas/Spark.astro'
+import { Exchange } from '../../components/atlas/Exchange.tsx'
+import Row from '../../components/atlas/Row.astro'
+import Balance from '../../components/atlas/Balance.astro'
+import { revisionUrl } from '../../model/world.ts'
+export function getStaticPaths() {
+  return places.map((p) => ({ params: { slug: p.url.split('/')[2] }, props: { p } }))
+}
+
+const { p } = Astro.props
+const iso = p.iso,
+  c = countries[iso],
+  flow = trade.countries[iso]
+const peers = Object.fromEntries(Object.keys(trade.names).map((code) => [code, byISO[code] ?? { iso: code, name: tradeName(code), url: '' }]))
+const local = quotes[iso] ?? []
+const categories = families.map((f) => ({ ...f, available: f.items.filter((i) => c.series[i.id]) }))
+const sheets = balances.systems.flatMap((s) => (balances.countries[iso]?.[s.id] ? [{ s, row: balances.countries[iso][s.id] }] : []))
+const samples = [
+  'population',
+  'consumption',
+  'female_life_expectancy',
+  'electricity_per_capita',
+  'fertility',
+  'gdp_per_capita',
+  'water_access',
+  'urban',
+]
+  .flatMap((id) => {
+    const series = c.series[id],
+      i = indicatorMap[id]
+    return series && i ? [{ series, i }] : []
+  })
+  .slice(0, 4)
+---
+
+<Atlas title={p.name}>
+  <div class="overline"><a href="/world/">Countries / {c.region}</a><span>{iso} · {Object.keys(c.series).length} indicators</span></div>
+  <div class="between headline"><h1>{p.name}</h1><button class="action" data-open>Find another country ↗</button></div>
+  <div class="tiles">
+    {
+      samples.map(({ i, series }) => {
+        const [year, v] = series[series.length - 1]
+        return (
+          <a href={'#' + i.id}>
+              <span>{i.name}</span>
+              <b>{short(v)}</b>
+              <small>
+                {i.unit} · {year}
+              </small>
+              <Spark points={series} height={32} width={225} />
+          </a>
+        )
+      })
+    }
+  </div>
+  <nav class="jump">
+    <a href={'/population/#' + iso}>Population to 2100</a>
+    {debt[iso] && <a href={'/debt/#' + iso}>General government debt</a>}
+    <a href={'/forecasts/#' + iso}>2027 forecast</a>
+    {flow && <a href="#exchange">Imports & exports</a>}{sheets.length > 0 && <a href="#balances">Physical balances</a>}
+    {local.length > 0 && <a href="#local">Local context</a>}
+    {categories.map((f) => f.available.length > 0 && <a href={'#section-' + f.id}>{f.name}</a>)}
+  </nav>
+  <Focus iso={iso} />
+  {!flow && <p class="note">No separate merchandise record in this trade release.</p>}
+  {
+    flow && (
+      <section class="block" id="exchange">
+        <div class="between">
+            <h2>Imports & exports</h2>
+            <a class="action" href="/goods/">
+              World trade →
+            </a>
+        </div>
+        <p class="note">
+          {trade.year} provisional goods flows · Current US$ at export prices ·{' '}
+          <a class="link" href={trade.url}>
+            {trade.source} ↗
+          </a>{' '}
+          ·{' '}
+          <a class="link" href="/method/#trade">
+            Coverage
+          </a>
+        </p>
+        <Exchange
+          client:visible
+          home={p}
+          places={peers}
+          goods={{ ...trade.products, ...trade.essentials?.products }}
+          flow={flow}
+          essentials={trade.essentials?.countries[iso]}
+        />
+      </section>
+    )
+  }
+  {
+    sheets.length > 0 && (
+      <section class="block" id="balances">
+        <div class="between">
+            <h2>Physical balances</h2>
+            <input data-filter="sheets" aria-label="Filter physical balances" type="search" placeholder="Find a resource" />
+        </div>
+        <p class="note">
+          Latest available year · Food categories overlap · A negative net import share means net exports ·{' '}
+          <a class="link" href="/method/#physical">
+            Definitions & flags
+          </a>
+        </p>
+        <div id="sheets" class="scroll">
+          {sheets.map(({ s, row }) => (
+            <div data-search={s.name + ' ' + s.id}>
+              <Balance s={s} row={row} iso={iso} />
+            </div>
+          ))}
+          <p data-empty hidden>
+            No matching resources
+          </p>
+        </div>
+      </section>
+    )
+  }
+  {
+    local.length > 0 && (
+      <section class="block" id="local">
+        <h2>Local context</h2>
+        <p class="note">
+          Historical excerpts · English Wikipedia,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="link">
+            CC BY-SA 4.0
+          </a>{' '}
+          · Dates refer to article revisions
+        </p>
+        <div class="quotes">
+          {local.map((q) => (
+            <blockquote>
+              <p>{q.text}</p>
+              <a class="link" href={revisionUrl({ source: q.source })}>
+                {q.source.article} · {q.source.date} ↗
+              </a>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <div class="between block">
+    <h2>Historical series</h2><input data-filter="series" type="search" aria-label="Filter indicators" placeholder="Find an indicator" />
+  </div>
+  <p class="note">Latest value · World in the same year · Sparklines use separate scales · Select a row for data & sources</p>
+  <div id="series">
+    {
+      categories.map((f) => (
+        <section class="block family" id={'section-' + f.id}>
+          <div class="between">
+              <h3>{f.name}</h3>
+              <a class="action" href={groupURL(f.id)}>
+                Global view →
+              </a>
+          </div>
+          {f.available.map((i) => (
+            <div data-search={i.name + ' ' + i.id + ' ' + f.name}>
+              <Row points={c.series[i.id]} indicator={i} iso={iso} />
+            </div>
+          ))}
+          {f.available.length !== f.items.length && (
+            <details class="gaps">
+              <summary>{f.items.length - f.available.length} unavailable</summary>
+              <p>
+                {f.items
+                  .filter((i) => !c.series[i.id])
+                  .map((i) => i.name)
+                  .join(' · ')}
+              </p>
+            </details>
+          )}
+        </section>
+      ))
+    }
+    <p hidden data-empty>No matching series</p>
+  </div>
+  <p class="note">World Bank · {c.name} · <a class="link" href="/method/">Release, sources and limitations</a></p>
+</Atlas>

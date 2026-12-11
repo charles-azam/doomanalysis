@@ -1,0 +1,19 @@
+# The atlas
+
+Our unit of work is a question about a place or a system. Identify what can be measured, over what period, how the system balances, what crosses the boundary and where the evidence runs out. Link the same indicator across places. A new country inherits the same definitions.
+
+## Publishing evidence
+
+* Prefer the original statistical agency, then a documented harmonization by a reputable publisher. Inspect definitions, release dates, territorial boundaries, terms of reuse, revisions and known breaks. Record access and transformation instructions alongside each importer. Block publication of series with unresolved reuse issues.
+* Label a publisher's estimate, reported observation, projection, calculation and conditional scenario according to the available metadata. A statistical series may mix estimates and reports. Say so if individual observation status is unavailable. Use the date measured on screen and the release or extraction date in provenance.
+* Preserve original units and precision in data. Display rounding belongs in the UI. No arithmetic across incompatible scopes, units, years, price bases or geographic boundaries. Identify coverage before aggregation. Prefer a publisher's world aggregate. Never sum percentages or add world totals to their parts.
+* Missing, suppressed and undefined values stay absent. Do not fill gaps or turn them into zero. Publish sample sizes. No country score. National averages do not establish conditions for women, a median household or a particular region.
+* Use dated, attributed excerpts for historical context, keep original wording and revision links. No generated summaries, ratings or predictions. A research agent can find evidence. Its assertion is never itself evidence.
+* Name the denominator, time window and direction of each ratio. A trading partner is not necessarily the producer. Stock, flow, value, volume, direct exposure and dependency are different quantities.
+* Check a change against known rows and edge cases, reproduce from the same inputs, examine the biggest changes and log unresolved gaps. Do not silently overwrite previous issued forecasts. Run the tests and open the affected pages before publishing.
+
+## Forecasts
+
+Start with clearly resolvable questions. Specify the population, outcome, deadline, data release, handling of revisions, evaluation sample and minimum history before comparing methods. Keep accounting constraints, estimated parameters and assumptions separate. Compare against persistence and a simple trend or historical frequency. At each historical origin, use only observations up to that origin. Label revised-data evaluations as retrospective. Compare on identical cases, publish errors and coverage by horizon and disclose common shocks or overlapping windows. A Brier score measures average squared probability error. Use observed event rates by probability band to assess calibration separately. Record future predictions before resolution and preserve failed models. Do not extrapolate performance to different questions or horizons.
+
+A stress test fixes an input. It has no probability unless the distribution of that input has its own defensible evidence. Scenario differences require all other assumptions to be held fixed. Separate chronology from causal evidence. Long-run uncertainty, including extinction, stays open.
