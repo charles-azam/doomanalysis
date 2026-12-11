@@ -1,0 +1,182 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { countries, indicatorMap, places, release, world } from '../atlas/data.ts'
+import { indicatorURL } from '../atlas/format.ts'
+import { lifeComparison, lifeWindow, lifeYears } from '../atlas/life.ts'
+
+const indicator = indicatorMap.life_expectancy
+const historyURL = indicatorURL(indicator.id) + '?place=WLD'
+const report = 'https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf'
+const who = 'https://www.who.int/news/item/24-05-2024-covid-19-eliminated-a-decade-of-progress-in-global-level-of-life-expectancy'
+const global = lifeWindow({ points: world.series.life_expectancy })
+if (!global?.rebound) throw Error('Review the world recovery against the current WDI release')
+const { rows, total, byWeight, weightedChange, below } = lifeComparison({ countries, places })
+const declines = below[0].places
+const latest = below[below.length - 1]
+const signed = (n: number) => {
+  if (!n) return '0.00'
+  if (Math.abs(n) < 0.005) return n < 0 ? '↓ <0.01' : '↑ <0.01'
+  return (n < 0 ? '−' : '+') + Math.abs(n).toFixed(2)
+}
+const count = (n: number) => n.toLocaleString('en-US')
+const charts = [
+  { title: 'Largest declines', subtitle: 'Change in life expectancy · Years', key: 'change', sample: declines },
+  { title: 'Largest weighted declines', subtitle: 'Change × share of the sample’s 2019 population · Years', key: 'weighted', sample: byWeight },
+] as const
+const trend = world.series.life_expectancy.filter(([y]) => y >= 2010 && y <= 2024)
+const x = (year: number) => 38 + (year - 2010) * 31
+const y = (value: number) => 222 - (value - 70.5) * 60
+const points = trend.map(([year, value]) => ({ year, value, cx: x(year), cy: y(value) }))
+const deathRates = new Map(world.series.death_rate)
+---
+<Atlas title="Why did life expectancy fall?" description="See the global dip during COVID-19, compare national changes from 2019 to 2024 and trace the recovery in World Bank data.">
+  <div class="overline"><a href={indicatorURL(indicator.id)}>Health / Life expectancy</a><a href="#sources">Data & calculations ↓</a></div>
+  <h1>Why did life expectancy fall?</h1>
+  <div class="story">
+    <section>
+      <h2>World life expectancy at birth</h2>
+      <p class="note">Years · World Bank estimates · <a class="link" href={historyURL + '#history'}>Full history since 1990 →</a></p>
+      <a href="#annual" class="plot">
+        <svg viewBox="0 0 502 259" role="img" aria-label="World life expectancy from 2010 to 2024. Open the annual values.">
+          <rect x={x(2019)} y="16" width={x(2022)-x(2019)} height="206" fill="#faf0e8"/>
+          {[71,72,73].map(v => <g>
+            <line x1="30" x2="488" y1={y(v)} y2={y(v)} stroke="var(--hair)"/>
+            <text x="0" y={y(v)+5}>{v}</text>
+          </g>)}
+          <line x1={x(2019)} x2="488" y1={y(global.values[0])} y2={y(global.values[0])} stroke="var(--quiet)" stroke-dasharray="4 4"/>
+          <path fill="none" stroke="var(--sea)" stroke-width="3" stroke-linejoin="round" d={points.map(({cx,cy,year},i) => (i && year === points[i-1].year+1 ? 'L' : 'M') + cx + ',' + cy).join('')}/>
+          <polyline fill="none" stroke="#ad481d" stroke-width="3" points={points.filter(p => p.year >= 2019 && p.year <= 2021).map(p => p.cx+','+p.cy).join(' ')}/>
+          {points.map(({year,value,cx,cy}) => <g>
+            <circle cx={cx} cy={cy} r="4" fill={year === 2020 || year === 2021 ? '#ad481d' : 'var(--sea)'} stroke="white" stroke-width="1">
+              <title>{year} · {value.toFixed(2)} years</title>
+            </circle>
+            {[2010,2015,2019,2021,2024].includes(year) && <text x={cx} y="249" text-anchor="middle">{year}</text>}
+            {[2019,2021,2024].includes(year) && <text x={cx} y={cy + (year === 2021 ? 25 : -13)} text-anchor="middle" fill={year === 2021 ? '#963910' : 'var(--sea)'} font-weight="700">{value.toFixed(2)}</text>}
+          </g>)}
+        </svg>
+      </a>
+      <details id="annual">
+        <summary>Annual values & deaths per 1,000 people</summary>
+        <table>
+          <thead><tr><th>Year</th><th>Life expectancy</th><th>Deaths per 1,000</th></tr></thead>
+          <tbody>{trend.toReversed().map(([year,v]) => <tr>
+            <td>{year}</td><td><a href={historyURL + '#history'}>{v.toFixed(2)} years</a></td>
+            <td><a href="/indicator/death-rate/?place=WLD#history">{deathRates.get(year)?.toFixed(2) ?? '—'}</a></td>
+          </tr>)}</tbody>
+        </table>
+        <p class="note">The crude death rate counts deaths at all ages per 1,000 residents. It also reflects the age structure of the population.</p>
+      </details>
+    </section>
+    <section>
+      <blockquote>
+        <p>“This rise in life expectancy at birth halted during 2020 and 2021 due to the impact of the coronavirus disease (COVID-19) pandemic.”</p>
+        <a class="link" href={report + '#page=24'}>United Nations · World Population Prospects 2024, p. 10 ↗</a>
+      </blockquote>
+      <p>The World Bank series fell <a class="link" href="#annual">{Math.abs(global.change).toFixed(2)} years</a> from 2019 to 2021. It passed the 2019 level in <a class="link" href="#annual">{global.rebound}</a>.</p>
+      <p>Life expectancy applies a single year’s death rates at each age to a newborn’s entire life. A temporary rise in mortality can lower the figure immediately.</p>
+      <p class="note">See the <a class="link" href={report+'#page=25'}>UN comparison without COVID-19 excess mortality</a> and <a class="link" href={who}>WHO’s separate estimates, 24 May 2024</a>. Their figures differ from the World Bank series.</p>
+    </section>
+  </div>
+
+  <section class="block" id="declines">
+    <div class="between"><h2>Where was the drop largest?</h2><a href="#countries" class="action">Find a country ↓</a></div>
+    <p class="note">2019 to 2021 · {declines.length} of {rows.length} places saw a decline · Open a bar to check its calculation</p>
+    <div class="duo">
+      {charts.map(({title,subtitle,key,sample}) => <div>
+        <h3>{title}</h3>
+        <p class="note">{subtitle}</p>
+        {sample.slice(0,5).map(row => <a class="bar" href={'#'+row.iso}>
+          <span>{row.name}</span><i style={{width:100*row[key]/sample[0][key]+'%'}}></i><b>{signed(row[key])}</b>
+        </a>)}
+      </div>)}
+    </div>
+    <p class="note">Holding population shares at 2019 levels gives a change of <a class="link" href="#sources">{signed(weightedChange)} years</a> across the sample. The World Bank publishes its own world average. These comparisons include all causes of death.</p>
+  </section>
+
+  <section class="block" id="recovery">
+    <h2>How many were below 2019 each year?</h2>
+    <p class="note">Among the {declines.length} places that fell between 2019 and 2021 · Each year assessed separately</p>
+    <div class="duo">
+      <div>
+        {below.map(({year,places: group}) => <a href="#countries" class="bar recovery">
+          <span>{year}</span><div><i style={{width:100*group.length/declines.length+'%'}}></i></div><b>{group.length}</b>
+        </a>)}
+      </div>
+      <div>
+        <h3>Below 2019 in {latest.year}</h3>
+        <div class="places">{latest.places.map(p => <a class="link" href={'#'+p.iso}>{p.name}</a>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="countries">
+    <div class="between"><h2>Each place against its own 2019 level</h2><input placeholder="Filter places" type="search" aria-label="Filter places" data-filter="places"/></div>
+    <p class="note">Life expectancy in 2019, then years above or below that level · Sorted by change to 2021 · Open a row for annual values</p>
+    <div class="matrix">
+      <div class="line labels"><span>{rows.length} places</span>{lifeYears.map(year => <span>{year}</span>)}<span></span></div>
+      <div id="places">
+        {rows.map(p => <details id={p.iso} data-search={p.iso+' '+p.name+' '+countries[p.iso].name}>
+          <summary class="line">
+            <span>{p.name}{p.iso === 'CAF' && <small class="warning">Source anomaly</small>}</span>
+            <span>{p.values[0].toFixed(2)}</span>
+            {p.changes.slice(1).map(v => <span style={{color:v < 0 ? '#842f0c' : 'var(--sea)',backgroundColor:(v < 0 ? 'rgb(225 101 48 / ' : 'rgb(26 159 137 / ') + Math.min(.25, .04 + Math.abs(v)*.055) + ')'}}>{signed(v)}</span>)}
+            <span class="plus">+</span>
+          </summary>
+          <div class="math">
+            <div class="annual">{lifeYears.map((year,i) => <span><small>{year}</small>{p.values[i].toFixed(3)}</span>)}</div>
+            {p.iso==='CAF' && <p class="warning">Large swings in the <a class="link" href="https://databank.worldbank.org/reports.aspx?country=SSA%2CCAF&series=SP.DYN.LE00.IN&source=2">published World Bank series</a>. Cause unverified.</p>}
+            {p.change < 0 && <p>{p.rebound ? 'Life expectancy first returned to or exceeded its 2019 level in '+p.rebound+' after the 2019–2021 decline.' : 'Below 2019 in every year from 2021 through 2024.'}</p>}
+            <p>2019–2021 change × 2019 population share<br/>{signed(p.change)} years × (<a class="link" href={p.url+'#population'}>{count(p.people)}</a> / {count(total)}) ≈ {signed(p.weighted)} years</p>
+            <a class="action" href={historyURL+'&compare='+p.iso+'#history'}>Compare {p.name} with the world →</a>
+          </div>
+        </details>)}
+        <p data-empty hidden>No matching places</p>
+      </div>
+    </div>
+  </section>
+  <section class="block prose" id="sources">
+    <h2>Sources & calculations</h2>
+    <p><a href={indicator.url}>{indicator.source}</a> · Release {release.date} · Retrieved {release.retrieved} · <a href={release.terms}>{release.license}</a></p>
+    <dl>
+      <dt>World</dt><dd>Published world series for <a href={indicator.url}>life expectancy at birth</a> and <a href={indicatorMap.death_rate.url}>crude death rate</a>. WDI combines national statistics and estimates, including interpolated annual data. It does not label each value by status.</dd>
+      <dt>Country changes</dt><dd>{rows.length} of {places.length} countries and territories have a value for every year from 2019 to 2024 and a positive <a href={indicatorMap.population.url}>2019 midyear population</a>. Subtract 2019 from each later year before rounding. A return to 2019 can precede another decline.</dd>
+      <dt>Fixed weights</dt><dd>Multiply each 2019–2021 change by the place’s share of {count(total)} people. Sum across all {rows.length} places, including gains. The sample and fixed weights differ from the published global series.</dd>
+      <dt>Attribution</dt><dd>The <a href={report+'#page=25'}>UN comparison, figure 1.7</a>, models a world without excess pandemic deaths. The <a href={who}>WHO analysis</a> uses its own estimates. The country differences here cannot isolate COVID-19 deaths.</dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .story {display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:6%;margin-top:30px}
+  .plot, svg {display:block;width:100%}
+  svg {font:15px system-ui;fill:var(--quiet)}
+  blockquote {padding:0 0 10px 20px;border:0;border-left:3px solid var(--sea)}
+  blockquote p {font:clamp(20px,2vw,27px)/1.32 var(--book);margin:0 0 8px}
+  #annual {margin-top:14px;font-size:13px;color:var(--sea)}
+  .duo {margin-top:22px;gap:6%}
+  .bar {grid-template-columns:minmax(0,1fr) minmax(0,2fr) 54px;padding:4px 0}
+  .bar i {display:block;background:#b45128;height:13px;border-radius:1px}
+  .bar:hover {background:var(--mist)}
+  .recovery {grid-template-columns:46px minmax(0,1fr) 38px}
+  .recovery div {background:var(--mist)}
+  .places {display:flex;flex-wrap:wrap;gap:5px 14px;font-size:14px}
+  .matrix {max-height:70vh;overflow:auto;scrollbar-color:#b3c9c1 transparent;scroll-padding-top:55px}
+  .line {display:grid;align-items:center;grid-template-columns:minmax(0,2fr) repeat(6,minmax(0,1fr)) 25px;gap:2px;text-align:right;font-size:14px;border-bottom:1px solid var(--hair)}
+  .line span {padding:9px 10px}
+  .line span:first-child {text-align:left;overflow-wrap:anywhere}
+  .line .plus {padding:0}
+  .line span:not(:first-child) {white-space:nowrap}
+  .labels {position:sticky;top:0;z-index:1;background:#fcfdfb;color:var(--quiet)}
+  .math {background:var(--mist);padding:16px;font-size:14px}
+  .annual {display:flex;gap:10px 22px;flex-wrap:wrap}
+  summary:hover {background:var(--mist)}
+  @media(max-width:760px) {
+    .story {grid-template-columns:minmax(0,1fr);gap:22px}
+    .duo {gap:16px}
+    svg {font-size:17px}
+    .line {grid-template-columns:repeat(6,minmax(0,1fr)) 15px;font-size:clamp(10px,3.2vw,12px)}
+    .line span {padding:5px 0;text-align:center}
+    .line span:first-child {grid-column:1 / -1;font-size:13px}
+    .labels span:first-child {display:none}
+    .math {padding:12px}
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import {balances,places,byISO} from '../atlas/data.ts'
+import {foodShock,gasShock,asShare} from '../atlas/stress.ts'
+import {numberText} from '../atlas/format.ts'
+const rows=places.map(p=>{
+ const local=balances.countries[p.iso]
+ const wheat=foodShock({sheet:local?.wheat})
+ const gas=gasShock({gas:local?.gas,electricity:local?.electricity})
+ return {p,wheat,gas}
+})
+const examples=['EGY','NGA','FRA','JPN'].map(iso=>rows.find(r=>r.p.iso===iso)!)
+const egypt=examples[0].wheat!
+const pct=(v?:number)=>asShare({amount:v,base:1})
+const wheatCount=rows.filter(r=>r.wheat).length
+const gridCount=rows.filter(r=>r.gas?.power).length
+const mt=(v:number)=>numberText(v/1000)
+const results = [
+ {title:'Keep stock plans',value:egypt.lost,calc:mt(egypt.imports)+' × 30%'},
+ {title:'Defer additions',value:egypt.buffered!,calc:mt(egypt.lost)+' − '+mt(egypt.flexible!)},
+ {title:'Also replace half',value:egypt.combined!,calc:'max(0, '+mt(egypt.lost)+' ÷ 2 − '+mt(egypt.flexible!)+')'}
+]
+---
+<Atlas title="Food and energy under stress">
+ <div class="overline"><a href="/scenarios/">Alternative futures / Domestic supply</a><a href="#all">Compare countries ↓</a></div>
+ <h1>What if imports fall 30%?</h1>
+ <p class="note">One country at a time · One year · Conditional calculations with 2024 food and 2025 energy balances</p>
+ <div class="duo experiment">
+  <section>
+   <h2>Egypt’s wheat</h2>
+   <p class="note">Unfilled domestic supply · Million tonnes of wheat and products</p>
+   {results.map(r=><a href={byISO.EGY.url+'#balance-wheat'} class="example">
+    <strong>{r.title}</strong><b>{asShare({amount:r.value,base:egypt.supply})}</b>
+    <div><i style={'width:'+r.value/egypt.supply*100+'%'}></i></div>
+    <small>{r.calc} = {mt(r.value)} million tonnes short</small>
+   </a>)}
+   <p class="note">Each bar spans all {mt(egypt.supply)} million tonnes of domestic supply. The same cut has three outcomes depending on which commitments can change.</p>
+  </section>
+  <section>
+   <h2>Gas to electricity</h2>
+   <p class="note">Lost power generation as a share of demand · Same 30% cut in dry gas imports</p>
+   {examples.map(({p,gas})=>gas?.power&&<a href={p.url+'#stress'} class="example">
+    <strong>{p.name}</strong><b>{pct(gas.power.share)}</b>
+    <div><i style={'width:'+gas.power.share*100+'%'}></i></div>
+    <small>{pct(gas.share)} of gas consumption × {numberText(gas.power.generation)} TWh generated with gas ÷ {numberText(gas.power.demand)} TWh demand</small>
+   </a>)}
+   <p class="note">Each bar spans total power demand. Assume the same rationing across gas uses, constant efficiency and no replacement generation.</p>
+  </section>
+ </div>
+ <section class="block" id="all">
+  <div class="between"><h2>Across countries</h2><input type="search" aria-label="Filter places" placeholder="Find a country" data-filter="stress-list"/></div>
+  <p class="note">{wheatCount} wheat and {gridCount} electricity comparisons · Gaps relative to domestic supply, gas consumption or power demand · Open a country for the calculation and other foods.</p>
+  <div class="table-wrap" id="stress-list">
+   <table><thead><tr><th>Place</th><th>Wheat gap</th><th>Defer additions</th><th>Also replace half</th><th>Gas gap</th><th>Power gap</th></tr></thead>
+   <tbody>{rows.map(({p,wheat,gas})=><tr id={p.iso} data-search={p.iso+' '+p.name}>
+    <td><a href={p.url+'#stress'}>{p.name}</a></td>
+    <td>{wheat?pct(wheat.lost/wheat.supply):'—'}</td>
+    <td>{wheat?.buffered!==undefined?pct(wheat.buffered/wheat.supply):'—'}</td>
+    <td>{wheat?.combined!==undefined?pct(wheat.combined/wheat.supply):'—'}</td>
+    <td>{pct(gas?.share)}</td><td>{pct(gas?.power?.share)}</td></tr>)}</tbody></table>
+   <p hidden data-empty>No matching places</p>
+  </div>
+ </section>
+ <section class="block prose">
+  <h2>What can change?</h2>
+  <dl>
+   <dt>Food</dt><dd>Cut gross imports while holding production, exports and stock changes fixed. The second case cancels planned stock additions up to the loss. It never assumes access to existing reserves. The third also replaces half the original import loss. These are hypothetical responses. The comparison does not establish that alternatives are available.</dd>
+   <dt>Energy</dt><dd>Keep gas production, exports and stock flows fixed. Divide lost gas imports by consumption. Multiply this fraction by electricity generated from gas and divide by power demand. Hold power trade and other sources fixed. Omit the power step if lost gas exceeds consumption.</dd>
+   <dt>Limits</dt><dd>Gaps above 100% signal infeasible fixed commitments. A zero for an exporter can hide risks to domestic production. Food supply includes non-food uses. Availability does not predict hunger or household access. Each country is tested separately, so do not sum these gaps.</dd>
+   <dt>Evidence</dt><dd><a href="/balance/wheat/">FAO food balances</a> · <a href="/balance/gas/">US EIA gas estimates</a> · <a href="/balance/electricity/">Ember electricity</a> · <a href="/method/#physical">Definitions & attribution</a>. Dashes indicate missing or unusable inputs. All ratios use unrounded inputs.</dd>
+  </dl>
+ </section>
+ <div class="strip"><span>Continue</span><a href="/supply-test/">Historical food shocks →</a><a href="/scenarios/">World trade scenarios →</a><a href="/conflict-test/">Internal fighting →</a></div>
+</Atlas>
+<style>
+ .experiment{margin-top:32px}
+ .example{display:grid;grid-template-columns:1fr auto;align-items:center;margin:15px 0}
+ .example div,.example small{grid-column:1/-1}
+ .example b{color:#943b24;font:24px var(--book)}
+ .example div{background:#e2ece9;height:12px;border-radius:4px;overflow:hidden;margin:6px 0 3px}
+ .example i{display:block;height:100%;background:#c85736}
+ #stress-list{max-height:68vh}
+ th{position:sticky;top:0;background:#f1f5f1}
+</style>

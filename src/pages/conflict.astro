@@ -1,0 +1,184 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { places } from '../atlas/data.ts'
+import {
+  annualCounts, fatalities, first, histories, inSample, labels, license, political, printValue,
+  sources, trend, years, type Measure,
+} from '../atlas/conflict.ts'
+
+const { charts, n } = annualCounts({ panel: histories })
+const measures: Measure[] = [...fatalities, 'pairs', 'communal', ...political]
+const colours = ['#9b482b', '#156d67', '#5a5687']
+const meanings = ['Government against an organized group', 'Fighting between non-state groups', 'Deliberate attacks on civilians']
+const top = Math.ceil(Math.max(...charts.flatMap(c => c.counts)) / 10) * 10
+const x = (index: number) => 28 + index * 8
+const y = (count: number) => 135 - 120 * count / top
+const caveats: Record<string, string> = {
+  PSE: 'UCDP has no separate country row here. V-Dem reports Gaza and the West Bank separately. No combined estimate.',
+  ISR: 'UCDP has no separate Palestinian country row. The atlas withholds its regional count here to avoid assigning it to Israel alone.',
+  SOM: 'V-Dem codes Somaliland separately. No combined political estimates.',
+  TZA: 'V-Dem also codes Zanzibar separately. Only the Tanzania series appears here.',
+  ARM: 'UCDP gives 154 intrastate deaths for 2022 and an upper estimate of 153. The inconsistent range is omitted.',
+}
+const entries = places.map(place => {
+  const rows = histories[place.iso]
+  return { ...place, rows, recent: rows.find(r => r.year === 2025), full: inSample({ rows }) }
+})
+const headers = ['Country or territory', 'Intrastate', 'Non-state', 'One-sided', 'Power equality', 'Religion', 'Polarization']
+const coverage = [...fatalities, ...political].map(key => entries.filter(e => e.recent?.[key] !== undefined).length)
+---
+<Atlas title="Conflict and political inclusion" description="Explore annual deaths from organized violence, communal conflicts and political conditions across countries from 1989 through 2025.">
+  <div class="overline"><a href="/world/">Countries</a><span>1989–2025 · UCDP 26.1 · V-Dem v16</span></div>
+  <h1>Conflict and political inclusion</h1>
+  <div class="jump">
+    <a href="#countries">Compare countries ↓</a><a href="#sources">Definitions and sources</a>
+    <a href="/conflict.csv" download>Annual data ↓</a><a href="/conflict-test/">Historical forecast test →</a>
+  </div>
+
+  <section class="block">
+    <h2>Where did organized violence claim lives?</h2>
+    <p class="note">Countries with at least one recorded death each year · Same {n} places with complete UCDP histories · A place can appear in several charts</p>
+    <div class="charts">
+      {charts.map(({ field, counts }, j) =>
+        <a href="#totals" style={{ '--series': colours[j] }}>
+          <div class="between"><h3>{labels[field]}</h3><b>{counts.at(-1)} <small>in 2025</small></b></div>
+          <small>{meanings[j]}</small>
+          <svg viewBox="0 0 330 162" role="img" aria-label={labels[field] + ', annual country count from 1989 to 2025. Open annual table.'}>
+            {[0, top/2, top].map(v => <g>
+              <path d={'M26,'+y(v)+'H318'} stroke="var(--hair)" />
+              <text x="20" y={y(v)+4} text-anchor="end">{v}</text>
+            </g>)}
+            {counts.map((v, i) => <rect x={x(i)-3} y={y(v)} width="6" height={135-y(v)} fill="var(--series)" opacity={i === 36 ? 1 : .77}>
+              <title>{years[i]} · {v} of {n}</title></rect>)}
+            {[1989,2000,2010,2025].map(t => <text x={x(t-1989)} y="154" text-anchor="middle">{t}</text>)}
+          </svg>
+        </a>
+      )}
+    </div>
+    <details id="totals">
+      <summary class="action">Annual country counts and sample ↓</summary>
+      <p class="note">The charts exclude places with any missing UCDP year. Country histories below identify the sample.</p>
+      <div class="table-wrap ledger">
+        <table>
+          <thead><tr><th>Year</th>{fatalities.map(k => <th>{labels[k]}</th>)}<th>Sample</th></tr></thead>
+          <tbody>{years.map((year, i) => <tr><td>{year}</td>{charts.map(c => <td><a href="#sources">{c.counts[i]}</a></td>)}<td>{n}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="countries">
+    <div class="between"><h2>Country histories</h2><input data-filter="country-list" type="search" placeholder="Find a country" aria-label="Filter conflict histories" /></div>
+    <p class="note">2025 · First three columns count deaths. The next three show <a class="link" href="#sources">V-Dem estimates</a>. Higher means more of each. Open a row for annual figures and uncertainty.</p>
+    <p class="note">A dash marks missing or excluded evidence. A zero means UCDP recorded no qualifying deaths in that category. Coverage appears below each heading.</p>
+    <div class="columns heading">{headers.map((title,i) => <span>{title}<small>{i === 0 ? places.length + ' places' : coverage[i-1] + ' places'}</small></span>)}</div>
+    <div id="country-list">
+      <p data-empty hidden>No matching country</p>
+      {entries.map(({ iso, name, url, rows, recent, full }) =>
+        <details id={iso} data-search={name + ' ' + iso}>
+          <summary class="columns"><span>{name}</span>{[...fatalities, ...political].map(key => <span>{printValue({value: recent?.[key]})}</span>)}<span class="plus">+</span></summary>
+          <div class="history">
+            <div class="between"><a class="action" href={url}>{name} →</a>
+              <span class="note">{full ? 'In the common sample' : 'Outside the common sample'} · <a class="link" href="#sources">Sources and scales</a></span>
+            </div>
+            {first[iso] && <p class="note">Territorial break · Figures before {first[iso]} excluded.</p>}
+            {caveats[iso] && <p class="note">{caveats[iso]}</p>}
+            {rows.length ? <>
+              <p class="note">1989–2025 · Each line has its own scale and gaps · Latest available year shown · First three count deaths, next two count opposing pairs</p>
+              <div class="trends">
+                {measures.map(field => {
+                  const { d, zero, last, n: observations } = trend({ rows, field })
+                  return <a href={'#years-'+iso}>
+                    <strong>{labels[field]}</strong>
+                    <svg viewBox="-2 0 220 50" aria-hidden="true">
+                      <path d={'M0,'+zero+'H216'} stroke="var(--hair)" />
+                      {d && <path d={d} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />}
+                    </svg>
+                    <div class="between"><span>{last ? printValue({value:last.value}) + ' · ' + last.year : 'No estimate'}</span><small>{observations} years</small></div>
+                  </a>
+                })}
+              </div>
+              <p class="note" id={'years-'+iso}>UCDP best estimate and low to high range · V-Dem point estimate and 68% interval · n counts experts</p>
+              <div class="table-wrap ledger" tabindex="0" role="region" aria-label={'Annual estimates for '+name}>
+                <table>
+                  <thead><tr><th>Year</th>{measures.map(field => <th>{labels[field]}</th>)}</tr></thead>
+                  <tbody>{[...rows].reverse().map(row => <tr>
+                    <td>{row.year}</td>
+                    {measures.map(field => {
+                      const limits = field === 'communal' || field === 'pairs' ? undefined : row[`${field}Range`]
+                      const experts = field === 'freedom' || field === 'power' || field === 'polarization' ? row[`${field}N`] : undefined
+                      return <td>{printValue({value:row[field]})}{limits && <small>{printValue({value:limits[0]})} to {printValue({value:limits[1]})}{experts && ' · n='+experts}</small>}</td>
+                    })}
+                  </tr>)}</tbody>
+                </table>
+              </div>
+            </> : <p class="note">No comparable annual series for this place.</p>}
+          </div>
+        </details>)}
+    </div>
+  </section>
+
+  <section class="block prose" id="sources">
+    <h2>What each series measures</h2>
+    <dl>
+      <dt>Location</dt><dd>UCDP groups deaths by where they occurred. A government involved may be foreign. The atlas excludes interstate fighting and indirect deaths. It omits predecessor states and years around territorial changes where the units differ.</dd>
+      <dt>Deaths</dt><dd>Intrastate fighting involves a government and an organized opponent. Non-state fighting involves two non-state groups. One-sided violence counts deliberate killings of civilians by governments or organized groups. Civilian deaths during fighting fall under the fighting category.</dd>
+      <dt>Recorded zero</dt><dd>UCDP requires an actor or opposing pair to reach 25 fatalities in a calendar year for inclusion. Earlier years below that threshold are excluded. Later years can count even one death. A zero can therefore miss violence. Low and high reflect UCDP’s alternative estimates.</dd>
+      <dt>Opposing pairs</dt><dd>UCDP counts pairs with recorded intrastate fighting. For communal fighting we count distinct non-state pairs in that place and year classified as informal groups mobilized along communal lines (organization level 3). The wider non-state death count includes other groups. Pair counts do not measure deaths or identify motives.</dd>
+      <dt>Equality of power</dt><dd>Higher means political power is distributed more equally across social groups. Which groups matter can change across countries and over time. V-Dem v2pepwrsoc.</dd>
+      <dt>Religious freedom</dt><dd>Higher means public authorities place fewer restrictions on choosing, changing, practising or sharing a religion. V-Dem v2clrelig.</dd>
+      <dt>Political polarization</dt><dd>Higher means more antagonism between political camps in everyday social interactions. V-Dem v2cacamps.</dd>
+      <dt>Expert estimates</dt><dd>Each V-Dem variable has its own standardized scale. Zero approximates the overall country-year mean in V-Dem. Estimates combine at least five experts here. The bands contain 68% of the model’s posterior probability. Changes can reflect coder turnover. No national estimate describes an individual or establishes a cause of violence.</dd>
+    </dl>
+    <h2>Data and attribution</h2>
+    <dl>
+      <dt>UCDP 26.1</dt><dd><a href="https://ucdp.uu.se/downloads/#orgviocy">Uppsala Conflict Data Program</a> · Organized violence within country borders (<a href={sources.violence}>CSV</a>, <a href="https://ucdp.uu.se/downloads/organizedviolencecy/UCDP_OrganizedViolenceCY_Codebook_261.pdf">Yilmaz, 2026</a>) and Non-State Conflict (<a href={sources.groups}>CSV</a>, <a href="https://ucdp.uu.se/downloads/nsos/ucdp-nonstate-261.pdf">Pettersson, 2026</a>) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd>
+      <dt>Publications</dt><dd><a href="https://doi.org/10.1093/jopres/xjag046">Davies, Pettersson &amp; Öberg (2026)</a>, Organized violence 1989–2025, and violent political protests. Sundberg &amp; Melander (2013), Introducing the UCDP Georeferenced Event Dataset. Sundberg, Eck &amp; Kreutz (2012), Introducing the UCDP Non-State Conflict Dataset. Journal of Peace Research.</dd>
+      <dt>V-Dem v16</dt><dd>Coppedge et al. (2026), <a href="https://doi.org/10.23696/vdemds26">V-Dem Country-Year Dataset v16</a> · <a href={sources.politics}>R data</a> · <a href="https://www.v-dem.net/documents/70/codebook_v16.pdf">Codebook</a>. Pemstein et al. (2026), The V-Dem Measurement Model, Working Paper 21, 11th edition. <a href="https://www.v-dem.net/data/the-v-dem-dataset/">V-Dem Institute, University of Gothenburg</a> · <a href={license}>CC BY-SA 4.0</a>.</dd>
+      <dt>Atlas extract</dt><dd>Retrieved 11 December 2026. Doom Analysis selected fields and years, matched countries and opposing pairs, filtered estimates and counted reporting places. <a href="/conflict.csv" download>Annual CSV</a> · <a href={license}>CC BY-SA 4.0</a> · <a href="/conflict-test/">Historical forecast test</a>.</dd>
+    </dl>
+  </section>
+</Atlas>
+
+<style>
+  .charts, .trends {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;margin-block:24px}
+  .charts b {color:var(--series);font:32px var(--book);display:flex;align-items:baseline;gap:6px}
+  .charts h3 {margin:0;font-size:23px}
+  .charts svg {width:100%;margin-top:12px}
+  .charts text {font:12px system-ui;fill:var(--quiet)}
+  .charts a:hover,.trends a:hover {text-decoration:none;background:var(--mist)}
+  .columns {display:grid;grid-template-columns:1.75fr repeat(6,minmax(0,1fr)) 22px;gap:10px;align-items:center;text-align:right;padding:10px 6px;border-bottom:1px solid var(--hair);list-style:none}
+  .columns span:first-child {text-align:left;overflow-wrap:anywhere}
+  .columns span:nth-child(5) {border-left:1px solid var(--hair)}
+  .heading {font-weight:600;font-size:13px;border-top:1px solid var(--hair);background:var(--mist)}
+  .heading small {font-size:11px}
+  summary.columns:hover,details[open] summary.columns {background:var(--mist)}
+  .history {padding:18px 4px 24px;border-bottom:1px solid var(--hair)}
+  .history .note,#countries>.note,.block>.note {max-width:none}
+  .trends {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 3%}
+  .trends svg {display:block;width:100%;margin:8px 0;color:var(--sea)}
+  .trends a {font-size:14px}
+  .trends a:nth-child(-n+3) svg {color:#9b482b}
+  .ledger {max-height:340px}
+  .ledger th {position:sticky;top:0;background:var(--mist);z-index:1}
+  .ledger td:first-child,.ledger th:first-child {position:sticky;left:0;background:var(--mist)}
+  .ledger th:first-child {z-index:2}
+  .prose h2:not(:first-child) {margin-top:36px}
+  @media(max-width:940px) {
+    .charts .between {display:block}
+    .columns {font-size:13px;gap:4px}
+    .heading {font-size:11px}
+    .trends {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:720px) {
+    .charts {grid-template-columns:1fr;gap:25px}
+    .charts .between {display:flex}
+    .charts svg {margin:8px auto 0;max-width:400px;display:block}
+    .columns {grid-template-columns:1.45fr repeat(3,minmax(0,1fr)) 18px;font-size:12px}
+    .heading {font-size:10px}
+    .columns span:nth-child(n+5):not(.plus) {display:none}
+    .trends a {font-size:12px}
+    .trends .between {gap:0}
+    .columns {padding-inline:1px}
+  }
+</style>

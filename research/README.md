@@ -12,6 +12,8 @@ URL, and the data pipeline downloads what it needs (see `../README.md`).
 ## v1 · World atlas · 11 December 2026
 
 - [Publication method](v1/methodology.md) and [country research workflow](v1/country-research.md)
+- [Trade scenarios and domestic stress](v1/scenarios.md), [independent audit](v1/audits/scenarios.md) and [dietary supply test](v1/supply-test.md)
+- [Violence and politics](v1/conflict.md), [internal conflict test](v1/conflict-test.md) and [pandemic life expectancy](v1/life.md)
 - [Historical series](v1/sources-series.md), [trade](v1/sources-trade.md) and [physical balances](v1/sources-balances.md)
 - [Forecast register and evaluation](v1/forecasting.md), [population](v1/population.md), [abundance](v1/abundance.md) and [EU government debt](v1/debt.md)
 - Independent checks of [historical observations and forecasts](v1/audits/forecast.md), [physical flows and trade](v1/audits/physical.md) and [the release](v1/audits/release.md)

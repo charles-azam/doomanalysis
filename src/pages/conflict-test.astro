@@ -1,0 +1,219 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO, countries, indicatorMap, release } from '../atlas/data.ts'
+import { histories, license } from '../atlas/conflict.ts'
+import { calibration, compare, design, eligible, frequency, interval, replay, rules, score } from '../atlas/conflict-test.ts'
+import { indicatorURL } from '../atlas/format.ts'
+
+const inputs = { histories, countries }
+const cases = eligible({ ...inputs, measure: 'intra' })
+const { scored, ongoing, missing, missingOngoing } = replay({ cases })
+const primary = compare({ rows: scored })
+const active = frequency({ rows: ongoing })
+const places = new Set(scored.map(row => row.iso)).size
+const possible = Object.keys(byISO).length * (design.last - design.test + 1)
+const excluded = possible - primary.n - active.n - missing - missingOngoing
+const byPlace = interval({ rows: scored, by: 'iso' })
+const byYear = interval({ rows: scored, by: 'target' })
+const bothIncludeZero = [byPlace, byYear].every(bounds => bounds && bounds.low <= 0 && bounds.high >= 0)
+const priorDeaths = compare({ rows: scored.filter(r => r.recent) })
+const checks = [
+  { label: 'All eligible years', ...primary },
+  { label: 'No deaths recorded in prior five years', ...compare({ rows: scored.filter(r => !r.recent) }) },
+  { label: 'Deaths recorded in prior five years', ...priorDeaths },
+  { label: '2006–2015', ...compare({ rows: scored.filter(r => r.target <= 2015) }) },
+  { label: '2016–2025', ...compare({ rows: scored.filter(r => r.target >= 2016) }) },
+  { label: '100 deaths as the cutoff', ...compare({ rows: replay({ cases, cutoff: 100 }).scored }) },
+  { label: 'Non-state fighting, 25 deaths', ...compare({ rows: replay({ cases: eligible({ ...inputs, measure: 'nonstate' }) }).scored }) },
+]
+const labels = {
+  repeat: 'Repeat below 25',
+  pooled: 'All cases pooled',
+  history: 'Recent violence',
+  economic: 'Recent violence + GDP',
+  political: 'Recent violence + power',
+  combined: 'All three',
+}
+const metrics = rules.map(rule => ({ rule, label: labels[rule], ...score({ rows: scored, rule }) }))
+const change = score({ rows: scored, rule: 'combined' }).brier - score({ rows: scored, rule: 'history' }).brier
+const bins = calibration({ rows: scored })
+const years = Array.from({ length: design.last - design.test + 1 }, (_, i) => {
+  const target = design.test + i
+  const rows = scored.filter(r => r.target === target)
+  return { target, history: score({ rows, rule: 'history' }), combined: score({ rows, rule: 'combined' }) }
+})
+const crossings = scored.filter(row => row.event).sort((a, b) => b.target - a.target || a.iso.localeCompare(b.iso))
+const count = (n: number) => n.toLocaleString('en-US')
+const percent = (rate?: number) => rate === undefined ? '—' : (100 * rate).toFixed(2) + '%'
+const points = (gap?: number) => gap === undefined ? '—' : (gap > 0 ? '+' : '') + (100 * gap).toFixed(2).replace('-', '−')
+const range = (bounds: typeof byPlace) => bounds ? points(bounds.low) + ' to ' + points(bounds.high) : 'unavailable'
+const scale = Math.max(1, Math.ceil(100 * Math.max(...primary.groups.flatMap(g => [g.decline.rate ?? 0, g.other.rate ?? 0]))))
+const growth = indicatorMap[design.growth]
+---
+<Atlas title="Economic decline and internal conflict" description="A retrospective test of economic decline, unequal political power and internal fighting from 2006 through 2025.">
+  <div class="overline"><a href="/conflict/">← Internal conflict</a><span>Historical test · 2006–2025</span></div>
+  <h1>Did fighting follow economic decline?</h1>
+  <p>When GDP per person fell, did fighting rise more often where political power was less equal?</p>
+
+  <section class="block">
+    <h2>How often did deaths rise to 25 or more?</h2>
+    <p class="note">Internal fighting involving a state · From fewer than 25 deaths in the year of measured growth to at least 25 the next year</p>
+    <div class="paired">
+      {primary.groups.map(group => (
+        <div>
+          <h3>{group.unequal ? 'More unequal power' : 'More equal power'}</h3>
+          {[
+            { label: 'GDP per person fell', cell: group.decline },
+            { label: 'GDP per person held steady or rose', cell: group.other },
+          ].map(({ label, cell }) => (
+            <a class="strip-row" href="#calculation">
+              <span>{label}</span><b>{percent(cell.rate)}</b>
+              <div>{cell.rate !== undefined && <i style={{ width: percent(cell.rate * 100 / scale) }} />}</div>
+              <small>{cell.events} crossings in {count(cell.n)} country-years</small>
+            </a>
+          ))}
+          <div class="between gap"><span>Gap in percentage points</span><strong>{points(group.gap)}</strong></div>
+        </div>
+      ))}
+    </div>
+    <p class="note">Scale 0–{scale}% · V-Dem estimates of political equality across social groups, split at the median before the year of growth or decline · Gaps calculated before rounding. <a class="link" href="#calculation">Definitions ↓</a></p>
+    <div class="finding">
+      <div><small>Difference between gaps</small><b>{points(primary.difference)} pp</b></div>
+      <div><small>95% range by country</small><b>{range(byPlace)} pp</b></div>
+      <div><small>95% range by year</small><b>{range(byYear)} pp</b></div>
+    </div>
+    <p class="note">{bothIncludeZero && <strong>Both ranges include zero. </strong>}Positive values mean a wider downturn gap where power was more unequal. The approximate ranges allow for repeated observations in one country or shared shocks in one year, separately. <a href="#uncertainty" class="link">Uncertainty ↓</a></p>
+  </section>
+
+  <section class="block">
+    <h2>How much does past violence matter?</h2>
+    <p class="note">{priorDeaths.events} of {primary.events} crossings followed at least one recorded death in the prior five years, including the year of growth or decline.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Crossings / cases</th><th>Share</th><th>Gap · more unequal power</th><th>Gap · more equal power</th><th>Difference</th></tr></thead>
+        <tbody>
+          {checks.map(row => (
+            <tr>
+              <td>{row.label}</td><td>{row.events} / {count(row.n)}</td><td>{percent(row.rate)}</td>
+              {row.groups.map(group => <td>{points(group.gap)}</td>)}
+              <td><strong>{points(row.difference)}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Gaps in percentage points · The last two rows change the event. Non-state fighting is measured separately between organized groups.</p>
+    <details>
+      <summary>Show counts behind each gap</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sample</th><th>Power</th><th>GDP per person fell</th><th>Steady or rose</th><th>Gap in points</th></tr></thead>
+          <tbody>{checks.map(row => row.groups.map(group => (
+            <tr>
+              <td>{row.label}</td><td>{group.unequal ? 'More unequal' : 'More equal'}</td>
+              {[group.decline, group.other].map(cell => <td>{cell.events} / {count(cell.n)} · {percent(cell.rate)}</td>)}
+              <td>{points(group.gap)}</td>
+            </tr>
+          )))}</tbody>
+        </table>
+      </div>
+    </details>
+    <p><strong>Persistence</strong> · In {active.events} of {count(active.n)} cases already at 25 or more, deaths stayed at or above 25 the next year ({percent(active.rate)}). Those cases are outside the main test.</p>
+    <details>
+      <summary>Show the {crossings.length} crossings</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Place</th><th>Year</th><th>Deaths a year earlier</th><th>Deaths</th><th>Prior GDP growth per person</th><th>Power two years earlier</th></tr></thead>
+          <tbody>{crossings.map(r => (
+            <tr>
+              <td><a href={byISO[r.iso].url + '#politics'}>{byISO[r.iso].name}</a></td><td>{r.target}</td>
+              <td>{r.past[4]}</td><td><a href={'/conflict/#' + r.iso}>{count(r.deaths)}</a></td>
+              <td><a href={byISO[r.iso].url + '#' + design.growth}>{r.growth.toFixed(2)}%</a></td>
+              <td>{r.unequal ? 'More unequal' : 'More equal'}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>Did the extra information improve prediction?</h2>
+    <p class="note">Earlier years only · {count(primary.n)} matched country-years across {places} places · Lower Brier scores mean smaller errors</p>
+    <div class="paired">
+      <div>
+        <h3>Prediction error</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rule</th><th>Mean estimate</th><th>Brier score</th></tr></thead>
+            <tbody>{metrics.map(m => (
+              <tr><td>{m.label}</td><td>{percent(m.mean)}</td><td><strong>{m.brier.toFixed(6)}</strong></td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p class="note">The three inputs are deaths in the previous five years, a fall in real GDP per person, and political equality below the median. Each splits cases into two groups.</p>
+      </div>
+      <div>
+        <h3>Calibration with all three inputs</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estimate</th><th>Mean</th><th>Observed</th><th>Crossings / cases</th></tr></thead>
+            <tbody>{bins.map(b => (
+              <tr><td>{b.lower}–{b.upper}%</td><td>{percent(b.mean)}</td><td>{percent(b.rate)}</td><td>{b.events} / {count(b.n)}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p class="note">Each band includes its lower edge. The final band includes 100%. Empty bands are omitted. Small groups give unstable rates.</p>
+      </div>
+    </div>
+    <p>Adding GDP and political power to recent violence changed the Brier score by <strong>{change > 0 ? '+' : ''}{change.toFixed(6)}</strong>. Lower is better.</p>
+    <details>
+      <summary>Compare errors year by year</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Crossings / cases</th><th>Observed</th><th>All three mean</th><th>Recent violence Brier</th><th>All three Brier</th></tr></thead>
+          <tbody>{years.map(({ target, history, combined }) => (
+            <tr><td>{target}</td><td>{history.events} / {history.n}</td><td>{percent(history.rate)}</td><td>{percent(combined.mean)}</td><td>{history.brier.toFixed(6)}</td><td>{combined.brier.toFixed(6)}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="block prose" id="calculation">
+    <h2>How to reproduce the test</h2>
+    <a class="action" href="/conflict-test.csv" download>Download the inputs, outcomes and historical estimates ↓</a>
+    <p class="note">CSV · Adapted from <a href="/conflict/#sources">UCDP 26.1 and V-Dem v16</a> and World Bank WDI · <a href={license}>CC BY-SA 4.0</a></p>
+    <dl>
+      <dt>Deaths</dt><dd><a href="/conflict/#sources">UCDP best estimates</a> of intrastate battle deaths within a place, summed across conflicts by the publisher. The cutoff of 25 is a choice for this test. Crossing it can mean renewed fighting. A zero can miss low-level violence.</dd>
+      <dt>Political power</dt><dd><a href="/conflict/#sources">V-Dem v2pepwrsoc</a> two years before the outcome. Lower estimates indicate less equal political power across social groups. Use every atlas place with a value that year to find the median. Ties join the more equal half. This estimate cannot identify motives, national unity or which groups fought.</dd>
+      <dt>Economic decline</dt><dd><a href={indicatorURL(design.growth)}>Real GDP growth per person</a> below 0% one year before the outcome. <a href={growth.url}>World Bank WDI {growth.code}</a> · {release.date} release.</dd>
+      <dt>Coverage</dt><dd>Of {count(possible)} atlas country-years, {count(excluded)} lack one or more inputs. Require all five preceding death counts and both other inputs. Each country-year counts once. {missing + missingOngoing ? 'Missing outcomes exclude ' + (missing + missingOngoing) + ' further cases.' : 'All eligible cases have observed outcomes.'}</dd>
+      <dt>Historical replay</dt><dd>Start with outcomes from 1994–2005. For each later year, divide prior crossings by prior eligible cases in the same group. For empty groups use the recent-violence split, then the pooled rate. Repeat assigns zero to everyone below 25. Average the squared error against 1 for a crossing and 0 otherwise.</dd>
+      <dt id="uncertainty">Uncertainty</dt><dd>Recalculate the difference leaving out one country at a time, then separately one year at a time. Each range extends 1.96 jackknife standard errors either side of the estimate. Neither accounts for both dependencies together or for uncertainty in the source estimates.</dd>
+      <dt>Limits</dt><dd>Earlier violence can depress output. Population size, institutions and missing data can differ between groups. These comparisons cannot establish cause. Histories overlap and the data include revisions that would have been unavailable at the time.</dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .paired { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5%; margin: 1.7rem 0 1rem }
+  .strip-row { display:grid; grid-template-columns:1fr auto; align-items:baseline; margin:1.2rem 0 }
+  .strip-row b { font-size:1.15rem }
+  .strip-row div { grid-column:1/-1; background:var(--mist); height:1rem; margin:.25rem 0 }
+  .strip-row i { display:block; height:100%; background:#879e99 }
+  .strip-row:first-of-type i { background:var(--sea) }
+  .gap { border-top:1px solid var(--hair); padding-top:.7rem }
+  .finding { display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; padding:1.2rem; background:var(--mist) }
+  .finding b { font:1.8rem var(--book); letter-spacing:-.03em }
+  .finding div:first-child b { color:var(--sea) }
+  summary { padding:1rem 0; color:var(--sea) }
+  details .table-wrap { max-height:26rem }
+  details th { position:sticky; top:0; background:#fcfdfb }
+  .note { max-width:110ch }
+  @media(max-width:780px) {
+    .paired,.finding { grid-template-columns:1fr }
+    .finding div { display:flex; flex-wrap:wrap; gap:.3rem; justify-content:space-between }
+    .finding b { font-size:1.3rem }
+    .strip-row { font-size:.9rem; column-gap:.5rem }
+  }
+</style>

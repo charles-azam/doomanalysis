@@ -1,0 +1,56 @@
+---
+import { balances } from '../../atlas/data.ts'
+import { numberText } from '../../atlas/format.ts'
+import { foodShock, gasShock, asShare, sectors } from '../../atlas/stress.ts'
+const {iso}=Astro.props as {iso:string}
+const sheets=balances.countries[iso]??{}
+const food=sectors.flatMap(id=>{
+ const row=foodShock({sheet:sheets[id]})
+ if(!row)return []
+ const share=(amount?:number)=>asShare({amount,base:row.supply})
+ return [{id,row,share,name:balances.systems.find(s=>s.id===id)!.name}]
+})
+const gas=gasShock({gas:sheets.gas,electricity:sheets.electricity})
+const n=(x?:number)=>x===undefined?'—':numberText(x)
+---
+<section id="stress" class="block">
+ <div class="between"><h2>One year under stress</h2><a class="action" href="/stress/">Compare countries →</a></div>
+ {food.length>0&&<>
+  <p class="note">FAO · 2024 · Gap as a share of domestic supply · Each row tests one product independently</p>
+  <div class="table-wrap">
+   <table><thead><tr><th>Food balance</th><th>30% import cut</th><th>Defer stock building</th><th>Also replace half</th><th>Separate 10% production cut</th></tr></thead>
+   <tbody>{food.map(({name,row,id,share})=>
+    <tr><td><a href={'#balance-'+id}>{name}</a></td><td>{share(row.lost)}</td><td>{share(row.buffered)}</td><td>{share(row.combined)}</td><td>{share(row.harvest)}</td></tr>
+   )}</tbody></table>
+  </div>
+  <details><summary>How much supply is at stake?</summary>
+  <p class="note">Thousand tonnes · Hold exports and all other flows fixed. Cancel only planned additions to stocks, up to the loss. In the third case also source half the original loss elsewhere. The last column changes production alone. A gap above 100% makes fixed commitments infeasible. These are supply balances across all uses, including animal feed.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Product</th><th>Domestic supply</th><th>Imports × 30%</th><th>Stock increase available to defer</th><th>Production × 10%</th></tr></thead>
+   <tbody>{food.map(({name,row,id})=><tr><td><a href={'#balance-'+id}>{name}</a></td><td>{n(row.supply)}</td><td>{n(row.imports)} × 0.30 = {n(row.lost)}</td><td>{n(row.flexible)}</td><td>{row.harvest===undefined?'—':n(row.production)+' × 0.10 = '+n(row.harvest)}</td></tr>)}</tbody>
+  </table></div></details>
+ </>}
+ {gas&&<div class="fuel">
+   <h3>From gas to electricity</h3>
+   <p class="note">2025 · 30% less imported dry gas · Assume proportional rationing, unchanged exports and stocks, no fuel switching or other replacement</p>
+   <div class="steps">
+   <a href="#balance-gas"><small>Gas imports lost</small><b>{n(gas.lost)} billion m³</b><small>{n(gas.imports)} × 30%</small></a>
+   <a href="#balance-gas"><small>Share of gas consumption</small><b>{asShare({amount:gas.lost,base:gas.consumption})}</b><small>{n(gas.lost)} ÷ {n(gas.consumption)} billion m³</small></a>
+   {gas.power&&<>
+    <a href="#balance-electricity"><small>Gas generation lost</small><b>{n(gas.power.twh)} TWh</b><small>{n(gas.power.generation)} TWh × {asShare({amount:gas.lost,base:gas.consumption})}</small></a>
+    <a href="#balance-electricity"><small>Share of power demand</small><b>{asShare({amount:gas.power.twh,base:gas.power.demand})}</b><small>{n(gas.power.twh)} ÷ {n(gas.power.demand)} TWh</small></a>
+   </>}
+   </div>
+   {!gas.power&&<p class="note">{gas.share>1?'The lost imports exceed consumption. Fixed commitments would be infeasible.':'Matching 2025 power data unavailable.'}</p>}
+   <small>US EIA and Ember · The power calculation assumes constant conversion efficiency and electricity trade. It cannot predict outages.</small>
+ </div>}
+ {!gas&&!food.length&&<p class="note">No comparable supply balance for this experiment.</p>}
+ <p class="note">Hypothetical shocks · No probability attached · Missing inputs stay blank or show a dash · <a href="/scenarios/" class="link">Compare alternative suppliers →</a></p>
+</section>
+<style>
+ .fuel{margin:24px 0 15px}
+ .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:12px 0}
+ .steps a{padding:14px;background:#edf5f2}
+ .steps b{display:block;font:25px var(--book);letter-spacing:-.03em;color:var(--sea);margin:7px 0}
+ @media(max-width:850px){.steps{grid-template-columns:1fr 1fr}.steps b{font-size:21px}}
+</style>

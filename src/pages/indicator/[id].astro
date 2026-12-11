@@ -32,6 +32,8 @@ const layer = { year, rows, name: i.name, unit: i.unit, id: i.id }
 <Atlas title={i.name}>
   <div class="overline"><a href={groupURL(i.group)}>{groups[i.group]} / Indicator</a><span>{i.code}</span></div>
   <h1>{i.name}</h1>
+  {i.id === 'life_expectancy' && <p><a class="action" href="/life-expectancy/">What caused the dip in 2020–21? →</a></p>}
+  {i.group === 'institutions' && <p><a class="action" href="/conflict/">Political inclusion and conflict history →</a></p>}
   <div class="hero">
     {rows.length > 0 && <MapView client:load layers={[layer]} />}
     <section class="pulse">

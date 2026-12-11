@@ -1,0 +1,225 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO, load } from '../atlas/data.ts'
+import { annualSupply, supplyErrors, supplyReplay, supplyRule, type SupplyHistory } from '../atlas/supply-test.ts'
+
+const data = load<SupplyHistory>('supply-history')
+const pct = (v: number) => (v * 100).toFixed(2) + '%'
+const signed = (v: number) => (v < 0 ? '−' : v > 0 ? '+' : '') + pct(Math.abs(v))
+const count = (v: number) => v.toLocaleString('en-US')
+const sample = annualSupply(data)
+const areas = sample.map(p => ({
+  ...p, label: byISO[p.iso]?.name ?? p.name,
+  byYear: new Map(p.changes.map(c => [c.year, c])),
+  lowest: p.changes.toSorted((a,b) => a.change - b.change)[0],
+})).sort((a,b) => (a.lowest?.change ?? Infinity) - (b.lowest?.change ?? Infinity) || a.label.localeCompare(b.label))
+const comparisons = areas.reduce((n,p) => n + p.changes.length, 0)
+const events = areas.flatMap(p => p.events.map(c => ({ ...c, label: p.label, iso: p.iso }))).sort((a,b) => a.change - b.change)
+const affected = areas.filter(p => p.events.length).length
+const annual = Array.from({length:14}, (_,i) => {
+  const year = 2011 + i
+  return { year, events: events.filter(e => e.year === year), n: areas.filter(p => p.byYear.has(year)).length }
+})
+const replay = supplyReplay({ sample })
+const cases = replay.flatMap(row => row.cases)
+const eligible = replay.reduce((n,row) => n + row.eligible, 0)
+const result = supplyErrors({ cases })
+const models = [
+  { title: 'Pooled frequency', value: result.pooled },
+  { title: 'Always no event', value: result.rate },
+  { title: 'Local frequency', value: result.local },
+  { title: 'Repeat last event status', value: result.persistence },
+]
+const scale = Math.max(...models.map(m => m.value))
+const bands = Array.from(new Set(cases.map(c => c.local))).sort((a,b) => a-b).map(local => ({
+  frequency: local, ...supplyErrors({ cases: cases.filter(c => c.local === local) }),
+}))
+const csv = ['year,iso3,pooled,local,persistence,observed_event',...cases.map(c => [c.year,c.iso,c.pooled,c.local,c.persistence,c.outcome].join(','))].join('\n')
+const years = [2010,...annual.map(a => a.year)]
+---
+<Atlas title="When did food supply fall sharply?" description="Annual FAO dietary energy estimates for 2010–2024 and a historical test of whether past declines helped identify later ones.">
+  <div class="overline"><a href="/balance/diet/">Food / Dietary supply</a><a href="#sources">FAOSTAT · Data & method ↓</a></div>
+  <h1>When did food supply fall sharply?</h1>
+  <p>We count a drop of at least <a class="link" href="#sources">{supplyRule.percent}%</a> in calories available per person per day from one year to the next. FAO measures supply before household waste.</p>
+
+  <div class="duo overview">
+    <section>
+      <h2>{events.length} drops across {affected} places</h2>
+      <p class="note">{count(comparisons)} annual comparisons · Select a square to see the place and year</p>
+      <div class="stacks">
+        {annual.map(row => <div>
+          <b>{row.events.length}</b>
+          {row.events.map(e => <a href={'#'+e.iso} title={e.label+' · '+e.year+' · '+signed(e.change)} aria-label={e.label+' in '+e.year+', '+signed(e.change)}></a>)}
+          <span>{String(row.year).slice(2)}</span>
+        </div>)}
+      </div>
+      <p class="note">2011–2024 · One square per drop · <a class="link" href="#counts">Annual coverage ↓</a></p>
+      <details id="counts">
+        <summary>All drops by year</summary>
+        <table>
+          <thead><tr><th>Year</th><th>Drops / pairs</th><th>Places</th></tr></thead>
+          <tbody>{annual.map(a => <tr>
+            <td>{a.year}</td><td>{a.events.length} / {a.n}</td>
+            <td class="names">{a.events.map(e => <a href={'#'+e.iso}>{e.label}</a>)}</td>
+          </tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+    <section>
+      <h2>Largest one-year drops</h2>
+      <p class="note">Change from the previous year · kcal per person per day</p>
+      {events.slice(0,5).map(e => <a class="drop" href={'#'+e.iso}>
+        <span>{e.label}<small>{e.year-1} → {e.year}</small></span>
+        <span><i style={{width:100*e.change/events[0].change+'%'}}></i><small>{count(e.prior)} → {count(e.current)}</small></span>
+        <strong>{signed(e.change)}</strong>
+      </a>)}
+    </section>
+  </div>
+  <div class="strip">
+    <span>Explore</span><a href="#countries">{areas.length} countries & territories ↓</a>
+    <a href="#replay">Historical test ↓</a><a href="/stress/">Supply disruption scenarios →</a>
+  </div>
+
+  <section class="block" id="countries">
+    <div class="between"><h2>Every annual change</h2><input placeholder="Filter places" type="search" aria-label="Filter places" data-filter="areas"/></div>
+    <p class="note">Sorted by lowest annual change · Select a place for its FAO estimates</p>
+    <div class="legend note">
+      <span><i class="severe">↓</i>Fall of 5% or more</span><span><i class="mild"></i>Smaller fall</span>
+      <span><i class="other"></i>Flat or up</span><span><i class="gap"></i>Missing pair</span>
+    </div>
+    <div class="matrix">
+      <div class="line labels">
+        <span>Place</span><span>Lowest</span>
+        {annual.map(a => <span>{String(a.year).slice(2)}</span>)}<span></span>
+      </div>
+      <div id="areas">
+        {areas.map(p => <details id={p.iso} data-search={p.iso+' '+p.label+' '+p.name}>
+          <summary class="line">
+            <span>{p.label}</span>
+            <span>{p.lowest ? signed(p.lowest.change) : '—'}</span>
+            {annual.map(({ year }) => {
+              const c = p.byYear.get(year)
+              return <i class={!c ? 'gap' : c.event ? 'severe' : c.change < 0 ? 'mild' : 'other'} title={year+' · '+(c ? signed(c.change) : 'Missing pair')}>{c?.event ? '↓' : ''}</i>
+            })}
+            <span class="plus">+</span>
+          </summary>
+          <div class="readings">
+            <div class="between">
+              <strong>{p.events.length} drops of ≥5% in {p.changes.length} comparisons</strong>
+              {byISO[p.iso] && p.series[2024] && <a class="action" href={'/balance/diet/#'+p.iso}>2024 dietary balance →</a>}
+            </div>
+            <p class="note">{p.name} · FAO estimates · kcal per person per day · Change from previous year</p>
+            <div class="values">
+              {years.map(year => {
+                const c = p.byYear.get(year)
+                return <div class:list={{event:c?.event}}>
+                  <small>{year}</small>{p.series[year]?.[0].toFixed(2) ?? '—'}<small>{c ? signed(c.change) : '—'}</small>
+                </div>
+              })}
+            </div>
+          </div>
+        </details>)}
+        <p data-empty hidden>No matching places</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="replay">
+    <h2>Did earlier drops help identify later ones?</h2>
+    <p class="note">Retrospective test · {supplyRule.firstTarget}–{supplyRule.lastTarget} · {result.hits} drops in {count(result.count)} scored cases · {eligible - result.count} missing outcomes</p>
+    <div class="duo">
+      <div>
+        <h3>Error on the same cases</h3>
+        <p class="note">Brier score · Mean squared error · Lower is better</p>
+        {models.map(m => <a class="bar" href="#sources">
+          <span>{m.title}</span><i style={{ width: 100*m.value/scale+'%' }}></i><b>{m.value.toFixed(5)}</b>
+        </a>)}
+      </div>
+      <div>
+        <h3>How often did drops recur?</h3>
+        <p class="note">Group cases by the number of drops in the five earlier years used for the test</p>
+        <table>
+          <thead><tr><th>Earlier drops</th><th>Later drops / cases</th><th>Observed</th></tr></thead>
+          <tbody>{bands.map(b => <tr><td>{Math.round(b.frequency*supplyRule.history)} in 5</td><td>{b.hits} / {count(b.count)}</td><td>{pct(b.rate)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+    <p>{bands[0].hits} of the {result.hits} drops occurred where the preceding five years used for the test showed none. Several places can face the same shock, and consecutive tests reuse much of the same history.</p>
+    <details id="scores">
+      <summary>Check the scores year by year</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Earlier years</th><th>Earlier drops / pairs</th><th>Eligible</th><th>Drops / scored</th><th>Pooled error</th><th>Local error</th><th>Repeat error</th></tr></thead>
+          <tbody>{replay.map(r => {
+            const s = supplyErrors({ cases:r.cases })
+            return <tr>
+              <td>{r.year}</td><td>{r.from}–{r.through}</td><td>{r.events} / {r.n}</td><td>{r.eligible}</td><td>{s.hits} / {s.count}</td>
+              <td>{s.pooled.toFixed(5)}</td><td>{s.local.toFixed(5)}</td><td>{s.persistence.toFixed(5)}</td>
+            </tr>
+          })}</tbody>
+        </table>
+      </div>
+    </details>
+    <a class="action download" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)} download="dietary-supply-test-2018-2024.csv">Download scored cases · CSV ↓</a>
+  </section>
+
+  <section class="block prose" id="sources">
+    <h2>Sources & calculations</h2>
+    <p><a href={data.url}>FAO. 2026. FAOSTAT, Food Balances (2010–)</a> · <a href="https://www.fao.org/statistics/highlights-archive/highlights-detail/food-balance-sheets-2010-2024/en">Release {data.source.release}</a> · Accessed {data.retrieved} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <dl>
+      <dt>Measure</dt><dd><a href={data.source.url}>Normalized data, ZIP</a> · Grand Total (2901), food supply (664). FAO marks these figures as estimates. <a href="https://www.fao.org/4/X9892E/X9892e02.htm">National availability</a> cannot identify individual intake, hunger or the cause of a decline.</dd>
+      <dt>Coverage</dt><dd>{areas.length} countries and territories have at least one estimate, {areas.filter(p => p.series[2024]).length} in 2024. Mainland China, Hong Kong, Macao and Taiwan enter separately. We exclude regional and world aggregates.</dd>
+      <dt>Event</dt><dd>Compare consecutive years only. Count a drop if the newer value is at most 95% of the earlier value, before display rounding. The 5% cutoff defines this test. It has no nutritional interpretation.</dd>
+      <dt>Timing</dt><dd>For each target year T, take five annual changes ending in T−3. For example, the 2024 test uses changes from 2017 through 2021. This allows for the publication lag seen in the 2026 release. Earlier vintages and publication dates can differ.</dd>
+      <dt>Benchmarks</dt><dd>Require all five changes. Divide each place’s drops by five for the local rate. Pool the same observations across eligible places for the pooled rate. Repeat uses the last available event status. Always no event gives zero every time.</dd>
+      <dt>Scoring</dt><dd>Fit before checking outcomes. Square the difference between each rule’s value and the observed event (1 or 0), then average over observed place-years with equal weights. This replay uses revised estimates. It issues no forecast.</dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .overview {margin:34px 0}
+  .stacks {display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:12px 0 0;min-height:188px}
+  .stacks div {display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px;font-size:13px}
+  .stacks span {border-top:1px solid var(--hair);padding-top:6px;margin-top:3px;width:100%;text-align:center;color:var(--quiet)}
+  .stacks a {background:var(--sea);width:min(100%,24px);aspect-ratio:1;border-radius:2px}
+  .stacks a:hover,.bar i {background:#24897d}
+  .names {white-space:normal}
+  .names a {display:inline-block;margin-left:12px}
+  .drop {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 68px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--hair);font-size:14px}
+  .drop i {display:block;height:10px;background:#a8421c}
+  .drop small {font-size:12px}
+  .drop strong {text-align:right}
+  .legend {display:flex;flex-wrap:wrap;gap:6px 14px}
+  .legend span {display:flex;align-items:center;gap:4px}
+  .legend i {width:15px;height:15px}
+  .severe,.mild,.other,.gap {display:grid;place-items:center;height:22px;font:14px/1 system-ui}
+  .severe {background:#a8421c;color:white}
+  .mild {background:#efd7c4}
+  .other {background:#d4e9e3}
+  .gap {background:repeating-linear-gradient(45deg,transparent 0 3px,var(--hair) 3px 4px)}
+  .matrix {max-height:62vh;overflow:auto;scrollbar-color:#b3c9c1 transparent;scroll-padding-top:50px;margin-top:12px}
+  .line {display:grid;grid-template-columns:minmax(0,4fr) 80px repeat(14,minmax(0,1fr)) 25px;align-items:center;gap:3px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--hair)}
+  .line span:first-child {overflow-wrap:anywhere}
+  .line span:nth-child(2) {text-align:right;padding-right:10px}
+  .labels {position:sticky;top:0;background:#fcfdfb;color:var(--quiet);font-size:12px;text-align:center}
+  .labels span:first-child {text-align:left}
+  summary:hover,.drop:hover,.readings {background:var(--mist)}
+  .readings {padding:14px;font-size:14px}
+  .values {display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:4px}
+  .values div {background:white;padding:6px;text-align:center}
+  .values .event {background:#f9ddc9}
+  .event small {color:#783517}
+  .download {margin-top:12px}
+  @media(max-width:760px) {
+    .stacks {gap:3px;min-height:153px}
+    .drop small {font-size:11px}
+    .line {grid-template-columns:repeat(14,minmax(0,1fr));gap:2px 3px;font-size:13px}
+    .line span:first-child {grid-column:1 / 10}
+    .line span:nth-child(2) {grid-column:10 / 14}
+    .line span:last-child {grid-area:1 / 14}
+    .labels span:first-child,.labels span:nth-child(2),.labels span:last-child {display:none}
+    .labels {font-size:11px}
+    .bar {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 60px}
+    .readings {padding:8px}
+  }
+</style>

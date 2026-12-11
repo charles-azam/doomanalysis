@@ -1,0 +1,39 @@
+---
+import {histories,labels,printValue,trend, fatalities,political} from '../../atlas/conflict.ts'
+const {iso}=Astro.props as {iso:string}
+const rows=histories[iso]??[]
+const communal=trend({rows,field:'communal'}).last
+const url='/conflict/#'+iso
+const groups=[{caption:'UCDP · Estimated deaths within borders · Includes internationalized internal conflicts',fields:fatalities},{caption:'V-Dem · Expert estimates on separate scales · Select for definitions and uncertainty',fields:political}]
+---
+<section id="politics" class="block">
+ <div class="between"><h2>Internal politics & conflict</h2><a class="action" href={url}>Full history →</a></div>
+ {groups.map(g=><div>
+  <p class="note">{g.caption}</p>
+  <div class="metrics">
+   {g.fields.map(field=>{
+    const t=trend({rows,field})
+    return <a href={url}>
+     <span>{labels[field]}</span>
+     {t.last?<><b>{printValue({value:t.last.value})} <small>{t.last.year}</small></b>
+     <svg viewBox="0 0 216 50" role="img" aria-label={labels[field]+' from 1989 to 2025'}>
+      <path d={'M0 '+t.zero+'H216'} stroke="#bccbc6"/>
+      <path d={t.d} fill="none" stroke={g.fields===political?'#05665e':'#ac4f2b'} stroke-width="2.1" stroke-linecap="round"/>
+     </svg>
+     <small>{t.n} observations · 1989–2025</small></>:<small>Unavailable</small>}
+    </a>
+   })}
+  </div>
+ </div>)}
+ {communal&&<p><a class="link" href={url}>Communal fighting · {communal.year} · {communal.value} opposing {communal.value===1?'pair':'pairs'} →</a></p>}
+ <p class="note">UCDP counts pairs of informal groups mobilized along communal lines. <a class="link" href="/conflict/#sources">UCDP 26.1 and V-Dem v16 · Credits, definitions and licences</a></p>
+ <p class="note">Each chart has its own scale. A recorded zero can reflect coverage limits. <a class="link" href="/conflict-test/">Did economic declines precede internal fighting? →</a></p>
+</section>
+<style>
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.metrics a{padding:14px 18px;border:1px solid var(--hair);border-radius:8px;font-size:14px}
+.metrics b{display:block;font:28px var(--book);margin:4px 0}
+.metrics b small{display:inline}
+.metrics svg{width:100%;height:54px}
+@media(max-width:680px){.metrics{grid-template-columns:1fr;gap:6px}.metrics a{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 6px;padding:8px 12px}.metrics b{text-align:right;font-size:23px}.metrics svg{height:36px}.metrics small{text-align:right}}
+</style>

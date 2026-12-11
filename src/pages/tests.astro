@@ -1,0 +1,52 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { countries,load } from '../atlas/data.ts'
+import { histories } from '../atlas/conflict.ts'
+import { eligible,replay as conflictReplay,score } from '../atlas/conflict-test.ts'
+import {annualSupply,supplyErrors,supplyReplay,type SupplyHistory} from '../atlas/supply-test.ts'
+import {forecastPanel,replay,scores} from '../atlas/forecast.ts'
+const economic=scores({results:replay({panel:forecastPanel({countries})}).results})
+const {scored}=conflictReplay({cases:eligible({histories,countries,measure:'intra'})})
+const conflict=score({rows:scored,rule:'combined'})
+const food=supplyErrors({cases:supplyReplay({sample:annualSupply(load<SupplyHistory>('supply-history'))}).flatMap(f=>f.cases)})
+const panels=[
+ {title:'Real GDP per person falls',url:'/forecasts/',period:'2006–2025',hits:economic.declines,n:economic.n,a:'Local and pooled average',b:'Pooled history',v:economic.blended,ref:economic.pooled, status:'2027 forecast on record'},
+ {title:'Deaths in internal fighting rise to 25+',url:'/conflict-test/',period:'2006–2025',hits:conflict.events,n:scored.length,a:'History, GDP and power',b:'Recent violence alone',v:conflict.brier,ref:score({rows:scored,rule:'history'}).brier,status:'Historical test only'},
+ {title:'Food supply per person falls at least 5%',url:'/supply-test/',period:'2018–2024',hits:food.hits,n:food.count,a:'Local history',b:'Pooled history',v:food.local,ref:food.pooled,status:'Historical test only'},
+]
+---
+<Atlas title="Evidence and forecasts">
+ <div class="overline"><span>Model evaluation</span><a href="/method/">Sources & method ↗</a></div>
+ <h1>Can we predict the past?</h1>
+ <p class="note">Forecasts reconstructed year by year using revised data · Brier score measures mean squared probability error · Lower is better</p>
+ {panels.map(p=><a href={p.url} class="result">
+  <div><small>{p.period} · {p.status}</small><h2>{p.title} ↗</h2><span>{p.hits.toLocaleString('en-US')} events / {p.n.toLocaleString('en-US')} country-years</span></div>
+  <div>{[[p.a,p.v],[p.b,p.ref]].map(([label,v])=><div class="rule">
+    <strong>{label}</strong><b>{Number(v).toFixed(6)}</b>
+    <div><i style={'width:'+Number(v)/Math.max(p.v,p.ref)*100+'%'}></i></div>
+  </div>)}
+  <small>{p.v>p.ref?'The simpler rule had lower error.':'The combined rule had lower error.'}</small></div>
+ </a>)}
+ <p class="note">Compare rules within one chart only. Bars start at zero and end at the larger error in that pair. Rare outcomes make even a poor model look accurate. Each test links to its sample, assumptions and errors. Revisions and reporting delays limit what the replay tells us.</p>
+ <section class="block prose">
+  <h2>What would it take to estimate P(doom)?</h2>
+  <dl>
+   <dt>Define the loss</dt><dd>Human extinction and a lasting collapse of living conditions are distinct outcomes. Specify the population, threshold, duration and evidence for recovery before assigning either a probability.</dd>
+   <dt>Measure exposure</dt><dd><a href="/scenarios/">Trade scenarios</a> track exports, competing buyers and replacement capacity. <a href="/stress/">Domestic balances</a> test food and energy shocks separately. Neither experiment maps a lost tonne directly to a household outcome.</dd>
+   <dt>Test how shocks spread</dt><dd>Estimate how stocks, substitution, prices and policy alter the effect on households. Test the same mechanism on other countries and years. A political association alone cannot establish cause.</dd>
+   <dt>Account for joint risk</dt><dd>Countries share shocks. A drought, price spike and fiscal crisis can be parts of one episode. Counting them independently would distort estimates of world losses.</dd>
+   <dt>Open question</dt><dd>We have no validated path from these local outcomes to irreversible global loss. P(doom) remains unestimated. The <a href="/futures/">archived simulation</a> records the older experiment.</dd>
+  </dl>
+ </section>
+ <div class="strip"><span>More evidence</span><a href="/life-expectancy/">The pandemic dip →</a><a href="/conflict/">Conflict histories →</a><a href="/abundance/">What would abundance take? →</a></div>
+</Atlas>
+<style>
+.result{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:28px 0;border-top:1px solid var(--hair);align-items:center}
+.result h2{margin:8px 0}
+.result:hover{text-decoration:none;background:#f6faf8}
+.rule{display:grid;grid-template-columns:1fr auto;gap:4px;margin:6px 0 12px;font-size:14px}
+.rule div{grid-column:1/-1;background:var(--mist)}
+.rule i{display:block;height:9px;background:var(--sea)}
+.rule+.rule i{background:#bd6942}
+@media(max-width:720px){.result{grid-template-columns:1fr;gap:12px}}
+</style>

@@ -22,7 +22,7 @@ for (const file of globSync('**/index.html', { cwd: 'dist' })) {
     ids.add(id)
   }
   for (const [, href] of body.matchAll(/<a\s[^>]*?href="([/#][^"]*)"/g)) {
-    const target = new URL(href, 'https://doomanalysis.com' + url)
+    const target = new URL(href.replace(/&(?:amp|#38|#x26);/gi, '&'), 'https://doomanalysis.com' + url)
     if (target.origin === 'https://doomanalysis.com') links.set(target.pathname + target.hash, url)
   }
   const main = body.split('<main')[1]?.split('</main>')[0] ?? ''
@@ -37,6 +37,7 @@ for (const entry of entries) {
 }
 for (const [href, from] of links) {
   const [url, id] = href.split('#')
+  if (/^\/[a-z-]+\.(csv|json|txt)$/.test(url) && !id && statSync(join('dist', url)).size > 0) continue
   if (!pages.has(url) || (id && !pages.get(url)?.has(id))) issues.add('Broken ' + href + ' from ' + from)
 }
 for (const place of places) assert.ok(pages.has(place.url), place.url)

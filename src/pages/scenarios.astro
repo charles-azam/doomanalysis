@@ -1,0 +1,28 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { Scenario } from '../components/atlas/Scenario.tsx'
+import { load, trade, byISO } from '../atlas/data.ts'
+import type { Markets } from '../atlas/scenarios.ts'
+const {markets} = load<{markets: Markets}>('shipments')
+const locations = Object.fromEntries(Object.entries(trade.names).map(([iso,name])=>[iso,byISO[iso]??{iso,name,url:''}]))
+---
+<Atlas title="Two futures for world trade" description="Follow an export shock through the world’s supply network. Compare competing orders with and without extra shipments, year by year.">
+ <Scenario client:load markets={markets} locations={locations}/>
+ <div class="strip"><span>2022–2024</span><a href="/trade-history/">When exports fell, did other suppliers fill the gap? →</a></div>
+ <section class="block prose" id="rules">
+  <h2>How the two futures work</h2>
+  <dl>
+   <dt>Starting point</dt><dd>Repeat 2024 bilateral shipments every year through 2035. The 2026 starting point is hypothetical. Use the same six-digit product in metric tonnes throughout. Exclude routes without weights. Re-exports can count the same goods more than once.</dd>
+   <dt>Disruption</dt><dd>From 2027, reduce every recorded shipment from one exporter by the same fraction. After the selected number of years, halve the cut for one year, then restore trade. The map shows up to ten links, including the selected buyer when exposed.</dd>
+   <dt>Fixed supply</dt><dd>Other exporters keep shipping exactly their original quantities. Lost imports equal the recorded amount from the selected exporter times the cut.</dd>
+   <dt>Expansion</dt><dd>Buyers divide their lost tonnes among existing alternative suppliers in proportion to earlier shipments. Each route can add at most 50% of its old volume. Each exporter can add at most 10% of its total exports. Both limits start at zero in 2027, reach half strength in 2028 and full strength in 2029.</dd>
+   <dt>Competition</dt><dd>When combined orders exceed a supplier’s limit, every buyer receives the same fraction of its capped order. Unfilled orders stay open for that year. Each year starts again from the same baseline. No inventories or outstanding orders carry over.</dd>
+   <dt>Interpretation</dt><dd>The timing and capacity limits are illustrative assumptions. The experiment measures unfilled trade volume. It cannot infer prices, domestic scarcity, hunger or violence. No scenario receives probability weight. “Another scenario” draws a different example uniformly from the catalogue.</dd>
+   <dt>Coverage</dt><dd>For each product, the eight largest exporters by measured weight, three cuts and three durations. Missing routes cannot establish zero trade. Unmapped territories still enter the arithmetic. The export source is always teal.</dd>
+   <dt>Data quality</dt><dd>BACI reconciles estimates from trade reports. Weight or reporting errors can change rankings and results. The UAE–Thailand crude oil route and Singapore–Indonesia rice route have unusually low reported dollar values per tonne. We keep the original quantities.</dd>
+   <dt>Reproduce</dt><dd><a href="/shipments.json" download>All routes and quantities ↓</a> · <a href="/scenarios.txt">Calculation code ↗</a>. Use the six-digit product code, scenario number and year. Each route lists exporter, buyer and metric tonnes. A null means weight unavailable.</dd>
+   <dt>Source</dt><dd><a href={trade.url}>CEPII BACI HS22 v202601</a> · 2024 provisional · Gaulier and Zignago (2010), CEPII Working Paper 2010-23 · Selected flows, shortened product names and scenario calculations · <a href={trade.licenseUrl}>Etalab Open Licence 2.0</a>.</dd>
+  </dl>
+ </section>
+ <div class="strip"><span>Continue</span><a href="/stress/">Domestic supply →</a><a href="/supply-test/">Food history →</a><a href="/conflict-test/">Political stress →</a></div>
+</Atlas>

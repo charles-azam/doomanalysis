@@ -31,7 +31,7 @@ ATLAS_CACHE="$HOME/.cache/doom-atlas" npm run atlas:refresh
 (cd pipeline && uv run python -m pytest -q)
 ```
 
-The five importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
+The eight importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
 
 ## Extend the atlas
 
@@ -39,6 +39,12 @@ The five importers pin inputs and stop when the publisher changes a file. Review
 - A balance or bilateral flow needs a source register, explicit units and boundaries, input verification and accounting tests. Use `balances.py` and `trade.py` as examples. Keep overlapping categories separate.
 - Curate country questions in `src/atlas/focus.ts`. Compute each fact from a linked observation, trade row or physical balance. Absent evidence stays absent. A theme is an editorial choice.
 - [Projection](research/v1/population.md), [debt scenario](research/v1/debt.md), [abundance calculation](research/v1/abundance.md) and [forecast](research/v1/forecasting.md) illustrate distinct types of claims. Only the last assigns a probability.
+
+## Conditional scenarios and historical tests
+
+- [Trade scenarios](research/v1/scenarios.md) follow individual HS6 shipments in tonnes. Compare the two branches with the [matched-route history](https://doomanalysis.com/trade-history/). The domestic experiments have their own activity and stock boundaries.
+- [Violence and politics](research/v1/conflict.md) and the [historical conflict test](research/v1/conflict-test.md) use UCDP and V-Dem. The conflict importer runs as a standalone uv script with its own dependency metadata.
+- [Dietary supply](research/v1/supply-test.md) and [life expectancy](research/v1/life.md) preserve annual histories. See [/tests/](https://doomanalysis.com/tests/) for historical forecast errors. P(doom) remains unestimated.
 
 ## Archived simulation
 

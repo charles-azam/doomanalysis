@@ -1,0 +1,82 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import {load,trade,byISO} from '../atlas/data.ts'
+import type {Markets} from '../atlas/scenarios.ts'
+import {historyScreen,offsets} from '../atlas/trade-history.ts'
+const years={...load<{years:Record<number,Markets>}>('shipments-prior').years,2024:load<{markets:Markets}>('shipments').markets}
+const screen=historyScreen({years})
+const events=screen.filter(r=>r.episode)
+const all=offsets({buyers:events.flatMap(r=>r.buyers)})
+const high=offsets({buyers:events.filter(r=>r.initial/r.total>=0.9).flatMap(r=>r.buyers)})
+const pct=(fraction:number)=>fraction>0&&fraction<0.001?'Under 0.1%':(100*fraction).toFixed(1)+'%'
+const tonnes=(kg:number)=>(kg/1000).toLocaleString('en-US',{maximumFractionDigits:3})
+const name=(iso:string)=>byISO[iso]?.name??trade.names[iso]??iso
+const id=(r:typeof screen[number])=>[r.year,r.origin,r.code].join('-')
+const csv=['end_year,hs6,exporter,prior_export_kg,matched_prior_kg,matched_end_kg,drop_25pct,buyers_losing,eligible_buyers,more_from_others,full_offset,loss_kg,offset_kg',...screen.map(r=>{
+ const o=offsets(r)
+ return [r.year,r.code,r.origin,r.total,r.initial,r.end,Number(r.episode),r.losses,o.n,o.more,o.full,o.loss,o.covered].join(',')
+})].join('\n')
+const example=events.find(r=>r.origin==='BRA'&&r.code==='100590'&&r.year===2024)
+const demo=example&&offsets(example)
+---
+<Atlas title="When exporters shipped less" description="What happened to the buyers? Compare changes in existing trade routes across eight products from 2022 through 2024.">
+ <div class="overline"><a href="/scenarios/">← Trade scenarios</a><a href="#method">CEPII BACI · 2022–2024 ↓</a></div>
+ <h1>Did other suppliers fill the gap?</h1>
+ <p>When shipments from a major exporter fell by at least 25%, what happened to buyers who received less?</p>
+ <section class="block">
+  <h2>{all.n} buyer cases across {events.length} export declines</h2>
+  <p class="note">Same product and trade routes in both years · Each buyer can appear more than once · Changes can have many causes</p>
+  {([['Other suppliers shipped enough extra to cover the loss',all.full],['They shipped more, covering part of it',all.more-all.full],['They shipped the same amount or less',all.n-all.more]] as const).map(([label,n])=>
+   <div class="band"><div class="between"><span>{label}</span><b>{n} / {all.n}</b></div><div class="track"><div style={'width:'+100*n/all.n+'%'}></div></div></div>
+  )}
+  {example&&demo&&<a class="example" href={'#'+id(example)}>Brazilian maize, 2024 · Other suppliers covered the full loss in {demo.full} of {demo.n} cases. Across those {demo.n} buyers they covered {pct(demo.covered/demo.loss)} of the lost tonnes. See each buyer ↓</a>}
+  <p class="note">These are simultaneous changes. Prices, demand, harvests and reporting can change together. An offset does not establish a deliberate response or tell us how fast suppliers can expand.</p>
+ </section>
+ <section class="block">
+  <div class="between"><h2>Every qualifying decline</h2><a class="link" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)} download="exporter-screen.csv">All {screen.length} comparisons ↓</a></div>
+  <p class="note">Drop on matched routes · Share of lost tonnes covered across eligible buyers · Open a row for calculations</p>
+  {events.map(r=>{
+   const o=offsets(r)
+   return <details id={id(r)}>
+    <summary><span>{r.year} · {name(r.origin)} · {r.product}</span><span>↓ {pct(1-r.end/r.initial)}</span><b>{o.loss?pct(o.covered/o.loss):'—'} covered</b></summary>
+    <p>{years[2024][r.code].label} · HS {r.code}</p>
+    <p>Matched exports fell from {tonnes(r.initial)} to {tonnes(r.end)} tonnes. These routes account for <strong>{pct(r.initial/r.total)}</strong> of the exporter’s recorded tonnes in {r.year-1}.</p>
+    <p class="note">Of {r.losses} buyers receiving less, {o.n} had another matched supplier. Among those, {o.more} received more from others and {o.full} fully offset their loss. Covered tonnes = {tonnes(o.covered)} of {tonnes(o.loss)} lost.</p>
+    <div class="table-wrap"><table>
+     <thead><tr><th>Buyer</th><th>Loss (t)</th><th>Change from others (t)</th><th>Covered (t)</th></tr></thead>
+     <tbody>{r.buyers.map(b=><tr><td>{byISO[b.buyer]?<a href={byISO[b.buyer].url}>{name(b.buyer)}</a>:name(b.buyer)}</td><td>{tonnes(b.loss)}</td><td>{tonnes(b.change)}</td><td>{tonnes(b.offset)}</td></tr>)}</tbody>
+    </table></div>
+   </details>
+  })}
+ </section>
+ <section class="block prose" id="method">
+  <h2>What counts?</h2>
+  <dl>
+   <dt>Screen</dt><dd>Take eight products and the eight largest exporters of each by recorded tonnes in the earlier year. Compare 2022 with 2023 and 2023 with 2024. Keep exporter–buyer routes with positive weights in both years. Compare each exporter’s total on those routes. A decline of at least 25% matches the smallest cut in the <a href="/scenarios/">scenario catalogue</a>.</dd>
+   <dt>Buyers</dt><dd>Keep buyers who received less from that exporter and had at least one other matching supplier. For each, sum the change from those other suppliers. Count gains up to the loss. Divide their sum by total losses for that episode. No surplus from one buyer covers another’s loss.</dd>
+   <dt>Selection</dt><dd>New and disappearing routes are excluded. Matched routes can account for very little trade. As a sensitivity check, requiring at least 90% of initial exporter tonnes on matched routes leaves {high.n} buyer cases. Other shipments covered the whole loss in {high.full} of them. A shipment can enter several comparisons. Cases are dependent.</dd>
+   <dt>Limits</dt><dd>These estimates can include re-exports and weight errors. A fall on continuing routes can coexist with rising total exports. Annual observations cannot establish an export ban, validate the timing or limits assumed in the scenarios, or establish a change in food consumption.</dd>
+   <dt>Source</dt><dd><a href={trade.url}>CEPII BACI HS22 v202601</a> · Gaulier and Zignago (2010) · Selected flows and calculations · 2024 provisional · <a href={trade.licenseUrl}>Etalab Open Licence 2.0</a>. <a href="/shipments-prior.json" download>2022–23 quantities ↓</a> · <a href="/shipments.json" download>2024 ↓</a>. Each row gives exporter, buyer and metric tonnes or null. Arithmetic uses integer kilograms.</dd>
+  </dl>
+ </section>
+ <div class="strip"><span>Continue</span><a href="/scenarios/">Play a scenario →</a><a href="/stress/">Domestic balances →</a><a href="/supply-test/">Food supply history →</a></div>
+</Atlas>
+<script>
+ function reveal(){const target=document.querySelector('details:target');if(target instanceof HTMLDetailsElement)target.open=true}
+ reveal()
+ window.addEventListener('hashchange',reveal)
+</script>
+<style>
+.band{margin:18px 0}
+.track{height:13px;background:var(--mist);margin-top:5px}
+.track div{height:100%;background:#167069}
+.band+.band .track div{background:#d2934d}
+.band+.band+.band .track div{background:#ae4c31}
+.example{display:block;color:var(--sea);padding:18px;background:#eaf4f1;margin:24px 0 12px}
+details{border-top:1px solid var(--hair);padding:12px 0}
+summary{display:grid;grid-template-columns:1fr 130px 160px 18px;gap:6px;cursor:pointer}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+summary b{color:var(--sea)}
+@media(max-width:680px){summary{grid-template-columns:1fr 1fr 14px;font-size:14px}summary span:first-child{grid-column:1/-1}}
+</style>
