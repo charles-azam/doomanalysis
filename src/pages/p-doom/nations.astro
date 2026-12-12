@@ -1,28 +1,32 @@
 ---
+import Benchmark from '../../components/chronicle/Benchmark.astro'
+import RiskEvidence from '../../components/chronicle/RiskEvidence.astro'
 import Atlas from '../../layouts/Atlas.astro'
 import { nations, record, comparison, runs } from '../../chronicle/national.ts'
+import { female,paired } from '../../chronicle/female.ts'
 import { Nations } from '../../components/chronicle/Nations.tsx'
 const { packet } = record
-const examples = comparison.matches.map(row => ({...row,name:nations.find(p=>p.iso===row.iso)!.name}))
 const context = packet.commonContext
 ---
 <Atlas title="P(doom) by country · 2027–2050" description="Explore subjective estimates of sustained national health collapse. Inspect the threshold, evidence and all three Astra answers for each country and territory.">
  <div class="overline"><span>Model experiment · 12 December 2026</span><a href="/p-doom/">Human extinction by 2100 ↗</a></div>
  <header class="national-intro">
    <h1>P(doom) by country</h1>
-   <p>What are the odds that life expectancy at birth stays at least <b>10 years below the 2020–24 average</b> for five consecutive years between 2027 and 2050?</p>
-   <a class="link" href="#method">GPT-6.3 Astra · Subjective estimates · Calibration unknown ↓</a>
+   <p>What are the odds that life expectancy at birth for both sexes stays at least <b>10 years below the 2020–24 average</b> for five consecutive years between 2027 and 2050?</p>
+   <div><a class="link" href="#method">GPT-6.3 Astra · Subjective estimates · Calibration unknown ↓</a> · <a class="link" href="#benchmark">Model vs history ↓</a> · <a class="link" href="#sensitivity">Test the definition ↓</a></div>
  </header>
- <Nations client:load places={nations} measures={packet.measures}/>
+ <Nations client:load places={nations} measures={packet.measures} female={female} paired={paired.byPlace}/>
  <noscript><p>Country selection requires JavaScript. <a class="link" href="/national.json">Download all estimates and sources.</a></p></noscript>
+ <Benchmark />
+ <RiskEvidence />
  <section class="block prose" id="method">
    <h2>How often has this happened?</h2>
-   <p>Across {comparison.places} countries and territories, {comparison.count} of {comparison.total.toLocaleString('en-US')} historical windows met the rule ({(100*comparison.count/comparison.total).toFixed(2)}%). All came from just {examples.length} places. A single crisis can count in many windows.</p>
-   <p>{examples.map(e=><a style="display:inline-block;margin-right:1em" href={'?country='+e.iso}>{e.name} · {e.count} ↗</a>)}</p>
+   <p>Across {comparison.places} countries and territories, {comparison.count} of {comparison.total.toLocaleString('en-US')} historical windows met the rule ({(100*comparison.count/comparison.total).toFixed(2)}%). All came from just {comparison.matches.length} places. A single crisis can count in many windows.</p>
    <dl>
      <dt>Historical test</dt><dd>For each five-year baseline ending in 1964–1998, skip two years, then check every five-year stretch in the next 24 years. Count each complete window once. The historical share supplies context. It cannot establish the accuracy of the judgments.</dd>
      <dt>What it misses</dt><dd>Period life expectancy applies one year’s mortality rates over a lifetime. A short disaster, a regional crisis or a state collapse can miss this national threshold. A low baseline during the pandemic makes the cutoff harder to reach. <a href="/life-expectancy/">The 2020–21 dip ↗</a></dd>
      <dt>Estimates</dt><dd>Three fresh sessions of the same model saw the same evidence, including the historical comparison and earlier project instructions with Jev forecasts. Their answers can share errors. Each place gets the median only when all three answer. Disagreement measures repeatability, with no confidence interval. The films have no role in this calculation.</dd>
+     <dt>Whose risk?</dt><dd>This is a population measure for both sexes. The new <a href="/women/">comparison of women’s lives</a> describes different outcomes. Its legal, religion, household wealth and AI data were not supplied to the model.</dd>
      <dt>Question</dt><dd>{packet.question} {packet.definition}</dd>
      <dt>Scoring</dt><dd>{packet.resolution}</dd>
      <dt>Data</dt><dd><a href={packet.measures.life_expectancy.url}>{packet.source.publisher}</a> · {packet.source.date} · <a href={packet.source.terms}>{packet.source.license}</a>. The series include estimates and may include interpolation. The selected inputs provide context, with no formula converting an observation into a probability.</dd>

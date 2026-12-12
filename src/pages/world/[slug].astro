@@ -39,6 +39,7 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
   <div class="between headline"><h1>{p.name}</h1><button class="action" data-open>Find another country ↗</button></div>
   <CountryTrends client:load home={{ iso, name: p.name }} places={comparisons} measures={measures} initial={initial} />
   <nav class="jump country-sections" aria-label="Country sections">
+    <a href={'/women/?country='+iso}>Women’s lives ↗</a>
     {sheets.length > 0 && <a href="#balances">Production & use</a>}
     {flow && <a href="#exchange">Trade</a>}
     <a href="#chains">Supply chains</a>
@@ -138,7 +139,7 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
     <summary>Experiments & projections</summary>
     <nav class="jump" aria-label="Related experiments">
       <a href={'/p-doom/nations/?country='+iso}>P(doom) for {p.name} · Model judgment ↗</a>
-      <a href={'/century/?country='+iso}>Follow {p.name} in a fictional future ↗</a>
+      <a href={'/?country='+iso}>Follow {p.name} in a fictional future ↗</a>
       <a href={'/lab/?country='+iso}>Simulate to 2050 ↗</a><a href={'/power/?country='+iso}>Power grid ↗</a><a href={'/reserves/?country='+iso}>Grain reserves ↗</a>
       <a href={'/population/#' + iso}>Population to 2100</a>
       {debt[iso] && <a href={'/debt/#' + iso}>Government debt</a>}

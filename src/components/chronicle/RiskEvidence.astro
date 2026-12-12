@@ -1,0 +1,183 @@
+---
+import { paired } from '../../chronicle/female.ts'
+import { episodes } from '../../chronicle/episodes.ts'
+import { evaluation, repeatability } from '../../chronicle/evaluation.ts'
+import { nations, record } from '../../chronicle/national.ts'
+import { drop, consecutive, type History } from '../../chronicle/threshold.ts'
+
+const { sensitivity, firstHits, misses, baselines, exploratory, validation } = evaluation
+const {tally}=paired
+const { packet, comparison } = record
+const agreement = repeatability({ places: nations })
+const history: Record<string, History> = record.history
+const places = Object.fromEntries(packet.places.map(p => [p.iso, p.name]))
+const format = (n: number) => n.toLocaleString('en-US')
+const duration = (n: number) => n + (n === 1 ? ' year' : ' years')
+const max = Math.max(...sensitivity.map(r => r.places))
+const comparisons = [
+  { title: 'Minimum fall', fixed: 'Five consecutive years', field: 'drop', rows: sensitivity.filter(r => r.consecutive === consecutive) },
+  { title: 'Duration', fixed: 'A fall of at least ten years', field: 'consecutive', rows: sensitivity.filter(r => r.drop === drop).sort((a,b) => a.consecutive-b.consecutive) },
+] as const
+function citation({ iso }: { iso: string }) {
+  const episode = episodes[iso]
+  if (!episode) throw Error('Missing episode source for ' + iso)
+  return {
+    evidence: episode.evidence,
+    title: episode.title + ' · ' + episode.locator,
+    url: episode.url,
+    label: episode.source + ' (' + episode.year + ')',
+  }
+}
+const qualifying = Object.values(firstHits)
+  .sort((a,b) => a.firstYear - b.firstYear || a.iso.localeCompare(b.iso))
+  .map(({ iso, firstYear }) => ({
+    iso,
+    place: places[iso],
+    period: firstYear + '–' + (firstYear + consecutive - 1),
+    count: comparison.byPlace[iso].count,
+    source: citation({ iso }),
+  }))
+const examples = [misses.RWA, misses.KHM].map(row => {
+  const values = Array.from({length: row.last - row.first + 1}, (_,i) => {
+    const year = row.first + i
+    const value = history[row.iso][year]
+    return { year, value, below: value <= row.threshold }
+  })
+  return { ...row, values, place: places[row.iso], source: citation({ iso: row.iso }) }
+})
+const ceiling = 10 * Math.ceil(Math.max(...examples.flatMap(row => row.values.map(r => r.value))) / 10)
+const height = (value: number) => 100 * value / ceiling + '%'
+---
+<section id="sensitivity" class="block" aria-labelledby="sensitivity-title">
+  <h2 id="sensitivity-title">How much does the definition matter?</h2>
+  <p class="note">Life expectancy at birth · {packet.places.length} countries and territories · {format(sensitivity[0].total)} overlapping windows in 1960–2024. Each bar counts distinct places. Bold marks the published rule.</p>
+  <div class="comparisons">
+    {comparisons.map(chart => (
+      <div>
+        <h3>{chart.title}</h3>
+        <p class="note">{chart.fixed}</p>
+        <div class="row keys"><span>{chart.field === 'drop' ? 'Fall' : 'Run'}</span><span>Places</span><span>Windows</span></div>
+        {chart.rows.map(row => (
+          <a class="row measure" href="/evaluation.json" data-issued={row.drop === drop && row.consecutive === consecutive ? 'yes' : 'no'}
+            aria-label={duration(row[chart.field]) + ' · ' + row.places + ' places · ' + row.count + ' qualifying windows · Open calculations'}>
+            <span>{duration(row[chart.field])}</span>
+            <span class="meter" aria-hidden="true"><i style={{width: 100*row.places/max+'%'}}></i></span>
+            <span>{row.places}</span><span>{row.count}</span>
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="comparisons findings">
+    <div>
+      <h3>How similar is today’s baseline?</h3>
+      <p>In 2020–24, <a class="link" href="/evaluation.json">{exploratory.currentPlaces} of {exploratory.currentTotal} places</a> averaged at least {exploratory.minimumMean} years.
+        Of {format(exploratory.historicalWindows)} historical windows starting that high, <strong>{exploratory.historicalHits}</strong> met the rule.</p>
+      <p class="note">Exploratory comparison chosen after seeing the data. A lack of precedents cannot rule out future shocks.</p>
+    </div>
+    <div>
+      <h3>How often does the map change?</h3>
+      <p>Run B gave a lower estimate than both A and C in <a class="link" href="/national.json">{agreement.bLower} of {agreement.total} places</a>.
+        For <strong>{agreement.bandChanges}</strong>, the three estimates span more than one map colour.</p>
+      <p class="note">All sessions used the same model and evidence. Agreement measures repeatability. Accuracy remains unknown.</p>
+    </div>
+  </div>
+  <h3 id="female">What changes when we look at women?</h3>
+  <p>Using <a class="link" href="https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN">female life expectancy at birth</a> and its own five-year average, {tally.both+tally.femaleOnly} of {format(tally.total)} paired windows met the rule. The combined series crossed it in {tally.both+tally.combinedOnly}.</p>
+  <p class="note"><a class="link" href="/evaluation.json">{tally.both} windows met both tests, {tally.femaleOnly} only the female test and {tally.combinedOnly} only the combined test.</a> These are national estimates across all wealth groups. Only the combined measure defines the forecast. <a class="link" href="/women/#survey">Explore surveys by household wealth ↗</a></p>
+  <h3 id="qualifying-title">Where the five-year rule was met</h3>
+  <p class="note">First qualifying stretch per place. A single crisis can count in several windows. The linked studies give historical context and cannot establish why a place crossed the cutoff.</p>
+  <table aria-labelledby="qualifying-title">
+    <thead>
+      <tr><th scope="col">Place · first run</th><th scope="col">Windows</th><th scope="col">Historical context · source and publication year</th></tr>
+    </thead>
+    <tbody>
+      {qualifying.map(row => (
+        <tr>
+          <th scope="row"><a class="link" href={'?country='+row.iso+'#baseline'}>{row.place} ↗</a><small>{row.period}</small></th>
+          <td><a href="/evaluation.json">{row.count}</a></td>
+          <td>{row.source.evidence}{' '}<a class="link" href={row.source.url} title={row.source.title}>{row.source.label} ↗</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <h3 class="counterexamples">Two severe falls that the five-year rule misses</h3>
+  <p class="note">Annual estimates in years, from zero to {ceiling}. Orange marks years at or below the dashed cutoff, ten years under each historical mean.</p>
+  <div class="comparisons examples">
+    {examples.map(row => (
+      <div>
+        <div class="case-heading">
+          <a class="link" href={'?country='+row.iso+'#baseline'}>{row.place} ↗</a>
+          <strong>Longest run · {duration(row.longest)}</strong>
+        </div>
+        <div class="note">{row.baselineEnd-4}–{row.baselineEnd} mean · {row.mean.toFixed(2)} years. Low in {row.lowYear} · {row.lowValue.toFixed(2)} years.</div>
+        <a class="trace" href="/evaluation.json"
+          aria-label={row.place + ', life expectancy at birth in ' + row.first + '–' + row.last + '. Cutoff ' + row.threshold.toFixed(2) + ' years. Open all data.'}>
+          {row.values.map(v => (
+            <i style={{height:height(v.value)}} data-low={v.below?'yes':'no'} title={v.year+' · '+v.value.toFixed(2)+' years'}></i>
+          ))}
+          <span style={{bottom:height(row.threshold)}}></span>
+        </a>
+        <div class="time-labels"><span>{row.first}</span><span>Cutoff · {row.threshold.toFixed(2)} years</span><span>{row.last}</span></div>
+        <p class="context"><b>Historical context</b> · {row.source.evidence}{' '}<a class="link" href={row.source.url} title={row.source.title}>{row.source.label} ↗</a></p>
+      </div>
+    ))}
+  </div>
+  <details>
+    <summary>What can we test against history?</summary>
+    <p>Each window starts with a five-year average. After a two-year gap, check the next 24 years. A window needs every baseline and outcome year. Adjacent windows share 23 of 24 outcome years.</p>
+    <p>Changing the baseline from 2015–19 to 2020–24 lowers the cutoff in {baselines.lower} of {baselines.total} places, including {baselines.lowerByOne} by at least one year. A lower cutoff requires a larger fall from the same starting point.</p>
+    <p>Only {validation.trainingHits} of {format(validation.trainingTotal)} windows completed by {validation.baselineEnd} met the rule. All came from one place. Applying that rate to every place for {validation.first}–{validation.last} gave a Brier score of {validation.pooledBrier?.toFixed(7)}. Predicting zero everywhere gave {validation.zeroBrier?.toFixed(7)}. Just {validation.hits} of {validation.total} places met the rule in the later period.</p>
+    <p>Brier scores average squared probability errors. Lower is better. These two simple rules scored almost identically on revised historical data. Neither tests Astra’s judgments for 2027–2050.</p>
+  </details>
+  <p class="note refs">
+    <a class="link" href={packet.measures.life_expectancy.url}>World Bank · {packet.measures.life_expectancy.code} ↗</a>
+    <a class="link" href="/evaluation.json" download>Observations and calculations (JSON) ↓</a>
+  </p>
+</section>
+<style>
+  .comparisons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 4%; }
+  h3 { margin-bottom:4px; }
+  .note { margin: 3px 0 14px; max-width:none; }
+  .row {display:grid; grid-template-columns: 74px minmax(0,1fr) 32px 72px; align-items:center; gap:9px; text-align:right; }
+  .row span:first-child {text-align:left}
+  .keys,.time-labels {font-size:12px; color:var(--quiet)}
+  .keys span:nth-child(2) {grid-column:2/4}
+  .measure {font-size:14px; padding:6px 0; border-top:1px solid var(--hair)}
+  .measure[data-issued="yes"] {font-weight:700; color:var(--sea)}
+  .meter {background:#edf1ee}
+  .meter i {display:block; height:10px; background:#86ada7}
+  [data-issued="yes"] i {background:var(--sea)}
+  .findings {margin:24px 0; border-top:1px solid var(--hair); padding-top:20px}
+  .findings p,.context {font-size:14px; margin:7px 0 0}
+  .findings .note {font-size:13px}
+  table th,table td {vertical-align:top; white-space:normal; padding:9px 10px 9px 0}
+  table th:first-child {width:15%}
+  table th[scope="row"] {font-size:14px}
+  table th:nth-child(2),table td:first-of-type {text-align:center; width:10%}
+  table th:last-child,table td:last-child {text-align:left; padding-right:0}
+  table small {white-space:nowrap; margin:0}
+  .counterexamples {margin-top:24px}
+  .case-heading,.time-labels,.refs {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+  .case-heading a {font:22px var(--book)}
+  .case-heading strong {color:#963e25;font-size:13px}
+  .examples .note {margin:5px 0}
+  .trace {position:relative;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:2px;height:68px;border-bottom:1px solid var(--ink)}
+  .trace i {background:#93b5af}
+  .trace i[data-low="yes"] {background:#c2542d}
+  .trace i:hover {background:var(--ink)}
+  .trace span {position:absolute;inset-inline:0;border-top:1.5px dashed #823a22;pointer-events:none}
+  .time-labels {margin:4px 0 0}
+  details {margin:18px 0 8px; border-top:1px solid var(--hair);padding-top:12px;font-size:14px}
+  summary {color:var(--sea);font-weight:550}
+  .refs {justify-content:flex-start}
+  @media(max-width:760px) {
+    .comparisons {grid-template-columns:1fr}
+    .row {grid-template-columns:64px minmax(0,1fr) 25px 56px;gap:6px}
+    table tr {display:grid; grid-template-columns:1fr auto; border-bottom:1px solid var(--hair);padding:9px 0}
+    table th,table td {border:0; padding:0}
+    table th:first-child,table th:nth-child(2),table td:first-of-type {width:auto}
+    table small {display:inline; margin-left:8px}
+    table th:last-child,table td:last-child {grid-column:1/-1;margin-top:3px}
+  }
+</style>

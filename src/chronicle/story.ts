@@ -83,7 +83,7 @@ export function locationStory({
 export function compile({ stories, film }: { stories: Edition['stories']; film: number }) {
   if (!Number.isInteger(film) || film < 1 || film > count) throw Error('Unknown film')
   const reels = threads.map((thread) => stories[thread][variantOf({ film, thread })])
-  const frames = Array.from({ length: years }, (_, y) => reels.map((reel) => reel[y]))
+  const frames = Array.from({ length: reels[0].length }, (_, y) => reels.map((reel) => reel[y]))
   const byPlace = new Map<string, EventLine[]>()
   const byArc = new Map<string, EventLine[]>()
   const index = (map: Map<string, EventLine[]>, key: string, line: EventLine) => {

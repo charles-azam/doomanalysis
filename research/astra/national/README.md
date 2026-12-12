@@ -35,3 +35,14 @@ npm test
 ```
 
 The [assignment](assignment.md) records the input SHA-256. Replay the stored replies to reproduce the medians. A new model run or revised input belongs in a separate study.
+
+## Later checks and the 2050 horizon
+
+[Historical comparisons](evaluation.md), [contemporary evidence about historical episodes](episodes.md) and [the World Bank and UN cross-check](sources.md) accompany the original answers without changing them. The 2050 film contains the first 24 years of the archived scripts. Its countries, routes and events carry no probability weights.
+
+For the age calculation on the homepage use the two cached UN WPP 2024 archives from the population rebuild. Within the medium projection, sum only five-year age bands wholly born by July 2026, and divide by the world population projected for the same July. By July 2050 the first full band starts at age 25. This gives a lower bound within the projection. It excludes younger people already born and says nothing about their later positions or influence.
+
+```sh
+(cd pipeline && uv run python -m doom_pipeline.cohorts --cache "$HOME/.cache/doom-atlas" --output /tmp/doom-cohorts.json)
+cmp /tmp/doom-cohorts.json research/astra/national/cohorts.json
+```

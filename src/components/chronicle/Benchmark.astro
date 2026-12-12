@@ -1,0 +1,44 @@
+---
+import { benchmark } from '../../chronicle/benchmark.ts'
+const {expected,mean,maximum,counts,included}=benchmark
+const bars=[
+ ['Historical mean',mean],
+ ['Run A',expected.A],
+ ['Run B',expected.B],
+ ['Run C',expected.C],
+ ['Country medians',expected.median],
+] as const
+const ceiling=Math.ceil(Math.max(...bars.map(([,n])=>n),maximum))
+---
+<section id="benchmark" class="block">
+ <h2>How many places would cross the cutoff?</h2>
+ <p class="note">Same {included.length} places in each row · One count per place in a 24-year period</p>
+ <div class="count-comparison">
+  <div>
+   {bars.map(([label,value],i)=><a href="/evaluation.json" data-model={i!==0?'yes':'no'}><span>{label}</span>
+    <div><i style={{width:100*value/ceiling+'%'}}></i></div><b>{value.toFixed(2)}</b></a>)}
+  </div>
+  <div>
+    <p>The historical count averaged <b>{mean.toFixed(2)}</b> and peaked at <b>{maximum}</b> across {counts.length} overlapping periods. The model’s country medians imply an average of <b>{expected.median.toFixed(2)}</b> if accurate.</p>
+    <p>Every run implies more cases than the historical average. The historical comparison cannot tell us whether risks have risen or the model overestimates them.</p>
+    <details>
+      <summary>Show the arithmetic</summary>
+      <p>Add the national percentages and divide by 100. This gives an expected count even if several places suffer the same shock. It cannot tell us the probability of at least one case.</p>
+      <p>For each historical start, count places meeting the rule. Divide the sum of those counts by {counts.length}. Israel and the Palestinian territories lack complete histories in this release, so both are excluded from all five rows.</p>
+      <a class="link" href="/evaluation.json">Historical counts and calculations ↓</a> · <a class="link" href="/national.json">Original answers ↓</a>
+    </details>
+  </div>
+ </div>
+</section>
+<style>
+.note{margin:6px 0 15px}
+.count-comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px 4%;font-size:15px}
+.count-comparison>div:first-child a{display:grid;align-items:center;gap:10px;grid-template-columns:124px minmax(0,1fr) 40px;border-top:1px solid var(--hair);padding:8px 0;font-size:14px}
+a div{background:#edf1ee}
+i{display:block;height:11px;background:var(--sea)}
+a[data-model="yes"] i{background:#aa5d30}
+a b{text-align:right}
+p{margin:0 0 10px}
+summary{font-size:14px;color:var(--sea);font-weight:550;margin-bottom:8px}
+@media(max-width:840px){.count-comparison{grid-template-columns:minmax(0,1fr)}}
+</style>

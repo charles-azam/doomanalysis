@@ -286,3 +286,65 @@
     gap: 9px;
   }
 }
+.national-runs {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.national-runs button {
+  padding: 5px 8px;
+  flex: auto;
+  border: 1px solid #769295;
+  color: #d9ebe9;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.national-runs strong {
+  font-size: 16px;
+  display: block;
+  font-weight: 550;
+}
+.national-runs button:hover,
+.national-runs button[aria-pressed='true'] {
+  color: #102f35;
+  background: #edf5f2;
+}
+.national-map select {
+  font-size: 14px;
+  padding: 4px 12px;
+}
+.national-map > div:first-child {
+  align-items: center;
+}
+.run-note {
+  font-size: 14px;
+  margin: 12px 0;
+  color: var(--quiet);
+}
+.national-history .sex-legend {
+  justify-content: start;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+.national-history .sex-legend span:before {
+  content: '';
+  background: currentColor;
+  width: 18px;
+  height: 3px;
+  display: inline-block;
+  margin: 0 6px 4px 0;
+}
+.national-history .sex-legend span + span {
+  color: #75519b;
+}
+.national-history details table {
+  width: 100%;
+  margin-block: 8px;
+}
+.national-history details th,
+.national-history details td {
+  text-align: right;
+  font-size: 13px;
+  padding: 4px 7px;
+  white-space: normal;
+}

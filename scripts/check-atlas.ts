@@ -41,7 +41,11 @@ for (const [href, from] of links) {
   if (/^\/[a-z-]+\.(csv|json|txt)$/.test(url) && !id && statSync(join('dist', url)).size > 0) continue
   if (!pages.has(url) || (id && !pages.get(url)?.has(id))) issues.add('Broken ' + href + ' from ' + from)
 }
-for (const place of places) assert.ok(pages.has(place.url), place.url)
+for (const place of places) {
+  assert.ok(pages.has(place.url), place.url)
+  const file = join('dist', 'women', place.iso + '.json')
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).iso, place.iso)
+}
 for (const i of indicators) assert.ok(pages.has(indicatorURL(i.id)), i.name)
 for (const s of balances.systems) assert.ok(pages.has('/balance/' + s.id + '/'), s.name)
 for (const iso of Object.keys(trade.countries)) assert.ok(statSync('dist/flows/' + iso + '.json').size > 0)

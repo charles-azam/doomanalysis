@@ -12,6 +12,14 @@ Our unit of work is a question about a place or a system. Identify what can be m
 * Name the denominator, time window and direction of each ratio. A trading partner is not necessarily the producer. Stock, flow, value, volume, direct exposure and dependency are different quantities.
 * Check a change against known rows and edge cases, reproduce from the same inputs, examine the biggest changes and log unresolved gaps. Do not silently overwrite previous issued forecasts. Run the tests and open the affected pages before publishing.
 
+## Looking at a country through a woman’s daily life
+
+The [comparison](https://doomanalysis.com/women/) separates [legal conditions](rights.md), [wealth fifths](middle.md), individual experience measured in surveys, and the wider economy. Use the middle wealth fifth only within the survey that ranked participants. Keep its original age, year and exclusions. Never use a national average to complete a missing breakdown. Task exposure uses the occupation mix by sex in [ILO studies](ai-work.md). Compare levels and dates together.
+
+On the legal map each atlas location contributes at most one answer to a single World Bank question. Filter by [Pew 2020 majority affiliation](religion.md) only when a reported share exceeds 50%. Show places without a majority and missing observations separately. These descriptive counts cannot identify why a law exists, how it is enforced, or the circumstances of a given resident.
+
+[National health forecasts](../astra/national/README.md) and [their retrospective checks](../astra/national/evaluation.md) remain separate. Fiction through 2050 and the model judgments cannot change a country’s record.
+
 ## Connecting records
 
 [Supply chains](chains.md) show documented input relationships. A country's largest measured export share in each diagram is a comparison within that product list. [Named conflict records](struggles.md) preserve the publisher's classification, period, parties and location. [Trade disputes](disputes.md) describe filings. Do not infer identity, cause, political sentiment or future conflict from group membership or a blank record.

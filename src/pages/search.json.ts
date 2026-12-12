@@ -3,7 +3,8 @@ import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
 import { companySearch } from '../atlas/companies.ts'
 const entries = [
-  { url: '/century/', name: 'The years ahead · 256 fictional futures through 2100', tag: 'Fiction' },
+  { url: '/', name: 'A new future · 256 fictional futures through 2050', tag: 'Fiction' },
+  { url: '/century/?film=1&year=2027&story=world', name: 'Extended films through 2100', tag: 'Archive' },
   { url: '/production/', name: 'Production, trade and use · Physical resource maps', tag: 'Balances' },
   ...companySearch,
   { url: '/trade/', name: 'Bilateral trade · Compare exports and imports between countries', tag: 'Trade' },
@@ -14,6 +15,11 @@ const entries = [
   { url: '/simulate/', name: 'Play a future through 2050', tag: 'Futures' },
   { url: '/oil/', name: 'A world without petrol · motor gasoline, jet fuel and petroleum use', tag: 'Energy' },
   { url: '/simulate/?future=14', name: 'A world without crude oil imports', tag: 'Futures' },
+  { url: '/women/', name: 'Women · Laws, work, wealth and safety by country', tag: 'Compare' },
+  { url: '/women/#map', name: 'Women’s legal rights worldwide · Family, travel, inheritance, work', tag: 'Map' },
+  { url: '/women/#religion', name: 'Religion · Affiliation and freedom of belief', tag: 'Compare' },
+  { url: '/women/#ai', name: 'AI exposure · Jobs of women and men', tag: 'Compare' },
+  { url: '/women/#survey', name: 'Household wealth · Early marriage, FGM and maternal health', tag: 'UNICEF' },
   { url: '/atlas/', name: 'World atlas · How the world works', tag: 'Atlas' },
   { url: '/lab/', name: 'Build a future · food, medicine, chips, energy and trade through 2050', tag: 'Simulation' },
   { url: '/doom/', name: 'P(doom) and global grain stress', tag: 'Risk' },

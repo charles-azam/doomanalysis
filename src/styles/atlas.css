@@ -896,3 +896,10 @@ dialog .between {
 @media(max-width:350px) {
   .navigation nav { gap:5px;font-size:11.5px }
 }
+@media(min-width:761px) and (max-width:990px){
+ .navigation nav{gap:10px;font-size:12px}
+ .wordmark{font-size:18px}
+ .finder{font-size:12px;padding:5px}
+ .navigation{gap:8px}
+}
+@media(min-width:761px) and (max-width:834px){.navigation nav a[href="/"]{display:none}}
