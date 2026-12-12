@@ -9,22 +9,6 @@ they had when written (`pdoom/...`, local temp folders): the site lived in `pdoo
 Downloaded sources (reports, PDFs, datasets, about 1.7 GB) are not stored here. Every number on a card cites its source
 URL, and the data pipeline downloads what it needs (see `../README.md`).
 
-## v1 · World atlas · December 2026
-
-- [Supply chains](v1/chains.md), [named struggles](v1/struggles.md) and [trade disputes](v1/disputes.md)
-- [Historical frequencies](v1/frequencies.md) and [comparisons with export changes](v1/analogues.md)
-- [World simulation and 100 harvest calendars](v1/simulation.md), [numerical audit](v1/audits/world.md) and [global grain stress](v1/doom.md)
-- [Grain inventories](v1/reserves.md), [import replacement](v1/replacement.md) and [electricity supply](v1/power.md)
-- [Elite opposition](v1/society.md), [competition for nominations](v1/aspirants.md), [material pressures](v1/pressure.md) and [2027 political activity register](v1/mobilization.md)
-- [Fiction through 2050 and the replay calculation](v1/futures.md)
-
-- [Publication method](v1/methodology.md) and [country research workflow](v1/country-research.md)
-- [Trade scenarios and domestic stress](v1/scenarios.md), [independent audit](v1/audits/scenarios.md) and [dietary supply test](v1/supply-test.md)
-- [Violence and politics](v1/conflict.md), [internal conflict test](v1/conflict-test.md) and [pandemic life expectancy](v1/life.md)
-- [Historical series](v1/sources-series.md), [trade](v1/sources-trade.md) and [physical balances](v1/sources-balances.md)
-- [Forecast register and evaluation](v1/forecasting.md), [population](v1/population.md), [abundance](v1/abundance.md) and [EU government debt](v1/debt.md)
-- Independent checks of [historical observations and forecasts](v1/audits/forecast.md), [physical flows and trade](v1/audits/physical.md) and [the release](v1/audits/release.md)
-
 ## v0.5 (6 December 2026): deep futures and local news
 
 - `v0.5/design.md`: the design of the deep futures.
