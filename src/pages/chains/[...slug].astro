@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const data = chainData({ slug: Astro.params.slug ?? 'ai' })
 ---
 <Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, food, grid metals and health care. Compare national shares of production and exports.">
-  <div class="overline"><a href="/">World atlas</a><a href="#sources">Data &amp; method ↓</a></div>
+  <div class="overline"><a href="/atlas/">World atlas</a><a href="#sources">Data &amp; method ↓</a></div>
   <h1>Supply chains</h1>
   <Chains client:load data={data} />
   <section class="block prose" id="sources">

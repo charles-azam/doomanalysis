@@ -52,7 +52,7 @@ test('UN geography counts the EU once and excludes unused or unavailable grains'
 test('compressed global settings reproduce grain ledgers from the full simulator', () => {
   const plan = grainPlan({ cut: 40, rules: adaptive })
   const url = new URL(replayLink({ plan }), 'https://doomanalysis.com')
-  assert.equal(url.pathname, '/simulate/')
+  assert.equal(url.pathname, '/lab/')
   const setup = readSetup({ query: url.search, world })
   assert.equal(setup.warning, undefined)
   assert.equal(setup.focus, 'KEN')

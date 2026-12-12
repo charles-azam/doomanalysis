@@ -1,0 +1,48 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import {load} from '../atlas/data.ts'
+import Oil from '../components/stories/Oil.tsx'
+import type {OilData} from '../simulation/oil.ts'
+const data=load<OilData>('oil')
+---
+<Atlas title="A world without petrol">
+  <article class="oil">
+    <div class="overline"><a href="/systems/energy/">Energy / Oil</a><a href="/simulate/?future=14">Stop crude trade instead →</a></div>
+    <h1>What if petrol disappeared?</h1>
+    <p>Remove motor gasoline, then try other fuels. How much of the world’s daily consumption would we have to replace or give up?</p>
+    <Oil client:load data={data}/>
+    <section class="block prose">
+      <h2>What would have to change?</h2>
+      <p>The experiment removes selected liquids from a year of recorded global use. It holds everything else fixed. The missing volume could mean less travel, different equipment or other fuels. Each alternative would need its own energy, cost and timing estimates.</p>
+      <p>Barrels measure volume. They cannot tell us how much freight would stop moving, how many people could be fed or whether civilization would survive. This dataset includes liquids beyond crude-derived fuels.</p>
+      <p><a href="/balance/oil/">Production by country</a> · <a href="/simulate/?future=14">Stop all cross-border crude shipments</a> · <a href="/power/">Test electricity capacity</a></p>
+      <h2>Source and arithmetic</h2>
+      <p><a href={data.source.url}>US EIA · International Energy Statistics · Annual petroleum CSV</a> · Release {data.source.release} · World, consumption, {data.unit} · {data.status} series · 2000–2025.</p>
+      <p>Sum the selected products and divide by the sum of all seven. EIA also reports a separate total. The table shows its small difference from the component sum. The experiment excludes the overlapping refined products total.</p>
+      <p><a href="/oil.json">Download all years and source checksum →</a></p>
+    </section>
+  </article>
+</Atlas>
+<style is:global>
+body:has(.oil){background:#faf9f2}
+.oil h1{margin-top:24px}
+.oil-toolbar,.oil-compare{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.oil-toolbar{margin:28px 0 16px;padding:14px 0;border-block:1px solid var(--hair)}
+.oil-toolbar button,.oil summary{color:var(--sea);font-weight:550}
+.oil-toolbar button:hover{text-decoration:underline}
+.oil-compare{justify-content:space-between;margin-bottom:26px}
+.oil-compare>div{width:47%}
+.oil .fuel{display:grid;grid-template-columns:20px auto 63px;gap:10px;width:100%;padding:8px 0;text-align:left;align-items:center}
+.oil .fuel b{text-align:right}
+.oil .fuel i{display:block;height:5px;margin-top:3px;background:#215b52}
+.oil .fuel[aria-pressed=true],.oil .folio{color:#993913}
+.oil .fuel[aria-pressed=true] i,.oil-bar span{background:#a34019}
+.oil .fuel:hover{background:#edece2}
+.oil .folio{font:600 12px monospace;text-transform:uppercase;letter-spacing:.1em}
+.oil-result h2{font-size:clamp(35px,4vw,60px);margin:14px 0 28px}
+.oil-bar{height:28px;background:#215b52;margin-bottom:20px}
+.oil-bar span{height:100%;display:block}
+.oil details table{width:min(580px,100%);min-width:0;margin-top:16px}
+.oil details td:last-child{text-align:right}
+@media(max-width:760px){.oil-compare>div{width:100%}.oil-result{order:-1}.oil-toolbar{gap:12px;font-size:13px}.oil-result h2{margin:8px 0}.oil-bar{height:15px;margin-bottom:8px}}
+</style>

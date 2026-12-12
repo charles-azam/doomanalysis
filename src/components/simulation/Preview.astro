@@ -16,17 +16,17 @@ const sample=['KEN','BGD'].map(focus=>{
 const max=Math.max(...sample.flatMap(s=>s.series.map(r=>Math.abs(effect(r)))))
 ---
 <section class="block paired">
- <div class="overline"><span>Simulation &nbsp; / &nbsp; Rice &nbsp; / &nbsp; 2027–2050</span><a href="/simulate/#decision">Try another decision ↗</a></div>
+ <div class="overline"><span>Simulation &nbsp; / &nbsp; Rice &nbsp; / &nbsp; 2027–2050</span><a href="/lab/#decision">Try another decision ↗</a></div>
  <h2>Who gets the rice first?</h2>
  <p>Have every supplier honour export contracts before domestic orders. Replay 100 harvest calendars with both rules. Each bar shows the change in unmet grain use over 24 years.</p>
  <div class="paired-charts">
  {sample.map(s=><div>
-  <div class="between"><a class="country" href={'/simulate/?country='+s.focus+'#decision'}>{s.name} ↗</a><span><b>{s.fewer} smaller</b> · <em>{s.more} larger</em> gaps</span></div>
+  <div class="between"><a class="country" href={'/lab/?country='+s.focus+'#decision'}>{s.name} ↗</a><span><b>{s.fewer} smaller</b> · <em>{s.more} larger</em> gaps</span></div>
   <div class="replays" data-calendars>
   {s.series.map(r=>{
     const d=effect(r)
     const label='Calendar '+r.seed+' · '+amount(market,Math.abs(d))+(d<0?' less':' more')+' unmet use · Largest change in '+r.peak
-    return <a href={'/simulate/'+address({edition,plan:{...plan,seed:r.seed},year:r.peak,focus:s.focus,market,custom:false})+'#decision'} tabindex={r.seed===1?0:-1} aria-label={label}>
+    return <a href={'/lab/'+address({edition,plan:{...plan,seed:r.seed},year:r.peak,focus:s.focus,market,custom:false})+'#decision'} tabindex={r.seed===1?0:-1} aria-label={label}>
       <i style={{height:Math.max(1,Math.abs(d)*66/max)+'px',background:d>0?'#ab4529':'#25685c',[d>0?'bottom':'top']:'50%'}}></i>
     </a>
   })}
@@ -34,7 +34,7 @@ const max=Math.max(...sample.flatMap(s=>s.series.map(r=>Math.abs(effect(r)))))
   <div class="inspect">Select a calendar to see its largest annual change →</div>
  </div>)}
  </div>
- <div class="between caption-pair"><span>Same calendars, in order · Scale ±{amount(market,max)} · Counts have no probability weights</span><a href="/simulate/#method">Assumptions & sources ↗</a></div>
+ <div class="between caption-pair"><span>Same calendars, in order · Scale ±{amount(market,max)} · Counts have no probability weights</span><a href="/lab/#method">Assumptions & sources ↗</a></div>
 </section>
 <script>
  for(const graph of document.querySelectorAll<HTMLElement>('[data-calendars]')){

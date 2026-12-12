@@ -1,0 +1,31 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import {worldInputs} from '../../simulation/world.ts'
+import {opening,playback,report} from '../../simulation/stories.ts'
+import {population} from '../../atlas/population.ts'
+import Story from './Story.tsx'
+const world=worldInputs()
+const first=report({world,visit:opening,play:playback({world,visit:opening})})
+const people=Object.fromEntries(Object.entries(population.countries).flatMap(([iso,area])=>{
+ const rows=area.series.filter(r=>r.year===population.lastEstimate||r.year===2050)
+ return rows.length===2?[[iso,rows.map(({year,population,migration,births,deaths})=>({year,population,migration,births,deaths}))]]:[]
+}))
+const places=Object.values(world.places).map(({iso,name})=>({iso,name})).sort((a,b)=>a.name.localeCompare(b.name,'en'))
+---
+<Atlas title="Play a future to 2050" description="Explore one of 1,000 possible futures. Change a decision and trace the consequences through food, energy, medicine and technology.">
+  <link rel="preload" href="/simulation.json" as="fetch" crossorigin="anonymous"/>
+  <script is:inline>
+    (() => {
+      const p=new URLSearchParams(location.search)
+      if(location.pathname.startsWith('/simulate/') && !p.has('future') &&
+        (['case','events','market','calendar','year','country','response'].some(k=>p.has(k)) ||
+        ['#method','#decision','#years','#dispatch','#account','#experiment'].includes(location.hash))){
+        location.replace('/lab/'+location.search+location.hash)
+        return
+      }
+      if(p.has('future') && location.search!=='?future=1') document.documentElement.classList.add('dealing')
+    })()
+  </script>
+  <noscript>Enable JavaScript to change this scenario. <a href="/atlas/">Browse the atlas →</a></noscript>
+  <Story client:load first={first} places={places} people={people}/>
+</Atlas>

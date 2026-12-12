@@ -3,7 +3,11 @@ import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
 const entries = [
   { url: '/pressure/', name: 'Food supply declines, elite divisions and political activity', tag: 'Evidence' },
-  { url: '/simulate/', name: 'Build a future · food, medicine, chips, energy and trade through 2050', tag: 'Simulation' },
+  { url: '/simulate/', name: 'Play a future through 2050', tag: 'Futures' },
+  { url: '/oil/', name: 'A world without petrol · motor gasoline, jet fuel and petroleum use', tag: 'Energy' },
+  { url: '/simulate/?future=14', name: 'A world without crude oil imports', tag: 'Futures' },
+  { url: '/atlas/', name: 'World atlas · How the world works', tag: 'Atlas' },
+  { url: '/lab/', name: 'Build a future · food, medicine, chips, energy and trade through 2050', tag: 'Simulation' },
   { url: '/doom/', name: 'P(doom) and global grain stress', tag: 'Risk' },
   { url: '/replacement/', name: 'Can new suppliers replace lost imports?', tag: 'Evidence' },
   { url: '/power/', name: 'Electricity and data centre demand through 2050', tag: 'Power' },

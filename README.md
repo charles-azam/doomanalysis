@@ -6,11 +6,13 @@ Start with [the method](research/v1/methodology.md), [source registers and audit
 
 [Supply chains](research/v1/chains.md) and [named conflicts](research/v1/struggles.md) connect to the country dossiers. [Trade disputes](research/v1/disputes.md) cover WTO filings through 2011. [Annual event frequencies](research/v1/frequencies.md) and [historical comparisons](research/v1/analogues.md) use observed changes.
 
-[Build a future](research/v1/simulation.md) at `/simulate/` follows twelve markets over 24 years. Compare one decision on 100 historical harvest calendars. [Global grain stress](research/v1/doom.md) at `/doom/` tests a narrower failure condition. No odds are assigned to a scenario, collapse or extinction.
+[Play a future](research/v1/stories.md) at `/` or `/simulate/` and inspect the same experiment in the lab. The [full simulator](research/v1/simulation.md) at `/lab/` follows twelve markets over 24 years. Compare one decision on 100 historical harvest calendars. [Global grain stress](research/v1/doom.md) at `/doom/` tests a narrower failure condition. No odds are assigned to a scenario, collapse or extinction.
 
 [Elite opposition](research/v1/society.md), [US House aspirants](research/v1/aspirants.md) and [food supply](research/v1/pressure.md) are separate historical tests. The [2027 political activity benchmark](research/v1/mobilization.md) freezes 120 rows for later scoring against V-Dem. Check the original file with `node --experimental-strip-types scripts/mobilization.ts check`. The register stays untouched on refresh.
 
 [The 100 films](research/v1/futures.md) at `/outlooks/` are separate fiction through 2050. Their source is in `src/cinema/`. No LLM key or generation step is needed. The numbered replays depend on the pinned input releases and ordering. Never feed their authored events back into the atlas or forecast register.
+
+[Petroleum use](/research/v1/stories.md#two-oil-questions) at `/oil/` uses the pinned EIA release in the atlas cache. The rebuild command is in the methodology.
 
 ## Run and verify
 

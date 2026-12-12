@@ -41,7 +41,7 @@ export function replayLink({
   year?: number
 }) {
   const edition = editions.find((e) => e.id === 'blank')!
-  return '/simulate/' + address({ edition, plan, market, focus, year, custom: true })
+  return '/lab/' + address({ edition, plan, market, focus, year, custom: true })
 }
 
 /** Only grain production changes. Urea has no effect, so skip unrelated markets and later years. */

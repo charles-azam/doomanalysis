@@ -1,0 +1,43 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import Report from '../components/simulation/Report.tsx'
+import {powerBases} from '../atlas/power.ts'
+import {worldInputs} from '../simulation/world.ts'
+import {historiesForWorld} from '../simulation/contexts.ts'
+import {keys, products, isGrain} from '../simulation/types.ts'
+const inputs=worldInputs()
+const sources=keys.map(key=>{
+ const b=inputs.books[key]
+ const rows=Object.values(b.nodes)
+ return {key,rows:rows.filter(n=>n.imports>0).length,observed:b.observed,missing:b.missing,routes:b.routes.length,coverage:rows.reduce((s,n)=>s+n.knownIn,0)/rows.reduce((s,n)=>s+n.imports,0)}
+})
+---
+<Atlas title="Build a future · 2027–2050" description="Change harvests, export policy and demand across twelve markets. Follow trade, stock depletion and recovery through 2050.">
+  <Report power={powerBases} world={inputs} politics={historiesForWorld()} client:load/>
+  <section id="method" class="block prose">
+    <h2>How the experiment works</h2>
+    <p>Each future is conditional. The opening situation, dates, scale of the changes and response rules are hypothetical. Neither the stories nor the outcomes have assigned odds.</p>
+    <dl>
+      <dt>Starting year</dt><dd>Repeat 2024 trade and 2024/25 crop estimates as a controlled starting point in 2027. Hold annual grain use at harvest plus imports less exports. This keeps starting stocks steady in an unchanged world. Compare the target with the actual reported use in the accounts.</dd>
+      <dt>Harvest calendars</dt><dd>Each number selects eight three-year blocks from USDA harvests in 2002–22, with repeats allowed. All crops and places share a year. Divide local output by the median of that year and its two neighbours on each side. Apply this ratio to the starting harvest plus extra planting. Missing years and zero medians leave output unchanged. An explicit harvest change replaces the ratio. This replay mixes policy, weather and other causes. It makes no climate projection. Calendar numbers have no probability weights.</dd>
+      <dt>Stocks</dt><dd>Start with the <a href="/reserves/">USDA closing balance</a>. Add the harvest and imports. Subtract exports and domestic use. Carry the remaining stocks up to the largest reported closing stock in the available history through 2024/25. Treat the excess as unallocated. This historical maximum is a modelling convention. Actual storage capacity is unknown.</dd>
+      <dt>Trade</dt><dd>Combine <a href="/method/#trade">CEPII BACI HS22</a> quantities using <a href="https://apps.fas.usda.gov/PSDOnline/Circulars/2023/08/Grain.pdf#page=18">USDA grain equivalents</a>. For each route use the smallest of its measured quantity, its share of the seller’s customs exports times USDA exports, and its share of the buyer’s customs imports times USDA imports. Keep unmatched imports fixed unless all areas face an export cut. EU grain accounts exclude internal trade. Local marketing years differ from calendar years.</dd>
+      <dt>First call on grain</dt><dd>Honour export contracts first or serve domestic users first. Reduce deliveries proportionally when harvests, imports and accessible stocks cannot cover commitments. Recompute until all suppliers can deliver. An optional export limit kicks in when opening stocks fall below half the initial balance. The stricter limit applies.</dd>
+      <dt>Replacement</dt><dd>Buyers turn to other existing suppliers in proportion to earlier orders. Cap each extra order at half the original route. Cap each seller’s total extra sales at the chosen share of original exports and ration simultaneously. Grain sales also require available supply after domestic use and commitments. An area can buy and sell in the same round. Gross purchases can overstate the net benefit. <a href="/replacement/">Test these assumptions →</a></dd>
+      <dt>Next year</dt><dd>Extra planting aims to replace missed use and replenish starting stocks, up to the chosen share of the original harvest. The assumed output arrives after one year, subject to that year's harvest shocks. No cost or land constraint is estimated. Optional urea losses scale next year’s harvest by an assumed sensitivity to the share of urea imports lost. Domestic fertiliser supplies are unknown.</dd>
+      <dt>Other products</dt><dd>Use current 2024 export dollars at fixed prices. Only grain has physical inventories. The other nine markets measure gross trade exposure. They cannot establish production losses or final use. The customs category Other Asia, nes remains separate.</dd>
+      <dt>Population</dt><dd>Interpolate the <a href="/population/">UN medium projection</a> between 2024, 2030, 2040 and 2050. The optional constant-per-person rule scales total grain use including feed and industry. Hold it fixed where projections are unavailable.</dd>
+      <dt>One decision</dt><dd>Compare cumulative unmet use or purchases in one market with and without a single change. Test each grain decision across all 100 harvest calendars. Count changes of 0.01 tonnes or less as ties. The largest absolute annual difference selects the year to inspect. A place can benefit in one replay and lose in another. Observed supply losses and political outcomes are <a href="/pressure/">tested separately</a>.</dd>
+      <dt>Comparison</dt><dd>Hold the shocks, harvest calendar, population rule and fertiliser sensitivity constant. The fixed-contract path makes all stocks accessible and serves exports first. It disables additional planting, replacement orders and automatic export limits.</dd>
+      <dt>Power</dt><dd>The <a href="/power/">electricity comparison</a> runs alongside trade. It uses EIA annual data and fixed construction assumptions. No effect from chip or fuel imports is assumed.</dd>
+      <dt>Interpretation</dt><dd>These scenarios omit prices, credit, new trade routes, household allocation, and conflict responses. <a href="/reserves/#replay">Historical tests</a> show large errors even for short stock projections. <a href="/society/">Political forecasts</a> are tested separately.</dd>
+    </dl>
+  </section>
+  <section class="block">
+    <div class="between"><h2>Coverage</h2><a href="/simulation.json" class="action" download>Model inputs ↓</a></div>
+    <p class="note">Provisional 2024 BACI records · Missing counts are HS6 rows without shipment weight · Matched share of total imports by quantity or value</p>
+    <div class="table-wrap"><table><thead><tr><th>Market</th><th>Basis</th><th>Importers</th><th>Customs links</th><th>Missing</th><th>Used links</th><th>Matched</th></tr></thead>
+    <tbody>{sources.map(s=><tr><td>{products[s.key][0]}</td><td>{products[s.key][1]}</td><td>{s.rows}</td><td>{s.observed}</td><td>{s.missing}</td><td>{s.routes}</td><td>{isGrain(s.key)?(s.coverage*100).toFixed(1):100}%</td></tr>)}</tbody></table></div>
+    <div class="strip"><span>Further experiments</span><a href="/doom/">How far from a global crisis? →</a><a href="/pressure/">Food and political movements →</a><a href="/society/">Elite opposition →</a><a href="/outlooks/">Archived fiction →</a></div>
+  </section>
+</Atlas>
