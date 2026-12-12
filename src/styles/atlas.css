@@ -886,3 +886,13 @@ dialog .between {
 }
 
 @media (min-width:761px) and (max-width:910px){.navigation nav{gap:10px;font-size:12px}.wordmark{font-size:18px}.finder{font-size:12px;padding:5px}.navigation{gap:8px}}
+
+.short-nav { display:none }
+@media(max-width:480px) {
+  .long-nav { display:none }
+  .short-nav { display:inline }
+  .navigation nav { gap:8px; justify-content:space-between;font-size:12px }
+}
+@media(max-width:350px) {
+  .navigation nav { gap:5px;font-size:11.5px }
+}

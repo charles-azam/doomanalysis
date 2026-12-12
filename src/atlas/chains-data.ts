@@ -1,5 +1,6 @@
 import { balances, byISO, load, trade, tradeName } from './data.ts'
 import { diagram } from './chains.ts'
+import { companies, examples, sources } from './companies.ts'
 import type { OilData } from '../simulation/oil.ts'
 
 type Route = [string, string, number]
@@ -89,6 +90,13 @@ function worldUse({ fuel }: { fuel: keyof OilData['series'][number] }) {
 
 export function chainData({ slug }: { slug: string }) {
   const { nodes, title, note, edges } = diagram({ slug })
+  const sites = companies.filter((r) => r.chain === slug).map(({ stage, company, facility, url, iso, gas }) =>
+    ({ stage, company, facility, url, iso, gas }))
+  const pathway = examples[slug]
+  const example = pathway && {
+    ...pathway,
+    parts: pathway.parts.map((part) => ({ ...part, reference: sources[part.source] })),
+  }
   const places = new Set([...Object.keys(byISO), ...Object.keys(trade.names)])
   const steps = nodes.map((node) => {
     const measure = node.hs ? exportsFor({ hs: node.hs }) : node.balance ? physical({ balance: node.balance }) : undefined
@@ -100,7 +108,7 @@ export function chainData({ slug }: { slug: string }) {
     return { ...node, measure, context: node.fuel ? worldUse({ fuel: node.fuel }) : node.context }
   })
   const locations = Object.fromEntries([...places].map((iso) => [iso, { name: tradeName(iso), url: byISO[iso]?.url }]))
-  return { slug, title, note, edges, steps, locations }
+  return { slug, title, note, edges, steps, locations, sites, example }
 }
 export type ChainData = ReturnType<typeof chainData>
 export type Step = ChainData['steps'][number]

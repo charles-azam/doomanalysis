@@ -11,6 +11,9 @@ export const { countries, indicators, release, richWorldConsumption } = load<{
 }>('series')
 export const indicatorMap = Object.fromEntries(indicators.map((i) => [i.id, i]))
 export const world = countries.WLD
+// Marker positions for places absent from placeOf. geoCentroid on world-atlas/countries-10m
+// (Jersey for the combined Channel Islands series), rounded to two decimal degrees.
+const extra: Record<string, Point> = { GIB: [-5.35, 36.13], CHI: [-2.13, 49.22], TUV: [178.53, -7.77], XKX: [20.87, 42.57] }
 export const places: Location[] = Object.entries(countries)
   .filter(([iso]) => iso !== 'WLD')
   .map(([iso, c]) => {
@@ -23,7 +26,7 @@ export const places: Location[] = Object.entries(countries)
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '') || iso.toLowerCase()
-    return { iso, name, url: '/world/' + slug + '/', numeric: p?.numeric, point: p?.point }
+    return { iso, name, url: '/world/' + slug + '/', numeric: p?.numeric, point: p?.point ?? extra[iso] }
   })
   .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 export const byISO = Object.fromEntries(places.map((p) => [p.iso, p]))

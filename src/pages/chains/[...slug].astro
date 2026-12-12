@@ -10,13 +10,23 @@ export function getStaticPaths() {
 }
 const data = chainData({ slug: Astro.params.slug ?? 'ai' })
 ---
-<Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, food, grid metals, health care and oil refining. Compare national shares of production and exports.">
+<Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, solar panels, food, grid metals, health care and oil refining. Compare national shares of production and exports.">
   <div class="overline"><a href="/atlas/">World atlas</a><a href="#sources">Data &amp; method ↓</a></div>
   <h1>Supply chains</h1>
   <Chains client:load data={data} />
   <section class="block prose" id="sources">
     <h2>Reading the diagram</h2>
     <dl>
+      {data.slug === 'solar' && <>
+        <dt>Materials</dt>
+        <dd><a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-manufacturing-basics">US Department of Energy</a> · Producers slice silicon ingots into wafers, turn wafers into cells and connect cells inside modules. Aluminium can frame a module. Thin-film panels follow a different route.</dd>
+        <dt>Trade codes</dt>
+        <dd>HS 280461 covers silicon of at least 99.99% purity by weight across all applications. HS 854142 counts unassembled photovoltaic cells and HS 854143 counts cells in modules or panels. Both codes include technologies beyond crystalline silicon.</dd>
+        <dt>Wafer capacity</dt>
+        <dd><a href="https://www.iea.org/reports/energy-technology-perspectives-2026/supply-chain-risks-and-industrial-competitiveness">IEA, Energy Technology Perspectives 2026</a> · 2024 concentration of manufacturing capacity · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The same figure appears for every country.</dd>
+        <dt>Delivery</dt>
+        <dd>Inverters convert direct current to alternating current for the grid. The transformer category covers large liquid dielectric units across uses. <a href="/balance/electricity/">Grid demand</a> includes every generation source.</dd>
+      </>}
       {data.slug === 'oil' && <>
         <dt>Oil</dt>
         <dd><a href="/balance/oil/">Crude output</a> includes lease condensate. Refineries can process domestic and imported crude. US plants also use natural gas for fuel and hydrogen production. The gas card covers all uses.</dd>
@@ -27,6 +37,10 @@ const data = chainData({ slug: Astro.params.slug ?? 'ai' })
       </>}
       <dt>Arrows</dt>
       <dd>Selected inputs and uses. Each link opens its evidence. An arrow gives no quantity and does not trace a shipment to an end user.</dd>
+      {data.example && <>
+        <dt>Facility records</dt>
+        <dd><a href={'/companies/?chain=' + data.slug}>{data.title} · {data.sites.length} records</a> · Selected examples with their own dates. Changing the country updates national shares. Facility capacities and equipment counts describe specific installations.</dd>
+      </>}
       <dt>Place shares</dt>
       <dd>Place value ÷ world value in the same year. Leading places come from available rows. Missing rows stay blank. Reported values can include estimates.</dd>
       <dt>Exports</dt>

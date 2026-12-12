@@ -24,14 +24,14 @@ const nav = [
     <header class="mast">
       <div class="wrap navigation">
         <a class="wordmark" href="/"><img src="/favicon.svg" width="23" height="23" alt="" />Doom Analysis</a>
-        <nav>
+        <nav aria-label="Main">
           {
             nav.map(([url, label]) => (
               <a
                 href={url}
                 aria-current={(Astro.url.pathname === '/' ? url === '/atlas/' : Astro.url.pathname.startsWith(url)) ? 'page' : undefined}
               >
-                {label}
+                {label==='Supply chains' ? <><span class="long-nav">Supply chains</span><span class="short-nav">Chains</span></> : label}
               </a>
             ))
           }
@@ -48,7 +48,7 @@ const nav = [
         <input
           type="search"
           aria-label="Search countries, products and indicators"
-          placeholder="Country, product or indicator"
+          placeholder="Country, company, product or indicator"
           autofocus
         /><button data-close>Close</button>
       </div>
@@ -57,7 +57,7 @@ const nav = [
     <main class="wrap"><slot /></main>
     <footer>
       <div class="wrap between">
-        <a href="/tests/">Evidence</a><a href="/outlooks/">Films</a><a href="/simulate/">Simulations</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/goods/">Trade</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
+        <a href="/tests/">Evidence</a><a href="/outlooks/">Films</a><a href="/simulate/">Simulations</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/trade/">Trade</a><a href="/companies/">Companies</a><a href="/coverage/">Coverage</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
           href="https://charlesazam.com">Charles Azam ↗</a>
       </div>
     </footer>
@@ -69,6 +69,9 @@ const nav = [
       }
       function openFragment() {
         const node = document.getElementById(location.hash.slice(1))
+        for(let parent=node?.parentElement;parent;parent=parent.parentElement) {
+          if(parent instanceof HTMLDetailsElement) parent.open=true
+        }
         if (node instanceof HTMLDetailsElement) {
           const parent = node.closest('[data-search][hidden]')
           if (parent) {

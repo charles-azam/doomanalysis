@@ -32,6 +32,8 @@ const layer = { year, rows, name: i.name, unit: i.unit, id: i.id }
 <Atlas title={i.name}>
   <div class="overline"><a href={groupURL(i.group)}>{groups[i.group]} / Indicator</a><span>{i.code}</span></div>
   <h1>{i.name}</h1>
+  {i.id === 'net_migration' && <p class="note">2024 onward falls in the UN World Population Prospects projection period. <a class="link" href="/population/">UN series →</a></p>}
+  <a class="action" href={'/atlas/?metric='+i.id+'&year='+year}>Explore on the atlas →</a>
   {i.id === 'life_expectancy' && <p><a class="action" href="/life-expectancy/">What caused the dip in 2020–21? →</a></p>}
   {i.group === 'institutions' && <p><a class="action" href="/conflict/">Political inclusion and conflict history →</a></p>}
   <div class="hero">

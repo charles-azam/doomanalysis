@@ -3,6 +3,7 @@ import Role from '../../components/atlas/Role.astro'
 import Politics from '../../components/atlas/Politics.astro'
 import Stress from '../../components/atlas/Stress.astro'
 import { debt } from '../../atlas/debt.ts'
+import Production from '../../components/atlas/Production.astro'
 import Focus from '../../components/atlas/Focus.astro'
 import Atlas from '../../layouts/Atlas.astro'
 import { places, trade, tradeName, countries, byISO, balances, families, quotes, world } from '../../atlas/data.ts'
@@ -34,31 +35,55 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
 ---
 
 <Atlas title={p.name}>
-  <div class="overline"><a href="/world/">Countries / {c.region}</a><span>{iso} · {Object.keys(c.series).length} indicators</span></div>
+  <div class="overline"><a href="/world/">Countries / {c.region}</a><a href={'/coverage/?country='+iso}>{iso} · {Object.keys(c.series).length} of {measures.length} indicators →</a></div>
   <div class="between headline"><h1>{p.name}</h1><button class="action" data-open>Find another country ↗</button></div>
   <CountryTrends client:load home={{ iso, name: p.name }} places={comparisons} measures={measures} initial={initial} />
-  <nav class="jump">
-    <a href="#chains">Supply chains</a><a href="#struggles">Struggles</a><a href={'/lab/?country='+iso}>Simulate to 2050 ↗</a><a href={'/power/?country='+iso}>Power grid ↗</a><a href={'/reserves/?country='+iso}>Grain reserves ↗</a>
-    <a href="#stress">Food & energy shocks</a><a href="#politics">Internal politics & conflict</a>
-    <a href={'/population/#' + iso}>Population to 2100</a>
-    {debt[iso] && <a href={'/debt/#' + iso}>General government debt</a>}
-    <a href={'/forecasts/#' + iso}>2027 GDP forecast</a><a href={'/mobilization/#'+iso}>2027 political activity</a>
-    {flow && <a href="#exchange">Imports & exports</a>}{sheets.length > 0 && <a href="#balances">Physical balances</a>}
+  <nav class="jump country-sections" aria-label="Country sections">
+    {sheets.length > 0 && <a href="#balances">Production & use</a>}
+    {flow && <a href="#exchange">Trade</a>}
+    <a href="#chains">Supply chains</a>
+    <a href="#migration">Migration</a>
+    <a href="#politics">Politics</a>
+    <a href="#struggles">Conflict</a>
     {local.length > 0 && <a href="#local">Local context</a>}
-    {categories.map((f) => f.available.length > 0 && <a href={'#section-' + f.id}>{f.name}</a>)}
+    <a href="#history">All indicators</a>
   </nav>
   <Focus iso={iso} />
-  <Role iso={iso} />
-  <Stress iso={iso} />
-  <Politics iso={iso} />
+  {
+    sheets.length > 0 && (
+      <section class="block" id="balances">
+        <Production sheets={sheets} />
+        <div class="between">
+            <h3>All {sheets.length} resource accounts</h3>
+            <input data-filter="sheets" aria-label="Filter physical balances" type="search" placeholder="Find a resource" />
+        </div>
+        <p class="note">
+          Latest available year · Food categories overlap · A negative net import share means net exports ·{' '}
+          <a class="link" href="/method/#physical">
+            Definitions & flags
+          </a>
+        </p>
+        <div id="sheets" class="scroll">
+          {sheets.map(({ s, row }) => (
+            <div data-search={s.name + ' ' + s.id}>
+              <Balance s={s} row={row} iso={iso} />
+            </div>
+          ))}
+          <p data-empty hidden>
+            No matching resources
+          </p>
+        </div>
+      </section>
+    )
+  }
   {!flow && <p class="note">No separate merchandise record in this trade release.</p>}
   {
     flow && (
       <section class="block" id="exchange">
         <div class="between">
             <h2>Imports & exports</h2>
-            <a class="action" href="/goods/">
-              World trade →
+            <a class="action" href={'/trade/?from='+iso}>
+              Compare trading partners →
             </a>
         </div>
         <p class="note">
@@ -82,32 +107,8 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
       </section>
     )
   }
-  {
-    sheets.length > 0 && (
-      <section class="block" id="balances">
-        <div class="between">
-            <h2>Physical balances</h2>
-            <input data-filter="sheets" aria-label="Filter physical balances" type="search" placeholder="Find a resource" />
-        </div>
-        <p class="note">
-          Latest available year · Food categories overlap · A negative net import share means net exports ·{' '}
-          <a class="link" href="/method/#physical">
-            Definitions & flags
-          </a>
-        </p>
-        <div id="sheets" class="scroll">
-          {sheets.map(({ s, row }) => (
-            <div data-search={s.name + ' ' + s.id}>
-              <Balance s={s} row={row} iso={iso} />
-            </div>
-          ))}
-          <p data-empty hidden>
-            No matching resources
-          </p>
-        </div>
-      </section>
-    )
-  }
+  <Role iso={iso} />
+  <Politics iso={iso} />
   {
     local.length > 0 && (
       <section class="block" id="local">
@@ -132,10 +133,27 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
       </section>
     )
   }
-  <div class="between block">
+
+  <details class="country-tests block">
+    <summary>Experiments & projections</summary>
+    <nav class="jump" aria-label="Related experiments">
+      <a href={'/lab/?country='+iso}>Simulate to 2050 ↗</a><a href={'/power/?country='+iso}>Power grid ↗</a><a href={'/reserves/?country='+iso}>Grain reserves ↗</a>
+      <a href={'/population/#' + iso}>Population to 2100</a>
+      {debt[iso] && <a href={'/debt/#' + iso}>Government debt</a>}
+      <a href={'/forecasts/#' + iso}>2027 GDP forecast</a><a href={'/mobilization/#'+iso}>2027 political activity</a>
+    </nav>
+    <Stress iso={iso} />
+  </details>
+  <div class="between block" id="history">
     <h2>Historical series</h2><input data-filter="series" type="search" aria-label="Filter indicators" placeholder="Find an indicator" />
   </div>
   <p class="note">Latest value · World in the same year · Sparklines use separate scales · Select a row for data & sources</p>
+  <details class="index-groups">
+    <summary>Jump to a topic</summary>
+    <nav class="jump" aria-label="Indicator groups">
+      {categories.map((f) => f.available.length > 0 && <a href={'#section-' + f.id}>{f.name}</a>)}
+    </nav>
+  </details>
   <div id="series">
     {
       categories.map((f) => (
@@ -169,3 +187,11 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
   </div>
   <p class="note">World Bank · {c.name} · <a class="link" href="/method/">Release, sources and limitations</a></p>
 </Atlas>
+
+<style>
+.country-tests{border-block:1px solid var(--hair);padding:16px 0}
+.country-tests>summary{font:23px var(--book)}
+.country-tests>summary,.index-groups>summary{color:var(--sea);cursor:pointer}
+.index-groups{margin-top:16px}
+@media(max-width:600px){.country-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;gap:12px}}
+</style>

@@ -1,0 +1,60 @@
+---
+import {physicalPair} from '../../atlas/production.ts'
+import type {Balance,Sheet} from '../../atlas/data.ts'
+import {numberText} from '../../atlas/format.ts'
+const {sheets}=Astro.props as {sheets:{s:Balance;row:Sheet}[]}
+const rows=sheets.flatMap(entry=>physicalPair(entry)??[])
+const status: Record<string, string> = { A: 'Official', I: 'Imputed', E: 'Estimated', P: 'Provisional', X: 'External' }
+const list=['electricity','primary','gas','oil','nitrogen','wheat','rice','maize']
+const filters=[['energy','Energy'],['food','Food'],['materials','Fertiliser']].filter(([key])=>rows.some(r=>r.group===key))
+const overview=rows.some(r=>list.includes(r.id))
+if(overview)filters.unshift(['selected','Selected'])
+---
+{rows.length>0&&<div class="output">
+ <div class="between">
+  <h2>Production & use</h2>
+  <div class="pick">{filters.map(([id,label],i)=><button type="button" data-sector={id} aria-pressed={i===0}>{label}</button>)}</div>
+ </div>
+ <p class="note">Each row has its own scale · Select a product for flows, sources and definitions</p>
+ <div class="numbers" id="physical-table" tabindex="0" role="region" aria-label="Production and domestic use">
+ {rows.map(({id,name,year,unit,group,production,use,max})=><a class="record" href={'#balance-'+id} data-group={group} data-pick={list.includes(id)?'y':'n'} hidden={overview?!list.includes(id):group!==filters[0][0]}>
+   <div>{name} ↘<small>{year} · {unit}</small></div>
+   <div class="bars">
+    {[production,use].map((r,index)=><div class="line">
+      <small>{r?.name??(index===0?'Production':'Use')}</small>
+      <span>{r&&r.value>0&&<i style={'width:'+100*r.value/max+'%'}></i>}</span>
+      <div>{r?.flagged?'Flagged':r?numberText(r.value):'—'}{r?.status&&<small> {status[r.status]??r.status}</small>}</div>
+    </div>)}
+   </div>
+ </a>)}
+ </div>
+ <p class="note">Food supply includes feed and processing. Fertiliser use covers agriculture. A dash means no value here. Food categories overlap. {rows.some(r=>r.production?.flagged||r.use?.flagged)&&'Negative source values are flagged and omitted from the bars.'}</p>
+</div>}
+<script>
+ const area=document.querySelector<HTMLElement>('.output')
+ const choices=area?.querySelectorAll('button')??[]
+ for(const button of choices)button.onclick=()=>{
+  const key=button.dataset.sector
+  for(const other of choices)other.setAttribute('aria-pressed',String(other===button))
+  for(const row of area!.querySelectorAll<HTMLElement>('[data-group]'))row.hidden=key==='selected'?row.dataset.pick!=='y':row.dataset.group!==key
+  document.getElementById('physical-table')!.scrollTop=0
+ }
+</script>
+<style>
+.output{margin-bottom:38px}
+.pick{display:flex;flex-wrap:wrap;gap:4px}
+.pick button{padding:7px 12px;font-size:14px;border:1px solid var(--hair);border-radius:4px}
+.pick [aria-pressed="true"]{background:var(--ink);color:white}
+.numbers{margin:15px 0 7px;border-top:1px solid var(--hair);max-height:510px;overflow:auto;scrollbar-color:#b3c9c1 transparent}
+.record{display:grid;grid-template-columns:1fr 2.5fr;gap:15px;align-items:center;padding:11px 8px 11px 0;border-bottom:1px solid var(--hair)}
+.record:hover{background:var(--mist)}
+.line{display:grid;grid-template-columns:145px 1fr 140px;gap:10px;align-items:center;min-height:23px}
+.line small{margin:0;font-size:12px}
+.line>div{text-align:right;font-size:14px}
+.line>div small{display:inline;margin-left:6px;font-size:11px}
+.line span{height:9px;background:#edf1ee}
+.line i{display:block;height:100%;background:#116f68}
+.line+.line i{background:#be7333}
+@media(max-width:800px){.line{grid-template-columns:110px 1fr 92px}.line>div small{display:block}.record{grid-template-columns:1fr 2fr}}
+@media(max-width:560px){.record{display:block}.record>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:550}.record small{font-weight:400}.line{grid-template-columns:101px 1fr 70px}.pick button{padding:8px 10px;font-size:13px}}
+</style>

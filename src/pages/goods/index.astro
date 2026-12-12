@@ -27,6 +27,13 @@ const sets = [trade, ...(trade.essentials ? [trade.essentials] : [])].map((set) 
     ${short(trade.total)} of merchandise · {trade.year} provisional · Current US$ at export prices · <a class="link" href="/method/#trade"
       >Method</a>
   </p>
+  <div class="strip">
+    <span>By partner</span>
+    <a href="/trade/">Explore bilateral trade →</a>
+    <a href="/trade/?from=FRA&to=DZA">France ⇄ Algeria</a>
+    <a href="/trade/?from=COL&to=USA">Colombia ⇄ United States</a>
+    <a href="/trade/?from=KEN&to=UGA">Kenya ⇄ Uganda</a>
+  </div>
   <div id="goods">
     {
       sets.map((rows, index) => (

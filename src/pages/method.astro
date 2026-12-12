@@ -15,6 +15,7 @@ import { indicatorURL } from '../atlas/format.ts'
    <h2>Maps and futures</h2>
    <dl>
     <dt>Supply chains</dt><dd><a href="/chains/">Supply diagrams</a> link documented processes to trade and production. Arrows mark inputs and uses. Their width carries no quantity. Country dossiers show the highest share of global exports by value among the products in each diagram. <a href="/chains/oil/">Oil</a> includes one refinery’s capacity and world fuel consumption.</dd>
+    <dt>Companies</dt><dd><a href="/companies/">Company and facility records</a> describe individual operations. Capacity differs from production. A trade flow cannot identify a supplier.</dd>
     <dt>Struggles</dt><dd><a href="/struggles/#sources">UCDP 26.1</a> records named parties and estimates direct deaths where events occurred. The map distinguishes fighting between states, internal conflict, non-state violence and attacks on civilians. An empty record cannot establish peace.</dd>
     <dt>Trade disputes</dt><dd><a href="/disputes/">427 WTO filings</a> in the Bown and Reynolds dataset cover 1995–2011. A request for consultations records an allegation. Each docket links to the proceedings.</dd>
     <dt>Event rates</dt><dd><a href="/frequencies/">Eleven annual outcomes</a> show sample frequencies, denominators and errors from retrospective tests. Each uses its own eligible set of places.</dd>
@@ -22,11 +23,12 @@ import { indicatorURL } from '../atlas/format.ts'
     <dt>Liquid fuels</dt><dd><a href="/oil/">Remove selected fuels</a> from EIA world consumption. This measures physical volume. The <a href="/simulate/?future=14">cross-border crude experiment</a> separately measures import values.</dd>
     <dt>From trade to reserves</dt><dd><a href="/lab/#method">Simulate 2027–2050</a> with CEPII trade, USDA production and stocks, UN population and explicitly chosen assumptions. Inspect <a href="/reserves/">stock errors</a>, <a href="/replacement/">replacement orders</a>, <a href="/power/">electricity supply</a> and <a href="/doom/">global stress thresholds</a> separately.</dd>
     <dt>Political change</dt><dd><a href="/society/">Elite opposition</a> in V-Dem and <a href="/aspirants/">candidates per nomination</a> in the US measure different parts of competition for power. <a href="/mobilization/">Anti-system activity</a> can be peaceful. <a href="/pressure/">Food supply losses</a> are tested separately from simulated grain gaps.</dd>
+    <dt>Extinction</dt><dd><a href="/p-doom/">P(doom)</a> reports three subjective GPT-6.3 Astra judgments and the evidence they saw. We cannot test their calibration on human extinction.</dd>
     <dt>Archived futures</dt><dd><a href="/outlooks/#rules">AI-written fiction</a> uses an explicitly hypothetical change each year alongside a replay of historical rates. Each future has a permanent number. Drawing one for a visitor says nothing about its likelihood. We have no defensible estimate of the probability of extinction.</dd>
    </dl>
   </section>
   <section class="block prose" id="series">
-    <h2>Observations</h2>
+    <div class="between"><h2>Observations</h2><a href="/coverage/" class="action">Years & gaps by place →</a></div>
     <dl>
       <dt>Scope</dt><dd>
         {observations.toLocaleString('en-US')} annual values across {places.length} economies and the World aggregate. Each country page follows
@@ -43,12 +45,12 @@ import { indicatorURL } from '../atlas/format.ts'
       </dd>
       <dt>Dates</dt><dd>
         Country values use the latest observation per series. World comparisons use that same year and the publisher’s aggregate. No values
-        are filled in. A dash means unavailable. Historical values can change between releases.
+        are filled in. A dash means unavailable. Net migration from 2024 falls in the UN World Population Prospects projection period. Historical values can change between releases.
       </dd>
       <dt>Maps</dt><dd>
         For each indicator we use the latest year covering at least 80% of its best-covered year’s place count. Colours divide sorted mapped values
         into sixths. If thresholds coincide, the scale switches to equal intervals or single values. The legend shows rounded lower bounds.
-        Grey means no mapped value. Small places may only appear in the table.
+        Grey means no mapped value. On the atlas, dots mark small places. Some are offset for legibility. The Channel Islands series uses Jersey as its marker. Globe views use polygons only. <a href="/coverage/">Inspect years and gaps →</a>
       </dd>
       <dt>History</dt><dd>
         Each small chart spans its own observed minimum and maximum. Missing years break the line. Select the indicator to inspect the

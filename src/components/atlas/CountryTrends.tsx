@@ -201,6 +201,7 @@ function Plot({ home, peer, measure, series, year: requestedYear }: ChartProps &
         {Boolean(requestedYear) && !inRange && 'No data for ' + requestedYear + ' · '}
         {peer && (!series[peer.iso] ? 'No data for ' + peer.name : plot.common + (plot.common === 1 ? ' shared year' : ' shared years'))}
         {peer && ' · '}Gaps show missing years · Point, tap or use ← →
+        {id === 'net_migration' && ' · 2024 onward falls in the UN projection period'}
         {id === 'undernourishment' && ' · Values ≤2.5% plotted at 2.5%'}
         {isWaterShare(id) && ' · Shares outside 0–100% omitted'}
       </div>

@@ -30,4 +30,6 @@ The pinned SHA-256 is `376f9b4cda53710a580f347b9bae69c5fb16911d0ae19b50896c109bd
 
 ## Verification
 
+The [bilateral explorer audit](bilateral.md) reconciles every pair with both partner ledgers, including reporting areas without atlas profiles, one-way records and missing flows.
+
 The end-to-end fixture covers conversion, duplicates across product subheadings, direction, ties and overlapping levels. The release test checks both ends of all flows, partner and product totals, leaders, global totals, and that selected headings never exceed the parent chapter for any individual pair. Independent decimal sums on the original six-digit file reproduce the global total, France's USD 745,646,808,838 of imports, and Egypt's USD 5,203,513,316 of wheat and meslin imports, of which USD 3,057,344,485 came from Russia. These checks test the transformation of this release. They cannot establish completeness of the underlying declarations.

@@ -303,3 +303,57 @@
     font-size: 18px;
   }
 }
+.chain-site {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: var(--mist);
+  border-radius: 6px;
+}
+.chain-menu .chain-directory { margin-left: auto; color: var(--sea); }
+.chain-caption > div { flex: 1 1 460px; }
+.chain-caption .action { margin-top: 5px; }
+.chain-network button { overflow-wrap: anywhere; }
+.chain-example {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.chain-example > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 2px solid #79a8a2;
+  padding: 10px 0;
+  gap: 6px;
+}
+.chain-example > div > a { color: var(--sea); font: 30px/1.1 var(--book); }
+.chain-example small:last-child { margin-top: auto; padding-top: 6px; }
+@media (max-width: 930px) {
+  .chain-menu { column-gap: 16px; font-size: 14px; }
+}
+@media (max-width: 815px) {
+  .chain-menu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 5px;
+    font-size: 13px;
+  }
+  .chain-menu a { text-align: center; padding: 7px 0; align-self: stretch; }
+  .chain-menu .chain-directory { margin: 0; }
+}
+@media (max-width: 685px) {
+  .chain-example { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .chain-example > div { gap: 4px; }
+  .chain-example > div > a { font-size: 26px; }
+}
+@media (max-width: 415px) {
+  .chain-menu { font-size: 12px; }
+  .chain-network { height: 720px; }
+  .chain-network button { padding: 4px; gap: 2px; }
+  .chain-network button > span { font-size: 11px; }
+}
+@media (max-width: 355px) {
+  .chain-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chain-network { height: 800px; }
+  .chain-network button, .chain-network button[data-global] { padding: 3px; }
+}

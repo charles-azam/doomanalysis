@@ -1,0 +1,14 @@
+---
+import { inventory } from '../atlas/availability.ts'
+import { places, release, indicators } from '../atlas/data.ts'
+import Atlas from '../layouts/Atlas.astro'
+import Coverage from '../components/atlas/Coverage.tsx'
+const rows=inventory.flat().filter(x=>x!==null)
+const count=rows.reduce((n,r)=>n+r[2],0).toLocaleString('en-US')
+---
+<Atlas title="Data coverage">
+  <div class="overline"><a href="/method/">Sources & method</a><a href="/coverage.csv" download>All places × indicators · CSV ↓</a></div>
+  <h1>Data coverage</h1>
+  <p class="note">{count} annual values · {places.length} places · {indicators.length} indicators · World Bank WDI · <a class="link" href={release.url}>Release {release.date} ↗</a></p>
+  <Coverage client:load places={places.map(({iso,name,url})=>({iso,name,url}))} metrics={indicators.map(({id,name,unit})=>({id,name,unit}))} inventory={inventory} />
+</Atlas>

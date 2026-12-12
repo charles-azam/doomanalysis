@@ -1,45 +1,9 @@
 import snapshot from '../data/atlas/struggles.json' with { type: 'json' }
 
-export const labels = {
-  interstate: 'Between states',
-  internal: 'Internal fighting',
-  internationalized: 'Internal with foreign troops',
-  unspecified: 'Internal · intervention unknown',
-  communal: 'Between communities',
-  organized: 'Organized groups',
-  supporters: 'Informal supporters',
-  civilians: 'Attacks on civilians',
-} as const
-export type Kind = keyof typeof labels
-export type Filter = 'all' | 'civil' | 'groups' | Kind
-export const filters = {
-  all: 'All organized violence',
-  civil: 'All internal state conflicts',
-  groups: 'All non-state fighting',
-  ...labels,
-}
-type Pair = {
-  a: string
-  b: string
-  fullA?: string
-  fullB?: string
-  type: '1' | '2' | '3'
-  conflict: string
-  idA: string
-  idB: string
-}
-export const issues = { 1: 'Territory', 2: 'Government', 3: 'Government and territory' } as const
-export type Annual = [year: number, pair: number, kind: Kind, best: number, low: number | null, high: number | null, events: number, issue: keyof typeof issues | null]
-type Site = { start: number; end: number; sourceName: string; gw: string; rows: Annual[] }
-type Archive = {
-  pairs: Record<number, Pair>
-  locations: Record<string, Site>
-  sources: Record<'events' | 'violence' | 'groups' | 'actors' | 'dyads', string>
-  license: string
-}
+import { filters, matches, years, type Selection, type Annual, type Archive, type Filter, type CountryViolence } from './country-violence.ts'
+export { count, filters, issues, labels, legend, link, matches, shade, years, type Annual, type Filter, type Kind, type Selection } from './country-violence.ts'
+
 export const { pairs, locations, sources, license } = snapshot as unknown as Archive
-export const years = Array.from({ length: 37 }, (_, i) => 1989 + i)
-export const count = (n: number) => n.toLocaleString('en-US')
 export const placeName = (code: string) => {
   const { sourceName, start, end } = locations[code]
   if (code === 'GW666') return 'Israel & Palestinian territories'
@@ -47,7 +11,6 @@ export const placeName = (code: string) => {
   return sourceName
 }
 
-export type Selection = { country: string; year: number; kind: Filter; q: string; pair: number }
 export function selection({ search }: { search: string }): Selection {
   const p = new URLSearchParams(search)
   const raw = p.get('country')?.toUpperCase() ?? ''
@@ -64,26 +27,10 @@ export function selection({ search }: { search: string }): Selection {
   }
 }
 
-export function link({ country, year, kind = 'all', q, pair }: Partial<Selection>) {
-  const p = new URLSearchParams()
-  if (country) p.set('country', country)
-  if (year) p.set('year', String(year))
-  if (kind !== 'all') p.set('kind', kind)
-  if (q) p.set('q', q)
-  if (pair) p.set('pair', String(pair))
-  return '/struggles/' + (p.size ? '?' + p.toString() : '')
-}
-
 const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const searchNames = new Map(Object.entries(pairs).map(([id, p]) => [
   Number(id), normalize([p.a, p.b, p.fullA, p.fullB].join(' ')),
 ]))
-export function matches({ kind, row }: { kind: Filter; row: Annual }) {
-  if (kind === 'civil') return ['internal', 'internationalized', 'unspecified'].includes(row[2])
-  if (kind === 'groups') return ['communal', 'organized', 'supporters'].includes(row[2])
-  return kind === 'all' || kind === row[2]
-}
-
 function accepts({ kind, q }: Pick<Selection, 'kind' | 'q'>) {
   const terms = normalize(q).trim().split(/\s+/).filter(Boolean)
   const allowed = new Set<number>()
@@ -131,9 +78,17 @@ export function explore({ country, year, kind, q }: Pick<Selection, 'country' | 
   return { totals, annual, entries }
 }
 
-
-export const legend: [number, string, string][] = [
-  [0, '#d7e4df', '0'], [1, '#f8df99', '1–9'], [10, '#f5b765', '10–99'], [100, '#ec8048', '100–999'],
-  [1000, '#c24133', '1,000–9,999'], [10000, '#771d39', '10,000+'],
-]
-export const shade = (v: number) => legend.filter(([n]) => v >= n).at(-1)![1]
+/** Hydrate the country view with only the local observations and the names they use. */
+export function localViolence({ iso }: { iso: string }): CountryViolence | undefined {
+  const { country } = selection({ search: '?country=' + iso })
+  const site = locations[country]
+  if (!site) return
+  const { start, end, rows } = site
+  const actor = ({ name, full }: { name: string; full?: string }) =>
+    full && /^[A-Z0-9-]+$/.test(name) ? full + ' (' + name + ')' : name
+  const actors = Object.fromEntries([...new Set(rows.map(r => r[1]))].map(id => {
+    const { a, b, fullA, fullB } = pairs[id]
+    return [id, [actor({ name: a, full: fullA }), actor({ name: b, full: fullB })] as [string, string]]
+  }))
+  return { country, scope: country === iso ? '' : placeName(country), start, end, rows, actors }
+}

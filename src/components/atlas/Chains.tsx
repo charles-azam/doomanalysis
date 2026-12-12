@@ -91,6 +91,8 @@ function Details({ data, step, country, choose }: Selection) {
   const { measure: m, context } = step
   const rows = m?.rows.slice(0, 5) ?? []
   const selected = m?.rows.find((r) => r.iso === country)
+  const sites = data.sites.filter((r) => r.stage === step.id || (step.id === 'gas' && r.gas))
+  const site = sites.find((r) => r.iso === country) ?? sites[0]
   if (selected && !rows.includes(selected)) rows.push(selected)
   return <aside id="stage" className="chain-stage" tabIndex={-1} aria-live="polite">
     <div className="between">
@@ -122,6 +124,11 @@ function Details({ data, step, country, choose }: Selection) {
       {country && !selected && <small>{data.locations[country].name} · No matching row</small>}
       <a className="action" href="#figures">All {m.rows.length} places &amp; calculation ↓</a>
     </>}
+    {site && <div className="chain-site">
+      <small>Facility record · {data.locations[site.iso].name}</small>
+      <a className="action" href={site.url}>{step.id === 'gas' ? 'GAIL · ' : ''}{site.company} →</a>
+      <small>{site.facility}</small>
+    </div>}
     <div className="chain-evidence">
       {data.edges.filter((e) => e.from === step.id || e.to === step.id).map((e) => (
         <a key={e.from + e.to} href={e.reference[1]}>
@@ -134,6 +141,27 @@ function Details({ data, step, country, choose }: Selection) {
       <a className="link" key={item.slug} href={url({ slug: item.slug, stage: step.id, country })}>{item.slug === 'energy' ? 'Power generation' : item.title} →</a>
     ))}</div>}
   </aside>
+}
+
+function Example({ data }: { data: ChainData }) {
+  const { example, sites } = data
+  if (!example) return null
+  return <section className="block" id="example">
+    <div className="between">
+      <h2>{example.title}</h2>
+      <a className="action" href={'/companies/?chain=' + data.slug}>Companies and facilities · {sites.length} records →</a>
+    </div>
+    <p className="note">{example.scope}</p>
+    <div className="chain-example">
+      {example.parts.map((part) => <div key={part.label}>
+        <small>{part.label}</small>
+        <a href={part.reference[1]}>{part.figure}</a>
+        <span>{part.note}</span>
+        <small><a className="link" href={part.reference[1]}>{part.reference[0]} ↗</a>
+        {part.site && <> · <a className="link" href={'/companies/#' + part.site}>Site record →</a></>}</small>
+      </div>)}
+    </div>
+  </section>
 }
 
 function Figures({ step, country, choose, data }: Selection) {
@@ -214,11 +242,13 @@ export function Chains({ data }: { data: ChainData }) {
       {chainMenu.map((c) => (
         <a key={c.slug} aria-current={c.slug === data.slug ? 'page' : undefined} href={url({ slug: c.slug, country })}>{c.title}</a>
       ))}
+      <a className="chain-directory" href="/companies/">Companies →</a>
     </nav>
     <div className="between chain-caption">
       <div>
         <b>{country ? data.locations[country].name + ' · Shares of world totals' : 'Leading places · Share of world total'}</b>
         <small>{data.note} Select a stage for sources.</small>
+        {data.example && <a className="action" href="#example">{data.example.title} ↓</a>}
         {country && data.steps.some((s) => s.context) && <small>Highlighted context cards stay the same for every place.</small>}
       </div>
       <select aria-label="View a place across all stages" value={country} onChange={(e) => choose({ place: e.target.value })}>
@@ -244,6 +274,7 @@ export function Chains({ data }: { data: ChainData }) {
       </div>
       <Details {...selection} />
     </div>
+    <Example data={data} />
     <Figures key={step.id} {...selection} />
   </>
 }

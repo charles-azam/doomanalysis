@@ -1,0 +1,64 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO, trade, tradeName } from '../atlas/data.ts'
+import { leadingPartner, type Area } from '../atlas/bilateral.ts'
+import { Bilateral } from '../components/atlas/Bilateral.tsx'
+import '../styles/bilateral.css'
+
+const { year, source, url, license, licenseUrl } = trade
+const areas: Area[] = Object.keys({ ...byISO, ...trade.names }).map((iso) => {
+  const ledger = trade.countries[iso]
+  return {
+    iso,
+    name: tradeName(iso),
+    url: byISO[iso]?.url,
+    totals: ledger && {
+      exports: ledger.exports.total,
+      imports: ledger.imports.total,
+      partner: leadingPartner(ledger),
+    },
+  }
+}).sort((a, b) => a.name.localeCompare(b.name, 'en'))
+const goods = { ...trade.products, ...trade.essentials?.products }
+---
+
+<Atlas title="Bilateral trade" description="Compare merchandise exports in both directions between two places. Inspect each product, trace suppliers and download the recorded values.">
+  <div class="overline"><a href="/goods/">Global trade</a><a href={url}>{source} ↗</a></div>
+  <div class="between headline">
+    <h1>Bilateral trade</h1>
+    <div class="note">{year} provisional · Current US$ at export prices · <a class="link" href="/method/#trade">Method</a></div>
+  </div>
+  <Bilateral client:only="react" areas={areas} goods={goods} source={{ year, source, url, license, licenseUrl }}>
+    <p slot="fallback">Loading the trade explorer…</p>
+  </Bilateral>
+  <noscript>Enable JavaScript to compare two places. <a class="link" href="/goods/">Browse global trade by product</a></noscript>
+  <section class="block prose">
+    <h2>Coverage</h2>
+    <dl>
+      <dt>Merchandise</dt>
+      <dd>
+        <a href={url}>{source} ↗</a> · {year} provisional · {Object.keys(trade.names).length} reporting areas · <a href={licenseUrl}>{license} ↗</a>.
+        Aggregated estimates from reconciled export and import reports, free on board. Services are excluded.
+        Gaulier and Zignago (2010) · Released 22 January 2026 · Retrieved 11 December 2026.
+      </dd>
+      <dt>Comparisons</dt>
+      <dd>
+        Each total shows the share of the seller’s worldwide merchandise exports and the buyer’s worldwide merchandise imports.
+        The two bars share one scale. Product bars share a separate scale across the visible rows.
+        Two-way sorting adds the available values in both directions.
+      </dd>
+      <dt>Product codes</dt>
+      <dd>
+        The first two digits of the Harmonized System 2022 code group goods into {Object.keys(trade.products).length} chapters.
+        The {Object.keys(trade.essentials?.products ?? {}).length} selected four-digit headings are parts of these chapters.
+        The CSV follows the visible rows. Blank values indicate missing records.
+      </dd>
+      <dt>Limits</dt>
+      <dd>
+        Trade areas can differ from national boundaries. Re-exports can obscure the original producer.
+        Dollar values do not measure physical dependence. The <a href="/trade-history/">matched-route test</a> uses tonnes for eight products.
+        The <a href="/replacement/">longer trade test</a> uses the HS 2012 classification.
+      </dd>
+    </dl>
+  </section>
+</Atlas>

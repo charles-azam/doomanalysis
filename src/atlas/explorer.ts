@@ -52,7 +52,11 @@ export function csvForYear({
     id,
     year,
     series[p.iso]?.find(([y]) => y === year)?.[1] ?? '',
-    id === 'undernourishment' && series[p.iso]?.find(([y]) => y === year)?.[1] === 2.5 ? 'at or below' : '',
+    id === 'undernourishment' && series[p.iso]?.find(([y]) => y === year)?.[1] === 2.5
+      ? 'at or below'
+      : id === 'net_migration' && year >= 2024 && series[p.iso]?.some(([y]) => y === year)
+        ? 'UN projection period'
+        : '',
     quote(unit),
     quote(source),
   ])

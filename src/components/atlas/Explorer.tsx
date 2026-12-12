@@ -11,15 +11,14 @@ import '../../styles/explorer.css'
 const topology = geography as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
 const surface = feature(topology, topology.objects.countries)
 surface.features = surface.features.filter((s) => s.id !== '010')
-const path = geoPath(
-  geoEqualEarth().fitExtent(
-    [
-      [6, 7],
-      [914, 403],
-    ],
-    surface,
-  ),
-).digits(1)
+const projection = geoEqualEarth().fitExtent(
+  [
+    [6, 7],
+    [914, 403],
+  ],
+  surface,
+)
+const path = geoPath(projection).digits(1)
 const shapes = surface.features.map((s) => ({ id: String(s.id ?? s.properties.name), name: s.properties.name, d: path(s) ?? '' }))
 const mappedIDs = new Set(shapes.map((s) => s.id))
 const grid = path(geoGraticule().step([30, 20])()) ?? ''
@@ -77,6 +76,24 @@ export default function Explorer({ catalog, places, initial }: Props) {
   const mapBox = useRef<HTMLDivElement>(null)
   const { id, unit } = metric
   const lookup = useMemo(() => new Map(places.map((p) => [p.numeric, p])), [places])
+  const markers = useMemo(() => {
+    const points: { place: Location; x: number; y: number; cx: number; cy: number }[] = []
+    for (const place of places) {
+      if (!place.point || (place.numeric && mappedIDs.has(place.numeric))) continue
+      const center = projection(place.point)
+      if (!center) continue
+      const [cx, cy] = center
+      let x = cx,
+        y = cy
+      // Separate neighbours in screen space while retaining their geographic anchors.
+      for (let step = 1; step < 150 && points.some((p) => Math.hypot(x - p.x, y - p.y) < 7.2); step++) {
+        x = cx + Math.cos(step * 2.4) * 3 * Math.sqrt(step)
+        y = cy + Math.sin(step * 2.4) * 3 * Math.sqrt(step)
+      }
+      points.push({ place, x, y, cx, cy })
+    }
+    return points
+  }, [places])
   const byYear = useMemo(() => rowsByYear({ series, places }), [series, places])
   const years = useMemo(() => [...byYear.keys()].sort((a, b) => a - b), [byYear])
   const reference = byYear.has(metric.year) ? metric.year : years.at(-1)!
@@ -260,6 +277,31 @@ export default function Explorer({ catalog, places, initial }: Props) {
                   </g>
                 )
               })}
+              <g stroke="#75847c" strokeWidth=".7" pointerEvents="none">
+                {markers.map(({ place, x, y, cx, cy }) => x !== cx && <line key={place.iso} x1={x} y1={y} x2={cx} y2={cy} />)}
+              </g>
+              {markers.map(({ place, x, y }) => {
+                const v = values.get(place.iso)
+                const picked = active?.iso === place.iso
+                return (
+                  <a
+                    key={place.iso}
+                    href={url(place)}
+                    tabIndex={-1}
+                    aria-label={place.name + ' · ' + (v === undefined ? 'No data' : number(id, v) + ' ' + unit)}
+                    onMouseEnter={() => setHover(place.iso)}
+                  >
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={picked ? 4 : 3.1}
+                      stroke={picked ? '#152f30' : '#fff'}
+                      strokeWidth={picked ? 1.7 : 1}
+                      fill={v === undefined ? 'url(#missing-land)' : shade(v)}
+                    />
+                  </a>
+                )
+              })}
               {active?.numeric && (
                 <path
                   d={shapes.find((s) => s.id === active.numeric)?.d}
@@ -344,7 +386,7 @@ export default function Explorer({ catalog, places, initial }: Props) {
           <Trace points={points} year={year} id={id} />
           <div className="rankHead">
             <span>
-              {rows.length} places · {rows.filter((p) => p.numeric && mappedIDs.has(p.numeric)).length} mapped
+              {rows.length} places · {rows.filter((p) => p.point || (p.numeric && mappedIDs.has(p.numeric))).length} mapped
             </span>
             <button onClick={() => setLow(!low)}>{low ? 'Lowest first ↑' : 'Highest first ↓'}</button>
           </div>
@@ -360,11 +402,13 @@ export default function Explorer({ catalog, places, initial }: Props) {
         </aside>
       </div>
       <div className="map-credit">
+        {id === 'net_migration' && year >= 2024 && <span>2024 onward · UN projection period</span>}
         <a href={page}>{metric.source} · Sources & coverage ↗</a>
         <a href={page + '#comparison'}>
           {id === 'undernourishment' ? '≤2.5% floor · ' : ''}
           {kind} · {reference} scale
         </a>
+        <a href={'/coverage/?indicator=' + id}>All years & gaps →</a>
         <button onClick={download}>Download {year} CSV ↓</button>
       </div>
     </div>

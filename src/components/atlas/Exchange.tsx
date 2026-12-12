@@ -1,6 +1,7 @@
 import { useState, useEffect, useSyncExternalStore } from 'react'
 import { Partners } from './Map.tsx'
 import { short, numberText, type Location } from '../../atlas/format.ts'
+import { tradeLink, type Details } from '../../atlas/bilateral.ts'
 import type { Side } from '../../atlas/data.ts'
 type Direction = 'imports' | 'exports'
 type Flow = Record<Direction, Side>
@@ -11,7 +12,6 @@ type Props = {
   flow: Flow
   essentials?: Flow
 }
-type Details = Record<Direction, Record<string, [string, number][]>>
 function subscribe(listener: () => void) {
   window.addEventListener('popstate', listener)
   return () => window.removeEventListener('popstate', listener)
@@ -26,16 +26,18 @@ export function Exchange(props: Props) {
   const params = new URLSearchParams(search)
   const direction = params.has('exports') ? 'exports' : 'imports'
   const code = params.get(direction) ?? ''
-  const ledger = code.length === 4 ? props.essentials : props.flow
-  const product = ledger?.[direction].products.some(([id]) => id === code) ? code : ''
-  return <Table key={search} {...props} direction={direction} product={product} />
+  // Keep a valid product on screen even when this area has no matching record.
+  const selected = Object.hasOwn(props.goods, code) || Object.hasOwn(props.places, code) ? code : ''
+  return <Table key={search} {...props} direction={direction} selected={selected} />
 }
 
-function Table({ home, places, goods, flow, essentials, direction, product }: Props & { direction: Direction; product: string }) {
+function Table({ home, places, goods, flow, essentials, direction, selected }: Props & { direction: Direction; selected: string }) {
   const [side, setSide] = useState<Direction>(direction)
-  const [view, setView] = useState<'goods' | 'places' | 'essentials'>(product.length === 4 ? 'essentials' : 'goods')
-  const [query, setQuery] = useState(product)
-  const [active, setActive] = useState(product)
+  const [view, setView] = useState<'goods' | 'places' | 'essentials'>(
+    places[selected] ? 'places' : selected.length === 4 ? 'essentials' : 'goods',
+  )
+  const [query, setQuery] = useState(selected)
+  const [active, setActive] = useState(selected)
   const [data, setData] = useState<Details>()
   const [error, setError] = useState(false)
   const incoming = side === 'imports'
@@ -43,7 +45,11 @@ function Table({ home, places, goods, flow, essentials, direction, product }: Pr
   const choice = view === 'essentials' ? essentials?.[side] : flow[side]
   const entries = column ? choice?.partners : choice?.products
   const label = (id: string) => (column ? (places[id]?.name ?? id) : goods[id])
-  const visible = (entries ?? []).filter(([id]) => (id + ' ' + label(id)).toLowerCase().includes(query.trim().toLowerCase()))
+  const visible = (entries ?? []).filter(([id]) =>
+    column && Object.hasOwn(places, query.toUpperCase())
+      ? id === query.toUpperCase()
+      : (id + ' ' + label(id)).toLowerCase().includes(query.trim().toLowerCase()),
+  )
   useEffect(() => {
     if (!active || data) return
     const controller = new AbortController()
@@ -156,6 +162,11 @@ function Table({ home, places, goods, flow, essentials, direction, product }: Pr
                         {label(id)} ↗
                       </a>
                     )}
+                    {column && (
+                      <a className="action" href={tradeLink({ from: home.iso, to: id })}>
+                        Both directions ↗
+                      </a>
+                    )}
                     {error ? (
                       <p>Could not load flows. Close and reopen to retry.</p>
                     ) : !data ? (
@@ -177,7 +188,13 @@ function Table({ home, places, goods, flow, essentials, direction, product }: Pr
                             const name = column ? goods[k] : (places[k]?.name ?? k)
                             return (
                               <tr key={k}>
-                                <td>{href ? <a href={href}>{name}</a> : name}</td>
+                                <td>
+                                  {href ? <a href={href}>{name}</a> : name}{' '}
+                                  <a className="action" href={tradeLink({ from: home.iso, to: column ? id : k, hs: column ? k : id })}
+                                    aria-label={'Both directions for ' + name}>
+                                    ⇄
+                                  </a>
+                                </td>
                                 <td>{n.toLocaleString('en-US')}</td>
                                 <td>{numberText((n / value) * 100)}%</td>
                               </tr>
@@ -191,7 +208,11 @@ function Table({ home, places, goods, flow, essentials, direction, product }: Pr
               </div>
             )
           })}
-          {visible.length === 0 && <p>No matching flows</p>}
+          {visible.length === 0 && (
+            <p>
+              {filter && goods[filter] ? 'No ' + side + ' recorded for ' + goods[filter] + '.' : 'No matching flows'}
+            </p>
+          )}
         </div>
       </div>
     </div>

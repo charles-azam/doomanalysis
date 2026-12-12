@@ -14,9 +14,9 @@ from zipfile import ZipFile
 
 from doom_pipeline.trade import SHA256, VERSION, YEAR, archive_path, save
 
-# Wafer inputs, semiconductor equipment, photovoltaic modules, transformers,
+# Wafer inputs, semiconductor equipment, silicon, photovoltaic cells and modules, transformers,
 # ammonia, alumina, refined copper wire, insulin, syringes and MRI equipment.
-PRODUCTS = ("381800", "848620", "848640", "854143", "850423", "281410",
+PRODUCTS = ("381800", "848620", "848640", "280461", "854142", "854143", "850423", "281410",
             "281820", "740819", "293712", "300431", "901831", "901813")
 YEARS = (2022, 2023, 2024)
 ROOT = Path(__file__).resolve().parents[2]

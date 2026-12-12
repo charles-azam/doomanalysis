@@ -3,13 +3,14 @@ import {chainMenu} from '../../atlas/chains.ts'
 import Atlas from '../../layouts/Atlas.astro'
 import Explorer from './Explorer.tsx'
 import Spark from './Spark.astro'
-import {byISO,commonYear,countries,families,featured,indicators,observations,places,trade,world} from '../../atlas/data.ts'
+import {byISO,commonYear,countries,families,featured,indicators,places,trade,world} from '../../atlas/data.ts'
 import {groupURL,indicatorURL,short} from '../../atlas/format.ts'
 import {countryHistory} from '../../atlas/country-history.ts'
 const samples=featured({entity:world,limit:6})
 const catalog=indicators.map(({id,name,group,source,unit})=>({id,name,group,source,unit,year:commonYear({id})}))
 const initial=countryHistory({id:'life_expectancy',countries})
 const paths:Record<string,string>={
+ solar:'Silicon → Cells → Solar panels',
  ai:'Wafer fabrication → Chips → Data centres',
  oil:'Crude oil → Refineries → Fuels',
  energy:'Generation → Transmission → End use',
@@ -17,7 +18,7 @@ const paths:Record<string,string>={
  materials:'Copper ore → Refined copper → Power grids',
  health:'Insulin ingredients → Doses → Patient care',
 }
-const order=['ai','oil','food','energy','materials','health']
+const order=['ai','oil','food','solar','energy','materials','health']
 const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug))
 ---
 <Atlas title="World atlas" description="Explore countries, compare indicators through time and trace trade, industries and conflicts to the underlying statistics.">
@@ -29,7 +30,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
       <h1>World atlas</h1>
       <button class="atlas-query" data-open>
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg>
-        Find a country, product or indicator<kbd>/</kbd>
+        Find a country, company or product<kbd>/</kbd>
       </button>
     </div>
     <Explorer client:load catalog={catalog} places={places} initial={initial}/>
@@ -38,6 +39,8 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
       <div class="between"><h2>Supply chains</h2><a class="action" href="/chains/">Explore all →</a></div>
       <div class="path-grid">
         {menu.map(t=><a href={'/chains/'+t.slug+'/'}><h3><b>↗</b>{t.title}</h3><small>{paths[t.slug]??t.note}</small></a>)}
+        <a href="/companies/"><h3><b>↗</b>Companies & facilities</h3><small>Named operators, sites and primary sources</small></a>
+        <a href="/trade/"><h3><b>↗</b>Compare trading partners</h3><small>Two countries · Both directions · By product</small></a>
       </div>
     </section>
   <div class="world-record block">
@@ -69,7 +72,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
     </section>
   </div>
   <section class="block">
-    <div class="between"><h2>What crosses borders</h2><a class="action" href="/goods/">All goods →</a></div>
+    <div class="between"><h2>What crosses borders</h2><a class="action" href="/trade/">Compare two countries →</a></div>
     <p class="note">{trade.year} merchandise trade · {trade.source} · US$ at export prices</p>
     <div class="features">
       {
@@ -99,7 +102,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
     </div>
   </section>
   <section class="block">
-    <div class="between"><h2>Systems</h2><a class="action" href="/method/">{observations.toLocaleString('en-US')} observations →</a></div>
+    <div class="between"><h2>Systems</h2><a class="action" href="/coverage/">Coverage & gaps →</a></div>
     <div class="directory">
       {
         families.map((f) => (

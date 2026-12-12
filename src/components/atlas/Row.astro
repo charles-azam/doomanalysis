@@ -12,7 +12,7 @@ const ref = world.series[i.id]?.find((p) => p[0] === year)
 
 <details class="metric" id={i.id}>
   <summary
-    ><span class="measure">{i.name}<small>{i.unit}{i.id === 'undernourishment' && ' · Chart floor 2.5%'}</small></span>
+    ><span class="measure">{i.name}<small>{i.unit}{i.id === 'net_migration' && year>=2024 && ' · UN projection period from 2024'}{i.id === 'undernourishment' && ' · Chart floor 2.5%'}</small></span>
     <span class="curve">{valid.length > 0 && <Spark points={valid} />}<small>{points[0][0]} – {year}</small></span>
     <span class="num"><b>{reported({ id: i.id, value })}</b><small>{year}</small></span>
     <span class="num ref"

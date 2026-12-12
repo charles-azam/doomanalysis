@@ -1,7 +1,11 @@
 import { places, indicators, balances, trade } from '../atlas/data.ts'
 import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
+import { companySearch } from '../atlas/companies.ts'
 const entries = [
+  ...companySearch,
+  { url: '/trade/', name: 'Bilateral trade · Compare exports and imports between countries', tag: 'Trade' },
+  { url: '/coverage/', name: 'Coverage · Missing data by country and indicator', tag: 'Sources' },
   { url: '/p-doom/', name: 'P(doom) · Human extinction by 2100 · Wikipedia and GPT-6.3 Astra', tag: 'Judgment' },
   { url: '/pressure/', name: 'Food supply declines, elite divisions and political activity', tag: 'Evidence' },
   { url: '/simulate/', name: 'Play a future through 2050', tag: 'Futures' },

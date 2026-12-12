@@ -113,3 +113,46 @@ test('oil separates EIA crude output from export values, site capacity and globa
     assert.match(context.reference[1], /petroleum_annual\.csv$/)
   }
 })
+
+test('solar distinguishes silicon, unassembled cells, modules, manufacturing capacity and generation', () => {
+  const { steps } = chainData({ slug: 'solar' })
+  const nodes = Object.fromEntries(steps.map((s) => [s.id, s]))
+  const expected = [
+    ['silicon', '280461', 3_613_607_461, 61, 'DEU', 1_172_144_264, 'CHN', 526_388_773],
+    ['cells', '854142', 5_704_552_908, 106, 'CHN', 2_613_397_181, 'IND', 1_230_884_114],
+    ['panels', '854143', 48_573_534_155, 143, 'CHN', 27_847_474_919, 'BRA', 2_833_072_362],
+  ] as const
+  for (const [id, code, total, count, iso, value, buyer, amount] of expected) {
+    const m = nodes[id].measure!
+    assert.equal(nodes[id].hs, code)
+    assert.equal(m.year, 2024)
+    assert.deepEqual(m.history.map((h) => h.year), [2022, 2023])
+    assert.equal(m.unit, 'US$')
+    assert.equal(m.total, total)
+    assert.equal(m.rows.length, count)
+    assert.deepEqual(m.rows[0], { iso, value, buyer, amount })
+  }
+  assert.equal(nodes.pvWafers.context!.fact, '95%')
+  assert.equal(nodes.pvWafers.context!.period, '2024')
+  assert.equal(nodes.pvWafers.measure, undefined)
+  assert.equal(nodes.solar.measure!.unit, 'TWh')
+  assert.equal(nodes.solar.measure!.total, balances.countries.WLD.electricity.values.solar)
+  assert.ok(nodes.panels.links.some((s) => s.slug === 'energy'))
+})
+
+test('diagram plates fit four columns and three rows in either orientation', () => {
+  for (const { slug } of chainMenu) {
+    const { steps, edges } = chainData({ slug })
+    for (const a of steps) {
+      assert.ok(a.x >= 0 && a.x <= 3 && a.y >= 0 && a.y <= 2)
+      for (const b of steps) {
+        if (a !== b) assert.ok(Math.abs(a.x - b.x) >= 1 || Math.abs(a.y - b.y) >= 1, slug + ' ' + a.id + ' ' + b.id)
+      }
+    }
+    for (const edge of edges) {
+      const a = steps.find((s) => s.id === edge.from)!
+      const b = steps.find((s) => s.id === edge.to)!
+      assert.ok(b.x >= a.x, 'routing expects left-to-right or same-column links')
+    }
+  }
+})
