@@ -8,8 +8,14 @@ import type { Point } from '../../atlas/format.ts'
 const topology = geography as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
 const countries = feature(topology, topology.objects.countries).features
 const grid = geoGraticule().step([20, 15])()
-type Props = { locations: Edition['locations']; frame: EventLine[]; lead: EventLine; onPick: (iso: string) => void }
-export function Planet({ locations, frame, lead, onPick }: Props) {
+type Props = {
+  national: Record<string, string>
+  locations: Edition['locations']
+  frame: EventLine[]
+  lead: EventLine
+  onPick: (iso: string) => void
+}
+export function Planet({ national, locations, frame, lead, onPick }: Props) {
   const node = useRef<HTMLCanvasElement>(null)
   const center = useRef<Point>([15, 20])
   const pick = useRef(onPick)
@@ -40,6 +46,34 @@ export function Planet({ locations, frame, lead, onPick }: Props) {
       ctx.fill()
     }
     const t0 = performance.now()
+    // Keep the labels attached to the lead route as it rotates into view.
+    const labels = new Map<string, { x: number; y: number; w: number; h: number }>()
+    const label = (iso: string, above: boolean) => {
+      const p = at(iso)
+      if (!visible(p)) return
+      const [x, y] = globe(p)!
+      const font = el.clientWidth < 300 ? 21 : 14
+      const w = font * 3,
+        h = font * 1.6
+      const cx = Math.min(496 - w / 2, Math.max(w / 2 + 4, x))
+      const cy = Math.min(496 - h / 2, Math.max(h / 2 + 4, y + (above ? -1 : 1) * (18 + h / 2)))
+      labels.set(iso, { x: cx, y: cy, w, h })
+      ctx.beginPath()
+      ctx.moveTo(x, y + (above ? -7 : 7))
+      ctx.lineTo(cx, cy)
+      ctx.strokeStyle = '#ffcd90'
+      ctx.lineWidth = 1.3
+      ctx.stroke()
+      ctx.fillStyle = '#ffcd90'
+      ctx.beginPath()
+      ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 4)
+      ctx.fill()
+      ctx.fillStyle = '#0c222b'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.font = 'bold ' + font + 'px system-ui, sans-serif'
+      ctx.fillText(iso, cx, cy + 0.5)
+    }
     let raf = 0
     const draw = (now: number) => {
       const progress = reduce ? 1 : Math.min(1, Math.max(0, (now - t0) / 1650))
@@ -107,6 +141,15 @@ export function Planet({ locations, frame, lead, onPick }: Props) {
       ctx.strokeStyle = '#8cc6ca99'
       ctx.lineWidth = 1.6
       ctx.stroke()
+      labels.clear()
+      if (progress > 0.52) {
+        ctx.save()
+        ctx.globalAlpha = Math.min(1, (progress - 0.52) * 5)
+        const above = !lead.other || globe(at(lead.origin))![1] <= globe(at(lead.other))![1]
+        label(lead.origin, above)
+        if (lead.other) label(lead.other, !above)
+        ctx.restore()
+      }
       if (progress < 1) raf = requestAnimationFrame(draw)
     }
     const size = () => {
@@ -120,6 +163,7 @@ export function Planet({ locations, frame, lead, onPick }: Props) {
       const rect = el.getBoundingClientRect()
       const x = ((e.clientX - rect.left) * 500) / rect.width,
         y = ((e.clientY - rect.top) * 500) / rect.height
+      for (const [iso, rect] of labels) if (Math.abs(x - rect.x) <= rect.w / 2 && Math.abs(y - rect.y) <= rect.h / 2) return iso
       if (Math.hypot(x - 250, y - 250) > 226) return
       let nearest = '',
         distance = 15
@@ -145,7 +189,7 @@ export function Planet({ locations, frame, lead, onPick }: Props) {
     }
     const move = (e: MouseEvent) => {
       const iso = hit(e)
-      el.title = iso ? locations[iso].name : ''
+      el.title = iso ? locations[iso].name + ' · P(doom) by 2050 · ' + national[iso] + ' · Astra judgment' : ''
       el.style.cursor = iso ? 'pointer' : 'default'
     }
     const observer = new ResizeObserver(size)
@@ -159,7 +203,7 @@ export function Planet({ locations, frame, lead, onPick }: Props) {
       el.removeEventListener('click', click)
       el.removeEventListener('mousemove', move)
     }
-  }, [frame, lead, locations])
+  }, [frame, lead, locations, national])
   return (
     <canvas
       className="sphere"

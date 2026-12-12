@@ -634,3 +634,211 @@ body:has(.century) .mast {
 .century[aria-busy='true'] .past {
   visibility: hidden;
 }
+.century .film-tools h1 {
+  margin: 0;
+}
+.century[aria-busy='true'] .film-tools > div + div {
+  visibility: hidden;
+}
+.first-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  background: radial-gradient(ellipse at 30% 50%, #163d49, var(--night));
+  color: var(--pale);
+  font: 26px var(--book);
+}
+.transport .running-year {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--sun);
+  animation: year-progress linear forwards;
+  pointer-events: none;
+}
+@keyframes year-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.transport .end-deal {
+  color: var(--sun);
+  font-weight: 600;
+}
+.orbital::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 25px 24px, #a0cacf8f, transparent), radial-gradient(1px 1px at 66px 99px, #fff8, transparent),
+    radial-gradient(1.6px 1.6px at 61px 18px, #98ced670, transparent);
+  background-size:
+    79px 87px,
+    143px 123px,
+    119px 181px;
+  pointer-events: none;
+}
+.lead .alternate-open {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-top: 14px;
+  background: #1a3b45;
+  padding: 12px 16px;
+  font: 22px/1.12 var(--book);
+}
+.lead .alternate-open small {
+  display: block;
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  margin-bottom: 4px;
+}
+.projector .risk-link {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-left: 1px solid #446169;
+  padding-left: 22px;
+  color: #faf6e9;
+}
+.risk-link b {
+  font-weight: 550;
+}
+.risk-link small {
+  display: block;
+  font-size: 12px;
+}
+.risk-link strong {
+  font: 29px/1 var(--book);
+  color: var(--sun);
+  white-space: nowrap;
+}
+.film-context {
+  display: flex;
+  gap: 8px 22px;
+  align-items: center;
+  padding: 12px 0;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--sea);
+  border-bottom: 1px solid var(--hair);
+}
+.film-context span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.follow-place {
+  flex-wrap: wrap;
+}
+.follow-place select {
+  max-width: 100%;
+}
+@media (max-width: 1050px) {
+  .pick-hint {
+    display: none;
+  }
+  .film-context span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .film-context {
+    font-size: 13px;
+    gap: 6px 16px;
+  }
+  .film-context span {
+    width: 100%;
+    font-size: 12px;
+  }
+  .projector .risk-link {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid #33515b;
+    border-left: 0;
+    padding: 10px 0 3px;
+  }
+  .thread-links {
+    gap: 9px 16px;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 13px;
+  }
+  .risk-link strong {
+    font-size: 26px;
+  }
+  .follow-place {
+    gap: 10px;
+  }
+  .follow-place > div {
+    gap: 10px;
+  }
+  .century .film-tools h1 {
+    font-size: clamp(23px, 7vw, 29px);
+  }
+  .transport .end-deal {
+    font-size: 13px;
+    text-align: right;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transport .running-year {
+    display: none;
+  }
+}
+.route .mobile-estimate {
+  display: none;
+}
+@media (min-width: 721px) and (max-height: 810px) {
+  .century .film-tools {
+    margin-block: 12px;
+  }
+  .century .film-tools h1 {
+    font-size: clamp(34px, 3.8vw, 42px);
+  }
+  .sphere {
+    width: min(100%, clamp(318px, calc(100svh - 340px), 440px));
+  }
+  .transport,
+  .follow-place {
+    padding-block: 9px;
+  }
+  .lead {
+    padding-block: 20px;
+  }
+  .lead h2 {
+    font-size: clamp(30px, 3.5vw, 43px);
+    margin-block: 10px;
+  }
+  .lead p {
+    line-height: 1.45;
+    font-size: clamp(15px, 1.35vw, 17px);
+  }
+  .triggers {
+    margin-top: 12px;
+  }
+  .orbital {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .route .mobile-estimate {
+    display: block;
+    color: var(--pale);
+    font-size: 12px;
+    margin: 5px 0 0;
+  }
+  .sphere {
+    width: clamp(162px, 24svh, 210px);
+  }
+}

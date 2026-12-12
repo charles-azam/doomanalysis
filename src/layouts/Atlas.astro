@@ -4,6 +4,7 @@ type Props = { title: string; description?: string }
 const { title, description = 'Explore the world through its supply chains, countries and documented conflicts, then test competing responses to shocks through 2050.' } =
   Astro.props
 const nav = [
+  ['/', 'Futures'],
   ['/atlas/', 'Atlas'],
   ['/world/', 'Countries'],
   ['/chains/', 'Supply chains'],
@@ -29,7 +30,7 @@ const nav = [
             nav.map(([url, label]) => (
               <a
                 href={url}
-                aria-current={(Astro.url.pathname === '/' ? url === '/atlas/' : Astro.url.pathname.startsWith(url) || (url==='/p-doom/' && Astro.url.pathname==='/century/')) ? 'page' : undefined}
+                aria-current={(url==='/' ? ['/','/century/'].includes(Astro.url.pathname) : Astro.url.pathname.startsWith(url)) ? 'page' : undefined}
               >
                 {label==='Supply chains' ? <><span class="long-nav">Supply chains</span><span class="short-nav">Chains</span></> : label}
               </a>

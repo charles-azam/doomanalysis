@@ -99,7 +99,7 @@ function Links({ iso, measure, year, download }: { iso: string; measure: Measure
         : <a className="action" href={indicatorURL(measure.id)}>Global coverage →</a>}
       {download && <button className="link" onClick={download}>History CSV ↓</button>}
       <a className="link" href={measure.url}>World Bank ↗</a>
-      <a className="action" href={'/?metric=' + measure.id + '&place=' + iso + (Number.isInteger(year) && year ? '&year=' + year : '')}>World map →</a>
+      <a className="action" href={'/atlas/?metric=' + measure.id + '&place=' + iso + (Number.isInteger(year) && year ? '&year=' + year : '')}>World map →</a>
     </div>
   )
 }
