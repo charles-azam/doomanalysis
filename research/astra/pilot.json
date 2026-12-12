@@ -1,0 +1,25 @@
+{
+  "status": "unpublished exploratory pilot",
+  "issuedOn": "2026-12-12",
+  "forecaster": "GPT-6.3 Astra",
+  "questionFile": "question.json",
+  "questionSha256": "6915bc302d0345d678bad1ce4e1a803f13c76e32b44e75fad8c52e950eb126bf",
+  "kind": "single subjective unconditional forecast",
+  "probability": 0.02,
+  "unit": "fraction",
+  "rationale": [
+    {
+      "evidence": ["population", "distribution", "mortality"],
+      "judgment": "I expect some communities to survive even very severe global shocks. Billions of people live across six continents. The pandemic shows how widely a crisis can reach while leaving most people alive."
+    },
+    {
+      "evidence": ["human-causes", "control"],
+      "judgment": "My largest uncertainty is whether future technology could sustain a global threat long enough to reach the last survivors. I give that possibility some weight, but even losing control of an AI system would still leave the question of how every human dies by the deadline."
+    }
+  ],
+  "limits": [
+    "I chose the probability directly. These sources establish no frequency for human extinction, and many different estimates would fit the same evidence.",
+    "The examples are selective. Geographic separation may offer little protection if distant communities depend on the same systems. A past pandemic sets no upper bound on future harm.",
+    "I selected the evidence and saw archived estimates for a broader outcome in the project instructions. This pilot was unblinded. Its calibration is unknown."
+  ]
+}

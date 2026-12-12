@@ -1,0 +1,125 @@
+---
+import {chainMenu} from '../../atlas/chains.ts'
+import Atlas from '../../layouts/Atlas.astro'
+import Explorer from './Explorer.tsx'
+import Spark from './Spark.astro'
+import {byISO,commonYear,countries,families,featured,indicators,observations,places,trade,world} from '../../atlas/data.ts'
+import {groupURL,indicatorURL,short} from '../../atlas/format.ts'
+import {countryHistory} from '../../atlas/country-history.ts'
+const samples=featured({entity:world,limit:6})
+const catalog=indicators.map(({id,name,group,source,unit})=>({id,name,group,source,unit,year:commonYear({id})}))
+const initial=countryHistory({id:'life_expectancy',countries})
+const paths:Record<string,string>={
+ ai:'Wafer fabrication → Chips → Data centres',
+ oil:'Crude oil → Refineries → Fuels',
+ energy:'Generation → Transmission → End use',
+ food:'Natural gas → Fertilisers → Crops',
+ materials:'Copper ore → Refined copper → Power grids',
+ health:'Insulin ingredients → Doses → Patient care',
+}
+const order=['ai','oil','food','energy','materials','health']
+const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug))
+---
+<Atlas title="World atlas" description="Explore countries, compare indicators through time and trace trade, industries and conflicts to the underlying statistics.">
+  <script is:inline>
+    if(new URLSearchParams(location.search).has('future'))location.replace('/simulate/'+location.search+location.hash)
+  </script>
+  <article class="front-atlas">
+    <div class="front-heading">
+      <h1>World atlas</h1>
+      <button class="atlas-query" data-open>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg>
+        Find a country, product or indicator<kbd>/</kbd>
+      </button>
+    </div>
+    <Explorer client:load catalog={catalog} places={places} initial={initial}/>
+    <div class="strip"><a href="/world/">All {places.length} places →</a>{['FRA','EGY','COL','BGD','NGA','JPN','BRA','IND'].map(iso=><a href={byISO[iso].url}>{byISO[iso].name}</a>)}</div>
+    <section class="block">
+      <div class="between"><h2>Supply chains</h2><a class="action" href="/chains/">Explore all →</a></div>
+      <div class="path-grid">
+        {menu.map(t=><a href={'/chains/'+t.slug+'/'}><h3><b>↗</b>{t.title}</h3><small>{paths[t.slug]??t.note}</small></a>)}
+      </div>
+    </section>
+  <div class="world-record block">
+    <section class="pulse">
+      <div class="between"><h2>World trends</h2><a class="action" href="/systems/">All indicators →</a></div>
+      {
+        samples.map(({ indicator: i, points }) => {
+          const [y, v] = points[points.length - 1]
+          return (
+            <a class="signal" href={i.id === 'life_expectancy' ? '/life-expectancy/' : indicatorURL(i.id)}>
+                <span>
+                  {i.name}
+                  <small>{i.unit}{i.id === 'life_expectancy' && <b class="dip"> · Why the dip? ↗</b>}</small>
+                </span>
+                <span class="curve">
+                    <Spark points={points} />
+                    <small>
+                      {points[0][0]} – {y}
+                    </small>
+                </span>
+                <span class="num">
+                    <b>{short(v)}</b>
+                    <small>{y}</small>
+                </span>
+            </a>
+          )
+        })
+      }
+    </section>
+  </div>
+  <section class="block">
+    <div class="between"><h2>What crosses borders</h2><a class="action" href="/goods/">All goods →</a></div>
+    <p class="note">{trade.year} merchandise trade · {trade.source} · US$ at export prices</p>
+    <div class="features">
+      {
+        ['EGY', 'FRA', 'JPN'].map((iso) => {
+          const p = byISO[iso],
+            side = trade.countries[iso]?.imports
+          return (
+            p &&
+            side && (
+              <a class="feature" href={p.url + '#exchange'}>
+                  <h3>
+                    {p.name} <span>↗</span>
+                  </h3>
+                  <p class="note">${short(side.total)} imported</p>
+                {side.partners.slice(0, 4).map(([code, n]) => (
+                  <div class="bar">
+                    <span>{byISO[code]?.name ?? trade.names[code] ?? code}</span>
+                    <i style={`--size:${(n / side.partners[0][1]) * 100}%`} />
+                    <b>${short(n)}</b>
+                  </div>
+                ))}
+              </a>
+            )
+          )
+        })
+      }
+    </div>
+  </section>
+  <section class="block">
+    <div class="between"><h2>Systems</h2><a class="action" href="/method/">{observations.toLocaleString('en-US')} observations →</a></div>
+    <div class="directory">
+      {
+        families.map((f) => (
+          <a href={groupURL(f.id)}>
+            {f.name}
+            <small>{f.items.length} indicators →</small>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+    <section class="block">
+      <div class="between"><h2>Conflict and politics</h2><a class="action" href="/struggles/">View map →</a></div>
+      <div class="path-grid">
+        <a href="/struggles/"><h3>Organized violence ↗</h3><small>Named parties and locations · 1989–2025</small></a>
+        <a href="/society/"><h3>Political opposition ↗</h3><small>Elite divisions and mass movements</small></a>
+        <a href="/disputes/"><h3>Trade disputes ↗</h3><small>WTO filings · 1995–2011</small></a>
+      </div>
+      <div class="research-links"><a href="/tests/">Research and forecasts →</a><a href="/outlooks/">Fictional timelines →</a><a href="/simulate/">Trade simulations →</a><a href="/p-doom/">P(doom) · Model judgments →</a></div>
+    </section>
+  </article>
+</Atlas>

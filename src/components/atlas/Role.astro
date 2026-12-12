@@ -34,11 +34,12 @@ const pct=(v:number)=>v<0.0005?'Under 0.05%':(100*v).toFixed(1)+'%'
  {members.includes(iso)&&<p><a class="link" href={'/disputes/?country='+iso}>{cases.filter(c=>c.respondent===iso||c.complainants.includes(iso)).length} WTO trade disputes · 1995–2011 →</a></p>}
 </section>
 <style>
-.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .roles a{display:flex;flex-direction:column;border-top:2px solid #79a8a2;padding:10px 6px}
 .roles a:hover{background:#eff6f4;text-decoration:none}
 .roles h3{margin:8px 0 15px;font-size:21px}
 .roles b{font:29px var(--book);color:var(--sea);margin-top:auto}
 td:nth-child(1){white-space:normal;min-width:225px}
-@media(max-width:860px){.roles{grid-template-columns:repeat(2,1fr)}.roles h3{font-size:19px}}
+@media(max-width:1100px){.roles{grid-template-columns:repeat(3,1fr)}.roles h3{font-size:19px}}
+@media(max-width:640px){.roles{grid-template-columns:repeat(2,1fr)}}
 </style>

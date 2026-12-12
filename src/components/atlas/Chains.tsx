@@ -79,7 +79,7 @@ function Network({ data, step, country, choose }: Selection) {
         className={linked.some((e) => e.from === s.id || e.to === s.id) ? 'neighbour' : ''}
         style={{ '--col': (s.x + 0.5) * 25 + '%', '--row': (s.y + 0.5) * 100 / 3 + '%' } as React.CSSProperties}
         onMouseEnter={() => setHover(s.id)} onClick={() => choose({ stage: s.id })}>
-        {country && s.context && <em>Global context</em>}
+        {country && s.context && <em>{s.context.site ? 'US site' : 'Global context'}</em>}
         <b>{s.name}</b>
         <Plate step={s} country={country} data={data} />
       </button>
@@ -94,7 +94,7 @@ function Details({ data, step, country, choose }: Selection) {
   if (selected && !rows.includes(selected)) rows.push(selected)
   return <aside id="stage" className="chain-stage" tabIndex={-1} aria-live="polite">
     <div className="between">
-      <small>{step.hs ? 'HS ' + step.hs : context ? 'Global context · Published figure' : 'Physical balance'}</small>
+      <small>{step.hs ? 'HS ' + step.hs : context?.site ? 'US site · Capacity' : context ? 'Global context · Published figure' : 'Physical balance'}</small>
       <a className="action chain-return" href="#diagram">Diagram ↑</a>
     </div>
     <h2>{step.name}</h2>
@@ -103,6 +103,7 @@ function Details({ data, step, country, choose }: Selection) {
       <small>{context.basis} · {context.period}</small>
       <p>{context.scope}</p>
       <a className="action" href={context.reference[1]}>{context.reference[0]} ↗</a>
+      {step.fuel && <p><a className="link" href="/oil.json">World series · JSON</a> · <a className="link" href="/oil/">Compare all fuels →</a></p>}
     </>}
     {m && <>
       <a href="#figures" className="chain-total">
@@ -218,7 +219,7 @@ export function Chains({ data }: { data: ChainData }) {
       <div>
         <b>{country ? data.locations[country].name + ' · Shares of world totals' : 'Leading places · Share of world total'}</b>
         <small>{data.note} Select a stage for sources.</small>
-        {country && data.steps.some((s) => s.context) && <small>Cards marked “Global context” stay the same for every place.</small>}
+        {country && data.steps.some((s) => s.context) && <small>Highlighted context cards stay the same for every place.</small>}
       </div>
       <select aria-label="View a place across all stages" value={country} onChange={(e) => choose({ place: e.target.value })}>
         <option value="">Leading places</option>

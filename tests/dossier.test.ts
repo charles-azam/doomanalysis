@@ -2,12 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { contributions, countryConflicts } from '../src/atlas/dossier.ts'
 import { places } from '../src/atlas/data.ts'
+import { chainMenu } from '../src/atlas/chains.ts'
 test('Dossiers select measured products only, keeping missing exports separate', () => {
   let present = 0,
     missing = 0
   for (const p of places) {
     const rows = contributions({ iso: p.iso })
-    assert.equal(rows.length, 5)
+    assert.deepEqual(rows.map((row) => row.title), chainMenu.map((chain) => chain.title))
     for (const { url, stage } of rows) {
       const params = new URL(url, 'https://doomanalysis.com').searchParams
       assert.equal(params.get('country'), p.iso)

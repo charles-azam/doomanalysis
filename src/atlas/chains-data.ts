@@ -1,5 +1,6 @@
 import { balances, byISO, load, trade, tradeName } from './data.ts'
 import { diagram } from './chains.ts'
+import type { OilData } from '../simulation/oil.ts'
 
 type Route = [string, string, number]
 export const networks = load<{
@@ -72,6 +73,20 @@ function physical({ balance }: { balance: [string, string, string] }): Measure {
   }
 }
 
+const oil = load<OilData>('oil')
+function worldUse({ fuel }: { fuel: keyof OilData['series'][number] }) {
+  const year = Math.max(...Object.keys(oil.series).map(Number))
+  const value = oil.series[year][fuel]
+  return {
+    fact: (value / 1000).toFixed(2) + 'M',
+    basis: 'World use · barrels/day',
+    period: String(year),
+    scope: `Annual average consumption across all sources. EIA reports this series in ${oil.unit} and marks it “${oil.status}”.`,
+    reference: ['U.S. EIA · Annual petroleum CSV · ' + oil.source.release, oil.source.url] as const,
+    site: false,
+  }
+}
+
 export function chainData({ slug }: { slug: string }) {
   const { nodes, title, note, edges } = diagram({ slug })
   const places = new Set([...Object.keys(byISO), ...Object.keys(trade.names)])
@@ -82,7 +97,7 @@ export function chainData({ slug }: { slug: string }) {
       places.add(row.iso)
       if (row.buyer) places.add(row.buyer)
     }
-    return { ...node, measure }
+    return { ...node, measure, context: node.fuel ? worldUse({ fuel: node.fuel }) : node.context }
   })
   const locations = Object.fromEntries([...places].map((iso) => [iso, { name: tradeName(iso), url: byISO[iso]?.url }]))
   return { slug, title, note, edges, steps, locations }

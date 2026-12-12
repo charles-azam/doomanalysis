@@ -10,13 +10,21 @@ export function getStaticPaths() {
 }
 const data = chainData({ slug: Astro.params.slug ?? 'ai' })
 ---
-<Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, food, grid metals and health care. Compare national shares of production and exports.">
+<Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, food, grid metals, health care and oil refining. Compare national shares of production and exports.">
   <div class="overline"><a href="/atlas/">World atlas</a><a href="#sources">Data &amp; method ↓</a></div>
   <h1>Supply chains</h1>
   <Chains client:load data={data} />
   <section class="block prose" id="sources">
     <h2>Reading the diagram</h2>
     <dl>
+      {data.slug === 'oil' && <>
+        <dt>Oil</dt>
+        <dd><a href="/balance/oil/">Crude output</a> includes lease condensate. Refineries can process domestic and imported crude. US plants also use natural gas for fuel and hydrogen production. The gas card covers all uses.</dd>
+        <dt>Oil trade</dt>
+        <dd><a href="/goods/2709/">HS 2709</a> covers crude petroleum and bituminous mineral oils. <a href="/goods/2710/">HS 2710</a> includes preparations and waste oils. Neither heading identifies the refinery.</dd>
+        <dt>Fuel use</dt>
+        <dd><a href="/oil.json">EIA world consumption · 2000–25</a>. Divide thousand barrels per day by 1,000 for millions per day. Consumption and site capacity have different boundaries. <a href="/oil/">Compare fuels →</a></dd>
+      </>}
       <dt>Arrows</dt>
       <dd>Selected inputs and uses. Each link opens its evidence. An arrow gives no quantity and does not trace a shipment to an end user.</dd>
       <dt>Place shares</dt>

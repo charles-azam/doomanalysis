@@ -2,6 +2,7 @@ import { places, indicators, balances, trade } from '../atlas/data.ts'
 import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
 const entries = [
+  { url: '/p-doom/', name: 'P(doom) · Human extinction by 2100 · Wikipedia and GPT-6.3 Astra', tag: 'Judgment' },
   { url: '/pressure/', name: 'Food supply declines, elite divisions and political activity', tag: 'Evidence' },
   { url: '/simulate/', name: 'Play a future through 2050', tag: 'Futures' },
   { url: '/oil/', name: 'A world without petrol · motor gasoline, jet fuel and petroleum use', tag: 'Energy' },

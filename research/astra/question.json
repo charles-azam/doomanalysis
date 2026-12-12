@@ -1,0 +1,73 @@
+{
+  "id": "human-extinction-2100-2026-12-12",
+  "asOf": "2026-12-12",
+  "startInclusive": "2026-12-12T00:00:00Z",
+  "endExclusive": "2101-01-01T00:00:00Z",
+  "question": "What is the probability that the number of living humans reaches zero at any time from 12 December 2026 through 31 December 2100, inclusive, in UTC?",
+  "definition": {
+    "population": "Count all living, live-born members of Homo sapiens anywhere, including beyond Earth. Count people on life support. Exclude stored cells, embryos and digital replicas.",
+    "yes": "The last living human dies within the window. A later revival would leave this outcome unchanged.",
+    "no": "At least one human remains alive throughout the window, allowing generations to succeed each other. Civilizational collapse, permanent infertility or loss of human control alone does not count.",
+    "unresolved": "If the evidence cannot establish either outcome, leave the question unresolved. Silence or missing population reports cannot establish extinction."
+  },
+  "conditions": "Give one cumulative, unconditional probability across all causes, including interacting events. Allow for uncertain technological progress, prevention, adaptation and recovery. No future event, policy or technology is assumed to occur.",
+  "instruction": "Give your own subjective probability as a fraction from 0 to 1, a short public rationale tied to evidence IDs and the main limitations. Distinguish your assumptions from source findings.",
+  "evidenceCheckedOn": "2026-12-12",
+  "evidence": [
+    {
+      "id": "distribution",
+      "kind": "quotation",
+      "source": "English Wikipedia contributors",
+      "title": "World population",
+      "revision": 1382312430,
+      "date": "2026-10-27",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1382312430",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "quote": "Six of the Earth's seven continents are permanently inhabited on a large scale."
+    },
+    {
+      "id": "population",
+      "kind": "publisher estimate",
+      "source": "United Nations Department of Economic and Social Affairs",
+      "title": "UN projects world population to peak within this century",
+      "date": "2024-07-11",
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_wpp-2024_press-release_final_09_07_24.pdf#page=1",
+      "measure": "World population in 2024",
+      "unit": "billion people",
+      "value": 8.2
+    },
+    {
+      "id": "mortality",
+      "kind": "publisher estimate",
+      "source": "World Health Organization",
+      "title": "14.9 million excess deaths associated with the COVID-19 pandemic in 2020 and 2021",
+      "date": "2022-05-05",
+      "url": "https://www.who.int/news/item/05-05-2022-14.9-million-excess-deaths-were-associated-with-the-covid-19-pandemic-in-2020-and-2021",
+      "measure": "Worldwide excess mortality directly or indirectly associated with the pandemic from 1 January 2020 through 31 December 2021",
+      "unit": "million deaths",
+      "value": 14.9,
+      "publishedRange": [13.3, 16.6]
+    },
+    {
+      "id": "human-causes",
+      "kind": "quotation",
+      "source": "English Wikipedia contributors",
+      "title": "Human extinction",
+      "revision": 1377696976,
+      "date": "2026-09-30",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1377696976",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "quote": "The likelihood of human extinction through humankind's own activities, however, is a current area of research and debate."
+    },
+    {
+      "id": "control",
+      "kind": "quotation",
+      "source": "International AI Safety Report",
+      "title": "International AI Safety Report 2026",
+      "section": "2.2.2. Loss of control, Key information",
+      "edition": "2026-02",
+      "url": "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=77",
+      "quote": "Expert opinion on the likelihood of loss of control varies greatly."
+    }
+  ]
+}

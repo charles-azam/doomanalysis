@@ -5,9 +5,10 @@ import Stress from '../../components/atlas/Stress.astro'
 import { debt } from '../../atlas/debt.ts'
 import Focus from '../../components/atlas/Focus.astro'
 import Atlas from '../../layouts/Atlas.astro'
-import { places, trade, tradeName, countries, byISO, balances, families, quotes, indicatorMap } from '../../atlas/data.ts'
-import { groupURL, short } from '../../atlas/format.ts'
-import Spark from '../../components/atlas/Spark.astro'
+import { places, trade, tradeName, countries, byISO, balances, families, quotes, world } from '../../atlas/data.ts'
+import { groupURL } from '../../atlas/format.ts'
+import { CountryTrends } from '../../components/atlas/CountryTrends.tsx'
+import { countryHistory, highlights } from '../../atlas/country-history.ts'
 import { Exchange } from '../../components/atlas/Exchange.tsx'
 import Row from '../../components/atlas/Row.astro'
 import Balance from '../../components/atlas/Balance.astro'
@@ -24,44 +25,18 @@ const peers = Object.fromEntries(Object.keys(trade.names).map((code) => [code, b
 const local = quotes[iso] ?? []
 const categories = families.map((f) => ({ ...f, available: f.items.filter((i) => c.series[i.id]) }))
 const sheets = balances.systems.flatMap((s) => (balances.countries[iso]?.[s.id] ? [{ s, row: balances.countries[iso][s.id] }] : []))
-const samples = [
-  'population',
-  'consumption',
-  'female_life_expectancy',
-  'electricity_per_capita',
-  'fertility',
-  'gdp_per_capita',
-  'water_access',
-  'urban',
-]
-  .flatMap((id) => {
-    const series = c.series[id],
-      i = indicatorMap[id]
-    return series && i ? [{ series, i }] : []
-  })
-  .slice(0, 4)
+const initial = Object.fromEntries(highlights
+  .filter((id) => c.series[id]?.length)
+  .slice(0, 5)
+  .map((id) => [id, countryHistory({ id, countries: { [iso]: c, WLD: world } })]))
+const measures = categories.flatMap((f) => f.items.map(({ id, name, unit, group, url }) => ({ id, name, unit, group, url, available: Boolean(c.series[id]) })))
+const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => place.iso !== iso).map(({ iso, name }) => ({ iso, name }))]
 ---
 
 <Atlas title={p.name}>
   <div class="overline"><a href="/world/">Countries / {c.region}</a><span>{iso} · {Object.keys(c.series).length} indicators</span></div>
   <div class="between headline"><h1>{p.name}</h1><button class="action" data-open>Find another country ↗</button></div>
-  <div class="tiles">
-    {
-      samples.map(({ i, series }) => {
-        const [year, v] = series[series.length - 1]
-        return (
-          <a href={'#' + i.id}>
-              <span>{i.name}</span>
-              <b>{short(v)}</b>
-              <small>
-                {i.unit} · {year}
-              </small>
-              <Spark points={series} height={32} width={225} />
-          </a>
-        )
-      })
-    }
-  </div>
+  <CountryTrends client:load home={{ iso, name: p.name }} places={comparisons} measures={measures} initial={initial} />
   <nav class="jump">
     <a href="#chains">Supply chains</a><a href="#struggles">Struggles</a><a href={'/lab/?country='+iso}>Simulate to 2050 ↗</a><a href={'/power/?country='+iso}>Power grid ↗</a><a href={'/reserves/?country='+iso}>Grain reserves ↗</a>
     <a href="#stress">Food & energy shocks</a><a href="#politics">Internal politics & conflict</a>

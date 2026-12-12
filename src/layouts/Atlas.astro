@@ -4,10 +4,12 @@ type Props = { title: string; description?: string }
 const { title, description = 'Explore the world through its supply chains, countries and documented conflicts, then test competing responses to shocks through 2050.' } =
   Astro.props
 const nav = [
-  ['/simulate/', 'Futures'],
-  ['/atlas/', 'World atlas'],
+  ['/atlas/', 'Atlas'],
   ['/world/', 'Countries'],
-  ['/tests/', 'Evidence'],
+  ['/chains/', 'Supply chains'],
+  ['/struggles/', 'Struggles'],
+  ['/systems/', 'Data'],
+  ['/p-doom/', 'P(doom)'],
 ]
 ---
 
@@ -27,7 +29,7 @@ const nav = [
             nav.map(([url, label]) => (
               <a
                 href={url}
-                aria-current={(Astro.url.pathname === '/' ? url === '/simulate/' : Astro.url.pathname.startsWith(url)) ? 'page' : undefined}
+                aria-current={(Astro.url.pathname === '/' ? url === '/atlas/' : Astro.url.pathname.startsWith(url)) ? 'page' : undefined}
               >
                 {label}
               </a>
@@ -55,7 +57,7 @@ const nav = [
     <main class="wrap"><slot /></main>
     <footer>
       <div class="wrap between">
-        <a href="/chains/">Supply chains</a><a href="/struggles/">Struggles</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/goods/">Trade</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
+        <a href="/tests/">Evidence</a><a href="/outlooks/">Films</a><a href="/simulate/">Simulations</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/goods/">Trade</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
           href="https://charlesazam.com">Charles Azam ↗</a>
       </div>
     </footer>

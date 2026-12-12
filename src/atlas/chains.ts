@@ -7,6 +7,11 @@ const references = {
   centres: ['IEA · Energy and AI, 2025', 'https://www.iea.org/reports/energy-and-ai/executive-summary'],
   energy: ['U.S. EIA · Electricity generation', 'https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php'],
   delivery: ['U.S. EIA · Delivery to consumers', 'https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php'],
+  crudeTrade: ['U.S. EIA · Domestic and exported crude', 'https://www.eia.gov/tools/faqs/faq.php?id=268&t=6'],
+  oilTrade: ['U.S. EIA · Imported crude and product exports', 'https://www.eia.gov/tools/faqs/faq.php?id=32&t=11'],
+  refining: ['U.S. EIA · Refinery inputs and outputs', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php'],
+  refineryGas: ['U.S. EIA · Refinery fuel and hydrogen, tables 10a–b', 'https://www.eia.gov/petroleum/refinerycapacity/table10.pdf'],
+  distillation: ['U.S. EIA · Operable refinery capacity', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-refinery-rankings.php'],
   solar: ['U.S. DOE · Photovoltaic technology', 'https://www.energy.gov/cmei/systems/solar-photovoltaic-technology-basics'],
   ammonia: ['IEA · Ammonia Technology Roadmap', 'https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary'],
   fertiliser: ['IEA · Ammonia and fertilisers', 'https://www.iea.org/reports/ammonia-technology-roadmap'],
@@ -24,11 +29,12 @@ const references = {
 } as const
 
 type Reference = keyof typeof references
-type Context = { fact: string; basis: string; period: string; scope: string; source: Reference }
+type Context = { fact: string; basis: string; period: string; scope: string; source: Reference; site?: boolean }
 type Stage = {
   name: string
   hs?: string
   balance?: [string, string, string]
+  fuel?: 'gasoline' | 'distillate' | 'jet'
   context?: Context
   related?: string
 }
@@ -64,6 +70,17 @@ const stages: Record<string, Stage> = {
   electricity: { name: 'Electricity', balance: ['electricity', 'generation', 'Generation'], related: '2716' },
   transformers: { name: 'Large transformers', hs: '850423' },
   grids: { name: 'Grid delivery', balance: ['electricity', 'demand', 'Power demand'] },
+  crude: { name: 'Crude & condensate', balance: ['oil', 'crude', 'Output'], related: '2709' },
+  crudeTrade: { name: 'Crude oil trade', hs: '2709' },
+  refining: {
+    name: 'Refining',
+    context: { fact: '656,400', basis: 'Motiva · barrels per calendar day', period: '1 Jan 2026', source: 'distillation', site: true,
+      scope: 'Motiva Enterprises LLC, Port Arthur, Texas. EIA lists Saudi Aramco as the corporation. The figure measures operable atmospheric crude distillation capacity. The register gives no throughput or customers for this site.' },
+  },
+  products: { name: 'Non-crude oils', hs: '2710' },
+  gasoline: { name: 'Motor gasoline', fuel: 'gasoline' },
+  distillate: { name: 'Distillate fuel oil', fuel: 'distillate' },
+  jet: { name: 'Jet fuel', fuel: 'jet' },
   ammonia: { name: 'Anhydrous ammonia', hs: '281410' },
   rock: { name: 'Phosphate rock', hs: '2510' },
   nitrogen: { name: 'Nitrogen', balance: ['nitrogen', 'production', 'N output'], related: '3102' },
@@ -160,6 +177,20 @@ const diagrams: Diagram[] = [
     edges: [
       ['ingredients', 'medicines', 'label'], ['medicines', 'hospitals', 'insulin'],
       ['syringes', 'hospitals', 'insulin'], ['imaging', 'hospitals', 'imaging'], ['electricity', 'grids', 'delivery'], ['grids', 'imaging', 'scanner'],
+    ],
+  },
+  {
+    slug: 'oil', title: 'Oil', note: 'Refining shows capacity at one US site. Fuel use covers the world. Arrows describe the industry, without attributing shipments to Motiva.',
+    positions: [
+      ['crude', 0, 1.25], ['crudeTrade', 1, 0], ['gas', 1, 2],
+      ['refining', 2, 1.25], ['products', 2, 0],
+      ['gasoline', 3, 0], ['distillate', 3, 1], ['jet', 3, 2],
+    ],
+    edges: [
+      ['crude', 'crudeTrade', 'crudeTrade'], ['crude', 'refining', 'refining'],
+      ['crudeTrade', 'refining', 'oilTrade'], ['gas', 'refining', 'refineryGas'],
+      ['refining', 'products', 'oilTrade'], ['refining', 'gasoline', 'refining'],
+      ['refining', 'distillate', 'refining'], ['refining', 'jet', 'refining'],
     ],
   },
 ]

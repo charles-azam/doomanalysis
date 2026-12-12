@@ -85,3 +85,31 @@ test('2024 chip tools and insulin medicines reproduce the pinned export leaders'
   assert.equal(insulin.rows[0].value, 2_225_578_907)
   assert.equal(insulin.total, 8_015_778_973)
 })
+
+test('oil separates EIA crude output from export values, site capacity and global fuel use', () => {
+  const { steps } = chainData({ slug: 'oil' })
+  const stage = Object.fromEntries(steps.map((s) => [s.id, s]))
+  const crude = stage.crude.measure!
+  assert.equal(crude.year, 2025)
+  assert.equal(crude.unit, 'thousand barrels/day')
+  assert.equal(crude.total, 84_675.4611913024)
+  assert.deepEqual(crude.rows[0], { iso: 'USA', value: 13_661.9336712329 })
+  assert.deepEqual(steps.flatMap((s) => s.hs ? [s.hs] : []), ['2709', '2710'])
+  const exports = stage.crudeTrade.measure!
+  assert.equal(exports.unit, 'US$')
+  assert.equal(exports.total, 1_324_233_105_656)
+  assert.deepEqual(exports.rows[0], { iso: 'SAU', value: 186_873_882_791, buyer: 'CHN', amount: 47_910_307_938 })
+  assert.equal(stage.products.measure!.total, 883_642_898_355)
+  assert.equal(stage.refining.measure, undefined)
+  assert.equal(stage.refining.context!.site, true)
+  assert.equal(stage.refining.context!.period, '1 Jan 2026')
+  assert.equal(stage.refining.context!.fact, '656,400')
+  for (const [fuel, daily] of Object.entries({ gasoline: '27.91M', distillate: '29.14M', jet: '7.31M' })) {
+    assert.equal(stage[fuel].measure, undefined)
+    const context = stage[fuel].context!
+    assert.equal(context.period, '2025')
+    assert.equal(context.basis, 'World use · barrels/day')
+    assert.equal(context.fact, daily)
+    assert.match(context.reference[1], /petroleum_annual\.csv$/)
+  }
+})

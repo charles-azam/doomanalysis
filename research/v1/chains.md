@@ -1,6 +1,6 @@
 # Supply chains
 
-Five selected input diagrams share the definitions in [trade](sources-trade.md) and [physical balances](sources-balances.md). A line records an example input or use documented by its linked source. An arrow has no quantitative weight. Links represent processes and can skip intermediate steps. They cannot establish that the same material crossed successive borders, what fraction goes to a particular use, or how output would respond to a disruption.
+Six selected input diagrams share the definitions in [trade](sources-trade.md) and [physical balances](sources-balances.md). A line records an example input or use documented by its linked source. An arrow has no quantitative weight. Links represent processes and can skip intermediate steps. They cannot establish that the same material crossed successive borders, what fraction goes to a particular use, or how output would respond to a disruption.
 
 ## Reproduction
 
@@ -21,7 +21,17 @@ The importer verifies the archive hash and retains one tuple of exporter, import
 * Other selected HS6 codes cover photovoltaic modules (854143), large liquid dielectric transformers (850423), anhydrous ammonia (281410), alumina (281820), refined copper wire up to 6 mm (740819), insulin and salts (293712), insulin medicines (300431), syringes (901831) and MRI equipment (901813). Never add a subset to a parent heading. None of the medical products measures patient access or clinical outcomes.
 * Physical quantities may include estimated or imputed observations. The links open the exact national balance for its unit, source and status where available. Agricultural withdrawals include more than grain farming. Electricity demand includes all sectors. Feedstocks such as coal and gas also have other uses.
 
-## Evidence beyond the statistical files
+## Oil
+
+[Oil](https://doomanalysis.com/chains/oil/) uses the existing EIA and CEPII imports. Read `oil.crude` from the 2025 physical balance. The EIA estimate includes lease condensate and excludes the other components of total liquids. The US share divides 13,661.9336712329 by 84,675.4611913024 thousand barrels per day. Dry gas output covers all uses. The [EIA refinery fuel tables 10a and 10b](https://www.eia.gov/petroleum/refinerycapacity/table10.pdf) document gas as a fuel and as an input to hydrogen production at US refineries in 2025.
+
+The two export nodes use the four-digit headings in the 2024 trade file. World exports are $1,324,233,105,656 for HS 2709 and $883,642,898,355 for HS 2710. The latter includes preparations and waste oils. Keep dollars separate from barrels. The EIA documents [domestic processing and exports](https://www.eia.gov/tools/faqs/faq.php?id=268&t=6) and [refining imported crude and exporting products](https://www.eia.gov/tools/faqs/faq.php?id=32&t=11). Re-exports and storage prevent tracing individual flows.
+
+The site example takes the first row of the [EIA ranking of US refineries](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-refinery-rankings.php), reviewed 12 December 2026 under the [EIA reuse policy](https://www.eia.gov/about/copyrights_reuse.php). On 1 January 2026 Motiva Enterprises LLC, Port Arthur, Texas, had 656,400 barrels per calendar day of operable atmospheric crude distillation capacity. The corporation column lists Saudi Aramco. Retain the date and calendar-day basis when checking this figure. No throughput, facility suppliers, customer identities or national shares follow from this row.
+
+The [EIA input and output examples](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php) support the three fuel branches. Rebuild [world consumption](stories.md#two-oil-questions) from the 3 December 2026 EIA release. Select `gasoline`, `distillate` and `jet` in the latest annual row of [oil.json](https://doomanalysis.com/oil.json), currently 2025. Divide thousand barrels/day by 1,000 for million barrels/day. These derived series include all sources. No refinery yield or production split is assumed.
+
+## Other evidence beyond the statistical files
 
 Reviewed 12 December 2026. The four reference figures below transcribe published facts at their original precision. They are separate from country rankings. The sources do not publish interchangeable national panels for these measures here. Check the original reports before revising any one of them.
 
