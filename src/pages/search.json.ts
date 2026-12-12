@@ -1,8 +1,10 @@
-import { places, indicators, balances, trade } from '../atlas/data.ts'
+import { places, otherAreas, indicators, balances, trade } from '../atlas/data.ts'
 import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
 import { companySearch } from '../atlas/companies.ts'
 const entries = [
+  { url: '/century/', name: 'The years ahead · 256 fictional futures through 2100', tag: 'Fiction' },
+  { url: '/production/', name: 'Production, trade and use · Physical resource maps', tag: 'Balances' },
   ...companySearch,
   { url: '/trade/', name: 'Bilateral trade · Compare exports and imports between countries', tag: 'Trade' },
   { url: '/coverage/', name: 'Coverage · Missing data by country and indicator', tag: 'Sources' },
@@ -41,6 +43,7 @@ const entries = [
   { url: '/supply-test/', name: 'Food supply declines', tag: 'Historical test' },
   { url: '/debt/', name: 'EU government debt', tag: 'Scenario' },
   { url: '/population/', name: 'Population projections to 2100', tag: 'United Nations' },
+  ...otherAreas.map(p=>({url:p.url, name:p.name, tag:p.iso+" · Physical accounts"})),
   ...places.map((p) => ({ url: p.url, name: p.name, tag: p.iso })),
   { url: '/abundance/', name: 'What would abundance take?', tag: 'Scenario' },
   { url: '/forecasts/', name: 'Real GDP per person in 2027', tag: 'Forecasts' },

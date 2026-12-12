@@ -127,7 +127,8 @@ function Details({ data, step, country, choose }: Selection) {
     {site && <div className="chain-site">
       <small>Facility record · {data.locations[site.iso].name}</small>
       <a className="action" href={site.url}>{step.id === 'gas' ? 'GAIL · ' : ''}{site.company} →</a>
-      <small>{site.facility}</small>
+      <small>{site.facility} · {site.kind}</small>
+      {sites.length>1&&<a className="action" href={'/companies/?chain='+data.slug+'&stage='+step.id}>All {sites.length} records for this step →</a>}
     </div>}
     <div className="chain-evidence">
       {data.edges.filter((e) => e.from === step.id || e.to === step.id).map((e) => (
@@ -185,7 +186,7 @@ function Figures({ step, country, choose, data }: Selection) {
     </div>
     <p className="note">
       {step.hs ? 'Export value · Current US$ · 2024 provisional' : 'Share of world total · Includes estimates'}{m.history.length > 0 && ' · 2024 exporters shown'} · <a className="link" href={m.url}>{m.source} ↗</a>
-      {' · '}<a href={m.path ?? '/chains.json'} className="link">{m.path ? 'Full record' : 'All routes · JSON'}</a>
+      {' · '}<a href={step.balance && country && row ? m.path + '&place=' + row.iso : m.path ?? '/chains.json'} className="link">{m.path ? 'Full record' : 'All routes · JSON'}</a>
       {step.related && <> · <a className="link" href={'/goods/' + step.related + '/'}>Related trade · HS {step.related}</a></>}
     </p>
     <div className="table-wrap chain-table">
@@ -199,7 +200,7 @@ function Figures({ step, country, choose, data }: Selection) {
         <tbody>
           {rows.map((r) => {
             const place = data.locations[r.iso]
-            const href = step.hs ? m.path && m.path + '#exports-' + r.iso : m.path + '#' + r.iso
+            const href = step.hs ? m.path && m.path + '#exports-' + r.iso : m.path + '&place=' + r.iso + (step.balance?.[0] === 'electricity' ? '#annual' : '#' + r.iso)
             return <tr key={r.iso} className={r.iso === country ? 'highlight' : ''}>
               <td>{place.url ? <a href={place.url}>{place.name}</a> : place.name}</td>
               {m.history.map((h) => <td key={h.year}>{h.values[r.iso] == null ? '—' : share({ value: h.values[r.iso], total: h.total })}</td>)}

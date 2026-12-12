@@ -527,3 +527,14 @@ body:has(.front-atlas) .mast {
     display: none;
   }
 }
+
+.snapshot-years{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--quiet);margin-top:16px}
+.snapshot-years button{font-weight:550;border:1px solid var(--hair);border-radius:4px;padding:6px 9px}
+.snapshot-years button[aria-pressed=true]{color:white;background:var(--sea)}
+
+.annual-account{margin:28px 0}
+.annual-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,45%),1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:16px}
+.annual-fields button{text-align:left;padding:11px 14px;background:white;font-size:16px}
+.annual-fields small{display:block;color:var(--quiet);margin-bottom:4px}
+.annual-fields button[aria-pressed=true]{background:var(--mist);box-shadow:inset 0 3px var(--sea)}
+.annual-fields button:disabled{color:var(--quiet);cursor:default}

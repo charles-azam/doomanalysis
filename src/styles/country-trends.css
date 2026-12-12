@@ -109,7 +109,7 @@
 }
 .ct-active { width: 12px; height: 12px; border: 2px solid white; }
 .ct-links { margin-top: 8px; gap: 6px 12px; }
-.ct-links a { font-size: 13px; }
+.ct-links :is(a, button) { font-size: 13px; }
 .ct-loading { min-height: 330px; display: grid; place-items: center; }
 @media (max-width: 880px) {
   .country-trends { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -131,7 +131,7 @@
   .ct-chart { height: 176px; margin-left: 60px; font-size: 11px; }
   .ct-legend { gap: 4px 10px; font-size: 13px; }
   .ct-legend strong { font-size: 16px; }
-  .ct-links a { font-size: 12px; }
+  .ct-links :is(a, button) { font-size: 12px; }
 }
 .ct-full-name { display: none; }
 @media (max-width: 700px) {

@@ -34,7 +34,7 @@ A stress test fixes an input. It has no probability unless the distribution of t
 
 Keep the [trade experiments](scenarios.md), [dietary supply replay](supply-test.md), [political and conflict histories](conflict.md), [internal fighting test](conflict-test.md) and [life expectancy evidence](life.md) separate. Each question names the observation that resolves it. An estimated probability of a local threshold crossing cannot be reused as a probability of a civil war or state failure.
 
-An extinction event and a persistent global decline in living standards require separate definitions. Before estimating a lasting loss, specify the population, baseline, material threshold, duration, recovery window, territorial coverage and treatment of missing observations during crises. Track world population affected once per episode. Do not count people twice when the same shock affects food and power. Test recovery as well as onset, account for shared shocks and evaluate entire unseen episodes. No available replay identifies irreversible global loss. P(doom) remains suspended.
+An extinction event and a persistent global decline in living standards require separate definitions. Before estimating a lasting loss, specify the population, baseline, material threshold, duration, recovery window, territorial coverage and treatment of missing observations during crises. Track world population affected once per episode. Do not count people twice when the same shock affects food and power. Test recovery as well as onset, account for shared shocks and evaluate entire unseen episodes. No available replay identifies irreversible global loss. P(doom) remains suspended as a measure of the world.
 
 ## Exploring the current release
 
@@ -42,4 +42,4 @@ An extinction event and a persistent global decline in living standards require 
 
 Production and use compare two fields of a single country, resource and year. See src/atlas/production.ts. Generation pairs with demand for electricity, production with consumption for fuel and primary energy, with agricultural use for fertilisers and with domestic supply for food. Production of petroleum liquids has no paired consumption measure in these accounts. Counts can overlap across products. Negative values remain in the full tables but are flagged on comparisons. Missing figures have no bar. Colour carries no judgment. See [bilateral trade](bilateral.md) for what the customs figures can establish.
 
-The separate [extinction experiment](../astra/README.md) publishes subjective model judgments. It does not lift the suspension on using P(doom) as a measured atlas statistic.
+The separate [extinction experiment](../astra/README.md) publishes subjective model judgments. The [fictional films](../astra/edition-one/README.md) use a different input packet. Their story frequencies have no role in the judgments or the statistics.

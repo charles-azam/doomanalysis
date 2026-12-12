@@ -23,6 +23,7 @@ import { indicatorURL } from '../atlas/format.ts'
     <dt>Liquid fuels</dt><dd><a href="/oil/">Remove selected fuels</a> from EIA world consumption. This measures physical volume. The <a href="/simulate/?future=14">cross-border crude experiment</a> separately measures import values.</dd>
     <dt>From trade to reserves</dt><dd><a href="/lab/#method">Simulate 2027–2050</a> with CEPII trade, USDA production and stocks, UN population and explicitly chosen assumptions. Inspect <a href="/reserves/">stock errors</a>, <a href="/replacement/">replacement orders</a>, <a href="/power/">electricity supply</a> and <a href="/doom/">global stress thresholds</a> separately.</dd>
     <dt>Political change</dt><dd><a href="/society/">Elite opposition</a> in V-Dem and <a href="/aspirants/">candidates per nomination</a> in the US measure different parts of competition for power. <a href="/mobilization/">Anti-system activity</a> can be peaceful. <a href="/pressure/">Food supply losses</a> are tested separately from simulated grain gaps.</dd>
+    <dt>Fiction to 2100</dt><dd><a href="/century/">The years ahead</a> combines eight pairs of scripted histories. Each year’s world headline links to two developments. The 256 possible combinations share stories and carry no probability weights.</dd>
     <dt>Extinction</dt><dd><a href="/p-doom/">P(doom)</a> reports three subjective GPT-6.3 Astra judgments and the evidence they saw. We cannot test their calibration on human extinction.</dd>
     <dt>Archived futures</dt><dd><a href="/outlooks/#rules">AI-written fiction</a> uses an explicitly hypothetical change each year alongside a replay of historical rates. Each future has a permanent number. Drawing one for a visitor says nothing about its likelihood. We have no defensible estimate of the probability of extinction.</dd>
    </dl>
@@ -78,9 +79,10 @@ import { indicatorURL } from '../atlas/format.ts'
     </dl>
   </section>
   <section class="block prose" id="physical">
-    <h2>Physical balances</h2><dl>
+    <div class="between"><h2>Physical balances</h2><a href="/production/" class="action">Resource maps →</a></div>
+    <p>Each map uses a single year. Electricity uses the latest year at or above 80% of peak coverage for that measure. Other accounts use the year with most places among the latest rows, breaking ties in favour of the later year. Exports of account data retain missing fields as absent rows, the original status flags and the reasons for any exclusions.</p><dl>
       <dt>Components</dt><dd>
-        Each balance gives its year, units, publisher and formulas. Tables cover places in the World Bank directory. Independently reported
+        Each balance gives its year, units, publisher and formulas. Tables include separately reported areas outside the World Bank directory. Antarctica appears in lists and downloads only. The geographical units can differ between sources. Independently reported
         world imports and exports can differ. Consumption, production and stocks have different meanings. Food supply includes non-food
         uses. Categories overlap and must never be added together.
       </dd>

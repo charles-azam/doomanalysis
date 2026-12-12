@@ -1,4 +1,5 @@
 import { legend, type Point, type Location, type Indicator } from './format.ts'
+import { qualifier } from './country-history.ts'
 export type Metric = Pick<Indicator, 'id' | 'name' | 'unit' | 'source' | 'group'> & { year: number }
 export type Series = Record<string, Point[]>
 export const shortcuts = [
@@ -52,11 +53,7 @@ export function csvForYear({
     id,
     year,
     series[p.iso]?.find(([y]) => y === year)?.[1] ?? '',
-    id === 'undernourishment' && series[p.iso]?.find(([y]) => y === year)?.[1] === 2.5
-      ? 'at or below'
-      : id === 'net_migration' && year >= 2024 && series[p.iso]?.some(([y]) => y === year)
-        ? 'UN projection period'
-        : '',
+    qualifier({ id, year, value: series[p.iso]?.find(([y]) => y === year)?.[1] }),
     quote(unit),
     quote(source),
   ])

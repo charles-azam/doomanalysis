@@ -1,4 +1,4 @@
-import { balances, byISO, load, trade, tradeName } from './data.ts'
+import { balances, physicalByISO as byISO, load, trade, tradeName } from './data.ts'
 import { diagram } from './chains.ts'
 import { companies, examples, sources } from './companies.ts'
 import type { OilData } from '../simulation/oil.ts'
@@ -70,7 +70,7 @@ function physical({ balance }: { balance: [string, string, string] }): Measure {
   })
   return {
     basis, title: system.name + ' · ' + term.name, year, total: values[field], rows, history: [],
-    unit: term.unit ?? system.unit, source: system.source, url: system.url, path: '/balance/' + id + '/',
+    unit: term.unit ?? system.unit, source: system.source, url: system.url, path: '/balance/' + id + '/?metric=' + field + '&year=' + year,
   }
 }
 
@@ -90,8 +90,8 @@ function worldUse({ fuel }: { fuel: keyof OilData['series'][number] }) {
 
 export function chainData({ slug }: { slug: string }) {
   const { nodes, title, note, edges } = diagram({ slug })
-  const sites = companies.filter((r) => r.chain === slug).map(({ stage, company, facility, url, iso, gas }) =>
-    ({ stage, company, facility, url, iso, gas }))
+  const sites = companies.filter((r) => r.chain === slug).map(({ stage, company, facility, url, iso, gas, kind }) =>
+    ({ stage, company, facility, url, iso, gas, kind }))
   const pathway = examples[slug]
   const example = pathway && {
     ...pathway,
@@ -107,7 +107,7 @@ export function chainData({ slug }: { slug: string }) {
     }
     return { ...node, measure, context: node.fuel ? worldUse({ fuel: node.fuel }) : node.context }
   })
-  const locations = Object.fromEntries([...places].map((iso) => [iso, { name: tradeName(iso), url: byISO[iso]?.url }]))
+  const locations = Object.fromEntries([...places].map((iso) => [iso, { name: byISO[iso]?.name ?? tradeName(iso), url: byISO[iso]?.url }]))
   return { slug, title, note, edges, steps, locations, sites, example }
 }
 export type ChainData = ReturnType<typeof chainData>

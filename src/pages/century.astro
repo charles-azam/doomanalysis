@@ -1,0 +1,24 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { Reader } from '../components/chronicle/Reader.tsx'
+import {loadEdition} from '../chronicle/edition.ts'
+import {count,years,threads} from '../chronicle/story.ts'
+const edition=loadEdition()
+const places=Object.keys(edition.locations).length
+---
+<Atlas title="The years ahead · 2027–2100" description="Follow a fictional future across 74 years. Pick a country, trace the events behind each headline and change a decision in 2027.">
+  <Reader client:load edition={edition} />
+  <section class="block prose" id="edition">
+    <h2>Behind the film</h2>
+    <dl>
+      <dt>Fiction</dt><dd>GPT-6.3 Astra wrote the events. Place names refer to today’s atlas. A story may span generations. No imaginary meeting, statistic or decision is evidence about the real world.</dd>
+      <dt>One year</dt><dd>Four international stories each include a response elsewhere. Four more follow domestic events. A separate world headline links two of the events reached so far. The globe highlights one route. Select either source to follow its earlier chapters.</dd>
+      <dt>One future</dt><dd>{years} years · {years*(threads.length+1)} headlines · {years*4} cross-border responses · {places} places. Some places appear only once. Unlisted years carry no inference about conditions there.</dd>
+      <dt>Alternatives</dt><dd>Two histories in each of eight subjects give {count} combinations. The number preserves those eight choices. Switching one replaces its full history from 2027 and the world stories that draw on it. Unrelated stories stay fixed. Different films share material.</dd>
+      <dt>Limits</dt><dd>The links follow the script. Events in different stories can coincide without affecting each other. Every film follows survivors through 2100. The number of films or times something happens says nothing about its likelihood.</dd>
+      <dt>Sources</dt><dd>Open any local story for a dated Wikipedia quotation and an atlas series that informed its theme. The sources describe the starting world. The <a href="/p-doom/">P(doom) experiment</a> asks a different question about extinction.</dd>
+      <dt>Edition one</dt><dd><a href="/century.json" download>Story files, instructions and source records ↓</a> · <a href="/futures/">Original Jev films</a> · <a href="/outlooks/">2050 films</a> · <a href="/simulate/">Trade experiments</a></dd>
+    </dl>
+  </section>
+  <noscript>Playback needs JavaScript. <a class="link" href="/century.json">Download the scripts.</a></noscript>
+</Atlas>

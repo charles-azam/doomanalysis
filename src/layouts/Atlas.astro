@@ -29,7 +29,7 @@ const nav = [
             nav.map(([url, label]) => (
               <a
                 href={url}
-                aria-current={(Astro.url.pathname === '/' ? url === '/atlas/' : Astro.url.pathname.startsWith(url)) ? 'page' : undefined}
+                aria-current={(Astro.url.pathname === '/' ? url === '/atlas/' : Astro.url.pathname.startsWith(url) || (url==='/p-doom/' && Astro.url.pathname==='/century/')) ? 'page' : undefined}
               >
                 {label==='Supply chains' ? <><span class="long-nav">Supply chains</span><span class="short-nav">Chains</span></> : label}
               </a>
@@ -57,7 +57,7 @@ const nav = [
     <main class="wrap"><slot /></main>
     <footer>
       <div class="wrap between">
-        <a href="/tests/">Evidence</a><a href="/outlooks/">Films</a><a href="/simulate/">Simulations</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/trade/">Trade</a><a href="/companies/">Companies</a><a href="/coverage/">Coverage</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
+        <a href="/tests/">Evidence</a><a href="/century/">Films</a><a href="/simulate/">Simulations</a><a href="/lab/">Lab</a><a href="/systems/">All indicators</a><a href="/trade/">Trade</a><a href="/companies/">Companies</a><a href="/coverage/">Coverage</a><a href="/method/">Sources & method</a><a href="/doom/">Global stress</a><a href="/futures/">Archive</a><a
           href="https://charlesazam.com">Charles Azam ↗</a>
       </div>
     </footer>

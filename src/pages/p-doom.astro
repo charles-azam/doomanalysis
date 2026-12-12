@@ -22,9 +22,11 @@ const ordered=runs.map(r=>r.probability).sort((a,b)=>a-b)
  </div>
  </div>
  <div class="films">
- <a href="/futures/"><b>Play the original futures →</b><span>Year by year to 2100 · Wikipedia and Jev archive</span></a>
- <a href="/outlooks/"><b>Explore 100 short films →</b><span>Fiction to 2050 · Separate from these judgments</span></a>
+ <a href="/century/" class="new-film"><b>Deal me a future →</b><span>2027–2100 · Eight parallel stories · Change history</span><em>Fiction · Separate from the estimate</em></a>
+ <a href="/futures/"><b>Original futures →</b><span>Year by year to 2100 · Wikipedia and Jev archive</span></a>
+
  </div>
+ <a class="link" href="/outlooks/">100 short films to 2050 →</a>
  <section class="block" id="answers">
  <h2>Three answers to one question</h2>
  <p>In order, {ordered.map(percent).join(', ')}. The middle answer is {percent(median)}. Open each run for the model’s own words.</p>
@@ -68,6 +70,9 @@ const ordered=runs.map(r=>r.probability).sort((a,b)=>a-b)
  .films{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#446964}
  .films a{background:#123d3b;color:white;padding:25px;display:grid;gap:8px}
  .films a:hover{background:#21504c;text-decoration:none}
+ .films{margin-bottom:12px}
+ .films .new-film{background:#0c222b}
+ .films em{font-size:13px;color:#ffbf88}
  .films b{font:26px var(--book)}
  .films span{color:#c3dfd8;font-size:14px}
  .astra .block{max-width:820px;margin:50px auto}

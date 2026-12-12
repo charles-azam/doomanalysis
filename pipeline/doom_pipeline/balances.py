@@ -128,7 +128,7 @@ POWER = {
 }
 
 
-def electricity(*, path: Path, atlas: Atlas, codes: set[str]) -> None:
+def electricity(*, path: Path, atlas: Atlas, codes: set[str]) -> dict[str, list[Reading]]:
     terms = [term(key=key, name=name) for name, key in POWER.items()]
     terms.insert(3, term(key="netShare", name="Net imports / demand", unit="%", formula="100 × net imports ÷ demand"))
     terms += [term(key="capacity", name="Installed capacity", unit="GW"), term(key="intensity", name="Emissions intensity", unit="g CO₂e/kWh")]
@@ -152,13 +152,19 @@ def electricity(*, path: Path, atlas: Atlas, codes: set[str]) -> None:
                 for metric, column in (("capacity", "Capacity (GW)"), ("intensity", "Emissions intensity (gCO2e/kWh)")):
                     if record[column]:
                         values[metric] = float(record[column])
-    for (code, year), values in sorted(by_year.items(), reverse=True):
-        if "electricity" in atlas.countries.get(code, {}) or not {"generation", "demand"} <= values.keys():
+    history: dict[str, list[Reading]] = {}
+    for (code, year), values in sorted(by_year.items()):
+        if not {"generation", "demand"} <= values.keys():
             continue
         if "netImports" in values and abs(values["generation"] + values["netImports"] - values["demand"]) > 0.002:
             raise ValueError(f"Demand does not reconcile for {code} {year}")
         net_trade(values=values, denominator="demand")
-        atlas.store(code=code, system="electricity", reading={"year": year, "values": values})
+        if not all(math.isfinite(value) for value in values.values()):
+            raise ValueError(f"Invalid electricity in {code} {year}")
+        history.setdefault(code, []).append({"year": year, "values": values})
+    for code, records in history.items():
+        atlas.store(code=code, system="electricity", reading=records[-1])
+    return history
 
 
 def water(*, path: Path, atlas: Atlas, codes: set[str]) -> None:

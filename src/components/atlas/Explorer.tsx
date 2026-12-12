@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { geoEqualEarth, geoPath, geoGraticule } from 'd3-geo'
+import { geoCentroid, geoEqualEarth, geoPath, geoGraticule } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json'
 import { indicatorURL, groups, reported, type Location, type Point } from '../../atlas/format.ts'
+import { accountSeries, physicalCSV, statusOf, type Physical } from '../../atlas/production.ts'
 import { historyURL } from '../../atlas/country-history.ts'
 import { csvForYear, rowsByYear, scaleFor, shortcuts, type Metric, type Series } from '../../atlas/explorer.ts'
 import '../../styles/explorer.css'
@@ -19,8 +20,23 @@ const projection = geoEqualEarth().fitExtent(
   surface,
 )
 const path = geoPath(projection).digits(1)
-const shapes = surface.features.map((s) => ({ id: String(s.id ?? s.properties.name), name: s.properties.name, d: path(s) ?? '' }))
-const mappedIDs = new Set(shapes.map((s) => s.id))
+const land = surface.features.map((s) => ({ id: String(s.id ?? s.properties.name), name: s.properties.name, d: path(s) ?? '' }))
+// Separate French Guiana from the France multipolygon for independent physical reporting.
+const reportingAreas = surface.features.flatMap((s, i) => {
+  if (s.id !== '250' || s.geometry.type !== 'MultiPolygon') return [land[i]]
+  const pieces = s.geometry.coordinates.map((coordinates): GeoJSON.Polygon => ({ type: 'Polygon', coordinates }))
+  const west = pieces.filter((p) => geoCentroid(p)[0] < -40)
+  return [
+    {
+      ...land[i],
+      d: pieces
+        .filter((p) => !west.includes(p))
+        .map((p) => path(p))
+        .join(''),
+    },
+    { id: '254', name: 'French Guiana', d: west.map((p) => path(p)).join('') },
+  ]
+})
 const grid = path(geoGraticule().step([30, 20])()) ?? ''
 const number = (id: string, v: number) => reported({ id, value: v, compact: Math.abs(v) >= 10000 })
 function Trace({ points, year, id }: { points: Point[]; year: number; id: string }) {
@@ -59,9 +75,10 @@ function Trace({ points, year, id }: { points: Point[]; year: number; id: string
     </div>
   )
 }
-type Props = { catalog: Metric[]; places: Location[]; initial: Series }
-export default function Explorer({ catalog, places, initial }: Props) {
-  const start = catalog.find((i) => i.id === 'life_expectancy')!
+type Props = { catalog: Metric[]; places: Location[]; initial: Series; physical?: Physical }
+export default function Explorer({ catalog, places, initial, physical }: Props) {
+  const start = physical ? catalog[0] : catalog.find((i) => i.id === 'life_expectancy')!
+  const quick = physical ? catalog.slice(0, 4).map((m) => [m.id, m.name]) : shortcuts
   const [layer, setLayer] = useState({ metric: start, series: initial })
   const { metric, series } = layer
   const [requested, setRequested] = useState('')
@@ -75,6 +92,8 @@ export default function Explorer({ catalog, places, initial }: Props) {
   const request = useRef(0)
   const mapBox = useRef<HTMLDivElement>(null)
   const { id, unit } = metric
+  const shapes = physical ? reportingAreas : land
+  const mappedIDs = useMemo(() => new Set(shapes.map((s) => s.id)), [shapes])
   const lookup = useMemo(() => new Map(places.map((p) => [p.numeric, p])), [places])
   const markers = useMemo(() => {
     const points: { place: Location; x: number; y: number; cx: number; cy: number }[] = []
@@ -93,7 +112,7 @@ export default function Explorer({ catalog, places, initial }: Props) {
       points.push({ place, x, y, cx, cy })
     }
     return points
-  }, [places])
+  }, [places, mappedIDs])
   const byYear = useMemo(() => rowsByYear({ series, places }), [series, places])
   const years = useMemo(() => [...byYear.keys()].sort((a, b) => a - b), [byYear])
   const reference = byYear.has(metric.year) ? metric.year : years.at(-1)!
@@ -107,8 +126,25 @@ export default function Explorer({ catalog, places, initial }: Props) {
   const selected = active?.iso ?? 'WLD'
   const points = series[selected] ?? []
   const current = points.find((p) => p[0] === year)
-  const page = indicatorURL(id)
-  const url = (p: Location) => p.url + '?indicator=' + id + '&year=' + year
+  const annual = physical?.annual
+  const inspected = places.find((p) => p.iso === focus)
+  const reading = annual?.[focus]?.find((r) => r.year === year)
+  const page = annual ? '#annual' : physical ? '#list' : indicatorURL(id)
+  const record = physical?.entries[selected]
+  const status = record && record.year === year && current ? statusOf({ row: record, id }) : ''
+  function selectPlace(iso: string) {
+    setFocus(iso)
+    setHover('')
+    setPlaying(false)
+    const params = new URLSearchParams(location.search)
+    if (iso === 'WLD') params.delete('place')
+    else params.set('place', iso)
+    params.set('year', String(year))
+    params.set('metric', id)
+    history.replaceState(null, '', '?' + params + location.hash)
+  }
+  const url = (p: Location) =>
+    annual ? '#annual' : physical ? (physical.entries[p.iso] ? '#' + p.iso : p.url) : p.url + '?indicator=' + id + '&year=' + year
   function remember(next: string, y: number) {
     const params = new URLSearchParams(location.search)
     params.set('metric', next)
@@ -126,10 +162,12 @@ export default function Explorer({ catalog, places, initial }: Props) {
       const data: Series =
         next === start.id
           ? initial
-          : await fetch(historyURL({ id: next })).then((res) => {
-              if (!res.ok) throw Error()
-              return res.json()
-            })
+          : physical
+            ? accountSeries({ entries: physical.entries, annual, id: next })
+            : await fetch(historyURL({ id: next })).then((res) => {
+                if (!res.ok) throw Error()
+                return res.json()
+              })
       if (token !== request.current) return
       const rows = rowsByYear({ series: data, places })
       if (!rows.size) throw Error()
@@ -137,7 +175,6 @@ export default function Explorer({ catalog, places, initial }: Props) {
       setLayer({ metric: m, series: data })
       setYear(at)
       setHover('')
-      setFocus('WLD')
       setRequested('')
       remember(next, at)
     } catch {
@@ -150,6 +187,8 @@ export default function Explorer({ catalog, places, initial }: Props) {
   useEffect(() => {
     const params = new URLSearchParams(location.search)
     const next = params.get('metric')
+    const country = params.get('place')
+    if (country && places.some((p) => p.iso === country)) queueMicrotask(() => setFocus(country))
     if (next)
       queueMicrotask(() => {
         void load(next, Number(params.get('year')))
@@ -178,9 +217,9 @@ export default function Explorer({ catalog, places, initial }: Props) {
     remember(id, y)
   }
   function download() {
-    const data = csvForYear({ id, unit, year, places, series, source: metric.source })
+    const data = physical ? physicalCSV(physical) : csvForYear({ id, unit, year, places, series, source: metric.source })
     const a = document.createElement('a')
-    a.download = id + '-' + year + '.csv'
+    a.download = physical ? physical.account.id + '-accounts.csv' : id + '-' + year + '.csv'
     a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }))
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
@@ -189,13 +228,17 @@ export default function Explorer({ catalog, places, initial }: Props) {
     <div className="explorer">
       <div className="map-menu">
         <div>
-          {shortcuts.map(([key, label]) => (
+          {quick.map(([key, label]) => (
             <button key={key} aria-pressed={key === id} onClick={() => load(key)}>
               {label}
             </button>
           ))}
         </div>
-        <select aria-label="All map indicators" value={requested || id} onChange={(ev) => load(ev.target.value)}>
+        <select
+          aria-label={physical ? 'Measure in this account' : 'All map indicators'}
+          value={requested || id}
+          onChange={(ev) => load(ev.target.value)}
+        >
           {Object.entries(groups).map(([group, label]) => (
             <optgroup key={group} label={label}>
               {catalog
@@ -268,7 +311,14 @@ export default function Explorer({ catalog, places, initial }: Props) {
                   />
                 )
                 return p ? (
-                  <a key={i} href={url(p)} tabIndex={-1} aria-label={label} onMouseEnter={() => setHover(p.iso)}>
+                  <a
+                    key={i}
+                    href={url(p)}
+                    onClick={annual ? () => selectPlace(p.iso) : undefined}
+                    tabIndex={-1}
+                    aria-label={label}
+                    onMouseEnter={() => setHover(p.iso)}
+                  >
                     {country}
                   </a>
                 ) : (
@@ -287,6 +337,7 @@ export default function Explorer({ catalog, places, initial }: Props) {
                   <a
                     key={place.iso}
                     href={url(place)}
+                    onClick={annual ? () => selectPlace(place.iso) : undefined}
                     tabIndex={-1}
                     aria-label={place.name + ' · ' + (v === undefined ? 'No data' : number(id, v) + ' ' + unit)}
                     onMouseEnter={() => setHover(place.iso)}
@@ -324,41 +375,51 @@ export default function Explorer({ catalog, places, initial }: Props) {
             </div>
             <span className="map-missing">No data</span>
           </div>
-          <div className="timeline">
-            <button
-              disabled={years.length < 2}
-              onClick={() => {
-                if (index === years.length - 1) go(years[0])
-                setPlaying(!playing)
-              }}
-              aria-label={playing ? 'Pause timeline' : 'Play timeline'}
-            >
-              {playing ? 'Ⅱ' : '▶'}
-            </button>
-            <small>{years[0]}</small>
-            <input
-              type="range"
-              min={0}
-              step={1}
-              max={years.length - 1}
-              disabled={years.length < 2}
-              aria-label="Map year"
-              aria-valuetext={String(year)}
-              value={index}
-              onChange={(ev) => go(years[Number(ev.target.value)])}
-            />
-            <button className="year-end" onClick={() => go(years.at(-1)!)}>
-              {years.at(-1)}
-            </button>
-            <strong>{year}</strong>
-          </div>
+          {physical && !annual ? (
+            <div className="snapshot-years">
+              Snapshot year{' '}
+              {years.map((y) => (
+                <button key={y} aria-pressed={year === y} onClick={() => go(y)}>
+                  {y} · {byYear.get(y)!.length} {byYear.get(y)!.length === 1 ? 'place' : 'places'}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="timeline">
+              <button
+                disabled={years.length < 2}
+                onClick={() => {
+                  if (index === years.length - 1) go(years[0])
+                  setPlaying(!playing)
+                }}
+                aria-label={playing ? 'Pause timeline' : 'Play timeline'}
+              >
+                {playing ? 'Ⅱ' : '▶'}
+              </button>
+              <small>{years[0]}</small>
+              <input
+                type="range"
+                min={0}
+                step={1}
+                max={years.length - 1}
+                disabled={years.length < 2}
+                aria-label="Map year"
+                aria-valuetext={String(year)}
+                value={index}
+                onChange={(ev) => go(years[Number(ev.target.value)])}
+              />
+              <button className="year-end" onClick={() => go(years.at(-1)!)}>
+                {years.at(-1)}
+              </button>
+              <strong>{year}</strong>
+            </div>
+          )}
         </section>
         <aside className="world-aside">
           <select
             value={focus}
             onChange={(e) => {
-              setFocus(e.target.value)
-              setHover('')
+              selectPlace(e.target.value)
             }}
             aria-label="Country to inspect"
           >
@@ -370,7 +431,7 @@ export default function Explorer({ catalog, places, initial }: Props) {
             ))}
           </select>
           <div className="reading">
-            <a href={active ? url(active) : page}>
+            <a href={active ? url(active) : page} onClick={annual ? () => setPlaying(false) : undefined}>
               {active?.name ?? 'World'} · {year} ↗
             </a>
             <div>
@@ -383,6 +444,7 @@ export default function Explorer({ catalog, places, initial }: Props) {
               )}
             </div>
           </div>
+          {status && <small>{status}</small>}
           <Trace points={points} year={year} id={id} />
           <div className="rankHead">
             <span>
@@ -392,7 +454,13 @@ export default function Explorer({ catalog, places, initial }: Props) {
           </div>
           <div className="map-ranking" key={id + low} tabIndex={0} aria-label="Countries with data, ordered by value">
             {(low ? rows.slice().reverse() : rows).map((p) => (
-              <a key={p.iso} href={url(p)} onMouseEnter={() => setHover(p.iso)} onMouseLeave={() => setHover('')}>
+              <a
+                key={p.iso}
+                href={url(p)}
+                onClick={annual ? () => selectPlace(p.iso) : undefined}
+                onMouseEnter={() => setHover(p.iso)}
+                onMouseLeave={() => setHover('')}
+              >
                 <i style={{ background: shade(p.value) }} />
                 <span>{p.name}</span>
                 <b>{number(id, p.value)}</b>
@@ -403,14 +471,43 @@ export default function Explorer({ catalog, places, initial }: Props) {
       </div>
       <div className="map-credit">
         {id === 'net_migration' && year >= 2024 && <span>2024 onward · UN projection period</span>}
-        <a href={page}>{metric.source} · Sources & coverage ↗</a>
-        <a href={page + '#comparison'}>
+        <a href={physical ? physical.account.url : page}>{metric.source} · Source ↗</a>
+        <a href={physical ? '/method/#physical' : page + '#comparison'}>
           {id === 'undernourishment' ? '≤2.5% floor · ' : ''}
           {kind} · {reference} scale
         </a>
-        <a href={'/coverage/?indicator=' + id}>All years & gaps →</a>
-        <button onClick={download}>Download {year} CSV ↓</button>
+        <a href={physical ? '#list' : '/coverage/?indicator=' + id}>{physical ? 'Place records' : 'All years & gaps'} →</a>
+        <button onClick={download}>{physical ? 'All account values' : 'Download ' + year} CSV ↓</button>
       </div>
+      {annual && physical && (
+        <section id="annual" className="annual-account">
+          <div className="between">
+            <h3>
+              {inspected?.name ?? 'World'} · {year}
+            </h3>
+            {inspected && (
+              <a href={inspected.url} className="action">
+                Country profile →
+              </a>
+            )}
+          </div>
+          {reading ? (
+            <div className="annual-fields">
+              {physical.account.terms.map((t) => {
+                const value = reading.values[t.id]
+                return (
+                  <button key={t.id} aria-pressed={t.id === id} onClick={() => load(t.id, year)} disabled={value == null}>
+                    <small>{t.name}</small>
+                    {value == null ? '—' : reported({ id: t.id, value }) + ' ' + (t.unit ?? physical.account.unit)}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="note">No complete generation and demand record here in {year}.</p>
+          )}
+        </section>
+      )}
     </div>
   )
 }

@@ -34,7 +34,7 @@ import { short } from '../../atlas/format.ts'
                 {[flow?.imports, flow?.exports].map((s) => (
                   <td>{s ? <a href={p.url + '#exchange'}>${short(s.total)}</a> : '—'}</td>
                 ))}
-                <td>{Object.keys(c.series).length}</td>
+                <td><a href={'/coverage/?country='+p.iso}>{Object.keys(c.series).length} ↗</a></td>
               </tr>
             )
           })

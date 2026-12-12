@@ -3,6 +3,8 @@ import Atlas from '../layouts/Atlas.astro'
 import { companies, companyChains, sources } from '../atlas/companies.ts'
 import { places } from '../atlas/data.ts'
 
+const stages = new Map(companies.map(r=>[r.stage,r.stageName]))
+stages.set('gas','Natural gas supply')
 const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso))
 ---
 <Atlas title="Companies and facilities" description="Look up the roles of named companies at solar plants, refineries, fertilizer factories and computing facilities. Open original hardware and capacity records.">
@@ -15,7 +17,11 @@ const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso
       <option value="">All chains</option>
       {companyChains.map(({ slug, title }) => <option value={slug}>{title}</option>)}
     </select>
-    <select name="country" aria-label="Facility location">
+    <select name="stage" aria-label="Production step">
+      <option value="">All steps</option>
+      {Array.from(stages).map(([id,name])=><option value={id}>{name}</option>)}
+    </select>
+    <select name="country"  aria-label="Facility location">
       <option value="">All locations</option>
       {locations.map(({ iso, name }) => <option value={iso}>{name}</option>)}
     </select>
@@ -29,7 +35,7 @@ const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso
         <a class="action" href={'/chains/' + slug + '/'}>View diagram →</a>
       </div>
       {companies.filter((r) => r.chain === slug).map((r) => (
-        <article id={r.id} data-country={r.iso} data-terms={r.search}>
+        <article id={r.id} data-country={r.iso} data-steps={r.stage+(r.gas?' gas':'')} data-terms={r.search}>
           <div>
             <a class="identity" href={r.url}>{r.company}</a>
             <small>{r.facility} · <a class="link" href={r.country.url}>{r.country.name}</a></small>
@@ -58,13 +64,13 @@ const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso
       <dt>Coverage</dt>
       <dd>Examples reviewed 12 December 2026. A report date applies when no separate observation date is available. The list omits many firms and locations. <a href="/companies.json">Records and source links · JSON</a></dd>
       <dt>AI computing</dt>
-      <dd>Two UK AIRR systems and one US research computer. Frontier appears twice for different hardware. Counts of cabinets, GPUs and superchips cannot be added. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</dd>
+      <dd>Installed hardware in Britain, the United States and Switzerland. The Dresden figure is a future fab target, across applications. Frontier appears twice for different hardware. Counts of cabinets, GPUs and superchips cannot be added. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</dd>
       <dt>Solar</dt>
-      <dd>US factory figures are company totals as reported for each state. In India, three generating units of 250 MW make up one 750 MW project. Manufacturing capacity and power plant ratings have different meanings. No panel supplier to Rewa is identified here.</dd>
+      <dd>The Jiaxing record covers one Chinese module project. US factory figures are company totals as reported for each state. In India, three generating units of 250 MW make up one 750 MW project. Manufacturing capacity and power plant ratings have different meanings. No panel supplier to Rewa is identified here.</dd>
       <dt>Food</dt>
-      <dd>India’s six urea units under the New Investment Policy. One Indian lakh equals 100,000. GAIL’s role is dated separately. Sources for India come from the <a href="https://www.pib.gov.in/ContentPage.aspx?lang=2&amp;menuid=19&amp;reg=48">Press Information Bureau</a>.</dd>
+      <dd>A farm yield in Nigeria and India’s six urea units under the New Investment Policy. One Indian lakh equals 100,000. GAIL’s role is dated separately. Sources for India come from the <a href="https://www.pib.gov.in/ContentPage.aspx?lang=2&amp;menuid=19&amp;reg=48">Press Information Bureau</a>.</dd>
       <dt>Oil</dt>
-      <dd>The <a href={sources.refinery[1]}>US Energy Information Administration’s ten largest US refineries</a> by operable atmospheric crude distillation capacity. Two different companies have sites at Port Arthur.</dd>
+      <dd>The <a href={sources.refinery[1]}>US Energy Information Administration’s ten largest US refineries</a> by operable atmospheric crude distillation capacity. Two different companies have sites at Port Arthur. Saudi Aramco’s gross capacities below its global refinery map are expressed in thousands of barrels per day. We multiply each by 1,000.</dd>
       <dt>Trade</dt>
       <dd><a href="/chains/">National export figures</a> do not identify manufacturers, suppliers or customers.</dd>
     </dl>
@@ -81,11 +87,13 @@ const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso
     const words = normalize(params.get('q') ?? '').trim().split(/\s+/)
     const chain = params.get('chain')
     const country = params.get('country')
+    const stage = params.get('stage')
     let count = 0
     for (const group of groups) {
       let matched = 0
       for (const row of group.querySelectorAll<HTMLElement>('[data-terms]')) {
         row.hidden = !!(chain && group.dataset.chain !== chain) || !!(country && row.dataset.country !== country)
+          || !!(stage && !row.dataset.steps!.split(' ').includes(stage))
           || !words.every((word) => normalize(row.dataset.terms!).includes(word))
         if (!row.hidden) matched++
       }
@@ -101,7 +109,8 @@ const locations = places.filter(({ iso }) => companies.some((r) => r.iso === iso
     for (const field of fields) field.value = params.get(field.name) ?? ''
     filterRecords()
   }
-  form.oninput = () => {
+  form.oninput = (e) => {
+    if((e.target as HTMLSelectElement).name==='chain')form.querySelector<HTMLSelectElement>('[name="stage"]')!.value=''
     const params = filterRecords()
     history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''))
   }

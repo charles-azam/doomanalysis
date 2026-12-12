@@ -1,9 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { countryPlot, defaultComparison, historyURL } from '../../atlas/country-history.ts'
+import { countryPlot, defaultComparison, historyCSV, historyURL } from '../../atlas/country-history.ts'
 import { groups, indicatorURL, isWaterShare, pathData, reported, short, type Indicator, type Point } from '../../atlas/format.ts'
 import '../../styles/country-trends.css'
 
-type Measure = Pick<Indicator, 'id' | 'name' | 'group' | 'unit' | 'url'> & { available: boolean }
+type Measure = Pick<Indicator, 'id' | 'name' | 'group' | 'unit' | 'url' | 'source' | 'code'> & { available: boolean; release: string }
 type Place = { iso: string; name: string }
 type Series = Record<string, Point[]>
 type Props = {
@@ -83,7 +83,7 @@ export function CountryTrends({ home, places, measures, initial }: Props) {
         ) : (
           <>
             <p className="ct-loading">No observations for {home.name} in this release.</p>
-            <Links measure={measure} year={year} />
+            <Links iso={home.iso} measure={measure} year={year} />
           </>
         )}
       </div>
@@ -91,14 +91,15 @@ export function CountryTrends({ home, places, measures, initial }: Props) {
   )
 }
 
-function Links({ measure, year }: { measure: Measure; year: number }) {
+function Links({ iso, measure, year, download }: { iso: string; measure: Measure; year: number; download?: () => void }) {
   return (
     <div className="between ct-links">
       {measure.available
         ? <a className="action" href={'#' + measure.id}>Data & definition ↓</a>
         : <a className="action" href={indicatorURL(measure.id)}>Global coverage →</a>}
+      {download && <button className="link" onClick={download}>History CSV ↓</button>}
       <a className="link" href={measure.url}>World Bank ↗</a>
-      <a className="action" href={'/?metric=' + measure.id + (Number.isInteger(year) && year ? '&year=' + year : '')}>World map →</a>
+      <a className="action" href={'/?metric=' + measure.id + '&place=' + iso + (Number.isInteger(year) && year ? '&year=' + year : '')}>World map →</a>
     </div>
   )
 }
@@ -127,7 +128,7 @@ function Comparison({ home, peer, measure, seed, year }: ChartProps & { seed?: S
       <div role="status" className="ct-loading">
         {failed ? <button className="link" onClick={() => setFailed(false)}>Could not load history. Retry</button> : 'Loading history…'}
       </div>
-      <Links measure={measure} year={year} />
+      <Links iso={home.iso} measure={measure} year={year} />
     </>
   )
   const series = loaded ?? seed!
@@ -141,7 +142,7 @@ function Plot({ home, peer, measure, series, year: requestedYear }: ChartProps &
   if (!plot || !series[home.iso]) return (
     <>
       <p className="ct-loading">No usable values for {home.name}. See the source table below.</p>
-      <Links measure={measure} year={requestedYear} />
+      <Links iso={home.iso} measure={measure} year={requestedYear} />
     </>
   )
   const inRange = Number.isInteger(requestedYear) && requestedYear >= plot.from && requestedYear <= plot.to
@@ -151,6 +152,14 @@ function Plot({ home, peer, measure, series, year: requestedYear }: ChartProps &
     const value = points.find(([y]) => y === year)?.[1]
     return { iso, name, points, value, reading: value === undefined ? '—' : reported({ id, value }) }
   })
+  function download() {
+    const data = historyCSV({ measure, traces })
+    const anchor = document.createElement('a')
+    anchor.download = traces.map((trace) => trace.iso).join('-') + '-' + id + '.csv'
+    anchor.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }))
+    anchor.click()
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 1000)
+  }
   const readout = traces.map((t) => t.name + ' ' + (t.value === undefined ? 'no data' : t.reading + ' ' + unit)).join(', ')
   const inspect = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -205,7 +214,7 @@ function Plot({ home, peer, measure, series, year: requestedYear }: ChartProps &
         {id === 'undernourishment' && ' · Values ≤2.5% plotted at 2.5%'}
         {isWaterShare(id) && ' · Shares outside 0–100% omitted'}
       </div>
-      <Links measure={measure} year={year} />
+      <Links iso={home.iso} measure={measure} year={year} download={download} />
     </>
   )
 }

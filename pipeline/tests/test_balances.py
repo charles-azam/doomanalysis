@@ -50,11 +50,17 @@ def test_ember_keeps_most_recent_year_with_generation_and_demand(tmp_path: Path)
               "Example,AAA,2024,Demand,16,,\nExample,AAA,2024,Net imports,-4,,\n")
     path.write_text(header + sample)
     atlas = Atlas()
-    electricity(path=path, atlas=atlas, codes={"AAA"})
+    history = electricity(path=path, atlas=atlas, codes={"AAA"})
+    assert len(history["AAA"]) == 1
+    assert history["AAA"][0] == atlas.countries["AAA"]["electricity"]
     row = atlas.countries["AAA"]["electricity"]
     assert row["year"] == 2024
     assert row["values"]["netShare"] == -25
     assert "capacity" not in row["values"]
+    path.write_text(header + sample + "Example,AAA,2025,Demand,32,,\nExample,AAA,2025,Net imports,0,,\n")
+    full = electricity(path=path, atlas=Atlas(), codes={"AAA"})
+    assert [r["year"] for r in full["AAA"]] == [2024, 2025]
+    assert full["AAA"][1]["values"]["netImports"] == 0
     path.write_text(header + sample.replace("imports,-4", "imports,4"))
     with pytest.raises(ValueError, match="reconcile"):
         electricity(path=path, atlas=Atlas(), codes={"AAA"})

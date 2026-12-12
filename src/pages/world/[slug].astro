@@ -6,7 +6,7 @@ import { debt } from '../../atlas/debt.ts'
 import Production from '../../components/atlas/Production.astro'
 import Focus from '../../components/atlas/Focus.astro'
 import Atlas from '../../layouts/Atlas.astro'
-import { places, trade, tradeName, countries, byISO, balances, families, quotes, world } from '../../atlas/data.ts'
+import { release, places, trade, tradeName, countries, byISO, balances, families, quotes, world } from '../../atlas/data.ts'
 import { groupURL } from '../../atlas/format.ts'
 import { CountryTrends } from '../../components/atlas/CountryTrends.tsx'
 import { countryHistory, highlights } from '../../atlas/country-history.ts'
@@ -30,7 +30,7 @@ const initial = Object.fromEntries(highlights
   .filter((id) => c.series[id]?.length)
   .slice(0, 5)
   .map((id) => [id, countryHistory({ id, countries: { [iso]: c, WLD: world } })]))
-const measures = categories.flatMap((f) => f.items.map(({ id, name, unit, group, url }) => ({ id, name, unit, group, url, available: Boolean(c.series[id]) })))
+const measures = categories.flatMap((f) => f.items.map(({ id, name, unit, group, url, source, code }) => ({ id, name, unit, group, url, source, code, release: release.date, available: Boolean(c.series[id]) })))
 const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => place.iso !== iso).map(({ iso, name }) => ({ iso, name }))]
 ---
 
@@ -137,6 +137,7 @@ const comparisons = [{ iso: 'WLD', name: 'World' }, ...places.filter((place) => 
   <details class="country-tests block">
     <summary>Experiments & projections</summary>
     <nav class="jump" aria-label="Related experiments">
+      <a href={'/century/?country='+iso}>Follow {p.name} in a fictional future ↗</a>
       <a href={'/lab/?country='+iso}>Simulate to 2050 ↗</a><a href={'/power/?country='+iso}>Power grid ↗</a><a href={'/reserves/?country='+iso}>Grain reserves ↗</a>
       <a href={'/population/#' + iso}>Population to 2100</a>
       {debt[iso] && <a href={'/debt/#' + iso}>Government debt</a>}

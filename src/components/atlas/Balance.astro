@@ -1,5 +1,5 @@
 ---
-import { byISO, type Balance, type Sheet } from '../../atlas/data.ts'
+import { physicalByISO as byISO, type Balance, type Sheet } from '../../atlas/data.ts'
 import { numberText } from '../../atlas/format.ts'
 type Props = { s: Balance; row: Sheet; iso: string; country?: string }
 const { s, row, iso, country } = Astro.props
@@ -30,7 +30,7 @@ const key = s.terms.find((t) => t.id === 'netShare' && row.values[t.id] != null)
             {country} →
           </a>
         ) : (
-          <a class="action" href={'/balance/' + s.id + '/#' + iso}>
+          <a class="action" href={'/balance/' + s.id + '/?place=' + iso + '&year=' + row.year + '&metric=' + s.terms[0].id + '#' + iso}>
             Compare places →
           </a>
         )

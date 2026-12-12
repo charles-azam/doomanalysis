@@ -9,6 +9,7 @@
     "build": "astro build",
     "atlas:refresh": "sh scripts/refresh-atlas.sh",
     "check:atlas": "node --experimental-strip-types scripts/check-atlas.ts",
+    "check:century": "node --experimental-strip-types scripts/check-century.ts",
     "preview": "astro preview",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test tests/*.test.ts",

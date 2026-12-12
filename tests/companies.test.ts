@@ -35,8 +35,14 @@ test('project boundaries, gas supplier scope and two Port Arthur sites stay dist
   const units = companies.filter((r) => r.kind === 'Unit capacity')
   assert.equal(units.length, 3)
   assert.ok(units.every((r) => r.unit === 'MW' && r.facility === byId.rewa.facility))
-  assert.equal(units.reduce((sum, r) => sum + r.value, 0), byId.rewa.value)
-  assert.deepEqual(companies.filter((r) => r.gas).map((r) => r.id), ['gorakhpur', 'sindri', 'barauni'])
+  assert.equal(
+    units.reduce((sum, r) => sum + r.value, 0),
+    byId.rewa.value,
+  )
+  assert.deepEqual(
+    companies.filter((r) => r.gas).map((r) => r.id),
+    ['gorakhpur', 'sindri', 'barauni'],
+  )
   assert.equal(byId.gorakhpur.value, 1_270_000)
   assert.equal(byId.isambard.value, 5448)
   assert.ok(byId.isambard.search.includes('NVIDIA'))
@@ -60,4 +66,16 @@ test('download carries source and unit for each role without assigning any trade
     assert.equal(r.gasSupplier?.name, original.gasSupplier)
     assert.ok(!('buyer' in r) && !('exports' in r))
   }
+})
+
+test('planned production, actual installations and agricultural yields remain distinct', () => {
+  const rows = Object.fromEntries(companies.map((r) => [r.id, r]))
+  assert.equal(rows.dresden.kind, 'Planned capacity')
+  assert.equal(rows.dresden.stage, 'fabrication')
+  assert.equal(rows.alps.value, 2688 * 4)
+  assert.equal(rows.nasarawa.unit, 'tonnes of rice/hectare')
+  assert.equal(rows.nasarawa.value, 4.3)
+  assert.equal(rows.jiaxing.value, 10)
+  assert.equal(rows['ras-tanura'].value, 550000)
+  assert.ok(companies.filter((r) => r.iso === 'SAU').every((r) => r.kind === 'Gross refining capacity'))
 })

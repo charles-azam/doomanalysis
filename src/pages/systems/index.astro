@@ -9,7 +9,7 @@ import { groupURL, indicatorURL } from '../../atlas/format.ts'
   <div class="between headline">
     <h1>Systems</h1><input type="search" aria-label="Filter indicators" data-filter="list" placeholder="Find an indicator" />
   </div>
-  <div class="jump"><a href="/chains/">Supply chains</a><a href="/goods/">Trade</a><a href="/struggles/">Struggles</a><a href="/conflict/">Internal conflict</a><a href="/stress/">Resource shocks</a>{families.map((f) => <a href={groupURL(f.id)}>{f.name}</a>)}</div>
+  <div class="jump"><a href="/production/">Production & use</a><a href="/chains/">Supply chains</a><a href="/goods/">Trade</a><a href="/struggles/">Struggles</a><a href="/conflict/">Internal conflict</a><a href="/stress/">Resource shocks</a>{families.map((f) => <a href={groupURL(f.id)}>{f.name}</a>)}</div>
   <div id="list">
     {
       families.map((f) => (

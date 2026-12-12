@@ -1,9 +1,27 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { countryHistory, countryPlot, defaultComparison, highlights, historyURL } from '../src/atlas/country-history.ts'
+import { countryHistory, countryPlot, defaultComparison, highlights, historyCSV, historyURL } from '../src/atlas/country-history.ts'
 import { countries, indicators, places } from '../src/atlas/data.ts'
 import { GET, getStaticPaths } from '../src/pages/world/history/[id].json.ts'
 import type { Point } from '../src/atlas/format.ts'
+
+test('CSV preserves the exact chart interval, reporting floor, zero and source vintage', () => {
+  const measure = { id: 'undernourishment', unit: '%', code: 'A.1', name: 'Test', source: 'Example', release: '2026-04-04', url: 'https://example.org' }
+  const traces = [
+    {iso: 'AAA', name: 'A, "B"', points: [[2023, 2.5],[2025, 28.125679]] as Point[]},
+    {iso: 'BBB', name: 'B', points: [[2024, 0]] as Point[]},
+  ]
+  const rows = historyCSV({measure, traces}).trim().split('\r\n')
+  assert.equal(rows.length, 7)
+  assert.ok(rows[1].includes('"A, ""B"""'))
+  assert.ok(rows[1].includes(',2023,2.5,at or below,'))
+  assert.ok(rows[2].includes(',2024,,,'))
+  assert.ok(rows[3].includes(',2025,28.125679,'))
+  assert.ok(rows[5].includes(',2024,0,,'))
+  assert.ok(rows[5].endsWith(',"Example",2026-04-04,"https://example.org"'))
+  const migration = historyCSV({measure: {...measure, id: 'net_migration'}, traces})
+  assert.equal(migration.split('UN projection period').length - 1, 2)
+})
 
 test('The year cursor opens on the latest shared observation, never filling a gap', () => {
   const home: Point[] = [[1990, -1], [1991, 0], [1993, 1]]

@@ -1,0 +1,25 @@
+---
+import {balances,otherAreas} from '../../atlas/data.ts'
+import Production from '../../components/atlas/Production.astro'
+import Balance from '../../components/atlas/Balance.astro'
+import Atlas from '../../layouts/Atlas.astro'
+
+export function getStaticPaths() {
+  return otherAreas.map(p=>({params:{iso:p.iso.toLowerCase()},props:{p}}))
+}
+const {p}=Astro.props
+const entries=balances.countries[p.iso]
+const sheets=balances.systems.flatMap(s=>entries[s.id]?[{s,row:entries[s.id]}]:[])
+---
+<Atlas title={p.name+' · Production & use'}>
+  <div class="overline"><a href="/production/">Production & use</a><span>{p.iso} · Physical accounts</span></div>
+  <h1>{p.name}</h1>
+  <p class="note">Separate reporting area · No country page in the World Bank directory · <a class="link" href="/method/#physical">Sources & units ↗</a></p>
+  {entries.electricity && <div class="jump"><a href={'/balance/electricity/?metric=generation&place='+p.iso+'&year='+entries.electricity.year}>Electricity over time →</a></div>}
+  <Production sheets={sheets}/>
+  <section class="block" id="accounts">
+    <div class="between"><h2>All {sheets.length} accounts</h2><input type="search" data-filter="accounts" placeholder="Find a resource" aria-label="Filter accounts" /></div>
+    {sheets.map(({s,row})=><div data-search={s.name+' '+s.id}><Balance s={s} row={row} iso={p.iso}/></div>)}
+    <p hidden data-empty>No matching account</p>
+  </section>
+</Atlas>

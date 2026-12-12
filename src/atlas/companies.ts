@@ -4,6 +4,11 @@ import { chainMenu, diagram } from './chains.ts'
 // A row describes one role at the date of the cited record. Never join these
 // examples to a customs route. Dates without a separate observation are vintages.
 export const sources = {
+  dresden: ['ESMC · Dresden fab operations', 'https://www.esmc.eu/en/how_we_work.html'],
+  alps: ['Swiss National Supercomputing Centre · Alps installation history','https://www.cscs.ch/computers/alps'],
+  longi: ['LONGi · 2024 annual report, p. 119','https://static.longi.com/LON_Gi_Annual_Report_2024_7dc95fa57f.pdf#page=119'],
+  aramco: ['Saudi Aramco · 2025 annual report, global refinery footprint','https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-ara-2025-english.pdf#page=59'],
+  olam: ['Olam Agri · Nasarawa rice harvest visit','https://www.olamagri.com/news/newsbite/nigeria-federal-government-praises-strong-investment-in-rice-value-chain-and-csr'],
   airr: ['UK government · AI Research Resource', 'https://www.gov.uk/government/publications/ai-research-resource/airr-advanced-supercomputers-for-the-uk'],
   frontier: ['Oak Ridge National Laboratory · Frontier', 'https://www.ornl.gov/news/facts-about-frontier/'],
   seto: ['US Department of Energy · 2024 peer review, p. 18', 'https://www.energy.gov/sites/default/files/2024-03/SETO%202024%20Overview%20Deck-%20Tuesday%20Plenaries.pdf#page=18'],
@@ -29,7 +34,7 @@ type Facility = {
   date: string
   value: number
   unit: string
-  kind: 'Hardware' | 'Nameplate capacity' | 'Project capacity' | 'Unit capacity' | 'Operable capacity' | 'Installed capacity'
+  kind: 'Hardware' | 'Nameplate capacity' | 'Project capacity' | 'Unit capacity' | 'Operable capacity' | 'Installed capacity' | 'Planned capacity' | 'Reported yield' | 'Gross refining capacity'
   source: RecordSource
 }
 
@@ -62,6 +67,35 @@ const rewaUnits = [
 ] as const
 
 const records: Facility[] = [
+  {
+    id:'alps', company:'NVIDIA', facility:'Alps · Swiss National Supercomputing Centre, Lugano',
+    iso:'CHE', chain:'ai',stage:'chips',role:'Grace Hopper processors',
+    scope:'2,688 nodes with four sockets each. The count excludes the other processor types installed at Alps.',
+    date:'Jan–Jun 2024 installation',value:10752,unit:'Grace Hopper sockets',kind:'Hardware',source:'alps',
+  },
+  {
+    id:'dresden',company:'European Semiconductor Manufacturing Company (ESMC)',facility:'Dresden wafer fab',
+    iso:'DEU',chain:'ai',stage:'fabrication',role:'Planned fabrication with TSMC process technology',
+    scope:'ESMC describes a future plant for several process nodes. Its target spans applications. No AI-specific share is available.',
+    date:'Plan accessed 12 Dec 2026',value:40000,unit:'300 mm wafers/month',kind:'Planned capacity',source:'dresden',
+  },
+  {
+    id:'jiaxing',company:'LONGi Green Energy Technology',facility:'Jiaxing LONGi PV module project',
+    iso:'CHN',chain:'solar',stage:'panels',role:'Monocrystalline modules',
+    scope:'The reported project capacity covers a single module project. The annual report records mass production without specifying shipments here.',
+    date:'2024 annual report',value:10,unit:'GW of modules/year',kind:'Project capacity',source:'longi',
+  },
+  {
+    id:'nasarawa',company:'Olam Agri',facility:'Nasarawa rice farm and mill',
+    iso:'NGA',chain:'food',stage:'rice',role:'Integrated rice farming and milling',
+    scope:'Farm yield cited by the agriculture minister during a harvest visit. No crop year or independent measurement is supplied.',
+    date:'28 Mar 2024 visit',value:4.3,unit:'tonnes of rice/hectare',kind:'Reported yield',source:'olam',
+  },
+  ...([['ras-tanura','Ras Tanura',550],['jazan','Jazan',400],['yanbu','Yanbu',250],['riyadh','Riyadh',130]] as const).map(([id,name,thousand]):Facility=>({
+    id,company:'Saudi Aramco',facility:name+' refinery',iso:'SAU',chain:'oil',stage:'refining',role:'Refinery owner',
+    scope:'Wholly owned in the report. Gross site capacity. The US series has its own calendar-day and distillation definitions.',
+    date:'2025 annual report',value:thousand*1000,unit:'barrels/day',kind:'Gross refining capacity',source:'aramco'
+  })),
   {
     id: 'isambard', company: 'Hewlett Packard Enterprise (HPE)', facility: 'Isambard-AI · National Composites Centre, Bristol',
     iso: 'GBR', chain: 'ai', stage: 'computers', role: 'Supplier of NVIDIA GH200 Grace Hopper superchips',

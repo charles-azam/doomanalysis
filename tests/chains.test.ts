@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { aggregateExports, chainData, networks } from '../src/atlas/chains-data.ts'
 import { chainMenu } from '../src/atlas/chains.ts'
-import { balances, byISO, trade } from '../src/atlas/data.ts'
+import { balances, physicalByISO as byISO, trade } from '../src/atlas/data.ts'
 
 test('one value per supplier and deterministic choice between equal buyers', () => {
   assert.deepEqual(aggregateExports({ routes: [['AAA', 'ZZZ', 20], ['AAA', 'BBB', 20], ['CCC', 'AAA', 1]] }), [
@@ -44,6 +44,7 @@ test('all diagrams connect, cite the links and agree on common nodes', () => {
       } else {
         const [id, field] = s.balance!
         const world = balances.countries.WLD[id]
+        assert.equal(m.path, '/balance/' + id + '/?metric=' + field + '&year=' + world.year)
         assert.equal(m.total, world.values[field])
         for (const r of m.rows) {
           assert.ok(byISO[r.iso])

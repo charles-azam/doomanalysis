@@ -1,0 +1,47 @@
+---
+import {balances,physicalPlaces as places,otherAreas,load,type Sheet} from '../atlas/data.ts'
+import {groups} from '../atlas/format.ts'
+import {accountMetrics} from '../atlas/production.ts'
+import Atlas from '../layouts/Atlas.astro'
+const {history}=load<{history:Record<string,Sheet[]>}>('electricity-history')
+const accounts=balances.systems.map(account=>{
+ const rows=places.flatMap(p=>balances.countries[p.iso]?.[account.id]?[[p.iso,balances.countries[p.iso][account.id]] as const]:[])
+ const entries=Object.fromEntries(rows)
+ const annual=account.id==='electricity'?history:undefined
+ const years=annual?Object.values(annual).flat().map(r=>r.year):rows.map(([,row])=>row.year)
+ const first=Math.min(...years),last=Math.max(...years)
+ return {account,terms:accountMetrics({account,entries, annual}),count:rows.length,range:first===last?String(last):first+'–'+last}
+})
+const menu=['energy','water','materials','food']
+---
+<Atlas title="Production and use">
+  <div class="overline"><a href="/atlas/">World atlas</a><a href="/method/#physical">Sources & units ↗</a></div>
+  <div class="between headline">
+    <h1>Production & use</h1>
+    <input type="search" aria-label="Filter resources" data-filter="resources" placeholder="Find a resource" />
+  </div>
+  <p class="note">{accounts.length} resource accounts · {accounts.reduce((n,r)=>n+r.terms.length,0).toLocaleString('en-US')} maps · Electricity through time · Latest snapshots for other resources · Categories can overlap</p>
+  <div class="jump"><a href="/balance/oil/">Petroleum →</a><a href="/balance/electricity/?metric=solar">Solar power →</a><a href="/balance/wheat/?metric=imports">Wheat imports →</a><a href="/balance/rice/?metric=supply">Rice supply →</a><a href="/balance/nitrogen/">Fertiliser →</a></div>
+  <div id="resources">
+    {menu.map(group=><section class="block">
+      <h2>{groups[group]}</h2>
+      <div class="directory">
+        {accounts.filter(({account})=>account.group===group).map(({account:s,terms,count,range})=>
+         <a data-search={s.name+' '+s.id+' '+groups[group]+' '+s.source} href={'/balance/'+s.id+'/'}>
+          {s.name} ↗
+          <small>{range} · {count} places · {terms.length} measures</small>
+         </a>)}
+      </div>
+    </section>)}
+    <p hidden data-empty>No resources match.</p>
+  </div>
+  <section class="block">
+    <h2>Other reporting areas</h2>
+    <p class="note">Physical accounts available separately from the World Bank country directory.</p>
+    <div class="jump">{otherAreas.map(area=><a href={area.url}>{area.name} ↗</a>)}</div>
+  </section>
+</Atlas>
+<style>
+#resources .block:not(:has([data-search]:not([hidden]))){display:none}
+#resources h2{margin-bottom:16px}
+</style>

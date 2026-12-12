@@ -99,6 +99,27 @@ export const balances = load<{
   systems: Balance[]
   countries: Record<string, Record<string, Sheet>>
 }>('balances')
+// The physical sources also report areas without a WDI profile. The 50m map groups
+// these French territories under France. Use centroids of the respective largest polygons.
+const separate: Record<string, Point> = {
+  GUF: [-53.25, 3.92], GLP: [-61.67, 16.17], MTQ: [-61.02, 14.66], REU: [55.54, -21.12],
+}
+const areaNames: Record<string, string> = {
+  GUF:'French Guiana', GLP:'Guadeloupe', MTQ:'Martinique', REU:'Réunion',
+  COK:'Cook Islands', FLK:'Falkland Islands', SPM:'Saint Pierre and Miquelon',
+}
+export const otherAreas: Location[] = Object.keys(balances.countries)
+  .filter(iso=>iso!=='WLD' && !byISO[iso])
+  .map(iso=>{
+    const place = placeOf({ iso3: iso })
+    const name = areaNames[iso] ?? place?.name
+    const point = separate[iso] ?? place?.point
+    if (!name || !point) throw Error('Review geography for ' + iso)
+    return {iso, name, url:'/production/'+iso.toLowerCase()+'/', numeric:iso==='GUF'?'254':place?.numeric,
+      point:iso==='ATA'?undefined:point}
+  })
+export const physicalPlaces = [...places,...otherAreas].sort((a,b)=>a.name.localeCompare(b.name,'en'))
+export const physicalByISO = Object.fromEntries(physicalPlaces.map(p=>[p.iso,p]))
 export type Side = { total: number; partners: [string, number][]; products: [string, number, string, number][] }
 type Ledger = { products: Record<string, string>; countries: Record<string, { imports: Side; exports: Side }> }
 export const trade = load<{

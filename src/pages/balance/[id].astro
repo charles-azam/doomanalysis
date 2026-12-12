@@ -1,7 +1,9 @@
 ---
 import Atlas from '../../layouts/Atlas.astro'
 import Balance from '../../components/atlas/Balance.astro'
-import { balances, places } from '../../atlas/data.ts'
+import Explorer from '../../components/atlas/Explorer.tsx'
+import {accountMetrics,accountSeries,relatedGoods} from '../../atlas/production.ts'
+import { balances, physicalPlaces as places,trade,load,type Sheet } from '../../atlas/data.ts'
 import { groups, groupURL } from '../../atlas/format.ts'
 export function getStaticPaths() {
   return balances.systems.map((s) => ({ params: { id: s.id }, props: { s } }))
@@ -12,15 +14,24 @@ const rows = [{ iso: 'WLD', name: 'World' }, ...places].flatMap((p) => {
   const row = balances.countries[p.iso]?.[s.id]
   return row ? [{ ...p, row }] : []
 })
+const entries=Object.fromEntries(rows.map(({iso,row})=>[iso,row]))
+const annual=s.id==='electricity'?load<{history:Record<string,Sheet[]>}>('electricity-history').history:undefined
+const physical={account:s,entries,annual}
+const catalog=accountMetrics(physical)
+const initial=accountSeries({entries,annual,id:catalog[0].id})
+const goods=relatedGoods[s.id]??[]
 ---
 
 <Atlas title={s.name}>
   <div class="overline"><a href={groupURL(s.group)}>{groups[s.group]} / Physical balances</a><span>{s.unit}</span></div>
-  <h1>{s.name}</h1>
+  <div class="between"><h1>{s.name}</h1><a class="action" href="/production/">Other resources →</a></div>
   <p>{s.definition}</p><p class="note">
     <a class="link" href={s.url}>{s.source} ↗</a> · Latest available balances · <a class="link" href="/method/#physical">Source notes</a>
   </p>
-  <section id="list" class="block">
+  <Explorer client:load places={places} catalog={catalog} initial={initial} physical={physical}/>
+  {annual?<p class="note">Annual Ember records · Only years with generation and demand · The default year covers at least 80% of peak coverage · Latest accounts below</p>:<p class="note">One snapshot per place. Each map compares only the selected year. The default year has the most places. Flagged negative production or supply and inconsistent water shares are excluded from map colours. Source rows remain available.</p>}
+  {goods.length>0&&<div class="jump"><span>Related trade · Different product definitions</span>{goods.map(hs=><a href={'/goods/'+hs+'/'}>{trade.essentials!.products[hs]} ↗</a>)}</div>}
+  <section id="list"  class="block">
     <div class="between">
       <h2>By place</h2><input type="search" placeholder="Filter places" aria-label="Filter places" data-filter="list" />
     </div>

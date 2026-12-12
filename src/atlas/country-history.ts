@@ -1,6 +1,34 @@
-import { isWaterShare, type Country, type Point } from './format.ts'
+import { isWaterShare, type Country, type Indicator, type Point } from './format.ts'
 
 export const historyURL = ({ id }: { id: string }) => '/world/history/' + id + '.json'
+
+export function qualifier({id, year, value}: {id:string;year:number;value?:number}) {
+  if (value === undefined) return ''
+  if (id === 'undernourishment' && value === 2.5) return 'at or below'
+  if (id === 'net_migration' && year >= 2024) return 'UN projection period'
+  return ''
+}
+
+/** Match both axes of the visible chart. Leave gaps empty, including between observations. */
+export function historyCSV({measure, traces}: {
+  measure: Pick<Indicator, 'id' | 'code' | 'name' | 'unit' | 'source' | 'url'> & { release: string }
+  traces: {iso: string; name: string; points: Point[]}[]
+}) {
+  const {id, code, name, unit, source, url, release} = measure
+  const quote = (s: string) => '"' + s.replaceAll('"', '""') + '"'
+  const years = traces.flatMap(t => t.points.map(([y]) => y))
+  const lines = ['iso,place,indicator,code,measure,year,value,qualifier,unit,source,release,url']
+  const from = Math.min(...years), to = Math.max(...years)
+  for (const trace of traces) {
+    const data = new Map(trace.points)
+    for (let year = from; year <= to; year++) {
+      const value = data.get(year)
+      lines.push([trace.iso, quote(trace.name), id, code ?? '', quote(name), year, value ?? '',
+        qualifier({id, year, value}), quote(unit), quote(source), release, quote(url)].join(','))
+    }
+  }
+  return lines.join('\r\n') + '\r\n'
+}
 
 /** One shared static file per indicator. Leave flagged water shares in the country source tables only. */
 export function countryHistory({ id, countries }: { id: string; countries: Record<string, Country> }): Record<string, Point[]> {

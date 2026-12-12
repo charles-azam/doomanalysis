@@ -34,7 +34,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
       </button>
     </div>
     <Explorer client:load catalog={catalog} places={places} initial={initial}/>
-    <div class="strip"><a href="/world/">All {places.length} places →</a>{['FRA','EGY','COL','BGD','NGA','JPN','BRA','IND'].map(iso=><a href={byISO[iso].url}>{byISO[iso].name}</a>)}</div>
+    <div class="strip"><a href="/production/">Production maps →</a><a href="/trade/">Bilateral trade →</a><a href="/world/">All {places.length} places →</a>{['FRA','EGY','COL','BGD','NGA','JPN'].map(iso=><a href={byISO[iso].url}>{byISO[iso].name}</a>)}</div>
     <section class="block">
       <div class="between"><h2>Supply chains</h2><a class="action" href="/chains/">Explore all →</a></div>
       <div class="path-grid">
@@ -73,7 +73,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
   </div>
   <section class="block">
     <div class="between"><h2>What crosses borders</h2><a class="action" href="/trade/">Compare two countries →</a></div>
-    <p class="note">{trade.year} merchandise trade · {trade.source} · US$ at export prices</p>
+    <p class="note">{trade.year} provisional merchandise trade · {trade.source} · US$ at export prices</p>
     <div class="features">
       {
         ['EGY', 'FRA', 'JPN'].map((iso) => {
@@ -122,7 +122,7 @@ const menu=chainMenu.slice().sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.s
         <a href="/society/"><h3>Political opposition ↗</h3><small>Elite divisions and mass movements</small></a>
         <a href="/disputes/"><h3>Trade disputes ↗</h3><small>WTO filings · 1995–2011</small></a>
       </div>
-      <div class="research-links"><a href="/tests/">Research and forecasts →</a><a href="/outlooks/">Fictional timelines →</a><a href="/simulate/">Trade simulations →</a><a href="/p-doom/">P(doom) · Model judgments →</a></div>
+      <div class="research-links"><a href="/tests/">Research and forecasts →</a><a href="/century/">Play a future to 2100 →</a><a href="/simulate/">Trade simulations →</a><a href="/p-doom/">P(doom) · Model judgments →</a></div>
     </section>
   </article>
 </Atlas>
