@@ -1,0 +1,48 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { Struggles } from '../components/atlas/Struggles.tsx'
+import { places } from '../atlas/data.ts'
+import { members } from '../atlas/disputes.ts'
+import { count, locations, pairs, sources, license } from '../atlas/struggles.ts'
+import '../styles/struggles.css'
+
+const rows = Object.values(locations).flatMap(loc => loc.rows)
+const events = rows.reduce((sum, r) => sum + r[6], 0)
+const gaps = rows.filter(r => r[4] === null).length
+---
+<Atlas title="Struggles" description="Explore documented fighting between communities, organized groups and states, and attacks on civilians. Country and actor histories from UCDP, 1989–2025.">
+  <div class="overline"><a href="/world/">Countries</a><span>Struggles · 1989–2025 · UCDP 26.1</span></div>
+  <div class="between str-title">
+    <h1>Who fought whom?</h1>
+    <div class="jump"><a href="/disputes/">Trade disputes →</a><a href="#sources">Definitions and sources</a><a href="/struggles.csv" download>Records ↓</a></div>
+  </div>
+  <p class="note str-intro">Fighting and attacks on civilians · Estimated direct deaths where the violence occurred</p>
+  <Struggles client:load places={places} members={members} />
+  <noscript><p>Use the <a class="link" href="/struggles.csv">annual records</a> without JavaScript.</p></noscript>
+  <section class="block prose" id="sources">
+    <h2>What counts as a struggle?</h2>
+    <p class="note">{count(events)} events · {count(Object.keys(pairs).length)} UCDP pairs · {count(rows.length)} location, year and pair records</p>
+    <dl>
+      <dt>Deaths</dt>
+      <dd>Each row sums UCDP’s best estimates for one pair in one location and calendar year. This includes civilians killed in fighting. Indirect deaths from hunger or disease are outside the count. The low and high sums have no probability attached. {gaps} rows have inconsistent ranges, shown with the best estimate alone.</dd>
+      <dt>Coverage</dt>
+      <dd>UCDP includes pairs or perpetrators that reach 25 deaths in a year. The event file also includes years below that threshold. A zero means no qualifying deaths in the selected best estimate. Reporting varies by year and place. The chart sums the selected records across the reporting locations in each year.</dd>
+      <dt>Between states</dt>
+      <dd>Two governments oppose each other. A row counts only deaths where the events occurred. The same pair can appear in several countries.</dd>
+      <dt>Internal fighting</dt>
+      <dd>A government and an organized opponent contest government or territory. UCDP identifies years with troops from another state supporting a side. UCDP’s <a href="https://ucdp.uu.se/downloads/dyadic/ucdp-dyadic-261.pdf">annual pair file</a> identifies whether the dispute concerns government, territory or both. Unmatched years have no issue or intervention classification.</dd>
+      <dt>Non-state fighting</dt>
+      <dd>Two formally organized groups, informal supporters of organizations or groups mobilized along communal lines. The release uses common actor names across years, including for groups that changed names. Community names identify the parties in UCDP’s records. They do not imply that everyone in a community participated.</dd>
+      <dt>Attacks on civilians</dt>
+      <dd>An arrow marks deliberate attacks by a government or organized group on civilians. Civilians are the target.</dd>
+      <dt>Geography</dt>
+      <dd>The map uses current outlines. Earlier reporting units and small territories absent from the map remain in the list. UCDP location 666 includes Israel, the West Bank and Gaza. It appears once in the list and stays unshaded. A country’s <a href="/conflict/">political history</a> uses a narrower sample and excludes interstate fighting.</dd>
+      <dt>Source records</dt>
+      <dd>Open any pair for the UCDP country, dyad and year keys. Match <code>country_id</code>, <code>dyad_new_id</code> and <code>year</code> in the <a href={sources.events}>event file</a>. <a href="/struggles.csv" download>Download the aggregate rows</a> or see the <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">GED codebook</a>.</dd>
+      <dt>UCDP 26.1</dt>
+      <dd><a href="https://ucdp.uu.se/downloads/">Uppsala Conflict Data Program</a>, Uppsala University. <a href={sources.events}>Georeferenced Event Dataset</a>, <a href={sources.violence}>OrganizedViolenceCY</a>, <a href={sources.dyads}>Dyadic</a>, <a href={sources.groups}>Non-State Conflict</a> and <a href={sources.actors}>Actor</a>. Accessed 12 December 2026. Doom Analysis grouped events, matched names and categories, and calculated annual sums under <a href={license}>CC BY 4.0</a>.</dd>
+      <dt>Publications</dt>
+      <dd>Davies, Pettersson and Öberg (2026), <a href="https://doi.org/10.1093/jopres/xjag046">Organized violence 1989–2025, and violent political protests</a>. Sundberg and Melander (2013), Introducing the UCDP Georeferenced Event Dataset. Harbom, Melander and Wallensteen (2008), Dyadic Dimensions of Armed Conflict, 1946–2007. Sundberg, Eck and Kreutz (2012), Introducing the UCDP Non-State Conflict Dataset. <i>Journal of Peace Research</i>.</dd>
+    </dl>
+  </section>
+</Atlas>

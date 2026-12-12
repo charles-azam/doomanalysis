@@ -1,0 +1,50 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import Cinema from '../components/cinema/Cinema.tsx'
+import {archive,plots} from '../cinema/reels.ts'
+import {byISO} from '../atlas/data.ts'
+import {cinemaInputs,jointCoverage} from '../cinema/inputs.ts'
+import {analogues} from '../cinema/analogues.ts'
+import {references} from '../atlas/frequencies.ts'
+import {numberOfRuns,replayTotals} from '../cinema/model.ts'
+const atlas=cinemaInputs({plots})
+const {reels,histogram,counts}=archive({places:Object.values(atlas.places)})
+const sample=Object.values(atlas.places).filter(p=>p.diet&&p.income).length
+const peak=Math.max(...histogram)
+const coverage=jointCoverage()
+---
+<Atlas title="A hundred futures · 2026–2050" description="Follow a country through 24 years of speculative fiction. Compare the story with recorded trade and historical shocks.">
+ <Cinema client:load atlas={atlas} reels={reels} library={plots} rates={references()} matches={analogues({plots})} counts={counts} ways={replayTotals({counts})} />
+ <section class="block prose" id="rules">
+  <h2>How these worlds are made</h2>
+  <dl>
+   <dt>The fiction</dt><dd>AI-written stories, including names of projects, dates and assumed changes. Four six-part stories run together. Their events have no assigned probability. The same threads appear in different combinations. Each numbered film always replays the same way.</dd>
+   <dt>The background</dt><dd>Draw twelve pairs of consecutive years with replacement from 2011–12, 2013–14, …, 2023–24. All places share the same draw. Replay each place’s annual change in <a href="/indicator/gdp-per-capita-growth/">real GDP per person</a> and <a href="/supply-test/">calories available per person</a>. Only complete histories enter each measure. This preserves shared shocks within a pair. It misses new kinds of crisis and longer trends.</dd>
+   <dt>One change per year</dt><dd>A story either replaces one local annual change or changes exports of one product for one year. Keep the 2024 <a href="/method/#trade">CEPII BACI</a> buyers, prices and shares fixed. Multiply each shipment by the assumed percentage. This gives dollar exposure, including re-exports. No automatic effect on consumption or conflict. Lines show selected trade partners or story connections, never transport routes.</dd>
+   <dt>Population</dt><dd>The <a href="/population/">UN medium projection</a> is the same in every film. Use straight lines between 2024, 2030, 2040 and 2050 for intermediate years. Population in countries experiencing declines measures exposure at national scale. Household outcomes are unknown.</dd>
+   <dt>Changes this large</dt><dd>Count annual changes at least as large in the same direction. GDP and food include every available annual comparison in 2011–24, including places with partial records. For <a href="/analogues/">exports</a>, use the previous year’s top twenty exporters of the product with positive records in both years. The two comparisons cover 2022–23 and 2023–24. Historical dollar values also reflect price changes.</dd>
+   <dt>Probability</dt><dd><a href="/frequencies/">One-year reference rates</a> count observed events divided by eligible place-years. They describe the historical sample. Applying a rate to a fictional event would require additional evidence.</dd>
+   <dt>Earth</dt><dd><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory · Black Marble 2016</a> · Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. Night lights are a fixed background. Lighting and camera movements are illustrative.</dd>
+  </dl>
+ </section>
+ <section class="block" id="draws">
+  <div class="between"><h2>Before the stories</h2><a href="/tests/" class="action">Historical tests →</a></div>
+  <p>In how many place-years did real GDP per person and dietary energy supply per person both fall at least 5%? Each draw covers 24 years in the same {sample} places.</p>
+  <div class="distribution">{histogram.map((n,i)=><div title={i+' joint declines · '+n+' draws'}><b>{n||''}</b><span><i style={'height:'+100*n/peak+'%'}></i></span><small>{i}</small></div>)}</div>
+  <p class="note">{numberOfRuns.toLocaleString('en-US')} draws · Before fictional changes · Count each place once per year · Hover for counts</p>
+  <p><b>What the sample leaves out.</b> Requiring a full history keeps {counts.reduce((s,n)=>s+n,0)} joint declines in {(sample*14).toLocaleString('en-US')} place-years. Using every available pair gives {coverage.joint} in {coverage.n.toLocaleString('en-US')}. The missing cases are {coverage.omitted.map(r=>byISO[r.iso].name+' '+r.year).join(', ')}.</p>
+  <p>Before story changes, a draw cannot produce more than {Math.max(...counts)} simultaneous joint declines because that is the most in any source year. These draws cannot capture an unprecedented shock.</p>
+  <p>Sort the draws by total joint declines, breaking ties by seed. Take the middle draw from each percentile to give the films a range of backgrounds. The count of films with a given ending has no probabilistic meaning. This exercise cannot estimate global collapse or extinction.</p>
+  <p>For the exact replay probability, add the two counts in each historical pair. Start with one way to make zero. For each of twelve draws, add each of the seven possible pair totals to every running total and count the ways to reach each sum. Divide the number of sequences at or above the selected film’s background count by 7¹². Every pair is equally likely at every draw by assumption.</p>
+  <details><summary>Annual joint declines in the original records</summary>
+   <div class="table-wrap"><table><thead><tr>{counts.map((_,i)=><th>{2011+i}</th>)}</tr></thead><tbody><tr>{counts.map(n=><td>{n}</td>)}</tr></tbody></table></div>
+  </details>
+ </section>
+ <div class="strip"><span>Explore</span><a href="/chains/">Supply chains →</a><a href="/struggles/">Struggles →</a><a href="/scenarios/">Trade experiments →</a></div>
+</Atlas>
+<style>
+.distribution{display:flex;gap:3px;overflow:auto;padding:16px 0}
+.distribution>div{flex:1;min-width:30px;text-align:center;font-size:12px}
+.distribution span{height:130px;display:flex;align-items:end}
+.distribution i{background:var(--sea);width:100%}
+</style>

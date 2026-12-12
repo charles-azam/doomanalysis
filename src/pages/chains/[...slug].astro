@@ -1,0 +1,32 @@
+---
+import Atlas from '../../layouts/Atlas.astro'
+import { Chains } from '../../components/atlas/Chains.tsx'
+import { chainMenu } from '../../atlas/chains.ts'
+import { chainData } from '../../atlas/chains-data.ts'
+import '../../styles/chains.css'
+
+export function getStaticPaths() {
+  return [undefined, ...chainMenu.map(({ slug }) => slug)].map((slug) => ({ params: { slug } }))
+}
+const data = chainData({ slug: Astro.params.slug ?? 'ai' })
+---
+<Atlas title={data.title + ' · Supply chains'} description="Trace inputs to AI computing, power, food, grid metals and health care. Compare national shares of production and exports.">
+  <div class="overline"><a href="/">World atlas</a><a href="#sources">Data &amp; method ↓</a></div>
+  <h1>Supply chains</h1>
+  <Chains client:load data={data} />
+  <section class="block prose" id="sources">
+    <h2>Reading the diagram</h2>
+    <dl>
+      <dt>Arrows</dt>
+      <dd>Selected inputs and uses. Each link opens its evidence. An arrow gives no quantity and does not trace a shipment to an end user.</dd>
+      <dt>Place shares</dt>
+      <dd>Place value ÷ world value in the same year. Leading places come from available rows. Missing rows stay blank. Reported values can include estimates.</dd>
+      <dt>Exports</dt>
+      <dd><a href="/method/#trade">CEPII BACI HS22</a> · Current US dollars at export prices, 2024 provisional. World value sums each bilateral flow once. Re-exports count. Exporters can differ from manufacturers.</dd>
+      <dt>Six-digit products</dt>
+      <dd><a href="/chains.json">Bilateral records · 2022–24 · JSON</a> · Gaulier and Zignago (2010), CEPII, v202601 · <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a></dd>
+      <dt>Physical balances</dt>
+      <dd><a href="/method/#physical">World totals from the publisher</a>. Only places with a matching year enter the comparison. National production and demand cover all uses.</dd>
+    </dl>
+  </section>
+</Atlas>

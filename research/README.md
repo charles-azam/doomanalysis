@@ -9,7 +9,11 @@ they had when written (`pdoom/...`, local temp folders): the site lived in `pdoo
 Downloaded sources (reports, PDFs, datasets, about 1.7 GB) are not stored here. Every number on a card cites its source
 URL, and the data pipeline downloads what it needs (see `../README.md`).
 
-## v1 · World atlas · 11 December 2026
+## v1 · World atlas · December 2026
+
+- [Supply chains](v1/chains.md), [named struggles](v1/struggles.md) and [trade disputes](v1/disputes.md)
+- [Historical frequencies](v1/frequencies.md) and [comparisons with export changes](v1/analogues.md)
+- [Fiction through 2050 and the replay calculation](v1/futures.md)
 
 - [Publication method](v1/methodology.md) and [country research workflow](v1/country-research.md)
 - [Trade scenarios and domestic stress](v1/scenarios.md), [independent audit](v1/audits/scenarios.md) and [dietary supply test](v1/supply-test.md)

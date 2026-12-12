@@ -1,0 +1,160 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { trade, tradeName, tradeURL } from '../atlas/data.ts'
+import { exportHistory } from '../cinema/analogues.ts'
+
+const products = Object.entries(trade.essentials!.products).sort(([a],[b]) => a.localeCompare(b)).map(([code, name]) => {
+  const years = exportHistory({ code }).map(({ year, rows }) => {
+    const n = rows.filter(r => r.change !== undefined).length
+    const hits = rows.filter(r => r.change !== undefined && r.change >= 0).length
+    return { year, rows, hits, n }
+  })
+  return { code, name, years, n: years[0].n + years[1].n, hits: years[0].hits + years[1].hits }
+})
+const sample = products.reduce((sum,p) => sum + p.n, 0)
+const gaps = products.reduce((sum,p) => sum + p.years.reduce((n,y) => n + y.rows.length - y.n, 0), 0)
+const usd = (n: number) => n.toLocaleString('en-US')
+function signed(v: number | undefined) {
+  if (v === undefined) return '—'
+  if (v > -100 && v.toFixed(2) === '-100.00') return '>−100%'
+  if (v !== 0 && Math.abs(v) < 0.005) return v > 0 ? '<+0.01%' : '>−0.01%'
+  return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%'
+}
+---
+<Atlas title="One-year changes in export value" description="Compare two annual changes in current US dollar export values for the leading suppliers of 38 merchandise headings.">
+  <div class="overline"><a href="/goods/">Trade / Export histories</a><a href="#sources">CEPII BACI · Method ↓</a></div>
+  <h1>How far did exports move?</h1>
+  <p>For each product, start with the 20 largest exporters and follow them for one year. Changes in current US dollars can reflect prices, quantities or exchange rates.</p>
+
+  <form class="controls" id="threshold" method="get">
+    <label for="cutoff">Annual change</label>
+    <div><input id="cutoff" name="change" type="number" step="any" value="0" required aria-describedby="hint"/> %</div>
+    <button type="submit">Compare</button>
+    <a class="link" href="/analogues/">Reset</a>
+    <strong data-cutoff aria-live="polite">Flat or higher</strong>
+  </form>
+  <p class="note" id="hint">Enter a positive number for gains or a negative number for falls. Both include the cutoff. Select a product for each exporter’s values.</p>
+
+  <div class="row heading">
+    <span>HS 2022 · {products.length} products</span><span>2022 → 2023</span><span>2023 → 2024</span><span>Both periods</span>
+  </div>
+  {products.map(p => <details id={p.code} data-history>
+    <summary class="row">
+      <span class="product"><small>{p.code}</small>{p.name}</span>
+      {p.years.map(y => <span class="annual">
+        <span class="track"><i style={{width:100*y.hits/y.n+'%'}}></i></span>
+        <span data-count>{y.hits} / {y.n}</span>
+      </span>)}
+      <b data-total>{p.hits} / {p.n}</b><span class="plus">+</span>
+    </summary>
+    <div class="inside">
+      <div class="between">
+        <a class="action" href={tradeURL(p.code)}>2024 trade · HS {p.code} ↗</a>
+        <a class="action" href="#threshold"><span data-cutoff>Flat or higher</span> · Edit cutoff ↑</a>
+      </div>
+      <p class="note">Current US dollars · Ranked by the first year · Highlighted rows meet the cutoff · A dash means no positive value recorded.</p>
+      <div class="duo">
+        {p.years.map(y => <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exporter</th><th>{y.year-1}</th><th>{y.year}</th><th>Change</th></tr></thead>
+            <tbody>{y.rows.map(r => <tr data-rate={r.change} class:list={{hit:r.change !== undefined && r.change >= 0}}>
+              <td><span>{r.rank}</span> {tradeName(r.iso)}</td><td>{usd(r.prior)}</td>
+              <td>{r.current === undefined ? '—' : usd(r.current)}</td><td>{signed(r.change)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>)}
+      </div>
+    </div>
+  </details>)}
+
+  <section class="block prose" id="sources">
+    <h2>Sources and arithmetic</h2>
+    <p><a href={trade.url}>{trade.source}</a> · 2022–2024 · Retrieved 2026-12-11 · <a href={trade.download}>Source archive</a> · <a href={trade.licenseUrl}>{trade.license}</a></p>
+    <dl>
+      <dt>Scope</dt><dd>CEPII reconciles trade reports and estimates export values at the border. We sum all destinations and six-digit products within each four-digit heading for each exporting area. Re-exports can count. <a href="/method/#trade">Trade definitions</a></dd>
+      <dt>Selection</dt><dd>Rank positive export values for 2022 and 2023 separately, breaking ties by area code. Keep the first 20 in each ranking even if their next rank falls. Missing follow-up values leave gaps. No other exporters replace them.</dd>
+      <dt>Counting</dt><dd>Subtract the first value from the second, multiply by 100 and divide by the first. Compare before rounding. Each bar runs from zero to all observed comparisons in its year. Both periods pool counts, so the same supplier can appear twice.</dd>
+      <dt>Limits</dt><dd>{usd(sample)} observed product and exporter comparisons · {gaps} missing. The two periods share a year and exporters can face common shocks. The latest year is provisional. The sample describes leading suppliers and supports no estimate for a particular exporter’s next year.</dd>
+      <dt>Further evidence</dt><dd><a href="/trade-history/">Changes in tonnes along individual routes</a> · <a href="/frequencies/">One-year changes in living conditions</a></dd>
+    </dl>
+  </section>
+</Atlas>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#threshold')!
+  const input = document.querySelector<HTMLInputElement>('#cutoff')!
+  const url = new URL(location.href)
+  const initial = Number(url.searchParams.get('change'))
+  input.value = Number.isFinite(initial) ? String(initial) : '0'
+
+  function compare() {
+    const change = input.valueAsNumber
+    if (!Number.isFinite(change)) return
+    const label = change === 0 ? 'Flat or higher' : (change > 0 ? 'Up at least ' : 'Down at least ') + Math.abs(change) + '%'
+    document.querySelectorAll('[data-cutoff]').forEach(node => { node.textContent = label })
+    for (const product of document.querySelectorAll('[data-history]')) {
+      const bars = product.querySelectorAll('.annual')
+      let events = 0, n = 0
+      product.querySelectorAll('tbody').forEach((table, i) => {
+        const observed = table.querySelectorAll<HTMLTableRowElement>('tr[data-rate]')
+        let hits = 0
+        for (const row of observed) {
+          const value = Number(row.dataset.rate)
+          const match = change < 0 ? value <= change : value >= change
+          row.classList.toggle('hit', match)
+          if (match) hits++
+        }
+        bars[i].querySelector('[data-count]')!.textContent = hits + ' / ' + observed.length
+        bars[i].querySelector('i')!.style.width = 100 * hits / observed.length + '%'
+        n += observed.length
+        events += hits
+      })
+      product.querySelector('[data-total]')!.textContent = events + ' / ' + n
+    }
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    compare()
+    const next = new URL(location.href)
+    next.searchParams.set('change', input.value)
+    next.hash = ''
+    history.replaceState(null, '', next)
+  })
+  compare()
+</script>
+
+<style>
+  .controls {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;padding:14px;background:var(--mist)}
+  .controls input {width:95px;padding:6px}
+  .controls button {background:var(--sea);color:white;padding:7px 12px;border-radius:6px}
+  .controls strong {margin-left:auto;color:var(--sea)}
+  .row {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 88px 20px;align-items:center;gap:22px;text-align:right;font-size:14px;padding:12px 6px;border-bottom:1px solid var(--hair);list-style:none}
+  .row span:first-child {text-align:left}
+  .heading {font-weight:550;font-size:12px;color:var(--quiet)}
+  .product {display:grid;grid-template-columns:42px 1fr;align-items:center}
+  .product small {margin:0;font-size:12px}
+  .annual {display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;font-weight:400}
+  .track {background:#e5ece9;height:9px}
+  .track i {display:block;background:var(--sea);height:100%}
+  summary:hover, details[open] {background:#f5f8f6}
+  .inside {padding:16px 10px 24px;border-bottom:1px solid var(--hair)}
+  .inside p {max-width:none}
+  .inside th,.inside td {font-size:12px;padding:7px 5px}
+  td span {color:var(--quiet);font-size:11px;display:inline-block;width:17px}
+  .hit {background:#dfefea}
+  .hit td:last-child {color:var(--sea);font-weight:650}
+  @media(max-width:980px) {
+    .duo {grid-template-columns:minmax(0,1fr);gap:18px}
+    .row {gap:12px}
+  }
+  @media(max-width:720px) {
+    .row {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 74px 16px;gap:6px 12px;padding:12px 0;font-size:13px}
+    .heading {font-size:11px}
+    .heading>span:first-child {display:none}
+    .product {grid-column:1/-1}
+    .annual {grid-template-columns:1fr 46px;gap:4px}
+    .controls {padding:10px;gap:10px;font-size:13px}
+    .controls input {width:69px}
+    .inside {padding-inline:0}
+  }
+</style>

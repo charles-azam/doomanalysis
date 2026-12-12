@@ -33,7 +33,8 @@ const entries = JSON.parse(readFileSync('dist/search.json', 'utf8')) as { url: s
 assert.ok(entries.length >= places.length + indicators.length + balances.systems.length)
 for (const entry of entries) {
   assert.ok(entry.name && entry.url)
-  links.set(entry.url, '/search.json')
+  const path = new URL(entry.url, 'https://doomanalysis.com')
+  links.set(path.pathname + path.hash, '/search.json')
 }
 for (const [href, from] of links) {
   const [url, id] = href.split('#')

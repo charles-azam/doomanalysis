@@ -1,14 +1,14 @@
 ---
 import '../styles/atlas.css'
 type Props = { title: string; description?: string }
-const { title, description = 'Explore countries, their resources and trade through historical data, physical balances and forecasts.' } =
+const { title, description = 'Explore the world through its supply chains, countries and documented conflicts, then experience one of a hundred fictional futures.' } =
   Astro.props
 const nav = [
-  ['/', 'Overview'],
-  ['/scenarios/', 'Scenarios'],
+  ['/', 'World'],
+  ['/chains/', 'Supply chains'],
+  ['/struggles/', 'Struggles'],
+  ['/outlooks/', 'Futures'],
   ['/world/', 'Countries'],
-  ['/systems/', 'Systems'],
-  ['/goods/', 'Trade'],
   ['/tests/', 'Evidence'],
   ['/method/', 'Method'],
 ]
@@ -58,7 +58,7 @@ const nav = [
     <main class="wrap"><slot /></main>
     <footer>
       <div class="wrap between">
-        <a href="/">Doom Analysis</a><a href="/method/">Sources & method</a><a href="/futures/">Archived simulation</a><a
+        <a href="/">Doom Analysis</a><a href="/systems/">All indicators</a><a href="/goods/">Trade</a><a href="/method/">Sources & method</a><a href="/futures/">Archived simulation</a><a
           href="https://charlesazam.com">Charles Azam ↗</a>
       </div>
     </footer>

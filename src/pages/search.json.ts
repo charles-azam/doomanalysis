@@ -1,6 +1,19 @@
 import { places, indicators, balances, trade } from '../atlas/data.ts'
 import { indicatorURL } from '../atlas/format.ts'
+import { chainMenu, diagram } from '../atlas/chains.ts'
 const entries = [
+  { url: '/analogues/', name: 'Historical export changes', tag: 'Trade' },
+  { url: '/disputes/', name: 'WTO trade disputes, 1995–2011', tag: 'Struggles' },
+  { url: '/outlooks/', name: '100 futures through 2050', tag: 'Fiction' },
+  { url: '/struggles/', name: 'Struggles between states, armed groups and communities', tag: 'Map' },
+  { url: '/frequencies/', name: 'One-year event frequencies', tag: 'Evidence' },
+  { url: '/tests/', name: 'Evidence and forecasts', tag: 'Tests' },
+  { url: '/systems/', name: 'All indicators and balances', tag: 'Systems' },
+  { url: '/goods/', name: 'Trade and merchandise', tag: 'Goods' },
+  ...chainMenu.map(({ slug, title }) => ({ url: '/chains/' + slug + '/', name: title, tag: 'Supply chain' })),
+  ...chainMenu.flatMap(({ slug, title }) =>
+    diagram({ slug }).nodes.map((n) => ({ url: '/chains/' + slug + '/?stage=' + n.id, name: n.name, tag: title })),
+  ),
   { url: '/trade-history/', name: 'Did other suppliers fill the gap?', tag: 'Trade history' },
   { url: '/scenarios/', name: 'Alternative futures for trade', tag: 'Simulation' },
   { url: '/stress/', name: 'Food and energy import shocks', tag: 'Scenarios' },

@@ -132,6 +132,7 @@ input {
   font-weight: 550;
 }
 .navigation nav a {
+  white-space: nowrap;
   padding: 21px 0 19px;
   border-bottom: 2px solid transparent;
   color: var(--quiet);
@@ -665,7 +666,7 @@ dialog input {
 .results a:hover {
   background: var(--mist);
 }
-@media (max-width: 950px) {
+@media (max-width: 1060px) {
   .navigation nav {
     gap: 14px;
   }
@@ -880,3 +881,5 @@ dialog .between {
     max-width: 48%;
   }
 }
+
+@media (min-width:761px) and (max-width:910px){.navigation nav{gap:10px;font-size:12px}.wordmark{font-size:18px}.finder{font-size:12px;padding:5px}.navigation{gap:8px}}

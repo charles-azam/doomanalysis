@@ -1,0 +1,35 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { byISO, trade } from '../atlas/data.ts'
+import { cases, catalog, members, source, paper, license } from '../atlas/disputes.ts'
+import { Disputes } from '../components/atlas/Disputes.tsx'
+import '../styles/disputes.css'
+
+const separate: Record<string, string> = { EUN: 'European Communities / EU', TWN: 'Chinese Taipei' }
+const names = Object.fromEntries(members.map(code => [code,
+  separate[code] ? { name: separate[code] } : { name: byISO[code].name, url: byISO[code].url }]))
+const goods = { ...trade.products, '16': 'Prepared meat and fish', '24': 'Tobacco' }
+const goodsCount = cases.filter(c => c.chapters.length).length
+const joint = cases.filter(c => c.complainants.length > 1).length
+---
+<Atlas title="WTO trade disputes" description="Explore requests for consultations by member, counterpart, year and trade issue. Historical WTO filings from 1995 through 2011.">
+  <div class="overline"><a href="/struggles/">Struggles</a><span>1995–2011 · World Bank research dataset</span></div>
+  <h1>WTO trade disputes</h1>
+  <p class="note">Who filed against whom · A complaint records an allegation. It does not establish a breach of trade rules.</p>
+  <div class="dp-links"><a class="action" href="#sources">Definitions and sources ↓</a><a class="action" href="/disputes.csv" download>Download the docket list ↓</a></div>
+  <Disputes client:load names={names} goods={goods} />
+  <div class="jump"><a href="/struggles/">Organized violence →</a><a href="/goods/">Trade flows →</a></div>
+  <section id="sources" class="block prose">
+    <h2>Scope and sources</h2>
+    <dl>
+      <dt>Requests</dt>
+      <dd>DS1–DS427 · {cases.length} requests from 10 January 1995 to 20 September 2011. The series ends with this research release. Later filings and case outcomes are outside its scope.</dd>
+      <dt>Participants</dt>
+      <dd>{members.length} members appear as complainants or respondents. {joint} requests have several complainants. A counterpart is on the other side of a case. Third-party status alone does not count. The European Communities and EU share the authors’ EUN code. Individual states appear only when named separately.</dd>
+      <dt>Subject</dt>
+      <dd>Each issue is a short label for Bown and Reynolds’ main topic code. {goodsCount} dockets also have product codes. The labels describe broad two-digit chapters of the 1996 Harmonized System. A dispute can affect only some products within a chapter. Open a docket for the official title and proceedings.</dd>
+      <dt>Attribution</dt>
+      <dd>Chad P. Bown and Kara M. Reynolds (2014), <a href={catalog}>WTO Trade Flows and Trade Disputes</a>, World Bank. <a href={source}>Original workbook</a> · <a href={paper + '#page=48'}>Variable definitions</a> · <a href={license}>CC BY 4.0</a>. Accessed 12 December 2026. Doom Analysis joined parties to requests, grouped product codes, shortened labels and counted dockets.</dd>
+    </dl>
+  </section>
+</Atlas>

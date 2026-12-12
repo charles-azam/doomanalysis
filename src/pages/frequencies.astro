@@ -1,0 +1,187 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { definitions, firstTest, food, referenceKeys, study } from '../atlas/frequencies.ts'
+import { indicatorMap, release } from '../atlas/data.ts'
+import { indicatorURL } from '../atlas/format.ts'
+import { license, sources } from '../atlas/conflict.ts'
+
+const pct = (v: number) => (v * 100).toFixed(2) + '%'
+const count = (v: number) => v.toLocaleString('en-US')
+const fraction = (r: { events: number; n: number }) => count(r.events) + ' / ' + count(r.n)
+const studies = referenceKeys.map(key => {
+  const { reference, annual, test, places } = study({ key })
+  const { id } = definitions[key]
+  const source = id === 'food' ? { title: 'FAO · kcal per person per day', url: '/supply-test/' }
+    : id === 'intra' ? { title: 'UCDP · territorial death counts', url: '/conflict/' }
+    : { title: 'World Bank · ' + indicatorMap[id].name, url: indicatorURL(id) }
+  const rates = annual.map(a => a.rate).filter(v => v !== undefined)
+  const omitted = annual.map(a => (reference.events - a.events) / (reference.n - a.n))
+  return { key, reference, annual, test, places, source, rate: reference.events / reference.n,
+    low: Math.min(...rates), high: Math.max(...rates), from: Math.min(...omitted), to: Math.max(...omitted) }
+})
+const ceiling = Math.ceil(10 * Math.max(...studies.map(s => s.high))) / 10
+const width = (v: number) => 100 * v / ceiling + '%'
+const years = studies[0].annual.map(a => a.year)
+const columns = 'repeat(' + years.length + ', minmax(0, 1fr))'
+const error = (v: number) => v.toFixed(5)
+const band = (lo: number, hi?: number) => Math.round(lo * 100) + (hi ? '–<' + Math.round(hi * 100) : '–100') + '%'
+---
+<Atlas title="One-year event frequencies" description="How often output, mortality, food supply and other measures changed sharply across countries and territories from 2011 to 2024.">
+  <div class="overline"><a href="/tests/">Evidence / Historical frequencies</a><a href="#sources">Data & calculations ↓</a></div>
+  <h1>How often in one year?</h1>
+  <p>Each country or territory counts once per observed year. These rates describe the sample. They give no odds for a particular place or <a class="link" href="/outlooks/">fictional future</a>.</p>
+
+  <div class="strip">
+    <span>2011–2024</span><a href="#test">Historical test ↓</a><a href="/frequencies.csv" download>Observations & test cases · CSV ↓</a>
+  </div>
+  <p class="note">Select a row for annual counts and sources. Bars run from zero to {Math.round(100*ceiling)}%. Fighting counts only places on the stated side of 25 deaths the year before.</p>
+
+  <div class="line labels">
+    <span>One-year event</span>
+    <span class="meter">All years</span><span class="total">Share</span><span class="total">Events / cases</span>
+    <span class="bars" style={{gridTemplateColumns:columns}}>{years.map(year => <span>{String(year).slice(-2)}</span>)}</span>
+  </div>
+  {studies.map(s => <details id={s.key}>
+    <summary class="line">
+      <span class="event">{s.reference.label}</span>
+      <span class="meter track"><i style={{width:width(s.rate)}}></i></span>
+      <b class="total">{pct(s.rate)}</b>
+      <span class="total pairs">{fraction(s.reference)}</span>
+      <span class="bars timeline" style={{gridTemplateColumns:columns}}>
+        {s.annual.map(a => <span title={a.year + ' · ' + (a.rate === undefined ? 'No data' : fraction(a) + ' · ' + pct(a.rate))}>
+          {a.rate !== undefined && <i style={{height:width(a.rate)}}></i>}
+        </span>)}
+      </span>
+      <span class="plus">+</span>
+    </summary>
+    <div class="inside">
+      <div class="between">
+        <a class="action" href={s.source.url}>{s.source.title} ↗</a>
+        <a class="action" href={'#test-' + s.key}>Compare errors ↓</a>
+      </div>
+      <p class="note">{s.places} places · Annual shares ranged from {pct(s.low)} to {pct(s.high)}. Leaving out one calendar year at a time gives an overall share of {pct(s.from)} to {pct(s.to)}.</p>
+      <div class="duo">
+        {[s.annual.slice(0,7), s.annual.slice(7)].map(rows => <table>
+          <thead><tr><th>Year</th><th>Events / cases</th><th>Share</th></tr></thead>
+          <tbody>{rows.map(a => <tr>
+            <td>{a.year}</td><td>{fraction(a)}</td><td>{a.rate === undefined ? '—' : pct(a.rate)}</td>
+          </tr>)}</tbody>
+        </table>)}
+      </div>
+    </div>
+  </details>)}
+
+  <section class="block" id="test">
+    <h2>Did past frequencies carry forward?</h2>
+    <p class="note">Retrospective test · {firstTest}–2024 · Brier score on the same cases within each row · Lower is better · <a class="link" href="#method">How we tested ↓</a></p>
+    <div class="score labels">
+      <span>One-year event</span><span>Events / scored</span><span>Pooled</span><span>Local</span><span>Repeat</span>
+    </div>
+    {studies.map(({ key, test, reference, annual }) => test && <details id={'test-' + key}>
+      <summary class="score">
+        <span class="event">{reference.label}</span><span class="cases">{fraction(test)}</span>
+        {(['pooled', 'local', 'repeat'] as const).map(rule =>
+          <span class:list={{best:test[rule] === Math.min(test.pooled, test.local, test.repeat)}}>{error(test[rule])}</span>)}
+        <span class="plus">+</span>
+      </summary>
+      <div class="inside">
+        <h3>How close was the pooled rate?</h3>
+        <p class="note">{count(test.eligible)} eligible · {count(test.eligible - test.n)} missing outcomes · Grouped by the rate from earlier years</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Band</th><th>Mean estimate</th><th>Observed</th><th>Events / scored</th></tr></thead>
+            <tbody>{test.bands.map(b => <tr>
+              <td>{band(b.lo,b.hi)}</td><td>{pct(b.mean)}</td><td>{pct(b.events/b.n)}</td><td>{fraction(b)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Year</th><th>Earlier events / cases</th><th>Eligible</th><th>Events / scored</th><th>Pooled error</th><th>Local error</th><th>Repeat error</th></tr></thead>
+            <tbody>{annual.filter(a => a.year >= firstTest).map(a => <tr>
+              <td>{a.year}</td><td>{fraction(a.training)}</td><td>{a.eligible}</td><td>{a.test ? fraction(a.test) : '—'}</td>
+              <td>{a.test ? error(a.test.pooled) : '—'}</td><td>{a.test ? error(a.test.local) : '—'}</td><td>{a.test ? error(a.test.repeat) : '—'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </details>)}
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>Counting and testing</h2>
+    <dl>
+      <dt>One year</dt><dd>Use the publisher’s annual growth and inflation rates. For other measures compare adjacent years only. Divide a change by the prior level for a relative percentage. Electricity uses the difference in population shares. Include places already at 100%.</dd>
+      <dt>Frequency</dt><dd>Divide events by observed cases over the full period. Skip missing inputs and exclude aggregates. Each source defines its own territories. The thresholds are choices for comparison. Several events can occur together.</dd>
+      <dt>Earlier data</dt><dd>Start with 2011–2017. For each later year use only data through the previous year, then add the new observations for the next test. We assume immediate availability of revised data. Real publications can lag by years.</dd>
+      <dt>Benchmarks</dt><dd>Pooled uses the event share across all earlier cases. Local uses the place’s own history, falling back to pooled if empty. Repeat uses the previous year’s event status. For fighting it keeps the death count on the same side of 25, so it always predicts no crossing.</dd>
+      <dt>Errors</dt><dd>Require enough history to repeat. Score all three rules wherever the outcome is observed. Average the squared distance to 1 for an event and 0 otherwise. Select a row to compare mean estimates with observed shares in each occupied band.</dd>
+      <dt>Uncertainty</dt><dd>Countries share shocks. A few years can dominate the result. The ranges above show sensitivity to the years included. They cannot establish future performance. The <a href="/supply-test/">separate food test</a> allows a publication delay.</dd>
+    </dl>
+  </section>
+  <section class="block prose" id="sources">
+    <h2>Data sources</h2>
+    <dl>
+      <dt>World Bank</dt><dd><a href={release.url}>World Development Indicators</a> · {release.date} · Retrieved {release.retrieved} · <a href={release.terms}>{release.license}</a>. The indicator pages credit each provider. Estimates and reports can mix. Health series may be modelled or interpolated. We retain unusually large changes in <a href="/life-expectancy/">Central African Republic</a> in 2022 and 2023.</dd>
+      <dt>FAO</dt><dd><a href={food.url}>FAOSTAT Food Balances</a> · {food.source.release} · Retrieved {food.retrieved} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Estimated food available before household waste, in kcal per person per day. Individual intake can differ.</dd>
+      <dt>UCDP</dt><dd><a href={sources.violence}>Organized Violence Country-Year 26.1</a> · Retrieved 2026-12-11 · <a href={license}>CC BY-SA 4.0</a>. Best estimates of deaths in intrastate state-based fighting within the territory, across conflicts. A crossing alone cannot establish that a war began or ended. <a href="/conflict/#sources">Citations and coverage</a></dd>
+      <dt>Download</dt><dd><a href="/frequencies.csv" download>Annual inputs and estimates</a> · Adapted under <a href={license}>CC BY-SA 4.0</a>. Each row gives the source series, place code and year. A blank event means an ineligible or missing comparison. Estimates are fractions and stay blank outside the test or without enough history.</dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .line,.score {
+    display:grid;
+    align-items:center;
+    gap:14px;
+    font-size:14px;
+    padding:11px 6px;
+    border-bottom:1px solid var(--hair);
+    list-style:none;
+  }
+  .line {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) 65px 100px minmax(0,1.25fr) 20px}
+  .total,.score {text-align:right}
+  .labels {font-size:12px;color:var(--quiet);padding-bottom:6px;border-color:#b6c8c0}
+  summary:hover, details[open] {background:#f3f8f6}
+  .track {height:12px;background:#e1ebe7}
+  i {display:block;background:var(--sea);height:100%}
+  .bars {display:grid;gap:3px;text-align:center;font-size:11px}
+  .timeline {height:44px;grid-template-rows:100%;border-bottom:1px solid #cad9d4}
+  .timeline span {display:flex;align-items:end}
+  .timeline span:hover {background:#e2ebe5}
+  .timeline i {background:#467f85;width:100%}
+  .timeline span:hover i {background:#b6522c}
+  .pairs,.cases {font-weight:400}
+  .inside {padding:18px 22px 24px;border-bottom:1px solid var(--hair)}
+  .inside p {max-width:none}
+  .inside td {font-size:13px;padding:6px 8px}
+  .table-wrap+.table-wrap {margin-top:20px}
+  .score {grid-template-columns:minmax(0,1fr) 120px repeat(3,minmax(78px,11%)) 20px}
+  .score span:first-child {text-align:left}
+  .best {color:var(--sea);font-weight:750}
+  @media(max-width:930px) {
+    .meter {display:none}
+    .line {grid-template-columns:minmax(0,1fr) 60px 88px minmax(0,0.8fr) 18px;gap:10px}
+    .score {grid-template-columns:minmax(0,1fr) 100px repeat(3,72px) 18px;gap:8px}
+  }
+  @media(max-width:720px) {
+    .line,.score {gap:4px 8px;padding:10px 0;font-size:13px}
+    .line {grid-template-columns:58px 83px minmax(0,1fr) 18px}
+    .score {grid-template-columns:minmax(0,1fr) repeat(3, minmax(0,0.8fr)) 18px}
+    .event {grid-column:1/-1;text-align:left}
+    .labels {font-size:11px}
+    .labels>span:first-child {display:none}
+    .total,.cases,.labels.score>span:nth-child(2) {text-align:left}
+    .bars {gap:2px;font-size:9px}
+    .timeline {height:28px}
+    .inside {padding:12px 6px}
+    .inside .duo {gap:8px}
+  }
+  @media(max-width:460px) {
+    .line {grid-template-columns:52px 78px minmax(0,1fr) 16px}
+    .line,.score {gap:4px;font-size:12px}
+    .labels {font-size:10px}
+    .bars {gap:1px;font-size:8px}
+    .labels .bars span:nth-child(even) {visibility:hidden}
+  }
+</style>

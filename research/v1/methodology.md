@@ -12,6 +12,12 @@ Our unit of work is a question about a place or a system. Identify what can be m
 * Name the denominator, time window and direction of each ratio. A trading partner is not necessarily the producer. Stock, flow, value, volume, direct exposure and dependency are different quantities.
 * Check a change against known rows and edge cases, reproduce from the same inputs, examine the biggest changes and log unresolved gaps. Do not silently overwrite previous issued forecasts. Run the tests and open the affected pages before publishing.
 
+## Connecting records
+
+[Supply chains](chains.md) show documented input relationships. A country's largest measured export share in each diagram is a comparison within that product list. [Named conflict records](struggles.md) preserve the publisher's classification, period, parties and location. [Trade disputes](disputes.md) describe filings. Do not infer identity, cause, political sentiment or future conflict from group membership or a blank record.
+
+[One-year frequencies](frequencies.md) and [export comparisons](analogues.md) publish historical denominators. [Futures](futures.md) is a separate use of these records. Fiction supplies a stress assumption. The replay shows its arithmetic alongside a path using the same observations alone. The odds of drawing a particular historical sequence give no estimate of the odds of a fictional event.
+
 ## Forecasts
 
 Start with clearly resolvable questions. Specify the population, outcome, deadline, data release, handling of revisions, evaluation sample and minimum history before comparing methods. Keep accounting constraints, estimated parameters and assumptions separate. Compare against persistence and a simple trend or historical frequency. At each historical origin, use only observations up to that origin. Label revised-data evaluations as retrospective. Compare on identical cases, publish errors and coverage by horizon and disclose common shocks or overlapping windows. A Brier score measures average squared probability error. Use observed event rates by probability band to assess calibration separately. Record future predictions before resolution and preserve failed models. Do not extrapolate performance to different questions or horizons.

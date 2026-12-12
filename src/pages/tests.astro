@@ -18,6 +18,7 @@ const panels=[
 <Atlas title="Evidence and forecasts">
  <div class="overline"><span>Model evaluation</span><a href="/method/">Sources & method ↗</a></div>
  <h1>Can we predict the past?</h1>
+ <div class="jump"><a href="/frequencies/">11 annual event frequencies</a><a href="/forecasts/">2027 forecast</a><a href="/trade-history/">Trade history</a><a href="/outlooks/#draws">Historical draws in Futures</a></div>
  <p class="note">Forecasts reconstructed year by year using revised data · Brier score measures mean squared probability error · Lower is better</p>
  {panels.map(p=><a href={p.url} class="result">
   <div><small>{p.period} · {p.status}</small><h2>{p.title} ↗</h2><span>{p.hits.toLocaleString('en-US')} events / {p.n.toLocaleString('en-US')} country-years</span></div>

@@ -1,4 +1,5 @@
 ---
+import Role from '../../components/atlas/Role.astro'
 import Politics from '../../components/atlas/Politics.astro'
 import Stress from '../../components/atlas/Stress.astro'
 import { debt } from '../../atlas/debt.ts'
@@ -62,6 +63,7 @@ const samples = [
     }
   </div>
   <nav class="jump">
+    <a href="#chains">Supply chains</a><a href="#struggles">Struggles</a><a href={'/outlooks/?country='+iso}>Follow to 2050 · Fiction ↗</a>
     <a href="#stress">Food & energy shocks</a><a href="#politics">Internal politics & conflict</a>
     <a href={'/population/#' + iso}>Population to 2100</a>
     {debt[iso] && <a href={'/debt/#' + iso}>General government debt</a>}
@@ -71,6 +73,7 @@ const samples = [
     {categories.map((f) => f.available.length > 0 && <a href={'#section-' + f.id}>{f.name}</a>)}
   </nav>
   <Focus iso={iso} />
+  <Role iso={iso} />
   <Stress iso={iso} />
   <Politics iso={iso} />
   {!flow && <p class="note">No separate merchandise record in this trade release.</p>}

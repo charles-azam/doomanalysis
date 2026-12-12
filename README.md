@@ -4,6 +4,10 @@ Explore [countries](https://doomanalysis.com/world/), [systems](https://doomanal
 
 Start with [the method](research/v1/methodology.md), [source registers and audits](research/README.md) and [repository instructions](AGENTS.md). The atlas uses no decision model. The earlier Wikipedia and Jev experiment remains available at /futures/, /future-world/ and /experiment/.
 
+[Supply chains](research/v1/chains.md) and [named conflicts](research/v1/struggles.md) connect to the country dossiers. [Trade disputes](research/v1/disputes.md) cover WTO filings through 2011. [Annual event frequencies](research/v1/frequencies.md) and [historical comparisons](research/v1/analogues.md) use observed changes.
+
+[The 100 films](research/v1/futures.md) at `/outlooks/` are separate fiction through 2050. Their source is in `src/cinema/`. No LLM key or generation step is needed. The numbered replays depend on the pinned input releases and ordering. Never feed their authored events back into the atlas or forecast register.
+
 ## Run and verify
 
 Use Node 24. A normal build reads committed snapshots, needs no API keys and makes no statistical data requests.
@@ -31,7 +35,7 @@ ATLAS_CACHE="$HOME/.cache/doom-atlas" npm run atlas:refresh
 (cd pipeline && uv run python -m pytest -q)
 ```
 
-The eight importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
+The twelve importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
 
 ## Extend the atlas
 

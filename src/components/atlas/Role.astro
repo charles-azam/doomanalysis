@@ -1,0 +1,44 @@
+---
+import {contributions,countryConflicts} from '../../atlas/dossier.ts'
+import {members,cases} from '../../atlas/disputes.ts'
+import {short} from '../../atlas/format.ts'
+const {iso}=Astro.props as {iso:string}
+const shares=contributions({iso}),report=countryConflicts({iso})
+const pct=(v:number)=>v<0.0005?'Under 0.05%':(100*v).toFixed(1)+'%'
+---
+<section class="block" id="chains">
+ <div class="between"><h2>Role in supply chains</h2><a class="action" href="/chains/">All chains →</a></div>
+ <p class="note">Largest share of world exports by value among the products shown in each diagram · 2024 provisional · CEPII BACI · Includes re-exports and other uses</p>
+ <div class="roles">
+  {shares.map(({title,url,stage})=><a href={url}>
+   <small>{title} ↗</small>
+   {stage?<><h3>{stage.name}</h3><b>{pct(stage.share)}</b><small>${short(stage.value)} / ${short(stage.total)} · HS {stage.hs}</small></>:<small>No measured exports here</small>}
+  </a>)}
+ </div>
+</section>
+<section class="block" id="struggles">
+ <div class="between"><h2>Struggles{report?.year?' · '+report.year:''}</h2><a class="action" href={report?.url??'/struggles/'}>Explore the map →</a></div>
+ {!report?<p class="note">No separate UCDP location series available.</p>:<>
+ {report.scope&&<p><b>Combined location · {report.scope}</b></p>}
+ {report.year?<><p class="note">Latest year with recorded events here · UCDP 26.1 · Estimated direct deaths · A location can differ from the parties’ home countries</p>
+ <div class="table-wrap">
+  <table><thead><tr><th>Named parties</th><th>Classification</th><th>Issue</th><th>Best estimate</th><th>Low–high</th></tr></thead>
+  <tbody>{report.rows.slice(0,6).map(row=><tr>
+    <td><a href={row.url}>{row.a} {row.kind==='Attacks on civilians'?'→':'vs'} {row.b}</a></td><td>{row.kind}</td><td>{row.issue??'—'}</td>
+    <td>{row.best.toLocaleString('en-US')}</td><td>{row.low!==null&&row.high!==null?row.low.toLocaleString('en-US')+'–'+row.high.toLocaleString('en-US'):'—'}</td>
+  </tr>)}</tbody></table>
+ </div>
+ <p class="note"><a class="link" href={report.url}>View {report.rows.length} {report.rows.length===1?'record':'records'} and earlier years →</a> · Sorted by deaths · <a class="link" href="/struggles/#sources">Coverage and definitions</a></p>
+ </>:<p class="note">No recorded events in this location from {report.start} to {report.end}. The source covers selected forms of organized violence.</p>}
+ </>}
+ {members.includes(iso)&&<p><a class="link" href={'/disputes/?country='+iso}>{cases.filter(c=>c.respondent===iso||c.complainants.includes(iso)).length} WTO trade disputes · 1995–2011 →</a></p>}
+</section>
+<style>
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.roles a{display:flex;flex-direction:column;border-top:2px solid #79a8a2;padding:10px 6px}
+.roles a:hover{background:#eff6f4;text-decoration:none}
+.roles h3{margin:8px 0 15px;font-size:21px}
+.roles b{font:29px var(--book);color:var(--sea);margin-top:auto}
+td:nth-child(1){white-space:normal;min-width:225px}
+@media(max-width:860px){.roles{grid-template-columns:repeat(2,1fr)}.roles h3{font-size:19px}}
+</style>
