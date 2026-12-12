@@ -2,6 +2,15 @@ import { places, indicators, balances, trade } from '../atlas/data.ts'
 import { indicatorURL } from '../atlas/format.ts'
 import { chainMenu, diagram } from '../atlas/chains.ts'
 const entries = [
+  { url: '/pressure/', name: 'Food supply declines, elite divisions and political activity', tag: 'Evidence' },
+  { url: '/simulate/', name: 'Build a future · food, medicine, chips, energy and trade through 2050', tag: 'Simulation' },
+  { url: '/doom/', name: 'P(doom) and global grain stress', tag: 'Risk' },
+  { url: '/replacement/', name: 'Can new suppliers replace lost imports?', tag: 'Evidence' },
+  { url: '/power/', name: 'Electricity and data centre demand through 2050', tag: 'Power' },
+  { url: '/reserves/', name: 'Rice, wheat and maize stocks by country', tag: 'Grain' },
+  { url: '/society/', name: 'Do elite divisions predict anti-system movements?', tag: 'Politics' },
+  { url: '/aspirants/', name: 'Elite competition and US House primary candidates', tag: 'Politics' },
+  { url: '/mobilization/', name: 'Predicting anti-system activity', tag: 'Evidence' },
   { url: '/analogues/', name: 'Historical export changes', tag: 'Trade' },
   { url: '/disputes/', name: 'WTO trade disputes, 1995–2011', tag: 'Struggles' },
   { url: '/outlooks/', name: '100 futures through 2050', tag: 'Fiction' },

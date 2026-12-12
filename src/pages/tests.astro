@@ -18,7 +18,7 @@ const panels=[
 <Atlas title="Evidence and forecasts">
  <div class="overline"><span>Model evaluation</span><a href="/method/">Sources & method ↗</a></div>
  <h1>Can we predict the past?</h1>
- <div class="jump"><a href="/frequencies/">11 annual event frequencies</a><a href="/forecasts/">2027 forecast</a><a href="/trade-history/">Trade history</a><a href="/outlooks/#draws">Historical draws in Futures</a></div>
+ <div class="jump"><a href="/frequencies/">11 annual event frequencies</a><a href="/forecasts/">2027 GDP forecast</a><a href="/mobilization/">2027 political forecast</a><a href="/trade-history/">Trade history</a><a href="/outlooks/#draws">Historical draws in Futures</a></div>
  <p class="note">Forecasts reconstructed year by year using revised data · Brier score measures mean squared probability error · Lower is better</p>
  {panels.map(p=><a href={p.url} class="result">
   <div><small>{p.period} · {p.status}</small><h2>{p.title} ↗</h2><span>{p.hits.toLocaleString('en-US')} events / {p.n.toLocaleString('en-US')} country-years</span></div>
@@ -29,8 +29,20 @@ const panels=[
   <small>{p.v>p.ref?'The simpler rule had lower error.':'The combined rule had lower error.'}</small></div>
  </a>)}
  <p class="note">Compare rules within one chart only. Bars start at zero and end at the larger error in that pair. Rare outcomes make even a poor model look accurate. Each test links to its sample, assumptions and errors. Revisions and reporting delays limit what the replay tells us.</p>
+ <section class="block">
+  <h2>Which assumptions hold up?</h2>
+  <div class="directory">
+    <a href="/mobilization/">Anti-system movements<small>Prediction and calibration →</small></a>
+    <a href="/society/">Elite opposition<small>Archived and revised data →</small></a>
+    <a href="/pressure/">Food supply and mobilization<small>Joint political and economic test →</small></a>
+    <a href="/aspirants/">Contested nominations<small>US House primaries →</small></a>
+    <a href="/reserves/#replay">Grain stocks<small>Closing inventories →</small></a>
+    <a href="/replacement/">Lost imports<small>Replacement by other sellers →</small></a>
+    <a href="/power/">Electricity<small>Capacity and annual output →</small></a>
+  </div>
+ </section>
  <section class="block prose">
-  <h2>What would it take to estimate P(doom)?</h2>
+  <h2><a href="/doom/">What would it take to estimate P(doom)? ↗</a></h2>
   <dl>
    <dt>Define the loss</dt><dd>Human extinction and a lasting collapse of living conditions are distinct outcomes. Specify the population, threshold, duration and evidence for recovery before assigning either a probability.</dd>
    <dt>Measure exposure</dt><dd><a href="/scenarios/">Trade scenarios</a> track exports, competing buyers and replacement capacity. <a href="/stress/">Domestic balances</a> test food and energy shocks separately. Neither experiment maps a lost tonne directly to a household outcome.</dd>

@@ -127,7 +127,7 @@ input {
   white-space: nowrap;
 }
 .navigation nav {
-  gap: 26px;
+  gap: clamp(11px,1.8vw,23px);
   font-size: 14px;
   font-weight: 550;
 }
@@ -716,9 +716,12 @@ dialog input {
     order: 3;
     overflow-x: auto;
     width: 100%;
-    gap: 21px;
+    gap: 16px;
     font-size: 13px;
+    scrollbar-width:none;
+    position:relative;
   }
+  .navigation nav a[href="/"]{display:none}
   .navigation nav a {
     padding: 10px 0 8px;
   }

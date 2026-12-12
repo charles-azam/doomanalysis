@@ -1,0 +1,170 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { Reserves } from '../components/atlas/Reserves.tsx'
+import { load } from '../atlas/data.ts'
+import type { ReserveData } from '../atlas/reserves.ts'
+const data = load<ReserveData>('reserves')
+---
+
+<Atlas
+  title="Grain stocks and harvests"
+  description="Compare USDA grain balances by country. Follow stored grain through a harvest shock and test the model against later observations."
+>
+  <article class="grain">
+    <div class="overline"><a href="/systems/food/">Food / Grain stocks</a><a href="#method">USDA estimates & model ↓</a></div>
+    <h1>Grain between harvests</h1>
+    <Reserves client:load data={data} />
+    <section class="block prose" id="method">
+      <h2>Sources & calculations</h2>
+      <p>
+        <a href="https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads"
+          >USDA Foreign Agricultural Service · Production, Supply and Distribution</a
+        > · Release {data.source.release} · Retrieved {data.source.retrieved} · <a
+          href="https://catalog.data.gov/dataset/production-supply-and-distribution-database">CC BY 4.0</a>
+      </p>
+      <p><a href="/reserves.csv">Extracted balances, CSV ↓</a> · <a href={data.source.url}>Original grain archive, ZIP ↓</a></p>
+      <dl>
+        <dt>Scope</dt><dd>
+          Revised estimates in thousands of metric tonnes. Each season follows the local marketing year. Stocks refer to different
+          dates across areas. Domestic use includes food and other uses. The data do not establish household access.
+        </dd>
+        <dt>Geography</dt><dd>
+          Use the <a href="https://apps.fas.usda.gov/PSDOnline/Circulars/2024/11/Grain.pdf#page=17">EU27 and UK separately</a> from
+          2016/17. Omit earlier combined territories and balances made entirely of zeros. The series end at 2024/25. The two latest
+          seasons in the archive are excluded.
+        </dd>
+        <dt>Balance</dt><dd>
+          Opening stock + production + imports = domestic use + exports + closing stock. Use USDA marketing-year trade and <a
+            href="https://apps.fas.usda.gov/PSDOnline/Circulars/2023/08/Grain.pdf#page=18">grain equivalents</a
+          >, including milled rice. No summing of country balances into a world total.
+        </dd>
+        <dt>Harvests</dt><dd>
+          Start with the mean of the last five harvests. Add the previous harvest’s deviation from that mean times the fitted
+          persistence. Apply any selected cut to this result each affected year. The mean stays fixed. At 100% persistence the
+          loss continues after the cut ends.
+        </dd>
+        <dt>Storage</dt><dd>
+          Use the latest closing stocks as opening stocks. Draw the smaller of accessible opening stocks and the deficit against
+          requested exports plus domestic demand. Ship exports first, meet domestic demand next and carry every surplus forward.
+          Storage capacity, losses, prices and replacement purchases are outside this calculation.
+        </dd>
+        <dt>Fit</dt><dd>
+          For each grain, pool years through 2017/18. Express the last and next harvest as deviations from the same five-year
+          mean, divided by that mean. Exclude zero means. Fit the next deviation to the last by least squares through zero. Limit
+          the slope to 0–1.
+        </dd>
+        <dt>Historical test</dt><dd>
+          At each origin from 2017/18 onward, require five consecutive years. Run up to three years without a new cut, allowing
+          full stock access. Compare with repeating the origin and with the preceding five-year average. Require every intervening
+          balance. A harvest drop of at least 20% at the origin defines the recovery subset.
+        </dd>
+        <dt>Limits</dt><dd>
+          Larger markets weigh more. Nearby origins overlap, many places share shocks and revisions can change earlier figures.
+          The comparison uses one revised release and does not recreate what was known at the time. A scenario supplies no
+          probability.
+        </dd>
+      </dl>
+    </section>
+  </article>
+</Atlas>
+<style is:global>
+  .grain .grain-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px 26px;
+    flex-wrap: wrap;
+    margin: 23px 0;
+  }
+  .grain .grain-nav label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--quiet);
+    max-width: 100%;
+  }
+  .grain .grain-nav select {
+    padding: 8px 12px;
+    color: var(--ink);
+  }
+  .grain .duo {
+    margin-top: 22px;
+  }
+  .grain svg {
+    display: block;
+    width: 100%;
+    fill: var(--quiet);
+    font: 14px system-ui;
+  }
+  .grain .grain-equation {
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    padding: 17px 22px;
+    background: var(--mist);
+    margin: 16px 0;
+  }
+  .grain .grain-equation b {
+    font: 29px var(--book);
+  }
+  .grain .grain-equation div:last-child {
+    color: var(--sea);
+  }
+  .grain .grain-pair {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 52px 1fr;
+    gap: 3px 12px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .grain .grain-pair > span {
+    grid-row: span 2;
+    color: var(--quiet);
+  }
+  .grain .grain-pair-data {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 76px;
+    text-align: right;
+  }
+  .grain .grain-pair-data i {
+    height: 10px;
+  }
+  .grain details {
+    margin-top: 15px;
+  }
+  .grain summary {
+    color: var(--sea);
+    font-size: 14px;
+  }
+  .grain #replay td:nth-child(2),
+  .grain #replay th:nth-child(2) {
+    text-align: left;
+  }
+  .grain #replay tr:nth-child(4n) {
+    background: var(--mist);
+  }
+  @media (max-width: 850px) {
+    .grain .grain-equation {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 10px;
+    }
+    .grain .grain-equation strong {
+      grid-column: 1 / -1;
+    }
+    .grain .grain-equation b {
+      font-size: 23px;
+    }
+    .grain .grain-equation small {
+      font-size: 11px;
+    }
+    .grain .grain-nav {
+      gap: 8px 16px;
+    }
+    .grain svg {
+      font-size: 17px;
+    }
+  }
+</style>

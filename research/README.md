@@ -13,6 +13,9 @@ URL, and the data pipeline downloads what it needs (see `../README.md`).
 
 - [Supply chains](v1/chains.md), [named struggles](v1/struggles.md) and [trade disputes](v1/disputes.md)
 - [Historical frequencies](v1/frequencies.md) and [comparisons with export changes](v1/analogues.md)
+- [World simulation and 100 harvest calendars](v1/simulation.md), [numerical audit](v1/audits/world.md) and [global grain stress](v1/doom.md)
+- [Grain inventories](v1/reserves.md), [import replacement](v1/replacement.md) and [electricity supply](v1/power.md)
+- [Elite opposition](v1/society.md), [competition for nominations](v1/aspirants.md), [material pressures](v1/pressure.md) and [2027 political activity register](v1/mobilization.md)
 - [Fiction through 2050 and the replay calculation](v1/futures.md)
 
 - [Publication method](v1/methodology.md) and [country research workflow](v1/country-research.md)

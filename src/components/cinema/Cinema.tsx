@@ -185,7 +185,6 @@ export default function Cinema({ counts, ways, matches, library, atlas, reels, r
   }
   const start = useEffectEvent(() => {
     const params = new URLSearchParams(location.search)
-    if (!params.has('year') && !location.hash && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) play(true)
     if (!params.has('future')) {
       params.set('future', String(drawId({ total: reels.length })))
       history.replaceState(null, '', '?' + params + location.hash)

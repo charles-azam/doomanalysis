@@ -1,0 +1,182 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { places } from '../atlas/data.ts'
+import { commits, license } from '../atlas/society.ts'
+import { backtest, calibration, categories, difference, digest, inputs, known, missingBounds, register, reliability, rules, score, versions, type Rule, type Result } from '../atlas/mobilization.ts'
+
+const book = register()
+const frozen = new Map(book.forecasts.map(row => [row.iso, row]))
+const count = (n: number) => n.toLocaleString('en-US')
+const pct = (p?: number) => p === undefined ? '—' : (100 * p).toFixed(p > 0 && p < 0.01 ? 2 : 1) + '%'
+const f = (n: number) => n.toFixed(5)
+const names = { transition: 'Last category', pooled: 'All prior cases', repeat: 'Repeat status', history: 'Three-year history' }
+const label = (v: number) => v === 11 ? 'v11.1' : 'v' + v
+const cases = categories.map((name, c) => {
+  const members = book.forecasts.filter(row => row.category === c)
+  return { name, c, n: members.length, row: members.at(0) }
+})
+const countries = places.map(place => {
+  const years = [2023, 2024, 2025].map(year => inputs[16][place.iso]?.find(r => r.year === year))
+  const last = years[2]
+  const uncertain = last?.low !== undefined && last.high !== undefined && last.low < 3 && last.high >= 3
+  return { ...place, years, last, uncertain, prediction: frozen.get(place.iso) }
+})
+const archived = backtest({ archive: true })
+const revised = backtest({ archive: false })
+const sets = [{ title: 'Archived releases · 2022–25', data: archived }, { title: 'Revised data · 2006–25', data: revised }]
+const group = (title: string, data: Result[]) => {
+  const rows = data.filter(known)
+  return { title, n: rows.length, missing: data.length - rows.length, events: rows.filter(r=>r.event).length,
+    loss: rules.map(rule => score({rows, rule})) }
+}
+const revisited = new Map(revised.filter(known).map(r => [r.year + r.iso, r]))
+const matched = archived.filter(known).map(r => ({ original: r, revised: revisited.get(r.year + r.iso)! }))
+const checks = [
+  ...sets.map(t => group(t.title, t.data)),
+  group('Revised · same archive cases', matched.map(m => m.revised)),
+  ...[2022,2023,2024,2025].map(y => group('Archive · '+y, archived.filter(r=>r.year===y))),
+  ...sets.map(t => group('Started below high · '+t.title, t.data.filter(r=>r.category<3))),
+]
+const comparisons = sets.flatMap(({title,data}, i) => rules.slice(1).map(rule => {
+  const rows = data.filter(known)
+  return { title, rule, place: difference({rows,rule,period:false}), time: i ? difference({rows,rule,period:true}) : undefined,
+    bounds: missingBounds({rows:data,rule}) }
+}))
+const bands = sets.flatMap(({title,data}) => (['transition','history'] as Rule[]).map(rule => ({
+  title, rule, rows: calibration({ rows:data.filter(known), rule }),
+})))
+const high = reliability({rows:archived.filter(known)})[3]
+---
+<Atlas title="Anti-system activity in 2027" description="A frozen test of V-Dem ratings for 2027. Compare historical transition rates with three competing forecasts, from revised records and archived releases.">
+  <div class="overline"><a href="/tests/">Forecast tests</a><span>Issued 12 December 2026 · Awaiting V-Dem v18</span></div>
+  <h1>Anti-system activity in 2027</h1>
+  <p class="lead">Where will V-Dem rate anti-system activity high or very high? The rating covers movements seeking fundamental political change. They can be peaceful or already under way. A high rating does not imply a revolt.</p>
+  <div class="jump"><a href="#places">Find a place ↓</a><a href="#tests">Compare errors</a><a href="#method">Scoring rules</a><a href="/mobilization.json" download>Locked forecasts ↓</a><a href="/mobilization.csv" download>Inputs and tests ↓</a></div>
+
+  <section class="block">
+    <h2>From the last rating to the 2027 forecast</h2>
+    <p class="note">Each place gets its group’s historical rate of reaching or staying high two years later · {book.forecasts.length} eligible places · Rating of 3 or 4 out of 4</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Forecasts by latest rating">
+      <table>
+        <thead><tr><th scope="col">2025 rating</th><th scope="col">Places</th><th scope="col">Earlier high outcomes / cases</th><th scope="col">2027 benchmark</th></tr></thead>
+        <tbody>{cases.map(({name,c,n,row})=><tr id={'group-'+c}>
+          <th scope="row">{c} · {name}</th>
+          <td><a href="#places">{n}</a></td>
+          <td>{row ? <a href="#method">{row.priorHigh} / {count(row.prior)}</a> : 'No forecast'}</td>
+          <td>{row ? <a class="rate" href="#reliability"><span aria-hidden="true"><i style={{width:pct(row.p.transition)}}></i></span><strong>{pct(row.p.transition)}</strong></a> : '—'}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="caution"><strong>How much trust?</strong> The three-year history model did better in all four archived years. After a high rating, the simpler benchmark averaged {pct(high.expected)}. Only {high.events} of {high.n} ratings were high or very high two years later. One observed case underlies the smallest 2027 rate.</p>
+  </section>
+
+  <section class="block" id="reliability">
+    <h2>How often did the ratings match?</h2>
+    <p class="note">Grouped by the rating two years earlier · <b>Mean forecast</b> and <b class="actual">observed share</b> · Scale runs from 0 to 100%</p>
+    <div class="duo">{sets.map(({title,data})=><div>
+      <h3>{title}</h3>
+      {reliability({rows:data.filter(known)}).map(b=><a href="#bands" class="pair">
+        <span>{b.name}<small>{b.events} / {count(b.n)} · {b.places} places</small></span>
+        <span class="tracks" aria-hidden="true"><i style={{width:pct(b.expected)}}></i><i style={{width:pct(b.actual)}}></i></span>
+        <span><span class="sr">Mean forecast </span>{pct(b.expected)}<strong class="actual"><span class="sr">Observed </span>{pct(b.actual)}</strong></span>
+      </a>)}
+    </div>)}</div>
+    <p class="note">Places recur across years. Very high ratings are scarce. Neither panel establishes precise probabilities for individual places.</p>
+    <details id="bands"><summary>Calibration by probability band</summary>
+      <p class="note">Each band includes its lower bound. The last includes 100%. A dash marks an empty band.</p>
+      <div class="duo">{bands.map(({title,rule,rows})=><div>
+        <h3>{title} · {names[rule]}</h3>
+        <div class="table-wrap"><table><thead><tr><th>Band</th><th>Mean</th><th>Observed</th><th>High / scored</th></tr></thead>
+          <tbody>{rows.map(b=><tr><th scope="row">{100*b.lower}–{100*b.upper}%</th><td>{pct(b.expected)}</td><td>{pct(b.actual)}</td><td>{b.events} / {count(b.n)}</td></tr>)}</tbody>
+        </table></div>
+      </div>)}</div>
+    </details>
+  </section>
+
+  <section class="block" id="tests">
+    <h2>What would have worked before?</h2>
+    <p class="note">Brier score · Lower is better · Best in each row in bold · Identical cases within rows · Missing outcomes excluded</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Forecast scores">
+      <table><thead><tr><th>Test</th><th>High / scored</th><th>Missing</th>{rules.map(k=><th>{names[k]}</th>)}</tr></thead>
+        <tbody>{checks.map(r=><tr><th scope="row">{r.title}</th><td>{r.events} / {count(r.n)}</td><td>{r.missing}</td>
+          {r.loss.map(s=><td class:list={{best:s===Math.min(...r.loss)}}>{f(s)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">“Started below high” uses only the last available rating. An intervening change is possible. The panels overlap. On the {matched.length} matched cases, v16 changes {matched.filter(m=>m.original.category!==m.revised.category).length} starting categories and {matched.filter(m=>m.original.event!==m.revised.event).length} binary outcomes.</p>
+    <details><summary>Uncertainty and missing outcomes</summary>
+      <p class="note">Comparison error minus benchmark error · Positive favors the benchmark · Standard errors group cases by place or two-year period, separately</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Error differences and sensitivity">
+        <table><thead><tr><th>Test</th><th>Compared with</th><th>Difference</th><th>Place SE</th><th>Period SE</th><th>All missing outcomes varied</th></tr></thead>
+          <tbody>{comparisons.map(({title,rule,place,time,bounds})=><tr>
+            <th scope="row">{title}</th><td>{names[rule]}</td><td>{f(place.gain)}</td><td>{f(place.se)}</td><td>{time ? f(time.se) : '—'}</td><td>{f(bounds.low)} to {f(bounds.high)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">Four archive years give only two time groups. Neither grouping captures all shared shocks. The final column assigns every missing outcome both ways and sums the extremes for each comparison. The archived lead over the pooled rate could disappear.</p>
+    </details>
+  </section>
+
+  <section class="block" id="places">
+    <div class="between"><h2>Find a place</h2><input type="search" data-filter="register" aria-label="Search places" placeholder="Country or code" /></div>
+    <p class="note">2023–25 ratings · Click a row for sources · {countries.filter(r=>r.prediction && r.uncertain).length} eligible places have a 2025 rating interval that crosses the threshold</p>
+    <div class="heading"><span>Place</span><span>2023 → 2025</span><span>2027</span></div>
+    <div id="register">
+      {countries.map(({name,iso,years,last,uncertain,prediction})=><details id={iso} data-search={name+' '+iso}>
+        <summary><span>{name}</span><span>{years.map(y=>y?.category ?? '—').join(' → ')}</span><strong>{prediction ? pct(prediction.p.transition) : 'No forecast'}</strong></summary>
+        <p>{last?.category !== undefined ? '2025 · '+categories[last.category]+' · '+last.n+' experts' : 'No qualifying rating for 2025.'}
+          {last?.low !== undefined && last.high !== undefined && ' · 70% rating interval '+last.low+'–'+last.high+(uncertain ? ' crosses the cutoff.' : '.')}</p>
+        <p>{prediction ? <a href={'#group-'+prediction.category} class="link">{prediction.priorHigh} high outcomes in {count(prediction.prior)} prior cases</a> : 'Three consecutive qualifying activity estimates are required.'} · <a href={'/society/#'+iso} class="link">Full country history</a></p>
+      </details>)}
+      <p hidden data-empty>No matching place</p>
+    </div>
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>The locked test</h2>
+    <dl>
+      <dt>Resolution</dt><dd>Score the first V-Dem v18 release carrying 2027. A final country-year category of 3 or 4 on v2csantimv_ord counts as one, 0–2 as zero. Require at least five experts. Leave missing, under-covered or unmatched cases unresolved. Stop if the definition or release changes. Keep later revisions separate.</dd>
+      <dt>Inputs</dt><dd>Use the ordinal rating and continuous estimate in each of the three years ending two years before the target, with five or more experts each. The 2027 test uses v16 through 2025. All rules share the same eligibility criteria. {places.length-book.forecasts.length} atlas places lack complete histories or a comparable geographic match.</dd>
+      <dt>Benchmark</dt><dd>Divide earlier high outcomes by all eligible cases starting in the same category, pooled across places. Use the overall rate if the category has no history. Refit annually from target year 1993 through the last input year. The 2027 fit contains {count(book.forecasts[0].train)} cases.</dd>
+      <dt>Challengers</dt><dd>Use the overall training rate, repeat the last high or lower status with certainty, or fit logistic regression to the last three continuous activity estimates. Standardize on the training sample and penalize each squared slope by one half. No other predictors. The <a href="/society/">elite opposition test</a> uses a narrower sample.</dd>
+      <dt>Backtests</dt><dd>Archived tests use the release from the year before each target and the first outcome release. Revised tests use v16 throughout, which can reflect later information. v11.1 is a corrected input release. Historical checks were retrospective and informed by earlier work.</dd>
+      <dt>Decision</dt><dd>Keep the simple transition benchmark if it beats both the overall rate and repeat status in both tests. The history model wins on archives and loses narrowly on revised records. Only 2027 is prospective. Compare all four frozen rules by mean squared probability error on the same resolved cases.</dd>
+      <dt>Data and reuse</dt><dd>Coppedge et al., <a href="https://www.v-dem.net/data/dataset-archive/">V-Dem Country-Year</a> · <a href="https://www.v-dem.net/documents/70/codebook_v16.pdf">Codebook</a> · Pemstein et al., The V-Dem Measurement Model. Retrieved 12 December 2026. Doom Analysis extracted and modeled these records under <a href={license}>CC BY-SA 4.0</a>. {versions.map(v=><a href={'https://github.com/vdeminstitute/vdemdata/tree/'+commits[v]}>{label(v)} </a>)}</dd>
+      <dt>Reproduce</dt><dd><a href="/mobilization.csv" download>All input releases, forecasts and outcomes</a> · <a href="/mobilization.json" download>Frozen register</a> · SHA-256 <code>{digest}</code></dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .rate {display:flex;align-items:center;gap:12px;justify-content:end}
+  .rate strong {min-width:60px}
+  .rate>span,.tracks {width:clamp(85px,21vw,290px);background:var(--mist)}
+  i {display:block;height:10px;background:var(--sea)}
+  .caution {padding:16px 18px;background:var(--mist);margin-top:16px;border-left:3px solid var(--sea)}
+  h3 {margin-top:18px}
+  .pair {display:grid;grid-template-columns:150px 1fr 62px;align-items:center;
+    padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+  .pair>span:last-child {text-align:right}
+  .tracks {width:100%;display:grid;gap:6px;background:none}
+  .tracks i:first-child {background:var(--quiet)}
+  .actual,.best {color:var(--sea);font-weight:700}
+  .actual {display:block}
+  .note .actual {display:inline}
+  .best {background:var(--mist)}
+  .sr {width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
+  details {border-bottom:1px solid var(--hair)}
+  summary {padding:12px 0;font-weight:600}
+  #register summary,.heading {display:grid;grid-template-columns:1fr 120px 112px;text-align:right;font-size:14px;align-items:center}
+  #register summary span:first-child,.heading span:first-child {text-align:left}
+  #register summary span:first-child:before {content:'＋ ';color:var(--sea)}
+  #register details[open] summary span:first-child:before {content:'− '}
+  .heading {margin-top:18px;color:var(--quiet)}
+  #register details:target {background:var(--mist)}
+  #register details p {font-size:14px;margin-bottom:10px}
+  #register summary strong {color:var(--sea)}
+  details>.note {margin:12px 0}
+  @media(max-width:600px){
+    .pair {grid-template-columns:125px 1fr 58px}
+    #register summary,.heading {grid-template-columns:1fr 90px 84px;font-size:13px}
+    .rate>span {display:none}
+    th,td {padding:8px 4px;font-size:12px;white-space:normal}
+  }
+</style>

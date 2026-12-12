@@ -6,6 +6,10 @@ Start with [the method](research/v1/methodology.md), [source registers and audit
 
 [Supply chains](research/v1/chains.md) and [named conflicts](research/v1/struggles.md) connect to the country dossiers. [Trade disputes](research/v1/disputes.md) cover WTO filings through 2011. [Annual event frequencies](research/v1/frequencies.md) and [historical comparisons](research/v1/analogues.md) use observed changes.
 
+[Build a future](research/v1/simulation.md) at `/simulate/` follows twelve markets over 24 years. Compare one decision on 100 historical harvest calendars. [Global grain stress](research/v1/doom.md) at `/doom/` tests a narrower failure condition. No odds are assigned to a scenario, collapse or extinction.
+
+[Elite opposition](research/v1/society.md), [US House aspirants](research/v1/aspirants.md) and [food supply](research/v1/pressure.md) are separate historical tests. The [2027 political activity benchmark](research/v1/mobilization.md) freezes 120 rows for later scoring against V-Dem. Check the original file with `node --experimental-strip-types scripts/mobilization.ts check`. The register stays untouched on refresh.
+
 [The 100 films](research/v1/futures.md) at `/outlooks/` are separate fiction through 2050. Their source is in `src/cinema/`. No LLM key or generation step is needed. The numbered replays depend on the pinned input releases and ordering. Never feed their authored events back into the atlas or forecast register.
 
 ## Run and verify
@@ -35,7 +39,9 @@ ATLAS_CACHE="$HOME/.cache/doom-atlas" npm run atlas:refresh
 (cd pipeline && uv run python -m pytest -q)
 ```
 
-The twelve importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
+The eighteen importers pin inputs and stop when the publisher changes a file. Review new versions, reuse terms, schema, geography, denominators, missingness and historical revisions before updating pins. Keep the old raw files outside Git. Run the full checks after regeneration and review the diff. The refresh deliberately leaves [issued forecasts](research/v1/forecasting.md) unchanged. Preserve their original input vintage for replay when moving to newer observations.
+
+The refresh now includes CEPII HS12 as well as HS22, USDA PSD, EIA electricity, six V-Dem vintages, campaign records and US House primaries. Keep enough disk space for both trade archives and decompressed inputs. Recheck the [simulation audit](research/v1/audits/world.md) with `node --experimental-strip-types scripts/audit-world.ts` after changing inputs or equations.
 
 ## Extend the atlas
 

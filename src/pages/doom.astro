@@ -1,0 +1,528 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { load } from '../atlas/data.ts'
+import { population } from '../atlas/population.ts'
+import { eu27, grains, grainNames, type ReserveData } from '../atlas/reserves.ts'
+import { worldInputs } from '../simulation/world.ts'
+import { analogues, experiment, policies, replayLink } from '../simulation/doom.ts'
+const world = worldInputs()
+const { areas, covered, grid } = experiment({ world })
+const projected = population.countries.WLD.series.find((r) => r.year === 2030)!.population
+const omitted = Object.entries(population.countries)
+  .filter(([iso]) => iso !== 'WLD' && !eu27.includes(iso) && !areas.some((a) => a.iso === iso))
+  .map(([iso, p]) => ({ iso, name: p.name, people: p.series.find((r) => r.year === 2030)!.population }))
+  .sort((a, b) => b.people - a.people)
+const historical = analogues({ data: load<ReserveData>('reserves') })
+const events = historical.reduce((n, r) => n + r.all.length, 0)
+const comparisons = historical.reduce((n, r) => n + r.n, 0)
+const threshold = policies.map((_, i) => grid.find((r) => r.results[i].people * 2 >= projected)?.cut)
+const chosen = grid.find((r) => r.cut === 40)!
+const example = chosen.results[3]
+const plan = example.plan
+const firstRecovery = example.timeline.find((r) => r.year > 2031)!
+const final = example.timeline.at(-1)!
+const pct = (n: number) => (100 * n).toFixed(1) + '%'
+const share = (n: number) => pct(n / projected)
+const count = (n: number) => n.toLocaleString('en-US')
+const billions = (n: number) => (n / 1e9).toFixed(2) + ' billion'
+const summary = [
+  'annual_production_cut_pct,rule,areas_in_test,areas_qualifying,world_population_2030,covered_population_2030,residents_joint,residents_rice,residents_wheat,residents_maize,areas_below_use_2032,areas_below_stock_2036',
+  ...grid.flatMap((row) =>
+    row.results.map((r, i) =>
+      [
+        row.cut,
+        policies[i].title,
+        areas.length,
+        r.n,
+        projected,
+        covered,
+        r.people,
+        r.byGrain.rice,
+        r.byGrain.wheat,
+        r.byGrain.maize,
+        r.timeline[5].belowUse,
+        r.timeline.at(-1)!.belowStock,
+      ].join(','),
+    ),
+  ),
+].join('\r\n')
+const gaps = [
+  'area,population_2030,annual_cut_pct,rule,least_gap_rice,least_gap_wheat,least_gap_maize,met_all_conditions',
+  ...example.cases.map((c) =>
+    [c.iso, c.residents, chosen.cut, policies[3].title, c.minimum.rice, c.minimum.wheat, c.minimum.maize, Number(c.hit)].join(
+      ',',
+    ),
+  ),
+].join('\r\n')
+const download = (csv: string) => 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)
+const unmatched = grains.map((g) => {
+  const nodes = Object.values(world.books[g].nodes)
+  const imports = nodes.reduce((sum, n) => sum + n.imports, 0)
+  return grainNames[g] + ' ' + pct(1 - nodes.reduce((sum, n) => sum + n.knownIn, 0) / imports)
+})
+---
+
+<Atlas
+  title="What would it take to estimate P(doom)?"
+  description="Test how much of a common harvest loss would leave rice, wheat and maize use below target for three years. Compare response rules, stocks and historical evidence."
+>
+  <div class="overline"><a href="/tests/">Global risk / Stress test</a><a href="#method">Definitions & coverage ↓</a></div>
+  <h1>What would it take to estimate P(doom)?</h1>
+  <p>
+    Human extinction and a lasting collapse in living conditions are different outcomes. We have no defensible probability for
+    either. We can test a narrower question about the grain supply.
+  </p>
+
+  <section class="block" id="grid">
+    <h2>How large a harvest loss would reach half the world?</h2>
+    <p>
+      Cut every modeled harvest for five years. Count an area only if domestic use of <strong
+        >rice, wheat and maize each falls at least 20% below target</strong
+      > in every year from 2029 through 2031.
+    </p>
+    <p class="note">Share of projected 2030 world population living in these areas · Counted once · Select a cell to rerun it</p>
+    <div class="comparison">
+      <div>
+        <div class="matrix labels"><span>Annual cut</span>{policies.map((p) => <span>{p.title}</span>)}</div>
+        {
+          grid.map(({ cut, results }) => (
+            <div class="matrix">
+              <b>{cut}%</b>
+              {results.map((r, i) => (
+                <a
+                  href={replayLink({ plan: r.plan })}
+                  class:list={{ crossed: r.people * 2 >= projected }}
+                  title={policies[i].title + ' · ' + count(r.people) + ' residents across ' + r.n + ' areas'}
+                  aria-label={cut + '% harvest cut, ' + policies[i].title + ', ' + share(r.people) + ', open simulation'}
+                >
+                  <i style={{ width: (100 * r.people) / projected + '%' }} />
+                  <span>{share(r.people)}</span>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+        <div class="matrix threshold"><span>First ≥50%</span>{threshold.map((c) => <b>{c ? c + '%' : '—'}</b>)}</div>
+        <p class="note">
+          First tested cut reaching half · No interpolation between rows · <a
+            class="link"
+            href={download(summary)}
+            download="doom-grid.csv">Grid & counts, CSV ↓</a>
+        </p>
+      </div>
+      <aside>
+        <h3>Who gets the grain first?</h3>
+        <p>
+          At a {chosen.cut}% cut, the share is <a class="link" href={replayLink({ plan: chosen.results[1].plan })}
+            >{share(chosen.results[1].people)}</a
+          > when exporters fill contracts first. Serving domestic users first changes it to <a
+            class="link"
+            href={replayLink({ plan: chosen.results[2].plan })}>{share(chosen.results[2].people)}</a
+          >.
+        </p>
+        <dl>
+          <dt>No draw</dt><dd>Exports first. Opening stocks stay locked.</dd>
+          <dt>Use stocks</dt><dd>Exports first. All opening stocks available.</dd>
+          <dt>Home first</dt><dd>Domestic use first. All opening stocks available.</dd>
+          <dt>Adapt</dt><dd>Home first, plus replacement trade and extra planting, each capped at 10% of its baseline.</dd>
+        </dl>
+        <p class="note">
+          All four rules hold use targets fixed. The percentages describe where people live. They cannot establish who loses food.
+        </p>
+      </aside>
+    </div>
+    <p class="note boundary">
+      Imports without a matched supplier continue even at a 100% harvest cut. Unmatched shares of modeled imports · {
+        unmatched.join(' · ')
+      } · <a href="#method" class="link">Scope ↓</a>
+    </p>
+  </section>
+
+  <section class="block" id="breadth">
+    <div class="between">
+      <h2>Inside the {chosen.cut}% cut with adaptation</h2><a class="action" href={replayLink({ plan })}>Run this case →</a>
+    </div>
+    <p>
+      <a class="link" href="#areas">{example.n} of {areas.length} areas</a> meet all nine conditions. They account for <a
+        class="link"
+        href="#areas">{billions(example.people)} residents</a
+      > in the 2030 projection.
+    </p>
+    <div class="duo">
+      <div>
+        <h3>Which grains fall short?</h3>
+        <p class="note">At least a 20% gap in each of the three years · Groups overlap</p>
+        {
+          grains.map((g) => (
+            <a href={replayLink({ plan, market: g })} class="share">
+              <>
+                <span>{grainNames[g]}</span>
+                <div>
+                  <i style={{ width: (100 * example.byGrain[g]) / projected + '%' }} />
+                </div>
+                <b>{share(example.byGrain[g])}</b>
+              </>
+            </a>
+          ))
+        }
+        <a class="share combined" href="#areas"
+          ><strong>All three</strong><div><i style={{ width: (100 * example.people) / projected + '%' }}></i></div><b
+            >{share(example.people)}</b
+          ></a
+        >
+        <p class="note">
+          Each bar spans 0–100% of the world population. A drop in one minor crop alone cannot put an area in the final row.
+        </p>
+      </div>
+      <div>
+        <h3>When the harvest cut ends</h3>
+        <p class="note">
+          Among the {example.n} areas · Any one grain below its <b class="use">use target</b> or <b class="stock"
+            >starting stock</b>
+        </p>
+        <div class="recovery labels"><span>Year</span><span>Use</span><span>Stocks</span></div>
+        {
+          example.timeline
+            .filter((r) => r.year >= 2031)
+            .map((r) => (
+              <a href={replayLink({ plan, year: r.year })} class="recovery">
+                <span>{r.year}</span>
+                {[r.belowUse, r.belowStock].map((n) => (
+                  <div>
+                    <div>
+                      <i style={{ width: (100 * n) / example.n + '%' }} />
+                    </div>
+                    <b>{n}</b>
+                  </div>
+                ))}
+              </a>
+            ))
+        }
+        <p class="note">
+          {
+            firstRecovery.belowUse
+              ? firstRecovery.belowUse + ' areas still miss a use target in 2032.'
+              : 'All ' + example.n + ' areas meet their use targets in 2032.'
+          } In 2036, {final.belowStock} still have at least one stock below its starting level.
+        </p>
+      </div>
+    </div>
+    <details id="areas">
+      <summary>Check all {areas.length} areas against the threshold</summary>
+      <p class="note">
+        Smallest annual use gap in 2029–31 for each grain · Sort order by projected population · <a
+          class="link"
+          href={download(gaps)}
+          download="doom-areas.csv">Unrounded fractions, CSV ↓</a>
+      </p>
+      <div class="table-wrap scroll">
+        <table>
+          <thead><tr><th>Area</th><th>Residents, 2030</th><th>Rice</th><th>Wheat</th><th>Maize</th><th>All nine</th></tr></thead>
+          <tbody
+            >{
+              example.cases.map((r) => (
+                <tr>
+                  <>
+                    <td>
+                      <a href={replayLink({ plan, focus: r.iso })}>{world.places[r.iso].name}</a>
+                    </td>
+                    <td>{count(r.residents)}</td>
+                  </>
+                  {(['rice', 'wheat', 'maize'] as const).map((g) => (
+                    <td>{pct(r.minimum[g])}</td>
+                  ))}
+                  <td>{r.hit ? 'Yes' : 'No'}</td>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="history">
+    <h2>Has a similar drop appeared in the records?</h2>
+    <p>
+      The <a class="link" href="/reserves/">USDA balances</a> show <a class="link" href="#windows"
+        >{events} joint cases across {count(comparisons)} comparisons</a
+      >. Each comparison covers six consecutive marketing years in one area. We compare domestic use in each of the last three
+      years with the first year.
+    </p>
+    <div class="tallies">
+      {
+        grains.map((g) => (
+          <a href="#windows">
+            {grainNames[g]}
+            <strong>{historical.reduce((n, r) => n + r.byGrain[g], 0)}</strong>
+          </a>
+        ))
+      }
+      <a href="#windows">All three<strong>{events}</strong></a>
+    </div>
+    <p class="note">
+      Counts of area and period pairs · 2000/01–2024/25 · Observed starting use replaces the simulator’s fixed target. Overlapping
+      periods and shared shocks preclude treating these as independent trials.
+    </p>
+    <details id="windows">
+      <summary>Coverage and counts by starting year</summary>
+      <div class="table-wrap scroll">
+        <table>
+          <thead
+            ><tr
+              ><th>Base year</th><th>Final three years</th><th>Areas</th><th>Rice</th><th>Wheat</th><th>Maize</th><th
+                >All three</th
+              ></tr
+            ></thead
+          >
+          <tbody
+            >{
+              historical.map((r) => (
+                <tr>
+                  <>
+                    <td>{r.start}</td>
+                    <td>
+                      {r.start + 3}–{r.start + 5}
+                    </td>
+                    <td>{r.n}</td>
+                    <td>{r.byGrain.rice}</td>
+                    <td>{r.byGrain.wheat}</td>
+                    <td>{r.byGrain.maize}</td>
+                    <td>{r.all.length}</td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div>
+      <a class="action" href="/reserves.csv">Underlying USDA balances, CSV ↓</a>
+    </details>
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>What evidence is still missing?</h2>
+    <dl>
+      <dt>Likelihood</dt><dd>
+        The test imposes the same harvest cut everywhere from 2027 through 2031. A probability estimate would need evidence for
+        how often shocks coincide and how long they last. The short historical record cannot resolve that tail.
+      </dd>
+      <dt>Household effects</dt><dd>
+        Domestic use includes animal feed and industrial uses. We would need evidence on substitution, access, prices and
+        distribution before estimating consequences for households.
+      </dd>
+      <dt>Lasting collapse</dt><dd>
+        Define a measurable loss in living conditions, who experiences it and how long recovery must fail. Then test that chain
+        against independent episodes. Here harvest cuts end by assumption and grain use can rebound immediately.
+      </dd>
+      <dt>Extinction</dt><dd>
+        Human extinction requires a separate mechanism that rules out every surviving population. These balances cannot establish
+        that mechanism. P(doom) remains unestimated.
+      </dd>
+    </dl>
+    <h2>How to read the test</h2>
+    <dl>
+      <dt>Thresholds</dt><dd>
+        The 20% gap, three-year window and half-world mark define this comparison. None is a validated threshold for human harm. A
+        single missing grain excludes the area from the joint test.
+      </dd>
+      <dt>Population</dt><dd>
+        One fixed set of <a href="/population/">UN 2030 medium projections</a>. Covered areas account for {count(covered)} of {
+          count(projected)
+        } people ({share(covered)}). The EU27 counts once. The largest areas outside the sample are {
+          omitted
+            .slice(0, 4)
+            .map((r) => r.name)
+            .join(', ')
+        }. Missing areas remain unclassified.
+      </dd>
+      <dt>Fixed targets</dt><dd>
+        For each <a href="/reserves/">USDA 2024/25 grain balance</a>, add harvest and imports, then subtract exports. This holds
+        stocks steady before any shocks. The target can differ from reported use. Local marketing years differ across areas.
+      </dd>
+      <dt>Response</dt><dd>
+        The <a href={replayLink({ plan })}>simulator</a> carries stocks forward. Under adaptation, a gap can prompt extra planting for
+        the next year. The harvest cut applies after this adjustment. Replacement sales draw on remaining supply along existing routes.
+      </dd>
+      <dt>Limits</dt><dd>
+        Unmatched imports stay fixed. Stocks may be inaccessible. <a href="/reserves/#replay">A separate historical test</a> found that
+        simply repeating the previous closing stock was more accurate than modeling it at one and three years. The recovery path here
+        is conditional on the chosen rules.
+      </dd>
+    </dl>
+  </section>
+</Atlas>
+<style>
+  .comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    gap: 5%;
+    margin-top: 24px;
+  }
+  .matrix {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding-block: 2px;
+    font-size: 14px;
+  }
+  .matrix > :first-child {
+    text-align: left;
+  }
+  .matrix a {
+    display: block;
+    position: relative;
+    background: #edf3f0;
+    padding: 7px 0;
+  }
+  .matrix a span {
+    position: relative;
+  }
+  .matrix a i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #c3dfda;
+  }
+  .matrix a.crossed i {
+    background: #edc1a8;
+  }
+  .matrix a.crossed {
+    font-weight: 650;
+  }
+  .matrix a:hover {
+    outline: 1px solid var(--sea);
+  }
+  .labels {
+    font-size: 12px;
+    color: var(--quiet);
+    padding-bottom: 8px;
+  }
+  .threshold {
+    margin-top: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--hair);
+  }
+  aside dl {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 12px 8px;
+    font-size: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hair);
+  }
+  aside dd {
+    color: var(--quiet);
+  }
+  .boundary {
+    max-width: 100%;
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+  }
+  .duo {
+    margin: 24px 0;
+    gap: 5%;
+  }
+  .share,
+  .recovery {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr) 56px;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  .share b,
+  .recovery b {
+    text-align: right;
+  }
+  .share div,
+  .recovery div div {
+    background: var(--mist);
+  }
+  .share i,
+  .recovery i {
+    display: block;
+    height: 13px;
+    background: var(--sea);
+  }
+  .combined {
+    border-top: 1px solid var(--hair);
+    margin-top: 6px;
+    padding-top: 14px;
+  }
+  .combined i,
+  .recovery > div:nth-child(2) i {
+    background: #ac501b;
+  }
+  .recovery {
+    grid-template-columns: 46px 1fr 1fr;
+    padding: 3px 0;
+  }
+  .recovery > div {
+    display: grid;
+    grid-template-columns: 1fr 24px;
+    align-items: center;
+    gap: 6px;
+  }
+  .use {
+    color: #963d19;
+  }
+  .stock,
+  summary {
+    color: var(--sea);
+  }
+  .tallies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-block: 18px;
+  }
+  .tallies a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-block: 1px solid var(--hair);
+    padding-block: 10px;
+    font-size: 14px;
+  }
+  .tallies strong {
+    font: 28px var(--book);
+  }
+  details {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .scroll {
+    margin: 10px 0;
+    max-height: 380px;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: #fcfdfb;
+  }
+  dl + h2 {
+    margin-top: 30px;
+  }
+  @media (max-width: 850px) {
+    .comparison,
+    .duo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .matrix {
+      font-size: 12px;
+      gap: 2px;
+    }
+    .labels {
+      font-size: 11px;
+    }
+    .tallies {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+  }
+</style>

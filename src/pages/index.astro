@@ -1,4 +1,5 @@
 ---
+import Preview from '../components/simulation/Preview.astro'
 import {chainMenu} from '../atlas/chains.ts'
 import Atlas from '../layouts/Atlas.astro'
 import { MapView } from '../components/atlas/Map.tsx'
@@ -17,16 +18,27 @@ const samples = featured({ entity: world, limit: 6 })
   <div class="intro-world">
     <div class="chapter-rail">
       <div class="overline"><a href="/world/">World atlas</a><span>{places.length} countries & territories</span></div>
-      <h1>How the world <br/>works</h1>
+      <h1>How the <br/>world works</h1>
       <div class="doorways">
         <a href="/chains/"><i>01</i><div>Supply chains<small>AI, energy, food, metals and medicine</small></div><b>→</b></a>
         <a href="/struggles/"><i>02</i><div>Struggles<small>States, armed groups and communities · 1989–2025</small></div><b>→</b></a>
-        <a href="/outlooks/"><i>03</i><div>Experience a future<small>100 fictional worlds · 2026–2050</small></div><b>▶</b></a>
+        <a href="/society/"><i>03</i><div>Who challenges power?<small>Elite opposition and mass movements</small></div><b>→</b></a>
+        <a href="/simulate/"><i>04</i><div>Build a future<small>12 markets · Your decisions · 2027–2050</small></div><b>→</b></a>
       </div>
     </div>
     {layers.length>0&&<MapView client:load layers={layers}/>}
   </div>
   <div class="strip"><a href="/world/">All countries →</a>{['FRA','EGY','COL','BGD','NGA','JPN','BRA','IND'].map(iso=><a href={byISO[iso].url}>{byISO[iso].name}</a>)}</div>
+  <Preview/>
+  <section class="block lab-index">
+    <div class="between"><h2>What if?</h2><a class="action" href="/tests/">Model results →</a></div>
+    <div class="experiments">
+      <a href="/simulate/?case=monsoon"><small>01 &nbsp; / &nbsp; Rice · Kenya</small><h3>What if the monsoon fails twice?</h3><span>Follow a shipment →</span></a>
+      <a href="/simulate/?case=silicon"><small>02 &nbsp; / &nbsp; Chips · China</small><h3>How far does a chip shortage travel?</h3><span>Trace the lost orders →</span></a>
+      <a href="/power/?country=USA"><small>03 &nbsp; / &nbsp; Electricity · US</small><h3>Can the grid keep up with data centres?</h3><span>Build power plants →</span></a>
+      <a href="/doom/"><small>04 &nbsp; / &nbsp; P(doom) · World</small><h3>What if every harvest shrank at once?</h3><span>Test the limits →</span></a>
+    </div>
+  </section>
   <section class="block">
    <div class="between"><h2>Supply chains</h2><a class="action" href="/goods/">World trade →</a></div>
    <div class="paths">{chainMenu.map((t,i)=><a href={'/chains/'+t.slug+'/'}>
@@ -63,6 +75,8 @@ const samples = featured({ entity: world, limit: 6 })
     </section>
   </div>
   <div class="duo questions">
+    <a href="/mobilization/" class="feature"><small>2027 forecast · V-Dem</small><h3>Where might anti-system movements stay active? ↗</h3></a>
+    <a href="/aspirants/" class="feature"><small>US House primaries · 1956–2018</small><h3>When candidates lose, who runs again? ↗</h3></a>
     <a href="/frequencies/" class="feature"><small>One-year frequencies · 2011–2024</small><h3>How often do shocks happen? ↗</h3></a>
     <a href="/scenarios/" class="feature"><small>Trade experiment · 8 products</small><h3>Who depends on a single exporter? ↗</h3></a>
     <a href="/stress/" class="feature"><small>Food & energy · 1 year</small><h3>What if imports fall 30%? ↗</h3></a>
@@ -119,16 +133,25 @@ const samples = featured({ entity: world, limit: 6 })
 
 <style>
 
+:global(body:has(.intro-world)),:global(body:has(.intro-world) .mast){background:#f9f8f3}
+.experiments{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-top:2px solid var(--ink)}
+.experiments a{display:flex;flex-direction:column;padding:17px 18px 10px 0}
+.experiments a+a{border-left:1px solid #d6d8ca;padding-left:18px}
+.experiments small{color:#964427;font-size:13px;font-weight:550}
+.experiments h3{margin:12px 0 18px;font:normal clamp(23px,2.1vw,29px)/1.12 var(--book);letter-spacing:-.025em}
+.experiments span{font-size:14px;color:var(--sea);margin-top:auto}
+@media(max-width:850px){.experiments{grid-template-columns:repeat(2,1fr)}.experiments a:nth-child(3){padding-left:0;border-left:none}.experiments a:nth-child(n+3){border-top:1px solid var(--hair)}}
+@media(max-width:500px){.experiments{display:block}.experiments a+a{border:0;border-top:1px solid var(--hair);padding-left:0}.experiments h3{margin:5px 0 8px}}
 .intro-world{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;margin-top:26px}
 .chapter-rail .overline{justify-content:flex-start;gap:16px;margin:0 0 15px}
-.chapter-rail h1{font-size:clamp(54px,6.6vw,92px);line-height:.98;margin-bottom:32px;letter-spacing:-.06em}
+.chapter-rail h1{font-size:clamp(54px,6vw,84px);line-height:.98;margin-bottom:32px;letter-spacing:-.06em}
 .doorways{max-width:480px}
-.doorways a{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:16px 8px 16px 0;font:clamp(23px,2.1vw,31px)/1.1 var(--book);letter-spacing:-.03em}
+.doorways a{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:13px 8px 13px 0;font:clamp(23px,2.1vw,31px)/1.1 var(--book);letter-spacing:-.03em}
 .doorways i,.doorways small{font:13px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0}
 .doorways i{color:var(--sea);font:13px monospace}
 .doorways b{font:23px system-ui;color:var(--sea)}
 .doorways a:hover{background:#edf5f2;text-decoration:none}
-.doorways a:last-child{background:#10282f;border-radius:8px;color:white;padding:16px 18px 16px 14px}
+.doorways a:last-child{background:#10282f;border-radius:2px;color:white;padding:16px 18px 16px 14px}
 .doorways a:last-child:is(:hover,:focus-visible){background:#18504d}
 .doorways a:last-child :is(small,b,i){color:#9edccd}
 .doorways a:last-child b{font-size:15px}

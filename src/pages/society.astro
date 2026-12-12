@@ -1,0 +1,296 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { places } from '../atlas/data.ts'
+import { first } from '../atlas/conflict.ts'
+import { campaigns, calibration, commits, countryYears, evaluate, interval, license, rules, score, society, type Prediction, type Rule } from '../atlas/society.ts'
+
+const primary = evaluate({ study: 'revised' })
+const archive = evaluate({ study: 'archive' })
+const gap = evaluate({ study: 'gap' })
+const campaign = evaluate({ study: 'campaign' })
+const economy = evaluate({ study: 'economy' })
+const sample = primary.scored
+const count = (n: number) => n.toLocaleString('en-US')
+const percent = (x: number) => (x*100).toFixed(1)+'%'
+const f = (x: number) => x.toFixed(5)
+const value = (x: number | undefined) => x === undefined ? '—' : x.toString()
+const share = (x: number | undefined) => x === undefined ? '—' : percent(x)
+const cases = (rows: Prediction[]) => rows.filter(r=>r.event).length
+const placesIn = (rows: Prediction[]) => new Set(rows.map(r => r.iso)).size
+const labels = {
+  repeat: 'Repeat the last rating',
+  pooled: 'All prior cases',
+  transition: 'Rate by last category',
+  history: 'Recent activity',
+  elite: 'Activity + elites',
+  social: 'Activity + social factors',
+  full: 'Activity + social factors + elites',
+  economic: 'All factors + GDP and prices',
+}
+const tests = [
+  { title: 'Revised data', years: '2006–25', data: primary },
+  { title: 'Archived releases', years: '2022–25', data: archive },
+  { title: 'Three lower ratings', years: '2006–25', data: gap },
+  { title: 'Campaign starts', years: '2006–18', data: campaign },
+  { title: 'Economic subsample', years: '2006–25', data: economy },
+]
+const comparisons: { title: string; rows: Prediction[]; base: Rule; candidate: Rule }[] = [
+  ...tests.slice(0,4).map(t => ({ title: t.title, rows: t.data.scored, base: 'social' as const, candidate: 'full' as const })),
+  { title: 'Add GDP and inflation', rows: economy.scored, base: 'full', candidate: 'economic' },
+]
+const loss = (rows: Prediction[], rule: Rule) => score({rows, rule}).brier
+const checks = comparisons.map(c => ({
+  ...c,
+  country: interval({...c, group:'country'}),
+  period: interval({...c, group:'period'}),
+}))
+const axis = 1.06 * Math.max(...checks.flatMap(c => [Math.abs(c.country.low), Math.abs(c.country.high)]))
+const x = (delta: number) => 120 + 120 * delta / axis
+const main = rules.filter(rule=>rule!=='economic').map(rule=>({ rule, brier: loss(sample,rule) }))
+const largest = Math.max(...main.map(m=>m.brier))
+const bins = calibration({rows:sample, rule:'full'})
+const quiet = gap.scored.filter(r=>r.quietBefore)
+const bands = ['#dbe9e6','#9dcac2','#528c85','#bb632e','#852d19']
+const activityNames = ['Minimal','Low','Modest','High','Very high']
+const strata = activityNames.map((name,i)=>{
+  const subset = sample.filter(r=>r.category===i)
+  const groups = [subset, ...[0,1].flatMap(k=>[subset.filter(r=>r.elite[k]<.5), subset.filter(r=>r.elite[k]>=.5)])]
+  return { name, groups }
+})
+const countries = places.map(place=>{
+  const rows = countryYears({iso:place.iso})
+  const last = rows.at(-1)!
+  const movements = [...(campaigns[place.iso] ?? [])].sort((a,b)=>a[0]-b[0])
+  const timeline = bands.map((color,i)=>({
+    color, d:rows.flatMap((r,j)=>r.activity===i ? ['M'+(j*10+4)+' 1v18'] : []).join(''),
+  }))
+  const annual = rows.slice().reverse().map(r=>[
+    r.year, r.activity === undefined ? '—' : activityNames[r.activity],
+    r.low === undefined ? '—' : r.low+'–'+r.high+' · '+r.n,
+    share(r.party),share(r.business),value(r.opponents),value(r.mobilization),value(r.power),value(r.polarization),
+    r.growth === undefined ? '—' : r.growth.toFixed(2)+'%',
+    r.prices === undefined ? '—' : r.prices.toFixed(2)+'%',
+  ])
+  return { ...place, last, movements, timeline, annual }
+})
+---
+<Atlas title="Elite opposition and mass movements" description="Do experts’ reports of opposition among political and business elites help predict high anti-system activity? Compare past forecasts, campaign starts and national histories.">
+  <div class="overline"><a href="/tests/">Forecast tests</a><span>Political change · 1989–2025</span></div>
+  <h1>Elite opposition and mass movements</h1>
+  <p class="lead">Did opposition among governing-party or business elites help predict high anti-system activity? Adding those measures did not consistently improve the forecasts.</p>
+  <div class="jump"><a href="/mobilization/">2027 forecast ↗</a><a href="/aspirants/">Who runs again? ↗</a><a href="/pressure/">Food supply and mobilization ↗</a><a href="#countries">Country histories ↓</a><a href="#models">All tests</a><a href="#archive">Archived releases</a><a href="#method">Definitions and sources</a><a href="/society.csv" download>Data and predictions ↓</a></div>
+
+  <section class="block">
+    <h2>Which forecasts came closest?</h2>
+    <p class="note">V-Dem’s last rating of anti-system activity was high or very high in {cases(sample)} of {count(sample.length)} test years across {placesIn(sample)} places · 2006–2025 · Revised records</p>
+    <div class="duo">
+      <div>
+        <h3>Forecast error</h3>
+        <p class="note">Brier score · Shorter is better · Inputs stop two years before the target</p>
+        {main.map(({rule,brier})=><a href="#models" class="bar" class:list={{teal:rule==='transition',rust:rule==='full'}}>
+          <span>{labels[rule]}</span><i style={{width:percent(brier/largest)}}></i><b>{f(brier)}</b>
+        </a>)}
+      </div>
+      <div>
+        <h3>Did adding elite opposition help?</h3>
+        <p class="note">Reduction in error after adding both elite groups · Approximate 95% ranges by country</p>
+        <div class="scale-head"><span>Higher error</span><span>0</span><span>Lower error</span></div>
+        {checks.slice(0,4).map(({title,country})=><a class="effect" href="#uncertainty">
+          <span>{title}</span>
+          <svg viewBox="0 0 240 30" aria-label={'Change '+f(country.delta)+' with interval '+f(country.low)+' to '+f(country.high)}>
+            <path d="M120 0V30" stroke="var(--quiet)" stroke-dasharray="3 2" />
+            <line x1={x(country.low)} x2={x(country.high)} y1="15" y2="15" stroke="var(--sea)" stroke-width="2.4" />
+            <circle cx={x(country.delta)} cy="15" r="4" fill="var(--ink)" />
+          </svg>
+          <b>{f(country.delta)}</b>
+        </a>)}
+        <p class="note">Every range crosses zero. The first three tests use V-Dem ratings. The last uses a separate record of campaigns for regime change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How much did the starting point matter?</h2>
+    <p class="note">High or very high two years later · Observed cases in the revised test sample · Grouped by whether half the experts identified regime opponents in each elite group a year before the starting rating</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Starting activity</th><th>All cases</th><th>Party below 50%</th><th>Party 50%+</th><th>Business below 50%</th><th>Business 50%+</th></tr></thead>
+      <tbody>{strata.map(({name,groups})=>{
+        return <tr><td>{name}</td>{groups.map(rows=><td>{rows.length ? <a href="/society.csv" download>{percent(cases(rows)/rows.length)}<small>{cases(rows)} of {count(rows.length)}</small></a> : '—'}</td>)}</tr>
+      })}</tbody>
+    </table></div>
+    <p class="note">These are historical frequencies. Columns for the two groups overlap. A single country can contribute observations in many years.</p>
+  </section>
+
+  <section class="block" id="models">
+    <h2>Five tests on later years</h2>
+    <p class="note">Brier score · Lower is better · Each column compares the same cases · Missing outcomes excluded</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule</th>{tests.map(t=><th>{t.title}<small>{t.years}</small></th>)}</tr></thead>
+        <tbody>
+          {rules.map(rule=><tr><td>{labels[rule]}</td>{tests.map(t=>
+            <td>{rule==='economic'&&t.data!==economy?'—':<a href="/society.csv" download>{f(loss(t.data.scored,rule))}</a>}</td>
+          )}</tr>)}
+          <tr><td>Observed events / cases</td>{tests.map(t=><td>{cases(t.data.scored)} / {count(t.data.scored.length)}</td>)}</tr>
+          <tr><td>Places</td>{tests.map(t=><td>{placesIn(t.data.scored)}</td>)}</tr>
+          <tr><td>Unresolved outcomes</td>{tests.map(t=><td>{t.data.missing.length}</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The transition rule uses the frequency after the latest category. The fitted models use three years of continuous activity estimates, each weighted by the days it covers. Social factors add mobilization, equality of power and polarization. The economic test adds real GDP growth per person and consumer inflation.</p>
+  </section>
+
+  <section class="block" id="archive">
+    <h2>What could have been known at the time?</h2>
+    <p class="note">Each row uses an archived spring release to predict the next calendar year. The first release covering that year supplies the outcome.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Year</th><th>Input → outcome</th><th>High / cases</th><th>Missing</th><th>Last category rate</th><th>Recent activity</th><th>With social factors</th><th>With elites too</th></tr></thead>
+      <tbody>{[2022,2023,2024,2025].map(year=>{
+        const rows=archive.scored.filter(r=>r.target===year)
+        const v=rows[0].version
+        return <tr>
+          <td>{year}</td><td><a href={'https://github.com/vdeminstitute/vdemdata/tree/'+commits[v]}>v{v===11?'11.1':v}</a> → <a href={'https://github.com/vdeminstitute/vdemdata/tree/'+commits[v+2]}>v{v+2}</a></td>
+          <td>{cases(rows)} / {rows.length}</td><td>{archive.missing.filter(r=>r.target===year).length}</td>
+          {(['transition','history','social','full'] as const).map(rule=><td>{f(loss(rows,rule))}</td>)}
+        </tr>
+      })}</tbody>
+    </table></div>
+    <p class="note">These are reconstructions. The four years share countries and can share political episodes. None of the probabilities was issued in advance.</p>
+  </section>
+
+  <section class="block" id="uncertainty">
+    <h2>How uncertain is the improvement?</h2>
+    <p class="note">Brier score before adding predictors minus score afterward · Positive means lower error · Approximate 95% ranges</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Comparison</th><th>Reduction</th><th>By country</th><th>By two-year period</th></tr></thead>
+      <tbody>{checks.map(({title,country,period})=><tr><td>{title}</td><td>{f(country.delta)}</td><td>{f(country.low)} to {f(country.high)}</td><td>{period.n>2 ? f(period.low)+' to '+f(period.high) : 'Only two periods'}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">The first four rows add the two elite measures to the social model. The last adds economic conditions to the full political model. Neither range accounts for shared shocks and repeated places together.</p>
+  </section>
+
+  <section class="block">
+    <h2>How often did high activity follow?</h2>
+    <p class="note">Full political model · Revised data, 2006–2025 · <b>Predicted</b> and <b class="actual">observed</b> frequencies within each band</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Predicted band</th><th>Cases</th><th>High</th><th>Predicted</th><th>Observed</th><th class="plot">0% to 100%</th></tr></thead>
+      <tbody>{bins.map(({min,max,values:v})=>v&&<tr>
+        <td>{Math.round(100*min)}–{Math.round(100*max)}%</td><td>{count(v.n)}</td><td>{v.events}</td><td>{percent(v.expected)}</td><td>{percent(v.observed)}</td>
+        <td><i class="expected" style={{width:percent(v.expected)}}></i><i class="observed" style={{width:percent(v.observed)}}></i></td>
+      </tr>)}</tbody>
+    </table></div>
+    <p class="note">V-Dem’s 70% ordinal interval straddles the high-activity cutoff in {sample.filter(r=>r.uncertain).length} cases. The tests score the published category.</p>
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>What the test can establish</h2>
+    <dl>
+      <dt>Political change</dt><dd>A domestic movement seeks fundamental change outside routine elections. The outcome is a final annual rating of 3 or 4 on V-Dem’s 0–4 anti-system scale (v2csantimv_ord). High activity does not establish a revolt, a change of government or violence.</dd>
+      <dt>Elite opposition</dt><dd>V-Dem experts flag groups with actors they judge willing and capable of replacing the political system under favorable conditions, even when inactive. We use separate response shares for elites of parties controlling the executive and for business elites (v2regoppgroups_2 and _3). Neither counts elite aspirants, available posts or defections.</dd>
+      <dt>Social factors</dt><dd>Higher estimates mean more political mobilization of any kind, including government rallies (v2cagenmob), more equal power across social groups (v2pepwrsoc), or more antagonism between political camps (v2cacamps). Each measure has a separate standardized scale.</dd>
+      <dt>Timing</dt><dd>Predict year Y from three consecutive activity estimates through Y−2, social factors in Y−2 and elite shares in Y−3. The final year in v12 and v15 has no eligible opposition data, so we lag these measures an extra year. Require at least five experts per variable. Earlier years can change as V-Dem updates its models.</dd>
+      <dt>Estimation</dt><dd>Training begins with 1993 outcomes and expands through Y−2. Fit logistic regression with a unit ridge penalty on standardized slopes and a free intercept. Each place-year counts once. The Brier score averages squared differences between probabilities and zero or one outcomes.</dd>
+      <dt>Persistent episodes</dt><dd>The three-lower-ratings test excludes high input years and ends training at Y−5. Requiring a lower intervening year as well leaves {cases(quiet)} high ratings in {count(quiet.length)} cases. That final restriction uses hindsight. An earlier movement may still persist.</dd>
+      <dt id="campaigns">Campaign starts</dt><dd><a href="https://doi.org/10.7910/DVN/JQWQNW">Chenoweth &amp; Kang, Major Episodes of Contention v3</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Count a place-year once if a coordinated campaign seeking regime change began there (category 4, regchange 1). The codebook covers peaceful and violent campaigns with more than 1,000 participants and sustained action over more than a week. It ends in 2018. A blank reporting history cannot rule out protest. Numbers next to campaign names are publisher IDs. Fitted models add the past three start indicators.</dd>
+      <dt>Economic conditions</dt><dd><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG">Real GDP growth per person</a> and <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG">all-items consumer inflation</a> in Y−2. We use the inverse hyperbolic sine of each annual percentage change to limit extreme values. Neither measures any one household’s purchasing power. World Bank WDI and IMF IFS, November 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd>
+      <dt>Scope</dt><dd><a href="https://doi.org/10.1371/journal.pone.0237458">Turchin &amp; Korotayev</a> link long-term political pressure to elite competition, living standards and state finances. <a href="https://doi.org/10.1371/journal.pone.0287912">Georgescu</a> challenges the evidence for the US. This narrower forecast test cannot resolve the broader theory or identify causes. We issue no country probabilities from it.</dd>
+      <dt>Source and reuse</dt><dd>Coppedge et al., <a href="https://www.v-dem.net/data/dataset-archive/">V-Dem Country-Year datasets v11.1–16</a>, <a href="https://www.v-dem.net/documents/70/codebook_v16.pdf">Codebook</a>, Pemstein et al., The V-Dem Measurement Model. Retrieved 12 December 2026. Doom Analysis selected, linked and modeled the data under <a href={license}>CC BY-SA 4.0</a>. <a href="/society.csv" download>Download the annual observations and all test cases</a>.</dd>
+    </dl>
+  </section>
+  <section class="block" id="countries">
+    <div class="between"><h2>How activity changed</h2><input data-filter="society-list" type="search" aria-label="Filter country histories" placeholder="Find a country" /></div>
+    <p class="note">V-Dem counts domestic mass movements seeking fundamental political change, peaceful or armed. A high rating can cover a movement already under way. Each strip runs from 1989 to 2025.</p>
+    <div class="legend">{bands.map((color,i)=><span><i style={{background:color}}></i>{activityNames[i]}</span>)}<span><i></i>Missing</span></div>
+    <p class="note">Elite columns give the annual average share of experts identifying opponents of the political system in each group. They do not measure the share of elites opposed. Open a row for campaign starts and annual inputs.</p>
+    <div class="row heading"><span>Place</span><div class="between"><span>1989</span><span>Activity</span><span>2025</span></div><span>Party · 2025</span><span>Business · 2025</span></div>
+    <div id="society-list">
+      <p data-empty hidden>No matching country</p>
+      {countries.map(({iso,name,url,last,movements,timeline,annual})=>
+        <details id={iso} data-search={name+' '+iso}>
+          <summary class="row"><span>{name}</span>
+            <svg viewBox="0 0 368 20" aria-label={last.activity===undefined?'No 2025 activity estimate':activityNames[last.activity]+' in 2025'}>
+              <path d="M0 10H368" stroke="#c0cac5" stroke-dasharray="8 2" stroke-width="2" />
+              {timeline.map(t=>t.d&&<path d={t.d} stroke={t.color} stroke-width="8"/>)}
+            </svg>
+            <span>{share(last.party)}</span><span>{share(last.business)}</span><span class="plus">+</span>
+          </summary>
+          <div class="detail">
+            <div class="between"><a class="action" href={url}>{name} →</a><a class="link" href={'/mobilization/#'+iso}>2027 activity test</a><a class="link" href={'/conflict/#'+iso}>Political inclusion and violence</a></div>
+            {movements.length>0&&<p><b>Campaign starts</b> · {movements.map(([year,id,title])=><a class="link" href="#campaigns">{year} · {title} ({id}) </a>)}</p>}
+            {movements.length===0&&campaigns[iso]&&<p class="note">No qualifying campaign start listed in the matched years through 2018.</p>}
+            {first[iso]&&<p class="note">Political data begin no earlier than {first[iso]} after a territorial change.</p>}
+            {!society[iso].length&&<p class="note">No comparable V-Dem history meets the coverage rules for this place.</p>}
+            <p class="note">Activity · 70% ordinal interval and expert count · Shares of experts under Party and Business · Three standardized V-Dem estimates · Real GDP per person and consumer prices, annual change</p>
+            <div class="table-wrap ledger" role="region" tabindex="0" aria-label={'Annual history for '+name}>
+              <table>
+                <thead><tr>{['Year','Activity','Range · n','Party','Business','Experts','Mobilization','Power equality','Polarization','GDP / person','Prices'].map(s=><th>{s}</th>)}</tr></thead>
+                <tbody data-history={JSON.stringify(annual)}></tbody>
+              </table>
+              <noscript><a class="link" href="/society.csv">Download annual data</a></noscript>
+            </div>
+          </div>
+        </details>)}
+    </div>
+  </section>
+
+</Atlas>
+
+<script>
+  for (const entry of document.querySelectorAll<HTMLDetailsElement>('#society-list details')) {
+    function populate() {
+      if (!entry.open) return
+      const body = entry.querySelector<HTMLTableSectionElement>('tbody[data-history]')
+      if (!body?.dataset.history) return
+      const years: (string | number)[][] = JSON.parse(body.dataset.history)
+      for (const year of years) {
+        const row = body.insertRow()
+        for (const value of year) row.insertCell().textContent = String(value)
+      }
+      delete body.dataset.history
+    }
+    entry.addEventListener('toggle', populate)
+    populate()
+  }
+</script>
+
+<style>
+  .lead { font-size:17px }
+  .note {max-width:none}
+  .duo {margin-top:24px;gap:6%}
+  .bar,.effect,.scale-head,.row {display:grid;align-items:center;gap:10px}
+  .bar {grid-template-columns: minmax(100px,1.3fr) 1fr 66px; padding:7px 0; border-top:1px solid var(--hair); font-size:14px}
+  .bar i,.expected,.observed {height:8px;display:block;background:#94a9a4}
+  .bar.teal i,.observed {background:var(--sea)}
+  .bar.rust i {background:#a54c22}
+  .bar b,.effect b {font-weight:550;text-align:right}
+  .effect,.scale-head {grid-template-columns:1fr 1.8fr 76px; font-size:14px;min-height:44px}
+  .effect svg,.row svg {display:block;width:100%}
+  .scale-head {grid-template-columns:1fr .9fr .9fr 76px;font-size:12px;color:var(--quiet);min-height:32px}
+  .scale-head span:first-child {grid-column:2;grid-row:1;text-align:left}
+  .scale-head span:nth-child(2) {grid-column:2/4;text-align:center;grid-row:1}
+  .scale-head span:last-child {grid-column:3;text-align:right;grid-row:1}
+  .actual {color:var(--sea)}
+  .expected {margin-bottom:2px;background:var(--ink)}
+  .plot {width:32%;min-width:140px}
+  .row {grid-template-columns:1.55fr 3fr 1fr 1fr 20px;list-style:none;padding:9px 5px;border-top:1px solid var(--hair);font-size:14px}
+  .row span:nth-child(3),.row span:nth-child(4){text-align:right}
+  .row:hover,.heading {background:var(--mist)}
+  .heading {font-weight:600;font-size:12px}
+  .legend {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:18px 0}
+  .legend i {display:inline-block;height:12px;width:10px;margin-right:6px;vertical-align:-1px;border-bottom:1px solid #9db0aa}
+  .detail {padding:16px 0}
+  .ledger {max-height:335px}
+  .ledger th {position:sticky;top:0;background:var(--mist);z-index:1}
+  .ledger :global(td:first-child),.ledger th:first-child {position:sticky;left:0;background:var(--mist)}
+  .ledger th:first-child {z-index:2}
+  @media(max-width:900px) {
+    .duo {grid-template-columns:1fr;gap:32px}
+    .row {font-size:12px;gap:7px}
+  }
+  @media(max-width:650px) {
+    .row {grid-template-columns:1.15fr 1.6fr 16px}
+    .row span:nth-child(3),.row span:nth-child(4) {display:none}
+    .bar,.effect {font-size:12px;gap:5px}
+    .effect {grid-template-columns:1fr 1.8fr 64px}
+    .scale-head {font-size:10px;grid-template-columns:1fr .9fr .9fr 64px;gap:5px}
+  }
+</style>

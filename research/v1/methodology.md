@@ -18,6 +18,12 @@ Our unit of work is a question about a place or a system. Identify what can be m
 
 [One-year frequencies](frequencies.md) and [export comparisons](analogues.md) publish historical denominators. [Futures](futures.md) is a separate use of these records. Fiction supplies a stress assumption. The replay shows its arithmetic alongside a path using the same observations alone. The odds of drawing a particular historical sequence give no estimate of the odds of a fictional event.
 
+## Decisions and alternate paths
+
+[Build a future](simulation.md) uses parallel harvest histories across reporting areas and independent trade restrictions. A domestic stock carries into the next year. Shared historical years preserve simultaneous departures, including good harvests and bad. A policy comparison changes one rule for all places. The full calendar test repeats the same decision across the 100 specified paths. Count a reversal only if total unmet use both increases and decreases across different paths. Document conditional exposure separately from forecast performance. [Grain reserves](reserves.md), [replacement orders](replacement.md) and [power construction](power.md) each include temporal tests. The [global stress grid](doom.md) measures a specific joint material condition.
+
+[Political opposition](society.md), [candidate competition](aspirants.md) and [dietary supply changes](pressure.md) test separate questions. Identify an outcome before selecting a proxy. The [2027 political benchmark](mobilization.md) predicts an expert-coded activity rating. Keep its original forecast file, missing outcomes and competing rules even if a different method later performs better.
+
 ## Forecasts
 
 Start with clearly resolvable questions. Specify the population, outcome, deadline, data release, handling of revisions, evaluation sample and minimum history before comparing methods. Keep accounting constraints, estimated parameters and assumptions separate. Compare against persistence and a simple trend or historical frequency. At each historical origin, use only observations up to that origin. Label revised-data evaluations as retrospective. Compare on identical cases, publish errors and coverage by horizon and disclose common shocks or overlapping windows. A Brier score measures average squared probability error. Use observed event rates by probability band to assess calibration separately. Record future predictions before resolution and preserve failed models. Do not extrapolate performance to different questions or horizons.

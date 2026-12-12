@@ -1,0 +1,247 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { trade, tradeName } from '../atlas/data.ts'
+import { goods } from '../atlas/scenarios.ts'
+import { replay, revisionCheck, source } from '../atlas/replacement-data.ts'
+import { errors, horizons, split, type Method, type ReplacementRow } from '../atlas/replacement.ts'
+
+const methods = [
+  ['zero', 'No offset'], ['constant', 'Historical fraction'], ['scenario', 'Gradual 10% / 50%'],
+  ['immediate', 'Immediate 10% / 50%'], ['fitted', 'Fitted limits'],
+] as const
+const pct = (n: number) => +(100*n).toFixed(2) + '%'
+const pp = (v?: number) => v === undefined ? '—' : (100*v).toFixed(3)
+const key = (r: ReplacementRow) => r.year + '/' + r.code
+const trials = replay.rows.filter(r => r.group === 'test')
+const drops = replay.screenRows.filter(s => s.decline)
+const suppliers = drops.filter(s => s.covered)
+const repeated = (r: ReplacementRow) => suppliers.some(s =>
+  s.year === r.year - 1 && s.code === r.code && r.suppliers.includes(s.origin))
+const overview = (rows: ReplacementRow[]) => {
+  const resolved = rows.filter(r => r.offset !== undefined)
+  const episodes = Array.from(new Set(resolved.map(key)))
+  const n = resolved.length
+  const recovery = resolved.filter(r => r.recovered !== undefined)
+  return {
+    n, episodes: episodes.length, eligible: rows.length, recovery: recovery.length,
+    direct: recovery.filter(r => r.left! <= 0).length,
+    combined: recovery.filter(r => r.recovered).length,
+    values: methods.map(([method]) => errors({ rows, method })),
+  }
+}
+function sensitivities({ rows }: { rows: ReplacementRow[] }) {
+  const cases = rows.filter(r => r.offset !== undefined)
+  const years = [...new Set(cases.map(r => r.year))].sort()
+  const episodes = [...new Set(cases.map(key))]
+  const equal = (method: Method) => episodes.reduce((s,id) =>
+    s + errors({rows:cases.filter(r => key(r) === id), method})!, 0) / episodes.length
+  return [
+    { name: 'All scored cases', ...overview(rows) },
+    { name: 'Multiple declining exporters', ...overview(cases.filter(r => r.suppliers.length > 1)) },
+    { name: 'No exporter repeated from prior year', ...overview(cases.filter(r => !repeated(r))) },
+    { name: 'All three years observed', ...overview(cases.filter(r => r.complete)) },
+    { name: 'Without unusual unit values', ...overview(cases.filter(r => !r.unusual)) },
+    ...years.map(y => ({ name:'Omit starts in ' + y, ...overview(cases.filter(r => r.year !== y)) })),
+    { name: 'Equal weight per product and start year', n: cases.length, episodes: episodes.length,
+      values: methods.map(([method]) => equal(method)) },
+  ]
+}
+const charts = horizons.map(h => {
+  const rows = trials.filter(r => r.horizon === h)
+  const comparable = rows.filter(r => r.estimates.repeat !== undefined && r.offset !== undefined)
+  return {
+    h, ...overview(rows), fit: replay.fits[h-1], checks: sensitivities({ rows }),
+    repeat: { ...overview(comparable), previous: errors({ rows: comparable, method: 'repeat' }) },
+    held: errors({ rows, method:'held' }),
+  }
+})
+const range = Math.ceil(100*Math.max(...charts.flatMap(c => c.values.map(v => v ?? 0))))
+const first = trials.filter(r => r.horizon === 1)
+const paths = first.filter(r => r.complete).map(r => trials.filter(t => t.buyer === r.buyer && key(t) === key(r))
+  .map(t => Number(t.recovered)).join(''))
+const pathsByType = ['111','110','101','100','011','010','001','000'].map(id => ({
+  id, n: paths.filter(path => path === id).length,
+}))
+const revisions = [replay, revisionCheck()].map(run => overview(run.rows.filter(r => r.horizon === 1 && r.year >= 2023)))
+const screen = ['hs6,year,exporter,baseline_kg,matched_baseline_kg,matched_end_kg,drop_25,coverage_90',
+  ...replay.screenRows.map(r => [r.code,r.year,r.origin,r.baseline,r.prior || '',r.current || '',Number(r.decline),Number(r.covered)].join(','))].join('\n')
+const products = goods.map(([code, name]) => {
+  const events = [...new Set(suppliers.filter(s => s.code === code && s.year >= split).map(s => s.year))]
+  return { code, name, ...overview(first.filter(r => r.code === code)), entries:events.map(year => {
+    const origins = suppliers.filter(s => s.code === code && s.year === year).map(s => tradeName(s.origin))
+    const rows = first.filter(r => r.year === year && r.code === code)
+    return { year, origins, ...overview(rows) }
+  }) }
+})
+---
+<Atlas title="Import losses and recovery" description="A three-year test of how much other suppliers shipped after major exporters cut back. Eight physical goods, measured in tonnes from 2012 to 2024.">
+  <div class="overline"><a href="/tests/">Evidence / Trade</a><a href="#method">CEPII BACI · 2012–2024 ↓</a></div>
+  <h1>Did other suppliers fill the gap?</h1>
+  <p>After major exporters shipped less, other regular suppliers covered the full loss in <a class="link" href="#episodes">{charts[0].combined} of {charts[0].n}</a> measured buyer cases that year. Demand can change at the same time.</p>
+
+  <div class="strip">
+    <span>Eight goods</span><a href="#recovery">Recovery paths ↓</a><a href="#sensitivity">Sensitivity ↓</a>
+    <a href="/replacement.csv" download>Buyer cases · CSV ↓</a>
+  </div>
+
+  <section class="comparison">
+    <h2>Which rule came closest?</h2>
+    <p class="note">Held-out declines starting in {split}–2024 · Mean absolute error in percentage points of pre-decline imports · Lower is better</p>
+    <div class="charts">
+      {charts.map(c => <div>
+        <div class="between"><strong>{c.h === 1 ? 'Year of decline' : c.h === 2 ? 'One year later' : 'Two years later'}</strong>
+          <a class="action" href={'#check-' + c.h}>{c.n} cases ↓</a>
+        </div>
+        {methods.map(([id, name],i) => <a class:list={['bar',id]} href="#rules">
+          <span>{name}</span><b>{pp(c.values[i])}</b>
+          <span class="track"><i style={{width:10000*(c.values[i] ?? 0)/range+'%'}}></i></span>
+        </a>)}
+      </div>)}
+    </div>
+    <p class="note">All bars run from zero to {range} points. The two limits are extra shipments per supplier and per existing route. The <a class="link" href="/scenarios/">gradual rule</a> starts at zero and takes two years to reach both limits.</p>
+    <p>Immediate expansion had less error than no response in the year of decline. That advantage disappeared in later years. Only {charts[2].episodes} product and start-year combinations remained for the longest test.</p>
+  </section>
+
+  <section class="block" id="recovery">
+    <h2>Did the recovery last?</h2>
+    <p class="note">Same {paths.length} buyer cases throughout · Total weight on matched routes compared with the year before the decline</p>
+    <div class="duo">
+      {[pathsByType.slice(0,4),pathsByType.slice(4)].map(series => <div>
+        <div class="path note"><span>First year</span><span>Second</span><span>Third</span><span>Cases</span></div>
+        {series.map(item => <div class="path">
+          {item.id.split('').map(x => <span class:list={{back:x === '1'}}>{x === '1' ? 'At or above' : 'Below'}</span>)}
+          <b>{item.n}</b>
+        </div>)}
+      </div>)}
+    </div>
+    <p>Among {paths.filter(p => p[0] === '1').length} cases back at the earlier volume in the first year, {pathsByType[0].n} stayed there or higher at both later readings. Some original suppliers also recovered.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Through</th><th>Initial losses</th><th>Offset measured</th><th>Both sides measured</th><th>Original suppliers back</th><th>Combined volume back</th></tr></thead>
+        <tbody>{charts.map(c => <tr>
+          <td>Year {c.h}</td><td>{c.eligible}</td><td>{c.n}</td><td>{c.recovery}</td><td>{c.direct} / {c.recovery}</td><td>{c.combined} / {c.recovery}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">This table uses every available endpoint. Later years lose recent starts and cases with missing routes. The paths above require observations at all three endpoints.</p>
+  </section>
+
+  <section class="block" id="episodes">
+    <h2>Which declines are in the test?</h2>
+    <p class="note">Year of decline · Select a product for its exporters · A buyer counts once per product and start year, even when several exporters cut back.</p>
+    <div class="line note"><span>Product</span><span>Starts</span><span>Scored / losses</span><span>Full offsets</span></div>
+    {products.map(p => <details id={'hs-' + p.code}>
+      <summary class="line"><span>{p.name}</span><span>{p.entries.length}</span><span>{p.n} / {p.eligible}</span><span>{p.combined} / {p.n}</span><span class="plus">+</span></summary>
+      <p class="note">HS {p.code} · {source.labels[p.code]}</p>
+      {p.entries.map(e => <div class="line entry">
+        <span>{e.origins.join(', ')}</span><span>{e.year}</span><span>{e.n} / {e.eligible}</span><span>{e.combined} / {e.n}</span>
+      </div>)}
+    </details>)}
+    <p class="note">Sparse cases limit inference. Coal contributes one scored buyer in the first year. Several oil quantities imply unusually low dollar values per tonne. See <a class="link" href="#sources">data checks</a>.</p>
+  </section>
+
+  <section class="block" id="rules">
+    <h2>What could earlier data tell us?</h2>
+    <p class="note">Training through 2020 · Measured first-year loss held fixed · The test starts in 2021</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Target</th><th>Training cases</th><th>Constant fraction of loss</th><th>Fitted supplier limit</th><th>Fitted route limit</th></tr></thead>
+        <tbody>{charts.map(({h,fit}) => <tr>
+          <td>Year {h}</td><td>{fit.n}</td><td>{pct(fit.fraction)}</td><td>{pct(fit.caps.supplier)}</td><td>{pct(fit.caps.route)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>The fitted limits vary by horizon. They describe a combination that reduced earlier error. They cannot establish how many extra tonnes a producer could supply.</p>
+    <h3>Once the first year is known</h3>
+    <p class="note">Repeat the first measured offset · Same cases for every rule in each row · Mean absolute error in percentage points</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Target</th><th>Cases</th><th>Repeat</th>{methods.map(([,name]) => <th>{name}</th>)}</tr></thead>
+        <tbody>{charts.slice(1).map(({h,repeat}) => <tr>
+          <td>Year {h}</td><td>{repeat.n}</td><td>{pp(repeat.previous)}</td>{repeat.values.map(v => <td>{pp(v)}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">Repeat uses an extra observation the other methods lack. It cannot be used at the start of a hypothetical disruption.</p>
+  </section>
+
+  <section class="block" id="sensitivity">
+    <h2>How much does the sample matter?</h2>
+    <p class="note">Mean absolute error in percentage points · Lower is better · The fitted parameters stay fixed throughout</p>
+    {charts.map(c => <details id={'check-' + c.h}>
+      <summary class="between"><span>Year {c.h} · {c.episodes} product and start-year combinations</span><span class="plus">+</span></summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sample</th><th>Cases</th><th>Groups</th>{methods.map(([,name]) => <th>{name}</th>)}</tr></thead>
+          <tbody>{c.checks.map(s => <tr>
+            <td>{s.name}</td><td>{s.n}</td><td>{s.episodes}</td>{s.values.map(v => <td>{pp(v)}</td>)}
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">Keeping the fitted first-year limits for this horizon gives {pp(c.held)} points of error. This comparison, the repeat-exporter exclusion and the equal-weight check followed the initial test.</p>
+    </details>)}
+    <p>Maize accounts for {products.find(p => p.code === '100590')!.n} of {charts[0].n} first-year cases. Giving every product and start year equal weight changes which rule has the lowest error in year three.</p>
+    <h3>Two classifications, same product descriptions</h3>
+    <p class="note">Additional check · 2023 and 2024 starts only · First-year errors in percentage points · Each revision selects its own cases</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Classification</th><th>Cases</th>{methods.map(([,name]) => <th>{name}</th>)}</tr></thead>
+        <tbody>{revisions.map((s,i) => <tr><td>{i ? 'HS 2022' : 'HS 2012'}</td><td>{s.n}</td>{s.values.map(v => <td>{pp(v)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block prose" id="method">
+    <h2>How to reproduce the comparison</h2>
+    <dl>
+      <dt>Exporter decline</dt><dd>Take the eight largest exporters of each good in the previous year by known weight. Compare positive routes present in both years. Of {replay.screenRows.length} exporter comparisons, {drops.length} fell at least 25%. In {suppliers.length} of these the matched routes also covered at least 90% of initial shipments.</dd>
+      <dt>Loss and offset</dt><dd>For each buyer combine the qualifying exporters and keep net losses on matched routes. Compare the buyer’s other suppliers with the pre-decline year on the same routes. Require a positive baseline and at least 90% of their earlier weight matched. Count net gains from zero up to the initial loss.</dd>
+      <dt>Recovery</dt><dd>At each endpoint also require every affected route used for the initial loss to have a positive weight. Check the original suppliers against their baseline. For combined recovery add the signed change on other matched routes. New and missing routes stay outside the comparison. The set of other routes can vary by endpoint.</dd>
+      <dt>Allocation</dt><dd>Split each buyer’s loss across existing alternative suppliers in proportion to earlier shipments. Cap each extra request at a fraction of its earlier route. If total requests exceed the supplier limit times earlier exports, reduce every order by the same proportion. Include all affected buyers in the allocation before checking outcomes.</dd>
+      <dt>Benchmarks</dt><dd>No offset predicts zero. The historical fraction multiplies the initial loss by the weighted median of earlier offset fractions, weighted by loss over baseline imports. Gradual uses the <a href="/scenarios/">scenario limits</a> at zero, half and full strength. Immediate applies both limits in full each year.</dd>
+      <dt>Fitting</dt><dd>For each horizon test zero and every pairing of 5%, 10%, 20%, 40% for suppliers and 25%, 50%, 100%, 200% for routes. Divide each absolute error by that buyer’s pre-decline imports, then minimise the average. Use outcomes through 2020. Keep all buyers of each later decline together in the test.</dd>
+      <dt>Interpretation</dt><dd>The initial loss is given to all methods. First-year changes are simultaneous. Conditions can affect several products and years. Overlapping cases and missing trade limit generalisation. The test identifies neither the cause of the loss nor the effect of a specific policy.</dd>
+    </dl>
+  </section>
+
+  <section class="block prose" id="sources">
+    <h2>Data checks</h2>
+    <p><a href={trade.url}>CEPII BACI HS12 v{source.release}</a> · Gaulier and Zignago (2010) · Reconciled trade estimates · Retrieved 12 December 2026 · <a href={trade.licenseUrl}>Etalab Open Licence 2.0</a></p>
+    <p>Use metric tonnes converted to integer kilograms. Quantities can include re-exports. The latest year is provisional. The separate <a href="/trade-history/">HS22 history</a> reports different weights for some routes, even where the product descriptions match.</p>
+    <p>Saudi crude shipped to the Philippines implies about $26 per tonne in 2023 and $562 in 2024. The sensitivity check omits buyer cases with a matched route below one fifth or above five times the product-year median value per tonne. This flags unusual values without correcting the source.</p>
+    <div class="strip">
+      <a href="/replacement.csv" download>All buyer cases ↓</a>
+      <a href={'data:text/csv;charset=utf-8,'+encodeURIComponent(screen)} download="replacement-screen.csv">Exporter comparisons ↓</a>
+      <a href={source.url}>HS12 source ZIP ↗</a>
+    </div>
+  </section>
+</Atlas>
+<style>
+  .comparison {margin:34px 0}
+  .charts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:24px}
+  .bar {display:grid;grid-template-columns:1fr auto;gap:4px;padding-top:12px;font-size:13px}
+  .track {grid-column:1/-1;height:9px;background:var(--mist)}
+  .track i {display:block;height:100%;background:#688081}
+  .scenario i {background:#bb7148}
+  .immediate i {background:var(--sea)}
+  .fitted i {background:#486c98}
+  .path {display:grid;grid-template-columns:repeat(3,1fr) 42px;gap:5px;text-align:right;font-size:13px;margin:6px 0}
+  .path span {text-align:center;padding:5px}
+  .path:not(.note) span {background:#f8eadd;color:#893916}
+  .path:not(.note) .back {background:#d7eee6;color:#10584a}
+  .path b {align-self:center}
+  details {border-top:1px solid var(--hair);padding:10px 0}
+  summary {list-style:none}
+  .line {display:grid;grid-template-columns:minmax(0,1fr) 60px 110px 110px 26px;gap:10px;align-items:center;text-align:right}
+  .line span:first-child {text-align:left}
+  .line.note {padding-bottom:8px}
+  .entry {background:var(--mist);padding:8px 0;font-size:14px}
+  .table-wrap {margin:14px 0}
+  @media(max-width:820px) {
+    .charts {grid-template-columns:1fr;gap:26px}
+    .bar {grid-template-columns:minmax(0,1fr) 40% 42px;align-items:center;gap:8px}
+    .bar b {text-align:right}
+    .track {grid-column:2;grid-row:1}
+    .line {grid-template-columns:minmax(0,1fr) 42px 69px 58px 15px;gap:5px;font-size:12px}
+  }
+</style>

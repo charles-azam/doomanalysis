@@ -1,13 +1,14 @@
 ---
 import '../styles/atlas.css'
 type Props = { title: string; description?: string }
-const { title, description = 'Explore the world through its supply chains, countries and documented conflicts, then experience one of a hundred fictional futures.' } =
+const { title, description = 'Explore the world through its supply chains, countries and documented conflicts, then test competing responses to shocks through 2050.' } =
   Astro.props
 const nav = [
   ['/', 'World'],
   ['/chains/', 'Supply chains'],
   ['/struggles/', 'Struggles'],
-  ['/outlooks/', 'Futures'],
+  ['/simulate/', 'Futures'],
+  ['/doom/', 'P(doom)'],
   ['/world/', 'Countries'],
   ['/tests/', 'Evidence'],
   ['/method/', 'Method'],
@@ -63,6 +64,11 @@ const nav = [
       </div>
     </footer>
     <script>
+      const menu = document.querySelector<HTMLElement>('.navigation nav')
+      const current = menu?.querySelector<HTMLElement>('[aria-current]')
+      if (menu && current && menu.scrollWidth > menu.clientWidth) {
+        menu.scrollLeft = current.offsetLeft - menu.offsetLeft - (menu.clientWidth - current.offsetWidth) / 2
+      }
       function openFragment() {
         const node = document.getElementById(location.hash.slice(1))
         if (node instanceof HTMLDetailsElement) {

@@ -1,0 +1,223 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import { calibration, comparisons, contests, defeated, replay, rules, score, summarize, timeline, uncertainty } from '../atlas/aspirants.ts'
+
+const history=timeline({races:contests})
+const eligible=defeated({races:contests})
+const main=replay({rows:eligible})
+const tests=[main,replay({rows:eligible,relaxed:true}),replay({rows:eligible,omitSeam:true})]
+const groups=comparisons({rows:eligible})
+const stats=summarize({races:contests})
+const totals=score({rows:main,rule:'both'})
+const pct=(v:number)=> (100*v).toFixed(1)+'%'
+const fmt=(n:number)=>n.toLocaleString('en-US')
+const average=(v?:number)=>v===undefined?'—':v.toFixed(2)
+const labels={absent:'Always absent',pooled:'Prior return rate',field:'By field size',support:'By prior vote share',both:'By both'}
+const denom=[
+  {name:'Losing entries',note:'Share of losing names that appear again',key:'entrants',hit:'returned',color:'var(--sea)'},
+  {name:'Nominations',note:'Share of primaries with any losing name back',key:'races',hit:'any',color:'#9d4c2b'},
+] as const
+const roleNames={open:'Open seat',defended:'Incumbent runs',opposition:'Opposing party',other:'Other / unclear'}
+const roles=(['open','defended','opposition','other'] as const).map(role=>({
+  role,...summarize({races:contests.filter(r=>r.role===role)}),
+}))
+const series=[
+  {key:'average', color:'var(--sea)',title:'All recorded nominations'},
+  {key:'fixed',color:'#9d4c2b',title:history[0].fixedN+' states, equal weight'},
+] as const
+const x=(year:number)=>40+(year-1956)*7.5
+const y=(n:number)=>200-90*(n-1)
+const ranges=(['state','target'] as const).map(cluster=>({cluster,...uncertainty({rows:main,cluster})}))
+const sizeName=(size:number)=>size===4?'4 or more':String(size)
+const sorted=contests.filter(r=>r.votes).sort((a,b)=>b.size-a.size||b.year-a.year).slice(0,8)
+const statusNames:Record<string,string>={
+  unopposed:'One entry',end:'End of series',runoff:'First round led to runoff',unknown:'Unknown runoff status',
+  votes:'Vote totals missing or inconsistent',winner:'Unclear winner',missing:'Next record absent',boundary:'District redrawn',
+  names:'Incomplete name keys',paired:'Matched primary',
+}
+const omitted=Object.entries(statusNames).map(([key,title])=>({title, n:contests.filter(r=>r.status===key).length}))
+---
+<Atlas title="Who runs again?" description="How many candidates sought each US House party nomination, and how often did losing names return in the next primary? A historical test from 1956 to 2018.">
+  <div class="overline"><a href="/society/">Elite opposition and mass movements</a><span>United States · House primaries · 1956–2018</span></div>
+  <h1>Who runs again?</h1>
+  <p class="lead">After a crowded primary, a smaller share of losing names appeared again. Yet more of those contests saw at least one name return. A larger field gives more people a chance to try again.</p>
+  <div class="jump"><a href="#history">Competition over time</a><a href="#test">Prediction test</a><a href="#sources">Sources and limits</a><a href="/aspirants.csv" download>Entries and calculations ↓</a></div>
+
+  <section class="block">
+    <h2>One outcome, two ways to count it</h2>
+    <p class="note">Exact name in the next US House primary · Same party and district two years later · First primary had a single round · No reported redraw</p>
+    <div class="duo">
+      {denom.map(d=><div>
+        <h3>{d.name}</h3>
+        <p class="note">{d.note} · Candidates in the first primary</p>
+        {groups.map(g=><a href="#returns" class="bars">
+          <span>{sizeName(g.size)}</span><i style={{width:pct(g[d.hit]/g[d.key]/.30),background:d.color}}></i>
+          <strong>{pct(g[d.hit]/g[d.key])}</strong>
+        </a>)}
+      </div>)}
+    </div>
+    <div class="table-wrap" id="returns">
+      <table>
+        <thead><tr><th>Starting field</th><th>Losing entries</th><th>Names back</th><th>Primaries</th><th>Any name back</th></tr></thead>
+        <tbody>{groups.map(g=><tr>
+          <td>{sizeName(g.size)} candidates</td><td>{fmt(g.entrants)}</td><td><a href="/aspirants.csv" download>{fmt(g.returned)}</a></td><td>{fmt(g.races)}</td><td>{fmt(g.any)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">A name can change or belong to someone else. The comparison misses bids in other districts, parties or offices, and returns after a longer break.</p>
+  </section>
+
+  <section id="history" class="block">
+    <h2>How crowded were the primaries?</h2>
+    <p class="note">{fmt(stats.entries)} entries for {fmt(stats.count)} party nominations · Democratic and Republican primaries with one or more candidates · 32 election cycles</p>
+    <div class="duo">
+      <div>
+        <h3>Entries per nomination</h3>
+        <div class="key">{series.map(s=><span><i style={{background:s.color}}></i>{s.title}</span>)}</div>
+        <svg viewBox="0 0 532 230" role="img" aria-label="Average candidates for one nomination over time, including unopposed nominations">
+          {[1,1.5,2,2.5,3].map(n=><g>
+            <path d={'M40,'+y(n)+'H506'} stroke="var(--hair)" />
+            <text text-anchor="end" x="30" y={y(n)+4}>{n}</text>
+          </g>)}
+          {[1956,1970,1986,2002,2018].map(t=><text x={x(t)} y="222" text-anchor="middle">{t}</text>)}
+          {series.map((s,i)=><g>
+            <polyline stroke={s.color} stroke-width={i?2:3} stroke-dasharray={i?'5 4':'none'} fill="none" points={history.map(r=>x(r.year)+','+y(r[s.key]!)).join(' ')} />
+            {history.map(r=><a href={'#y'+r.year}><circle cx={x(r.year)} cy={y(r[s.key]!)} r={i?2.5:3.5} fill={s.color}>
+              <title>{r.year} · {s.title} · {average(r[s.key])}</title>
+            </circle></a>)}
+          </g>)}
+        </svg>
+        <p class="note">One seat may have two party nominations. The comparison line gives equal weight to states with records in every cycle. District coverage within them varies.</p>
+      </div>
+      <div>
+        <h3>Who had to compete?</h3>
+        <p class="note">Mean field size by seat status · All recorded cycles combined</p>
+        {roles.map(r=><a class="role" href="#sources">
+          <span>{roleNames[r.role]}<small>{fmt(r.entries)} entries · {fmt(r.count)} primaries</small></span><b>{average(r.average)}</b>
+        </a>)}
+        <p class="note">An open seat has no sitting member in the race. A sitting member usually seeks one party’s nomination, leaving the other party to choose a challenger.</p>
+      </div>
+    </div>
+    <details id="years">
+      <summary>Election totals and denominators ↓</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>States</th><th>Primaries</th><th>Entries</th><th>Contested</th><th>Mean</th><th>Fixed states</th><th>Open seats</th><th>Incumbent runs</th></tr></thead>
+          <tbody>{history.map(r=><tr id={'y'+r.year}>
+            <td><a href="/aspirants.csv" download>{r.year}</a></td><td>{r.states}</td><td>{r.count}</td><td>{fmt(r.entries)}</td><td>{r.challenged}</td>
+            <td>{average(r.average)}</td><td>{average(r.fixed)}</td><td>{average(r.open.average)}</td><td>{average(r.defended.average)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Largest fields with reconciled vote totals ↓</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State and district</th><th>Year</th><th>Party</th><th>Entries</th><th>Top share</th><th>Total votes</th><th>Source race ID</th></tr></thead>
+          <tbody>{sorted.map(r=>{
+            const total=r.votes!.reduce((s,n)=>s+n,0)
+            return <tr>
+              <td>{r.state} · {r.district}</td><td>{r.year}</td><td>{r.party}</td><td>{r.size}</td>
+              <td>{pct(Math.max(...r.votes!)/total)}</td><td>{fmt(total)}</td><td><a href="/aspirants.csv" download>{r.id}</a></td>
+            </tr>
+          })}</tbody>
+        </table>
+      </div>
+      <p class="note">Top share refers to the first round, including primaries that required a runoff. Check <a class="link" href="https://www.fec.gov/resources/cms-content/documents/federalelections96.pdf#page=115">Maryland’s 7th district in 1996</a> and <a class="link" href="https://www.fec.gov/resources/cms-content/documents/federalelections2018.pdf#page=137">Texas’s 21st district in 2018</a> in the Federal Election Commission returns.</p>
+    </details>
+  </section>
+
+  <section class="block" id="test">
+    <h2>Can field size predict who returns?</h2>
+    <p class="note">{fmt(totals.events)} matches among {fmt(totals.n)} losing entries in the test · Target elections 1990–2018 · Brier score, lower is better</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule</th><th>Exact name</th><th>Short name</th><th>Omit 2010–12 pairs</th></tr></thead>
+        <tbody>{rules.map(rule=><tr>
+          <td>{labels[rule]}</td>{tests.map(rows=><td><a href="/aspirants.csv" download>{score({rows,rule}).loss.toFixed(6)}</a></td>)}
+        </tr>)}
+        <tr><td>Matches / cases</td>{tests.map(rows=><td>{rows.filter(r=>r.event).length} / {fmt(rows.length)}</td>)}</tr>
+      </table>
+    </div>
+    <p>Adding field size to vote share reduced error by {ranges[0].delta.toFixed(6)}. Both uncertainty ranges include zero. The test gives little evidence of a reliable improvement.</p>
+    <div class="duo">
+      <div>
+        <h3>How often did names return?</h3>
+        <p class="note">Exact match · Rates by both predictors · Test years only</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Forecast band</th><th>Matches / cases</th><th>Predicted</th><th>Observed</th></tr></thead>
+            <tbody>{calibration({rows:main}).map(({min,max,stats:s})=>s&&<tr>
+              <td>{Math.round(min*100)}–{Math.round(max*100)}%</td><td>{s.events} / {fmt(s.n)}</td><td>{pct(s.expected)}</td><td>{pct(s.observed)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Change in forecast error</h3>
+        <p class="note">Prior support alone minus support and field size · Approximate 95% ranges</p>
+        {ranges.map(r=><div class="role">
+          <span>By {r.cluster==='state'?'state':'election'}<small>{r.groups} groups</small></span>
+          <strong>{r.low.toFixed(6)} to {r.high.toFixed(6)}</strong>
+        </div>)}
+        <p class="note">One range allows repeated observations in a state. The other allows shared changes within an election. Neither covers both together.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Which primaries entered the comparison? ↓</summary>
+      <p class="note">First applicable reason only · Primary counts before matching individual entries</p>
+      {omitted.map(r=><div class="simple"><span>{r.title}</span><b>{fmt(r.n)}</b></div>)}
+    </details>
+  </section>
+
+  <section class="block prose" id="sources">
+    <h2>What this measures</h2>
+    <dl>
+      <dt>Political ambition</dt><dd>These records count actual bids for one type of position. They miss people who wanted to run but never entered. They cannot establish a surplus of elites across society or show what any losing candidate wanted next.</dd>
+      <dt>Coverage</dt><dd>Both parties can hold a primary for the same seat. Include unopposed nominations. Omit conventions, empty nominations and inconsistent records. Count a first round once even if there is a runoff. California, Washington and Louisiana are omitted throughout because of differing rules and coverage.</dd>
+      <dt>Name matching</dt><dd>Require a clear single-round result, votes that sum to the published total, one winner and separate name keys. Look for each losing name in the next recorded primary two years later, with the same party, state and district, and no reported redraw. The shorter match uses surname and first name. The last check removes pairs across the two data releases.</dd>
+      <dt>Historical test</dt><dd>For each target election, train on all earlier resolved pairs from 1958. Group the previous field into two, three, or four or more entries. Group prior vote shares in ten-point bands. Use the fraction returning in earlier cases. Empty joint groups fall back to vote share, then the overall rate. Each losing entry counts once. The Brier score averages squared probability errors.</dd>
+      <dt>Timing</dt><dd>We know only in hindsight which districts had a comparable next primary. These conditional estimates use retrospective records. No forecast was issued in advance.</dd>
+      <dt>Research</dt><dd><a href="https://doi.org/10.21237/C7clio14162849">Goldstone on Turchin’s theory</a> · <a href="https://doi.org/10.1371/journal.pone.0287912">Georgescu’s empirical critique</a> · <a href="https://doi.org/10.1177/106591290505800407">Taylor and Boatright on general-election rematches</a> · <a href="/society/">Separate test of elite opposition and mass movements</a>.</dd>
+      <dt>Election returns</dt><dd>US House Primary Election Results, <a href="https://doi.org/10.7910/DVN/26448">Pettigrew, Owen &amp; Wanless, 1956–2010, v5</a> and <a href="https://doi.org/10.7910/DVN/CXVMSY">Miller &amp; Camberg, 2012–2018, v1</a>. Harvard Dataverse, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Accessed 12 December 2026. Doom Analysis filtered and linked the records. <a href="/aspirants.csv" download>Download the entry-level CSV</a>.</dd>
+    </dl>
+  </section>
+</Atlas>
+
+<script>
+  function showElection() {
+    if (!/^#y\d{4}$/.test(location.hash)) return
+    const row = document.getElementById(location.hash.slice(1))
+    const panel = row?.closest('details')
+    if (row && panel) {
+      panel.open = true
+      row.scrollIntoView()
+    }
+  }
+  window.addEventListener('hashchange', showElection)
+  showElection()
+</script>
+
+<style>
+  .note {max-width:none}
+  .lead {font-size:17px}
+  .duo {margin-top:24px;gap:6%}
+  .bars,.role {display:grid;grid-template-columns:78px 1fr 70px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--hair)}
+  .bars i {height:13px;display:block}
+  .bars strong,.role b {font:24px var(--book);text-align:right}
+  .role {grid-template-columns:1fr auto}
+  .key {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+  .key i {display:inline-block;width:14px;height:7px;margin-right:6px}
+  svg {width:100%;margin-top:12px}
+  svg text {font:13px system-ui;fill:var(--quiet)}
+  #returns {margin-top:24px}
+  details {margin-top:14px}
+  summary {color:var(--sea);padding:8px 0}
+  @media(max-width:850px) {
+    .duo {grid-template-columns:1fr;gap:24px}
+    .bars {grid-template-columns:65px 1fr 63px;gap:8px}
+    .bars strong,.role b {font-size:21px}
+    .role {font-size:13px}
+  }
+</style>

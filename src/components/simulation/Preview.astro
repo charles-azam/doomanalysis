@@ -1,0 +1,77 @@
+---
+import {worldInputs} from '../../simulation/world.ts'
+import {editions,initial,address} from '../../simulation/editions.ts'
+import {compareCalendars,effect,sign} from '../../simulation/sensitivity.ts'
+import {amount} from '../../simulation/readings.ts'
+const world=worldInputs()
+const edition=editions.find(e=>e.id==='generation')!
+const plan=initial({edition})
+const alternative={...plan,rules:{...plan.rules,priority:'contracts' as const}}
+const market='rice'
+const matrix=compareCalendars({trial:{world,market,plan,alternative},seeds:Array.from({length:100},(_,i)=>i+1)})
+const sample=['KEN','BGD'].map(focus=>{
+ const series=matrix[focus]
+ return {name:world.places[focus].name,focus,series,fewer:series.filter(r=>sign(r)<0).length,more:series.filter(r=>sign(r)>0).length}
+})
+const max=Math.max(...sample.flatMap(s=>s.series.map(r=>Math.abs(effect(r)))))
+---
+<section class="block paired">
+ <div class="overline"><span>Simulation &nbsp; / &nbsp; Rice &nbsp; / &nbsp; 2027–2050</span><a href="/simulate/#decision">Try another decision ↗</a></div>
+ <h2>Who gets the rice first?</h2>
+ <p>Have every supplier honour export contracts before domestic orders. Replay 100 harvest calendars with both rules. Each bar shows the change in unmet grain use over 24 years.</p>
+ <div class="paired-charts">
+ {sample.map(s=><div>
+  <div class="between"><a class="country" href={'/simulate/?country='+s.focus+'#decision'}>{s.name} ↗</a><span><b>{s.fewer} smaller</b> · <em>{s.more} larger</em> gaps</span></div>
+  <div class="replays" data-calendars>
+  {s.series.map(r=>{
+    const d=effect(r)
+    const label='Calendar '+r.seed+' · '+amount(market,Math.abs(d))+(d<0?' less':' more')+' unmet use · Largest change in '+r.peak
+    return <a href={'/simulate/'+address({edition,plan:{...plan,seed:r.seed},year:r.peak,focus:s.focus,market,custom:false})+'#decision'} tabindex={r.seed===1?0:-1} aria-label={label}>
+      <i style={{height:Math.max(1,Math.abs(d)*66/max)+'px',background:d>0?'#ab4529':'#25685c',[d>0?'bottom':'top']:'50%'}}></i>
+    </a>
+  })}
+  </div>
+  <div class="inspect">Select a calendar to see its largest annual change →</div>
+ </div>)}
+ </div>
+ <div class="between caption-pair"><span>Same calendars, in order · Scale ±{amount(market,max)} · Counts have no probability weights</span><a href="/simulate/#method">Assumptions & sources ↗</a></div>
+</section>
+<script>
+ for(const graph of document.querySelectorAll<HTMLElement>('[data-calendars]')){
+   const links=Array.from(graph.querySelectorAll('a'))
+   const detail=graph.nextElementSibling!
+   const label=detail.textContent
+   for(const [i,link] of links.entries()){
+     const display=()=>{detail.textContent=link.getAttribute('aria-label')}
+     link.addEventListener('mouseenter',display)
+     link.addEventListener('focus',display)
+     link.addEventListener('keydown',e=>{
+       if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+       e.preventDefault()
+       const next=links[(i+(e.key==='ArrowRight'?1:-1)+links.length)%links.length]
+       link.tabIndex=-1
+       next.tabIndex=0
+       next.focus()
+     })
+   }
+   graph.addEventListener('mouseleave',()=>{detail.textContent=label})
+ }
+</script>
+<style>
+.inspect{font-size:13px;min-height:37px;color:var(--quiet)}
+.paired{padding-top:16px;border-top:2px solid var(--ink)}
+.paired .overline{margin:0 0 15px}
+.paired p{max-width:79ch;font-size:16px;margin:9px 0 24px;color:var(--quiet)}
+.paired-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+.paired-charts .between{border-bottom:1px solid var(--hair);padding-bottom:8px;font-size:14px}
+.country{font:26px var(--book);letter-spacing:-.03em}
+.paired b{color:#25685c;font-weight:600}
+.paired em{font-style:normal;color:#a34124;font-weight:600}
+.replays{display:grid;grid-template-columns:repeat(100,1fr);height:150px;background:linear-gradient(transparent 49.5%,#aeb4ac 49.5%,#aeb4ac 50.5%,transparent 50.5%)}
+.replays a{position:relative}
+.replays i{position:absolute;left:4%;width:92%}
+.replays a:is(:hover,:focus-visible){background:#d7dcce}
+.caption-pair{font-size:13px;color:var(--quiet);margin-top:8px}
+.caption-pair a{color:var(--sea)}
+@media(max-width:760px){.paired-charts{display:block}.paired-charts .between{font-size:13px}.paired .overline{font-size:11px}.country{font-size:23px}}
+</style>

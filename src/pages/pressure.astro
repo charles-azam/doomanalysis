@@ -1,0 +1,65 @@
+---
+import Atlas from '../layouts/Atlas.astro'
+import {byISO} from '../atlas/data.ts'
+import {pressureSample,replayPressure,severeCases,targets,brier,improvement,known,names,specifications,type Observation} from '../atlas/pressure.ts'
+const all=replayPressure({sample:pressureSample()})
+const rows=all.filter(known)
+const tests=[{label:'All cases',group:rows},{label:'Three lower ratings',group:rows.filter(r=>r.lowHistory)},...targets.map(year=>({label:String(year),group:rows.filter(r=>r.target===year)}))]
+const severe=severeCases({attempts:all})
+const count=severe.filter(r=>r.reason==='Scored').length
+const delta=improvement({rows})
+const blocks=improvement({rows,period:true})
+const f=(v:number)=>v.toFixed(6)
+const n=(r:Observation[])=>r.filter(v=>v.event).length
+const ratio=(r:Observation[])=>r.length?n(r)+' / '+r.length:'—'
+---
+<Atlas title="Food supply and political movements" description="Test whether a decline in dietary energy supply helps anticipate high anti-system activity, including when governing-party or business elites oppose the regime.">
+ <div class="overline"><a href="/society/">Elite opposition ↗</a><a href="/pressure.csv" download>Inputs and tests ↓</a></div>
+ <h1>Do food supply declines help predict mobilization?</h1>
+ <p class="lead">Adding food supply losses and their interaction with elite opposition {delta.delta>0?'reduced':'raised'} average forecast error by {f(Math.abs(delta.delta))}. Only {count} of {severe.length} sharp supply falls had all the data needed for this test.</p>
+ <div class="jump"><a href="#cases">Every sharp fall ↓</a><a href="#errors">Errors by year</a><a href="#rules">Method and sources</a></div>
+ <section class="block">
+  <h2>Do food losses improve the forecast?</h2>
+  <p class="note">Brier error · Lower is better · {n(rows)} high or very high V-Dem ratings in {rows.length} scored place-years · 2020–25</p>
+  <div class="duo">
+   <div>{specifications.map(k=><a href="#errors" class="measure"><span>{names[k]}</span><i style={{width:100*brier(rows,k)/brier(rows,'pooled')+'%'}}></i><b>{f(brier(rows,k))}</b></a>)}</div>
+   <div>
+    <h3>How much evidence is there?</h3>
+    <p>Compared with politics, GDP and prices, the change in error is small. The approximate 95% range for the improvement runs from {f(delta.low)} to {f(delta.high)} across {delta.n} places. It includes zero.</p>
+    <p class="note">The {blocks.n} two-year blocks are too few to measure shared shocks precisely. {all.length-rows.length} eligible records lack an outcome.</p>
+   </div>
+  </div>
+ </section>
+ <section class="block" id="cases">
+  <h2>Which sharp supply falls enter the test?</h2>
+  <p class="note">Every FAO decline of 5% or more in estimated kcal available per person per day · 2017–22 · Activity rating three years later · — unavailable</p>
+  <div class="table-wrap"><table><thead><tr><th>Place</th><th>Supply year</th><th>Before</th><th>After</th><th>Change</th><th>Rating year</th><th>Rating · 0–4</th><th>Test</th></tr></thead>
+  <tbody>{severe.map(r=><tr><th>{byISO[r.iso]?<a class="link" href={'/society/#'+r.iso}>{r.name}</a>:r.name}</th><td>{r.year}</td><td>{r.supply.prior}</td><td>{r.supply.current}</td><td>{(100*r.supply.change).toFixed(1)}%</td><td>{r.target}</td><td>{r.v??'—'}</td><td>{r.reason}</td></tr>)}</tbody></table></div>
+  <p class="note">Missing inputs can exclude places in crisis. A change in the national food balance cannot tell us who went hungry. Movements can be peaceful or already under way.</p>
+  <h3>High outcomes by previous rating</h3>
+  <p class="note">Events / scored cases within each latest activity category · Descriptive only</p>
+  <div class="table-wrap"><table><thead><tr><th>Latest rating</th><th>Sharp fall</th><th>Other years</th></tr></thead><tbody>
+  {[0,1,2,3,4].map(level=><tr><th>{level}</th><td>{ratio(rows.filter(r=>r.category===level&&r.supply.event))}</td><td>{ratio(rows.filter(r=>r.category===level&&!r.supply.event))}</td></tr>)}
+  </tbody></table></div>
+ </section>
+ <section class="block" id="errors">
+  <h2>Errors by year</h2>
+  <p class="note">Brier loss on the same observations · Each column after politics adds to the preceding model</p>
+  <div class="table-wrap"><table><thead><tr><th>Sample</th><th>High / cases</th>{specifications.map(k=><th>{names[k]}</th>)}</tr></thead>
+  <tbody>{tests.map(t=><tr><th>{t.label}</th><td>{ratio(t.group)}</td>{specifications.map(k=><td>{f(brier(t.group,k))}</td>)}</tr>)}</tbody></table></div>
+ </section>
+ <section class="block prose" id="rules"><h2>Method and sources</h2><dl>
+  <dt>Political activity</dt><dd>In target year T, did <a href="/society/#method">V-Dem v16</a> rate anti-system activity 3 or 4? Three lower ratings means each input rating from T−4 to T−2 was below 3. This test cannot identify a new revolt.</dd>
+  <dt>Political inputs</dt><dd>Three recent movement estimates plus mobilization, equality of power and polarization through T−2. Two shares of experts naming regime opponents among business and governing-party elites at T−3.</dd>
+  <dt>Material inputs</dt><dd>Use <a href="/method/">World Bank</a> real GDP growth per person and all-items inflation at T−3, each transformed by the inverse hyperbolic sine in percentage points. Add the percentage fall in <a href="/supply-test/">FAO dietary energy supply</a> in the same year, zero for gains. Finally multiply that fall separately by each elite share and add both products.</dd>
+  <dt>Evaluation</dt><dd>Compare the training rate with four <a href="/society/#models">ridge logistic models</a>. At each origin refit on 2014 through T−2 using complete cases. Use revised history throughout. Group paired loss differences by place for the approximate interval. Political instability may itself precede lost supply.</dd>
+  <dt>Limits</dt><dd>The <a href="/simulate/">simulator</a> measures grain for all uses, including animal feed and industry. Its grain gaps cannot be inserted into this dietary energy test or translated into probabilities of revolt.</dd>
+ </dl></section>
+</Atlas>
+<style>
+.measure{display:grid;grid-template-columns: minmax(110px,1.3fr) 1fr 74px;gap:12px;align-items:center;font-size:14px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.measure i{height:13px;background:var(--sea)}
+.measure:last-child i{background:#a84925}
+.measure b{text-align:right;font-weight:550}
+h3{margin:18px 0 8px}
+</style>
