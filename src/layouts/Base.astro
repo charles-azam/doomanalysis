@@ -5,7 +5,7 @@ import WhyHer from '../components/WhyHer.astro'
 type Props = {
   title: string
   description: string
-  active?: 'home' | 'events' | 'world' | 'domains' | 'method'
+  active?: 'home' | 'events' | 'world' | 'domains' | 'robotics' | 'method'
 }
 
 const { title, description, active } = Astro.props
@@ -14,6 +14,7 @@ const nav = [
   { href: '/events/', label: 'Events', key: 'events' },
   { href: '/world/', label: 'World', key: 'world' },
   { href: '/domains/', label: 'Domains', key: 'domains' },
+  { href: '/technologies/robotics/', label: 'Robotics', key: 'robotics' },
   { href: '/method/', label: 'Method', key: 'method' },
 ]
 const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
@@ -48,10 +49,10 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
           }
         </nav>
       </div>
-      <nav class="flex gap-1 overflow-x-auto px-5 pb-2 md:hidden">
+      <nav class="flex gap-1 overflow-x-auto px-5 pb-2 max-[530px]:justify-between max-[530px]:gap-0 max-[530px]:px-2 md:hidden">
         {
           nav.map((item) => (
-            <a href={item.href} class="pill pill-solo" aria-current={item.key === active ? 'page' : undefined}>
+            <a href={item.href} class="pill pill-solo max-[530px]:px-1.5 max-[530px]:text-xs max-[360px]:px-1" aria-current={item.key === active ? 'page' : undefined}>
               {item.label}
             </a>
           ))

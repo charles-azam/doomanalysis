@@ -15,6 +15,10 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
 
 ## Layers
 
+The [robotics research page](https://doomanalysis.com/technologies/robotics/) combines labelled external reports
+(`src/data/robotics.ts`) with worked examples (`src/model/robotics.ts`). It reads the stored forecasts. Its research
+sources and scenarios do not enter the forecast pipeline below.
+
 1. **Facts** (`src/data/chains/<id>.json`): nine chains of boxes. Every figure is a sentence or a table row quoted
    word for word from English Wikipedia at a pinned revision. Shares and ratios are formulas on those figures,
    evaluated by `src/model/chain.ts`, which also ranks the boxes. `src/data/outside.ts` holds the one source that is

@@ -91,6 +91,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     </nav>
     <h1 class="serif mt-5 text-5xl leading-[1.05] tracking-tight">{meta.name}</h1>
     <p class="mt-2 text-lg">{meta.line}</p>
+    {chain.id === 'robots' && <a class="mt-2 inline-block text-sm underline" href="/technologies/robotics/">Robotics research · Can a humanoid work a full shift alone?</a>}
   </section>
 
   <div class="flex flex-col gap-4">
@@ -189,7 +190,7 @@ const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
     </div>
 
     <div class="card flex min-w-0 flex-col gap-1 p-5">
-      <h2 class="card-title"><span class="square" style={`background: ${meta.color}`}></span>What Jev answers</h2>
+      <h2 id="answers" class="card-title scroll-mt-28"><span class="square" style={`background: ${meta.color}`}></span>What Jev answers</h2>
       <p class="text-xs muted">Chance by the date in each question · Each is asked in three forms with the quoted facts; the range between forms follows the answer</p>
       <div class="mt-3 overflow-x-auto">
         <table class="data">

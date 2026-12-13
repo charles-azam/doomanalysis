@@ -35,9 +35,14 @@ both as a counterforce and as a risk.
 
 He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 76 cards nobody could check.
 
-- **Two sources.** Facts are sentences and table rows quoted word for word from English Wikipedia ("be a proxy for
-  Wikipedia"). Chances come from Jev, a decision model, and from no other model. A source outside Wikipedia is used
-  only when Charles names it; so far the Artificial Analysis Progress Index (`src/data/outside.ts`).
+- **Forecast sources.** Use verbatim English Wikipedia sentences and table rows for the chains. Jev supplies the
+  probabilities. Keep exceptions for forecast inputs explicit in `src/data/outside.ts` (Artificial Analysis Progress Index).
+- **Technology research (13 December 2026).** Charles approved publishing separately labelled research alongside
+  the forecasts. Cite primary studies, industry statistics, manufacturer specifications and company reports at
+  the figures they support. Identify the source, distinguish targets from results and mark hypothetical calculations.
+  Robotics uses Google DeepMind, BMW, Figure, Unitree, Omdia, the International Federation of Robotics and the
+  Quarterly Journal of Economics (`src/data/robotics.ts`, `/technologies/robotics/`). Keep this material separate
+  from Jev's requests and from the simulation. The research page can display existing Jev answers.
 - **Data apart from reasoning.** "We should distinguish the data we use and the reasoning we use." The data layer
   is quotes plus arithmetic a reader can redo. Whatever a model wrote is said to be so on the page.
 - **When Wikipedia has no figure, say so.** Nothing is estimated in its place (`missing` in the chain files).
