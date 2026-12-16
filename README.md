@@ -15,12 +15,10 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
 
 ## Layers
 
-The [robotics research page](https://doomanalysis.com/technologies/robotics/) combines labelled external reports
-(`src/data/robotics.ts`) with worked examples (`src/model/robotics.ts`). The page and downloadable Markdown notes
-share the projections from `src/model/robotics-research.ts`. The [data](https://doomanalysis.com/technologies/robotics/data/) and JSON export
-use `src/data/robotics/library.ts`. Company and technology pages come from those records. The timeline separates
-dated evidence from future commitments and reads Jev’s stored answers. To update the review, verify sources,
-append observations with publication dates, keep earlier claims intact and advance the review date.
+The [robotics page](https://doomanalysis.com/technologies/robotics/) shows customer deployments, shipment
+shares and hypothetical fleet sizes. The page, Markdown calculations and JSON download share the sources
+in `src/data/robotics.ts` and the projections in `src/model/robotics-research.ts`. Fleet arithmetic lives in
+`src/model/robotics.ts`. Keep the reporting period, source links and review date together when updating the data.
 Research sources and scenarios do not enter the forecast pipeline below.
 
 1. **Facts** (`src/data/chains/<id>.json`): nine chains of boxes. Every figure is a sentence or a table row quoted

@@ -1,14 +1,14 @@
-import { companies, commitments, constraints, countries, deployments, machines, milestones, references, reviewDate, topics } from '../../../data/robotics/library.ts'
-import { vendors } from '../../../data/robotics.ts'
+import { deployments, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
 import { currentScale, projections } from '../../../model/robotics-research.ts'
 
 export function GET() {
   return Response.json({
-    reviewDate, references,
-    specifications: { missing: '—', units: 'Metric units. Converted values rounded using 2.54 cm per inch and 0.45359237 kg per pound.', machines },
-    companies, globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unit: 'percent', vendors },
-    deployments, industrialRobotsPer10000ManufacturingWorkers2025: { source: 'density', countries },
-    topics, constraints, milestones, commitments,
-    illustrativeFleetScenarios: { assumptions: currentScale, growthUnit: 'fraction per year', projections },
+    reviewDate, references: sources, deployments,
+    globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unitsOver: quarterOver, unit: 'percent', vendors: market },
+    illustrativeFleetScenarios: {
+      assumptions: currentScale, baseSource: 'tracker', janSep2026UnitsOver: firstNineMonths,
+      method: 'Annualise the nine-month lower bound and round to one significant digit. All shipments enter service for ten years.',
+      growthUnit: 'fraction per year', finalRowFleetTarget: target, projections,
+    },
   })
 }

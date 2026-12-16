@@ -1,94 +1,123 @@
 ---
-import Robotics from '../../layouts/Robotics.astro'
-import { companies, companyUrl, dataUrl, milestones, timelineUrl, topics, topicUrl } from '../../data/robotics/library.ts'
-import { bmw, firstNineMonths, sources, vendors } from '../../data/robotics.ts'
+import Base from '../../layouts/Base.astro'
+import { deployments, firstNineMonths, market, quarterOver, reviewDate, sources } from '../../data/robotics.ts'
 import { currentScale, rows } from '../../model/robotics-research.ts'
 
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Robotics title="Humanoid robots" active="Investigation" description="What humanoid robots do today, who ships them, where they fail and what a billion working machines by 2050 would require.">
-    <div class="split">
-      <div class="brief stack">
-        <section id="part-0">
-          <h2>What can they do today?</h2>
-          <p>Humanoids already do paid, repetitive work. In a Georgia warehouse, <a href={companyUrl("agility")}>Agility’s Digit</a> has <a href={sources.gxo}>moved over 100,000 containers for GXO</a>. At BMW, <a href={companyUrl("figure")}>Figure 02</a> handled <a href={sources.bmw}>over {numbers.format(bmw.partsOver)} sheet-metal parts in about {numbers.format(bmw.hoursAbout)} operating hours</a>.</p>
-          <p>At Mercedes-Benz, <a href={topicUrl("vision-language-action")}>one AI model tracked the job</a> while another controlled the arms and hands of <a href={companyUrl("apptronik")}>Apptronik’s Apollo 2</a>. Google DeepMind reports <a href={sources.gemini}>96% success picking and packing metal brackets</a>.</p>
-        </section>
-
-        <section id="part-1">
-          <h2>What still limits them?</h2>
-          <p>A missed pick can cost seconds if the robot retries, or minutes if a person has to step in. At BMW, <a href={sources.figure}>Figure targeted zero human resets per shift</a>. It identified the <a href={topicUrl("actuators")}>forearm as the main hardware failure point</a> and left the actual reset rate unpublished.</p>
-          <p class="judgment"><em>Our test for adoption</em> Compare cost per accepted part for a humanoid, a worker and a fixed arm. Include remote help, repairs, rejects and downtime.</p>
-        </section>
-
-        <section id="part-2">
-          <h2>Who leads?</h2>
-          <p>Counterpoint’s global shipment leaders in Q3 2026 were {vendors.slice(0,3).map(({name, share}, i) => <>{i === 2 ? ' and ' : i === 1 ? ', ' : ''}<a href={companyUrl(companies.find((entry) => entry.name === name)!.id)}>{name}</a> <a href={sources.tracker}>({share}%)</a></>)}. Services such as retail and visitor guidance accounted for most of the growth.</p>
-          <p>On factory floors, the established alternatives include industrial robots from <a href={sources.industrial}>ABB, Epson, FANUC, Kawasaki, Yaskawa and KUKA</a>. <a href={dataUrl + "#companies"}>Compare companies</a>.</p>
-        </section>
-
-        <section id="part-3">
-          <h2>What comes next?</h2>
-          <p>GXO plans to introduce Digit at <a href={sources.gxo}>two more US sites in early 2027</a>. Can the same robot learn a new warehouse layout with fewer hours of engineering? Watch how long setup takes and how many machines one person can support. <a href={timelineUrl + "#targets"}>Track the commitments</a>.</p>
-        </section>
-
-        <section id="part-4">
-          <h2>How many could be working by 2050?</h2>
-          <p><a href={sources.tracker}>Counterpoint estimates over {numbers.format(firstNineMonths)} shipments</a> in the first nine months of 2026. For scale, round that pace to <a href={notes}>{numbers.format(currentScale.base.units)} for the year</a>. Assume every robot enters service for {currentScale.life} years.</p>
-          <table class="projection">
-            <caption>Illustrative paths · Fleet equals the last ten years of shipments</caption>
-            <thead>
-              <tr><th scope="col">Annual shipment<br/>growth</th><th scope="col">In service<br/>2035</th><th scope="col">In service<br/>2050</th><th scope="col">Shipped<br/>in 2050</th></tr>
-            </thead>
-            <tbody>
-              {rows.map(({growth, early, late, annual}) => (
-                <tr>
-                  <th scope="row"><a href={notes}>{growth}</a></th>
-                  <td><a href={notes}>{early}</a></td><td><a href={notes}>{late}</a></td><td><a href={notes}>{annual}</a></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p id="part-5">On the billion-robot path, factories ship about <a href={notes}>{rows.at(-1)?.annual} machines in 2050 alone</a>. The fleet includes research and service robots. Its size tells us little about how many jobs it replaces.</p>
-          <div class="references"><a href={notes}>Calculations and assumptions</a><a href="/robots/#answers">Jev’s forecasts with and without superintelligence</a></div>
-        </section>
-      </div>
-
-      <aside>
-        <h2>Explore the evidence</h2>
-        <div class="links">
-          <a href={dataUrl + '#robots'}>Compare robots</a>
-          <a href={dataUrl + '#deployments'}>Customer trials</a>
-          <a href={dataUrl + '#countries'}>Countries</a>
-          <a href={dataUrl + '#bottlenecks'}>Bottlenecks</a>
-          <a href="/robots/">Supply chain</a>
-        </div>
-        <section class="latest">
-          <div class="meta">Latest in this review · {milestones[0].date}</div>
-          <a href={timelineUrl + '#' + milestones[0].id}>{milestones[0].title}</a>
-        </section>
-        <h2>Which technologies matter?</h2>
-        {topics.map(({id, subject}) => (
-          <section>
-            <h3><a href={topicUrl(id)}>{subject.name}</a></h3>
-            <p>{subject.question}</p>
-          </section>
-        ))}
-      </aside>
+<Base active="robotics" title="Humanoid robots" description="Customer deployments, global shipment shares and illustrative fleet sizes through 2050.">
+  <article>
+    <div class="heading">
+      <h1>Humanoid robots</h1>
+      <p>{reviewDate} &nbsp;·&nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">Download JSON</a></p>
     </div>
-</Robotics>
+
+    <div class="today">
+      <section id="capabilities">
+        <h2>Demonstrated capabilities</h2>
+        <p>Company reports · Human help per shift undisclosed</p>
+        <table aria-label="Reported results at customer sites">
+          <thead><tr><th scope="col">Robot</th><th scope="col">Task</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            {deployments.map(({ maker, model, customer, task, result, scope, source, reporter }) => (
+              <tr>
+                <th scope="row">{model}<small>{maker}</small></th>
+                <td>{task}<small>{customer}</small></td>
+                <td><a href={sources[source]} title={reporter}>{result}</a><small>{scope}</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="companies">
+        <h2>Market share by shipments</h2>
+        <p>Q3 2026 · <a href={sources.tracker}>{numbers.format(quarterOver)}+ units worldwide · Counterpoint</a></p>
+        <table aria-label="Share of global humanoid robot shipments">
+          <thead><tr><th scope="col">Company</th><th scope="col">Example uses</th><th scope="col">Share</th></tr></thead>
+          <tbody>
+            {market.map(({name, use, share}) => (
+              <tr><th scope="row">{name}</th><td>{use}</td><td><a href={sources.tracker}>{share.toFixed(1)}%</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section id="scale">
+      <h2>Fleet scenarios</h2>
+      <p>Assume <a href={notes}>{numbers.format(currentScale.base.units)} shipments in 2026</a>, based on <a href={sources.tracker}>{numbers.format(firstNineMonths)}+ through September</a>.
+        Each robot stays in service for {currentScale.life} years.</p>
+      <table aria-label="Hypothetical fleet sizes at constant annual growth rates">
+        <thead>
+          <tr>
+            <th scope="col">Annual shipment<br/>growth</th>
+            <th scope="col">In service<br/>2035</th>
+            <th scope="col">In service<br/>2050</th>
+            <th scope="col">Shipped<br/>in 2050</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({growth, early, late, annual}) => (
+            <tr>
+              <th scope="row"><a href={notes}>{growth}</a></th>
+              <td><a href={notes}>{early}</a></td>
+              <td><a href={notes}>{late}</a></td>
+              <td><a href={notes}>{annual}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="method">Fleet size = sum of the last {currentScale.life} years of shipments. <a href={notes}>Calculation for one billion robots</a></p>
+    </section>
+  </article>
+</Base>
+
 <style>
-  .judgment em { color:var(--teal); font-weight:600; font-style:normal; display:block; font-size:.82rem }
-  .latest { border-block:1px solid var(--line); margin:1.15rem 0 1.4rem; padding:.82rem 0 }
-  .references { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.83rem; margin-top:1rem }
-  table.projection { margin:.9rem 0; text-align:right }
-  caption { text-align:left; font-size:.8rem; color:var(--quiet); padding-bottom:.52rem }
-  .projection th:first-child { text-align:left }
-  .projection a { display:block; text-decoration:none; color:inherit }
-  .projection tbody tr:last-child a { color:var(--teal); font-weight:600 }
-  @media(max-width:500px) {
-    .projection th, .projection td { padding:.5rem .16rem; font-size:.78rem }
-    .projection thead th { font-size:.69rem }
+  article { max-width: 70rem; margin: auto; font-size: .9rem; line-height: 1.4; --link: #08675f }
+  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: 2rem }
+  h1, h2 { font-family: var(--serif); line-height: 1.14; letter-spacing: -.025em }
+  h1 { font-size: clamp(2.15rem, 4vw, 2.85rem) }
+  h2 { font-size: 1.65rem; margin-bottom: .28rem }
+  p, small, thead th { font-size: .8125rem; color: var(--ink-2) }
+  a { color: var(--link); text-underline-offset: .19em; text-decoration: underline; text-decoration-color: #9abdb8 }
+  a:hover, a:focus-visible { text-decoration-color: currentColor }
+  .today { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.6rem }
+  section { scroll-margin-top: 7rem }
+  table { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; text-align: left }
+  tr { border-bottom: 1px solid var(--grid) }
+  thead tr, tbody tr:last-child { border-color: var(--line) }
+  th, td { padding: .38rem .35rem; vertical-align: middle }
+  th { font-weight: 550 }
+  thead th { font-weight: 500 }
+  tr > :first-child { padding-left: 0 }
+  tr > :last-child { padding-right: 0; text-align: right }
+  tbody a { font-weight: 600; text-decoration: none }
+  tbody a:hover, tbody a:focus-visible { text-decoration: underline }
+  small { display: block; margin-top: .16rem; font-weight: 400 }
+  #capabilities tbody tr { height: 4.2rem }
+  #companies tbody tr { height: 2.1rem }
+  #companies tbody tr:last-child th, #companies tbody tr:last-child td { color: var(--ink-2); font-weight: 400 }
+  #scale { margin-top: 2.2rem }
+  #scale table { table-layout: fixed; text-align: right }
+  #scale tr > :first-child { text-align: left }
+  #scale td, #scale th { padding-block: .52rem }
+  #scale a { font-weight: inherit }
+  #scale tbody a { display: block; color: inherit }
+  #scale tbody tr:last-child { color: var(--link); font-weight: 600; border-top: 1px solid var(--line) }
+  .method { margin-top: .65rem }
+  @media (max-width: 1050px) {
+    article { max-width: 44rem }
+    .today { grid-template-columns: 1fr; gap: 2rem }
+  }
+  @media (max-width: 590px) {
+    article { font-size: .8125rem }
+    h2 { font-size: 1.45rem }
+    p, thead th, small { font-size: .75rem }
+    th, td { padding: .5rem .22rem }
+    #capabilities tbody tr { height: auto }
+    #capabilities tbody th { width: 29% }
+    #capabilities tr > :last-child { width: 35% }
   }
 </style>

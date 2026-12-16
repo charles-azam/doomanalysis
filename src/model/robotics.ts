@@ -29,12 +29,3 @@ export function requiredGrowth({ target, ...scenario }: Fleet & { target: number
   }
   return high
 }
-
-export function assistance({ attempts, minutesPerCall, success }: {
-  attempts: number; minutesPerCall: number; success: number
-}) {
-  if (!(success >= 0 && success <= 1) || !Number.isInteger(attempts) || attempts < 0 ||
-      !Number.isFinite(minutesPerCall) || minutesPerCall < 0) throw new RangeError('Invalid shift assumptions')
-  const calls = attempts * (1 - success)
-  return { calls, minutes: calls * minutesPerCall }
-}

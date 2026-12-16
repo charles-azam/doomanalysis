@@ -1,9 +1,9 @@
-import { firstNineMonths, scale, target } from '../data/robotics.ts'
+import { firstNineMonths, target } from '../data/robotics.ts'
 import { fleetAt, requiredGrowth } from './robotics.ts'
 
 // Round the nine-month pace to one significant digit. This is a scenario, not an annual observation.
 const units = Math.round(firstNineMonths * 12 / 9 / 10_000) * 10_000
-export const currentScale = { ...scale, base: { year: 2026, units } }
+export const currentScale = { base: { year: 2026, units }, end: 2050, life: 10 }
 export const threshold = requiredGrowth({ ...currentScale, target })
 export const projections = [0.2, 0.3, 0.4, threshold].map((growth) => ({
   growth,

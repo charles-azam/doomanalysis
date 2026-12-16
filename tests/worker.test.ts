@@ -46,3 +46,16 @@ test('the Worker serves doomanalysis.com over HTTPS, redirects legacy hosts to i
 
   assert.deepEqual(served, ['https://doomanalysis.com/war/?future=12', 'https://doom.azamcharles0.workers.dev/method/', 'https://my-branch-doom.azamcharles0.workers.dev/', 'http://localhost:8787/'])
 })
+
+test('retired robotics pages redirect to the single page and both exports stay available', async () => {
+  const root = 'https://doomanalysis.com/technologies/robotics/'
+  const env = { ASSETS: { fetch: async () => new Response('asset') } }
+  for (const route of ['', 'notes.md', 'data.json']) {
+    assert.equal((await worker.fetch(new Request(root + route), env)).status, 200)
+  }
+  for (const route of ['topics/', 'topics/actuators/', 'data/', 'timeline', 'companies/unitree/']) {
+    const response = await worker.fetch(new Request(root + route), env)
+    assert.equal(response.status, 301)
+    assert.equal(response.headers.get('location'), root + (route.startsWith('companies/') ? '#companies' : '#capabilities'))
+  }
+})

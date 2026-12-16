@@ -40,13 +40,11 @@ He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 
 - **Technology research (13 December 2026).** Charles approved publishing separately labelled research alongside
   the forecasts. Cite primary studies, industry statistics, manufacturer specifications and company reports at
   the figures they support. Identify the source, distinguish targets from results and mark hypothetical calculations.
-  The robotics sources and reading list live in `src/data/robotics.ts` (`/technologies/robotics/`). Keep this material separate
+  The robotics data and sources live in `src/data/robotics.ts` (`/technologies/robotics/`). Keep this material separate
   from Jev's requests and from the simulation. The research page can display existing Jev answers.
-- **Technology pages (16 December 2026).** Start with short answers to six questions. What works today? What
-  limits it? Who leads, and by which measure? What should we watch next? What does simple arithmetic imply?
-  Which technologies deserve a closer look? Give readers Wikipedia links, technical sources and focused questions
-  for their own agents. Show the assumptions and separate scenarios from forecasts. Use a table or diagram only
-  where the comparison needs it. The robotics page includes downloadable research notes.
+- **Technology pages (16 December 2026).** Keep each technology on a single page. Lead with measured
+  capabilities, companies and market shares. Give a few order-of-magnitude scenarios with their assumptions.
+  Use short headings and compact comparisons. Omit the question-led introduction and separate research pages.
 - **Data apart from reasoning.** "We should distinguish the data we use and the reasoning we use." The data layer
   is quotes plus arithmetic a reader can redo. Whatever a model wrote is said to be so on the page.
 - **When Wikipedia has no figure, say so.** Nothing is estimated in its place (`missing` in the chain files).

@@ -26,12 +26,18 @@ const causePages: Record<string, string> = {
 }
 
 /**
- * The new path for an address of version 0.3, or undefined when the path is not an old one.
+ * The destination of a retired address, or undefined for a current page.
  * `permanent` is false for countries and regions: they come back, so nobody should remember the detour.
  */
 export function movedPath({ path }: { path: string }): { path: string; permanent: boolean } | undefined {
   const parts = path.split('/').filter((part) => part !== '')
-  const [first, second] = parts
+  const [first, second, third] = parts
+  if (first === 'technologies' && second === 'robotics') {
+    if (third === 'companies') return { path: '/technologies/robotics/#companies', permanent: true }
+    if (third === 'topics' || third === 'timeline' || third === 'data') {
+      return { path: '/technologies/robotics/#capabilities', permanent: true }
+    }
+  }
   if (first === 'methodology') return { path: '/method/', permanent: true }
   if (first === 'superintelligence') return { path: '/ai/', permanent: true }
   if (first === 'factors' || first === 'learn') return { path: '/domains/', permanent: true }
