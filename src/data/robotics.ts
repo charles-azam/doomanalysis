@@ -84,7 +84,7 @@ export const components = [
   {
     part: 'Joint drives', input: 'Copper windings, NdFeB magnets',
     examples: [['maxon motors', 'motor'], ['Harmonic Drive gears', 'gear']],
-    constraint: 'Precision in a small joint', change: 'Pair a frameless motor with a compact strain wave gear.',
+    constraint: 'Continuous torque and heat in a small joint', change: 'A compact reducer increases torque at the cost of output speed.',
   },
   {
     part: 'Wrist electronics', input: 'Boards, cables',
@@ -109,7 +109,7 @@ export const evidence = [
   { title: 'Training data', source: 'helix', label: 'Figure · Helix',
     detail: '10 → 60 hours of demonstrations. Package handling fell from 6.84 to 4.31 seconds. Barcode orientation improved from 88.2% to 94.4%.' },
   { title: 'Actuator cost', source: 'energy', label: 'IEA · citing the FT',
-    detail: 'Actuators account for over half the component value of a typical humanoid. Cheaper computing leaves that cost in place.' },
+    detail: 'Actuators account for over half the component value of a typical humanoid.' },
   { title: 'Magnet supply', source: 'magnets', label: 'IEA · 2024',
     detail: 'China accounted for 60% of mining and 91% of refining for magnet rare earths, and 94% of neodymium magnet production.' },
 ] as const

@@ -1,5 +1,5 @@
-import { atlasSources as ref, indexMethod, milestones, parts } from '../../../data/robot-atlas.ts'
-import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield } from '../../../model/robot-atlas.ts'
+import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, futureTests, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
+import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, skillPaths, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
 import { occupations, workSample, workMethod, workView } from '../../../data/robot-work.ts'
 import { evidence, references, deployments, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
 import { currentScale, rows, threshold, outcomes, scenarios, requirements, scaleTest, warehouse, siteCases, method } from '../../../model/robotics-research.ts'
@@ -10,15 +10,36 @@ export function GET() {
   const { base, end, life } = currentScale
   const notes = `# Humanoid robots · ${reviewDate}
 
-## Invented capability index
+## Invented capability index · Robotics ability
 
 ${indexMethod.join('\n\n')}
 
-| Year | Editorial points | Milestone | Evidence | Limitation |
-| --- | ---: | --- | --- | --- |
-${milestones.map(({ year, score, name, story, limit, source }) => `| ${year} | ${score} | [${name}](${ref[source]}) | ${story} | ${limit} |`).join('\n')}
+${abilityAxes.map(([axis,...levels]) => '- ' + axis + ' · ' + levels.join(' → ')).join('\n')}
 
-The four work scenarios below use the same interpolated hours as the interactive chart. Its two SI paths coincide on capability.
+| Year | Editorial points (levels in order above) | Milestone | Evidence | Limitation |
+| --- | ---: | --- | --- | --- |
+${milestones.map(({ year, score, grades, name, story, limit, source }) => `| ${year} | ${score} (${grades.join(", ")}) | [${name}](${ref[source]}) | ${story} | ${limit} |`).join('\n')}
+
+[Helix · varied packaging in 2025](${ref.helix})
+
+${pace.map(({from,to,gain,perYear}) => `- ${from}–${to} · ${gain} points ÷ ${to-from} years = ${perYear.toFixed(2)} points/year`).join('\n')}
+
+## AI experiments · task-specific evidence
+
+${experiments.map(({title,value,detail,source}) => `- [${title}](${ref[source]}) · ${value} · ${detail}`).join('\n')}
+
+## Hypothetical recovery target
+
+[Apollo 2 · ${recovery.successPercent}%](${ref.gemini}). ${recovery.assumption}
+${recovery.attempts} × (1 − ${recovery.successPercent}%) = ${recovery.misses} misses. With ${recovery.allowedResets} human reset allowed, automatic recovery must handle ${recovery.recoveries} of ${recovery.misses} misses (${recovery.recoveryPercent}%).
+
+## Invented milestones · illustrative dates and criteria
+
+${futureTests.map(({year,title,test,mechanism,limit},i) => `### ${year} · ${title}
+
+${test} ${mechanism} ${limit}
+
+${skillPaths.map(({label,points}) => `- ${label} · ${points[i+1].score} points (${points[i+1].grades.join(', ')})`).join('\n')}`).join('\n\n')}
 
 ## Customer deployments
 
@@ -35,15 +56,26 @@ ${market.map(({ name, share, use }) => `- ${name} ${share.toFixed(1)}%${use === 
 
 Examples from different machines. Market figures describe the industries named, including upstream supply. A supplier example does not imply a sales contract.
 
-${parts.map(({ name, category, market, suppliers, constraint, response, detail, evidence }) =>
+${parts.map(({ id, name, category, market, suppliers, constraint, response, detail, evidence }) =>
   `### ${name} · ${category}
 
 - ${market ? `[${market.label}](${ref[market.source]}) · ${market.scope}` : 'No comparable global market share in the cited reports.'}
 - ${suppliers.map(([label, key]) => `[${label}](${ref[key]})`).join(' · ')}
-- ${constraint} ${response}
+- Engineering assessment · ${constraint} ${response}
+- Proposed test · ${checks[id]}
 - [${detail}](${ref[evidence]})`).join('\n\n')}
 
 ${evidence.map(({ title, source, label, detail }) => `- ${title} · ${detail} [${label}](${references[source]})`).join('\n')}
+
+## Finger mechanics · illustrative loads
+
+${finger.scope}
+
+- Joint torque = ${finger.assumedForceN} N × ${finger.reachMm} mm = ${fingerLoad.requiredMilliNm} mN·m.
+- [maxon ECX](${ref.ecx}) · ${finger.motorDiameterMm} mm diameter. Continuous torque ${finger.continuousMilliNm} mN·m, stall torque ${finger.stallMilliNm} mN·m. Ideal reduction = ${fingerLoad.requiredMilliNm} ÷ ${finger.continuousMilliNm} ≈ ${Math.round(fingerLoad.idealReduction)}:1. Speed falls by the same factor.
+- Net tendon tension = ${fingerLoad.requiredMilliNm} mN·m ÷ ${finger.momentArmMm} mm = ${fingerLoad.netTensionN} N.
+
+${handEvidence.map(({title,text,label,source}) => `- ${title} · ${text} [${label}](${ref[source]})`).join('\n')}
 
 ## Mechanics · illustrative loads and yield
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import RobotHistory from '../../components/RobotHistory.astro'
+import RobotFinger from '../../components/RobotFinger.astro'
 import RobotExplorer from '../../components/RobotExplorer.astro'
 import { atlasSources as ref } from '../../data/robot-atlas.ts'
 import { carInputs, comparisons, torque, jointSetYield } from '../../model/robot-atlas.ts'
@@ -26,6 +27,7 @@ const numbers = new Intl.NumberFormat('en-US')
     <RobotHistory/>
     <div class="block">
       <RobotExplorer/>
+      <RobotFinger/>
       <div class="evidence">
         <div><h3>Reach multiplies torque</h3>
           <p>Hold <a href={notes}>5 kg at 20 cm</a> and the joint needs {torque[0].toFixed(1)} N·m. At 60 cm it needs {torque[1].toFixed(1)} N·m, before counting the arm itself.</p></div>
@@ -68,7 +70,7 @@ const numbers = new Intl.NumberFormat('en-US')
           <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
           <h3>A much slower production line</h3>
           <p><a href={ref.toyota}>Toyota Texas · nearly one vehicle per minute</a>. <a href={ref.botq}>Figure BotQ · one robot per hour demonstrated in April 2026</a>. These intervals measure finished units leaving different lines.</p>
-          <p><strong>Our assessment</strong> · Less material to move, more precision joints to calibrate. Neither comparison reveals the direct labour hours needed to build each machine.</p>
+          <p><strong>Our assessment</strong> · Lower mass reduces lifting loads. Each powered joint still needs calibration. Neither comparison reveals the direct labour hours needed to build each machine.</p>
         </div>
         <div>
           <h3>Equal factory labour budget</h3>

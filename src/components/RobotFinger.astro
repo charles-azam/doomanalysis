@@ -1,0 +1,57 @@
+---
+import { finger, fingerLoad } from '../model/robot-atlas.ts'
+import { atlasSources as ref, handEvidence } from '../data/robot-atlas.ts'
+const notes = '/technologies/robotics/notes.md'
+---
+<section id="finger">
+  <h2>Finger force and motor size</h2>
+  <p>One stationary joint · Illustrative loads · <a href={ref.torque}>Torque = force × perpendicular distance</a></p>
+  <div class="finger">
+    <svg viewBox="0 0 400 180" role="img" aria-label="A 10 newton downward force at 50 millimetres balances a 100 newton tendon pull at 5 millimetres.">
+      <g stroke="#98aaa8" fill="none">
+        <path d="M92 124v29m250-59v59M92 146h86m78 0h86"/>
+        <path d="M97 143l-5 3 5 3m240 0 5-3-5-3"/>
+        <path fill="#edf2f2" stroke="#698482" d="M92 69Q124 69 143 78L290 80Q342 73 351 94Q346 112 322 109L163 109Q128 118 92 119A25 25 0 0 1 92 69"/>
+        <circle cx="92" cy="94" r="20" fill="#fff"/><circle cx="92" cy="94" r="4" fill="#17282a"/>
+        <path stroke-dasharray="3 3" d="M36 94h50M92 90V69"/>
+        <path d="M70 69v25"/>
+      </g>
+      <path d="M92 69H10m8-5-8 5 8 5" stroke="#007568" stroke-width="2.6" fill="none"/>
+      <path d="M342 34v60m-5-8 5 8 5-8" stroke="#915119" stroke-width="2.6" fill="none"/>
+      <text x="10" y="52" fill="#007568">Tendon · {fingerLoad.netTensionN} N</text>
+      <text x="388" y="25" text-anchor="end" fill="#915119">Fingertip · {finger.assumedForceN} N</text>
+      <text x="62" y="87" text-anchor="end">{finger.momentArmMm} mm</text>
+      <text x="217" y="151" text-anchor="middle">{finger.reachMm} mm</text>
+      <text x="212" y="100" text-anchor="middle">{fingerLoad.requiredMilliNm} mN·m</text>
+    </svg>
+    <div><h3>Motor near the joint</h3>
+      <p>A <a href={ref.ecx}>{finger.motorDiameterMm} mm maxon ECX Speed 10 M</a> delivers {finger.continuousMilliNm} mN·m continuously under rated conditions. Its {finger.stallMilliNm} mN·m stall torque cannot be sustained.</p>
+      <p>Matching this load at the continuous rating takes <a href={notes}>{fingerLoad.requiredMilliNm} ÷ {finger.continuousMilliNm} ≈ {Math.round(fingerLoad.idealReduction)}:1</a> ideal reduction. That ratio also divides output speed. Losses raise the torque required.</p>
+    </div>
+    <div><h3>Motor driving a tendon</h3>
+      <p>Moving the motor back frees finger space. At a {finger.momentArmMm} mm moment arm, the tendon needs <a href={notes}>{fingerLoad.requiredMilliNm} ÷ {finger.momentArmMm} = {fingerLoad.netTensionN} N</a> of net pull before friction.</p>
+      <p>Now a controller has to manage tension as the finger bends and the line stretches. The tendon still needs a motor in this design.</p>
+    </div>
+  </div>
+  <small>{finger.scope}</small>
+  <div class="measured"><b>Shadow DEX-EE</b> · <a href={ref.dex}>{handEvidence[0].text}</a></div>
+  <details>
+    <summary>Control, simulation and maintenance · 5–10× longer between tendon failures on one hand</summary>
+    {handEvidence.slice(1).map(({title,text,label,source}) => <div class="study"><b>{title}</b><div>{text}</div><a href={ref[source]}>{label} ↗</a></div>)}
+  </details>
+</section>
+<style>
+  section { border-top:1px solid var(--line); margin-top:1.75rem; padding-top:1.4rem }
+  .finger { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:1.7rem; margin:1.35rem 0 .45rem; align-items:center }
+  svg { width:100%; font-size:15px; fill:#344949 }
+  h3 { font-weight:600 }
+  .finger p { margin:.4rem 0; line-height:1.55; color:#253333 }
+  .measured { margin-top:.75rem; font-size:.82rem }
+  details { margin-top:.35rem; font-size:.82rem }
+  summary { color:var(--link); cursor:pointer; padding:.45rem 0 }
+  .study { display:grid; grid-template-columns:8rem 1fr 13rem; gap:.85rem; padding:.6rem 0; border-top:1px solid var(--grid) }
+  @media(max-width:850px) {
+    .finger,.study { grid-template-columns:1fr; gap:.55rem }
+    svg { max-width:24rem; margin:auto }
+  }
+</style>

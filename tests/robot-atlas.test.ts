@@ -1,18 +1,40 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { atlasSources, milestones, parts } from '../src/data/robot-atlas.ts'
-import { carInputs, comparisons, jointSetYield, skillPaths, torque } from '../src/model/robot-atlas.ts'
+import { atlasSources, milestones, parts, abilityAxes, ability, checks, futureTests, handEvidence } from '../src/data/robot-atlas.ts'
+import { carInputs, comparisons, jointSetYield, skillPaths, torque, fingerLoad, finger, pace, recoveryTest } from '../src/model/robot-atlas.ts'
 import { GET as data } from '../src/pages/technologies/robotics/data.json.ts'
 import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
-test('the invented ladder meets the hypothetical shift model and forks only after 2035', () => {
-  assert.deepEqual(milestones.map(({ year }) => year), [1996, 2005, 2011, 2021, 2024, 2025, 2026])
+test('ability uses the same five axes across calendar years and branches after 2035', () => {
+  assert.equal(abilityAxes.length, 5)
+  assert.deepEqual(pace.map(({ from, to, gain }) => [from,to,gain]), [[1996,2011,10],[2011,2026,35]])
   for (const { points } of skillPaths) {
     assert.equal(points[0].score, milestones.at(-1)?.score)
-    assert.deepEqual(points.slice(0, 10), skillPaths[0].points.slice(0, 10))
-    for (const { hours, score } of points) assert.ok(Math.abs((score - 36) / 8 - hours) < 1e-8)
+    assert.deepEqual(points.slice(0, 2), skillPaths[0].points.slice(0, 2))
+    const path = [...milestones, ...points.slice(1)]
+    for (const [i, point] of path.entries()) {
+      assert.equal(point.score, ability(point))
+      if (i) assert.ok(point.year > path[i-1].year)
+      point.grades.forEach((v,j) => {
+        assert.ok(Number.isInteger(v) && v >= 0 && v <= 4)
+        if (i) assert.ok(v >= path[i-1].grades[j])
+      })
+    }
   }
-  assert.deepEqual(skillPaths.map(({ points }) => points.at(-1)?.score), [52, 68, 92])
+  assert.deepEqual(skillPaths.map(({ points }) => points.at(-1)?.score), [55,75,100])
+})
+
+test('recovery is conditional on a miss, with no assumption that retries are independent', () => {
+  assert.equal(recoveryTest.recoveryPercent, 97.5)
+  assert.equal(recoveryTest.recoveries + recoveryTest.allowedResets, recoveryTest.misses)
+})
+
+test('the finger balances moments against continuous motor torque and tendon tension', () => {
+  assert.equal(fingerLoad.requiredMilliNm, 500)
+  assert.equal(fingerLoad.netTensionN, 100)
+  assert.equal(Math.round(fingerLoad.idealReduction), 273)
+  assert.ok(Math.abs(fingerLoad.idealReduction * finger.continuousMilliNm - fingerLoad.requiredMilliNm) < 1e-10)
+  assert.ok(finger.stallMilliNm > finger.continuousMilliNm)
 })
 
 test('car labour sensitivity is independent of mass and elapsed time between completions', () => {
@@ -31,6 +53,11 @@ test('component shares have denominators and both exports include the interactiv
   assert.equal(new Set(parts.map(({ id }) => id)).size, 12)
   assert.deepEqual(json.engineering.parts, parts)
   assert.deepEqual(json.inventedCapabilityIndex.skillPaths, skillPaths)
+  assert.deepEqual(json.inventedCapabilityIndex.futureTests, futureTests)
+  assert.deepEqual(json.engineering.illustration.fingerLoad, fingerLoad)
+  for (const { text } of handEvidence) assert.ok(md.includes(text))
+  for (const { test } of futureTests) assert.ok(md.includes(test))
+  for (const check of Object.values(checks)) assert.ok(md.includes(check))
   assert.equal(json.usOccupationStressTest.occupations.length, 6)
   assert.match(md, /Invented capability index/)
   for (const { market, constraint } of parts) {

@@ -1,11 +1,11 @@
 ---
 import RobotBody from './RobotBody.astro'
-import { parts, atlasSources } from '../data/robot-atlas.ts'
+import { parts, atlasSources, checks } from '../data/robot-atlas.ts'
 import { market } from '../data/robotics.ts'
 ---
 <section id="engineering" data-explorer>
   <h2>Inside a humanoid</h2>
-  <p>Hover to inspect · Click to pin · Shares cover the markets shown, from raw materials to finished robots.</p>
+  <p>Hover to inspect · Click to pin · Upstream shares refer to the markets named. Whole robot shows humanoid shipments.</p>
   <div class="explore" id="companies">
     <div class="diagram">
       <div class="flow">
@@ -35,13 +35,16 @@ import { market } from '../data/robotics.ts'
             </table>
           ) : (
             <>
-              <h4>Bottleneck</h4>
+              <h4>Engineering constraint · our assessment</h4>
               <div>{part.constraint}</div>
-              <h4>Design response</h4>
+              <h4>Design trade-off</h4>
               <div>{part.response}</div>
             </>
           )}
+          <h4>Proposed test</h4>
+          <div>{checks[part.id]}</div>
           <a class="fact" href={atlasSources[part.evidence]}>{part.detail} ↗</a>
+          {part.id==='hands' && <a class="fact" href="#finger">Finger loads and tendon failures ↓</a>}
         </div>
       ))}
     </aside>
