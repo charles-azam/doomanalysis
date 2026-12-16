@@ -55,3 +55,34 @@ test('research notes and page share the rounded 2026 scenario and the unrounded 
   for (const { question } of reading) assert.ok(notes.includes(question))
   for (const source of Object.values(sources)) assert.ok(notes.includes(source))
 })
+
+test('the robotics reference library keeps working links from company to technology and back', async () => {
+  const { companies, commitments, machines, deployments, constraints, references, topics, milestones } = await import('../src/data/robotics/library.ts')
+  const { reading, vendors } = await import('../src/data/robotics.ts')
+  for (const list of [companies, commitments, machines, deployments, constraints, topics, milestones]) {
+    const ids = list.map((item) => 'id' in item ? item.id : item.topic)
+    assert.equal(new Set(ids).size, ids.length)
+  }
+  for (const item of [...machines, ...deployments, ...commitments]) {
+    assert.ok(companies.some((company) => company.id === item.maker))
+  }
+  for (const item of [...companies, ...machines, ...deployments, ...commitments, ...milestones]) {
+    assert.equal(new URL(references[item.source]).protocol, 'https:')
+  }
+  for (const vendor of vendors) assert.ok(companies.some((entry) => entry.name === vendor.name))
+  assert.deepEqual(topics.map((entry) => entry.subject), reading)
+  for (const entry of topics) {
+    assert.ok(companies.some((company) => company.topics.some((key) => key === entry.id)))
+    assert.ok(constraints.some((constraint) => constraint.topic === entry.id))
+    for (const key of entry.related) assert.ok(topics.some((other) => other.id === key))
+  }
+})
+
+test('the JSON export separates claims, evidence and illustrative scenarios', async () => {
+  const { GET } = await import('../src/pages/technologies/robotics/data.json.ts')
+  const data = await GET().json()
+  assert.equal(data.illustrativeFleetScenarios.assumptions.base.units, 50_000)
+  assert.ok(data.commitments.every((entry: { resolve: string }) => entry.resolve.length))
+  assert.ok(data.deployments.every((entry: { unknown: string }) => entry.unknown.length))
+  assert.ok(data.milestones.every((entry: { date: string }) => entry.date))
+})

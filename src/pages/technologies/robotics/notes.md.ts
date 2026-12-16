@@ -1,4 +1,5 @@
-import { bmw, firstNineMonths, reading, scale, shift, sources, target, vendors } from '../../../data/robotics.ts'
+import { topics, topicUrl, root } from '../../../data/robotics/library.ts'
+import { bmw, firstNineMonths, scale, shift, sources, target, vendors } from '../../../data/robotics.ts'
 import { assistance, requiredGrowth } from '../../../model/robotics.ts'
 import { currentScale, rows, threshold } from '../../../model/robotics-research.ts'
 
@@ -8,7 +9,7 @@ const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFracti
 export function GET() {
   const notes = `# Humanoid robots | 16 December 2026
 
-[Research page](https://doomanalysis.com/technologies/robotics/)
+[Investigation](https://doomanalysis.com${root}) · [Robots and companies](https://doomanalysis.com${root}data/) · [Dated evidence and company plans](https://doomanalysis.com${root}timeline/) · [Structured data](https://doomanalysis.com${root}data.json)
 
 ## What is actually working?
 
@@ -60,7 +61,7 @@ This calculation assumes unlimited demand, finance and supply. Check actuator or
 
 ## Questions to explore with an agent
 
-${reading.map((item) => `### ${item.name}\n\n${item.question}\n\n[Wikipedia](https://en.wikipedia.org/wiki/${item.wiki}) · [${item.paper}](${item.url})`).join('\n\n')}
+${topics.map(({ id, subject: item }) => `### [${item.name}](https://doomanalysis.com${topicUrl(id)})\n\n${item.question}\n\n[Wikipedia](https://en.wikipedia.org/wiki/${item.wiki}) · [${item.paper}](${item.url})`).join('\n\n')}
 `
   return new Response(notes, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
 }

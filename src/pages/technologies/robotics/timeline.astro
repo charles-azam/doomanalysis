@@ -1,0 +1,68 @@
+---
+import Robotics from '../../../layouts/Robotics.astro'
+import { commitments, milestones, companyUrl, company, references, reviewDate, root } from '../../../data/robotics/library.ts'
+import { scale, target } from '../../../data/robotics.ts'
+import { requiredGrowth } from '../../../model/robotics.ts'
+import { threshold } from '../../../model/robotics-research.ts'
+import { judge, stored } from '../../../data/model.ts'
+import { regimes, questionId } from '../../../data/questions.ts'
+import MockBanner from '../../../components/MockBanner.astro'
+const percent = new Intl.NumberFormat('en-US', {style:'percent',maximumFractionDigits:1})
+const original = requiredGrowth({ ...scale, target })
+---
+<Robotics active="Timeline" kicker="Timeline" title="Robotics timeline" description="Evidence, dated company commitments and changes to the billion-robot calculation.">
+  <MockBanner />
+  <div class="jump"><a href="#evidence">Results</a><a href="#targets">Upcoming tests</a><a href="#calculation">Changes to the calculation</a><a href="#forecast">Jev’s forecast</a></div>
+  <div class="split">
+    <div class="stack">
+      <section id="evidence">
+        <h2>What changed?</h2>
+        <p class="meta">Selected reports by publication date · Reviewed {reviewDate}</p>
+        {milestones.map((event) => (
+          <div class="record" id={event.id}>
+            <div class="meta"><a href={references[event.source]}>{event.date}</a> · {event.kind}</div>
+            <h3>{event.title}</h3>
+            <p>{event.detail}</p>
+            <div class="links"><a href={references[event.source]}>Original report ↗</a><a href={event.link}>{event.label} →</a></div>
+          </div>
+        ))}
+      </section>
+      <section id="calculation">
+        <h2>Why did the required growth rate change?</h2>
+        <p>Both calculations ask how quickly annual shipments would have to grow to reach one billion machines in service at the end of 2050, assuming a ten-year lifetime.</p>
+        <dl class="facts">
+          <div><dt>13 Dec · <a href={references.shipments}>Omdia’s 2025 estimate</a> of 15,000</dt><dd><a href={root + 'notes.md'}>{percent.format(original)}</a></dd></div>
+          <div><dt>16 Dec · <a href={references.tracker}>Counterpoint’s nine-month pace</a> rounded to 50,000 for 2026</dt><dd><a href={root + 'notes.md'}>{percent.format(threshold)}</a></dd></div>
+        </dl>
+        <p>Higher initial shipments reduce the growth required. The trackers may count different machines. We cannot infer a year-on-year growth rate from these two figures.</p>
+        <a href={root + '#part-4'}>See the assumptions and paths →</a>
+      </section>
+      <section id="forecast">
+        <h2>Did the forecast change?</h2>
+        <p>The same stored Jev answers apply. They measure the chance of crossing one billion humanoids at any time before each deadline. The shipment research above is separate.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Jev · {judge.date ?? 'Preview'}</th><th>2050</th><th>2100</th></tr></thead>
+          <tbody>{regimes.map((regime) => (
+            <tr><th scope="row">{regime === 'with' ? 'Superintelligence from 2035' : 'None before 2100'}</th>
+              {[2050,2100].map((year) => {
+                const value = stored[questionId.event('robots', regime, year)]?.value[0]
+                return <td><a href="/robots/#answers">{value === undefined ? 'Unanswered' : percent.format(value)}</a></td>
+              })}
+            </tr>
+          ))}</tbody>
+        </table></div>
+      </section>
+    </div>
+    <aside id="targets">
+      <h2>Upcoming tests</h2>
+      <p class="meta">Company plans as of {reviewDate}. Each has a test for confirmation.</p>
+      {commitments.map((entry) => (
+        <section id={'plan-' + entry.id}>
+          <div class="meta"><a href={references[entry.source]}>{entry.date}</a> · <a href={companyUrl(entry.maker)}>{company(entry.maker).name}</a></div>
+          <h3>{entry.claim}</h3>
+          <p><small>Test for confirmation</small><br/>{entry.resolve}</p>
+        </section>
+      ))}
+    </aside>
+  </div>
+</Robotics>

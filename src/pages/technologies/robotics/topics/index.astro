@@ -1,0 +1,22 @@
+---
+import Robotics from '../../../../layouts/Robotics.astro'
+import { topicUrl, topics, constraints, dataUrl } from '../../../../data/robotics/library.ts'
+---
+<Robotics active="Technologies" kicker="Technologies" title="How a humanoid works" description="Six questions about robot learning, physical control and the evidence from working machines.">
+  <div class="split">
+    <div class="stack">
+      {topics.map(({id, subject, answer}) => (
+        <section>
+          <h2><a href={topicUrl(id)}>{subject.name}</a></h2>
+          <p>{answer}</p>
+          <div class="links"><a href={topicUrl(id)}>Evidence and limitations →</a><a href={subject.url}>{subject.paper}</a></div>
+        </section>
+      ))}
+    </div>
+    <aside>
+      <h2>Start with a failure</h2>
+      {constraints.map((entry) => <a class="block-link" href={topicUrl(entry.topic)}>{entry.question}</a>)}
+      <section><a href={dataUrl + '#deployments'}>What customers report →</a></section>
+    </aside>
+  </div>
+</Robotics>

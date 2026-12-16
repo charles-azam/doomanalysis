@@ -1,0 +1,221 @@
+---
+import Robotics from '../../../layouts/Robotics.astro'
+import { companyUrl, companies, company, topicUrl, topics, machines, milestones, commitments, deployments, references, constraints, timelineUrl, shareOf, countries, root, reviewDate } from '../../../data/robotics/library.ts'
+const sections = ['Robots', 'Companies', 'Deployments', 'Countries', 'Bottlenecks', 'Technologies']
+const fields = [
+  ['maker', 'Maker'], ['height', 'Height'], ['mass', 'Mass'], ['load', 'Rated load'],
+  ['runtime', 'Battery runtime'], ['price', 'Starting price'], ['note', 'How to read it'],
+] as const
+const hasSpecs = (robot: typeof machines[number]) => robot.runtime !== '—'
+const ordered = [...machines].sort((a,b) => Number(hasSpecs(b)) - Number(hasSpecs(a)))
+---
+<Robotics active="Data" kicker="Data" title="Robotics data" description="Compare humanoid robot specifications, manufacturers, customer deployments and adoption by country.">
+  <div class="jump">
+    {sections.map((section) => <a href={'#' + section.toLowerCase()}>{section}</a>)}
+    <a href={timelineUrl}>Promises and results</a>
+    <a download="robotics-data.json" href={root + 'data.json'}>Download JSON ↓</a>
+  </div>
+  <div id="results" role="status" hidden><span></span> <a href={root + 'data/'}>Clear search</a></div>
+
+  <div class="stack" id="tables">
+    <section id="robots">
+      <h2>Robots</h2>
+      <p class="meta">Manufacturer ratings · {reviewDate} · Load tests vary by maker. A dash means the source gives no figure. Imperial measurements are converted to metric and rounded.</p>
+      <p class="meta" id="compare-hint" hidden>Select two or three models to compare. Share the comparison using its URL. <a href="?compare=digit,digit5#robots">Compare Digit 4 and 5</a></p>
+      <div id="comparison" hidden>
+        <div class="flex flex-wrap justify-between gap-2">
+          <strong id="comparison-status"></strong>
+          <button type="button" id="clear-comparison">Clear selection</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Model</th>{machines.map((robot) => <th data-column={robot.id}><a href={companyUrl(robot.maker) + '#' + robot.id}>{robot.name}</a></th>)}</tr></thead>
+            <tbody>{fields.map(([key,label]) => <tr>
+              <th scope="row">{label}</th>
+              {machines.map((robot) => <td data-column={robot.id}>
+                {key === 'maker' ? <a href={companyUrl(robot.maker)}>{company(robot.maker).name}</a> : <a href={references[robot.source]}>{robot[key]}</a>}
+              </td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <a class="source" href={topicUrl('charging')}>How can a shorter battery life lead to more work per day?</a>
+      </div>
+      <div class="scroll">
+        <table class="wide">
+          <thead><tr><th>Model</th><th>Height</th><th>Mass</th><th>Rated load</th><th>Battery runtime</th><th>Starting price</th><th>Source</th></tr></thead>
+          <tbody>{ordered.map((robot) => (
+            <tr data-record data-key={robot.note}>
+              <th scope="row">
+                <div class="flex items-start gap-2">
+                  <input hidden type="checkbox" class="compare" value={robot.id} aria-label={'Compare ' + robot.name} />
+                  <div><a href={companyUrl(robot.maker) + '#' + robot.id}>{robot.name}</a><small>{company(robot.maker).name}</small></div>
+                </div>
+              </th>
+              {hasSpecs(robot) ? [robot.height,robot.mass,robot.load,robot.runtime,robot.price].map((value) => <td>{value === '—' ? value : <a href={references[robot.source]}>{value}</a>}</td>) : <td colspan="5"><small>{robot.note}</small></td>}
+              <td><a href={references[robot.source]}>Source ↗</a></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+
+    </section>
+    <section id="companies">
+      <h2>Companies</h2>
+      <p class="meta"><a href={references.tracker}>Counterpoint · Q3 2026</a> · Global humanoid shipments. A dash means the company is outside the published top five or supplies software.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Company</th><th>Share</th><th>Focus</th><th>Models in this review</th></tr></thead>
+          <tbody>
+            {companies.map((entry) => (
+              <tr data-record data-key={entry.detail}>
+                <th scope="row"><a href={companyUrl(entry.id)}>{entry.name}</a></th>
+                <td>{shareOf(entry.name) === undefined ? '—' : <a href={references.tracker}>{shareOf(entry.name)?.toFixed(1)}%</a>}</td>
+                <td>{entry.role}</td>
+                <td>{machines.some((item) => item.maker === entry.id) ? machines.filter((item) => item.maker === entry.id).map((item) => <a class="mr-3 inline-block" href={companyUrl(entry.id) + '#' + item.id}>{item.name}</a>) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="deployments">
+      <h2>Deployments</h2>
+      <p class="meta">Customer and vendor reports · Totals, operating hours and success rates measure different things.</p>
+      <div class="scroll">
+        <table class="wide">
+          <thead><tr><th>Customer</th><th>Robot</th><th>Task</th><th>Reported result</th><th>Missing measure</th></tr></thead>
+          <tbody>{deployments.map((entry) => (
+            <tr data-record data-key={company(entry.maker).name}>
+              <th scope="row">{entry.customer}<small>{entry.scope}</small></th>
+              <td><a href={companyUrl(entry.maker)}>{entry.model}</a></td>
+              <td>{entry.task}</td><td><a href={references[entry.source]}>{entry.result}</a></td><td>{entry.unknown}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </section>
+    <section id="countries">
+      <h2>Countries</h2>
+      <p class="meta"><a href={references.density}>International Federation of Robotics · 2025</a> · All industrial robots per 10,000 manufacturing employees. Humanoids have no separate count here.</p>
+      <div class="nations">
+        {countries.map(([name,count]) => <a data-record href={references.density}><span>{name}</span><b>{count.toLocaleString('en-US')}</b></a>)}
+      </div>
+      <p class="meta">New installations tell a different story. In 2025 China added <a href={references.installations}>354,226 of 603,307 industrial robots worldwide</a>.</p>
+    </section>
+    <section id="bottlenecks">
+      <h2>Bottlenecks</h2>
+      <p class="meta">Research questions · Each link opens the evidence and a test for improvement.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Constraint</th><th>Question</th><th>What to measure</th></tr></thead>
+          <tbody>{constraints.map((entry) => <tr data-record>
+            <th scope="row"><a href={topicUrl(entry.topic)}>{entry.name}</a></th><td>{entry.question}</td><td>{entry.metric}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <section id="technologies">
+      <h2>Technologies</h2>
+      {topics.map(({id,subject,answer,mechanism,result}) => <div data-record data-key={answer + ' ' + mechanism + ' ' + result} class="record">
+        <a href={topicUrl(id)}>{subject.name}</a><p>{subject.question}</p>
+      </div>)}
+    </section>
+    <section id="reports" hidden>
+      <h2>Reports and plans</h2>
+      {milestones.map((entry) => <a data-record class="block-link" href={timelineUrl + '#' + entry.id} data-key={entry.detail}>{entry.date} · {entry.title}</a>)}
+      {commitments.map((entry) => <a data-record class="block-link" href={timelineUrl + '#plan-' + entry.id} data-key={company(entry.maker).name}>{entry.date} · {entry.claim}</a>)}
+    </section>
+  </div>
+</Robotics>
+<style>
+  [hidden] { display:none !important }
+  #robots:target { background:transparent }
+  .wide tr > :first-child { position:sticky; left:0; background:white }
+  .wide thead tr > :first-child { background:var(--surface-2) }
+  #comparison table { min-width:0 }
+  #comparison[data-count="3"] table { min-width:32rem }
+  .scroll table { min-width:32rem }
+  .scroll .wide { min-width:47rem }
+  .wide th:first-child { width:11rem }
+  input.compare { margin-top:.26rem; cursor:pointer; accent-color:var(--teal); min-width:1rem; height:1rem }
+  #results { padding:.7rem 0 1.15rem }
+  #results a { margin-left:.65rem }
+  #comparison { background:#f4f9f8; padding:.9rem; margin:.8rem 0 }
+  #comparison button { color:var(--teal); text-decoration:underline; cursor:pointer }
+  #comparison table { table-layout:fixed }
+  #comparison th:first-child { width:7rem }
+  #comparison td a, .wide td a { text-decoration:none; color:inherit }
+  #comparison td a:hover, .wide td a:hover { text-decoration:underline; color:var(--teal) }
+  .nations { display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:0 2rem; margin:.9rem 0 }
+  .nations a:not([hidden]) { display:flex; justify-content:space-between; border-bottom:1px solid var(--grid); padding:.48rem 0; text-decoration:none; font-size:.9rem }
+  b { font-weight:550; font-variant-numeric:tabular-nums }
+  @media(max-width:540px) {
+    #comparison { padding:.35rem; font-size:.8rem }
+    #comparison th:first-child { width:5.2rem }
+    #comparison td, #comparison th { overflow-wrap:anywhere; font-size:.76rem; padding:.45rem .25rem }
+  }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.research-menu form')!
+  const search = form.querySelector('input')!
+  const message = document.querySelector<HTMLElement>('#results')!
+  const controls = [...document.querySelectorAll<HTMLInputElement>('input.compare')]
+  const comparison = document.querySelector<HTMLElement>('#comparison')!
+  const params = new URLSearchParams(location.search)
+  search.value = params.get('q') ?? ''
+  const selected = (params.get('compare') ?? '').split(',').slice(0,3)
+  for (const control of controls) {
+    control.hidden = false
+    control.checked = selected.includes(control.value)
+    control.addEventListener('change', () => {
+      update()
+      if (control.checked && controls.filter((box) => box.checked).length > 1) comparison.scrollIntoView({ block: 'start' })
+    })
+  }
+  document.querySelector<HTMLElement>('#compare-hint')!.hidden = false
+  function update() {
+    const ids = controls.filter((box) => box.checked).map((box) => box.value)
+    const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+    const url = new URL(location.href)
+    if (words.length) url.hash = ''
+    if (words.length) url.searchParams.set('q', search.value)
+    else url.searchParams.delete('q')
+    if (ids.length) url.searchParams.set('compare', ids.join(','))
+    else url.searchParams.delete('compare')
+    if (url.href !== location.href) history.replaceState(null, '', url)
+    let count = 0
+    for (const group of document.querySelectorAll<HTMLElement>('#tables section')) {
+      if (group.id === 'reports' && !words.length) {
+        group.hidden = true
+        continue
+      }
+      let matches = 0
+      for (const item of group.querySelectorAll<HTMLElement>('[data-record]')) {
+        const text = (item.textContent + ' ' + (item.dataset.key ?? '')).toLowerCase()
+        item.hidden = !words.every((word) => text.includes(word))
+        if (!item.hidden) matches++
+      }
+      group.hidden = matches === 0 && !(group.id === 'robots' && ids.length)
+      count += matches
+    }
+    message.hidden = words.length === 0
+    message.querySelector('span')!.textContent = count ? count + (count === 1 ? ' match' : ' matches') : 'No matches. Try a model, customer or technology.'
+    for (const box of controls) box.disabled = ids.length >= 3 && !box.checked
+    comparison.hidden = !ids.length
+    comparison.dataset.count = String(ids.length)
+    comparison.querySelector<HTMLElement>('.scroll')!.hidden = ids.length < 2
+    comparison.querySelector('strong')!.textContent = ids.length === 1 ? controls.find((box) => box.checked)!.getAttribute('aria-label') + ' with another model below' : 'Comparing ' + ids.length + ' models'
+    for (const cell of comparison.querySelectorAll<HTMLElement>('[data-column]')) cell.hidden = !ids.includes(cell.dataset.column!)
+  }
+  search.addEventListener('input', update)
+  form.addEventListener('submit', (event) => { event.preventDefault(); update() })
+  document.querySelector('#clear-comparison')!.addEventListener('click', () => {
+    for (const box of controls) box.checked = false
+    update()
+  })
+  document.querySelectorAll<HTMLAnchorElement>('.jump a[href^="#"]').forEach((link) => link.addEventListener('click', () => {
+    search.value = ''
+    update()
+  }))
+  update()
+</script>

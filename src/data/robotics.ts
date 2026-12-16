@@ -11,6 +11,7 @@ export const sources = {
   tactile: 'https://people.csail.mit.edu/yuan_wz/GelSight1/ICRA15_2740_FI.pdf#page=1',
   simulation: 'https://arxiv.org/abs/2404.05695',
   training: 'https://www.figure.ai/news/scaling-helix-logistics',
+  digit5: 'https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale',
   operators: 'https://doi.org/10.1093/qje/qjae005',
 }
 
@@ -50,6 +51,11 @@ export const reading = [
     name: 'Actuators',
     wiki: 'Actuator', paper: 'Figure’s BMW report', url: sources.figure,
     question: 'Why can a robot lift a part once yet struggle to repeat the motion all day?',
+  },
+  {
+    name: 'Battery life and charging',
+    wiki: 'Battery_charger', paper: 'Agility’s Digit 5 announcement', url: sources.digit5,
+    question: 'Can a robot with a shorter battery life do more work in a day?',
   },
 ]
 
