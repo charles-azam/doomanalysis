@@ -1,0 +1,21 @@
+import { firstNineMonths, scale, target } from '../data/robotics.ts'
+import { fleetAt, requiredGrowth } from './robotics.ts'
+
+// Round the nine-month pace to one significant digit. This is a scenario, not an annual observation.
+const units = Math.round(firstNineMonths * 12 / 9 / 10_000) * 10_000
+export const currentScale = { ...scale, base: { year: 2026, units } }
+export const threshold = requiredGrowth({ ...currentScale, target })
+export const projections = [0.2, 0.3, 0.4, threshold].map((growth) => ({
+  growth,
+  fleet2035: fleetAt({ ...currentScale, end: 2035, growth }).fleet,
+  fleet2050: fleetAt({ ...currentScale, growth }).fleet,
+  shipped2050: fleetAt({ ...currentScale, growth }).shipped,
+}))
+
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
+export const rows = projections.map(({ growth, fleet2035, fleet2050, shipped2050 }) => ({
+  growth: growth === threshold ? `≈${(growth * 100).toFixed(1)}%` : `${growth * 100}%`,
+  early: compact.format(fleet2035),
+  late: compact.format(fleet2050),
+  annual: compact.format(shipped2050),
+}))

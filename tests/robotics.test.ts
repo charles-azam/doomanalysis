@@ -39,3 +39,19 @@ test('robotics page uses ten surviving cohorts and one billion in service', () =
     }
   }
 })
+
+test('research notes and page share the rounded 2026 scenario and the unrounded threshold', async () => {
+  const { currentScale, rows, threshold } = await import('../src/model/robotics-research.ts')
+  const { GET } = await import('../src/pages/technologies/robotics/notes.md.ts')
+  const { reading, sources } = await import('../src/data/robotics.ts')
+  assert.deepEqual(currentScale.base, { year: 2026, units: 50_000 })
+  assert.equal(Math.round(threshold * 1000), 440)
+  const cohortSum = Array.from({ length: 10 }, (_, i) => 50_000 * (1 + threshold) ** (15 + i))
+    .reduce((sum, units) => sum + units, 0)
+  assert.equal(Math.round(cohortSum), target)
+  assert.deepEqual(rows[1], { growth: '30%', early: '2.13M', late: '109M', annual: '27.1M' })
+  const notes = await GET().text()
+  for (const { growth, early, late, annual } of rows) assert.ok(notes.includes(`| ${growth} | ${early} | ${late} | ${annual} |`))
+  for (const { question } of reading) assert.ok(notes.includes(question))
+  for (const source of Object.values(sources)) assert.ok(notes.includes(source))
+})

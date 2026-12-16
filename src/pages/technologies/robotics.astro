@@ -1,371 +1,125 @@
 ---
 import Base from '../../layouts/Base.astro'
-import MockBanner from '../../components/MockBanner.astro'
-import { chainOf } from '../../data/chains.ts'
-import { chainMeta } from '../../data/chain-meta.ts'
-import { stored } from '../../data/model.ts'
-import { eventText, questionId, questions, regimes } from '../../data/questions.ts'
-import { bmw, density, g1, industrial, scale, shift, skills, sources, target } from '../../data/robotics.ts'
-import { assistance, fleetAt, requiredGrowth } from '../../model/robotics.ts'
+import { bmw, firstNineMonths, reading, sources, vendors } from '../../data/robotics.ts'
+import { currentScale, rows } from '../../model/robotics-research.ts'
 
-const facts = chainOf('robots')!.facts
-function fact({ id }: { id: string }) {
-  const match = facts.find((item) => item.id === id)
-  if (!match) throw new Error(`Missing robotics source: ${id}`)
-  return { ...match, href: `/robots/#fact-${id}` }
-}
-const vehicles = fact({ id: 'vehicles_world' })
-const joints = fact({ id: 'g1_actuators' })
-const sales = fact({ id: 'unitree_research_share' })
-const inputs = [
-  { id: 'magnet_re_refined_china', name: 'Four magnet metals', unit: 'refined output · 2024', holder: 'China', prefix: '' },
-  { id: 'magnets_china', name: 'Neodymium magnets', unit: 'output · 2024', holder: 'China', prefix: '≥' },
-  { id: 'li_ion_china_share', name: 'Lithium-ion cells', unit: 'production capacity', holder: 'China', prefix: '≈' },
-  { id: 'tsmc_share', name: 'Chip foundries', unit: 'market share', holder: 'TSMC', prefix: '≈' },
-  { id: 'sony_sensor_share', name: 'CMOS sensors', unit: 'revenue · 2025', holder: 'Sony', prefix: '≈' },
-].map((item) => ({ ...item, source: fact({ id: item.id }) })).sort((a,b) => b.source.value - a.source.value)
-
-const help = [0.96, 0.99, 0.999].map((success) => ({ success, ...assistance({ ...shift, success }) }))
-const growth = requiredGrowth({ ...scale, target })
-const annual = fleetAt({ ...scale, growth }).shipped
-const paths = [0.2, 0.3, 0.4, 0.5].map((rate) => ({ rate, ...fleetAt({ ...scale, growth: rate }) }))
-const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
-const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-const forecasts = eventText.robots.years.flatMap((year) => regimes.map((regime) => {
-  const id = questionId.event('robots', regime, year)
-  const question = questions.find((item) => item.id === id)!
-  return { id, year, regime, question, answer: stored[id] }
-}))
-const sections = ['Skills', 'Full shift', 'Hardware', 'Factories', 'Scale', 'Forecast']
-const growthExamples = [0.5, 0.2, 0.1]
-const delays = [2025, 2030, 2035].map((year) => ({
-  year, rate: requiredGrowth({ ...scale, base: { ...scale.base, year }, target }),
-}))
-const highestRate = Math.max(...delays.map(({ rate }) => rate))
+const notes = '/technologies/robotics/notes.md'
+const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base title="Robotics" description="What AI can teach a robot, how often a worker has to step in and what it would take to put a billion humanoids to work." active="robotics">
-  <MockBanner />
-  <article style={`--robot: ${chainMeta.robots.color}`}>
+<Base title="Humanoid robots" active="robotics" description="What humanoid robots do today, who ships them, where they fail and what a billion working machines by 2050 would require.">
+  <article>
     <header>
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 class="serif text-5xl tracking-tight">Robotics</h1>
-        <span class="caption">Technology research · 13 Dec 2026</span>
+      <div>
+        <p class="meta">Technology research &nbsp; / &nbsp; 16 December 2026</p>
+        <h1 class="serif">Humanoid robots</h1>
       </div>
-      <nav aria-label="Robotics sections">
-        {sections.map((name, i) => <a href={`#part-${i}`}>{name}</a>)}
-        <a href="/robots/">Supply chain ↗</a>
-      </nav>
+      <a href={notes} download="robotics-research.md" class="notes">Research notes for your agent ↓ <span>Markdown</span></a>
     </header>
+    <div class="columns">
+      <div class="brief">
+        <section id="part-0">
+          <h2>What can they do today?</h2>
+          <p>Humanoids already do paid, repetitive work. In a Georgia warehouse, Agility’s Digit has <a href={sources.gxo}>moved over 100,000 containers for GXO</a>. At BMW, Figure 02 handled <a href={sources.bmw}>over {numbers.format(bmw.partsOver)} sheet-metal parts in about {numbers.format(bmw.hoursAbout)} operating hours</a>.</p>
+          <p>At Mercedes-Benz, one AI model tracked the job while another controlled the arms and hands of Apptronik’s Apollo 2. Google DeepMind reports <a href={sources.gemini}>96% success picking and packing metal brackets</a>.</p>
+        </section>
 
-    <div class="pair" id="part-0">
-      <section class="card">
-        <h2>What can a robot learn?</h2>
-        <p>Task success · Selected examples from <a href={sources.gemini}>Google DeepMind’s evaluation</a> · Higher is better</p>
-        <div class="skill heading"><span>Gemini Robotics</span><span class="axis"><span>0%</span><span>50%</span><span>100%</span></span><span>v2</span><span>v2.5</span></div>
-        {skills.map(({task, before, after}) => (
-          <a class="skill row" href={sources.gemini} aria-label={`${task}. Gemini Robotics 2, ${before}%. Version 2.5, ${after}%. Google DeepMind`}>
-            <span>{task}</span>
-            <span class="plot" aria-hidden="true"><i style={`left:${before}%;width:${after-before}%`}></i></span>
-            <span class="caption">{before}%</span><b>{after}%</b>
-          </a>
-        ))}
-        <details><summary>How were these tasks chosen?</summary>
-          <p>Google reports testing 200 tasks. Its chart descriptions give both scores for these eight. The examples cannot tell us the average improvement or how often a worker had to help.</p>
-        </details>
-      </section>
+        <section id="part-1">
+          <h2>What still limits them?</h2>
+          <p>A missed pick can cost seconds if the robot retries, or minutes if a person has to step in. At BMW, <a href={sources.figure}>Figure targeted zero human resets per shift</a>. It identified the forearm as the main hardware failure point and left the actual reset rate unpublished.</p>
+          <p class="judgment"><em>Our test for adoption</em> Compare cost per accepted part for a humanoid, a worker and a fixed arm. Include remote help, repairs, rejects and downtime.</p>
+        </section>
 
-      <section class="card">
-        <h2>Can it work a shift alone?</h2>
-        <p>Two factory pilots · Company reports · Different tasks and machines</p>
-        <h3>BMW <small>Spartanburg · Figure 02</small></h3>
-        <div class="equation">
-          <a href={sources.bmw}><b>&gt;{bmw.partsOver.toLocaleString('en-US')}</b>parts moved</a>
-          <span>÷</span><a href={sources.bmw}><b>≈{bmw.hoursAbout.toLocaleString('en-US')}</b>operating hours</a>
-          <span>≈</span><button popovertarget="throughput"><b>{Math.round(bmw.partsOver / bmw.hoursAbout)}</b>parts / hour</button>
-        </div>
-        <div id="throughput" class="why-panel" popover>
-          <h3>Parts per operating hour</h3>
-          <p><a href={sources.bmw}>BMW</a> gives rounded totals for the sheet-metal task. Dividing 90,000 by 1,250 gives roughly 72. To calculate labour saved we need the previous staffing level and time spent supervising and fixing the robot.</p>
-        </div>
-        <a class="line" href={sources.figure}><span>Figure’s target for human resets</span><b>0 per shift</b></a>
-        <div class="line"><span>Resets observed per shift</span><strong>Undisclosed</strong></div>
-        <h3>Mercedes-Benz <small>Apptronik · Apollo 2</small></h3>
-        <a class="line" href={sources.gemini}><span>Picking and packing parts · Google</span><b>96% success</b></a>
-        <div class="line"><span>Time spent helping the robot</span><strong>Undisclosed</strong></div>
-        <details><summary>What failed on the BMW line?</summary>
-          <p><a href={sources.figure}>Figure</a> identified the forearm as the most frequent source of hardware failure. Its placement target exceeded 99% of cycles, each involving three parts. The report gives no achieved rate for human resets.</p>
-        </details>
-      </section>
-    </div>
+        <section id="part-2">
+          <h2>Who leads?</h2>
+          <p>Counterpoint’s global shipment leaders in Q3 2026 were {vendors.slice(0,3).map(({name, share}, i) => <>{i === 2 ? ' and ' : i === 1 ? ', ' : ''}<a href={sources.tracker}>{name} ({share}%)</a></>)}. Services such as retail and visitor guidance accounted for most of the growth.</p>
+          <p>On factory floors, the established alternatives include industrial robots from <a href={sources.industrial}>ABB, Epson, FANUC, Kawasaki, Yaskawa and KUKA</a>. <a href="/robots/">See who supplies the components</a>.</p>
+        </section>
 
-    <section class="card">
-      <h2>Where does a language model help?</h2>
-      <p>From an instruction to a physical action · Open a step for the evidence</p>
-      <div class="flow">
-        <details><summary>Recognise the object</summary>
-          <p><a href={sources.rt2}>RT-2</a> combined images and language from the web with robot demonstrations. In Google’s unfamiliar scenarios, RT-1 succeeded 32% of the time and RT-2 reached 62%. This was a separate test in 2023.</p></details>
-        <details><summary>Plan the job</summary>
-          <p>Which parts are still missing? <a href={sources.gemini}>Google’s reasoning model</a> followed the stages of the Mercedes job and kept track of what had already happened.</p></details>
-        <details><summary>Move the hands</summary>
-          <p>A vision-language-action model takes camera images and an instruction and predicts movements. <a href={sources.gemini}>Gemini Robotics 2.5</a> controlled the arms and hands. <a href="/robots/#fact-groot_release">NVIDIA’s GR00T N1</a> is another example.</p></details>
-        <details><summary>Learn from failures</summary>
-          <p><a href={sources.gemini}>Google</a> describes using a general model to analyse video and generate simulated practice scenes. A useful test would count real demonstrations needed to reach the same success rate in a new factory.</p></details>
+        <section id="part-3">
+          <h2>What comes next?</h2>
+          <p>GXO plans to introduce Digit at <a href={sources.gxo}>two more US sites in early 2027</a>. Can the same robot learn a new warehouse layout with fewer hours of engineering? Watch how long setup takes and how many machines one person can support.</p>
+        </section>
+
+        <section id="part-4">
+          <h2>How many could be working by 2050?</h2>
+          <p><a href={sources.tracker}>Counterpoint estimates over {numbers.format(firstNineMonths)} shipments</a> in the first nine months of 2026. For scale, round that pace to <a href={notes}>{numbers.format(currentScale.base.units)} for the year</a>. Assume every robot enters service for {currentScale.life} years.</p>
+          <table>
+            <caption>Illustrative paths · Fleet equals the last ten years of shipments</caption>
+            <thead>
+              <tr><th scope="col">Annual shipment<br/>growth</th><th scope="col">In service<br/>2035</th><th scope="col">In service<br/>2050</th><th scope="col">Shipped<br/>in 2050</th></tr>
+            </thead>
+            <tbody>
+              {rows.map(({growth, early, late, annual}) => (
+                <tr>
+                  <th scope="row"><a href={notes}>{growth}</a></th>
+                  <td><a href={notes}>{early}</a></td><td><a href={notes}>{late}</a></td><td><a href={notes}>{annual}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p id="part-5">On the billion-robot path, factories ship about <a href={notes}>{rows.at(-1)?.annual} machines in 2050 alone</a>. The fleet includes research and service robots. Its size tells us little about how many jobs it replaces.</p>
+          <div class="references"><a href={notes}>Calculations and assumptions</a><a href="/robots/#answers">Jev’s forecasts with and without superintelligence</a></div>
+        </section>
       </div>
-    </section>
 
-    <div class="pair" id="part-1">
-      <section class="card">
-        <h2>How much human help?</h2>
-        <p>Illustration · 1,000 attempts · Five minutes of help per failure · Lower is better</p>
-        <div class="barrow heading"><span>Unaided success</span><span>Worker time</span><span>Calls</span><span>Minutes</span></div>
-        {help.map((entry) => (
-          <button class="barrow row" popovertarget="help">
-            <b>{percent.format(entry.success)}</b><span class="track"><i style={`width:${entry.minutes/help[0].minutes*100}%`}></i></span>
-            <span>{Math.round(entry.calls)}</span><b>{Math.round(entry.minutes)}</b>
-          </button>
-        ))}
-        <div id="help" class="why-panel" popover>
-          <h3>Expected time spent helping</h3>
-          <p>Multiply attempts by the failure rate, then by minutes per call. At 96% unaided success, 1,000 × 4% × 5 gives 200 minutes. At 99.9% it gives five minutes. These are hypothetical rates. The factory pilots did not report this measure.</p>
-          <p>If a robot can retry on its own, count only the failures that reach a person. Several robots can also need help at once.</p>
-        </div>
-        <details><summary>What would prove it can work alone?</summary>
-          <p>Record the share of complete shifts with no human help at the required speed and quality. Include remote operators, jam clearing, battery changes and rejected parts. Report the number of shifts and how often the product changed.</p>
-        </details>
-      </section>
-      <section class="card">
-        <h2>What does a useful hour cost?</h2>
-        <p>Hardware alone · <a href={sources.unitree}>Unitree G1 from {dollars.format(g1.startingPrice).split('.')[0]}</a> · Excludes tax and shipping</p>
-        <div class="costs">
-          {[1000, 5000, 10000].map((hours) => (
-            <button popovertarget="price"><b>{dollars.format(g1.startingPrice / hours)}</b>{hours.toLocaleString('en-US')} useful hours</button>
-          ))}
-        </div>
-        <div id="price" class="why-panel" popover>
-          <h3>Purchase price per productive hour</h3>
-          <p>Divide the <a href={sources.unitree}>entry price</a> by assumed lifetime hours of useful work, with no resale value. At 5,000 hours that gives $13,500 ÷ 5,000 = $2.70 per hour. Unitree does not guarantee these lifetimes. Neither pilot used a G1.</p>
-        </div>
-        <details><summary>When is a humanoid cheaper than a fixed arm?</summary>
-          <p>Compare cost per accepted part at the same quality. Count purchase, tooling, finance, programming, space, power, repairs and human help. A machine that can switch jobs may earn back its price across several short production runs. The pilots leave that comparison open.</p>
-        </details>
-      </section>
-    </div>
-
-    <div class="pair" id="part-2">
-      <section class="card">
-        <h2>Who makes the parts?</h2>
-        <p>Selected global markets · Each share opens its Wikipedia quote · Different denominators</p>
-        {inputs.map(({name, unit, holder, prefix, source}) => (
-          <a class="supply row" href={source.href} title={source.label}>
-            <span>{name}<small>{unit}</small></span><span>{holder}</span>
-            <span class="track"><i style={`width:${source.value*100}%`}></i></span>
-            <b>{prefix}{percent.format(source.value)}</b>
-          </a>
-        ))}
-        <details><summary>Would an interruption stop production?</summary>
-          <p>Concentration measures exposure. To estimate lost production, check available inventories, alternate suppliers and the time it takes to qualify a substitute. The four metals are neodymium, praseodymium, dysprosium and terbium.</p>
-        </details>
-      </section>
-      <section class="card">
-        <h2>What could better AI fix?</h2>
-        <p>Engineering hypotheses · What to measure on the same job</p>
-        <div class="hypothesis"><b>Hands</b><span>Can a better grip policy compensate for cheaper <a href={sources.shipments}>touch sensors</a>? Count damaged or dropped objects per batch.</span></div>
-        <div class="hypothesis"><b>Joints</b><span>Can design software make the <a href={sources.figure}>forearm</a> last longer? Compare hours between repairs under the same load.</span></div>
-        <div class="hypothesis"><b>Power</b><span>The <a href={sources.unitree}>G1 lists about {g1.batteryHoursAbout} hours</a> per charge. Test whether better motion planning reduces energy per accepted part.</span></div>
-        <div class="hypothesis"><b>Compute</b><span>Can a smaller model run on the robot? Compare response time and <a href="/compute/">chip cost</a> at equal success rates.</span></div>
-      </section>
-    </div>
-
-    <div class="pair" id="part-3">
-      <section class="card">
-        <h2>Where are factories already automated?</h2>
-        <p><a href={sources.density}>IFR · 2025</a> · Industrial robots per 10,000 manufacturing workers · Selected countries</p>
-        <div class="mt-4">
-          {density.map(({country, count}) => (
-            <a class="country row" href={sources.density}><span>{country}</span><span class="track"><i style={`width:${count/density[0].count*100}%`}></i></span><b>{count.toLocaleString('en-US')}</b></a>
-          ))}
-        </div>
-        <details><summary>Why does China rank lower here?</summary>
-          <p>This chart divides the installed fleet by the manufacturing workforce. By new installations alone, <a href={sources.installations}>China accounted for {industrial.china.toLocaleString('en-US')} of {industrial.world.toLocaleString('en-US')} worldwide</a>. Industrial robots include specialised machines. These counts cannot measure humanoid adoption.</p>
-        </details>
-      </section>
-      <section class="card">
-        <h2>What happens to displaced workers?</h2>
-        <p><a href={sources.operators}>US telephone exchanges · Feigenbaum &amp; Gross · QJE, 2024</a></p>
-        <h3>Women entering the workforce</h3>
-        <p>As automatic switches replaced operators, clerical and service jobs absorbed new entrants. Overall employment for later cohorts held up.</p>
-        <h3>Women already working as operators</h3>
-        <p>A decade later, former operators were more likely to have moved into lower-paying occupations or to have left work.</p>
-        <details><summary>What should we track in robotics?</summary>
-          <p>Follow displaced workers’ earnings, time out of work and job satisfaction separately from hiring among new entrants. Compare plants doing similar work before adoption. The telephone study supplies a question to test, without predicting the size of the effect.</p>
-        </details>
-        <details><summary>Do robot sales tell us how many jobs changed?</summary>
-          <p>Buyers may be testing the machine. Research and education accounted for <a href={sales.href}>about {percent.format(sales.value)} of Unitree’s humanoid revenue</a> in the first three quarters of 2025. Measuring displaced work requires hours spent on production jobs.</p>
-        </details>
-      </section>
-    </div>
-
-    <div class="pair" id="part-4">
-      <section class="card">
-        <h2>A billion humanoids by 2050?</h2>
-        <p>Illustration · <a href={sources.shipments}>Omdia estimates 15,000 shipped in 2025</a> · Ten years in service</p>
-        <div class="path heading"><span>Annual growth</span><span>Fleet at end of 2050</span><span>Units</span></div>
-        {paths.map(({rate, fleet}) => (
-          <button class="path row" popovertarget="fleet">
-            <span>+{percent.format(rate)}</span>
-            <span class="track"><i style={`width:${fleet/paths[3].fleet*100}%`}></i></span>
-            <b>{compact.format(fleet)}</b>
-          </button>
-        ))}
-        <button class="line" popovertarget="fleet"><span>Annual growth needed to reach one billion</span><b>{percent.format(growth)}</b></button>
-        <button class="line" popovertarget="fleet"><span>Shipments in 2050 at that rate</span><b>{compact.format(annual)}</b></button>
-        <div id="fleet" class="why-panel" popover>
-          <h3>Which robots are still working?</h3>
-          <p>Start with <a href={sources.shipments}>{scale.base.units.toLocaleString('en-US')} shipments in {scale.base.year}</a>. Multiply the previous year’s shipments by one plus the growth rate each year. Every shipment enters service. Retire each machine after {scale.life} years.</p>
-          <p>Add deliveries from {scale.end-scale.life+1} through {scale.end}. At 40% growth the last year contributes {compact.format(paths[2].shipped)} machines to a fleet of {compact.format(paths[2].fleet)}. We solve for the rate that gives a billion, rounding only for display.</p>
-          <p>With a five-year life, required growth rises to {percent.format(requiredGrowth({ ...scale, life: 5, target }))}. These examples assume demand for every robot built.</p>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Could robots build more robots?</h2>
-        <p>Illustration · Annual production at the billion-robot threshold</p>
-        <button class="line" popovertarget="motors"><span>Robots per motor vehicle built in 2025</span><b>{(annual/vehicles.value).toFixed(2)}×</b></button>
-        <button class="line" popovertarget="motors"><span>Joint motors at the base G1 count</span><b>{compact.format(annual*joints.value)}</b></button>
-        <div id="motors" class="why-panel" popover>
-          <h3>Scale of production</h3>
-          <p><button popovertarget="fleet">{compact.format(annual)} robots</button> ÷ <a href={vehicles.href}>{vehicles.written} vehicles</a> compares unit counts only. The same number of robots × <a href={joints.href}>{joints.written} actuators</a> gives the annual joint count for one possible design, excluding spares.</p>
-        </div>
-        <h3>What if assembly took no time?</h3>
-        <p>Maximum output gain when one step follows another and all other steps take just as long</p>
-        <div class="costs">
-          {growthExamples.map((share) => (
-            <button popovertarget="loop"><b>{(1/(1-share)).toFixed(2)}×</b>{percent.format(share)} of time saved</button>
-          ))}
-        </div>
-        <div id="loop" class="why-panel" popover>
-          <h3>Where the next limit appears</h3>
-          <p>Suppose assembly takes 20 of 100 hours in a serial process. Even instantaneous assembly leaves 80 hours. Output per hour rises by at most 100 ÷ 80 = 1.25×. On a parallel line, speeding up assembly may do nothing if motor deliveries already limit output.</p>
-          <p>To test whether the effect compounds, measure how many extra robots one deployed robot enables the factory to ship over its working life. Deduct replacements and check <a href="/materials/">materials</a>, <a href="/energy/">power</a> and supplier capacity at each expansion.</p>
-        </div>
-      </section>
-    </div>
-    <section class="card">
-      <h2>How much would a five-year head start buy?</h2>
-      <p>Illustration · Shipments stay at <a href={sources.shipments}>15,000 per year</a> until factories expand · Ten-year service life</p>
-      <div class="timing heading"><span>Last flat year</span><span>Annual growth needed to reach one billion by 2050</span><span>Growth</span></div>
-      {delays.map(({year, rate}) => (
-        <button class="timing row" popovertarget="timing"><span>{year}</span><span class="track"><i style={`width:${rate/highestRate*100}%`}></i></span><b>{percent.format(rate)}</b></button>
-      ))}
-      <div id="timing" class="why-panel" popover>
-        <h3>Earlier design or earlier production?</h3>
-        <p>Hold <button popovertarget="fleet">the fleet calculation</button> fixed and change the year shipments begin growing. Starting after 2030 leaves 20 annual increases. Starting after 2035 leaves 15.</p>
-        <p>Even doubling shipments every year after 2035 leaves only {compact.format(fleetAt({ ...scale, base: { ...scale.base, year: 2035 }, growth: 1 }).fleet)} robots in service at the end of 2050.</p>
-        <p>Suppose AI finishes a design in 2030 instead of 2035. If suppliers and financing are ready in 2030, factories can use all five years. If the motor plant still opens in 2035, the earlier design buys no extra production time.</p>
-      </div>
-    </section>
-    <section class="card" id="part-5">
-      <h2>Will the fleet ever exceed a billion?</h2>
-      <p>Jev’s probability before each deadline · Open a bar for the question and its assumptions</p>
-      <div class="predictions">
-        {forecasts.map(({id, year, regime, question, answer}) => (
-          <div>
-            <button class="prediction row" popovertarget={id}>
-              <span>{year} · {regime === 'with' ? 'With superintelligence' : 'Without superintelligence'}</span>
-              {answer ? <><span class="track"><i style={`background:var(--${regime}-si);width:${100*answer.value[0]}%`}></i></span><b>{percent.format(answer.value[0])}</b></> : <span>Not yet answered</span>}
-            </button>
-            <div class="why-panel" popover id={id}>
-              <h3>{question.ask}</h3>
-              <p>{question.assume.join(' ')}</p>
-              {answer?.forms.map((form) => <div class="line"><span>{form.name}</span><b>{percent.format(form.value[0])}</b></div>)}
-              <p>Jev’s mean across question forms. <a href="/robots/#answers">See the questions</a> and facts on <a href="/robots/">robots</a>, <a href="/compute/">compute</a> and <a href="/materials/">materials</a>. The new research and calculations on this page were outside that request.</p>
+      <aside>
+        <h2>Which technologies matter?</h2>
+        <p class="meta">Questions to ask your agent, with a starting point and a technical source for each.</p>
+        {reading.map(({name, question, wiki, paper, url}) => (
+          <section>
+            <h3>{name}</h3>
+            <p>{question}</p>
+            <div class="references">
+              <a href={`https://en.wikipedia.org/wiki/${wiki}`}>Wikipedia</a>
+              <a href={url}>{paper}</a>
             </div>
-          </div>
+          </section>
         ))}
-      </div>
-      <details><summary>How does the forecast relate to the growth calculation?</summary>
-        <p>Jev estimates the chance of crossing the threshold at any time before each deadline. The arithmetic asks how fast shipments would have to grow to reach it at the end of 2050. No growth rate has been assigned a probability here.</p>
-      </details>
-    </section>
+      </aside>
+    </div>
   </article>
 </Base>
 
 <style>
-  article { display:grid; gap:1rem; font-size:.875rem; font-variant-numeric:tabular-nums; --sub:#615f5b; --deep:#006a74 }
-  header { padding:.375rem 0 .25rem }
-  nav { display:flex; flex-wrap:wrap; gap:.625rem 1.5rem; margin-top:1rem; font-weight:500 }
-  nav a:last-child { color:var(--deep) }
-  .pair { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
-  [id^="part"] { scroll-margin-top:7rem }
-  section { padding:1.35rem; min-width:0 }
-  h2 { font:1.45rem/1.2 var(--serif); letter-spacing:-.02em }
-  h2::before { content:''; display:inline-block; width:.6rem; height:.6rem; background:var(--robot); border-radius:2px; margin-right:.6rem; vertical-align:.1em }
-  h3 { margin-top:1.2rem; font-weight:600; font-size:1rem }
-  h3 small { margin-left:.4rem }
-  .caption, small, h2+p, .heading, h3+p:has(+.costs) { color:var(--sub); font-size:.78rem; font-weight:400 }
-  p { line-height:1.55; margin-top:.4rem }
-  p a, p button, .hypothesis a, .line a { text-decoration:underline dotted; text-underline-offset:3px }
-  button, summary { cursor:pointer }
-  button, .row { text-align:left; width:100% }
-  a:hover, button:hover, summary:hover { color:var(--deep); text-decoration:underline }
-  .row:hover, .line:hover { background:var(--surface-2) }
-  b { font-weight:600 }
-  strong { font-weight:500; color:var(--sub) }
-  .row,.heading { display:grid; align-items:center; gap:1rem; padding:.48rem 0; line-height:1.3 }
-  .heading { margin-top:1rem; font-size:.73rem }
-  .row b:last-child, .heading span:last-child, .skill span:nth-child(3), .barrow span:nth-child(3) { text-align:right }
-  .skill { grid-template-columns:11rem minmax(0,1fr) 2rem 2.8rem }
-  .skill b, .line b { color:var(--deep) }
-  .axis { display:flex; justify-content:space-between; font-size:.68rem }
-  .plot { position:relative; height:1rem; border-inline:1px solid var(--line); background:linear-gradient(to right,transparent 49.8%,var(--line) 50%,transparent 50.2%) }
-  .plot i { position:absolute; top:7px; height:2px; background:var(--robot) }
-  .plot i:before,.plot i:after { content:''; position:absolute; top:-4px; width:10px; height:10px; border-radius:50% }
-  .plot i:before { left:-5px; background:white; border:2px solid var(--ink-muted) }
-  .plot i:after { right:-5px; background:var(--robot) }
-  .equation,.costs { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; padding:1rem .25rem; background:#eff8f8; margin:.8rem 0; border-radius:5px; color:var(--deep) }
-  .costs { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.35rem }
-  .equation a, .equation button, .costs button { text-align:center; font-size:.78rem }
-  .equation b, .costs b { display:block; font-size:clamp(1.2rem,2vw,1.7rem); font-weight:500; letter-spacing:-.03em }
-  .line { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.65rem 0; border-bottom:1px solid var(--grid) }
-  .line > :last-child { flex-shrink:0 }
-  details { margin-top:1rem; border-top:1px solid var(--line); padding-top:.85rem }
-  summary { color:var(--deep); font-weight:500; font-size:.83rem }
-  details p { padding-right:.25rem; color:var(--ink-2) }
-  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem }
-  .flow details { border-color:var(--robot) }
-  .barrow { grid-template-columns:7rem 1fr 2.2rem 3.8rem }
-  .track { height:.65rem; background:var(--track); border-radius:2px }
-  .track i { display:block; height:100%; min-width:1px; border-radius:2px; background:var(--robot) }
-  .hypothesis { display:grid; grid-template-columns:5rem 1fr; gap:.5rem; margin-top:1.15rem }
-  .supply { grid-template-columns:10rem 4rem 1fr 3rem }
-  .supply small, .line small { display:block }
-  .supply:first-of-type, .predictions { margin-top:1rem }
-  .country,.path,.timing { grid-template-columns:8rem 1fr 4rem }
-  .country { padding:.28rem 0 }
-  .predictions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3rem }
-  .prediction { grid-template-columns:14rem 1fr 3.6rem }
-  .why-panel h3 { margin-top:0 }
-  .why-panel p { margin-top:1rem; font-size:.95rem; line-height:1.6 }
-  @media(max-width:1020px) {
-    .pair,.predictions { grid-template-columns:1fr }
-    .flow { grid-template-columns:repeat(2,1fr) }
+  article { max-width: 72rem; margin: .6rem auto 0; --teal: #006f78; --quiet: #63645f }
+  header { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--ink); padding-bottom:1.3rem }
+  .meta { font-size:.82rem; color:var(--quiet); margin:0 }
+  h1 { font-size:clamp(2.4rem,5vw,3.8rem); line-height:1.06; letter-spacing:-.04em; margin-top:.4rem }
+  a { color:var(--teal); text-decoration:underline; text-decoration-color:#9bbfc1; text-underline-offset:.18em }
+  a:hover { color:var(--ink); text-decoration-color:currentColor }
+  .notes { font-size:.88rem; font-weight:550; margin-bottom:.2rem }
+  .notes span { font-weight:400; color:var(--quiet); font-size:.75rem; margin-left:.4rem }
+  .columns { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:clamp(2rem,4vw,4rem); margin-top:1.6rem; align-items:start }
+  h2 { font:1.63rem/1.16 var(--serif); letter-spacing:-.025em }
+  p { color:#242521; font-size:.96rem; line-height:1.56; margin-top:.52rem }
+  .brief section + section { margin-top:1.25rem; padding-top:1.2rem; border-top:1px solid var(--line) }
+  [id] { scroll-margin-top:7rem }
+  .judgment em { color:var(--teal); font-weight:600; font-style:normal; display:block; font-size:.82rem }
+  aside { border-left:1px solid var(--line); padding-left:clamp(1.4rem,3vw,2.5rem) }
+  aside h2 { font-size:1.52rem }
+  aside .meta { margin-top:.5rem }
+  aside section { margin-top:1.4rem }
+  aside p { font-size:.89rem; line-height:1.48; margin-top:.24rem }
+  h3 { font-weight:600; font-size:.94rem }
+  .references { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.8rem; margin-top:.52rem }
+  .brief .references { margin-top:1rem }
+  table { width:100%; margin:.9rem 0; font-size:.91rem; text-align:right; font-variant-numeric:tabular-nums }
+  caption { text-align:left; font-size:.8rem; color:var(--quiet); padding-bottom:.52rem }
+  th, td { padding:.42rem .5rem; border-bottom:1px solid var(--grid); font-weight:400 }
+  th:first-child { text-align:left }
+  thead th { font-size:.8rem; line-height:1.35; color:var(--quiet); background:var(--surface-2) }
+  table a { display:block; text-decoration:none; color:inherit }
+  tbody tr:hover { background:#f3f8f8 }
+  tbody tr:last-child a { color:var(--teal); font-weight:600 }
+  @media(max-width:850px) {
+    .columns { grid-template-columns:minmax(0,1fr); margin-top:1.25rem; gap:1.6rem }
+    aside { padding:1.25rem 0 0; border-left:none; border-top:1px solid var(--line) }
   }
-  @media(max-width:600px) {
-    section { padding:1rem }
-    h2 { font-size:1.25rem }
-    nav { gap:.6rem 1rem }
-    .row,.heading { gap:.65rem; font-size:.77rem }
-    .heading { font-size:.69rem }
-    .skill { grid-template-columns:32% 1fr 1.7rem 2.4rem }
-    .axis { font-size:.6rem }
-    .supply { grid-template-columns:37% 3rem 1fr 2.7rem }
-    .barrow { grid-template-columns:26% 1fr 2rem 2.9rem }
-    .country,.path,.timing { grid-template-columns:31% 1fr 3rem }
-    .prediction { grid-template-columns:48% 1fr 3rem }
-    .flow { grid-template-columns:1fr; gap:0 }
-    .equation a, .equation button, .costs button { font-size:.68rem }
-    .line, .hypothesis { font-size:.81rem }
-    .equation b, .costs b { font-size:1.05rem }
-    h3 small { display:block; margin-left:0 }
+  @media(max-width:500px) {
+    h2 { font-size:1.43rem }
+    p { font-size:.92rem }
+    thead th { font-size:.69rem }
+    th,td { padding:.5rem .18rem; font-size:.8rem }
+    header { gap:.7rem; padding-bottom:.9rem }
   }
 </style>
