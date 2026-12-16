@@ -1,23 +1,25 @@
 ---
 import { assumptions, outcomes, scenarios } from '../model/robotics-research.ts'
 
-type Props = { measure: 'hours' | 'workYears' }
+import { carInputs } from '../model/robot-atlas.ts'
+
+type Props = { measure: 'shipped' | 'workYears' }
 const { measure } = Astro.props
-const skill = measure === 'hours'
-const series = skill ? scenarios.slice(0, 3) : scenarios
+const shipments = measure === 'shipped'
+const series = shipments ? scenarios.filter(({id}) => id !== 'software') : scenarios
 const { base, end, siYear, factoryYear } = assumptions
-const ceiling = skill ? 8 : 150_000_000
-const ticks = skill ? [0, 2, 4, 6, 8] : [0, 50e6, 100e6, 150e6]
+const ceiling = 150_000_000
+const ticks = [0, 50e6, 100e6, 150e6]
 const x = (year: number) => 48 + (year - base.year) / (end - base.year) * 306
 const y = (value: number) => 214 - value / ceiling * 188
-const start = skill ? siYear : factoryYear
+const start = factoryYear
 const curves = series.map(({ id, years, knots, last, label }, i) => {
   const values = years.filter(({ year }) => year >= siYear)
-  const name = skill && id === 'software' ? 'Both SI cases' : label
-  const result = outcomes[i][measure]
+  const name = shipments && id === 'steady' ? 'Steady / SI only' : label
+  const result = shipments ? new Intl.NumberFormat('en-US', {notation:'compact', maximumSignificantDigits:3}).format(last.shipped) : outcomes[i].workYears
   return {
     id, name, result, summary: name + ' ' + result,
-    lastY: y(last[measure]) + (skill ? 0 : [6, 1, -10, 0][i]),
+    lastY: y(last[measure]) + (shipments ? [6, 0, 0][i] : [6, 1, -10, 0][i]),
     marks: knots.slice(1).map(({ year }) => years[year - base.year]),
     line: values.map((point, index) => (index ? 'L' : 'M') + x(point.year).toFixed(2) + ' ' + y(point[measure]).toFixed(2)).join(' '),
   }
@@ -26,21 +28,27 @@ const shared = scenarios[0].years.filter(({year}) => year <= siYear)
   .map((point) => x(point.year) + ',' + y(point[measure])).join(' ')
 ---
 <svg viewBox="0 0 477 250" role="img" aria-labelledby={'chart-' + measure}>
-  <title id={'chart-' + measure}>{skill ? 'Unaided hours per shift' : 'Annual work equivalents'} in {end}. {curves.map(({summary}) => summary).join(', ')}.</title>
+  <title id={'chart-' + measure}>{shipments ? 'Annual robot shipments' : 'Annual work equivalents'} in {end}. {curves.map(({summary}) => summary).join(', ')}.</title>
   {ticks.map((tick) => (
     <g>
       <line x1={x(base.year)} x2={x(end)} y1={y(tick)} y2={y(tick)} stroke="var(--grid)"/>
-      <text x="41" y={y(tick)+4} text-anchor="end">{skill || !tick ? tick : tick / 1e6 + 'M'}</text>
+      <text x="41" y={y(tick)+4} text-anchor="end">{!tick ? tick : tick / 1e6 + 'M'}</text>
     </g>
   ))}
   <line x1={x(start)} x2={x(start)} y1="26" y2="214" stroke="#9ba0a2" stroke-dasharray="3 4"/>
-  <text x={x(start)} y="15" text-anchor="middle">{skill ? 'SI begins in two cases' : 'Faster expansion in one case'}</text>
+  <text x={x(start)} y="15" text-anchor="middle">Faster expansion in one case</text>
   {[base.year, siYear, factoryYear, end].map((year) => <text x={x(year)} y="238" text-anchor={year === end ? 'end' : 'middle'}>{year}</text>)}
+  {shipments && (
+    <g>
+      <line x1={x(base.year)} x2={x(end)} y1={y(carInputs.cars)} y2={y(carInputs.cars)} stroke="#4b595e" stroke-dasharray="4 3"/>
+      <text x="54" y={y(carInputs.cars)-7}>2025 car production · 78.7M</text>
+    </g>
+  )}
   <polyline points={shared} fill="none" stroke="#333" stroke-width="2.6"/>
   {curves.map(({id, line, marks, lastY, name, result}) => (
     <g class={id}>
       <path d={line} fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
-      {marks.filter(({year}) => skill || year === end).map((mark) => (
+      {marks.filter(({year}) => year === end).map((mark) => (
         <circle cx={x(mark.year)} cy={y(mark[measure])} r="3.3" fill="currentColor"/>
       ))}
       <text class="label" x="366" y={lastY-3}>{name}</text>

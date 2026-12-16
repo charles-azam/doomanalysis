@@ -1,4 +1,7 @@
-import { components, evidence, references, deployments, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
+import { atlasSources as ref, indexMethod, milestones, parts } from '../../../data/robot-atlas.ts'
+import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield } from '../../../model/robot-atlas.ts'
+import { occupations, workSample, workMethod, workView } from '../../../data/robot-work.ts'
+import { evidence, references, deployments, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
 import { currentScale, rows, threshold, outcomes, scenarios, requirements, scaleTest, warehouse, siteCases, method } from '../../../model/robotics-research.ts'
 
 const units = new Intl.NumberFormat('en-US')
@@ -6,6 +9,16 @@ const units = new Intl.NumberFormat('en-US')
 export function GET() {
   const { base, end, life } = currentScale
   const notes = `# Humanoid robots · ${reviewDate}
+
+## Invented capability index
+
+${indexMethod.join('\n\n')}
+
+| Year | Editorial points | Milestone | Evidence | Limitation |
+| --- | ---: | --- | --- | --- |
+${milestones.map(({ year, score, name, story, limit, source }) => `| ${year} | ${score} | [${name}](${ref[source]}) | ${story} | ${limit} |`).join('\n')}
+
+The four work scenarios below use the same interpolated hours as the interactive chart. Its two SI paths coincide on capability.
 
 ## Customer deployments
 
@@ -18,17 +31,49 @@ ${deployments.map(({ maker, model, customer, task, result, scope, reporter, sour
 
 ${market.map(({ name, share, use }) => `- ${name} ${share.toFixed(1)}%${use === '—' ? '' : ' · ' + use}`).join('\n')}
 
-## Components and constraints
+## Inside a humanoid
 
-[Demonstrations and simulated trials](${references.groot}) → trained model → [joint controller](${references.control}) → motors → grasp.
-Joint positions return to the controller. [Cameras and touch sensors](${references.figure}) report the result of the grasp.
-Examples come from different machines.
+Examples from different machines. Market figures describe the industries named, including upstream supply. A supplier example does not imply a sales contract.
 
-| Part | Input | Examples | Constraint | Engineering response |
-| --- | --- | --- | --- | --- |
-${components.map(({ part, input, examples, constraint, change }) => `| ${part} | ${input} | ${examples.map(([name, key]) => `[${name}](${references[key]})`).join(', ')} | ${constraint} | ${change} |`).join('\n')}
+${parts.map(({ name, category, market, suppliers, constraint, response, detail, evidence }) =>
+  `### ${name} · ${category}
+
+- ${market ? `[${market.label}](${ref[market.source]}) · ${market.scope}` : 'No comparable global market share in the cited reports.'}
+- ${suppliers.map(([label, key]) => `[${label}](${ref[key]})`).join(' · ')}
+- ${constraint} ${response}
+- [${detail}](${ref[evidence]})`).join('\n\n')}
 
 ${evidence.map(({ title, source, label, detail }) => `- ${title} · ${detail} [${label}](${references[source]})`).join('\n')}
+
+## Mechanics · illustrative loads and yield
+
+${mechanics.equations}
+
+- [Static load](${ref.torque}) · ${mechanics.loadKg} kg × ${mechanics.gravity} m/s² × ${mechanics.reaches.join(' or ')} m gives ${torque.map((value) => value.toFixed(1)).join(' or ')} N·m.
+- [Motor heating](${ref.heat}) · I²R at three times the current gives nine times the winding heat per second.
+- Assume 30 independent joints. The chance all pass first inspection under a 99% yield assumption is 0.99^30 ≈ ${(jointSetYield * 100).toFixed(0)}%. This example is separate from [Figure’s production results](${ref.botq}).
+
+## US blue-collar work · high adoption scenario
+
+[Employment counts](${workSample.source}) · ${workMethod.join(' ')}
+
+| Occupation | Jobs | Assumed hours per shift | Machine task | Obstacle |
+| --- | ---: | ---: | --- | --- |
+${occupations.map(({ name, jobs, hours, task, limit, source }) => `| [${name}](${source}) | ${units.format(jobs)} | ${hours} of 8 | ${task} | ${limit} |`).join('\n')}
+
+${units.format(workSample.jobs)} jobs × 2,000 hours = ${units.format(workSample.annualHours)} hours. Exposed hours = ${units.format(workSample.exposedHours)} or ${(workSample.share * 100).toFixed(1)}%. ${workView}
+
+## Car production as a benchmark
+
+${productionMethod.join('\n\n')}
+
+- [ACEA cars](${ref.cars}) · [OICA vehicles](${ref.vehicles})
+- [Model 3](${ref.tesla}) ${carInputs.model3Kg} kg ÷ [Figure 03](${ref.f03}) ${carInputs.figureKg} kg ≈ ${comparisons.massRatio.toFixed(1)} robots by mass.
+- [Toyota Texas](${ref.toyota}) ≈60 seconds between vehicles. [Figure BotQ](${ref.botq}) demonstrated one robot per hour in April 2026.
+
+| Relative labour hours | Robots per car | Annual output at equal labour hours |
+| ---: | ---: | ---: |
+${comparisons.rates.map(({ effort, robotsPerCar, annual }) => `| ${effort} | ${robotsPerCar} | ${units.format(annual)} |`).join('\n')}
 
 ## Fleet scenarios
 

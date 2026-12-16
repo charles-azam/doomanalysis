@@ -15,8 +15,10 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
 
 ## Layers
 
-The [robotics page](https://doomanalysis.com/technologies/robotics/) shows deployments, shipment shares,
-the robot control loop and component constraints. Four scenarios separate gains in unaided work per shift from
+The [robotics page](https://doomanalysis.com/technologies/robotics/) opens with an invented milestone index.
+The interactive robot and its market definitions use `src/data/robot-atlas.ts`. Benchmark arithmetic is in
+`src/model/robot-atlas.ts` and the separate US occupation sample is in `src/data/robot-work.ts`.
+Four scenarios separate gains in unaided work per shift from
 factory expansion. The page, Markdown calculations and annual JSON series share the sources
 in `src/data/robotics.ts` and the projections in `src/model/robotics-research.ts`. Fleet arithmetic lives in
 `src/model/robotics.ts`. Keep the reporting period, source links and review date together when updating the data.

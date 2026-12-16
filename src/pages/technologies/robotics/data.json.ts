@@ -1,4 +1,7 @@
-import { components, deployments, evidence, firstNineMonths, market, quarterOver, reviewDate, references, target } from '../../../data/robotics.ts'
+import { components, deployments, evidence, firstNineMonths, market, quarterOver, reviewDate, target } from '../../../data/robotics.ts'
+import { atlasSources as references, indexMethod, milestones, parts } from '../../../data/robot-atlas.ts'
+import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, skillPaths } from '../../../model/robot-atlas.ts'
+import { occupations, workSample, workMethod, workView } from '../../../data/robot-work.ts'
 import {
   assumptions, currentScale, method, projections, requirements, scaleTest, scenarios, siteCases, warehouse,
 } from '../../../model/robotics-research.ts'
@@ -6,7 +9,11 @@ import {
 export function GET() {
   return Response.json({
     reviewDate, references, deployments,
-    engineering: { scope: 'Examples from different machines', components, evidence },
+    inventedCapabilityIndex: { indexMethod, milestones, skillPaths },
+    engineering: { scope: 'Examples from different machines. Each market has its own denominator.', components, evidence, parts,
+      illustration: { mechanics, torqueNm: torque, jointSetYield } },
+    carProductionComparison: { carInputs, comparisons, productionMethod },
+    usOccupationStressTest: { occupations, workSample, workMethod, workView },
     globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unitsOver: quarterOver, unit: 'percent', vendors: market },
     illustrativeFleetScenarios: {
       assumptions: currentScale, baseSource: 'tracker', janSep2026UnitsOver: firstNineMonths,
