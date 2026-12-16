@@ -66,3 +66,60 @@ test('the download carries the same sources, results and full-precision scenario
   for (const { source } of deployments) assert.equal(new URL(data.references[source]).protocol, 'https:')
   assert.equal(data.references[data.globalHumanoidShipmentSharesQ3_2026.source], sources.tracker)
 })
+
+test('the capability curves interpolate the assumptions, with identical task hours in both SI paths', async () => {
+  const { scenarios } = await import('../src/model/robotics-research.ts')
+  const [stall, steady, software, factories] = scenarios
+  assert.deepEqual(software.knots, factories.knots)
+  assert.deepEqual(steady.years.slice(0, 10), software.years.slice(0, 10))
+  assert.deepEqual(stall.years.slice(0, 10), factories.years.slice(0, 10))
+  assert.equal(software.years.find(({ year }) => year === 2037)?.hours, 3.2)
+  assert.equal(factories.years.find(({ year }) => year === 2045)?.hours, 6)
+  for (const { knots, years } of scenarios) {
+    assert.equal(years.length, 25)
+    for (const { year, hours } of knots) assert.equal(years[year - 2026].hours, hours)
+    for (const point of years) assert.ok(point.hours >= 0 && point.hours <= 8)
+  }
+})
+
+test('SI alone changes useful work while accelerated production changes the fleet only from 2041', async () => {
+  const { scenarios, currentScale } = await import('../src/model/robotics-research.ts')
+  const [stall, steady, software, factories] = scenarios
+  assert.deepEqual(steady.years.map((p) => p.fleet), software.years.map((p) => p.fleet))
+  assert.deepEqual(software.years.slice(0, 15), factories.years.slice(0, 15))
+  assert.ok(factories.years[15].fleet > software.years[15].fleet)
+  assert.equal(Math.round(steady.last.fleet), Math.round(fleetAt({ ...currentScale, growth: 0.3 }).fleet))
+  assert.equal(Math.round(stall.last.fleet), Math.round(50_000 * 1.3 ** 9 * 10))
+  assert.equal(Math.round(factories.last.fleet), Math.round(50_000 * 1.3 ** 14 * 3 * (1.5 ** 10 - 1)))
+  assert.equal(software.last.electricityTWh, steady.last.electricityTWh)
+  assert.ok(Math.abs(software.last.workYears / steady.last.workYears - 7 / 4) < 1e-10)
+  assert.equal(Math.round(factories.last.workYears), 146_416_979)
+  assert.equal(Math.round(factories.last.electricityTWh), 167)
+})
+
+test('manufacturing inputs count new robots only and the warehouse deducts support once', async () => {
+  const { requirements, projections, siteCases } = await import('../src/model/robotics-research.ts')
+  const annual = projections[3].shipped2050
+  assert.equal(requirements[0].motors, annual * 23)
+  assert.equal(Math.round(requirements[1].magnetTonnes), Math.round(annual * 43 * 10 / 1e6))
+  assert.deepEqual(siteCases.map((item) => item.weeklyHours), [100, 600])
+  assert.deepEqual(siteCases.map((item) => item.positions), [2.5, 15])
+  assert.deepEqual(siteCases.map((item) => item.labourBudgetUSD), [5_000, 30_000])
+})
+
+test('ChatGPT exports include cited components, chart values and the fixed-output example', async () => {
+  const { GET } = await import('../src/pages/technologies/robotics/data.json.ts')
+  const { GET: markdown } = await import('../src/pages/technologies/robotics/notes.md.ts')
+  const { references, components, evidence } = await import('../src/data/robotics.ts')
+  const { scenarios, outcomes, siteCases } = await import('../src/model/robotics-research.ts')
+  const notes = await markdown().text()
+  const data = await GET().json()
+  for (const url of Object.values(references)) assert.ok(notes.includes(url), url)
+  for (const { workYears, world, value } of outcomes) {
+    for (const metric of [workYears, world, value]) assert.ok(notes.includes(metric))
+  }
+  assert.deepEqual(data.engineering.components, components)
+  assert.deepEqual(data.engineering.evidence, evidence)
+  assert.deepEqual(data.illustrativeWorkScenarios.scenarios, scenarios)
+  assert.deepEqual(data.illustrativeWorkScenarios.fixedOutputExample.siteCases, siteCases)
+})

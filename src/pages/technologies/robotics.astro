@@ -1,16 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { deployments, firstNineMonths, market, quarterOver, reviewDate, sources } from '../../data/robotics.ts'
-import { currentScale, rows } from '../../model/robotics-research.ts'
+import RobotLoop from '../../components/RobotLoop.astro'
+import RobotScenarios from '../../components/RobotScenarios.astro'
+import { components, evidence, references, deployments, firstNineMonths, market, quarterOver, reviewDate, sources } from '../../data/robotics.ts'
+import { currentScale, rows, outcomes, requirements, scaleTest, warehouse, siteCases } from '../../model/robotics-research.ts'
 
+const columns = [
+  ['growth', 'Growth'], ['fleet', 'Robots'], ['hours', 'Hours/shift'], ['workYears', 'Work years'],
+  ['world', 'World¹'], ['electricity', 'TWh/yr²'], ['value', 'Value/yr³'],
+] as const
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base active="robotics" title="Humanoid robots" description="Customer deployments, global shipment shares and illustrative fleet sizes through 2050.">
+<Base active="robotics" title="Humanoid robots" description="Humanoid robot capabilities, supply chains, market shares and four scenarios for the impact of superintelligence on work by 2050.">
   <article>
     <div class="heading">
       <h1>Humanoid robots</h1>
-      <p>{reviewDate} &nbsp;·&nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">Download JSON</a></p>
+      <p>{reviewDate} &nbsp;·&nbsp; <a href={notes} download="robotics.md">Markdown ↓</a> &nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">JSON ↓</a></p>
     </div>
 
     <div class="today">
@@ -45,31 +51,113 @@ const numbers = new Intl.NumberFormat('en-US')
       </section>
     </div>
 
-    <section id="scale">
-      <h2>Fleet scenarios</h2>
-      <p>Assume <a href={notes}>{numbers.format(currentScale.base.units)} shipments in 2026</a>, based on <a href={sources.tracker}>{numbers.format(firstNineMonths)}+ through September</a>.
-        Each robot stays in service for {currentScale.life} years.</p>
-      <table aria-label="Hypothetical fleet sizes at constant annual growth rates">
+    <section class="block" id="engineering">
+      <h2>Hardware &amp; software</h2>
+      <p>Illustrative control loop · Component examples come from different machines.</p>
+      <div class="engineering">
+        <RobotLoop />
+        <table aria-label="Robot components, suppliers and engineering trade-offs">
+          <thead><tr><th scope="col">Component &amp; inputs</th><th scope="col">Examples</th><th scope="col">Constraint &amp; improvement</th></tr></thead>
+          <tbody>{components.map(({part, input, examples, constraint, change}) => (
+            <tr>
+              <th scope="row">{part}<small>{input}</small></th>
+              <td>{examples.map(([name, key]) => <a href={references[key]}>{name}</a>)}</td>
+              <td><strong>{constraint}</strong><small>{change}</small></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <div class="evidence">
+        {evidence.map(({title, source, label, detail}) => (
+          <div><h3>{title}</h3><a href={references[source]}>{detail}</a><small>{label}</small></div>
+        ))}
+      </div>
+    </section>
+
+    <section id="scale" class="block">
+      <div class="section-title">
+        <h2>One billion robots in service by 2050</h2>
+        <a href="/robots/#answers">Jev’s probabilities ↗</a>
+      </div>
+      <p>Scale calculation · <a href={references.tracker}>{numbers.format(firstNineMonths)}+ shipments through September 2026</a> · Assume <a href={notes}>{numbers.format(currentScale.base.units)} for the year</a> and a {currentScale.life}-year life.</p>
+      <ol class="chain">
+        <li><a href={notes}>{rows.at(-1)?.growth}</a><span>annual shipment growth</span><small>Constant from 2026</small></li>
+        <li><a href={notes}>{rows.at(-1)?.annual}</a><span>new robots in 2050</span><small>Fleet sums 2041–50 shipments</small></li>
+        <li><a href={notes}>{requirements.map(({motors}) => (motors / 1e9).toFixed(1)).join('–')}B</a><span>joint motors in 2050</span><small><a href={references.unitree}>{scaleTest.motorsPerUnit.join('–')} per robot · Unitree G1 range</a></small></li>
+        <li><a href={notes}>{requirements.map(({magnetTonnes}) => Math.round(magnetTonnes / 1000)).join('–')} kt</a><span>magnets in 2050</span><small>Assume {scaleTest.assumedMagnetGramsPerMotor} g per motor · no spares</small></li>
+      </ol>
+    </section>
+
+    <section class="block" id="scenarios">
+      <div class="section-title">
+        <h2>Superintelligence &amp; work</h2>
+        <a href={notes}>Assumptions &amp; calculations ↓</a>
+      </div>
+      <p>Four hypothetical paths · Superintelligence (SI) accelerates learning and error recovery from 2035. Factory expansion accelerates five years later in the high case alone.</p>
+      <div class="plots">
+        <figure>
+          <h3>Unaided work per eight-hour shift</h3>
+          <p>Picking, packing and loading at human pace and quality</p>
+          <a href={notes} aria-label="Assumptions for hours of unaided work"><RobotScenarios measure="hours" /></a>
+          <figcaption>Dots are assumptions, including 2026. Straight lines interpolate between them.</figcaption>
+        </figure>
+        <figure>
+          <h3>Annual work capacity of the fleet</h3>
+          <p>Equivalent full-time work years · 2,000 hours each</p>
+          <a href={notes} aria-label="Calculation of fleet work capacity"><RobotScenarios measure="workYears" /></a>
+          <figcaption>Half the fleet × 250 shifts × unaided hours ÷ 2,000. Gross capacity before human support.</figcaption>
+        </figure>
+      </div>
+      <h3 class="outlook">2050 outcomes</h3>
+      <p>Assume <a href={notes}>50,000 shipments in 2026 and 30% annual growth through 2035</a>. With SI and faster factory expansion, growth reaches 50% in 2041.</p>
+      <table class="outcomes" aria-label="Scenario assumptions and annualised outcomes in 2050">
         <thead>
           <tr>
-            <th scope="col">Annual shipment<br/>growth</th>
-            <th scope="col">In service<br/>2035</th>
-            <th scope="col">In service<br/>2050</th>
-            <th scope="col">Shipped<br/>in 2050</th>
+            <th scope="col">Scenario</th><th scope="col">Growth after<br/>2035</th>
+            <th scope="col">Robots in<br/>service</th><th scope="col">Hours<br/>per shift</th>
+            <th scope="col">Work<br/>years</th><th scope="col">World<br/>scale¹</th>
+            <th scope="col">Electricity²<br/>TWh/yr</th><th scope="col">Gross value³<br/>per robot/yr</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map(({growth, early, late, annual}) => (
-            <tr>
-              <th scope="row"><a href={notes}>{growth}</a></th>
-              <td><a href={notes}>{early}</a></td>
-              <td><a href={notes}>{late}</a></td>
-              <td><a href={notes}>{annual}</a></td>
+          {outcomes.map(({id, label, growth, fleet, hours, workYears, world, electricity, value}) => (
+            <tr class={id}>
+              <th scope="row"><a href={notes}>{label}</a></th>
+              {[growth, fleet, hours, workYears, world, electricity, value].map((item) => (
+                <td><a href={notes}>{item}</a></td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <p class="method">Fleet size = sum of the last {currentScale.life} years of shipments. <a href={notes}>Calculation for one billion robots</a></p>
+      <table class="matrix" aria-label="2050 scenario comparison">
+        <thead><tr><th scope="col">Scenario</th>{outcomes.map(({id, label}, i) => <th class={id} scope="col" title={label}>{['Stall', 'Steady', 'SI only', 'SI + plants'][i]}</th>)}</tr></thead>
+        <tbody>
+          {columns.map(([field, title]) => (
+            <tr><th scope="row">{title}</th>
+              {outcomes.map((item) => <td><a href={notes}>{item[field]}</a></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="footnotes">
+        <p>¹ Work years relative to <a href={references.employment}>≈3.6 billion people employed in 2025</a>. Actual jobs displaced depend on demand and reassignment.</p>
+        <p>² <a href={notes}>0.5 kW per working robot</a> over scheduled shifts. Excludes manufacturing and training.</p>
+        <p>³ Per working robot at <a href={notes}>$20 per equivalent hour</a> before financing, repairs, power and supervision.</p>
+      </div>
+      <div class="warehouse">
+        <div>
+          <h3>One warehouse, unchanged output</h3>
+          <p>Assume <a href={notes}>{warehouse.workers} workers, {warehouse.robots} robots and {warehouse.shiftsPerWeek} shifts a week</a>. Deduct one hour of human support per robot per shift.</p>
+        </div>
+        {siteCases.map(({ hours2050, weeklyHours, hoursPerWorker, positions, labourBudgetUSD }) => (
+          <div>
+            <h3><a href={notes}>{hours2050} unaided hours · {weeklyHours} h saved per week</a></h3>
+            <p>{hoursPerWorker === 1 ? 'One hour' : hoursPerWorker + ' hours'} less per worker each week, or {positions} fewer full-time positions at unchanged hours.</p>
+            <small>Labour savings of <a href={notes}>${numbers.format(labourBudgetUSD)} per robot per year</a></small>
+          </div>
+        ))}
+      </div>
     </section>
   </article>
 </Base>
@@ -99,14 +187,83 @@ const numbers = new Intl.NumberFormat('en-US')
   #capabilities tbody tr { height: 4.2rem }
   #companies tbody tr { height: 2.1rem }
   #companies tbody tr:last-child th, #companies tbody tr:last-child td { color: var(--ink-2); font-weight: 400 }
-  #scale { margin-top: 2.2rem }
-  #scale table { table-layout: fixed; text-align: right }
-  #scale tr > :first-child { text-align: left }
-  #scale td, #scale th { padding-block: .52rem }
-  #scale a { font-weight: inherit }
-  #scale tbody a { display: block; color: inherit }
-  #scale tbody tr:last-child { color: var(--link); font-weight: 600; border-top: 1px solid var(--line) }
-  .method { margin-top: .65rem }
+  .block { margin-top: 2.45rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
+  .section-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; justify-content:space-between }
+  .section-title a { font-size:.8rem }
+  .engineering { display:grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); align-items:center; gap:2.1rem; margin-top:1.3rem }
+  .engineering table { margin:0; font-size:.84rem }
+  .engineering tr > :last-child { text-align:left; width:40% }
+  .engineering tbody th { width:27% }
+  .engineering tbody td, .engineering tbody th { padding-block:.56rem }
+  .engineering a { display:block; font-size:.8rem; font-weight:500; margin:.16rem 0 }
+  .engineering small { font-size:.785rem }
+  strong { font-weight:550 }
+  .chain, .plots { display:grid; margin-top:1.5rem }
+  .evidence, .warehouse { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem; font-size:.845rem; border-top:1px solid var(--grid); padding-top:1.15rem }
+  .warehouse h3 a { text-decoration:none; font-size:.93rem }
+  .warehouse small { margin-top:.4rem }
+  h3 { font-weight:600; font-size:1rem; margin-bottom:.2rem }
+  .evidence a { color:inherit; text-decoration:none }
+  .evidence a:hover { text-decoration:underline }
+  .evidence small { color:var(--link); margin-top:.4rem }
+  .chain { grid-template-columns:repeat(4,1fr); margin:1.35rem 0 .4rem; gap:3rem }
+  .chain li { position:relative }
+  .chain li + li::before { content:'→'; position:absolute; left:-2.7rem; top:.17rem; font-size:1.45rem; color:#858f90 }
+  .chain li > a { display:block; font-size:1.95rem; font-family:var(--serif); letter-spacing:-.02em; text-decoration:none; line-height:1.25 }
+  .chain li > a:hover { text-decoration:underline }
+  .chain span { font-weight:550 }
+  .chain small { font-size:.77rem }
+  .plots { grid-template-columns:1fr 1fr; gap:2.5rem }
+  figure a { display:block; margin-top:.85rem; text-decoration:none }
+  figcaption { font-size:.78rem; color:var(--ink-2) }
+  .outlook { margin-top:1.65rem }
+  .outcomes, .matrix { text-align:right }
+  .outcomes tr > :first-child, .matrix tr > :first-child { text-align:left }
+  .outcomes td, .outcomes th { padding-block:.62rem }
+  .outcomes td, .matrix td { color:var(--ink) }
+  .outcomes a, .matrix a { color:inherit; font-weight:inherit }
+  .matrix { display:none }
+  article :global(.stall) { --series-color:#915119 }
+  article :global(.steady) { --series-color:#3e5874 }
+  article :global(.software) { --series-color:#6b4caa }
+  article :global(.factories) { --series-color:#007568 }
+  .matrix thead th, .outcomes tbody th { color:var(--series-color, var(--ink-2)) }
+  .footnotes { margin-top:.8rem; display:grid; gap:.22rem }
+  .footnotes p { font-size:.77rem }
+  @media (max-width:1050px) {
+    .engineering { grid-template-columns:1fr }
+    .plots { gap:1.2rem }
+    .outcomes { font-size:.8rem }
+    .outcomes thead th { font-size:.72rem }
+    .chain { gap:1.3rem }
+    .chain li + li::before { display:none }
+    .chain li > a { font-size:1.65rem }
+  }
+  @media (max-width:800px) {
+    .plots { grid-template-columns:1fr; gap:1.6rem }
+    .plots figure { max-width:32rem }
+    .outcomes { display:none }
+    .matrix { display:table }
+    .chain { grid-template-columns:repeat(2,1fr) }
+    .evidence, .warehouse { grid-template-columns:1fr; gap:1.25rem }
+  }
+  @media (max-width:590px) {
+    .block { padding-top:1.3rem; margin-top:1.8rem }
+    .section-title { margin-bottom:.48rem }
+    .engineering { gap:1.2rem }
+    .engineering thead { display:none }
+    .engineering tbody, .engineering table { display:block }
+    .engineering tr { display:grid; grid-template-columns:1fr 1fr; gap:.35rem .7rem; padding:.7rem 0 }
+    .engineering tbody tr > * { width:auto; padding:0 }
+    .engineering tr > :last-child { grid-column:1/-1 }
+    .engineering td:nth-child(2) { text-align:right }
+    .engineering td a { margin:0 }
+    .engineering td strong { font-size:.8rem }
+    .matrix { font-size:.76rem }
+    .matrix th, .matrix td { padding:.48rem .08rem }
+    .matrix th:first-child { width:25% }
+    .chain li > a { font-size:1.55rem }
+  }
   @media (max-width: 1050px) {
     article { max-width: 44rem }
     .today { grid-template-columns: 1fr; gap: 2rem }
