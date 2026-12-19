@@ -14,34 +14,19 @@ import { currentScale, rows, requirements, scaleTest } from '../../model/robotic
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base active="robotics" title="Humanoid robots" description="Compare reported humanoid robot results with hypothetical shift output, cost and production through 2050. Explore components, suppliers and engineering limits.">
+<Base active="robotics" title="Humanoid robots" description="Explore thirty years of humanoid robot capabilities, the AI models and components behind them, and scenarios for cost and production through 2050.">
   <article class="robotics">
     <div class="heading">
       <h1>Humanoid robots</h1>
       <p>{reviewDate} &nbsp;·&nbsp; <a href={notes} download="robotics.md">Markdown ↓</a> &nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">JSON ↓</a></p>
     </div>
 
+    <p class="lead">In 1996, Honda’s P2 could <a href={ref.p2}>climb stairs</a>. In 2026, Figure tested a humanoid on three chores in 30 unfamiliar homes. It finished the job in <a href={ref.helix25}>56% of trials</a>.</p>
     <nav class="sections" aria-label="Robotics sections">
-      <a href="#work">Shift output &amp; cost</a><a href="#capabilities">History</a><a href="#models">AI models</a>
-      <a href="#engineering">Components</a><a href="#companies">Market shares</a><a href="#scale">Production</a>
+      <a href="#capabilities">Milestones</a><a href="#models">AI models</a><a href="#engineering">Components</a>
+      <a href="#companies">Market shares</a><a href="#work">Output &amp; cost</a><a href="#scale">Production</a>
     </nav>
-    <RobotWork/>
-    <details class="calc" id="scenarios">
-      <summary>Superintelligence · four ways to test its impact</summary>
-      <p>The faster AI path shortens the time to halve errors from 16 to 6 years. Only the combined path also accelerates handling and uptime improvements. Factory growth is a separate calculation.</p>
-      <div class="ledger">
-        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
-        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
-          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
-        ))}
-      </div>
-    </details>
-    <details class="calc" id="cost">
-      <summary>Advertised prices · December 2026</summary>
-      {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
-      <small>Both offers exclude some costs of operating a production station.</small>
-    </details>
-    <div class="block"><RobotHistory/></div>
+    <RobotHistory/>
     <div class="block">
       <RobotExplorer/>
       <details class="calc"><summary>Engineering limits · batteries, computing, gearing and hands</summary>
@@ -68,6 +53,23 @@ const numbers = new Intl.NumberFormat('en-US')
       </div>
       </details>
     </div>
+
+    <div class="block"><RobotWork/></div>
+    <details class="calc" id="scenarios">
+      <summary>Superintelligence · four ways to test its impact</summary>
+      <p>The faster AI path shortens the time to halve errors from 16 to 6 years. Only the combined path also accelerates handling and uptime improvements. Factory growth is a separate calculation.</p>
+      <div class="ledger">
+        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
+        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
+          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
+        ))}
+      </div>
+    </details>
+    <details class="calc" id="cost">
+      <summary>Advertised prices · December 2026</summary>
+      {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
+      <small>Both offers exclude some costs of operating a production station.</small>
+    </details>
 
     <section id="scale" class="block">
       <h2>One billion robots in service by 2050</h2>
@@ -134,7 +136,7 @@ const numbers = new Intl.NumberFormat('en-US')
 <style is:global>
 .robotics {
   & { max-width: 70rem; margin: auto; font-size: .9rem; line-height: 1.4; --link: #08675f }
-  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: 2rem }
+  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .65rem }
   h1, h2 { font-family: var(--serif); line-height: 1.14; letter-spacing: -.025em }
   h1 { font-size: clamp(2.15rem, 4vw, 2.85rem) }
   h2 { font-size: 1.65rem; margin-bottom: .28rem }
@@ -168,7 +170,11 @@ const numbers = new Intl.NumberFormat('en-US')
   .chain small { font-size:.77rem }
   .plots { grid-template-columns:1fr 1fr; gap:2.5rem }
   .sections { display:flex; gap:.7rem 1.4rem; flex-wrap:wrap; margin-bottom:1.55rem; font-size:.84rem }
-  .heading {margin-bottom:.65rem}
+  p.lead { font:1.16rem/1.45 var(--serif); max-width:42rem; color:var(--ink); margin:.6rem 0 1rem }
+  @media(max-width:590px) {
+    p.lead {font-size:1.04rem}
+    .sections {font-size:.77rem; gap:.45rem 1rem; margin-bottom:1.25rem}
+  }
   summary {cursor:pointer}
   details {scroll-margin-top:6rem}
   @media (max-width:1050px) {

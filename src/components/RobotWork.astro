@@ -18,8 +18,8 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
 })
 ---
 <section id="work">
-  <h2>Work per shift</h2>
-  <p>Reported results by task · Select a station to compare output, human assistance and cost.</p>
+  <h2>Factory, warehouse and construction tasks</h2>
+  <p>Reported results · Select a task to compare projected output, human assistance and cost through 2050.</p>
   <div class="choices" role="group" aria-label="Select a task">
     {graphs.map(({deployment:d},i) => (
       <button data-task={d.id} aria-pressed={i===0?'true':'false'} aria-controls={'case-'+d.id}>

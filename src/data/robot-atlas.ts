@@ -82,9 +82,9 @@ export const milestones = ([
   { year: 2025, grades: [2,3,1,1,2], name: 'Figure · factory and lab', title: 'Production', kind: 'Two trials',
     story: 'Figure reported over 90,000 sheet-metal parts loaded at BMW. Separately, Helix sorted packages of different shapes and textures.',
     limit: 'BMW’s pilot hours add up across shifts. Figure gave zero resets per shift as a target.', source: 'wrist' },
-  { year: 2026, grades: [3,3,2,2,2], name: 'Figure · 30 unfamiliar homes', title: 'Homes', kind: 'Company trials',
-    story: 'Figure trained three behaviours separately, then tested them in new homes with new objects. Pretraining lifted complete task success from 9% to 56%.',
-    limit: 'The robot knew the chores. It still failed 44% of trials. A separate kitchen run demonstrated multi-step autonomy.', source: 'helix25' },
+  { year: 2026, grades: [3,3,2,2,2], name: 'Figure · Helix 2.5', title: 'Chores', kind: 'Company trials',
+    story: 'Figure trained a separate model for each chore. The robot had to tidy every item, fold and basket every towel, or make the whole bed.',
+    limit: 'Pretraining on human activity raised success from 9% to 56% in 30 unfamiliar homes. The robot had practised all three chores.', source: 'helix25' },
 ] as const satisfies readonly { year: number; grades: Grades; title: string; name: string; kind: string; story: string; limit: string; source: Source }[]).map((m) => ({ ...m, score: ability(m) }))
 
 export const indexMethod = [

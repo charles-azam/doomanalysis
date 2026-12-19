@@ -8,21 +8,23 @@ const x = (year: number) => 48 + (year - 1996) * 22.5
 const y = (score: number) => 334 - score * 4.6
 const stop = (i: number) => i === 0 ? 8 : (x(timeline[i-1].year) + x(timeline[i].year)) / 2
 const line = (points: readonly { year: number; score: number }[]) => points.map(({ year, score }) => x(year)+','+y(score)).join(' ')
-const labels = [1996, 2011, 2019, 2026]
+const labels = new Map([
+  [1996, 'Climbing stairs'], [2011, 'Pouring a drink'], [2019, 'Turning a cube'], [2026, 'Household chores'],
+])
 ---
 <section id="capabilities" data-history>
-  <h2>Robotics ability · 1996–2026</h2>
-  <p><strong>Invented index, 0–100</strong> · 5 skills × 4 levels × 5 points · Best examples across machines · <a href="#index-key">Scoring</a></p>
+  <h2>Milestones · 1996–2026</h2>
+  <p><strong>Invented ability index</strong> · Five skills across different machines · <a href="#index-key">How the 100 points are scored</a></p>
   <div class="history">
     <div>
       <svg viewBox="0 0 784 378" role="group" aria-label="Robotics ability by calendar year. Choose a year below for evidence and scores.">
         {[0,20,40,60].map((v) => (
-          <g class:list={{minor:v===60}}><line x1="48" x2={x(2026)} y1={y(v)} y2={y(v)} stroke="#dbe2e2"/><text x="39" y={y(v)+5} text-anchor="end">{v}</text></g>
+          <g><line x1="48" x2={x(2026)} y1={y(v)} y2={y(v)} stroke="#dbe2e2"/><text x="39" y={y(v)+5} text-anchor="end">{v}</text></g>
         ))}
         <polyline points={line(milestones)} fill="none" stroke="#17282a" stroke-width="3"/>
-        {milestones.map(({year,score,title}) => (
+        {milestones.map(({year,score}) => (
           <g><circle cx={x(year)} cy={y(score)} r="4.7" fill="#17282a"/>
-            {labels.includes(year) && <text class="point-label" x={x(year)} y={y(score)-(year===2026?23:17)} text-anchor={year===1996?'start':year===2026?'end':'middle'}>{title}</text>}
+            {labels.has(year) && <text class="point-label" x={x(year)} y={y(score)-(year===2026?23:21)} text-anchor={year===1996?'start':'end'}>{labels.get(year)}</text>}
           </g>
         ))}
         {[1996,2005,2011,2019,2026].map((year) => <text class:list={{minor:year===2005}} x={x(year)} y="362" text-anchor="middle">{year}</text>)}
@@ -131,10 +133,10 @@ const labels = [1996, 2011, 2019, 2026]
   .history { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(17rem,1fr); gap:1.75rem; align-items:start; margin-top:1.3rem }
   svg { width:100%; display:block; font-size:13px; font-variant-numeric:tabular-nums }
   text { fill:#505e60 }
-  .branch { fill:currentColor; font-weight:600 }
+
   .related { margin-left:.9rem }
-  .short { display:none }
-  .point-label { font-size:12px; fill:#1b3435 }
+
+  .point-label { font-size:14px; fill:#1b3435 }
   .year, button { cursor:pointer }
   .band { fill:transparent }
   .year[aria-pressed=true] .band { fill:#007669; opacity:.2 }
@@ -142,8 +144,8 @@ const labels = [1996, 2011, 2019, 2026]
   button { font-size:.78rem; padding:.46rem 0; border-bottom:1px solid var(--line) }
   button span { display:block; font-size:.67rem; opacity:.87; letter-spacing:-.03em }
   button[aria-pressed=true] { color:white; background:#07695e }
-  .scores { display:flex; flex-wrap:wrap; gap:.3rem .85rem; margin:.6rem 0; font-size:.78rem }
-  .guide text { fill:#615480; font-size:12px }
+
+
   .marks { margin-top:.7rem; font-size:.75rem; font-variant-numeric:tabular-nums }
   .marks > div { display:grid; grid-template-columns:5rem 1fr 1.6rem; align-items:center; gap:.3rem; padding:.1rem 0 }
   .marks b { text-align:right }
@@ -152,7 +154,7 @@ const labels = [1996, 2011, 2019, 2026]
   .marks .filled { background:#90a4a4 }
   .marks .changed .filled { background:var(--link) }
   .sum { font-size:.78rem; margin:.45rem 0 .65rem; color:var(--link); font-weight:600 }
-  .breakthroughs { margin-top:2rem }
+  .breakthroughs { margin-top:2rem; scroll-margin-top:7rem }
   .entry,.horizon { display:grid; align-items:baseline; gap:1rem; padding:.7rem 0; border-top:1px solid var(--grid); grid-template-columns:5rem 15rem 1fr; line-height:1.55 }
   .entry time { color:var(--ink-2) }
   .record summary { font-weight:600; padding:.65rem 0 }
@@ -166,7 +168,7 @@ const labels = [1996, 2011, 2019, 2026]
     .horizon { grid-template-columns:1fr 1fr 1.8fr; gap:.8rem }
     .horizon span { font-size:1.1rem }
   }
-  .scores b { color:var(--series-color) }
+
   .rules,.findings { display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem; margin-top:1rem; line-height:1.55 }
   .findings { grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); padding-top:1rem; font-size:.81rem }
   .findings b,.findings > div > a { display:block; margin-bottom:.2rem }
@@ -189,12 +191,12 @@ const labels = [1996, 2011, 2019, 2026]
     .dates { grid-template-columns:repeat(4,1fr) }
     .rules { grid-template-columns:repeat(2,1fr) }
     .findings { grid-template-columns:1fr; gap:.8rem }
-    .minor,.point-label,.branch { display:none }
+    .minor { display:none }
+    .point-label {font-size:22px}
     svg { font-size:21px }
-    .guide text { font-size:19px }
-    svg > text:nth-of-type(1) { display:none }
+
     .marks { max-width:23rem }
-    .short { display:block; font-size:25px; font-weight:600; fill:currentColor }
+
     aside { min-height:14rem }
   }
 </style>
