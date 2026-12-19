@@ -6,7 +6,7 @@ export const sources = {
   gxo: 'https://investors.agilityrobotics.com/node/6936/pdf#page=1',
 }
 
-export const reviewDate = '16 December 2026'
+export const reviewDate = '19 December 2026'
 
 export const deployments = [
   {

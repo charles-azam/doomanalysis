@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
+import { engineeringTests, offers, costMethod, usefulCost, lineExample } from '../../model/robot-atlas.ts'
 import RobotHistory from '../../components/RobotHistory.astro'
 import RobotFinger from '../../components/RobotFinger.astro'
 import RobotExplorer from '../../components/RobotExplorer.astro'
@@ -27,6 +29,18 @@ const numbers = new Intl.NumberFormat('en-US')
     <RobotHistory/>
     <div class="block">
       <RobotExplorer/>
+      <section id="limits" class="block">
+        <h2>Engineering limits</h2>
+        <p>Illustrative calculations for different machines · Each example separates a published specification or test from our assumptions.</p>
+        <div class="ledger">
+          {engineeringTests.map(({id,name,fact,result,source,math,fix}) => (
+            <div class="record" id={'limit-'+id}>
+              <div><h3>{name}</h3><a href={notes} class="reading">{result}</a><small><a href={ref[source]}>{fact} ↗</a></small></div>
+              <div>{math}</div><div><b>What would help</b> · {fix}</div>
+            </div>
+          ))}
+        </div>
+      </section>
       <RobotFinger/>
       <div class="evidence">
         <div><h3>Reach multiplies torque</h3>
@@ -39,10 +53,10 @@ const numbers = new Intl.NumberFormat('en-US')
     </div>
 
     <section class="block" id="work">
-      <h2>Blue-collar work exposed to automation</h2>
-      <p>High adoption · Six US occupations · <a href={workSample.source}>2025 employment from BLS</a> · Hours are our assumptions, including specialised machines.</p>
+      <h2>Blue-collar work · 2050 scenario</h2>
+      <p>Future technology at high adoption · Apply our assumed hours to <a href={workSample.source}>2025 US employment</a>. Includes specialised machines. Today’s automation share is unknown.</p>
       <table class="jobs">
-        <thead><tr><th scope="col">Occupation</th><th scope="col">US jobs</th><th scope="col">Hours per 8 h shift</th><th scope="col">Work machines take on</th><th scope="col">What still needs people</th></tr></thead>
+        <thead><tr><th scope="col">Occupation</th><th scope="col">US jobs</th><th scope="col">2050 hours per 8 h</th><th scope="col">Work machines take on</th><th scope="col">What still needs people</th></tr></thead>
         <tbody>
           {occupations.map(({ name, jobs, hours, share, task, limit, source }) => (
             <tr>
@@ -55,9 +69,29 @@ const numbers = new Intl.NumberFormat('en-US')
         </tbody>
       </table>
       <div class="take">
-        <div><h3>Our assessment</h3>Order fulfilment faces the largest shift in this sample. Packing is easier to automate, but stocking employs five times as many people. Electrical work still depends on diagnosing unfamiliar sites.</div>
+        <div><h3>Our 2050 assumptions</h3>Machines handle standard goods at human pace. Construction crews still handle changing routes. The chart’s construction milestone describes an exceptional robot at three sites. This table covers the whole occupation.</div>
         <div><h3><a href={notes}>{Math.round(workSample.share*100)}% of hours in this sample</a></h3>
           Assume enough robots for every suitable task and 2,000 hours per job. That gives {(workSample.exposedHours/1e9).toFixed(2)} billion hours before supervision and downtime. Job losses depend on demand and reassignment.</div>
+      </div>
+    </section>
+
+    <section class="block" id="cost">
+      <h2>Cost per useful hour</h2>
+      <p>One hour of accepted work at human pace · Current offers and a separate 2050 warehouse scenario</p>
+      <div class="plots">
+        <div>
+          <h3>Advertised prices · December 2026</h3>
+          {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
+          <small>Neither offer establishes the cost of a completed warehouse job. Comparable public figures for service, support and uptime are missing.</small>
+        </div>
+        <div>
+          <h3>Same machine cost, more useful work</h3>
+          <table class="rates">
+            <thead><tr><th>2050 scenario</th><th>Useful hours / shift</th><th>Cost / hour</th></tr></thead>
+            <tbody>{usefulCost.map(({label,hours2050,perHour}) => <tr><th>{label}</th><td>{hours2050}</td><td><a href={notes}>${perHour.toFixed(2)}</a></td></tr>)}</tbody>
+          </table>
+          <details class="calc"><summary>Assumed annual cost · ${numbers.format(usefulCost[0].annualCost)}</summary><p>{costMethod}</p></details>
+        </div>
       </div>
     </section>
 
@@ -68,9 +102,9 @@ const numbers = new Intl.NumberFormat('en-US')
         <div class="contrast">
           <h3>About {comparisons.massRatio.toFixed(0)} robots by weight</h3>
           <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
-          <h3>A much slower production line</h3>
-          <p><a href={ref.toyota}>Toyota Texas · nearly one vehicle per minute</a>. <a href={ref.botq}>Figure BotQ · one robot per hour demonstrated in April 2026</a>. These intervals measure finished units leaving different lines.</p>
-          <p><strong>Our assessment</strong> · Lower mass reduces lifting loads. Each powered joint still needs calibration. Neither comparison reveals the direct labour hours needed to build each machine.</p>
+          <h3>One minute versus one hour</h3>
+          {factoryEvidence.map(([name,detail,source]) => <p><a href={ref[source]}>{name} ↗</a> · {detail}</p>)}
+          <p><strong>Our assessment</strong> · Toyota has had years to balance work across stations. Figure was still qualifying suppliers. The sources give no breakdown of the gap or comparable labour hours per machine.</p>
         </div>
         <div>
           <h3>Equal factory labour budget</h3>
@@ -81,23 +115,30 @@ const numbers = new Intl.NumberFormat('en-US')
               <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>
             ))}</tbody>
           </table>
-          <p class="method">The missing figure is comparable labour hours per finished unit, including component production.</p>
+          <p class="method"><b>Parallel testing · hypothetical</b> {lineExample}</p>
         </div>
       </div>
     </section>
 
     <section id="scale" class="block">
-      <div class="section-title">
-        <h2>One billion robots in service by 2050</h2>
-        <a href="/robots/#answers">Jev’s probabilities ↗</a>
+      <h2>One billion robots in service by 2050</h2>
+      <p>Hypothetical target · Work backwards from a billion active units. Count all humanoids, including research and entertainment units.</p>
+      <div class="take">
+        <div><h3>Starting volume</h3><a href={references.tracker}>Counterpoint estimates over {numbers.format(firstNineMonths)} shipments through September 2026</a>. Extend the nine-month pace to a year and round to <a href={notes}>{numbers.format(currentScale.base.units)}</a>.</div>
+        <div><h3>Replacement cycle</h3>Assume every robot enters service immediately and retires after {currentScale.life} years. Only shipments from 2041–50 remain. Their sum must reach a billion, averaging 100 million a year.</div>
       </div>
-      <p>Scale calculation · <a href={references.tracker}>{numbers.format(firstNineMonths)}+ shipments through September 2026</a> · Assume <a href={notes}>{numbers.format(currentScale.base.units)} for the year</a> and a {currentScale.life}-year life.</p>
       <ol class="chain">
         <li><a href={notes}>{rows.at(-1)?.growth}</a><span>annual shipment growth</span><small>Constant from 2026</small></li>
         <li><a href={notes}>{rows.at(-1)?.annual}</a><span>new robots in 2050</span><small>{comparisons.annualRatio.toFixed(1)}× 2025 car production</small></li>
         <li><a href={notes}>{requirements.map(({motors}) => (motors / 1e9).toFixed(1)).join('–')}B</a><span>joint motors in 2050</span><small><a href={references.unitree}>{scaleTest.motorsPerUnit.join('–')} per robot · Unitree G1 range</a></small></li>
         <li><a href={notes}>{requirements.map(({magnetTonnes}) => Math.round(magnetTonnes / 1000)).join('–')} kt</a><span>magnets in 2050</span><small>Assume {scaleTest.assumedMagnetGramsPerMotor} g per motor · no spares</small></li>
       </ol>
+      <details class="calc"><summary>Slower growth · {rows[1].growth} a year puts {rows[1].late} robots in service</summary>
+        <table class="rates">
+          <thead><tr><th>Annual growth</th><th>Fleet 2035</th><th>Fleet 2050</th><th>Built in 2050</th></tr></thead>
+          <tbody>{rows.map(({growth,early,late,annual}) => <tr><th><a href={notes}>{growth}</a></th><td>{early}</td><td>{late}</td><td>{annual}</td></tr>)}</tbody>
+        </table>
+      </details>
     </section>
 
     <section class="block" id="scenarios">
@@ -105,7 +146,17 @@ const numbers = new Intl.NumberFormat('en-US')
         <h2>Superintelligence &amp; work</h2>
         <a href={notes}>Assumptions &amp; calculations ↓</a>
       </div>
-      <p>Four hypothetical paths · Superintelligence (SI) accelerates learning and error recovery from 2035. Factory expansion accelerates five years later in the high case alone.</p>
+      <p>Two paths assume superintelligence (SI) from 2035. All four allow progress. The difference is how quickly robots learn new jobs and recover from errors.</p>
+      <div class="ledger">
+        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
+        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
+          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
+        ))}
+      </div>
+      <div class="take">
+        <div><h3>Software · 4 → 7 useful hours</h3>Assume an eight-hour packing shift. In the steady case four hours are productive. With SI, handling unfamiliar items recovers two hours and clearing faults recovers one. One hour remains lost. These are assumptions.</div>
+        <div><h3>Factories · {outcomes[2].fleet} → {outcomes[3].fleet} robots</h3>With the same fleet, software raises annual work from {outcomes[1].workYears} to {outcomes[2].workYears} full-time equivalents. Only a separate investment assumption lifts shipment growth from 30% to 50% in 2041.</div>
+      </div>
       <div class="plots">
         <figure>
           <h3>Annual robot shipments</h3>
@@ -262,6 +313,24 @@ const numbers = new Intl.NumberFormat('en-US')
     h2 { font-size: 1.45rem }
     p, thead th, small { font-size: .75rem }
     th, td { padding: .5rem .22rem }
+  }
+  .ledger { margin-top:1.15rem; border-bottom:1px solid var(--line) }
+  .record { display:grid; grid-template-columns:1fr 1.25fr 1.28fr; gap:1.9rem; padding:.95rem 0; border-top:1px solid var(--grid); font-size:.84rem; line-height:1.55; scroll-margin-top:6rem }
+  .record.headings { font-size:.75rem; color:var(--ink-2); padding:.5rem 0 }
+  .record h3 { font-size:.94rem; line-height:1.22 }
+  .reading { font:1.35rem var(--serif) }
+  .record small { font-size:.76rem }
+  .calc { margin-top:1rem; font-size:.82rem }
+  .calc summary { cursor:pointer; color:var(--link); margin-bottom:.45rem }
+  .offer { padding:.65rem 0; border-bottom:1px solid var(--grid); margin-bottom:.4rem }
+  .offer a { font-weight:550 }
+  .offer p { margin-top:.32rem }
+  @media(max-width:800px) {
+    .record { grid-template-columns:1fr; gap:.45rem }
+    .record.headings { display:none }
+    #scenarios .record div:nth-child(2)::before { content:'SI hypothesis · '; font-weight:600 }
+    #scenarios .record div:nth-child(3)::before { content:'Test · '; font-weight:600 }
+    #work .jobs td:nth-child(3)::before { content:'2050 · per 8 h shift'; color:var(--ink-2); font-size:.72rem }
   }
   .jobs { font-size:.84rem }
   .jobs tr > :last-child {text-align:left}

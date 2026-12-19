@@ -1,11 +1,13 @@
 ---
+import { partHistory } from '../data/robot-research.ts'
+import { engineeringTests } from '../model/robot-atlas.ts'
 import RobotBody from './RobotBody.astro'
 import { parts, atlasSources, checks } from '../data/robot-atlas.ts'
 import { market } from '../data/robotics.ts'
 ---
 <section id="engineering" data-explorer>
   <h2>Inside a humanoid</h2>
-  <p>Hover to inspect · Click to pin · Upstream shares refer to the markets named. Whole robot shows humanoid shipments.</p>
+  <p>Composite schematic · Hover to inspect, click to pin · Only Whole robot shows humanoid shipment shares.</p>
   <div class="explore" id="companies">
     <div class="diagram">
       <div class="flow">
@@ -22,11 +24,16 @@ import { market } from '../data/robotics.ts'
           <div class="line"><h3>{part.name}</h3><button class="release" hidden>Unpin ×</button></div>
           <p>{part.category}</p>
           <div class="suppliers">{part.suppliers.map(([name,source]) => <a href={atlasSources[source]}>{name} ↗</a>)}</div>
+          <div class="chronology">
+            {partHistory[part.id].map(([when,change,source]) => (
+              <div><a href={atlasSources[source]}>{when} ↗</a><span>{change}</span></div>
+            ))}
+          </div>
           {part.market ? (
             <a class="market" href={atlasSources[part.market.source]}>
               <b>{part.market.label}</b><small>{part.market.scope}</small>
             </a>
-          ) : <p class="market">No comparable global share in the cited sources.</p>}
+          ) : <small class="market">Global share unavailable in the cited sources.</small>}
           {part.id==='assembly' ? (
             <table aria-label="Global humanoid shipments by company">
               <tbody>{market.map(({name,share,use}) => (
@@ -35,15 +42,19 @@ import { market } from '../data/robotics.ts'
             </table>
           ) : (
             <>
-              <h4>Engineering constraint · our assessment</h4>
+              <h4>Constraint · our assessment</h4>
               <div>{part.constraint}</div>
-              <h4>Design trade-off</h4>
+              <h4>Engineering response</h4>
               <div>{part.response}</div>
             </>
           )}
           <h4>Proposed test</h4>
           <div>{checks[part.id]}</div>
-          <a class="fact" href={atlasSources[part.evidence]}>{part.detail} ↗</a>
+          <details>
+            <summary>Evidence and specifications</summary>
+            <a class="fact" href={atlasSources[part.evidence]}>{part.detail} ↗</a>
+          </details>
+          {engineeringTests.filter(t=>t.id===part.id).map(t=><a class="fact" href={'#limit-'+part.id}>{t.name} · {t.result} ↓</a>)}
           {part.id==='hands' && <a class="fact" href="#finger">Finger loads and tendon failures ↓</a>}
         </div>
       ))}
@@ -78,7 +89,7 @@ import { market } from '../data/robotics.ts'
       pinned = pinned === id ? '' : id
       inspect({id})
       if (matchMedia('(max-width: 760px)').matches && aside.getBoundingClientRect().bottom > window.innerHeight)
-        aside.scrollIntoView({block:'nearest'})
+        aside.scrollIntoView({block:'start'})
     })
   }
   for (const button of aside.querySelectorAll('.release')) button.addEventListener('click', release)
@@ -88,7 +99,7 @@ import { market } from '../data/robotics.ts'
   window.addEventListener('hashchange', () => { if (location.hash==='#companies') { pinned=''; initial() } })
 </script>
 <style>
-  .explore { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(19rem,1fr); align-items:center; gap:2.1rem; margin-top:1.55rem; scroll-margin-top:7rem }
+  .explore { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(22rem,1fr); align-items:start; gap:1.75rem; margin-top:1.55rem; scroll-margin-top:7rem }
   .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem }
   .feedback { margin:0 12% .5rem 37%; height:1rem; border:solid #a0b7b3; border-width:0 1px 1px; text-align:center; font-size:.75rem; color:#426460 }
   .feedback span { position:relative; top:.35rem; padding:0 .4rem; background:white }
@@ -98,20 +109,25 @@ import { market } from '../data/robotics.ts'
   .diagram :global(button.active),.diagram :global(button:hover) { color:var(--link); background:#e9f5f2; border-color:#64a798 }
   .diagram :global(button.active span) { color:var(--link) }
   .flow button:not(:last-child)::after { content:'→'; position:absolute; right:-1.3rem; top:calc(50% - .8rem); color:#78858a; font-size:1.1rem }
-  aside { padding-left:1.45rem; border-left:1px solid var(--line); font-size:.88rem; line-height:1.5; min-height:28rem; scroll-margin-top:6rem }
+  aside { border:1px solid #d5e0df; border-top:3px solid #08786d; border-radius:3px; background:#fcfdfc; padding:1.05rem 1.15rem; font-size:.83rem; line-height:1.46; min-height:34rem; scroll-margin-top:6rem }
+  .chronology { margin-top:.85rem; border-top:1px solid var(--grid); padding-top:.35rem }
+  .chronology > div { display:grid; grid-template-columns:4.2rem 1fr; gap:.3rem; padding:.3rem 0 }
+  .chronology a { font-variant-numeric:tabular-nums; font-weight:550; font-size:.8rem }
+  details { margin-top:.7rem; font-size:.8rem }
+  summary { color:var(--link); cursor:pointer }
   .line, .suppliers { display:flex; align-items:baseline; gap:.3rem .9rem; flex-wrap:wrap }
   .line { justify-content:space-between }
   .release { color:var(--link); cursor:pointer; font-size:.8rem }
   h3 { font:1.65rem var(--serif) }
   .suppliers { font-size:.79rem; margin-top:.5rem }
-  .market { display:block; border-block:1px solid var(--grid); margin:.95rem 0; padding:.65rem 0; text-decoration:none }
+  .market { display:block; background:#edf4f2; margin:.65rem 0; padding:.52rem .65rem; text-decoration:none }
   .market b { font-size:1.05rem }
   h4 { color:var(--ink-2); font-weight:600; font-size:.77rem; margin:.9rem 0 .2rem }
-  .fact { display:block; font-size:.82rem; margin-top:1rem }
+  .fact { display:block; font-size:.82rem; margin-top:.55rem }
   table { font-size:.76rem }
   @media(max-width:1050px) {
     .explore { grid-template-columns:1fr; gap:1.1rem }
-    aside { padding:0; border:none; min-height:22rem }
+    aside { min-height:22rem }
   }
   @media(max-width:620px) {
     .feedback { font-size:.64rem }

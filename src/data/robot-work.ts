@@ -42,7 +42,7 @@ export const occupations = [
 const jobs = occupations.reduce((sum, role) => sum + role.jobs, 0)
 const equivalents = occupations.reduce((sum, role) => sum + role.jobs * role.share, 0)
 export const workSample = {
-  year: 2025,
+  year: 2025, scenarioYear: 2050,
   source: 'https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm',
   jobs, shiftHours, hoursPerJob, annualHours: jobs * hoursPerJob,
   exposedHours: equivalents * hoursPerJob, equivalents, share: equivalents / jobs,
@@ -52,7 +52,7 @@ export const workView = 'Hand packing has the highest share of repeatable work i
 
 export const workMethod = [
   'US Bureau of Labor Statistics, National Employment Matrix, table 1.2. Six separate occupations in 2025. Handbook links describe duties. This sample covers only selected manual work.',
-  'High automation scenario. The hours and obstacles are our judgments. Assume enough robots, including specialised machines, working at human speed and quality at every suitable site.',
+  '2050 high automation scenario applied to the 2025 job mix. No present-day share is inferred. The hours and obstacles are our judgments. Assume enough robots, including specialised machines, working at human speed and quality at every suitable site.',
   'Assume six hours of repeatable work on a packing line, four for recurring tasks in more varied settings, two on changing construction sites and one for prepared cable runs.',
   'Standardise every job to 250 eight-hour shifts, including part-time jobs. Multiply jobs by assumed hours per shift and by 250. Divide by 2,000 for equivalent work years.',
   'This is a gross ceiling under those assumptions. Costs, supervision and downtime reduce the hours saved. Demand, staffing and reassignment determine any job losses.',

@@ -2,6 +2,24 @@ import { references } from './robotics.ts'
 
 export const atlasSources = {
   ...references,
+  run: 'https://global.honda/en/newsroom/news/2004/c041215-asimo-eng.html',
+  tray: 'https://global.honda/en/newsroom/news/2005/c051213-asimo-eng.html',
+  pour: 'https://global.honda/en/newsroom/news/2011/c111108aeng.html',
+  rt1: 'https://robotics-transformer1.github.io/',
+  rtx: 'https://deepmind.google/blog/scaling-up-learning-across-many-different-robot-types/',
+  helix1: 'https://www.figure.ai/news/helix',
+  helix25: 'https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization',
+  gr2: 'https://research.nvidia.com/labs/gear/gr00t-2/',
+  pi05: 'https://www.pi.website/blog/pi05',
+  specialist: 'https://www.pi.website/blog/pistar06',
+  pi07: 'https://www.pi.website/blog/pi07',
+  pi1: 'https://www.pi.website/blog/pi1',
+  pack: 'https://www.figure.ai/news/f-03-battery-development',
+  thorSpec: 'https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai',
+  gearHistory: 'https://legacy.harmonicdrive.net/aboutus/musser/',
+  mini: 'https://www.hds.co.jp/english/products/detail.html?pdid=01hd11_csf_mini',
+  g1Price: 'https://shop.unitree.com/collections/humanoid-robot/products/unitree-g1',
+  neo: 'https://www.1x.tech/order',
   dex: 'https://shadowrobot.com/wp-content/uploads/2026/05/Shadow-DEX-EE-Series-Technical-Specifications.pdf#page=7',
   handStudy: 'https://www.shadowrobot.com/wp-content/uploads/2023/04/solving-rubiks-cube.pdf#page=5',
   dactyl: 'https://openai.com/index/solving-rubiks-cube/',
@@ -30,11 +48,11 @@ export const atlasSources = {
   heat: 'https://www.maxongroup.com/assets/public/caas/v1/media/215348/data/b1d933a86ec7f0d323a42ada9b2d13ff/driven-0216-e.pdf#page=18',
   accelerators: 'https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf#page=29',
 }
-type Source = keyof typeof atlasSources
+export type Source = keyof typeof atlasSources
 export const abilityAxes = [
   ['Movement', 'Stairs', 'Dynamic obstacles', 'Unfamiliar indoor layouts', 'Uneven outdoor job sites'],
   ['Dexterity', 'Carry a tray', 'Open and pour', 'Rotate objects within a hand', 'Handle varied tools at work pace'],
-  ['Autonomy', 'Learned manipulation sequence', 'Multi-step mobile chore', 'Recover from routine faults', 'Adapt a full shift plan unaided'],
+  ['Autonomy', 'Learned manipulation sequence', 'Multi-step mobile chore', 'Clear routine jams at work pace', 'Adapt a full shift plan unaided'],
   ['Transfer', 'Varied packages', 'New items without retraining', 'New stations from instructions', 'New sites and task mixes'],
   ['Field use', 'Customer deployment', '1,000 cumulative pilot hours', '30 shifts at human output', 'Cost parity across three sites'],
 ] as const
@@ -47,11 +65,11 @@ export const milestones = ([
     story: 'Honda put the power supply and computer on the robot. P2 could walk on slopes and climb stairs.',
     limit: 'Climbing stairs tests balance. Carrying a tray up them adds a second demand.', source: 'p2' },
   { year: 2005, grades: [1,1,0,0,0], name: 'Honda ASIMO', title: 'Tray', kind: 'Demonstration',
-    story: 'ASIMO could carry a tray, push a cart and match its walking pace to a person.',
-    limit: 'Carrying a tray leaves open whether the robot can arrange its contents.', source: 'asimo' },
+    story: 'ASIMO combined a head camera with wrist force sensors to time a tray handoff. Wrist feedback also let it adjust how it pushed a cart.',
+    limit: 'Carrying a tray leaves open whether the robot can arrange its contents.', source: 'tray' },
   { year: 2011, grades: [1,2,0,0,0], name: 'Honda ASIMO', title: 'Pouring', kind: 'Demonstration',
-    story: 'One hand held a bottle while the other opened it. ASIMO then poured water into a paper cup.',
-    limit: 'One successful pour says little about unfamiliar bottles or repeated shifts.', source: 'asimo' },
+    story: 'Palm touch and individual finger force sensors let ASIMO twist off a bottle cap and pour into a paper cup without crushing it.',
+    limit: 'One successful pour says little about unfamiliar bottles or repeated shifts.', source: 'pour' },
   { year: 2019, grades: [1,3,1,0,0], name: 'OpenAI · Dactyl', title: 'Cube', kind: 'Lab hand',
     story: 'A policy trained in simulation turned a Rubik’s Cube one-handed. A separate solver chose the moves.',
     limit: 'Success fell from 60% for 15 rotations to 20% for 26. The hand operated on a fixed rig.', source: 'dactyl' },
@@ -64,15 +82,15 @@ export const milestones = ([
   { year: 2025, grades: [2,3,1,1,2], name: 'Figure · factory and lab', title: 'Production', kind: 'Two trials',
     story: 'Figure reported over 90,000 sheet-metal parts loaded at BMW. Separately, Helix sorted packages of different shapes and textures.',
     limit: 'BMW’s pilot hours add up across shifts. Figure gave zero resets per shift as a target.', source: 'wrist' },
-  { year: 2026, grades: [2,3,2,1,2], name: 'Figure · Helix 02', title: 'Kitchen', kind: 'Demonstration',
-    story: 'One robot walked between a dishwasher and cupboards, unloaded dishes and reloaded the machine in a continuous four-minute run.',
-    limit: 'Figure showed one run without human help. The success rate across unfamiliar kitchens is unknown.', source: 'kitchen' },
+  { year: 2026, grades: [3,3,2,2,2], name: 'Figure · 30 unfamiliar homes', title: 'Homes', kind: 'Company trials',
+    story: 'Figure trained three behaviours separately, then tested them in new homes with new objects. Pretraining lifted complete task success from 9% to 56%.',
+    limit: 'The robot knew the chores. It still failed 44% of trials. A separate kitchen run demonstrated multi-step autonomy.', source: 'helix25' },
 ] as const satisfies readonly { year: number; grades: Grades; title: string; name: string; kind: string; story: string; limit: string; source: Source }[]).map((m) => ({ ...m, score: ability(m) }))
 
 export const indexMethod = [
-  'Our invented robotics ability index adds five ratings. Each runs from 0 to 4, worth five points per level. Zero means no example credited here. We keep the highest level shown on each axis across machines, including a standalone hand.',
+  'Our invented robotics ability index adds five AI-assisted editorial ratings. We weight them equally because we have no data to calibrate their relative importance. Each runs from 0 to 4, worth five points per level. Zero means no example credited here. We keep the highest credited level on each axis across selected humanoids, plus a standalone hand for dexterity and learned control. The separate model tests include other robots.',
   'Dates mark selected examples, not necessarily firsts. Lines interpolate between them. The slope depends on selection, scoring and gaps in coverage. A 50 does not mean half of human ability.',
-  'The future tests describe the leading path at each date. The other paths may pass later or never. Trial success on a few sites is separate from fleet-wide productivity.',
+  'The horizontal lines mark the scores we assigned to imagined tests on the leading path. Other combinations of skills can score the same. The other paths may pass later or never. Trial success on a few sites is separate from fleet-wide productivity.',
   'Future scores use the same rubric. We assume superintelligence (SI) from 2035 on one path. Both SI fleet scenarios share that path. The shift and shipment calculations below use separate assumptions.',
 ]
 
@@ -82,22 +100,22 @@ export const experiments = [
 ] as const
 
 export const futureTests = [
-  { year: 2035, title: 'New products', test: 'Pack 100 previously unseen products at the usual line speed with no retraining and at most one human reset.',
+  { year: 2035, title: 'New products', test: 'Match worker output for 30 shifts at one station. Include 100 new products, no retraining and at most one human reset per shift.',
     mechanism: 'All paths pass. Superintelligence (SI) could use failed grasps to generate training cases and fit friction models to real slips.',
     limit: 'The stall case still needs people to clear jams.',
-    grades: [[2,3,2,2,2], [2,3,2,2,2], [2,3,2,2,2]] },
+    grades: [[3,3,2,2,3], [3,3,2,2,3], [3,3,2,2,3]] },
   { year: 2040, title: 'New workstation', test: 'Start at an unfamiliar packing station from written instructions. Clear routine jams and match worker output for 30 shifts.',
     mechanism: 'SI could infer layouts and rehearse recovery from recorded errors. The steady case still needs a familiar station.',
     limit: 'Human time spent resetting the cell counts against output.',
-    grades: [[2,3,2,2,2], [3,3,3,2,2], [3,3,3,3,3]] },
+    grades: [[3,3,2,2,3], [3,3,3,2,3], [3,3,3,3,3]] },
   { year: 2045, title: 'Military disaster relief', test: 'Take over a soldier’s supply-handling shift at a new flood relief camp. Unload, sort and move supplies over uneven ground at crew pace.',
     mechanism: 'SI could adapt foot placement to changing loads and replan as supplies arrive. The steady case still needs a prepared floor.',
     limit: 'Count charging, falls and remote help. This test covers unarmed relief work only.',
-    grades: [[2,3,2,2,2], [3,3,3,2,3], [4,3,4,4,3]] },
+    grades: [[3,3,2,2,3], [3,3,3,3,3], [4,3,4,4,3]] },
   { year: 2050, title: 'Construction labourer', test: 'Replace one crew member for 30 shifts at each of three new sites. Stage materials, use tools and clean up at the same output, quality and safety.',
     mechanism: 'SI could optimise motors, tendon routing and control together. Only the SI case assumes tool handling and competitive cost across sites.',
     limit: 'Include spares, charging, rework, supervision and downtime in cost per accepted job.',
-    grades: [[2,3,2,2,2], [3,3,3,3,3], [4,4,4,4,4]] },
+    grades: [[3,3,2,2,3], [3,3,3,3,3], [4,4,4,4,4]] },
 ] as const satisfies readonly { year: number; title: string; test: string; mechanism: string; limit: string; grades: readonly [Grades, Grades, Grades] }[]
 
 type Part = {
@@ -150,8 +168,8 @@ export const parts = [
   { id: 'gears', name: 'Gears', category: 'Reduction gears · precision bearings',
     market: { label: 'Nabtesco ≈60%', scope: 'Precision reduction gears for medium and large industrial robots · Nabtesco estimate, 2026', source: 'gears' },
     suppliers: [['Nabtesco', 'gears'], ['Harmonic Drive', 'gear']],
-    constraint: 'A reducer trades speed for torque. Play when motion reverses makes the hand miss its target.',
-    response: 'Use low-backlash gearing and measure position at the output as well as the motor.',
+    constraint: 'Gearing trades speed for torque. Even without free play, a loaded transmission can twist. A motor encoder misses that deflection.',
+    response: 'Measure the output angle under load. Stiffer gears can add mass that the next joint must carry.',
     detail: 'Harmonic Drive offers miniature strain wave gears.', evidence: 'gear' },
   { id: 'training', name: 'Training', category: 'Demonstrations · GPUs · simulation',
     market: { label: 'NVIDIA >60%', scope: 'Estimated worldwide AI computing capacity, training and inference combined · Q4 2025 · Stanford AI Index', source: 'accelerators' },

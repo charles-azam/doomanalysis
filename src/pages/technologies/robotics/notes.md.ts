@@ -1,3 +1,5 @@
+import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
+import { engineeringTests, offers, costMethod, costInputs, usefulCost, lineExample } from '../../../model/robot-atlas.ts'
 import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, futureTests, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, skillPaths, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
 import { occupations, workSample, workMethod, workView } from '../../../data/robot-work.ts'
@@ -12,6 +14,8 @@ export function GET() {
 
 ## Invented capability index · Robotics ability
 
+[Honda ASIMO history](${ref.asimo})
+
 ${indexMethod.join('\n\n')}
 
 ${abilityAxes.map(([axis,...levels]) => '- ' + axis + ' · ' + levels.join(' → ')).join('\n')}
@@ -23,6 +27,12 @@ ${milestones.map(({ year, score, grades, name, story, limit, source }) => `| ${y
 [Helix · varied packaging in 2025](${ref.helix})
 
 ${pace.map(({from,to,gain,perYear}) => `- ${from}–${to} · ${gain} points ÷ ${to-from} years = ${perYear.toFixed(2)} points/year`).join('\n')}
+
+## Robot models · company results on different tests
+
+${modelHistory.map(([date,model,change,detail,source]) => `- ${date} · [${model}](${ref[source]}) · ${change}. ${detail}`).join('\n')}
+
+[Physical Intelligence](${ref.pi1}) · ${horizon.series.map(([name,time]) => name+' '+time).join(' → ')}. ${horizon.definition}
 
 ## AI experiments · task-specific evidence
 
@@ -61,11 +71,16 @@ ${parts.map(({ id, name, category, market, suppliers, constraint, response, deta
 
 - ${market ? `[${market.label}](${ref[market.source]}) · ${market.scope}` : 'No comparable global market share in the cited reports.'}
 - ${suppliers.map(([label, key]) => `[${label}](${ref[key]})`).join(' · ')}
+${partHistory[id].map(([date,text,key]) => `- [${date}](${ref[key]}) · ${text}`).join('\n')}
 - Engineering assessment · ${constraint} ${response}
 - Proposed test · ${checks[id]}
 - [${detail}](${ref[evidence]})`).join('\n\n')}
 
 ${evidence.map(({ title, source, label, detail }) => `- ${title} · ${detail} [${label}](${references[source]})`).join('\n')}
+
+## Engineering limits · independent illustrative calculations
+
+${engineeringTests.map(({name,fact,source,result,math,fix}) => `- ${name} · ${result} · [${fact}](${ref[source]}) · ${math} ${fix}`).join('\n')}
 
 ## Finger mechanics · illustrative loads
 
@@ -85,7 +100,7 @@ ${mechanics.equations}
 - [Motor heating](${ref.heat}) · I²R at three times the current gives nine times the winding heat per second.
 - Assume 30 independent joints. The chance all pass first inspection under a 99% yield assumption is 0.99^30 ≈ ${(jointSetYield * 100).toFixed(0)}%. This example is separate from [Figure’s production results](${ref.botq}).
 
-## US blue-collar work · high adoption scenario
+## US blue-collar work · 2050 high adoption scenario
 
 [Employment counts](${workSample.source}) · ${workMethod.join(' ')}
 
@@ -95,7 +110,19 @@ ${occupations.map(({ name, jobs, hours, task, limit, source }) => `| [${name}]($
 
 ${units.format(workSample.jobs)} jobs × 2,000 hours = ${units.format(workSample.annualHours)} hours. Exposed hours = ${units.format(workSample.exposedHours)} or ${(workSample.share * 100).toFixed(1)}%. ${workView}
 
+## Cost per useful hour
+
+${offers.map(({product,price,scope,source})=>`- [${product}](${ref[source]}) · ${price} · ${scope}`).join('\n')}
+
+${costMethod}
+
+${usefulCost.map(({label,hours2050,annualCost,perHour})=>`- ${label} · $${units.format(annualCost)} ÷ (${costInputs.shifts} × ${hours2050}) = $${perHour.toFixed(2)}/h`).join('\n')}
+
 ## Car production as a benchmark
+
+${factoryEvidence.map(([name,text,key])=>`- [${name}](${ref[key]}) · ${text}`).join('\n')}
+
+Hypothetical · ${lineExample}
 
 ${productionMethod.join('\n\n')}
 
@@ -130,6 +157,8 @@ Assuming ${scaleTest.assumedMagnetGramsPerMotor} g of magnets per motor, divide 
 Motor counts use the G1 family as a design example. Magnet mass is an assumption. No allowance for replacements or manufacturing losses.
 
 ## Superintelligence and work · hypothetical paths
+
+${siMechanisms.map(([name,detail,source,mechanism,test]) => `- ${name} · [${detail}](${ref[source]}) SI hypothesis · ${mechanism} ${test}`).join('\n')}
 
 ${method.map((step) => '- ' + step).join('\n')}
 

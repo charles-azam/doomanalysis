@@ -47,6 +47,7 @@ export const method = [
   'Illustrations only. SI means superintelligence from 2035. Neither the starting capability nor any future point is measured.',
   'Use the same eight-hour mix of picking, packing and loading in every year. Count only accepted work completed unaided, timed at human pace. Cap credit at eight hours.',
   'Interpolate linearly between assumed hours per shift in 2026, 2035, 2040 and 2050. SI speeds up learning new tasks and recovery from mistakes. Only the last case adds faster factory expansion after 2040.',
+  '2050 software scenario. Start with four productive hours out of eight. Assume new item handling recovers two hours, and fault recovery adds another hour. One hour remains lost. These assumptions are independent of the ability index.',
   'Annual shipments compound at 30% through 2035. Each later rate starts the year after its named boundary. The fleet sums up to ten shipment cohorts starting in 2026. Each year uses the same average skill across all vintages.',
   'Half of the year-end fleet works 250 shifts per year. Annual capacity = working fleet × 250 × unaided hours. Divide by 2,000 hours per work year. These are annualised gross equivalents. Jobs, demand and the distribution of gains are outside the calculation.',
   'World scale = work years divided by approximately 3.64 billion people employed in 2025, inferred from the ILO estimate of 2.1 billion informal workers at 57.7% of employment. This is a fixed headcount comparison.',

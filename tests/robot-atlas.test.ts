@@ -7,7 +7,7 @@ import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
 test('ability uses the same five axes across calendar years and branches after 2035', () => {
   assert.equal(abilityAxes.length, 5)
-  assert.deepEqual(pace.map(({ from, to, gain }) => [from,to,gain]), [[1996,2011,10],[2011,2026,35]])
+  assert.deepEqual(pace.map(({ from, to, gain }) => [from,to,gain]), [[1996,2011,10],[2011,2026,45]])
   for (const { points } of skillPaths) {
     assert.equal(points[0].score, milestones.at(-1)?.score)
     assert.deepEqual(points.slice(0, 2), skillPaths[0].points.slice(0, 2))
@@ -21,7 +21,34 @@ test('ability uses the same five axes across calendar years and branches after 2
       })
     }
   }
-  assert.deepEqual(skillPaths.map(({ points }) => points.at(-1)?.score), [55,75,100])
+  assert.deepEqual(skillPaths.map(({ points }) => points.at(-1)?.score), [65,75,100])
+})
+
+test('illustrated job thresholds, model trials, hourly costs and part histories are reproducible', async () => {
+  const json = await data().json()
+  const md = await notes().text()
+  assert.deepEqual(skillPaths[2].points.map(({score}) => score), [60,65,75,90,100])
+  assert.equal(json.usOccupationStressTest.workSample.scenarioYear, 2050)
+  assert.equal(json.usOccupationStressTest.workSample.year, 2025)
+  for (const { id } of parts) {
+    const history = json.engineering.partHistory[id]
+    assert.equal(history.length, 2)
+    for (const [,detail,key] of history) assert.ok(md.includes(detail) && md.includes(json.references[key]))
+  }
+  for (const [,model,,detail,key] of json.modelHistory) {
+    assert.ok(md.includes(model) && md.includes(detail) && md.includes(json.references[key]))
+  }
+  assert.equal(json.illustrativeWorkScenarios.siMechanisms.length, 4)
+  for (const {annualCost,hours2050,perHour} of json.costPerUsefulHour.usefulCost) {
+    assert.equal(annualCost, 15150)
+    assert.equal(perHour, 15150 / (250 * hours2050))
+    assert.ok(md.includes('$' + perHour.toFixed(2)))
+  }
+  const results = new Map(json.engineering.engineeringTests.map((t: { id:string; result:string }) => [t.id,t.result]))
+  assert.equal(results.get('power'), '3.68 kWh')
+  assert.equal(results.get('compute'), '0.72 kWh')
+  assert.equal(results.get('model'), '36%')
+  assert.equal(results.get('gears'), '1.05 mm')
 })
 
 test('recovery is conditional on a miss, with no assumption that retries are independent', () => {
