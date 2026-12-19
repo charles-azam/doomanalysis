@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { tasks } from '../src/data/robot-work.ts'
 import { parts } from '../src/data/robot-atlas.ts'
-import { station, studies } from '../src/model/robot-work.ts'
+import { labourThreshold, station, studies } from '../src/model/robot-work.ts'
 import { GET as data } from '../src/pages/technologies/robotics/data.json.ts'
 import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
@@ -58,12 +58,29 @@ test('same baseline and distinct AI and hardware assumptions with computed targe
   }
 })
 
+test('break-even hours use the same equipment costs as the task models and deduct supervision once', () => {
+  const row = labourThreshold.rows[1]
+  assert.equal(row.installedUSD, 50_000)
+  assert.equal(row.annualUSD, 5_000 + 5_000 + 150)
+  assert.equal(row.rates[1].netHours, 507.5)
+  for (const { series } of studies) {
+    for (const { years } of series) {
+      for (const { costUSD, humanMinutes } of years) {
+        const netHours = (costUSD / 20 - humanMinutes / 60) * 250
+        assert.ok(Math.abs(netHours - row.rates[1].netHours) < 1e-8)
+      }
+    }
+  }
+})
+
 test('both downloads carry the evidence, task assumptions, outputs and limits', async () => {
   const json = await data().json()
   const md = await notes().text()
   assert.deepEqual(json.illustrativeWorkScenarios.studies, studies)
+  assert.deepEqual(json.illustrativeWorkScenarios.labourThreshold, labourThreshold)
+  assert.ok(md.includes('507.5 h'))
   for (const { deployment,task,series,ranked } of studies) {
-    for (const text of [deployment.detail, task.acceptance, task.verify, task.improvement]) assert.ok(md.includes(text))
+    for (const text of [deployment.detail, deployment.gap, task.acceptance, task.verify, task.improvement]) assert.ok(md.includes(text))
     for (const r of ranked) assert.ok(md.includes(r.label+' +'+r.gain.toFixed(3)))
     for (const path of series) assert.ok(md.includes(path.years.at(-1)!.costPerUnit.toFixed(3)))
   }

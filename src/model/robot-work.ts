@@ -1,6 +1,21 @@
 import { deployments } from '../data/robotics.ts'
 import { paths, shiftInputs as inputs, tasks, type Task } from '../data/robot-work.ts'
 
+const electricity = inputs.shiftHours * inputs.powerKW * inputs.electricityUSD
+function annualCost({ installedUSD }: { installedUSD: number }) {
+  return installedUSD / inputs.lifeYears + inputs.serviceUSD + electricity * inputs.shifts
+}
+
+export const labourThreshold = {
+  basis: 'Annual human hours saved at equal output and quality, after subtracting human supervision, resets and rework. Value all hours at the same labour cost. These are hypothetical costs. No staffing change is assumed.',
+  rows: [20_000, inputs.installedUSD, 100_000].map(installedUSD => {
+    const annualUSD = annualCost({ installedUSD })
+    return { installedUSD, annualUSD, rates: [10, inputs.supportUSD, 40].map(hourlyUSD => ({
+      hourlyUSD, netHours: annualUSD / hourlyUSD,
+    })) }
+  }),
+}
+
 type Settings = {
   handlingSeconds: number; offlineMinutes: number; miss: number; manual: number
 }
@@ -13,9 +28,7 @@ export function station({ task, settings }: { task: Task; settings: Settings }) 
   const units = attempts * (1 - miss) * task.batch
   const stops = attempts * miss * manual
   const humanMinutes = inputs.supervisionMinutes + stops * task.resetMinutes
-  const fixed = (inputs.installedUSD / inputs.lifeYears + inputs.serviceUSD) / inputs.shifts
-  const electricity = inputs.shiftHours * inputs.powerKW * inputs.electricityUSD
-  const costUSD = fixed + electricity + humanMinutes * inputs.supportUSD / 60
+  const costUSD = annualCost(inputs) / inputs.shifts + humanMinutes * inputs.supportUSD / 60
   const costPerUnit = costUSD / units
   return { settings, cycle, available, attempts, units, stops, humanMinutes, costUSD, costPerUnit,
     breakEvenMinutes: costPerUnit * 60 / inputs.supportUSD }

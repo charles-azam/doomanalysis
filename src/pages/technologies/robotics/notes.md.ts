@@ -2,8 +2,8 @@ import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } fro
 import { engineeringTests, offers, lineExample } from '../../../model/robot-atlas.ts'
 import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
-import { studies } from '../../../model/robot-work.ts'
-import { shiftMethod } from '../../../data/robot-work.ts'
+import { labourThreshold, studies } from '../../../model/robot-work.ts'
+import { shiftInputs, shiftMethod } from '../../../data/robot-work.ts'
 import { evidence, references, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
 import { currentScale, rows, threshold, requirements, scaleTest } from '../../../model/robotics-research.ts'
 
@@ -13,7 +13,23 @@ export function GET() {
   const { base, end, life } = currentScale
   const notes = `# Humanoid robots · ${reviewDate}
 
-## Work per shift · hypothetical stations
+## Humanoids at work
+
+| Setting | Task | Reported result | Evidence | Still unknown |
+| --- | --- | --- | --- | --- |
+${studies.map(({deployment:d}) => `| ${d.setting} | ${d.task} · ${d.customer} | [${d.result}](${sources[d.source]}) | ${d.scope} | ${d.gap} |`).join('\n')}
+
+## Labour savings needed to break even
+
+${labourThreshold.basis}
+
+Annual cost = installed cost ÷ ${shiftInputs.lifeYears} years + $${units.format(shiftInputs.serviceUSD)} service + ${shiftInputs.shifts} × ${shiftInputs.shiftHours} h × ${shiftInputs.powerKW} kW × $${shiftInputs.electricityUSD}/kWh. Divide by the hourly cost of labour. Excludes financing, facilities, materials and lost production.
+
+| Installed cost | Annual cost | ${labourThreshold.rows[0].rates.map(r=>'$'+r.hourlyUSD+'/h').join(' | ')} |
+| ---: | ---: | ---: | ---: | ---: |
+${labourThreshold.rows.map(row => `| $${units.format(row.installedUSD)} | $${units.format(row.annualUSD)} | ${row.rates.map(r => units.format(r.netHours)+' h').join(' | ')} |`).join('\n')}
+
+## Illustrative task scenarios · 2026–2050
 
 [Figure’s BMW timing requirements](${ref.wrist}) · [Annual series in JSON](https://doomanalysis.com/technologies/robotics/data.json)
 

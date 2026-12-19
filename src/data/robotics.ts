@@ -11,21 +11,25 @@ export const reviewDate = '19 December 2026'
 
 export const deployments = [
   {
+    setting: 'Car manufacturing', gap: 'How often a person had to restart the robot',
     id: 'sheet', maker: 'Figure', model: 'Figure 02', customer: 'BMW', task: 'Load sheet metal',
     result: '90,000+ parts', scope: '2025 · Factory pilot', source: 'bmw', reporter: 'BMW',
     detail: 'BMW reports over 90,000 parts in about 1,250 operating hours. That works out to roughly 72 parts per operating hour. Time between resets remains unknown.',
   },
   {
+    setting: 'Warehousing', gap: 'Time and human assistance per delivery',
     id: 'tote', maker: 'Agility Robotics', model: 'Digit', customer: 'GXO', task: 'Transfer bins',
     result: '100,000+ bins', scope: '2026 · Commercial use', source: 'gxo', reporter: 'GXO and Agility',
     detail: 'Digit moved bins onto conveyors at Flowery Branch. The reported 65,000+ operating hours cover multiple programmes. Dividing the site total by those hours would give a misleading rate.',
   },
   {
+    setting: 'Parts handling', gap: 'Time spent on retries and operator help',
     id: 'bracket', maker: 'Apptronik', model: 'Apollo 2', customer: 'Mercedes-Benz', task: 'Pack brackets',
     result: '96% success', scope: '2026 · Factory pilot', source: 'gemini', reporter: 'Google DeepMind',
     detail: 'Apollo 2 picked brackets from bins and placed them in sequence. DeepMind reports overall success. It gives no first-pass rate, cycle time or minutes of human help per shift.',
   },
   {
+    setting: 'Construction', gap: 'Installation speed on changing job sites',
     id: 'board', maker: 'AIST', model: 'HRP-5P', customer: 'Simulated site', task: 'Install drywall',
     result: '≈11 kg board', scope: '2018 · Prototype', source: 'aist', reporter: 'AIST',
     detail: 'HRP-5P lifted, carried and fastened gypsum board on a mock building site. AIST lists a 1.82 × 0.91 m sheet at about 11 kg. Markers helped it locate the tool. AIST gives no rate for repeated installations on changing sites.',

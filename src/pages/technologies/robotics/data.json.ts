@@ -3,7 +3,7 @@ import { engineeringTests, stressInputs, offers, lineExample } from '../../../mo
 import { components, deployments, evidence, firstNineMonths, market, quarterOver, reviewDate, target } from '../../../data/robotics.ts'
 import { atlasSources as references, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest } from '../../../model/robot-atlas.ts'
-import { studies } from '../../../model/robot-work.ts'
+import { labourThreshold, studies } from '../../../model/robot-work.ts'
 import { shiftMethod, shiftInputs } from '../../../data/robot-work.ts'
 import {
   currentScale, projections, requirements, scaleTest,
@@ -24,6 +24,6 @@ export function GET() {
       growthUnit: 'fraction per year', finalRowFleetTarget: target, projections,
       annualInputsAtTarget: { ...scaleTest, motorCountSource: 'unitree', requirements },
     },
-    illustrativeWorkScenarios: { shiftInputs, shiftMethod, lineTimingSource: 'wrist', siMechanisms, studies },
+    illustrativeWorkScenarios: { labourThreshold, shiftInputs, shiftMethod, lineTimingSource: 'wrist', siMechanisms, studies },
   })
 }

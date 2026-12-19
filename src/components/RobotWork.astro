@@ -1,7 +1,7 @@
 ---
 import { parts, atlasSources } from '../data/robot-atlas.ts'
-import { shiftMethod } from '../data/robot-work.ts'
-import { studies } from '../model/robot-work.ts'
+import { shiftInputs, shiftMethod } from '../data/robot-work.ts'
+import { labourThreshold, studies } from '../model/robot-work.ts'
 
 const notes = '/technologies/robotics/notes.md'
 const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
@@ -18,23 +18,25 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
 })
 ---
 <section id="work">
-  <h2>Factory, warehouse and construction tasks</h2>
-  <p>Reported results · Select a task to compare projected output, human assistance and cost through 2050.</p>
-  <div class="choices" role="group" aria-label="Select a task">
-    {graphs.map(({deployment:d},i) => (
-      <button data-task={d.id} aria-pressed={i===0?'true':'false'} aria-controls={'case-'+d.id}>
-        <strong>{d.task}</strong><span>{d.model} · {d.customer}</span><b>{d.result}</b>
-      </button>
-    ))}
+  <h2>Humanoids at work</h2>
+  <p>Reported deployments and trials · Open a row for the evidence and a hypothetical cost model.</p>
+  <div class="fields headings" aria-hidden="true">
+    <span>Application</span><span>Demonstrated task</span><span>Reported result</span><span>Still unknown</span>
   </div>
-  {graphs.map(({deployment:d,task,lines,ranked,ceiling,max,y,start,ai},i) => (
-    <div data-study={d.id} id={'case-'+d.id} hidden={i!==0}>
-      <div class="observed"><a href={atlasSources[d.source]}>{d.reporter} ↗</a> · {d.scope}<p>{d.detail}</p></div>
+  {graphs.map(({deployment:d,task,lines,ranked,ceiling,max,y,start,ai}) => (
+    <details class="study" id={'case-'+d.id}>
+      <summary class="fields">
+        <span><strong>{d.setting}</strong><small>{d.scope}</small></span>
+        <span>{d.task}<small>{d.model} · {d.customer}</small></span>
+        <span class="result"><a href={atlasSources[d.source]}>{d.result} ↗</a></span>
+        <span class="unknown">{d.gap}</span>
+      </summary>
+      <div class="observed"><a href={atlasSources[d.source]}>{d.reporter} ↗</a> · {d.detail}</div>
       <div class="charthead">
-        <h3>Accepted {task.plural} per 8-hour shift</h3>
-        <span>Hypothetical · Assumed starting values, targets and rates</span>
+        <h3>Output and cost · 2026–2050</h3>
+        <span>Hypothetical · Starting values, targets and rates are assumptions</span>
       </div>
-      <p>{task.acceptance} {d.id==='sheet' && <a href={atlasSources.wrist}>Figure’s requirement · 37 s to load within an 84 s cycle ↗</a>}</p>
+      <p>Completed {task.plural} in eight hours. {task.acceptance} {d.id==='sheet' && <a href={atlasSources.wrist}>Figure’s requirement · 37 s to load within an 84 s cycle ↗</a>}</p>
       <div class="comparison">
         <a href={notes} class="plot" aria-label={'Calculation of accepted '+task.plural+' per shift'}>
           <svg viewBox="0 0 585 278" role="img" aria-label={'Three scenarios from 2026 to 2050. Target '+task.target+' '+task.plural+' per shift.'}>
@@ -104,25 +106,55 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
           </table><p>Comparable human-only times are missing.</p></div>
         </div>
       </details>
-    </div>
+    </details>
   ))}
+  <div class="economics">
+    <div>
+      <h3>Break-even labour savings</h3>
+      <p>Net hours per year at the same output and quality · Hypothetical costs</p>
+      <table class="threshold">
+        <thead><tr><th>Installed cost</th>{labourThreshold.rows[0].rates.map(r=><th>${r.hourlyUSD}/h</th>)}</tr></thead>
+        <tbody>
+          {labourThreshold.rows.map(row => (
+            <tr>
+              <th scope="row">${format.format(row.installedUSD)}</th>
+              {row.rates.map(r=><td><a href={notes}>{format.format(r.netHours)} h</a></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <b>One robot at ${format.format(shiftInputs.installedUSD)}</b>
+      <p>At ${shiftInputs.supportUSD} an hour, the robot must save about <a href={notes}>{format.format(labourThreshold.rows[1].rates[1].netHours)} hours a year</a> after subtracting the time people spend supervising it, fixing mistakes and restarting it.</p>
+      <details class="calc"><summary>Annual costs and exclusions</summary>
+        <p>Spread the purchase over {shiftInputs.lifeYears} years. Add ${format.format(shiftInputs.serviceUSD)} for service and ${format.format(shiftInputs.powerKW * shiftInputs.electricityUSD * shiftInputs.shifts * shiftInputs.shiftHours)} for electricity each year. Divide by the hourly cost of labour.</p>
+        <p>Assume {shiftInputs.shifts} days × {shiftInputs.shiftHours} hours × {shiftInputs.powerKW} kW at ${shiftInputs.electricityUSD}/kWh. Excludes financing, facilities, materials and lost production.</p>
+      </details>
+    </div>
+  </div>
 </section>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-task]')
-  for (const button of buttons) button.addEventListener('click', () => {
-    for (const control of buttons) control.setAttribute('aria-pressed',String(control === button))
-    for (const panel of document.querySelectorAll<HTMLElement>('[data-study]')) panel.hidden = panel.dataset.study !== button.dataset.task
-  })
-</script>
 <style>
-  .choices {display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0 .75rem;gap:1px;background:var(--line)}
-  .choices button {display:grid;gap:.12rem;text-align:left;background:var(--bg,#fff);padding:.7rem .95rem;cursor:pointer;border-block:1px solid var(--line)}
-  .choices button:hover,.choices [aria-pressed=true] {background:#e8f4f1}
-  .choices [aria-pressed=true] {box-shadow:inset 0 3px #067469;color:var(--link)}
-  .choices span,.charthead span {color:var(--ink-2);font-size:.77rem}
-  .choices b {font:1.45rem var(--serif);margin-top:.3rem}
-  .observed {font-size:.8rem;min-height:4.7rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1.15rem}
-  .observed p {margin-top:.22rem}
+  .fields {display:grid;grid-template-columns:1fr 1.15fr .95fr 1.55fr;gap:1rem;align-items:center;padding:.85rem 2rem .85rem 0;font-size:.86rem}
+  .headings {font-size:.77rem;color:var(--ink-2);margin-top:.7rem;padding-block:.48rem}
+  .study {border-top:1px solid var(--line)}
+  .study[open] {padding-bottom:1.2rem}
+  .study > summary {position:relative;list-style:none}
+  .study > summary::-webkit-details-marker {display:none}
+  .study > summary::after {content:'+';position:absolute;right:.4rem;font-size:1.15rem;color:var(--link)}
+  .study[open] > summary::after {content:'−'}
+  .study[open] > summary,.study > summary:hover {background:#f2f8f6}
+  .fields small {font-size:.75rem}
+  .result a {font-weight:550}
+  .unknown {color:var(--ink-2);font-size:.8rem}
+  .observed {font-size:.84rem;margin:.75rem 0 1.2rem}
+  .economics {display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start;border-top:1px solid var(--line);padding-top:1.5rem;margin-bottom:1.5rem}
+  .economics h3 {font:1.35rem var(--serif)}
+  .economics table {text-align:right;font-size:.85rem}
+  .threshold th:first-child {text-align:left}
+  .threshold td a {font-weight:500}
+  .example p {margin-top:.4rem;line-height:1.55}
+  .charthead span {color:var(--ink-2);font-size:.77rem}
   .charthead,.learning {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
   .charthead h3 {font:1.35rem var(--serif)}
   .comparison,.split {display:grid;grid-template-columns:1.18fr 1fr;gap:2.1rem;align-items:center;margin-top:.7rem}
@@ -140,15 +172,23 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
   .calc p {margin:.45rem 0;line-height:1.55}
   @media(max-width:1050px) {
     .comparison,.split {grid-template-columns:1fr;gap:.7rem}
-    .choices button {padding:.6rem .4rem}
-    .choices b {font-size:1.15rem}
+    .economics {grid-template-columns:1fr;gap:1rem}
+    .fields {gap:.6rem;font-size:.8rem;grid-template-columns:1fr 1fr .95fr 1.25fr}
     .plot {width:100%;max-width:36rem;margin:auto}
   }
   @media(max-width:640px) {
-    .choices {grid-template-columns:1fr 1fr}
-    .choices button {padding:.5rem}
-    .choices span {font-size:.69rem}
-    .choices b {margin-top:.12rem}
+    .fields {grid-template-columns:1.2fr 1fr;gap:.45rem .8rem;padding-right:1.2rem}
+    .headings {display:none}
+    .study:first-of-type {margin-top:1rem}
+    .fields small {font-size:.68rem}
+    .fields > span:nth-child(2) {grid-column:1/-1}
+    .fields > span:nth-child(2) small {display:inline}
+    .fields > span:nth-child(2) small::before {content:' · '}
+    .result {grid-column:2;grid-row:1;text-align:right}
+    .unknown {grid-column:1/-1;font-size:.75rem}
+    .unknown::before {content:'Unknown · ';font-weight:600}
+    .study > summary::after {top:.8rem;right:.05rem}
+    .economics table,.economics table th {font-size:.74rem}
     .results table,.split table,.results thead th {font-size:.72rem}
     .results table :is(th,td) {padding-inline:.1rem}
     svg {font-size:18px}
