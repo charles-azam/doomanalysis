@@ -90,6 +90,6 @@ export const siMechanisms = [
     'SI could fit thermal and fatigue models to failures and search cable routes, materials and joint loads together. Accelerated wear tests would reject bad simulations.',
     'Compare failures per operating hour at the same payload. New tooling and endurance tests still take time.'],
   ['Factory output', 'BotQ reports over 80 checks per unit and over 80% final first-pass yield.', 'botq',
-    'SI could trace failed tests to supplier lots and redesign fixtures. The faster factory path also assumes capital, installed lines and qualified suppliers.',
+    'SI could trace failed tests to supplier lots and redesign fixtures. Expanding output still requires capital, installed lines and qualified suppliers.',
     'Measure sustained good units per line and rework hours. Faster design alone leaves the factory growth rate unchanged.'],
 ] as const satisfies readonly (readonly [string,string,Source,string,string])[]

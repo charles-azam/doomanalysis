@@ -12,7 +12,7 @@ import { market } from '../data/robotics.ts'
     <div class="diagram">
       <div class="flow">
         {parts.slice(8).map(({id, name, market, suppliers}) => (
-          <button data-part={id}>{id==='training' ? 'AI compute' : name}<span>{market?.label ?? suppliers[0][0]}</span></button>
+          <button id={'part-'+id} data-part={id}>{id==='training' ? 'AI compute' : name}<span>{market?.label ?? suppliers[0][0]}</span></button>
         ))}
       </div>
       <div class="feedback"><span>← Vision, touch &amp; position</span></div>
@@ -94,16 +94,23 @@ import { market } from '../data/robotics.ts'
   }
   for (const button of aside.querySelectorAll('.release')) button.addEventListener('click', release)
   document.addEventListener('keydown', (event) => { if(event.key === 'Escape' && pinned) release() })
-  function initial() { inspect({id:location.hash==='#companies' ? 'assembly' : 'hands'}) }
+  function initial() {
+    const id = document.getElementById(location.hash.slice(1))?.dataset.part
+    if (id || location.hash === '#companies') {
+      pinned = id ?? 'assembly'
+      inspect({id:pinned})
+      if (matchMedia('(max-width: 760px)').matches) aside.scrollIntoView({block:'start'})
+    } else if (!active) inspect({id:'hands'})
+  }
   initial()
-  window.addEventListener('hashchange', () => { if (location.hash==='#companies') { pinned=''; initial() } })
+  window.addEventListener('hashchange', initial)
 </script>
 <style>
   .explore { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(22rem,1fr); align-items:start; gap:1.75rem; margin-top:1.55rem; scroll-margin-top:7rem }
   .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem }
   .feedback { margin:0 12% .5rem 37%; height:1rem; border:solid #a0b7b3; border-width:0 1px 1px; text-align:center; font-size:.75rem; color:#426460 }
   .feedback span { position:relative; top:.35rem; padding:0 .4rem; background:white }
-  .diagram :global(button) { font-size:.89rem; line-height:1.4; font-weight:600; padding:.48rem .35rem; border-block:1px solid var(--line); cursor:pointer; position:relative }
+  .diagram :global(button) { scroll-margin-top:10rem; font-size:.89rem; line-height:1.4; font-weight:600; padding:.48rem .35rem; border-block:1px solid var(--line); cursor:pointer; position:relative }
   .diagram :global(.callout) { position:absolute }
   .diagram :global(button span) { display:block; font-size:.76rem; font-weight:450; color:#526063 }
   .diagram :global(button.active),.diagram :global(button:hover) { color:var(--link); background:#e9f5f2; border-color:#64a798 }

@@ -90,33 +90,13 @@ export const milestones = ([
 export const indexMethod = [
   'Our invented robotics ability index adds five AI-assisted editorial ratings. We weight them equally because we have no data to calibrate their relative importance. Each runs from 0 to 4, worth five points per level. Zero means no example credited here. We keep the highest credited level on each axis across selected humanoids, plus a standalone hand for dexterity and learned control. The separate model tests include other robots.',
   'Dates mark selected examples, not necessarily firsts. Lines interpolate between them. The slope depends on selection, scoring and gaps in coverage. A 50 does not mean half of human ability.',
-  'The horizontal lines mark the scores we assigned to imagined tests on the leading path. Other combinations of skills can score the same. The other paths may pass later or never. Trial success on a few sites is separate from fleet-wide productivity.',
-  'Future scores use the same rubric. We assume superintelligence (SI) from 2035 on one path. Both SI fleet scenarios share that path. The shift and shipment calculations below use separate assumptions.',
+  'The index is historical. Each shift calculation uses task times and error rates independently of these ratings.',
 ]
 
 export const experiments = [
   { title: 'DeepMind · RT-1 → RT-2', value: '32% → 62%', detail: 'Success on unseen scenarios in the same robot tests. RT-2 added web pretraining. This was a robot arm.', source: 'rt2' },
   { title: 'Figure · Helix', value: '6.84 → 4.31 s', detail: 'Time per parcel with 10 vs 60 hours of demonstrations. Barcode success rose from 88.2% to 94.4%.', source: 'helix' },
 ] as const
-
-export const futureTests = [
-  { year: 2035, title: 'New products', test: 'Match worker output for 30 shifts at one station. Include 100 new products, no retraining and at most one human reset per shift.',
-    mechanism: 'All paths pass. Superintelligence (SI) could use failed grasps to generate training cases and fit friction models to real slips.',
-    limit: 'The stall case still needs people to clear jams.',
-    grades: [[3,3,2,2,3], [3,3,2,2,3], [3,3,2,2,3]] },
-  { year: 2040, title: 'New workstation', test: 'Start at an unfamiliar packing station from written instructions. Clear routine jams and match worker output for 30 shifts.',
-    mechanism: 'SI could infer layouts and rehearse recovery from recorded errors. The steady case still needs a familiar station.',
-    limit: 'Human time spent resetting the cell counts against output.',
-    grades: [[3,3,2,2,3], [3,3,3,2,3], [3,3,3,3,3]] },
-  { year: 2045, title: 'Military disaster relief', test: 'Take over a soldier’s supply-handling shift at a new flood relief camp. Unload, sort and move supplies over uneven ground at crew pace.',
-    mechanism: 'SI could adapt foot placement to changing loads and replan as supplies arrive. The steady case still needs a prepared floor.',
-    limit: 'Count charging, falls and remote help. This test covers unarmed relief work only.',
-    grades: [[3,3,2,2,3], [3,3,3,3,3], [4,3,4,4,3]] },
-  { year: 2050, title: 'Construction labourer', test: 'Replace one crew member for 30 shifts at each of three new sites. Stage materials, use tools and clean up at the same output, quality and safety.',
-    mechanism: 'SI could optimise motors, tendon routing and control together. Only the SI case assumes tool handling and competitive cost across sites.',
-    limit: 'Include spares, charging, rework, supervision and downtime in cost per accepted job.',
-    grades: [[3,3,2,2,3], [3,3,3,3,3], [4,4,4,4,4]] },
-] as const satisfies readonly { year: number; title: string; test: string; mechanism: string; limit: string; grades: readonly [Grades, Grades, Grades] }[]
 
 type Part = {
   id: string; name: string; category: string; constraint: string; response: string

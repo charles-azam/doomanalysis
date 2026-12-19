@@ -1,31 +1,70 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { occupations, workSample } from '../src/data/robot-work.ts'
+import { tasks } from '../src/data/robot-work.ts'
+import { parts } from '../src/data/robot-atlas.ts'
+import { station, studies } from '../src/model/robot-work.ts'
+import { GET as data } from '../src/pages/technologies/robotics/data.json.ts'
+import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
-test('US job counts come from distinct 2025 line items in BLS table 1.2', () => {
-  assert.equal(workSample.year, 2025)
-  assert.equal(new Set(occupations.map(({ soc }) => soc)).size, occupations.length)
-  assert.deepEqual(Object.fromEntries(occupations.map(({ soc, jobs }) => [soc, jobs / 1000])), {
-    '53-7064': 555.5, '53-7065': 2804.3, '51-2028': 246.3,
-    '37-2011': 2432.6, '47-2061': 1489.3, '47-2111': 821.0,
-  })
-  for (const { source } of occupations) assert.ok(source.startsWith('https://www.bls.gov/ooh/'))
-  assert.equal(workSample.jobs, 8_349_000)
+test('one-minute mock station spends a cycle on every failure, plus time on assisted resets', () => {
+  const task = { ...tasks.tote, resetMinutes: 2 }
+  const settings = { handlingSeconds: 60, offlineMinutes: 30, miss: .25, manual: .5 }
+  const result = station({ task, settings })
+  assert.equal(result.attempts, 360)
+  assert.equal(result.units, 270)
+  assert.equal(result.stops, 45)
+  assert.equal(result.humanMinutes, 105)
+  assert.equal(result.costUSD, 40 + .6 + 35)
+  assert.equal(result.costPerUnit, result.costUSD / 270)
+  assert.equal(result.breakEvenMinutes, result.costPerUnit * 60 / 20)
 })
 
-test('exposure weights assumed task hours by jobs and keeps work years separate from job counts', () => {
-  assert.equal(workSample.shiftHours, 8)
-  for (const role of occupations) {
-    assert.ok(role.hours >= 0 && role.hours <= workSample.shiftHours)
-    assert.equal(role.share, role.hours / workSample.shiftHours)
+test('the external line caps output even if loading becomes instantaneous', () => {
+  const task = tasks.sheet
+  const settings = { handlingSeconds: 0, offlineMinutes: 60, miss: 0, manual: 0 }
+  assert.equal(station({ task, settings }).units, 900)
+  assert.equal(station({ task, settings: { ...settings, handlingSeconds: 37 } }).units, 900)
+  assert.equal(station({ task, settings: { ...settings, handlingSeconds: 38 } }).cycle, 85)
+  assert.equal(studies[0].ranked.find(r => r.key === 'handlingSeconds')?.gain, 0)
+  assert.equal(studies[0].ranked[0].key, 'offlineMinutes')
+  const { ceiling } = studies[0]
+  assert.equal(ceiling.maxOfflineMinutes, 60)
+  assert.equal(ceiling.meetsTarget, false)
+  assert.ok(ceiling.units > 892 && ceiling.units < 893)
+})
+
+test('same baseline and distinct AI and hardware assumptions with computed target years', () => {
+  for (const { task, series, ranked } of studies) {
+    for (const id of [task.hardware,task.software]) assert.ok(parts.some(p => p.id === id))
+    const [gradual,ai,both] = series
+    for (const { years, firstYear } of series) {
+      assert.equal(years.length, 25)
+      assert.deepEqual(years[0], gradual.years[0])
+      assert.ok(years.every(r => r.year < (firstYear ?? 2051) ? r.units < task.target : r.units >= task.target))
+      for (const r of years) {
+        const used = r.attempts * r.cycle + r.stops * task.resetMinutes * 60
+        assert.ok(Math.abs(used - r.available * 60) < 1e-8)
+      }
+    }
+    for (const [i, row] of ai.years.entries()) {
+      assert.equal(row.cycle, gradual.years[i].cycle)
+      assert.equal(row.available, gradual.years[i].available)
+      assert.equal(row.settings.miss, both.years[i].settings.miss)
+      assert.equal(row.settings.manual, both.years[i].settings.manual)
+    }
+    assert.equal(ai.years.at(-1)!.settings.miss, task.missedPercent / 100 / 16)
+    assert.equal(both.years.at(-1)!.settings.handlingSeconds, task.handlingSeconds / 2)
+    assert.ok(ranked.every((r,i) => r.gain >= 0 && (!i || ranked[i-1].gain >= r.gain)))
   }
-  const exposed = occupations.reduce((sum, role) => sum + role.hours * role.jobs * 250, 0)
-  assert.equal(exposed, 7_266_350_000)
-  assert.equal(workSample.exposedHours, exposed)
-  assert.equal(workSample.annualHours, 8_349_000 * 2000)
-  assert.equal(workSample.share, exposed / workSample.annualHours)
-  assert.equal(workSample.equivalents, exposed / 2000)
-  const largest = occupations.reduce((a, b) => a.jobs * a.hours > b.jobs * b.hours ? a : b)
-  assert.equal(largest.soc, '53-7065')
-  assert.ok(occupations.find(({ soc }) => soc === '53-7064')!.hours > largest.hours)
+})
+
+test('both downloads carry the evidence, task assumptions, outputs and limits', async () => {
+  const json = await data().json()
+  const md = await notes().text()
+  assert.deepEqual(json.illustrativeWorkScenarios.studies, studies)
+  for (const { deployment,task,series,ranked } of studies) {
+    for (const text of [deployment.detail, task.acceptance, task.verify, task.improvement]) assert.ok(md.includes(text))
+    for (const r of ranked) assert.ok(md.includes(r.label+' +'+r.gain.toFixed(3)))
+    for (const path of series) assert.ok(md.includes(path.years.at(-1)!.costPerUnit.toFixed(3)))
+  }
 })

@@ -1,61 +1,39 @@
 ---
-import { atlasSources, milestones, indexMethod, abilityAxes, futureTests, experiments } from '../data/robot-atlas.ts'
+import { atlasSources, milestones, indexMethod, abilityAxes, experiments } from '../data/robot-atlas.ts'
 import { modelHistory, horizon } from '../data/robot-research.ts'
-import { skillPaths, pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
+import { pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
 
-const timeline = [...milestones, ...futureTests]
-const x = (year: number) => 48 + (year - 1996) * 11.4
-const y = (score: number) => 334 - score * 2.86
+const timeline = milestones
+const x = (year: number) => 48 + (year - 1996) * 22.5
+const y = (score: number) => 334 - score * 4.6
 const stop = (i: number) => i === 0 ? 8 : (x(timeline[i-1].year) + x(timeline[i].year)) / 2
 const line = (points: readonly { year: number; score: number }[]) => points.map(({ year, score }) => x(year)+','+y(score)).join(' ')
-const tests = ['30 shifts', 'Station', 'Relief', 'Construction']
-const thresholds = ['30 shifts at worker pace', 'New station from instructions', 'Field relief shift', 'Construction at cost parity']
-const leading = skillPaths[2].points.slice(1)
 const labels = [1996, 2011, 2019, 2026]
 ---
 <section id="capabilities" data-history>
-  <h2>Robotics ability · 1996–2050</h2>
-  <p><strong>Invented index, 0–100</strong> · 5 skills × 4 levels × 5 points · Best examples across machines · Dashed paths are hypothetical · <a href="#index-key">Scoring</a></p>
+  <h2>Robotics ability · 1996–2026</h2>
+  <p><strong>Invented index, 0–100</strong> · 5 skills × 4 levels × 5 points · Best examples across machines · <a href="#index-key">Scoring</a></p>
   <div class="history">
     <div>
       <svg viewBox="0 0 784 378" role="group" aria-label="Robotics ability by calendar year. Choose a year below for evidence and scores.">
-        <rect x={x(2026)} y="23" width={x(2050)-x(2026)} height="311" fill="#f3f6f5"/>
         {[0,20,40,60].map((v) => (
-          <g class:list={{minor:v===60}}><line x1="48" x2={x(2050)} y1={y(v)} y2={y(v)} stroke="#dbe2e2"/><text x="39" y={y(v)+5} text-anchor="end">{v}</text></g>
-        ))}
-        <text x="48" y="16">Points · hypothetical job tests</text>
-        <line x1={x(2035)} x2={x(2035)} y1="23" y2="334" stroke="#829996" stroke-dasharray="4 4"/>
-        <text x={x(2035)} y="16" text-anchor="middle">Superintelligence from 2035</text>
-        {leading.map(({score},i) => (
-          <g class="guide">
-            <line x1="48" x2={x(2050)} y1={y(score)} y2={y(score)} stroke="#b8afce" stroke-dasharray="2 3"/>
-            <text x="39" y={y(score)+5} text-anchor="end">{score}</text>
-            <text x="54" y={y(score)-5}>{thresholds[i]}</text>
-          </g>
+          <g class:list={{minor:v===60}}><line x1="48" x2={x(2026)} y1={y(v)} y2={y(v)} stroke="#dbe2e2"/><text x="39" y={y(v)+5} text-anchor="end">{v}</text></g>
         ))}
         <polyline points={line(milestones)} fill="none" stroke="#17282a" stroke-width="3"/>
         {milestones.map(({year,score,title}) => (
           <g><circle cx={x(year)} cy={y(score)} r="4.7" fill="#17282a"/>
-            {labels.includes(year) && <text class="point-label" x={x(year)} y={y(score)-(year===2026?23:17)} text-anchor={year===1996?'start':'middle'}>{title}</text>}
+            {labels.includes(year) && <text class="point-label" x={x(year)} y={y(score)-(year===2026?23:17)} text-anchor={year===1996?'start':year===2026?'end':'middle'}>{title}</text>}
           </g>
         ))}
-        {skillPaths.map(({id, label, points}) => (
-          <g class={id}>
-            <polyline points={line(id==='stall'?points:points.slice(1))} stroke="currentColor" stroke-width="2.7" stroke-dasharray="6 4" fill="none"/>
-            {points.slice(id==='stall'?1:2).map((p) => <circle cx={x(p.year)} cy={y(p.score)} fill="white" stroke="currentColor" stroke-width="2" r="4"/>)}
-            <text class="branch" x="677" y={y(points.at(-1)!.score)+5}>{label} · {points.at(-1)!.score}</text>
-            <text class="short" x="677" y={y(points.at(-1)!.score)+6}>{id==='software'?'SI':label}</text>
-          </g>
-        ))}
-        {[1996,2005,2011,2019,2026,2035,2040,2050].map((year) => <text class:list={{minor:year===2005||year===2040}} x={x(year)} y="362" text-anchor="middle">{year}</text>)}
+        {[1996,2005,2011,2019,2026].map((year) => <text class:list={{minor:year===2005}} x={x(year)} y="362" text-anchor="middle">{year}</text>)}
         {timeline.map(({year,title},i) => (
           <g role="button" class="year" data-year={year} aria-label={year + ' · ' + title} aria-pressed={year===2026 ? 'true':'false'}>
             <rect class="band" x={x(year)-3} y="23" width="6" height="311"/>
-            <rect x={stop(i)} y="23" width={(year===2050?784:stop(i+1))-stop(i)} height="345" fill="transparent"/>
+            <rect x={stop(i)} y="23" width={(year===2026?784:stop(i+1))-stop(i)} height="345" fill="transparent"/>
           </g>
         ))}
       </svg>
-      <div class="dates">{timeline.map(({year,title},i) => <button data-year={year} aria-label={year+' · '+title} aria-pressed={year===2026 ? 'true':'false'}>{year}<span>{tests[i-milestones.length] ?? title}</span></button>)}</div>
+      <div class="dates">{timeline.map(({year,title}) => <button data-year={year} aria-label={year+' · '+title} aria-pressed={year===2026 ? 'true':'false'}>{year}<span>{title}</span></button>)}</div>
     </div>
     <aside aria-live="polite">
       {milestones.map((m,i) => (
@@ -78,17 +56,6 @@ const labels = [1996, 2011, 2019, 2026]
           {m.year === 2025 && <a class="related" href={atlasSources.bmw}>BMW · ≈1,250 h ↗</a>}
         </div>
       ))}
-      {futureTests.map(({year,title,test,mechanism,limit},i) => (
-        <div data-story={year} hidden>
-          <div class="stamp">{year} · {i===0?'All paths':'SI path'} · Hypothetical</div>
-          <h3>{title}</h3>
-          <p>{test}</p>
-          <div class="scores">{skillPaths.map(({id,label,points}) => <b class={id}>{label} {points[i+1].score}</b>)}</div>
-          <p class="limit">{mechanism} {limit}</p>
-          <div class="sum">Leading path · ({leading[i].grades.join(' + ')}) × 5 = {leading[i].score}</div>
-          <a href="#scenarios">How SI could help ↓</a>
-        </div>
-      ))}
     </aside>
   </div>
   <details id="index-key"><summary>Scoring rules and ratings by year</summary>
@@ -100,10 +67,10 @@ const labels = [1996, 2011, 2019, 2026]
     <table><thead><tr><th>Year</th><th>Levels in order above</th><th>Points</th></tr></thead>
       <tbody>
         {milestones.map(({year,grades,score}) => <tr><th>{year}</th><td>{grades.join(' · ')}</td><td>{score}</td></tr>)}
-        {skillPaths.map(({label,points}) => points.slice(1).map(({year,grades,score}) => <tr><th>{year} · {label}</th><td>{grades.join(' · ')}</td><td>{score}</td></tr>))}
       </tbody>
     </table>
   </details>
+  <details><summary>Index growth, AI experiments and recovery rates</summary>
   <div class="findings">
     <div><b>Index pace · our ratings</b>
       {pace.map(({from,to,perYear}) => <div>{from}–{to} &nbsp; <strong>+{perYear.toFixed(2)} pts/year</strong></div>)}
@@ -115,6 +82,7 @@ const labels = [1996, 2011, 2019, 2026]
       <p>Assume <a href={atlasSources.gemini}>Apollo 2’s {recovery.successPercent}%</a> on first tries. To need just one human reset per 1,000 picks, a robot must fix {recovery.recoveryPercent}% of misses itself.</p>
     </div>
   </div>
+  </details>
   <div class="breakthroughs" id="models">
     <h2>Robot models · from instructions to action</h2>
     <p>Company tests · Each result applies to its own machines and tasks · A specialist learns one job, a generalist shares training across jobs.</p>
@@ -123,7 +91,7 @@ const labels = [1996, 2011, 2019, 2026]
       {horizon.series.map(([name,time]) => <a href={atlasSources.pi1}><b>{name}</b><span>{time}</span></a>)}
     </div>
     {[modelHistory.slice(-6),modelHistory.slice(0,-6)].map((rows,i) => (
-      <details class="record" open={i===0}>
+      <details class="record">
         <summary>{i===0?'2026 · Generalisation, specialisation and recovery':'2022–25 · Shared training and specialists'}</summary>
         {[...rows].reverse().map(([date,model,change,detail,source]) => (
           <div class="entry"><time>{date}</time><a href={atlasSources[source]}>{model} ↗</a><div><b>{change}</b> · {detail}</div></div>
@@ -170,7 +138,7 @@ const labels = [1996, 2011, 2019, 2026]
   .year, button { cursor:pointer }
   .band { fill:transparent }
   .year[aria-pressed=true] .band { fill:#007669; opacity:.2 }
-  .dates { display:grid; grid-template-columns:repeat(11,1fr) 1.2fr; margin-top:.4rem }
+  .dates { display:grid; grid-template-columns:repeat(8,1fr); margin-top:.4rem }
   button { font-size:.78rem; padding:.46rem 0; border-bottom:1px solid var(--line) }
   button span { display:block; font-size:.67rem; opacity:.87; letter-spacing:-.03em }
   button[aria-pressed=true] { color:white; background:#07695e }
@@ -216,7 +184,7 @@ const labels = [1996, 2011, 2019, 2026]
     .history { grid-template-columns:minmax(0,1fr); gap:1rem }
     aside { padding:0; border:none; min-height:13rem }
   }
-  @media(max-width:1150px) { .findings { grid-template-columns:repeat(2,1fr) } .dates { grid-template-columns:repeat(6,1fr) } }
+  @media(max-width:1150px) { .findings { grid-template-columns:repeat(2,1fr) } .dates { grid-template-columns:repeat(4,1fr) } }
   @media(max-width:680px) {
     .dates { grid-template-columns:repeat(4,1fr) }
     .rules { grid-template-columns:repeat(2,1fr) }

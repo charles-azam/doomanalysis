@@ -1,16 +1,9 @@
-import { ability, futureTests, milestones } from '../data/robot-atlas.ts'
-import { scaleTest, scenarios, assumptions } from './robotics-research.ts'
+import { milestones } from '../data/robot-atlas.ts'
+import { scaleTest } from './robotics-research.ts'
+
+import { shiftInputs } from '../data/robot-work.ts'
 
 const present = milestones[milestones.length - 1]
-export const skillPaths = ([
-  { id: 'stall', label: 'Stall' }, { id: 'steady', label: 'Steady' }, { id: 'software', label: 'With SI' },
-] as const).map(({ id, label }, i) => ({
-  id, label,
-  points: [
-    { year: present.year, score: present.score, grades: present.grades },
-    ...futureTests.map(({ year, grades }) => ({ year, score: ability({ grades: grades[i] }), grades: grades[i] })),
-  ],
-}))
 const midpoint = milestones.find(({year}) => year === 2011)!
 export const pace = [[milestones[0], midpoint], [midpoint, present]].map(([start, end]) => {
   return { from: start.year, to: end.year, gain: end.score - start.score, perYear: (end.score - start.score) / (end.year - start.year) }
@@ -64,7 +57,7 @@ export const torque = mechanics.reaches.map((reach) => mechanics.loadKg * mechan
 export const jointSetYield = mechanics.assumedJointYield ** mechanics.independentJoints
 
 // Assumptions for comparable, reproducible engineering tests. The examples describe different machines.
-const shift = assumptions.shiftHours
+const shift = shiftInputs.shiftHours
 const packWh = 2300
 const ratedHours = 5
 const averageW = packWh / ratedHours
@@ -104,15 +97,4 @@ export const offers = [
   { product: 'Unitree G1', price: '$13,500', scope: 'Base hardware. Unitree quotes the programmable EDU version separately.', source: 'g1Price' },
   { product: '1X NEO', price: '$20,000', scope: 'Early access ownership. A separate subscription lists at $499/month. The offer includes scheduled Expert Mode.', source: 'neo' },
 ] as const
-export const costInputs = {
-  installedUSD: 50_000, lifeYears: 10, fixedUSD: 5_000, supportHours: 1, supportUSD: 20,
-  gridKW: assumptions.averageGridKW, electricityUSD: 0.15, shifts: assumptions.shiftsPerYear, shiftHours: shift,
-}
-const c = costInputs
-const annualCost = c.installedUSD / c.lifeYears + c.fixedUSD +
-  c.shifts * (c.supportHours * c.supportUSD + c.gridKW * c.shiftHours * c.electricityUSD)
-export const usefulCost = scenarios.slice(0,3).map(({ label, hours2050 }) => ({
-  label, hours2050, annualCost, perHour: annualCost / (hours2050 * c.shifts),
-}))
-export const costMethod = 'Illustrative 2050 warehouse in constant US dollars. Annual cost = $50,000 installed ÷ 10 years + $5,000 service and software + 250 shifts × (1 support hour × $20 + 8 h × 0.5 kW × $0.15/kWh). Divide by accepted human-equivalent hours. Excludes finance and resale. Hold costs fixed to isolate skill.'
 export const lineExample = 'Suppose final testing takes 60 minutes. One bay clears one robot per hour. With staggered starts, 60 identical bays clear one per minute after filling, provided every other stage keeps up. Test time per robot stays the same.'

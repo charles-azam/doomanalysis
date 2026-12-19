@@ -1,35 +1,27 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { atlasSources, milestones, parts, abilityAxes, ability, checks, futureTests, handEvidence } from '../src/data/robot-atlas.ts'
-import { carInputs, comparisons, jointSetYield, skillPaths, torque, fingerLoad, finger, pace, recoveryTest } from '../src/model/robot-atlas.ts'
+import { atlasSources, milestones, parts, abilityAxes, ability, checks, handEvidence } from '../src/data/robot-atlas.ts'
+import { carInputs, comparisons, jointSetYield, torque, fingerLoad, finger, pace, recoveryTest } from '../src/model/robot-atlas.ts'
 import { GET as data } from '../src/pages/technologies/robotics/data.json.ts'
 import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
-test('ability uses the same five axes across calendar years and branches after 2035', () => {
+test('ability uses the same five axes across calendar years', () => {
   assert.equal(abilityAxes.length, 5)
   assert.deepEqual(pace.map(({ from, to, gain }) => [from,to,gain]), [[1996,2011,10],[2011,2026,45]])
-  for (const { points } of skillPaths) {
-    assert.equal(points[0].score, milestones.at(-1)?.score)
-    assert.deepEqual(points.slice(0, 2), skillPaths[0].points.slice(0, 2))
-    const path = [...milestones, ...points.slice(1)]
-    for (const [i, point] of path.entries()) {
-      assert.equal(point.score, ability(point))
-      if (i) assert.ok(point.year > path[i-1].year)
-      point.grades.forEach((v,j) => {
-        assert.ok(Number.isInteger(v) && v >= 0 && v <= 4)
-        if (i) assert.ok(v >= path[i-1].grades[j])
-      })
-    }
+  for (const [i, point] of milestones.entries()) {
+    assert.equal(point.score, ability(point))
+    if (i) assert.ok(point.year > milestones[i-1].year)
+    point.grades.forEach((v,j) => {
+      assert.ok(Number.isInteger(v) && v >= 0 && v <= 4)
+      if (i) assert.ok(v >= milestones[i-1].grades[j])
+    })
   }
-  assert.deepEqual(skillPaths.map(({ points }) => points.at(-1)?.score), [65,75,100])
+  assert.equal(milestones.at(-1)?.year, 2026)
 })
 
-test('illustrated job thresholds, model trials, hourly costs and part histories are reproducible', async () => {
+test('model trials, engineering tests and part histories are reproducible', async () => {
   const json = await data().json()
   const md = await notes().text()
-  assert.deepEqual(skillPaths[2].points.map(({score}) => score), [60,65,75,90,100])
-  assert.equal(json.usOccupationStressTest.workSample.scenarioYear, 2050)
-  assert.equal(json.usOccupationStressTest.workSample.year, 2025)
   for (const { id } of parts) {
     const history = json.engineering.partHistory[id]
     assert.equal(history.length, 2)
@@ -39,11 +31,7 @@ test('illustrated job thresholds, model trials, hourly costs and part histories 
     assert.ok(md.includes(model) && md.includes(detail) && md.includes(json.references[key]))
   }
   assert.equal(json.illustrativeWorkScenarios.siMechanisms.length, 4)
-  for (const {annualCost,hours2050,perHour} of json.costPerUsefulHour.usefulCost) {
-    assert.equal(annualCost, 15150)
-    assert.equal(perHour, 15150 / (250 * hours2050))
-    assert.ok(md.includes('$' + perHour.toFixed(2)))
-  }
+  assert.deepEqual(json.inventedCapabilityIndex.milestones, milestones)
   const results = new Map(json.engineering.engineeringTests.map((t: { id:string; result:string }) => [t.id,t.result]))
   assert.equal(results.get('power'), '3.68 kWh')
   assert.equal(results.get('compute'), '0.72 kWh')
@@ -79,13 +67,9 @@ test('component shares have denominators and both exports include the interactiv
   const md = await notes().text()
   assert.equal(new Set(parts.map(({ id }) => id)).size, 12)
   assert.deepEqual(json.engineering.parts, parts)
-  assert.deepEqual(json.inventedCapabilityIndex.skillPaths, skillPaths)
-  assert.deepEqual(json.inventedCapabilityIndex.futureTests, futureTests)
   assert.deepEqual(json.engineering.illustration.fingerLoad, fingerLoad)
   for (const { text } of handEvidence) assert.ok(md.includes(text))
-  for (const { test } of futureTests) assert.ok(md.includes(test))
   for (const check of Object.values(checks)) assert.ok(md.includes(check))
-  assert.equal(json.usOccupationStressTest.occupations.length, 6)
   assert.match(md, /Invented capability index/)
   for (const { market, constraint } of parts) {
     assert.ok(md.includes(constraint))

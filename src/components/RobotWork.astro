@@ -1,0 +1,157 @@
+---
+import { parts, atlasSources } from '../data/robot-atlas.ts'
+import { shiftMethod } from '../data/robot-work.ts'
+import { studies } from '../model/robot-work.ts'
+
+const notes = '/technologies/robotics/notes.md'
+const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const colours = ['#566574','#8142a3','#007368']
+const x = (year: number) => 50 + (year - 2026) * 21
+const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
+  const max = {sheet:1000,tote:1200,bracket:2400,board:60}[deployment.id]
+  const y = (count:number) => 241 - count / max * 216
+  const lines = series.map(({label,years,firstYear,errorYears,hardwareYears},i)=>({
+    label, firstYear, errorYears, hardwareYears, colour:colours[i], last:years.at(-1)!,
+    points:years.map(({year,units}) => x(year)+','+y(units).toFixed(2)).join(' '),
+  }))
+  return {deployment,task,lines,ranked,ceiling,y,max,start:series[0].years[0],ai:lines[1].last}
+})
+---
+<section id="work">
+  <h2>Work per shift</h2>
+  <p>Reported results by task · Select a station to compare output, human assistance and cost.</p>
+  <div class="choices" role="group" aria-label="Select a task">
+    {graphs.map(({deployment:d},i) => (
+      <button data-task={d.id} aria-pressed={i===0?'true':'false'} aria-controls={'case-'+d.id}>
+        <strong>{d.task}</strong><span>{d.model} · {d.customer}</span><b>{d.result}</b>
+      </button>
+    ))}
+  </div>
+  {graphs.map(({deployment:d,task,lines,ranked,ceiling,max,y,start,ai},i) => (
+    <div data-study={d.id} id={'case-'+d.id} hidden={i!==0}>
+      <div class="observed"><a href={atlasSources[d.source]}>{d.reporter} ↗</a> · {d.scope}<p>{d.detail}</p></div>
+      <div class="charthead">
+        <h3>Accepted {task.plural} per 8-hour shift</h3>
+        <span>Hypothetical · Assumed starting values, targets and rates</span>
+      </div>
+      <p>{task.acceptance} {d.id==='sheet' && <a href={atlasSources.wrist}>Figure’s requirement · 37 s to load within an 84 s cycle ↗</a>}</p>
+      <div class="comparison">
+        <a href={notes} class="plot" aria-label={'Calculation of accepted '+task.plural+' per shift'}>
+          <svg viewBox="0 0 585 278" role="img" aria-label={'Three scenarios from 2026 to 2050. Target '+task.target+' '+task.plural+' per shift.'}>
+            {[0,1,2,3,4].map(t=> <g>
+              <line x1="50" x2="554" y1={y(t*max/4)} y2={y(t*max/4)} stroke="#d8dfdf"/>
+              <text x="42" y={y(t*max/4)+5} text-anchor="end">{format.format(t*max/4)}</text>
+            </g>)}
+            {[2026,2032,2038,2044,2050].map(year=><text x={x(year)} y="268" text-anchor="middle">{year}</text>)}
+            <line x1="50" x2="554" y1={y(task.target)} y2={y(task.target)} stroke="#976021" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="57" y={y(task.target)-6} class="goal">Target · {format.format(task.target)}</text>
+            {lines.map(({colour,points,last})=><g>
+              <polyline stroke={colour} points={points} fill="none" stroke-width="3"/>
+              <circle cx={x(2050)} cy={y(last.units)} r="4" fill={colour}/>
+            </g>)}
+          </svg>
+        </a>
+        <div class="results">
+          <h3>2050 · One robot</h3>
+          <table>
+            <thead><tr><th>Path</th><th>Output</th><th>Help</th><th>$/unit</th><th>Target year</th></tr></thead>
+            <tbody>{lines.map(({label,firstYear,last,colour}) => (
+              <tr><th style={'color:'+colour}>{label}</th>
+                <td><a href={notes}>{format.format(last.units)}</a></td><td>{last.humanMinutes.toFixed(1)} min</td>
+                <td>${last.costPerUnit.toFixed(3)}</td><td>{firstYear ?? '—'}</td></tr>
+            ))}</tbody>
+          </table>
+          <small>Help includes supervision and resets. A dash means the target is missed through 2050.</small>
+          <div class="finding"><b>Faster AI · same machine in 2050</b>
+            <div>Zero misses → <a href={notes}>{ceiling.units.toFixed(1)} {task.plural}</a> ({ceiling.meetsTarget?'above':'below'} target)</div>
+            <div>20% less {ranked[0].label.toLowerCase()} alone → <a href={notes}>+{ranked[0].gain.toFixed(1)} {task.plural} per shift</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="learning"><div>{task.improvement}</div><div class="links">{[task.hardware,task.software].map(id=><a href={'#part-'+id}>{parts.find(p=>p.id===id)?.name} ↓</a>)}</div></div>
+      <details class="calc">
+        <summary>Starting assumptions, rates of progress and limits</summary>
+        <div class="split">
+          <div>
+            <h3>2026 · Assumed station</h3>
+            <p>{task.handlingSeconds} s handling per attempt · {task.batch} {task.batch===1?task.unit:task.plural} per success · {task.missedPercent}% misses · {task.resetMinutes} min per manual reset · {start.available} min available.</p>
+            <p>{start.attempts.toFixed(1)} attempts → {start.units.toFixed(1)} accepted {task.plural} · {start.humanMinutes.toFixed(1)} min human help · ${start.costUSD.toFixed(2)} per shift.</p>
+            {d.id==='sheet' && <p>{shiftMethod[3]}</p>}
+            <table><thead><tr><th>Years to halve</th><th>Errors</th><th>Handling &amp; downtime</th></tr></thead>
+              <tbody>{lines.map(l=><tr><th>{l.label}</th><td>{l.errorYears}</td><td>{l.hardwareYears}</td></tr>)}</tbody>
+            </table>
+            <p>{shiftMethod[4]}</p>
+          </div>
+          <div>
+            <h3>2050 · Faster AI</h3>
+            <p>{ai.settings.handlingSeconds.toFixed(1)} s handling · {ai.cycle.toFixed(1)} s cycle · {(ai.settings.miss*100).toFixed(2)}% misses · {ai.settings.offlineMinutes.toFixed(1)} min offline.</p>
+            <table><thead><tr><th>Reduce one input by 20%</th><th>Extra {task.plural} / shift</th></tr></thead>
+              <tbody>{ranked.map(({label,gain})=><tr><th>{label}</th><td>+{gain.toFixed(3)}</td></tr>)}</tbody>
+            </table>
+            <p>Each test starts from the same station. Gains overlap.</p>
+            <p>With zero misses, reaching {format.format(task.target)} {task.plural} allows at most <a href={notes}>{ceiling.maxOfflineMinutes.toFixed(1)} minutes offline</a> at this cycle time.</p>
+            <p><b>Field test</b> · {task.verify}</p>
+          </div>
+        </div>
+        <p>{shiftMethod[1]}</p><p>{shiftMethod[2]}</p><p>{shiftMethod[5]}</p>
+      </details>
+      <details class="calc">
+        <summary>Cost per {task.unit} and break-even labour time</summary>
+        <div class="split">
+          <div><p>{shiftMethod[6]}</p><p>{shiftMethod[7]}</p></div>
+          <div><table><thead><tr><th>2050</th><th>Cost / shift</th><th>Manual time / {task.unit}</th></tr></thead>
+            <tbody>{lines.map(({label,last})=><tr><th>{label}</th><td>${last.costUSD.toFixed(2)}</td><td>{(last.breakEvenMinutes*60).toFixed(1)} s</td></tr>)}</tbody>
+          </table><p>Comparable human-only times are missing.</p></div>
+        </div>
+      </details>
+    </div>
+  ))}
+</section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-task]')
+  for (const button of buttons) button.addEventListener('click', () => {
+    for (const control of buttons) control.setAttribute('aria-pressed',String(control === button))
+    for (const panel of document.querySelectorAll<HTMLElement>('[data-study]')) panel.hidden = panel.dataset.study !== button.dataset.task
+  })
+</script>
+<style>
+  .choices {display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0 .75rem;gap:1px;background:var(--line)}
+  .choices button {display:grid;gap:.12rem;text-align:left;background:var(--bg,#fff);padding:.7rem .95rem;cursor:pointer;border-block:1px solid var(--line)}
+  .choices button:hover,.choices [aria-pressed=true] {background:#e8f4f1}
+  .choices [aria-pressed=true] {box-shadow:inset 0 3px #067469;color:var(--link)}
+  .choices span,.charthead span {color:var(--ink-2);font-size:.77rem}
+  .choices b {font:1.45rem var(--serif);margin-top:.3rem}
+  .observed {font-size:.8rem;min-height:4.7rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1.15rem}
+  .observed p {margin-top:.22rem}
+  .charthead,.learning {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
+  .charthead h3 {font:1.35rem var(--serif)}
+  .comparison,.split {display:grid;grid-template-columns:1.18fr 1fr;gap:2.1rem;align-items:center;margin-top:.7rem}
+  .split {grid-template-columns:1fr 1fr;align-items:start}
+  .comparison .plot {display:block;text-decoration:none}
+  svg {width:100%;display:block;font:15px var(--sans, sans-serif);fill:#515d60;font-variant-numeric:tabular-nums}
+  .goal {fill:#8a5018}
+  .results table,.split table {margin:.3rem 0 .5rem;font-size:.81rem;text-align:right}
+  .results th:first-child,.split th:first-child {text-align:left}
+  .results tbody th {font-weight:650}
+  .results small {font-size:.76rem}
+  .finding {margin-top:.7rem;font-size:.84rem}
+  .learning {font-size:.85rem;padding:.7rem 0;border-block:1px solid var(--line);margin:.65rem 0}
+  .links {display:flex;gap:1rem}
+  .calc p {margin:.45rem 0;line-height:1.55}
+  @media(max-width:1050px) {
+    .comparison,.split {grid-template-columns:1fr;gap:.7rem}
+    .choices button {padding:.6rem .4rem}
+    .choices b {font-size:1.15rem}
+    .plot {width:100%;max-width:36rem;margin:auto}
+  }
+  @media(max-width:640px) {
+    .choices {grid-template-columns:1fr 1fr}
+    .choices button {padding:.5rem}
+    .choices span {font-size:.69rem}
+    .choices b {margin-top:.12rem}
+    .results table,.split table,.results thead th {font-size:.72rem}
+    .results table :is(th,td) {padding-inline:.1rem}
+    svg {font-size:18px}
+    .charthead {margin-bottom:.4rem}
+  }
+</style>

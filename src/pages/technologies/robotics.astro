@@ -1,34 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro'
 import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
-import { engineeringTests, offers, costMethod, usefulCost, lineExample } from '../../model/robot-atlas.ts'
+import { engineeringTests, offers, lineExample } from '../../model/robot-atlas.ts'
 import RobotHistory from '../../components/RobotHistory.astro'
 import RobotFinger from '../../components/RobotFinger.astro'
 import RobotExplorer from '../../components/RobotExplorer.astro'
 import { atlasSources as ref } from '../../data/robot-atlas.ts'
 import { carInputs, comparisons, torque, jointSetYield } from '../../model/robot-atlas.ts'
-import { occupations, workSample } from '../../data/robot-work.ts'
-import RobotScenarios from '../../components/RobotScenarios.astro'
+import RobotWork from '../../components/RobotWork.astro'
 import { references, firstNineMonths, reviewDate } from '../../data/robotics.ts'
-import { currentScale, rows, outcomes, requirements, scaleTest, warehouse, siteCases } from '../../model/robotics-research.ts'
+import { currentScale, rows, requirements, scaleTest } from '../../model/robotics-research.ts'
 
-const columns = [
-  ['growth', 'Growth'], ['fleet', 'Robots'], ['hours', 'Hours/shift'], ['workYears', 'Work years'],
-  ['world', 'World¹'], ['electricity', 'TWh/yr²'], ['value', 'Value/yr³'],
-] as const
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base active="robotics" title="Humanoid robots" description="Humanoid robot capabilities, supply chains, market shares and four scenarios for the impact of superintelligence on work by 2050.">
+<Base active="robotics" title="Humanoid robots" description="Compare reported humanoid robot results with hypothetical shift output, cost and production through 2050. Explore components, suppliers and engineering limits.">
   <article class="robotics">
     <div class="heading">
       <h1>Humanoid robots</h1>
       <p>{reviewDate} &nbsp;·&nbsp; <a href={notes} download="robotics.md">Markdown ↓</a> &nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">JSON ↓</a></p>
     </div>
 
-    <RobotHistory/>
+    <nav class="sections" aria-label="Robotics sections">
+      <a href="#work">Shift output &amp; cost</a><a href="#capabilities">History</a><a href="#models">AI models</a>
+      <a href="#engineering">Components</a><a href="#companies">Market shares</a><a href="#scale">Production</a>
+    </nav>
+    <RobotWork/>
+    <details class="calc" id="scenarios">
+      <summary>Superintelligence · four ways to test its impact</summary>
+      <p>The faster AI path shortens the time to halve errors from 16 to 6 years. Only the combined path also accelerates handling and uptime improvements. Factory growth is a separate calculation.</p>
+      <div class="ledger">
+        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
+        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
+          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
+        ))}
+      </div>
+    </details>
+    <details class="calc" id="cost">
+      <summary>Advertised prices · December 2026</summary>
+      {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
+      <small>Both offers exclude some costs of operating a production station.</small>
+    </details>
+    <div class="block"><RobotHistory/></div>
     <div class="block">
       <RobotExplorer/>
+      <details class="calc"><summary>Engineering limits · batteries, computing, gearing and hands</summary>
       <section id="limits" class="block">
         <h2>Engineering limits</h2>
         <p>Illustrative calculations for different machines · Each example separates a published specification or test from our assumptions.</p>
@@ -50,75 +66,8 @@ const numbers = new Intl.NumberFormat('en-US')
         <div><h3>Failures compound</h3>
           <p>With <a href={notes}>30 independent joints at 99% first-pass yield each</a>, only {(100 * jointSetYield).toFixed(0)}% of sets pass together. Figure runs <a href={ref.botq}>over 80 checks</a> per robot.</p></div>
       </div>
+      </details>
     </div>
-
-    <section class="block" id="work">
-      <h2>Blue-collar work · 2050 scenario</h2>
-      <p>Future technology at high adoption · Apply our assumed hours to <a href={workSample.source}>2025 US employment</a>. Includes specialised machines. Today’s automation share is unknown.</p>
-      <table class="jobs">
-        <thead><tr><th scope="col">Occupation</th><th scope="col">US jobs</th><th scope="col">2050 hours per 8 h</th><th scope="col">Work machines take on</th><th scope="col">What still needs people</th></tr></thead>
-        <tbody>
-          {occupations.map(({ name, jobs, hours, share, task, limit, source }) => (
-            <tr>
-              <th scope="row"><a href={source}>{name}</a></th>
-              <td><a href={workSample.source}>{numbers.format(jobs)}</a></td>
-              <td><a class="bar" href={notes}><i style={'--share:'+share*100+'%'}></i>{hours} h</a></td>
-              <td>{task}</td><td>{limit}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div class="take">
-        <div><h3>Our 2050 assumptions</h3>Machines handle standard goods at human pace. Construction crews still handle changing routes. The chart’s construction milestone describes an exceptional robot at three sites. This table covers the whole occupation.</div>
-        <div><h3><a href={notes}>{Math.round(workSample.share*100)}% of hours in this sample</a></h3>
-          Assume enough robots for every suitable task and 2,000 hours per job. That gives {(workSample.exposedHours/1e9).toFixed(2)} billion hours before supervision and downtime. Job losses depend on demand and reassignment.</div>
-      </div>
-    </section>
-
-    <section class="block" id="cost">
-      <h2>Cost per useful hour</h2>
-      <p>One hour of accepted work at human pace · Current offers and a separate 2050 warehouse scenario</p>
-      <div class="plots">
-        <div>
-          <h3>Advertised prices · December 2026</h3>
-          {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
-          <small>Neither offer establishes the cost of a completed warehouse job. Comparable public figures for service, support and uptime are missing.</small>
-        </div>
-        <div>
-          <h3>Same machine cost, more useful work</h3>
-          <table class="rates">
-            <thead><tr><th>2050 scenario</th><th>Useful hours / shift</th><th>Cost / hour</th></tr></thead>
-            <tbody>{usefulCost.map(({label,hours2050,perHour}) => <tr><th>{label}</th><td>{hours2050}</td><td><a href={notes}>${perHour.toFixed(2)}</a></td></tr>)}</tbody>
-          </table>
-          <details class="calc"><summary>Assumed annual cost · ${numbers.format(usefulCost[0].annualCost)}</summary><p>{costMethod}</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="cars">
-      <h2>Car production as a benchmark</h2>
-      <p>2025 worldwide · <a href={ref.cars}>78.7 million cars · ACEA</a> · <a href={ref.vehicles}>96.4 million motor vehicles overall · OICA</a></p>
-      <div class="plots">
-        <div class="contrast">
-          <h3>About {comparisons.massRatio.toFixed(0)} robots by weight</h3>
-          <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
-          <h3>One minute versus one hour</h3>
-          {factoryEvidence.map(([name,detail,source]) => <p><a href={ref[source]}>{name} ↗</a> · {detail}</p>)}
-          <p><strong>Our assessment</strong> · Toyota has had years to balance work across stations. Figure was still qualifying suppliers. The sources give no breakdown of the gap or comparable labour hours per machine.</p>
-        </div>
-        <div>
-          <h3>Equal factory labour budget</h3>
-          <p>Hypothetical · Assume enough tooling, chips and actuators.</p>
-          <table class="rates">
-            <thead><tr><th scope="col">Robot hours ÷ car hours</th><th scope="col">Robots per car</th><th scope="col">Robots per year</th></tr></thead>
-            <tbody>{comparisons.rates.map(({effort,robotsPerCar,annual}) => (
-              <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>
-            ))}</tbody>
-          </table>
-          <p class="method"><b>Parallel testing · hypothetical</b> {lineExample}</p>
-        </div>
-      </div>
-    </section>
 
     <section id="scale" class="block">
       <h2>One billion robots in service by 2050</h2>
@@ -141,87 +90,44 @@ const numbers = new Intl.NumberFormat('en-US')
       </details>
     </section>
 
-    <section class="block" id="scenarios">
-      <div class="section-title">
-        <h2>Superintelligence &amp; work</h2>
-        <a href={notes}>Assumptions &amp; calculations ↓</a>
-      </div>
-      <p>Two paths assume superintelligence (SI) from 2035. All four allow progress. The difference is how quickly robots learn new jobs and recover from errors.</p>
-      <div class="ledger">
-        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
-        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
-          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
-        ))}
-      </div>
-      <div class="take">
-        <div><h3>Software · 4 → 7 useful hours</h3>Assume an eight-hour packing shift. In the steady case four hours are productive. With SI, handling unfamiliar items recovers two hours and clearing faults recovers one. One hour remains lost. These are assumptions.</div>
-        <div><h3>Factories · {outcomes[2].fleet} → {outcomes[3].fleet} robots</h3>With the same fleet, software raises annual work from {outcomes[1].workYears} to {outcomes[2].workYears} full-time equivalents. Only a separate investment assumption lifts shipment growth from 30% to 50% in 2041.</div>
-      </div>
+    <details class="calc" id="cars"><summary>Car factories · weight, line speed and labour per machine</summary>
+      <h2>Car production as a benchmark</h2>
+      <p>2025 worldwide · <a href={ref.cars}>78.7 million cars · ACEA</a> · <a href={ref.vehicles}>96.4 million motor vehicles overall · OICA</a></p>
       <div class="plots">
-        <figure>
-          <h3>Annual robot shipments</h3>
-          <p>Units per year · Two paths share the same production rate</p>
-          <a href={notes} aria-label="Projected shipments against car production"><RobotScenarios measure="shipped" /></a>
-          <figcaption>The upper path overtakes <a href={ref.cars}>2025 world car production</a> in 2050.</figcaption>
-        </figure>
-        <figure>
-          <h3>Annual work capacity of the fleet</h3>
-          <p>Equivalent full-time work years · 2,000 hours each</p>
-          <a href={notes} aria-label="Calculation of fleet work capacity"><RobotScenarios measure="workYears" /></a>
-          <figcaption>Half the fleet × 250 shifts × unaided hours ÷ 2,000. Gross capacity before human support.</figcaption>
-        </figure>
-      </div>
-      <h3 class="outlook">2050 outcomes</h3>
-      <p>Assume <a href={notes}>50,000 shipments in 2026 and 30% annual growth through 2035</a>. With SI and faster factory expansion, growth reaches 50% in 2041.</p>
-      <table class="outcomes" aria-label="Scenario assumptions and annualised outcomes in 2050">
-        <thead>
-          <tr>
-            <th scope="col">Scenario</th><th scope="col">Growth after<br/>2035</th>
-            <th scope="col">Robots in<br/>service</th><th scope="col">Hours<br/>per shift</th>
-            <th scope="col">Work<br/>years</th><th scope="col">World<br/>scale¹</th>
-            <th scope="col">Electricity²<br/>TWh/yr</th><th scope="col">Gross value³<br/>per robot/yr</th>
-          </tr>
-        </thead>
-        <tbody>
-          {outcomes.map(({id, label, growth, fleet, hours, workYears, world, electricity, value}) => (
-            <tr class={id}>
-              <th scope="row"><a href={notes}>{label}</a></th>
-              {[growth, fleet, hours, workYears, world, electricity, value].map((item) => (
-                <td><a href={notes}>{item}</a></td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <table class="matrix" aria-label="2050 scenario comparison">
-        <thead><tr><th scope="col">Scenario</th>{outcomes.map(({id, label}, i) => <th class={id} scope="col" title={label}>{['Stall', 'Steady', 'SI only', 'SI + plants'][i]}</th>)}</tr></thead>
-        <tbody>
-          {columns.map(([field, title]) => (
-            <tr><th scope="row">{title}</th>
-              {outcomes.map((item) => <td><a href={notes}>{item[field]}</a></td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div class="footnotes">
-        <p>¹ Work years relative to <a href={references.employment}>≈3.6 billion people employed in 2025</a>. Actual jobs displaced depend on demand and reassignment.</p>
-        <p>² <a href={notes}>0.5 kW per working robot</a> over scheduled shifts. Excludes manufacturing and training.</p>
-        <p>³ Per working robot at <a href={notes}>$20 per equivalent hour</a> before financing, repairs, power and supervision.</p>
-      </div>
-      <div class="warehouse">
-        <div>
-          <h3>One warehouse, unchanged output</h3>
-          <p>Assume <a href={notes}>{warehouse.workers} workers, {warehouse.robots} robots and {warehouse.shiftsPerWeek} shifts a week</a>. Deduct one hour of human support per robot per shift.</p>
+        <div class="contrast">
+          <h3>About {comparisons.massRatio.toFixed(0)} robots by weight</h3>
+          <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
+          <h3>One minute versus one hour</h3>
+          {factoryEvidence.map(([name,detail,source]) => <p><a href={ref[source]}>{name} ↗</a> · {detail}</p>)}
+          <p><strong>Our assessment</strong> · Toyota has had years to balance work across stations. Figure was still qualifying suppliers. The sources give no breakdown of the gap or comparable labour hours per machine.</p>
         </div>
-        {siteCases.map(({ hours2050, weeklyHours, hoursPerWorker, positions, labourBudgetUSD }) => (
-          <div>
-            <h3><a href={notes}>{hours2050} unaided hours · {weeklyHours} h saved per week</a></h3>
-            <p>{hoursPerWorker === 1 ? 'One hour' : hoursPerWorker + ' hours'} less per worker each week, or {positions} fewer full-time positions at unchanged hours.</p>
-            <small>Labour savings of <a href={notes}>${numbers.format(labourBudgetUSD)} per robot per year</a></small>
-          </div>
-        ))}
+        <div>
+          <h3>Equal factory labour budget</h3>
+          <p>Hypothetical · Assume enough tooling, chips and actuators.</p>
+          <table class="rates">
+            <thead><tr><th scope="col">Robot hours ÷ car hours</th><th scope="col">Robots per car</th><th scope="col">Robots per year</th></tr></thead>
+            <tbody>{comparisons.rates.map(({effort,robotsPerCar,annual}) => (
+              <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>
+            ))}</tbody>
+          </table>
+          <p class="method"><b>Parallel testing · hypothetical</b> {lineExample}</p>
+        </div>
       </div>
-    </section>
+    </details>
+
+    <script>
+      function reveal() {
+        const node = document.getElementById(location.hash.slice(1))
+        if (!node) return
+        const fold = node.closest('details')
+        if (fold && !fold.open) {
+          fold.open = true
+          node.scrollIntoView()
+        }
+      }
+      reveal()
+      window.addEventListener('hashchange', reveal)
+    </script>
   </article>
 </Base>
 
@@ -248,13 +154,9 @@ const numbers = new Intl.NumberFormat('en-US')
   tbody a:hover, tbody a:focus-visible { text-decoration: underline }
   small { display: block; margin-top: .16rem; font-weight: 400 }
   .block { margin-top: 2.45rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-  .section-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; justify-content:space-between }
-  .section-title a { font-size:.8rem }
   strong { font-weight:550 }
   .chain, .plots { display:grid; margin-top:1.5rem }
-  .evidence, .warehouse { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem; font-size:.845rem; border-top:1px solid var(--grid); padding-top:1.15rem }
-  .warehouse h3 a { text-decoration:none; font-size:.93rem }
-  .warehouse small { margin-top:.4rem }
+  .evidence { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem; font-size:.845rem; border-top:1px solid var(--grid); padding-top:1.15rem }
   #capabilities h3, #engineering h3 { font:1.45rem/1.16 var(--serif); margin-bottom:.62rem }
   h3 { font-weight:600; font-size:1rem; margin-bottom:.2rem }
   .chain { grid-template-columns:repeat(4,1fr); margin:1.35rem 0 .4rem; gap:3rem }
@@ -265,26 +167,12 @@ const numbers = new Intl.NumberFormat('en-US')
   .chain span { font-weight:550 }
   .chain small { font-size:.77rem }
   .plots { grid-template-columns:1fr 1fr; gap:2.5rem }
-  figure > a { display:block; margin-top:.85rem; text-decoration:none }
-  figcaption { font-size:.78rem; color:var(--ink-2) }
-  .outlook { margin-top:1.65rem }
-  .outcomes, .matrix { text-align:right }
-  .outcomes tr > :first-child, .matrix tr > :first-child { text-align:left }
-  .outcomes td, .outcomes th { padding-block:.62rem }
-  .outcomes td, .matrix td { color:var(--ink) }
-  .outcomes a, .matrix a { color:inherit; font-weight:inherit }
-  .matrix { display:none }
-  & .stall { --series-color:#915119 }
-  & .steady { --series-color:#3e5874 }
-  & .software { --series-color:#6b4caa }
-  & .factories { --series-color:#007568 }
-  .matrix thead th, .outcomes tbody th { color:var(--series-color, var(--ink-2)) }
-  .footnotes { margin-top:.8rem; display:grid; gap:.22rem }
-  .footnotes p { font-size:.77rem }
+  .sections { display:flex; gap:.7rem 1.4rem; flex-wrap:wrap; margin-bottom:1.55rem; font-size:.84rem }
+  .heading {margin-bottom:.65rem}
+  summary {cursor:pointer}
+  details {scroll-margin-top:6rem}
   @media (max-width:1050px) {
     .plots { gap:1.2rem }
-    .outcomes { font-size:.8rem }
-    .outcomes thead th { font-size:.72rem }
     .chain { gap:1.3rem }
     .chain li + li::before { display:none }
     .chain li > a { font-size:1.65rem }
@@ -292,17 +180,11 @@ const numbers = new Intl.NumberFormat('en-US')
   @media (max-width:800px) {
     .plots { grid-template-columns:1fr; gap:1.6rem }
     .plots figure { max-width:32rem }
-    .outcomes { display:none }
-    .matrix { display:table }
     .chain { grid-template-columns:repeat(2,1fr) }
-    .evidence, .warehouse { grid-template-columns:1fr; gap:1.25rem }
+    .evidence { grid-template-columns:1fr; gap:1.25rem }
   }
   @media (max-width:590px) {
     .block { padding-top:1.3rem; margin-top:1.8rem }
-    .section-title { margin-bottom:.48rem }
-    .matrix { font-size:.76rem }
-    .matrix th, .matrix td { padding:.48rem .08rem }
-    .matrix th:first-child { width:25% }
     .chain li > a { font-size:1.55rem }
   }
   @media (max-width: 1050px) {
@@ -315,48 +197,29 @@ const numbers = new Intl.NumberFormat('en-US')
     th, td { padding: .5rem .22rem }
   }
   .ledger { margin-top:1.15rem; border-bottom:1px solid var(--line) }
-  .record { display:grid; grid-template-columns:1fr 1.25fr 1.28fr; gap:1.9rem; padding:.95rem 0; border-top:1px solid var(--grid); font-size:.84rem; line-height:1.55; scroll-margin-top:6rem }
-  .record.headings { font-size:.75rem; color:var(--ink-2); padding:.5rem 0 }
-  .record h3 { font-size:.94rem; line-height:1.22 }
+  .ledger .record { display:grid; grid-template-columns:1fr 1.25fr 1.28fr; gap:1.9rem; padding:.95rem 0; border-top:1px solid var(--grid); font-size:.84rem; line-height:1.55; scroll-margin-top:6rem }
+  .ledger .record.headings { font-size:.75rem; color:var(--ink-2); padding:.5rem 0 }
+  .ledger .record h3 { font-size:.94rem; line-height:1.22 }
   .reading { font:1.35rem var(--serif) }
-  .record small { font-size:.76rem }
+  .ledger .record small { font-size:.76rem }
   .calc { margin-top:1rem; font-size:.82rem }
   .calc summary { cursor:pointer; color:var(--link); margin-bottom:.45rem }
   .offer { padding:.65rem 0; border-bottom:1px solid var(--grid); margin-bottom:.4rem }
   .offer a { font-weight:550 }
   .offer p { margin-top:.32rem }
   @media(max-width:800px) {
-    .record { grid-template-columns:1fr; gap:.45rem }
-    .record.headings { display:none }
+    .ledger .record { grid-template-columns:1fr; gap:.45rem }
+    .ledger .record.headings { display:none }
     #scenarios .record div:nth-child(2)::before { content:'SI hypothesis · '; font-weight:600 }
     #scenarios .record div:nth-child(3)::before { content:'Test · '; font-weight:600 }
-    #work .jobs td:nth-child(3)::before { content:'2050 · per 8 h shift'; color:var(--ink-2); font-size:.72rem }
   }
-  .jobs { font-size:.84rem }
-  .jobs tr > :last-child {text-align:left}
-  .jobs tr > :nth-child(2) { white-space:nowrap; text-align:right; padding-right:1.6rem }
-  .jobs tr > :nth-child(3) { min-width:10rem; padding-right:1.4rem }
-  .jobs td, .jobs th { padding-block:.7rem }
-  .jobs a { font-weight:500 }
-  .bar { display:flex; align-items:center; gap:.6rem; white-space:nowrap }
-  .bar i { flex:1; height:8px; background:linear-gradient(to right,#118579 var(--share),#ecefea var(--share)) }
   .take { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:1.25rem; font-size:.86rem }
   .contrast p, .method { margin:.38rem 0 1rem }
   .rates th,.rates td {padding-block:.6rem}
   .rates tr > :nth-child(2) { text-align:center }
   .rates a { font-weight:500 }
-  .case, .history svg g { color:var(--series-color,inherit) }
   @media(max-width:1050px) {
     .take {grid-template-columns:1fr; gap:.85rem}
-    .jobs, .jobs tbody { display:block }
-    .jobs thead { display:none }
-    .jobs tr { display:grid; grid-template-columns:1fr 1fr; gap:.3rem 1rem; padding:.78rem 0 }
-    .jobs tr > * { padding:0 }
-    .jobs tr > :nth-child(2) { padding:0 }
-    .jobs tr > :nth-child(3) { grid-column:1/-1; padding:0 }
-    .jobs tr > :nth-child(4)::before,.jobs tr > :nth-child(5)::before { display:block; font-size:.7rem; font-weight:600; color:var(--ink-2); margin-bottom:.2rem }
-    .jobs tr > :nth-child(4)::before { content:'Machines' }
-    .jobs tr > :nth-child(5)::before { content:'People' }
   }
 }
 </style>

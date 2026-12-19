@@ -1,7 +1,8 @@
 // Research sources only. Nothing here goes into a Jev request.
 export const sources = {
   gemini: 'https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/',
-  bmw: 'https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html',
+  bmw: 'https://www.press.bmwgroup.com/global/article/attachment/T0455864EN/644966#page=4',
+  aist: 'https://www.aist.go.jp/aist_e/list/latest_research/2018/20181116/en20181116.html',
   tracker: 'https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service',
   gxo: 'https://investors.agilityrobotics.com/node/6936/pdf#page=1',
 }
@@ -10,16 +11,24 @@ export const reviewDate = '19 December 2026'
 
 export const deployments = [
   {
-    maker: 'Agility Robotics', model: 'Digit', customer: 'GXO', task: 'Move bins to conveyors',
-    result: '100,000+ bins', scope: 'Commercial use', source: 'gxo', reporter: 'GXO and Agility',
+    id: 'sheet', maker: 'Figure', model: 'Figure 02', customer: 'BMW', task: 'Load sheet metal',
+    result: '90,000+ parts', scope: '2025 · Factory pilot', source: 'bmw', reporter: 'BMW',
+    detail: 'BMW reports over 90,000 parts in about 1,250 operating hours. That works out to roughly 72 parts per operating hour. Time between resets remains unknown.',
   },
   {
-    maker: 'Figure', model: 'Figure 02', customer: 'BMW', task: 'Load sheet metal',
-    result: '90,000+ parts', scope: 'Trial · ≈1,250 hours', source: 'bmw', reporter: 'BMW',
+    id: 'tote', maker: 'Agility Robotics', model: 'Digit', customer: 'GXO', task: 'Transfer bins',
+    result: '100,000+ bins', scope: '2026 · Commercial use', source: 'gxo', reporter: 'GXO and Agility',
+    detail: 'Digit moved bins onto conveyors at Flowery Branch. The reported 65,000+ operating hours cover multiple programmes. Dividing the site total by those hours would give a misleading rate.',
   },
   {
-    maker: 'Apptronik', model: 'Apollo 2', customer: 'Mercedes-Benz', task: 'Pick and pack brackets',
-    result: '96% success', scope: 'Trial · DeepMind', source: 'gemini', reporter: 'Google DeepMind',
+    id: 'bracket', maker: 'Apptronik', model: 'Apollo 2', customer: 'Mercedes-Benz', task: 'Pack brackets',
+    result: '96% success', scope: '2026 · Factory pilot', source: 'gemini', reporter: 'Google DeepMind',
+    detail: 'Apollo 2 picked brackets from bins and placed them in sequence. DeepMind reports overall success. It gives no first-pass rate, cycle time or minutes of human help per shift.',
+  },
+  {
+    id: 'board', maker: 'AIST', model: 'HRP-5P', customer: 'Simulated site', task: 'Install drywall',
+    result: '≈11 kg board', scope: '2018 · Prototype', source: 'aist', reporter: 'AIST',
+    detail: 'HRP-5P lifted, carried and fastened gypsum board on a mock building site. AIST lists a 1.82 × 0.91 m sheet at about 11 kg. Markers helped it locate the tool. AIST gives no rate for repeated installations on changing sites.',
   },
 ] as const
 
@@ -56,7 +65,6 @@ export const references = {
   atlas: 'https://bostondynamics.com/products/atlas/',
   magnets: 'https://www.iea.org/commentaries/with-new-export-controls-on-critical-minerals-supply-concentration-risks-become-reality',
   energy: 'https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=92',
-  employment: 'https://www.ilo.org/sites/default/files/2026-01/9789220430569_WOW-Trends_2026.pdf',
 } as const
 
 export type Reference = keyof typeof references

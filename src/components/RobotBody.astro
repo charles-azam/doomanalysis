@@ -161,7 +161,7 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
     ))}
   </svg>
   {anchors.map(([, , row],i) => (
-    <button class:list={['callout',{right:i%2}]} style={'top:'+(3+row*1.16)/526*100+'%'} data-part={parts[i].id}>
+    <button class:list={['callout',{right:i%2}]} style={'top:'+(3+row*1.16)/526*100+'%'} id={'part-'+parts[i].id} data-part={parts[i].id}>
       {parts[i].name}<span>{markets[i]}{parts[i].market && <b>{parts[i].market?.label}</b>}</span>
     </button>
   ))}

@@ -1,16 +1,43 @@
 import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
-import { engineeringTests, offers, costMethod, costInputs, usefulCost, lineExample } from '../../../model/robot-atlas.ts'
-import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, futureTests, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
-import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, skillPaths, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
-import { occupations, workSample, workMethod, workView } from '../../../data/robot-work.ts'
-import { evidence, references, deployments, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
-import { currentScale, rows, threshold, outcomes, scenarios, requirements, scaleTest, warehouse, siteCases, method } from '../../../model/robotics-research.ts'
+import { engineeringTests, offers, lineExample } from '../../../model/robot-atlas.ts'
+import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
+import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
+import { studies } from '../../../model/robot-work.ts'
+import { shiftMethod } from '../../../data/robot-work.ts'
+import { evidence, references, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
+import { currentScale, rows, threshold, requirements, scaleTest } from '../../../model/robotics-research.ts'
 
 const units = new Intl.NumberFormat('en-US')
 
 export function GET() {
   const { base, end, life } = currentScale
   const notes = `# Humanoid robots · ${reviewDate}
+
+## Work per shift · hypothetical stations
+
+[Figure’s BMW timing requirements](${ref.wrist}) · [Annual series in JSON](https://doomanalysis.com/technologies/robotics/data.json)
+
+${shiftMethod.map(step => '- ' + step).join('\n')}
+
+${studies.map(({deployment:d,task,series,ranked,ceiling}) => `### ${d.task} · ${d.model} · ${d.customer}
+
+[${d.reporter} · ${d.result}](${sources[d.source]}) · ${d.scope}. ${d.detail}
+
+Acceptance · ${task.acceptance} ${task.improvement}
+
+Assume ${task.handlingSeconds} seconds of handling, ${task.batch} per batch, ${task.missedPercent}% misses, ${task.resetMinutes} minutes per manual reset and 90 minutes offline. Target ${task.target} ${task.plural} per shift.
+
+| Path | Error / hardware halving years | Target year | Year | Accepted units | Human minutes | Cost USD | USD/unit | Break-even seconds/unit |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+${series.flatMap(({label,errorYears,hardwareYears,firstYear,years}) => years.filter(row => [2026,2035,2050].includes(row.year)).map(r => `| ${label} | ${errorYears} / ${hardwareYears} | ${firstYear ?? 'Beyond horizon'} | ${r.year} | ${r.units.toFixed(2)} | ${r.humanMinutes.toFixed(2)} | ${r.costUSD.toFixed(2)} | ${r.costPerUnit.toFixed(3)} | ${(60*r.breakEvenMinutes).toFixed(1)} |`)).join('\n')}
+
+2050 · Faster AI with zero misses on the same machine · ${ceiling.units.toFixed(1)} ${task.plural}. Maximum downtime at target · ${ceiling.maxOfflineMinutes.toFixed(1)} minutes.
+
+2050 · Faster AI · Extra units from a 20% reduction in each input separately
+
+${ranked.map(({label,gain})=>'- '+label+' +'+gain.toFixed(3)).join('\n')}
+
+Field test · ${task.verify}`).join('\n\n')}
 
 ## Invented capability index · Robotics ability
 
@@ -42,19 +69,6 @@ ${experiments.map(({title,value,detail,source}) => `- [${title}](${ref[source]})
 
 [Apollo 2 · ${recovery.successPercent}%](${ref.gemini}). ${recovery.assumption}
 ${recovery.attempts} × (1 − ${recovery.successPercent}%) = ${recovery.misses} misses. With ${recovery.allowedResets} human reset allowed, automatic recovery must handle ${recovery.recoveries} of ${recovery.misses} misses (${recovery.recoveryPercent}%).
-
-## Invented milestones · illustrative dates and criteria
-
-${futureTests.map(({year,title,test,mechanism,limit},i) => `### ${year} · ${title}
-
-${test} ${mechanism} ${limit}
-
-${skillPaths.map(({label,points}) => `- ${label} · ${points[i+1].score} points (${points[i+1].grades.join(', ')})`).join('\n')}`).join('\n\n')}
-
-## Customer deployments
-
-${deployments.map(({ maker, model, customer, task, result, scope, reporter, source }) =>
-  `- ${maker} · ${model} at ${customer} · ${task} · [${result}](${sources[source]}) · ${scope} · Reported by ${reporter}`).join('\n')}
 
 ## Global shipment shares · Q3 2026
 
@@ -100,23 +114,9 @@ ${mechanics.equations}
 - [Motor heating](${ref.heat}) · I²R at three times the current gives nine times the winding heat per second.
 - Assume 30 independent joints. The chance all pass first inspection under a 99% yield assumption is 0.99^30 ≈ ${(jointSetYield * 100).toFixed(0)}%. This example is separate from [Figure’s production results](${ref.botq}).
 
-## US blue-collar work · 2050 high adoption scenario
-
-[Employment counts](${workSample.source}) · ${workMethod.join(' ')}
-
-| Occupation | Jobs | Assumed hours per shift | Machine task | Obstacle |
-| --- | ---: | ---: | --- | --- |
-${occupations.map(({ name, jobs, hours, task, limit, source }) => `| [${name}](${source}) | ${units.format(jobs)} | ${hours} of 8 | ${task} | ${limit} |`).join('\n')}
-
-${units.format(workSample.jobs)} jobs × 2,000 hours = ${units.format(workSample.annualHours)} hours. Exposed hours = ${units.format(workSample.exposedHours)} or ${(workSample.share * 100).toFixed(1)}%. ${workView}
-
-## Cost per useful hour
+## Advertised prices · December 2026
 
 ${offers.map(({product,price,scope,source})=>`- [${product}](${ref[source]}) · ${price} · ${scope}`).join('\n')}
-
-${costMethod}
-
-${usefulCost.map(({label,hours2050,annualCost,perHour})=>`- ${label} · $${units.format(annualCost)} ÷ (${costInputs.shifts} × ${hours2050}) = $${perHour.toFixed(2)}/h`).join('\n')}
 
 ## Car production as a benchmark
 
@@ -160,24 +160,6 @@ Motor counts use the G1 family as a design example. Magnet mass is an assumption
 
 ${siMechanisms.map(([name,detail,source,mechanism,test]) => `- ${name} · [${detail}](${ref[source]}) SI hypothesis · ${mechanism} ${test}`).join('\n')}
 
-${method.map((step) => '- ' + step).join('\n')}
-
-[ILO employment figures, overview, p. 1](${references.employment}) · [Annual series in JSON](https://doomanalysis.com/technologies/robotics/data.json)
-
-| Scenario | Shipment growth 2036–40 | Shipment growth 2041–50 | Hours per shift in 2026 / 2035 / 2040 / 2050 |
-| --- | ---: | ---: | ---: |
-${scenarios.map(({ label, growthAfter2035, growthAfter2040, knots }) => `| ${label} | ${growthAfter2035 * 100}% | ${growthAfter2040 * 100}% | ${knots.map(({ hours }) => hours).join(' / ')} |`).join('\n')}
-
-| 2050 | Fleet | Work years | Relative to 2025 employment | TWh per year | Annual gross value per working robot |
-| --- | ---: | ---: | ---: | ---: | ---: |
-${outcomes.map(({ label, fleet, workYears, world, electricity, value }) => `| ${label} | ${fleet} | ${workYears} | ${world} | ${electricity} | ${value} |`).join('\n')}
-
-## Warehouse example · fixed output
-
-Assume ${warehouse.workers} workers, ${warehouse.robots} working robots, ${warehouse.shiftsPerWeek} eight-hour shifts per week, ${warehouse.supportHoursPerShift} human hour of support per robot per shift.
-Weekly time saved = (unaided hours − support) × robots × shifts. Share those savings across staff or divide by 40 for full-time positions.
-
-${siteCases.map(({ hours2050, weeklyHours, hoursPerWorker, positions, labourBudgetUSD }) => `- ${hours2050} unaided hours. ${weeklyHours} hours saved per week, or ${hoursPerWorker} ${hoursPerWorker === 1 ? 'hour' : 'hours'} per worker, or ${positions} positions at unchanged hours. Annual labour savings per robot before other costs = $${units.format(labourBudgetUSD)}.`).join('\n')}
 `
   return new Response(notes, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
 }
