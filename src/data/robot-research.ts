@@ -74,6 +74,33 @@ export const partHistory = {
   ],
 } as const satisfies Record<PartId, readonly [Change, Change]>
 
+// Company-wide production milestones and one factory's line metrics have different scopes.
+export const factoryReports = {
+  agibot: {
+    scope: 'AGIBOT · Cumulative robots built across models',
+    milestones: [
+      { month: 'Jan 2025', robots: 1_000, source: 'agibotHistory' },
+      { month: 'Dec 2025', robots: 5_000, source: 'agibot5000' },
+      { month: 'Mar 2026', robots: 10_000, source: 'agibotHistory' },
+      { month: 'Jun 2026', robots: 15_000, source: 'agibotHistory' },
+      { month: 'Sep 2026', robots: 20_000, source: 'agibotHistory' },
+    ],
+    reading: 'From December 2025 to September 2026, AGIBOT reported another 5,000 robots about every three months.',
+  },
+  figure: {
+    scope: 'Figure 03 · BotQ factory, April 2026',
+    source: 'botq',
+    results: [
+      ['Robots delivered to date', '>350'],
+      ['Time between robots on the line', '1 day → 1 hour'],
+      ['Workstations', '>150'],
+      ['Battery packs passing on the first try', '99.3%'],
+      ['Robots passing final inspection on the first try', '>80%'],
+    ],
+    reading: 'Figure demonstrated one robot per hour. It did not report how long it sustained that pace.',
+  },
+} as const
+
 export const factoryEvidence = [
   ['Toyota Texas', 'Production began in 2006. Around 4,000 employees and over 20 on-site suppliers support a line completing nearly one vehicle per minute.', 'toyota'],
   ['Figure BotQ', 'In April 2026 Figure reported going from one per day to one per hour in under 120 days. Supplier quality and cycle time were its biggest challenges. More than 150 workstations feed the lines.', 'botq'],

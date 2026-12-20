@@ -32,6 +32,8 @@ export const atlasSources = {
   parkour: 'https://www.youtube.com/watch?v=tF4DML7FIWk',
   digit: 'https://www.agilityrobotics.com/content/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics',
   kitchen: 'https://www.figure.ai/news/helix-02',
+  agibotHistory: 'https://www.agibot.com/about',
+  agibot5000: 'https://www.agibot.com/news/newsroom/agibot-announces-the-rollout-of-its-5-00-31',
   botq: 'https://www.figure.ai/news/ramping-figure-03-production',
   shadow: 'https://www.shadowrobot.com/wp-content/uploads/2024/12/shadow_dexterous_hand_e_technical_specification_20241204.pdf#page=9',
   foundry: 'https://www.trendforce.com/presscenter/news/20261210-13349.html',

@@ -99,12 +99,6 @@ const numbers = new Intl.NumberFormat('en-US')
           <li><a href={notes}>{requirements.map(({motors}) => (motors / 1e9).toFixed(1)).join('–')}B</a><span>joint motors in 2050</span><small><a href={references.unitree}>{scaleTest.motorsPerUnit.join('–')} per robot · Unitree G1 range</a></small></li>
           <li><a href={notes}>{requirements.map(({magnetTonnes}) => Math.round(magnetTonnes / 1000)).join('–')} kt</a><span>magnets in 2050</span><small>Assume {scaleTest.assumedMagnetGramsPerMotor} g per motor · no spares</small></li>
         </ol>
-
-          <table class="rates">
-            <thead><tr><th>Annual growth</th><th>Fleet 2035</th><th>Fleet 2050</th><th>Built in 2050</th></tr></thead>
-            <tbody>{rows.map(({growth,early,late,annual}) => <tr><th><a href={notes}>{growth}</a></th><td>{early}</td><td>{late}</td><td>{annual}</td></tr>)}</tbody>
-          </table>
-
       </section>
 
       <section class="block" id="cars">
@@ -180,7 +174,7 @@ const numbers = new Intl.NumberFormat('en-US')
   @media(max-width:660px){.stages > div {grid-template-columns:1fr}}
   @media print {
     .download,.motion {display:none}
-    figure,.history,.paired,.growth,.explore {break-inside:avoid}
+    figure,.history,.paired,#scale,.explore {break-inside:avoid}
     h2 {break-after:avoid}
   }
   #appendix h2 {font-size:1.25rem}

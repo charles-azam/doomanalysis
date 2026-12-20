@@ -93,7 +93,7 @@ test('the arm preserves both link lengths and the readout uses horizontal reach 
   }
 })
 
-test('the chart and download agree on every year and both fleet milestones', async () => {
+test('the hypothetical target download preserves every year and both fleet milestones', async () => {
   const json = await data().json()
   assert.deepEqual(json.illustrativeFleetScenarios.fleetSeries, fleetSeries)
   for (const [i, series] of fleetSeries.entries()) {

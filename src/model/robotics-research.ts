@@ -19,7 +19,8 @@ export const shipmentMethod = 'Q3 share × ' + quarterOver.toLocaleString('en-US
 const units = Math.round(firstNineMonths * 12 / 9 / 10_000) * 10_000
 export const currentScale = { base: { year: 2026, units }, end: 2050, life: 10 }
 export const threshold = requiredGrowth({ ...currentScale, target })
-export const projections = [0.2, 0.3, 0.4, threshold].map((growth) => ({
+// Keep the download's array format for the single, target-derived trajectory.
+export const projections = [threshold].map((growth) => ({
   growth,
   fleet2035: fleetAt({ ...currentScale, end: 2035, growth }).fleet,
   fleet2050: fleetAt({ ...currentScale, growth }).fleet,
@@ -36,7 +37,7 @@ export const fleetSeries = projections.map(({ growth }) => ({
 
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
 export const rows = projections.map(({ growth, fleet2035, fleet2050, shipped2050 }) => ({
-  growth: growth === threshold ? `≈${(growth * 100).toFixed(1)}%` : `${growth * 100}%`,
+  growth: `≈${(growth * 100).toFixed(1)}%`,
   early: compact.format(fleet2035),
   late: compact.format(fleet2050),
   annual: compact.format(shipped2050),

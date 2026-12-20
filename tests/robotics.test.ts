@@ -42,7 +42,7 @@ test('research notes and page share the rounded 2026 scenario and the unrounded 
   const cohortSum = Array.from({ length: 10 }, (_, i) => 50_000 * (1 + threshold) ** (15 + i))
     .reduce((sum, units) => sum + units, 0)
   assert.equal(Math.round(cohortSum), target)
-  assert.deepEqual(rows[1], { growth: '30%', early: '2.13M', late: '109M', annual: '27.1M' })
+  assert.deepEqual(rows.map(row => row.growth), ['≈44.0%'])
   const notes = await GET().text()
   for (const { growth, early, late, annual } of rows) assert.ok(notes.includes(`| ${growth} | ${early} | ${late} | ${annual} |`))
   for (const source of Object.values(sources)) assert.ok(notes.includes(source))
@@ -100,9 +100,27 @@ test('market exports keep application estimates and vendor shares in their own p
   for (const d of firstHalf.demand) assert.ok(notes.includes(d.sector + ' ' + d.qualifier + d.share + '%'))
 })
 
+test('factory reports preserve cumulative production, dated line results and their sources in both downloads', async () => {
+  const { GET } = await import('../src/pages/technologies/robotics/data.json.ts')
+  const { GET: markdown } = await import('../src/pages/technologies/robotics/notes.md.ts')
+  const { factoryReports } = await import('../src/data/robot-research.ts')
+  const { agibot, figure } = factoryReports
+  const data = await GET().json()
+  const notes = await markdown().text()
+  assert.deepEqual(data.factoryReports, factoryReports)
+  assert.deepEqual(agibot.milestones.map(m => m.robots), [1000, 5000, 10000, 15000, 20000])
+  for (const { month, robots, source } of agibot.milestones) {
+    assert.ok(notes.includes(month + ' · ' + robots.toLocaleString('en-US') + '](' + data.references[source] + ')'))
+  }
+  assert.ok(notes.includes(figure.scope + '](' + data.references[figure.source] + ')'))
+  for (const [label, result] of figure.results) assert.ok(notes.includes(label + ' · ' + result))
+  assert.ok(notes.includes(figure.reading))
+  assert.equal(data.illustrativeFleetScenarios.projections.length, 1)
+})
+
 test('manufacturing inputs count new robots only', async () => {
   const { requirements, projections } = await import('../src/model/robotics-research.ts')
-  const annual = projections[3].shipped2050
+  const annual = projections[0].shipped2050
   assert.equal(requirements[0].motors, annual * 23)
   assert.equal(Math.round(requirements[1].magnetTonnes), Math.round(annual * 43 * 10 / 1e6))
 })

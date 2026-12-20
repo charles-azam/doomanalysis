@@ -1,6 +1,6 @@
 import { boundary, mapScope, supplyGroups, supplyPlaces, supplySources } from '../../../data/robot-supply.ts'
 import { supplyStress } from '../../../model/robot-supply.ts'
-import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
+import { modelHistory, horizon, partHistory, factoryReports, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../../model/robot-atlas.ts'
 import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
@@ -13,6 +13,7 @@ const units = new Intl.NumberFormat('en-US')
 
 export function GET() {
   const { base, end, life } = currentScale
+  const { agibot, figure } = factoryReports
   const notes = `# Humanoid robots · ${reviewDate}
 
 ## Humanoids at work
@@ -175,6 +176,20 @@ ${mechanics.equations}
 
 ${offers.map(({product,price,scope,source})=>`- [${product}](${ref[source]}) · ${price} · ${scope}`).join('\n')}
 
+## Factory reports
+
+### ${agibot.scope}
+
+${agibot.milestones.map(m => `- [${m.month} · ${units.format(m.robots)}](${ref[m.source]})`).join('\n')}
+
+${agibot.reading}
+
+### [${figure.scope}](${ref[figure.source]})
+
+${figure.results.map(([metric,value]) => `- ${metric} · ${value}`).join('\n')}
+
+${figure.reading}
+
 ## Car production as a benchmark
 
 ${factoryEvidence.map(([name,text,key])=>`- [${name}](${ref[key]}) · ${text}`).join('\n')}
@@ -191,7 +206,7 @@ ${productionMethod.join('\n\n')}
 | ---: | ---: | ---: |
 ${comparisons.rates.map(({ effort, robotsPerCar, annual }) => `| ${effort} | ${robotsPerCar} | ${units.format(annual)} |`).join('\n')}
 
-## Fleet scenarios
+## Hypothetical fleet target · required growth
 
 [Counterpoint](${sources.tracker}) estimates over ${units.format(firstNineMonths)} shipments in January–September 2026.
 Starting assumption for ${base.year} = ${units.format(firstNineMonths)} × 12 / 9, rounded to ${units.format(base.units)}.

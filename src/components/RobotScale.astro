@@ -1,84 +1,52 @@
 ---
 import { atlasSources as ref } from '../data/robot-atlas.ts'
-import { currentScale, rows, fleetSeries, requirements } from '../model/robotics-research.ts'
-import { comparisons } from '../model/robot-atlas.ts'
-const notes = '/technologies/robotics/notes.md'
-const x = (year:number)=>52+(year-2026)*20
-const y = (count:number)=>286-(Math.log10(count)-4)*51
-const inks = ['#646f6a','#646f6a','#07655d','#07655d']
+import { factoryReports } from '../data/robot-research.ts'
+
+const { agibot, figure } = factoryReports
+const maxBuilt = Math.max(...agibot.milestones.map(m => m.robots))
+const units = new Intl.NumberFormat('en-US')
 ---
 <section id="scale">
   <h2>Manufacturing at scale</h2>
-  <div class="growth">
+  <div class="factories">
     <figure>
-      <svg viewBox="-30 -12 803 350" role="slider" tabindex="0" aria-label="Scenario year, fleet size by annual shipment growth" aria-valuemin="2026" aria-valuemax="2050" aria-valuenow="2050">
-        {[1e5,1e6,1e7,1e8,1e9].map((value,i)=><g>
-          <text x="44" y={y(value)+6} text-anchor="end">{['100k','1M','10M','100M','1B'][i]}</text>
-          <path d={'M52 '+y(value)+'H532'} stroke="#c6cecb" stroke-dasharray="3 4"/>
-        </g>)}
-        <path d="M52 22V286H532" stroke="#313937" fill="none"/>
-        {[2026,2032,2038,2044,2050].map(year=><text x={x(year)} y="313" text-anchor="middle">{year}</text>)}
-        <path data-rule d="M532 22V286" stroke="#435571" stroke-dasharray="5 3"/>
-        <text x="546" y="12" font-weight="650" data-heading>Fleet in 2050</text>
-        {fleetSeries.map(({years},i)=>(
-          <g fill={inks[i]}>
-            <polyline fill="none" stroke={inks[i]} stroke-dasharray={i%2===0?'5 4':'none'} stroke-width="2.8" points={years.map(p=>x(p.year)+','+y(p.fleet)).join(' ')}/>
-            <circle data-ball data-values={JSON.stringify(years.map(p=>[y(p.fleet),p.fleet]))} r="5.6" stroke="white" cx="532" cy={y(years.at(-1)!.fleet)}/>
-            <path d={'M546 '+(50+(3-i)*42)+'h20'} stroke={inks[i]} stroke-dasharray={i%2===0?'5 4':'none'} stroke-width="3"/>
-            <text x="573" y={58+(3-i)*42} font-weight="600">{rows[i].growth.replace('.0%', '%')} · <tspan data-fleet>{rows[i].late}</tspan></text>
-          </g>
+      <h3>{agibot.scope}</h3>
+      <ul>
+        {agibot.milestones.map(m => (
+          <li><a href={ref[m.source]}>
+            <span>{m.month}</span>
+            <span class="track" aria-hidden="true"><i style={{width:100*m.robots/maxBuilt+'%'}}></i></span>
+            <strong>{units.format(m.robots)}</strong>
+          </a></li>
         ))}
-      </svg>
-      <figcaption>Drag to compare fleets under four annual shipment growth assumptions. Each vertical step is a tenfold increase. <a href={notes}>Calculation</a></figcaption>
+      </ul>
+      <figcaption>{agibot.reading} <a href={ref.agibotHistory}>AGIBOT ↗</a></figcaption>
     </figure>
-    <div>
-      <p>Starting from an assumed <a href={notes}>{currentScale.base.units.toLocaleString('en-US')} shipments</a> in 2026, reaching a billion robots in service by 2050 takes roughly <a href={notes}>{rows[3].growth.replace('≈','').replace('.0%','%')} growth</a> every year.</p>
-      <p>With a {currentScale.life}-year service life, factories would ship <a href={notes}>{rows[3].annual} robots</a> in 2050. That’s about {comparisons.annualRatio.toFixed(0)} times the number of <a href={ref.cars}>cars built in 2025</a>.</p>
-      <p>At <a href={ref.unitree}>23–43 joint motors</a> per robot, that year alone would require <a href={notes}>{requirements.map(r=>(r.motors/1e9).toFixed(1)).join('–')} billion motors</a>.</p>
-    </div>
+    <figure>
+      <h3>{figure.scope}</h3>
+      <dl>
+        {figure.results.map(([metric,value]) => (
+          <div><dt>{metric}</dt><dd><a href={ref[figure.source]}>{value}</a></dd></div>
+        ))}
+      </dl>
+      <figcaption>{figure.reading} <a href={ref[figure.source]}>Figure ↗</a></figcaption>
+    </figure>
   </div>
 </section>
-<script>
-  const chart = document.querySelector<SVGSVGElement>('#scale svg')!
-  const balls = Array.from(chart.querySelectorAll<SVGCircleElement>('[data-ball]'))
-  const series = balls.map(b=>JSON.parse(b.dataset.values!) as [number,number][])
-  const counts = chart.querySelectorAll('[data-fleet]')
-  const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:3})
-  let year=2050
-  function select(value:number) {
-    year=Math.min(2050,Math.max(2026,value))
-    const x=52+(year-2026)*20
-    chart.querySelector('[data-rule]')!.setAttribute('d','M'+x+' 22V286')
-    chart.querySelector('[data-heading]')!.textContent='Fleet in '+year
-    balls.forEach((ball,i)=>{
-      const [y,count]=series[i][year-2026]
-      ball.setAttribute('cx',String(x))
-      ball.setAttribute('cy',String(y))
-      counts[i].textContent=compact.format(count)
-    })
-    chart.setAttribute('aria-valuenow',String(year))
-    chart.setAttribute('aria-valuetext',year+', '+Array.from(counts,c=>c.parentNode!.textContent).join(', '))
-  }
-  function inspect(e:PointerEvent){
-    const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM()!.inverse())
-    select(2026+Math.round((point.x-52)/20))
-  }
-  chart.addEventListener('pointerdown',e=>{chart.setPointerCapture(e.pointerId);inspect(e)})
-  chart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)inspect(e)})
-  chart.addEventListener('keydown',e=>{
-    if(e.key==='Home') select(2026)
-    else if(e.key==='End') select(2050)
-    else if(['ArrowLeft','ArrowDown'].includes(e.key)) select(year-1)
-    else if(['ArrowRight','ArrowUp'].includes(e.key)) select(year+1)
-    else return
-    e.preventDefault()
-  })
-  select(year)
-</script>
 <style>
-  .growth {display:grid;grid-template-columns:1.75fr 1fr;gap:2rem;align-items:start}
-  svg {width:100%;cursor:crosshair;touch-action:pan-y;user-select:none;fill:#253230;font-size:19px}
-  .growth p+p {margin-top:.75rem}
-  @media(max-width:800px){.growth {grid-template-columns:1fr;gap:1rem}}
-  @media(max-width:520px){svg {font-size:24px}}
+  .factories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.5rem;row-gap:1.35rem;margin-top:.85rem;font-variant-numeric:tabular-nums}
+  #scale h3 {font-size:.96rem;font-weight:600;line-height:1.35;margin-bottom:.5rem}
+  ul,dl {list-style:none;padding:0;margin:0;font-size:.86rem;line-height:1.35;border-block:1px solid #49504e}
+  li + li a,dl div + div {border-top:1px solid var(--line)}
+  li a,dl div {display:flex;gap:.8rem;min-height:2.3rem;align-items:center;justify-content:space-between;padding:.35rem 0}
+  li a {text-decoration:none}
+  li a:hover strong,li a:focus-visible strong {text-decoration:underline}
+  li a span:first-child {color:#273332;width:4.7rem}
+  .track {flex:1;background:linear-gradient(to right,#dee4e2 1px,transparent 1px) left center/25% 100%;height:1.2rem;display:flex;align-items:center;border-right:1px solid #dee4e2}
+  .track i {display:block;background:var(--link);height:.62rem}
+  li strong {width:3.6rem;text-align:right}
+  dd {margin:0;white-space:nowrap;font-weight:650}
+  #scale figcaption {color:#505d60;font-size:.83rem;margin-top:.5rem}
+  @media(max-width:900px){.factories {grid-template-columns:1fr}}
+  @media(max-width:480px){ul,dl {font-size:.8rem} #scale h3 {font-size:.9rem}}
 </style>
