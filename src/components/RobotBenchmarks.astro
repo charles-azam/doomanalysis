@@ -41,16 +41,13 @@ const tests = [
   }
 </script>
 <style>
-  .paired {display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:1.35rem}
+  .paired {display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:.65rem}
   #models p {font-size:.89rem;color:#455772;margin:.24rem 0 .7rem}
   .trial h3 a {text-decoration:none;font-size:1.06rem}
-  button {display:grid;grid-template-columns:7rem 1fr 3rem;width:100%;gap:.55rem;align-items:center;font-size:.86rem;text-align:left;cursor:pointer;height:2.55rem}
+  button {display:grid;grid-template-columns:7rem 1fr 3rem;width:100%;gap:.55rem;align-items:center;font-size:.86rem;text-align:left;cursor:pointer;height:2.22rem}
   .track {background:#e8eef5;border-radius:.2rem}
-  i {display:block;background:#93b7e9;height:.88rem;border-radius:inherit}
-  button[aria-pressed=true] i {background:#2469d0}
-  .trial+.trial i {background:#8ad6cb}
-  .trial+.trial button[aria-pressed=true] i {background:#078574}
-  button b {text-align:right}
-  figcaption {min-height:4rem}
+  i {display:block;background:#a1b6b2;height:.88rem;border-radius:inherit}
+  button[aria-pressed=true] i {background:var(--link)}
+  figcaption {min-height:3.5rem}
   @media(max-width:800px){.paired {grid-template-columns:1fr;gap:1rem}}
 </style>

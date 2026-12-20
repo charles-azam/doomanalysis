@@ -38,9 +38,14 @@ export const deployments = [
 
 export const firstHalf = {
   source: 'https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026',
-  period: 'January–June 2026',
+  period: 'January–June 2026', unitsOver: 22_000,
   // Keep the precision and bounds in the report. Blank means no equivalent figure.
-  shares: { AGIBOT: '>43%', Unitree: '31%', UBTECH: '4.4%', Galbot: '≈5%' } as Record<string, string>,
+  shares: {
+    AGIBOT: { value: 43, qualifier: '>' },
+    Unitree: { value: 31, qualifier: '' },
+    UBTECH: { value: 4.4, qualifier: '' },
+    Galbot: { value: 5, qualifier: '≈' },
+  } as Partial<Record<string, { value: number; qualifier: '>' | '' | '≈' }>>,
   demand: [
     { sector: 'Entertainment, research & data', share: 60, qualifier: '>', example: 'AGIBOT X2 rentals for live shows', source: 'firstHalf' },
     { sector: 'Service & guidance', share: 19, qualifier: '≈', example: 'Galbot & Meituan · pharmacies', source: 'firstHalf' },
@@ -48,12 +53,20 @@ export const firstHalf = {
     { sector: 'Warehousing & logistics', share: 5, qualifier: '', example: 'GXO · 100,000+ bins moved by Digit', source: 'gxo' },
   ] as const,
 }
+// Example products illustrate the range. The shipment shares cover each maker's full line.
+export const productExamples: Record<string,{ model:string; spec:string; url:string; customers:string }> = {
+  AGIBOT: { model: 'G2', spec: 'Force control for precision assembly', url: 'https://www.agibot.com/products/G2', customers: 'Chimelong parks · Longcheer factories' },
+  Unitree: { model: 'G1', spec: 'From $13,500 · 23–43 joint motors by version', url: 'https://www.unitree.com/g1/', customers: 'Research labs · entertainment fleets' },
+  UBTECH: { model: 'Walker S2', spec: 'Can swap its own battery', url: 'https://www.ubtrobot.com/en/humanoid/products/walker-s2', customers: 'Reception · exhibitions · auto plants' },
+  'Booster Robotics': { model: 'K1', spec: '22 degrees of freedom', url: 'https://docs.booster.tech/docs/product-manual/k1/getting-started/overview', customers: 'Schools · robot competitions' },
+  Galbot: { model: 'G1', spec: '5 kg per wrist · interchangeable grippers', url: 'https://galbot.com/g1/', customers: 'Meituan pharmacies · retail stores' },
+}
 export const profiles: Record<string, string> = {
-  AGIBOT: 'Guides at Chimelong parks. G-series robots load parts in factories.',
-  Unitree: 'The G1 leads its sales. Labs and entertainers buy small fleets.',
-  UBTECH: 'Reception and exhibitions drove growth alongside Walker factory robots.',
-  'Booster Robotics': 'Schools and competition teams buy robots they can program.',
-  Galbot: 'Meituan pharmacies now use its robots in daily operations.',
+  AGIBOT: 'Counterpoint projects about 1,000 robots at Chimelong parks by year-end. It reports G2 deployments at Longcheer and Joyson in the first half.',
+  Unitree: 'Unitree shipped over 7,000 units in the first half. Its G1 remained the leading model in its own lineup in Q3.',
+  UBTECH: 'Reception and exhibition robots helped lift UBTECH from fourth to third. Its Walker series serves industrial customers.',
+  'Booster Robotics': 'Booster ranked fourth in Q3. Counterpoint attributes repeat orders from institutions to price and programmability.',
+  Galbot: 'Meituan pharmacies moved from tests to daily operations. Galbot uses transaction data to improve how its robots handle changing stock.',
   Others: 'All makers outside the top five. Individual shares are undisclosed.',
 }
 

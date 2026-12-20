@@ -5,13 +5,13 @@ import { comparisons } from '../model/robot-atlas.ts'
 const notes = '/technologies/robotics/notes.md'
 const x = (year:number)=>52+(year-2026)*20
 const y = (count:number)=>286-(Math.log10(count)-4)*51
-const inks = ['#687383','#d26723','#7555cf','#098576']
+const inks = ['#646f6a','#646f6a','#07655d','#07655d']
 ---
 <section id="scale">
   <h2>Manufacturing at scale</h2>
   <div class="growth">
     <figure>
-      <svg viewBox="-30 -12 769 350" role="slider" tabindex="0" aria-label="Scenario year, fleet size by annual shipment growth" aria-valuemin="2026" aria-valuemax="2050" aria-valuenow="2050">
+      <svg viewBox="-30 -12 803 350" role="slider" tabindex="0" aria-label="Scenario year, fleet size by annual shipment growth" aria-valuemin="2026" aria-valuemax="2050" aria-valuenow="2050">
         {[1e5,1e6,1e7,1e8,1e9].map((value,i)=><g>
           <text x="44" y={y(value)+6} text-anchor="end">{['100k','1M','10M','100M','1B'][i]}</text>
           <path d={'M52 '+y(value)+'H532'} stroke="#c6cecb" stroke-dasharray="3 4"/>
@@ -22,9 +22,10 @@ const inks = ['#687383','#d26723','#7555cf','#098576']
         <text x="546" y="12" font-weight="650" data-heading>Fleet in 2050</text>
         {fleetSeries.map(({years},i)=>(
           <g fill={inks[i]}>
-            <polyline fill="none" stroke={inks[i]} stroke-width="2.8" points={years.map(p=>x(p.year)+','+y(p.fleet)).join(' ')}/>
+            <polyline fill="none" stroke={inks[i]} stroke-dasharray={i%2===0?'5 4':'none'} stroke-width="2.8" points={years.map(p=>x(p.year)+','+y(p.fleet)).join(' ')}/>
             <circle data-ball data-values={JSON.stringify(years.map(p=>[y(p.fleet),p.fleet]))} r="5.6" stroke="white" cx="532" cy={y(years.at(-1)!.fleet)}/>
-            <text x="546" y={58+(3-i)*42} font-weight="600">{rows[i].growth.replace('.0%', '%')} · <tspan data-fleet>{rows[i].late}</tspan></text>
+            <path d={'M546 '+(50+(3-i)*42)+'h20'} stroke={inks[i]} stroke-dasharray={i%2===0?'5 4':'none'} stroke-width="3"/>
+            <text x="573" y={58+(3-i)*42} font-weight="600">{rows[i].growth.replace('.0%', '%')} · <tspan data-fleet>{rows[i].late}</tspan></text>
           </g>
         ))}
       </svg>

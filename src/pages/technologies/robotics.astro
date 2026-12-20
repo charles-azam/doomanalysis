@@ -24,7 +24,7 @@ const numbers = new Intl.NumberFormat('en-US')
   <article class="robotics">
     <header class="title">
       <h1>Humanoid robots</h1>
-      <p>Technology research · {reviewDate}</p>
+      <p>{reviewDate} &ensp; <a href={notes} download="robotics.md">Markdown</a> · <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></p>
     </header>
     <RobotMarket/>
     <RobotDemand/>
@@ -153,15 +153,15 @@ const numbers = new Intl.NumberFormat('en-US')
 
 <style is:global>
 .robotics {
-  & {--serif:"CMU Serif",Georgia,serif;--link:#115bbc;--line:#c9d6e5;max-width:67rem;margin:auto;font-size:.96rem;line-height:1.55;color:#112039}
-  .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:.6rem 0 1.15rem}
-  .title p {font-size:.84rem;color:#596c84}
-  h1 {font:700 clamp(2.2rem,4.2vw,3.55rem)/1.1 var(--serif);letter-spacing:-.04em}
-  h2 {font:700 clamp(1.63rem,3vw,2.1rem)/1.16 var(--serif);letter-spacing:-.025em;margin:2.5rem 0 .65rem;text-wrap:balance}
+  & {--serif:"CMU Serif",Georgia,serif;--link:#07655d;--line:#d1dad6;max-width:68rem;margin:auto;font-size:.96rem;line-height:1.55;color:#172220}
+  .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:0 0 1.05rem;border-bottom:2px solid #19211f;padding-bottom:.5rem}
+  .title p {font-size:.84rem;color:#515e59}
+  h1 {font:700 clamp(2rem,3.6vw,2.85rem)/1.1 var(--serif);letter-spacing:-.04em}
+  h2 {font:700 clamp(1.35rem,2.4vw,1.62rem)/1.16 var(--serif);letter-spacing:-.025em;margin:1.65rem 0 .3rem;text-wrap:balance}
   h3 {font-weight:700;font-size:1.17rem;line-height:1.25}
   b,strong {font-weight:700}
   figcaption {margin-top:.75rem;font-size:.86rem;line-height:1.45;color:#455772}
-  a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#a6c1e3}
+  a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#a6c3be}
   a:hover,a:focus-visible {text-decoration-color:currentColor}
   :is(section,details,[id]) {scroll-margin-top:7rem}
   a:focus-visible, button:focus-visible, svg:focus-visible {outline:2px solid var(--link);outline-offset:3px}
@@ -183,9 +183,9 @@ const numbers = new Intl.NumberFormat('en-US')
   }
   #appendix h2 {font-size:1.25rem}
   @media(max-width:767px) {
-    .title {margin:-.3rem 0 .9rem}
+    .title {margin:-.55rem 0 .78rem}
     .title p {font-size:.77rem}
-    h2 {margin-top:1.8rem}
+    h2 {margin-top:1.25rem}
     & {font-size:.93rem}
     .download {position:static;margin-top:.7rem}
   }

@@ -8,24 +8,25 @@ const hours = shiftInputs.shifts * shiftInputs.shiftHours
 ---
 <section id="work">
   <div>
-    <h2>Where robots sell</h2>
-    <p>Global unit share by use · <a href={firstHalf.source}>Jan–Jun 2026 ↗</a></p>
+    <h2>Demand by sector</h2>
+    <p>World shipment share · <a href={firstHalf.source}>Jan–Jun 2026 ↗</a></p>
     {firstHalf.demand.map(d=><div class="application">
-      <div><b>{d.sector}</b><b>{d.qualifier}{d.share}%</b></div>
+      <b>{d.sector}</b>
       <div class="track"><i style={{width:d.share+'%'}}></i></div>
+      <strong>{d.qualifier}{d.share}%</strong>
       <a href={d.source==='firstHalf'?firstHalf.source:sources[d.source]}>{d.example} ↗</a>
     </div>)}
-    <small>Counterpoint gives a lower bound for the first group. Examples span different reporting periods.</small>
+    <small>Examples span multiple years. The first bar shows a lower bound.</small>
   </div>
   <div class="costs" data-hours={hours}>
-    <h2>When automation pays</h2>
-    <p>Annual labour hours needed to break even · <a href="#labour-math">Assumptions</a></p>
+    <h2>Break-even labour savings</h2>
+    <p>Hours per year by installed price and labour cost · <a href="#labour-math">Model</a></p>
     <div class="matrix">
       <span>Installed</span>{rows[0].rates.map(r=><span>${r.hourlyUSD}/h</span>)}
       {rows.map((r,i)=><>
         <span>${r.installedUSD/1000}k</span>
         {r.rates.map((rate,j)=><button type="button" aria-pressed={i===1 && j===1?'true':'false'}
-          style={{'--shade':Math.round(rate.netHours/hours*84)+'%'}}
+          style={{'--share':Math.round(rate.netHours/hours*100)+'%'}}
           aria-label={'$'+r.installedUSD+' installed at $'+rate.hourlyUSD+' per hour, '+format.format(rate.netHours)+' hours'}
           data-value={r.annualUSD+'|'+rate.hourlyUSD+'|'+r.installedUSD+'|'+rate.netHours}>
           {format.format(rate.netHours)} h
@@ -35,7 +36,7 @@ const hours = shiftInputs.shifts * shiftInputs.shiftHours
     <div class="outcome" aria-live="polite">
       <b data-result></b><span data-formula></span>
     </div>
-    <small id="labour-math">Illustration · Spread the price over {shiftInputs.lifeYears} years. Add $5,000 service and <a href="/technologies/robotics/notes.md">$150 electricity</a> per year. Deduct supervision and rework from time saved. No financing costs.</small>
+    <small id="labour-math">Assume {shiftInputs.lifeYears} years of use, $5,000 service and <a href="/technologies/robotics/notes.md">$150 electricity</a> annually. Subtract supervision and rework from hours saved. Excludes financing.</small>
     <small>Task models &nbsp; <a href="#case-sheet">BMW</a> · <a href="#case-tote">GXO</a> · <a href="#case-bracket">Mercedes</a> · <a href="#case-board">Construction</a></small>
   </div>
 </section>
@@ -59,21 +60,27 @@ const hours = shiftInputs.shifts * shiftInputs.shiftHours
   choose(cells[4])
 </script>
 <style>
-  #work {display:grid;grid-template-columns:1fr 1fr;gap:6%}
-  #work p,#work small,.application a {font-size:.84rem;line-height:1.45;color:#455772}
-  #work small {margin-top:.9rem}
-  #work .application a {color:var(--link)}
-  .application {margin-top:1rem}
-  .application div {display:flex;justify-content:space-between;font-size:.94rem}
-  .track {background:#ebf0f8;margin:.35rem 0 .11rem;height:.55rem;border-radius:.2rem}
-  .track i {background:#216bd9;border-radius:inherit}
-  .application:nth-of-type(1) i {background:linear-gradient(to right,#216bd9 94%,#216bd940)}
-  .matrix {display:grid;grid-template-columns:1fr repeat(3,1.22fr);gap:4px;margin:1.02rem 0;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
-  .matrix span {text-align:center;color:#455772}
-  .matrix span:nth-child(4n+1){text-align:left}
-  button {padding:.76rem 0;background:color-mix(in srgb,#ff9244 var(--shade),#fef5ec);border-radius:.32rem;font-weight:600;cursor:pointer}
-  button[aria-pressed=true]{background:#102039;color:white}
-  .outcome {display:grid;gap:.22rem;font-size:.86rem;color:#364f72}
-  .outcome b {font-size:1.01rem;color:#17233a}
-  @media(max-width:800px){#work {grid-template-columns:1fr;gap:0}.matrix {font-size:.81rem}}
+  #work {display:grid;grid-template-columns:1fr 1fr;gap:5%}
+  #work p,#work small,.application a {font-size:.8rem;line-height:1.4;color:#495553}
+  #work small {margin-top:.55rem}
+  #work p {margin-bottom:.55rem}
+  #work .application a {color:var(--link);grid-column:1/-1;text-decoration:none}
+  #work .application a:hover {text-decoration:underline}
+  .application {border-top:1px solid var(--line);display:grid;grid-template-columns:13rem 1fr 3rem;column-gap:.6rem;align-items:center;padding:.34rem 0;font-size:.84rem}
+  .application b {font-weight:550}
+  .application strong {text-align:right;font-variant-numeric:tabular-nums}
+  .track {background:#e8edeb;height:.48rem}
+  .track i {display:block;background:var(--link);height:100%}
+  .application:last-of-type {border-bottom:1px solid var(--line)}
+  .matrix {display:grid;grid-template-columns:1fr repeat(3,1.22fr);margin:0 0 .56rem;align-items:stretch;font-size:.86rem;font-variant-numeric:tabular-nums}
+  .matrix span,.matrix button {padding:.37rem .3rem;text-align:right;border-bottom:1px solid var(--line)}
+  .matrix span {color:#465251}
+  .matrix span:nth-child(4n+1){text-align:left;padding-left:0}
+  .matrix span:nth-child(-n+4) {border-block:1px solid #53615e;font-size:.8rem}
+  button {background:linear-gradient(to right,#cfddda var(--share),transparent var(--share)) left bottom/100% 3px no-repeat;cursor:pointer}
+  button[aria-pressed=true]{background:var(--link);color:white}
+  .outcome {display:grid;font-size:.8rem;color:#374744}
+  .outcome b {font-size:.9rem;color:#142220}
+  @media(max-width:800px){#work {grid-template-columns:1fr;gap:0}}
+  @media(max-width:500px){.application {grid-template-columns:12.3rem 1fr 2.6rem;font-size:.78rem;gap:.05rem .35rem}.matrix {font-size:.81rem}}
 </style>

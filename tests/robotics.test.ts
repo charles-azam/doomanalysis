@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { deployments, firstHalf, profiles, market, sources, target, vendors } from '../src/data/robotics.ts'
+import { deployments, firstHalf, profiles, productExamples, market, sources, target, vendors } from '../src/data/robotics.ts'
 import { fleetAt, requiredGrowth } from '../src/model/robotics.ts'
 
 test('retire machines after their last year of service and solve for growth', () => {
@@ -72,8 +72,16 @@ test('market exports keep application estimates and vendor shares in their own p
   const { GET: markdown } = await import('../src/pages/technologies/robotics/notes.md.ts')
   const data = await GET().json()
   const notes = await markdown().text()
+  const { shipmentComparison } = await import('../src/model/robotics-research.ts')
+  assert.deepEqual(shipmentComparison.map(row => row.change), ['<−14.2', '−4.9', '+15.4', '—', '≈0', '—'])
+  assert.deepEqual(shipmentComparison.map(row => row.start), [43, 31, 4.4, null, 5, null])
+  for (const row of shipmentComparison) {
+    if (row.start !== null) assert.ok(notes.includes(row.name + ' ' + row.prior))
+  }
   assert.deepEqual(data.globalHumanoidMarketH1_2026, firstHalf)
   assert.deepEqual(data.vendorNotesQ3_2026, profiles)
+  assert.deepEqual(data.productExamples, productExamples)
+  for (const { name } of vendors) assert.ok(notes.includes(productExamples[name].url))
   assert.ok(notes.includes(firstHalf.source))
   assert.deepEqual(firstHalf.demand.map(d => d.qualifier + d.share), ['>60', '≈19', '13', '5'])
   for (const { name } of market) assert.ok(profiles[name] && notes.includes(profiles[name]))

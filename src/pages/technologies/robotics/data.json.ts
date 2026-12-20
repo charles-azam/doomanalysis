@@ -1,6 +1,6 @@
 import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
 import { engineeringTests, stressInputs, offers, lineExample } from '../../../model/robot-atlas.ts'
-import { components, deployments, evidence, firstNineMonths, firstHalf, profiles, market, quarterOver, reviewDate, target } from '../../../data/robotics.ts'
+import { components, deployments, evidence, firstNineMonths, firstHalf, profiles, productExamples, market, quarterOver, reviewDate, target } from '../../../data/robotics.ts'
 import { atlasSources as references, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest } from '../../../model/robot-atlas.ts'
 import { labourThreshold, studies } from '../../../model/robot-work.ts'
@@ -17,7 +17,7 @@ export function GET() {
     engineering: { scope: 'Examples from different machines. Each market has its own denominator.', components, evidence, parts, partHistory, engineeringTests, stressInputs, proposedTests: checks, handEvidence,
       illustration: { mechanics, torqueNm: torque, jointSetYield, finger, fingerLoad } },
     carProductionComparison: { factoryEvidence, lineExample, carInputs, comparisons, productionMethod },
-    globalHumanoidMarketH1_2026: firstHalf, vendorNotesQ3_2026: profiles,
+    globalHumanoidMarketH1_2026: firstHalf, vendorNotesQ3_2026: profiles, productExamples,
     globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unitsOver: quarterOver, unit: 'percent', vendors: market },
     illustrativeFleetScenarios: {
       assumptions: currentScale, baseSource: 'tracker', janSep2026UnitsOver: firstNineMonths,
