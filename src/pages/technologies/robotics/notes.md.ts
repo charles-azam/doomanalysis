@@ -1,3 +1,5 @@
+import { boundary, mapScope, supplyGroups, supplyPlaces, supplySources } from '../../../data/robot-supply.ts'
+import { supplyStress } from '../../../model/robot-supply.ts'
 import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../../model/robot-atlas.ts'
 import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, experiments, checks, handEvidence } from '../../../data/robot-atlas.ts'
@@ -104,6 +106,30 @@ ${Object.entries(productExamples).map(([maker,p]) => `- [${maker} ${p.model}](${
 
 ${Object.entries(firstHalf.shares).map(([name, share]) => `- ${name} ${share!.qualifier}${share!.value}%`).join('\n')}
 ${firstHalf.demand.map(d => `- ${d.sector} ${d.qualifier}${d.share}% · [${d.example}](${d.source === 'firstHalf' ? firstHalf.source : sources[d.source]})`).join('\n')}
+
+## Industrial dependencies
+
+${boundary}
+
+${mapScope}
+
+${supplyGroups.map(g => `### ${g.name}
+
+${g.branches.map(b => `**${b.label}** · ${b.path.join(' → ')}
+- [${b.signal}](${supplySources[b.source]}) · ${b.scope}
+${b.evidence.map(([stage, fact, source]) => `- ${stage} · [${fact}](${supplySources[source]})`).join('\n')}
+- Assessment · ${b.implication}`).join('\n\n')}`).join('\n\n')}
+
+### Documented locations
+
+${supplyPlaces.map(p => p.records.map(([type, activity, source, ids]) => `- ${p.name} · ${type} · [${activity}](${supplySources[source]}) · ${ids.join(', ')}`).join('\n')).join('\n')}
+
+### Inputs for ${units.format(supplyStress.annual)} new robots per year
+
+${supplyStress.scope}
+- [${supplyStress.motorsPerUnit.join('–')} motors per Unitree G1](${ref.unitree}) × ${units.format(supplyStress.annual)} = ${supplyStress.motors.map(v => v/1e9).join('–')} billion motors.
+- Assume ${supplyStress.gramsPerMotor} g per motor. Divide total grams by 1,000,000 to get ${supplyStress.magnetTonnes.map(v=>units.format(v)).join('–')} tonnes of magnets.
+- [${supplyStress.packKWh} kWh per Figure 03](${ref.pack}) × ${units.format(supplyStress.annual)} = ${supplyStress.cellGWh} GWh. Divide by [more than ${supplyStress.capacityFloorGWh} GWh of annual lithium-ion production capacity at end 2025](${ref.cells}) to get less than ${supplyStress.capacityShareBelowPercent}%.
 
 ## Inside a humanoid
 

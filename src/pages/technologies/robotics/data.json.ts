@@ -1,3 +1,5 @@
+import { boundary, mapScope, supplyGroups, supplyPlaces, supplySources } from '../../../data/robot-supply.ts'
+import { supplyStress } from '../../../model/robot-supply.ts'
 import { modelHistory, horizon, partHistory, factoryEvidence, siMechanisms } from '../../../data/robot-research.ts'
 import { engineeringTests, stressInputs, offers, lineExample } from '../../../model/robot-atlas.ts'
 import { components, deployments, evidence, firstNineMonths, firstHalf, profiles, productExamples, market, quarterOver, reviewDate, target } from '../../../data/robotics.ts'
@@ -12,6 +14,7 @@ import {
 export function GET() {
   return Response.json({
     schemaVersion: 2, reviewDate, references, deployments, modelHistory, horizon,
+    supplyMap: { boundary, mapScope, groups: supplyGroups, places: supplyPlaces, sources: supplySources, stress: supplyStress },
     advertisedPrices: offers,
     inventedCapabilityIndex: { indexMethod, abilityAxes, milestones, pace, experiments, recoveryTest },
     engineering: { scope: 'Examples from different machines. Each market has its own denominator.', components, evidence, parts, partHistory, engineeringTests, stressInputs, proposedTests: checks, handEvidence,

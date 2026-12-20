@@ -1,0 +1,28 @@
+---
+import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { feature, mesh } from 'topojson-client'
+import type { Topology, GeometryCollection } from 'topojson-specification'
+import { supplyPlaces } from '../data/robot-supply.ts'
+import world from 'world-atlas/countries-110m.json'
+
+const topology = world as unknown as Topology<{countries: GeometryCollection}>
+const countries = topology.objects.countries
+const land = feature(topology,countries)
+land.features = land.features.filter(f=>String(f.id)!=='010')
+const projection = geoNaturalEarth1().fitExtent([[0,1],[440,187]],land)
+const path = geoPath(projection).digits(1)
+const marks = supplyPlaces.map(place=>{
+  const f = land.features.find(f=>String(f.id)===place.iso)!
+  return {...place, d:path(f)}
+})
+---
+<svg viewBox="0 0 440 188" aria-hidden="true">
+  <path d={path(land)} fill="#e1e6e3"/>
+  <path d={path(mesh(topology,countries,(a,b)=>a!==b))} fill="none" stroke="white" stroke-width=".58"/>
+  {marks.map(m=><path d={m.d} data-location={m.iso} class="place"><title>{m.name}</title></path>)}
+</svg>
+<style>
+  svg {width:100%;height:auto;max-height:12.3rem;display:block}
+  .place {cursor:pointer;fill:#9eb4ad;stroke:white;stroke-width:.4}
+  .place.active,.place:hover {fill:var(--link);stroke:var(--link);stroke-width:1}
+</style>

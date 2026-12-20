@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro'
 import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../model/robot-atlas.ts'
 import 'computer-modern/cmu-serif.css'
+import RobotSupply from '../../components/RobotSupply.astro'
 import RobotMarket from '../../components/RobotMarket.astro'
 import RobotDemand from '../../components/RobotDemand.astro'
 import RobotBenchmarks from '../../components/RobotBenchmarks.astro'
@@ -24,9 +25,10 @@ const numbers = new Intl.NumberFormat('en-US')
   <article class="robotics">
     <header class="title">
       <h1>Humanoid robots</h1>
-      <p>{reviewDate} &ensp; <a href={notes} download="robotics.md">Markdown</a> · <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></p>
+      <p>{reviewDate} &ensp; <a href="#supply">Supply map</a> · <a href={notes} download="robotics.md">Markdown</a> · <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></p>
     </header>
     <RobotMarket/>
+    <RobotSupply/>
     <RobotDemand/>
     <RobotHistory/>
     <RobotBenchmarks/>
