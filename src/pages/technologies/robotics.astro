@@ -148,15 +148,24 @@ const numbers = new Intl.NumberFormat('en-US')
 </Base>
 
 <style is:global>
+/* Keep the document typography local to this page, including its shared navigation. */
+body:has(.robotics) {
+  --serif:"CMU Serif","Latin Modern Roman",Georgia,serif;
+  font-family:var(--serif);
+  font-size-adjust:.475;
+  @media(max-width:345px) {
+    header nav {font-size-adjust:none}
+  }
+}
 .robotics {
-  & {--serif:"CMU Serif",Georgia,serif;--link:#07655d;--line:#d1dad6;max-width:68rem;margin:auto;font-size:.96rem;line-height:1.55;color:#172220}
-  .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:0 0 1.05rem;border-bottom:2px solid #19211f;padding-bottom:.5rem}
-  .title p {font-size:.84rem;color:#515e59}
-  h1 {font:700 clamp(2rem,3.6vw,2.85rem)/1.1 var(--serif);letter-spacing:-.04em}
-  h2 {font:700 clamp(1.35rem,2.4vw,1.62rem)/1.16 var(--serif);letter-spacing:-.025em;margin:1.65rem 0 .3rem;text-wrap:balance}
+  & {--link:#07655d;--line:#d1dad6;max-width:68rem;margin:auto;font-size:.96rem;line-height:1.55;color:#171a19}
+  .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:0 0 1.05rem;border-bottom:1px solid #19211f;padding-bottom:.5rem}
+  .title p {font-size:.84rem;font-style:italic;color:#515e59}
+  h1 {font:400 clamp(2rem,3.6vw,2.85rem)/1.1 var(--serif)}
+  h2 {font:700 clamp(1.35rem,2.4vw,1.62rem)/1.16 var(--serif);margin:1.65rem 0 .3rem;text-wrap:balance}
   h3 {font-weight:700;font-size:1.17rem;line-height:1.25}
   b,strong {font-weight:700}
-  figcaption {margin-top:.75rem;font-size:.86rem;line-height:1.45;color:#455772}
+  figcaption {margin-top:.75rem;font-size:.86rem;font-style:italic;line-height:1.45;color:#455772}
   a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#a6c3be}
   a:hover,a:focus-visible {text-decoration-color:currentColor}
   :is(section,details,[id]) {scroll-margin-top:7rem}
@@ -169,6 +178,7 @@ const numbers = new Intl.NumberFormat('en-US')
   #appendix > section,#appendix > div {margin-top:1.5rem}
   #appendix h3 {margin:.75rem 0 .45rem}
   #appendix p {font-size:.98rem;color:#37413f}
+  #index-key > p + p {text-indent:1.5em}
   #appendix small {display:block}
   .stages > div {display:grid;grid-template-columns:7rem 1fr 1fr;gap:.45rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
   @media(max-width:660px){.stages > div {grid-template-columns:1fr}}
@@ -185,12 +195,15 @@ const numbers = new Intl.NumberFormat('en-US')
     & {font-size:.93rem}
     .download {position:static;margin-top:.7rem}
   }
+  @media(max-width:350px) {
+    .title p {font-size:.68rem}
+  }
   table { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; text-align: left }
   tr { border-bottom: 1px solid var(--grid) }
   thead tr, tbody tr:last-child { border-color: var(--line) }
   th, td { padding: .38rem .35rem; vertical-align: middle }
   th { font-weight: 550 }
-  thead th { font-weight: 500 }
+  thead th { font-weight: 400; font-style:italic }
   tr > :first-child { padding-left: 0 }
   tr > :last-child { padding-right: 0; text-align: right }
   tbody a { font-weight: 600; text-decoration: none }

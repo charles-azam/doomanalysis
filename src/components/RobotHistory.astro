@@ -125,11 +125,20 @@ const labels = new Map([
   .pager button {width:2.2rem;height:2.2rem;background:white;border-radius:50%;font-size:1.3rem;cursor:pointer;color:#07655d}
   .pager button:disabled {opacity:.4;cursor:default}
   .year,.score {font-size:1.32rem;font-weight:650;font-variant-numeric:tabular-nums}
-  .score {text-align:right;line-height:2.2rem}
+  .score {text-align:right;line-height:2.2rem;word-spacing:-.12em}
   .score span {font-size:.77rem;font-weight:500;vertical-align:middle}
   .score a,h3 a {text-decoration:none}
   .score a:hover {text-decoration:underline}
-  @media(max-width:380px){.score {font-size:1.04rem}.score span {font-size:.67rem}.pager {gap:.36rem}}
+  @media(max-width:395px), (min-width:821px) and (max-width:970px) {
+    .score,.year {font-size:1.04rem}
+    .score span {font-size:.71rem}
+    .pager {gap:.36rem}
+  }
+  @media(max-width:350px) {
+    .year,.score {font-size:.95rem}
+    .score span {font-size:.67rem}
+    .pager {gap:.18rem}
+  }
   .grades {display:flex;clear:both;gap:.4rem;padding:.7rem 0 1rem}
   .grades div {flex:1;font-size:.7rem;color:#445b78;text-align:center}
   .grades b {font-size:1rem;display:block;color:#112039}
