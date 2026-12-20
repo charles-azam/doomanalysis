@@ -1,0 +1,143 @@
+import { useState, useEffect, useRef } from 'react'
+import { AtlasMap } from './AtlasMap.tsx'
+import { amount } from '../model/atlas-present.ts'
+import type { Measure } from '../model/industry-present.ts'
+
+function format({ measure: m, value, share }: { measure: Measure; value: number; share?: number }) {
+  if (share != null) return amount({ value: share, unit: '%' })
+  return amount({ value, unit: m.company ? '%' : m.unit })
+}
+
+export function IndustryAtlas({ measures }: { measures: Measure[] }) {
+  const [index, setIndex] = useState(0)
+  const [country, select] = useState('')
+  const detail = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const id = new URL(location.href).searchParams.get('country')
+    if (!id) return
+    const frame = requestAnimationFrame(() => {
+      const stage = measures.findIndex((m) => m.places.some((p) => p.id === id))
+      if (stage !== -1) {
+        setIndex(stage)
+        select(id)
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [measures])
+  const m = measures[index]
+  const marks = m.places.map((row) => ({ ...row, label: format({ measure: m, value: row.value }) }))
+  const active = marks.find((r) => r.id === country) ?? marks[0]
+  const base = '/world/?country=' + active.id
+  const peak = Math.max(...m.entries.map((e) => Math.abs(e.value)))
+  function open({ i, id }: { i: number; id?: string }) {
+    setIndex(i)
+    select(id ?? '')
+    if (window.innerWidth < 800) detail.current?.scrollIntoView()
+  }
+  return (
+    <>
+      <div className="boards">
+        {measures.map((item, i) => {
+          const high = Math.max(...item.entries.map((e) => Math.abs(e.value)))
+          return (
+            <section key={item.code} className={index === i ? 'current' : ''}>
+              <button type="button" className="board-title" aria-pressed={index === i} onClick={() => open({ i })}>
+                {item.title} ↓
+              </button>
+              <a className="citation" href={item.source}>
+                {item.period} ·{' '}
+                {item.company
+                  ? item.code === 'compute-foundries'
+                    ? 'top ten revenue share'
+                    : 'revenue share'
+                  : item.total
+                    ? 'world share'
+                    : item.unit}{' '}
+                ↗
+              </a>
+              {item.entries.slice(0, 5).map((e) => (
+                <button type="button" className="leader" key={e.name} onClick={() => open({ i, id: e.id })}>
+                  <span>{e.name}</span>
+                  <b>{format({ measure: item, ...e })}</b>
+                  <i style={{ width: (100 * Math.abs(e.value)) / high + '%' }} />
+                </button>
+              ))}
+            </section>
+          )
+        })}
+      </div>
+      <div className="breakdown" ref={detail} id="ranking">
+        <div className="chapter">
+          <h2>{m.title}</h2>
+          <a href={m.source}>
+            {m.publisher} · {m.period} · {m.unit} ↗
+          </a>
+        </div>
+        <p className="sub">
+          {m.company
+            ? 'Map by company origin · shares of listed firms grouped by country'
+            : m.total
+              ? 'World total · ' + amount({ value: m.total, unit: m.unit, full: true }) + ' ' + m.unit
+              : 'Countries with data · ' + m.entries.length}
+        </p>
+        <div className="duo">
+          <div>
+            <AtlasMap marks={marks} chosen={active.id} onPick={select} title={m.title + ' · ' + m.period} />
+            <div className="focus-row">
+              <a
+                href={
+                  base +
+                  (m.publisher === 'World Bank'
+                    ? '&metric=' + (m.code === 'forest-change' ? 'AG.LND.FRST.K2' : m.code) + '&year=' + m.period.slice(-4)
+                    : '')
+                }
+              >
+                {active.name} →
+              </a>
+              <a href={base + '#trade'}>All goods trade →</a>
+            </div>
+            <div className="cross">
+              {measures.map((m, i) => {
+                const row = m.places.find((p) => p.id === active.id)
+                return (
+                  <button key={m.code} type="button" disabled={!row} onClick={() => open({ i, id: active.id })}>
+                    <small>{m.title}</small>
+                    <b>{row ? format({ measure: m, value: row.value }) : '—'}</b> {m.company ? '' : m.unit}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          <div>
+            <div className="foot">
+              <b>{m.company ? 'Manufacturer' : 'Country or territory'}</b>
+              <small>{m.total && m.unit[0] !== '%' ? (m.company ? 'Revenue · share' : 'Output · share') : m.unit}</small>
+            </div>
+            <div className="scroll leaders" key={m.code}>
+              {m.entries.map((e, i) => (
+                <div className={'rankline ' + (e.id === active.id ? 'selected' : '')} key={e.name}>
+                  <small>{i + 1}</small>
+                  <button type="button" disabled={!marks.some((p) => p.id === e.id)} onClick={() => select(e.id!)}>
+                    {e.name}
+                  </button>
+                  <i>
+                    <em
+                      style={{
+                        width: (Math.abs(e.value) / peak) * 100 + '%',
+                        background: e.value < 0 ? '#9c533e' : undefined,
+                      }}
+                    />
+                  </i>
+                  <a href={m.source} title={amount({ value: e.value, full: true }) + ' ' + m.unit}>
+                    {m.total && m.unit[0] !== '%' && <small>{amount({ value: e.value })} </small>}
+                    {format({ measure: m, ...e })}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}

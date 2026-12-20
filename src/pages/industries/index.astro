@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../../styles/atlas.css'
+import { industries } from '../../model/industry-present.ts'
+import { amount } from '../../model/atlas-present.ts'
+---
+<Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
+  <article class="today">
+    <div class="mast"><h1>Industries</h1><a href="/world/">World atlas →</a></div>
+    <p class="sub">Production, supply chains and companies · {industries.length+1} industries</p>
+    <div class="directory">
+      {industries.map(({name,slug,measures})=>{
+        const m=measures[0], row=m.entries[0]
+        return <div class="directory-line">
+          <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{measures.map(m=>m.title).join(' · ')}</span></a>
+          <a href={m.source} class="sample"><small>{m.title} · {m.period} ↗</small><span>{row.name} <b>{row.share==null?amount({value:row.value})+' '+m.unit:amount({value:row.share,unit:'%'})}</b></span></a>
+        </div>
+      })}
+      <div class="directory-line">
+        <a class="sheet-link" href="/technologies/robotics/"><h3>Robotics →</h3><span>Humanoid shipments · Capability milestones · Components · Suppliers</span></a>
+        <a class="sample" href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"><small>Shipments · Q3 2026 ↗</small><span>AGIBOT <b>28.8%</b></span></a>
+      </div>
+    </div>
+    <p class="sub">Right column · leading producer and share of the stated market, or physical output where no share is available.</p>
+  </article>
+</Base>

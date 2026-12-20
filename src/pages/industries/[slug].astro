@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../../styles/atlas.css'
+import { IndustryAtlas } from '../../components/IndustryAtlas.tsx'
+import { industries } from '../../model/industry-present.ts'
+export function getStaticPaths(){
+  return industries.map(sector=>({params:{slug:sector.slug},props:{sector}}))
+}
+const { sector }=Astro.props
+---
+<Base active="industries" title={sector.name} description={sector.name+' by country and company. '+sector.measures.map(m=>m.title).join(', ')+'.'}>
+  <article class="today">
+    <div class="mast"><h1>{sector.name}</h1><a href="/industries/">All industries →</a></div>
+    <p class="sub">Select a column or a leader to explore the full ranking.</p>
+    <IndustryAtlas measures={sector.measures} client:load/>
+    <div class="exhibit">
+      <section>
+        <h2>{sector.focus}</h2>
+        <p>{sector.note} {sector.source && <a href={sector.source}>Source ↗</a>}</p>
+      </section>
+      <section>
+        <h2>Companies</h2>
+        {sector.firms.map(([stage,firm,detail,source])=><div class="firm"><div><small>{stage}</small><a href={source}>{firm} ↗</a></div><p>{detail}</p></div>)}
+      </section>
+    </div>
+    <details class="notes">
+      <summary>Data & definitions</summary>
+      <p>Each ranking links to the source used. Figures are rounded for display. Pale grey indicates missing data. Shades group observations into fifths. The companies below the map illustrate production stages.</p>
+      <p>Data from <a href="https://data.worldbank.org/">World Bank and underlying providers</a> where indicated. Wikipedia tables adapted from the linked revisions under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. World shares use published totals and can sum to less or more than 100% due to rounding and unlisted producers.</p>
+      {sector.measures.map(m=><p><a href={m.source}>{m.title} · {m.period} · {m.publisher} ↗</a> · {m.unit} · {m.entries.length} rows</p>)}
+    </details>
+  </article>
+</Base>

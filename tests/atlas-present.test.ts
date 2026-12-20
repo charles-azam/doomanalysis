@@ -1,0 +1,97 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { firstYear, metrics, type Economy, type Trade } from '../src/data/atlas/metrics.ts'
+import { amount, latest, partners, ranked, referenceYear, years } from '../src/model/atlas-present.ts'
+import { industries } from '../src/model/industry-present.ts'
+import observations from '../src/data/atlas/observations.json' with { type: 'json' }
+import bilateral from '../src/data/atlas/trade.json' with { type: 'json' }
+
+test('a sparse release leaves the map on a common year and the profile on its latest observation', () => {
+  const rows = Array.from({ length: 5 }, (_, i) => ({
+    id: String(i),
+    name: String(i),
+    numeric: String(i),
+    iso2: String(i),
+    series: { metric: [i, i === 1 ? 10 : null] },
+  }))
+  const year = referenceYear({ rows, code: 'metric' })
+  assert.equal(year, firstYear)
+  assert.deepEqual(latest({ series: rows[1].series.metric }), { year: firstYear + 1, value: 10 })
+  assert.deepEqual(
+    ranked({ rows, code: 'metric', year }).map((r) => r.value),
+    [4, 3, 2, 1, 0],
+  )
+  assert.equal(latest({ series: [null, null] }), null)
+  assert.equal(amount({ value: 0, unit: 'USD' }), '$0')
+  assert.equal(amount({ value: null }), '—')
+})
+
+test('bilateral flows keep missing directions distinct from zero and exclude world totals', () => {
+  const trade: Trade = { basis: 'CIF', exports: { G001: 200, A: 10, B: 90, C: 0 }, imports: { G001: 200, A: 100, C: 20 } }
+  assert.deepEqual(
+    partners({ trade, sort: 'total' }).map((r) => r.id),
+    ['A', 'B', 'C'],
+  )
+  assert.deepEqual(
+    partners({ trade, sort: 'imports' }).map((r) => r.imports),
+    [100, 20, undefined],
+  )
+  assert.deepEqual(
+    partners({ trade, sort: 'exports' }).map((r) => r.exports),
+    [90, 10, 0],
+  )
+})
+
+const rows = observations.rows as unknown as Economy[]
+const trade = bilateral as unknown as Record<string, Trade>
+const ids = new Set(rows.map((r) => r.id))
+
+test('atlas series have valid geographies, dates and usable coverage', () => {
+  assert.equal(ids.size, rows.length)
+  assert.equal(new Set(rows.map((r) => r.numeric)).size, rows.length)
+  assert.equal(new Set(metrics.map((m) => m[0])).size, metrics.length)
+  for (const [code] of metrics) {
+    const year = referenceYear({ rows, code })
+    const coverage = years.map((_, i) => rows.filter((r) => r.series[code]?.[i] != null).length)
+    assert.ok(ranked({ rows, code, year }).length >= 0.8 * Math.max(...coverage), code)
+    assert.ok(rows.filter((r) => r.series[code]).length >= 40, code)
+    for (const row of rows) {
+      const series = row.series[code]
+      if (!series) continue
+      assert.equal(series.length, years.length)
+      assert.ok(series.every((value) => value == null || Number.isFinite(value)))
+    }
+  }
+  assert.equal(rows.find((r) => r.id === 'FRA')!.series.WHR.at(-1), 6.586)
+  assert.equal(rows.find((r) => r.id === 'FRA')!.series.GD_WBL_OVL_LAW.at(-1), 92.93)
+})
+
+test('IMF exports use FOB and imports use CIF once, with partner data labelled separately', () => {
+  assert.equal(trade.FRA.exports.DEU, 90779812155)
+  assert.equal(trade.FRA.imports.DEU, 121978062146)
+  assert.equal(trade.AUS.imports.G001, 315252497199)
+  assert.equal(trade.TWN.basis, 'mirror')
+  assert.equal(trade.TWN.exports.USA, trade.USA.imports.TWN)
+  for (const [id, flows] of Object.entries(trade)) {
+    assert.ok(ids.has(id))
+    if (flows.basis === 'CIF') assert.ok(flows.imports.G001 && flows.exports.G001)
+    for (const p of partners({ trade: flows, sort: 'total' })) assert.ok(ids.has(p.id) && p.id !== id)
+  }
+})
+
+test('industry rankings retain the original denominators and link each mapped place to the atlas', () => {
+  assert.equal(new Set(industries.map((i) => i.slug)).size, industries.length)
+  for (const sector of industries) {
+    for (const m of sector.measures) {
+      assert.match(m.source, /^https:\/\//)
+      assert.ok(m.period && m.unit)
+      assert.ok(m.entries.every((e, i) => Number.isFinite(e.value) && (!i || e.value <= m.entries[i - 1].value)))
+      for (const row of m.places) assert.ok(ids.has(row.id))
+      if (m.total) for (const e of m.entries) assert.ok(Math.abs(e.share! - (e.value / m.total) * 100) < 1e-8)
+    }
+  }
+  const memory = industries.find((i) => i.slug === 'semiconductors')!.measures[2]
+  assert.equal(memory.places.find((p) => p.id === 'KOR')!.value, 79)
+  const forest = industries.find((i) => i.slug === 'forestry')!.measures[2]
+  assert.equal(forest.places.find((p) => p.id === 'CHN')!.value, 168587.5)
+})

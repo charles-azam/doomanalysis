@@ -13,6 +13,20 @@ npm run dev        # http://localhost:4321, the real answers only
 npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, to work on the pages
 ```
 
+## World atlas and industries
+
+The present-day atlas at `/world/` uses the committed annual series and bilateral goods data in
+`src/data/atlas/`. The previous country simulation remains at `/country-futures/`.
+Run `npm run atlas -- --refresh` to update the snapshot from World Bank indicators, the World Happiness
+Report workbook and IMF IMTS. Downloads use curl and unzip. Set `ATLAS_CACHE` to reuse a local directory
+of raw inputs with `npm run atlas`. Update the year range, workbook edition and IMF query together.
+The build itself runs offline. `/atlas/observations.json` provides annual data and `/atlas/FRA.json` is an
+example of the per-country trade files. G001 is the world total. The mirror series uses partner reports.
+
+Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
+production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
+stays separate from Jev and the futures.
+
 ## Layers
 
 The [robotics page](https://doomanalysis.com/technologies/robotics/) opens with an invented milestone index.
