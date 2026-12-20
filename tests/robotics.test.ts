@@ -81,7 +81,19 @@ test('market exports keep application estimates and vendor shares in their own p
   assert.deepEqual(data.globalHumanoidMarketH1_2026, firstHalf)
   assert.deepEqual(data.vendorNotesQ3_2026, profiles)
   assert.deepEqual(data.productExamples, productExamples)
-  for (const { name } of vendors) assert.ok(notes.includes(productExamples[name].url))
+  const estimates = data.globalHumanoidShipmentSharesQ3_2026.estimates
+  assert.deepEqual(estimates.byMaker.map((row: {approxUnits:number}) => row.approxUnits), [4600, 4200, 3200, 850, 800, 2400])
+  assert.ok(notes.includes(estimates.method))
+  for (const { name, approxUnits } of shipmentComparison) {
+    assert.ok(notes.includes('≈' + approxUnits.toLocaleString('en-US') + ' units'))
+    if (name === 'Others') continue
+    const model = productExamples[name]
+    assert.ok(notes.includes(model.capability) && notes.includes(model.heightMm + ' mm'))
+    for (const link of [model.url, model.heightSource, model.taskSource]) {
+      assert.equal(new URL(link).protocol, 'https:')
+      assert.ok(notes.includes(link))
+    }
+  }
   assert.ok(notes.includes(firstHalf.source))
   assert.deepEqual(firstHalf.demand.map(d => d.qualifier + d.share), ['>60', '≈19', '13', '5'])
   for (const { name } of market) assert.ok(profiles[name] && notes.includes(profiles[name]))

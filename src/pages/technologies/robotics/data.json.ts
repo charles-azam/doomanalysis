@@ -8,7 +8,7 @@ import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYi
 import { labourThreshold, studies } from '../../../model/robot-work.ts'
 import { shiftMethod, shiftInputs } from '../../../data/robot-work.ts'
 import {
-  currentScale, projections, fleetSeries, requirements, scaleTest,
+  shipmentMethod, shipmentComparison, currentScale, projections, fleetSeries, requirements, scaleTest,
 } from '../../../model/robotics-research.ts'
 
 export function GET() {
@@ -21,7 +21,8 @@ export function GET() {
       illustration: { mechanics, torqueNm: torque, jointSetYield, finger, fingerLoad } },
     carProductionComparison: { factoryEvidence, lineExample, carInputs, comparisons, productionMethod },
     globalHumanoidMarketH1_2026: firstHalf, vendorNotesQ3_2026: profiles, productExamples,
-    globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unitsOver: quarterOver, unit: 'percent', vendors: market },
+    globalHumanoidShipmentSharesQ3_2026: { source: 'tracker', unitsOver: quarterOver, unit: 'percent', vendors: market,
+      estimates: { method: shipmentMethod, byMaker: shipmentComparison.map(({name, approxUnits}) => ({name, approxUnits})) } },
     illustrativeFleetScenarios: {
       assumptions: currentScale, baseSource: 'tracker', janSep2026UnitsOver: firstNineMonths,
       method: 'Annualise the nine-month lower bound and round to one significant digit. All shipments enter service for ten years.',

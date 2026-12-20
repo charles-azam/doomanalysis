@@ -1,0 +1,204 @@
+---
+import { productExamples, vendors } from '../data/robotics.ts'
+const lineup = vendors.map(({name}) => ({ name, ...productExamples[name] }))
+---
+<div class="lineup" role="group" aria-label="One example per manufacturer. Schematic front views at the same scale. Wheeled robots shown at maximum height.">
+  <svg class="library" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="shell">
+        <stop stop-color="#89949b"/><stop offset=".13" stop-color="#d7dee0"/><stop offset=".38" stop-color="#fff"/>
+        <stop offset=".7" stop-color="#edf0f2"/><stop offset=".97" stop-color="#9da7b0"/><stop offset="1" stop-color="#79848c"/>
+      </linearGradient>
+      <linearGradient id="titanium">
+        <stop stop-color="#333c46"/><stop offset=".12" stop-color="#8e99a5"/><stop offset=".3" stop-color="#d7dce0"/>
+        <stop offset=".56" stop-color="#9faab5"/><stop offset=".84" stop-color="#65727f"/><stop offset="1" stop-color="#303b43"/>
+      </linearGradient>
+      <linearGradient id="rubber">
+        <stop stop-color="#080c11"/><stop offset=".32" stop-color="#434c59"/><stop offset=".56" stop-color="#232939"/><stop offset="1" stop-color="#0b0e11"/>
+      </linearGradient>
+      <linearGradient id="lens" x2=".35" y2="1">
+        <stop stop-color="#1f252b"/><stop offset=".26" stop-color="#4f5c69"/><stop offset=".52" stop-color="#0e1219"/><stop offset="1" stop-color="#000309"/>
+      </linearGradient>
+      <radialGradient id="footing"><stop stop-color="#30454e" stop-opacity=".38"/><stop offset="1" stop-color="#75808a" stop-opacity="0"/></radialGradient>
+      <g id="pincer" fill="url(#rubber)">
+        <rect x="-5" width="10" height="8" rx="1.6"/>
+        <path d="M-5 5h10v4l-1 6H2V9h-4v6h-2l-1-6Z"/>
+        <path d="M-4 3h8" stroke="#7f8e98"/>
+      </g>
+      <g id="fingers" stroke-width="1.55" stroke-linecap="round">
+        <path d="M-3 0H3L4 6 2 9H-3L-4 4Z" stroke-width=".6"/>
+        <path d="M-3 4l-3 4 1 3M-3 9l1 5M-1 9l1 6M1 9l1 6M3 8l1 5" fill="none"/>
+      </g>
+
+      <g id="g2arm">
+        <rect x="17" y="35" width="14" height="14" rx="5" fill="url(#rubber)"/>
+        <path d="M25 42q6-10 10-1l-1 24-10 1Z" fill="url(#shell)"/>
+        <path d="M26 51h8M26 53h8" stroke="#666f77"/>
+        <rect x="24" y="65" width="11" height="11" rx="4" fill="url(#rubber)"/>
+        <circle cx="29.5" cy="70.5" r="4.3" fill="url(#titanium)"/>
+        <path d="M24 74h11l1 11-2 17h-9l-2-17Z" fill="url(#shell)"/>
+        <path d="M24 82h11M25 99h9" fill="none"/>
+        <rect x="25" y="102" width="9" height="7" rx="2" fill="url(#rubber)"/>
+        <use href="#pincer" transform="translate(29.5 108) scale(1.13 1.4)"/>
+      </g>
+      <g id="drawing-AGIBOT">
+        <rect x="-29" y="158" width="58" height="22" rx="6" fill="url(#rubber)"/>
+        <rect x="-17" y="173" width="34" height="8" fill="white" stroke="none"/>
+        <rect x="-31" y="145" width="62" height="29" rx="6" fill="url(#shell)"/>
+        <path d="M-31 160H31V169H-31Z" fill="url(#rubber)"/>
+        <path d="M-22 158H22" stroke="#20bfc8" stroke-width="1.4"/>
+        <rect x="-9" y="161" width="18" height="7" rx="3" fill="#060b10"/>
+        <path d="M-18 149l4-34h28l4 34Z" fill="url(#rubber)"/>
+        <path d="M-11 149l3-24h16l3 24Z" fill="url(#titanium)"/>
+        <path d="M-14 84h28l-3 38-5 6H-6l-5-6ZM-4 95l1 20h6l1-20Z" fill="url(#shell)" fill-rule="evenodd"/>
+        <rect x="-8" y="118" width="16" height="6" rx="3" fill="url(#rubber)"/>
+        <rect x="-7" y="16" width="14" height="17" fill="url(#rubber)"/>
+        <use href="#g2arm"/><use href="#g2arm" transform="scale(-1 1)"/>
+        <path d="M-22 36L-13 28H13L22 36 17 80 13 92H-13L-17 80Z" fill="url(#shell)"/>
+        <path d="M-19 38L-15 71M19 38L15 71" stroke="#aa8a5a" stroke-width="1.6"/>
+        <rect x="-12" y="42" width="24" height="4.5" rx="2" fill="#141b22"/>
+        <path d="M-15 77H15M-14 84H14" stroke="#949ea6"/>
+        <rect x="-9.5" y=".5" width="19" height="23" rx="6" fill="url(#lens)"/>
+        <rect x="-8" y="5" width="16" height="4" rx="2" fill="#07090b"/>
+        <path d="M-6 7h2M4 7h2" stroke="#849ba8" stroke-width="1.5"/>
+        <circle cy="15" r="3" fill="none" stroke="#40d5e3" stroke-width="1.3"/>
+      </g>
+
+      <g id="unitreeSide">
+        <path d="M16 31Q30 26 31 43L35 61 24 63 19 46Z" fill="url(#titanium)"/>
+        <path d="M21 45l10-2M22 48l10-2" stroke-width="1.7"/>
+        <circle cx="30" cy="65" r="6.3" fill="url(#rubber)"/>
+        <circle cx="30" cy="65" r="3.8" fill="url(#titanium)"/>
+        <path d="M25 70h10l-2 17-3 10h-8Z" fill="url(#titanium)"/>
+        <path d="M23 90l9 1M22 97h8" stroke-width="2.7"/>
+        <use href="#fingers" transform="translate(26 98)" fill="#232834" stroke="#12151c"/>
+        <rect x="2" y="80" width="16" height="29" rx="6" fill="url(#rubber)"/>
+        <path d="M3 91l4-6h10l3 30-3 8H7Z" fill="url(#titanium)"/>
+        <path d="M4 102l15-3M8 105l3 13" stroke="#5b6673"/>
+        <circle cx="13" cy="126" r="7.4" fill="url(#rubber)"/>
+        <path d="M7 126Q13 118 19 126L18 144 15 163H10L7 143Z" fill="url(#titanium)"/>
+        <path d="M8 135h10M11 144l2 15" stroke="#6b7981"/>
+        <rect x="9" y="161" width="8" height="14" rx="2" fill="url(#rubber)"/>
+        <path d="M6 179V173L10 169H17L24 175V179Z" fill="url(#rubber)"/>
+        <path d="M6 176h17" stroke="#96a5ac"/>
+      </g>
+      <g id="drawing-Unitree">
+        <rect x="-8" y="18" width="16" height="16" rx="4" fill="url(#rubber)"/>
+        <rect x="-13" y="69" width="26" height="21" rx="6" fill="url(#rubber)"/>
+        <use href="#unitreeSide"/><use href="#unitreeSide" transform="scale(-1 1)"/>
+        <path d="M-21 34L-13 27H13L21 34 15 59 12 74H-12L-15 59Z" fill="url(#titanium)"/>
+        <path d="M-17 34L-11 51 0 56 11 51 17 34M-13 66H13" fill="none" stroke="#54606c"/>
+        <path d="M-14 78H14L11 87 4 91H-4L-11 87Z" fill="url(#titanium)"/>
+        <rect x="-12" width="24" height="25" rx="10" fill="url(#titanium)"/>
+        <rect x="-10" y="2.5" width="20" height="21" rx="8" fill="url(#lens)" stroke="#57c3e3" stroke-width="1.1"/>
+        <rect x="-8" y="10" width="16" height="5" rx="2.5" fill="#05090f"/>
+        <circle cx="-5" cy="12.5" r="1.6" fill="#717e92"/><circle cx="5" cy="12.5" r="1.6" fill="#717e92"/>
+      </g>
+
+      <g id="walkerSide">
+        <path d="M17 29Q29 28 30 39L32 62 23 67 21 51Z" fill="url(#rubber)"/>
+        <path d="M17 30Q28 25 31 37L31 43 23 42Z" fill="url(#shell)"/>
+        <circle cx="28" cy="67" r="5.6" fill="url(#rubber)"/>
+        <path d="M23 70Q28 67 33 70L32 82 29 97H22L21 82Z" fill="url(#shell)"/>
+        <path d="M22 96h7v4h-7Z" fill="#222831"/>
+        <use href="#fingers" transform="translate(25 99)" fill="url(#shell)" stroke="#626e77"/>
+        <rect x="2" y="82" width="15" height="23" rx="6" fill="url(#rubber)"/>
+        <path d="M4 94L15 86Q21 90 18 105L16 122H6Z" fill="url(#shell)"/>
+        <rect x="6" y="119" width="11" height="16" rx="4" fill="url(#rubber)"/>
+        <path d="M6 130L16 133Q20 137 15 163H9Z" fill="url(#shell)"/>
+        <path d="M16 136l-2 17M6 121h10" stroke="#616d75"/>
+        <rect x="9" y="162" width="7" height="12" rx="1" fill="url(#rubber)"/>
+        <path d="M6 179V173L10 170H16L21 175V179Z" fill="url(#rubber)"/>
+      </g>
+      <g id="drawing-UBTECH">
+        <rect x="-6" y="17" width="12" height="17" fill="url(#rubber)"/>
+        <path d="M-21 32L-9 26H9L21 32 12 74 15 86H-15L-12 74Z" fill="url(#rubber)"/>
+        <use href="#walkerSide"/><use href="#walkerSide" transform="scale(-1 1)"/>
+        <path d="M-19 31L-11 27H11L19 31 15 45 9 56 7 70H-7L-9 56-15 45Z" fill="url(#shell)"/>
+        <path d="M-14 40L-5 44H5L14 40M-9 56h18" fill="none" stroke="#8f9da4"/>
+        <path d="M-14 76H14L16 85 5 92H-5L-16 85Z" fill="url(#shell)"/>
+        <path d="M-9 11Q-9 0 0 0T9 11L7 20 3 24H-3L-7 20Z" fill="url(#lens)" stroke="#909ba8" stroke-width="1.3"/>
+        <circle cy="12" r="4.3" stroke="#67d1ff" stroke-width="1.4" fill="none"/>
+      </g>
+
+      <g id="boosterSide">
+        <rect x="19" y="36" width="16" height="19" rx="7" fill="url(#shell)"/>
+        <path d="M22 53H34L39 75 28 78Z" fill="url(#rubber)"/>
+        <path d="M27 72L40 70 39 96 30 98Z" fill="url(#shell)"/>
+        <rect x="30" y="96" width="10" height="12" rx="5" fill="#161c22"/>
+        <rect x="3" y="84" width="16" height="42" rx="5" fill="url(#rubber)"/>
+        <path d="M3 97H19V123H5Z" fill="url(#shell)"/>
+        <rect x="6" y="120" width="13" height="51" rx="6" fill="url(#rubber)"/>
+        <path d="M6 135H19L17 161H8Z" fill="url(#shell)"/>
+        <path d="M5 179V169L18 167 26 172V179Z" fill="url(#rubber)"/>
+      </g>
+      <g id="drawing-Booster">
+        <rect x="-13" y="20" width="26" height="73" rx="8" fill="url(#rubber)"/>
+        <use href="#boosterSide"/><use href="#boosterSide" transform="scale(-1 1)"/>
+        <path d="M-23 41L-12 33H12L23 41 16 75 10 82H-10L-16 75Z" fill="url(#shell)"/>
+        <path d="M-13 49H13L8 60H-8Z" fill="url(#rubber)"/>
+        <rect x="-18" y="0" width="36" height="31" rx="13" fill="url(#shell)"/>
+        <rect x="-16" y="6" width="32" height="21" rx="9" fill="url(#lens)"/>
+        <path d="M-6 14v5M6 14v5" stroke="#55e4f6" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <g id="galbotArm">
+        <rect x="19" y="37" width="14" height="23" rx="6" fill="url(#shell)"/>
+        <rect x="22" y="53" width="11" height="27" rx="4" fill="url(#rubber)"/>
+        <path d="M21 57H34V72H22Z" fill="url(#shell)"/>
+        <circle cx="28" cy="78" r="6" fill="url(#rubber)"/>
+        <rect x="22" y="81" width="13" height="24" rx="5" fill="url(#shell)"/>
+        <use href="#pincer" transform="translate(28 103)"/>
+      </g>
+      <g id="drawing-Galbot">
+        <rect x="-26" y="160" width="52" height="20" rx="6" fill="url(#rubber)"/>
+        <rect x="-12" y="68" width="24" height="77" rx="5" fill="url(#titanium)"/>
+        <rect x="-15" y="97" width="30" height="48" rx="4" fill="url(#shell)"/>
+        <path d="M-7 101V135M7 101V135" stroke="#7d8990"/>
+        <rect x="-30" y="134" width="60" height="41" rx="10" fill="url(#shell)"/>
+        <path d="M-30 157H30V165H-30Z" fill="url(#rubber)"/>
+        <path d="M-20 153H20" stroke="#4db9cf" stroke-width="1.4"/>
+        <rect x="-10" y="20" width="20" height="23" rx="5" fill="url(#rubber)"/>
+        <use href="#galbotArm"/><use href="#galbotArm" transform="scale(-1 1)"/>
+        <rect x="-21" y="34" width="42" height="48" rx="9" fill="url(#shell)"/>
+        <rect x="-7" y="40" width="14" height="23" rx="3" fill="url(#lens)"/>
+        <rect x="-10" y="68" width="20" height="6" rx="3" fill="#10151b"/>
+        <path d="M-7 71h3M4 71h3" stroke="#8699a4" stroke-width="2"/>
+        <rect x="-15" width="30" height="26" rx="11" fill="url(#titanium)"/>
+        <rect x="-13" y="1" width="26" height="21" rx="9" fill="url(#shell)"/>
+        <circle cx="-5" cy="12" r="2"/><circle cx="5" cy="12" r="2"/>
+      </g>
+    </defs>
+  </svg>
+  {lineup.map(m=><div>
+    <a class="portrait" href={m.url} aria-label={m.name+' '+m.model+' · '+m.base+' · Manufacturer page'}>
+      <svg viewBox="-45 0 90 190" aria-hidden="true">
+        <ellipse cy="185" rx="41" ry="5" fill="url(#footing)"/>
+        <use href={'#drawing-'+m.name.split(' ')[0]} transform={`translate(0 185) scale(${m.heightMm/1800}) translate(0 -180)`} stroke="#505a60" stroke-width=".6" stroke-linejoin="round"/>
+      </svg>
+      <strong>{m.name.split(' ')[0]}</strong> <span>{m.model}</span>
+    </a>
+    <a class="size" href={m.heightSource}><span>{m.base} · </span>{m.base==='Wheels' && 'max '}{Math.round(m.heightMm/10)} cm</a>
+  </div>)}
+</div>
+
+<style>
+  .library {position:absolute}
+  .lineup {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;line-height:1.35;margin:.7rem 0 1rem}
+  .lineup a {font-size:.87rem;color:inherit;text-decoration:none}
+  .portrait {display:block;position:relative}
+  @media(min-width:721px) {
+    .lineup div:first-of-type .portrait::before {content:'1 m';position:absolute;top:calc(clamp(115px,20vw,188px) * .4474);left:0;transform:translateY(-50%);padding-right:.45rem;background:white;color:#505d60;font-size:.73rem}
+  }
+  .portrait svg {display:block;width:100%;height:clamp(115px,20vw,188px);margin-bottom:.28rem;background:linear-gradient(to top,transparent 2.4%,#b1bdbb 2.4% calc(2.4% + 1px),transparent calc(2.4% + 1px),transparent 55%,#e0e5e4 55% calc(55% + 1px),transparent calc(55% + 1px))}
+  .lineup .size {color:#505d60;font-size:.78rem}
+  .lineup a:hover,.lineup a:focus-visible {color:var(--link);text-decoration:underline}
+  @media(max-width:720px){
+    .portrait strong {display:block}
+    .lineup a {font-size:.76rem}
+    .size span {display:none}
+    .lineup .size {font-size:.66rem;letter-spacing:-.02em}
+  }
+  @media(max-width:390px){.lineup a {font-size:.68rem}.portrait svg {height:29vw}}
+  @media(max-width:365px){.lineup .size {font-size:.59rem}}
+</style>

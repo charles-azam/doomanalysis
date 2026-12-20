@@ -1,16 +1,19 @@
-import { firstHalf, firstNineMonths, market, target } from '../data/robotics.ts'
+import { firstHalf, firstNineMonths, market, quarterOver, target } from '../data/robotics.ts'
 import { fleetAt, requiredGrowth } from './robotics.ts'
 
 // H1 and Q3 are shares of different shipment totals. The change is in percentage points.
 export const shipmentComparison = market.map(maker => {
+  const approxUnits = Number((quarterOver * maker.share / 100).toPrecision(2))
   const prior = firstHalf.shares[maker.name]
-  if (!prior) return { ...maker, prior: '—', start: null, change: '—' }
+  if (!prior) return { ...maker, approxUnits, prior: '—', start: null, change: '—' }
   const difference = Number((maker.share - prior.value).toFixed(1))
   const qualifier = prior.qualifier === '>' ? '<' : prior.qualifier
   const sign = difference === 0 ? '' : difference > 0 ? '+' : '−'
   const change = qualifier + sign + (difference === 0 ? '0' : Math.abs(difference).toFixed(1))
-  return { ...maker, prior: prior.qualifier + prior.value + '%', start: prior.value, change }
+  return { ...maker, approxUnits, prior: prior.qualifier + prior.value + '%', start: prior.value, change }
 })
+
+export const shipmentMethod = 'Q3 share × ' + quarterOver.toLocaleString('en-US') + ' units, rounded to two significant digits. The actual total was higher. Figures cover all models per maker.'
 
 // Round the nine-month pace to one significant digit. This is a scenario, not an annual observation.
 const units = Math.round(firstNineMonths * 12 / 9 / 10_000) * 10_000

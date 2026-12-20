@@ -7,7 +7,7 @@ import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYi
 import { labourThreshold, studies } from '../../../model/robot-work.ts'
 import { shiftInputs, shiftMethod } from '../../../data/robot-work.ts'
 import { evidence, references, firstNineMonths, firstHalf, profiles, productExamples, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
-import { currentScale, rows, threshold, requirements, scaleTest } from '../../../model/robotics-research.ts'
+import { shipmentMethod, shipmentComparison, currentScale, rows, threshold, requirements, scaleTest } from '../../../model/robotics-research.ts'
 
 const units = new Intl.NumberFormat('en-US')
 
@@ -92,13 +92,15 @@ ${recovery.attempts} × (1 − ${recovery.successPercent}%) = ${recovery.misses}
 
 [Counterpoint](${sources.tracker}) estimates over ${units.format(quarterOver)} units. Others = 100% minus the five listed shares.
 
-${market.map(({ name, share, use }) => `- ${name} ${share.toFixed(1)}%${use === '—' ? '' : ' · ' + use}`).join('\n')}
+${shipmentMethod}
+
+${shipmentComparison.map(({ name, share, use, approxUnits }) => `- ${name} ${share.toFixed(1)}% · ≈${units.format(approxUnits)} units${use === '—' ? '' : ' · ' + use}`).join('\n')}
 
 ${market.map(({name}) => `- ${name} · ${profiles[name]}`).join('\n')}
 
-Product examples · Company specifications. Use cases cover each maker's range.
+Product examples · Standing or maximum height. Customer lists cover the whole company.
 
-${Object.entries(productExamples).map(([maker,p]) => `- [${maker} ${p.model}](${p.url}) · ${p.spec} · ${p.customers}`).join('\n')}
+${Object.entries(productExamples).map(([maker,p]) => `- [${maker} ${p.model}](${p.url}) · ${p.base} · [${p.heightMm} mm](${p.heightSource}) · [${p.capability}](${p.taskSource}) · ${p.spec} · ${p.customers}`).join('\n')}
 
 ## Share of worldwide shipments · January–June 2026
 

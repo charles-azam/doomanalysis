@@ -1,7 +1,8 @@
 ---
 import { firstHalf, profiles, productExamples, quarterOver, sources } from '../data/robotics.ts'
-const units = new Intl.NumberFormat('en-US')
 import { shipmentComparison } from '../model/robotics-research.ts'
+import RobotLineup from './RobotLineup.astro'
+const units = new Intl.NumberFormat('en-US')
 const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.name]}))
 ---
 <section id="companies" aria-label="Market share">
@@ -9,11 +10,13 @@ const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.nam
     <h2>Global shipments</h2>
     <p>2026 &ensp; <a href={firstHalf.source}>Jan–Jun &gt;{units.format(firstHalf.unitsOver)}</a> &nbsp;·&nbsp; <a href={sources.tracker}>Jul–Sep &gt;{units.format(quarterOver)}</a> units</p>
   </div>
+  <RobotLineup/>
+  <p class="scope">Unitree’s G1 walks. Galbot’s G1 rolls on wheels. Both count as humanoids. <strong>Shipments cover each maker’s full range.</strong></p>
   <div class="line labels">
     <span>Manufacturer</span>
     <span class="scale"><span>0</span><span>25</span><span>50%</span></span>
-    <a href={firstHalf.source}>H1</a><a href={sources.tracker}>Q3</a><span title="Change in percentage points">Δ pp</span>
-    <span class="use">Product &nbsp;·&nbsp; markets served by the company</span>
+    <a href={firstHalf.source}>H1</a><a href={sources.tracker}>Q3</a><span class="delta" title="Change in percentage points">Δ pp</span><a href={sources.tracker}>Q3 units</a>
+    <span class="use">Example model &nbsp;·&nbsp; capability</span>
   </div>
   {rankings.map(m=><details>
     <summary class="line">
@@ -25,16 +28,24 @@ const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.nam
       <span class="prior">{m.prior??'—'}</span>
       <b>{m.share.toFixed(1)}%</b>
       <span class="delta">{m.change}</span>
-      {m.product && <span class="use"><strong>{m.product.model}</strong> · {m.product.customers}</span>}
+      <b class="count">≈{units.format(m.approxUnits)}</b>
+      {m.product && <span class="use"><strong>{m.product.model}</strong> · {m.product.capability}</span>}
     </summary>
     <div class="evidence-row">
-      <span>{profiles[m.name]} <a href={sources.tracker}>Q3 report ↗</a></span>
-      {m.product && <span><a href={m.product.url}>{m.name} {m.product.model} ↗</a> &nbsp; {m.product.spec}</span>}
+      <div>
+        <a href={sources.tracker}>{units.format(quarterOver)} × {m.share.toFixed(1)}% ≈ {units.format(m.approxUnits)} units</a>
+        <p>{profiles[m.name]} <a href={sources.tracker}>Q3 ↗</a> {['AGIBOT','Unitree'].includes(m.name) && <a href={firstHalf.source}>H1 ↗</a>}</p>
+      </div>
+      {m.product && <div>
+        <a href={m.product.taskSource}>{m.name} {m.product.model} · Task ↗</a> &ensp; <a href={m.product.heightSource}>Specifications ↗</a>
+        <p>{m.product.base} · <a href={m.name==='Unitree'?m.product.url:m.product.heightSource}>{m.product.spec}</a></p>
+        <p>Company markets · {m.product.customers}</p>
+      </div>}
     </div>
   </details>)}
   <div class="legend">
-    <span><i></i> Q3 share &emsp;<em></em> H1 share &emsp; Δ in percentage points</span>
-    <span>— No comparable H1 figure &nbsp;·&nbsp; <a href={sources.tracker}>Counterpoint ↗</a></span>
+    <span><i></i> Q3 share &emsp;<em></em> H1 share &emsp; <span class="delta">Δ in percentage points</span></span>
+    <span>≈ Q3 share × {units.format(quarterOver)}, rounded &nbsp;·&nbsp; <a href={sources.tracker}>Counterpoint ↗</a></span>
   </div>
 </section>
 <style>
@@ -43,7 +54,9 @@ const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.nam
   #companies h2 {margin:0}
   .market-heading {margin-bottom:.55rem}
   .market-heading p {font-family:var(--sans);font-size:.84rem;color:var(--ink-2)}
-  .line {display:grid;grid-template-columns:10.4rem 1fr 4rem 4rem 4rem minmax(19rem,39%);align-items:center;text-align:right;column-gap:.6rem;line-height:1.35;padding:.56rem 0;font-size:.88rem}
+  .scope {font-size:.81rem;color:#505d60;margin:0 0 .45rem}
+  .scope strong {color:#212a2b;font-weight:600}
+  .line {display:grid;grid-template-columns:9.6rem 1fr 3.45rem 3.35rem 3.3rem 4.35rem minmax(19rem,38%);align-items:center;text-align:right;column-gap:.6rem;line-height:1.35;padding:.56rem 0;font-size:.88rem}
   .line > span:first-child,.use {text-align:left}
   .labels {font-size:.78rem;color:#535d60;padding:.3rem 0;border-block:1px solid #293334}
   .labels a {text-decoration:none}
@@ -67,25 +80,28 @@ const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.nam
   summary:focus-visible,summary:hover,details[open] {background:#f1f5f4}
   .evidence-row {display:grid;grid-template-columns:1.25fr 1fr;gap:1.7rem;padding:.1rem 1.15rem .8rem;font-size:.84rem;line-height:1.42}
   .legend {font-size:.76rem;color:#515e60;margin-top:.4rem}
-  @media(max-width:980px) {
-    .line {grid-template-columns:9rem 1fr 3.2rem 3.2rem 3.3rem minmax(12rem,35%);font-size:.81rem}
+  .count {color:var(--link)}
+  @media(max-width:1050px) {
+    .line {grid-template-columns:8.8rem 1fr 3.2rem 3rem 3.3rem 4rem minmax(12rem,32%);font-size:.81rem}
     .use {font-size:.76rem;margin-left:.35rem}
   }
-  @media(max-width:790px) {
-    .line {grid-template-columns:8.2rem 1fr 3.2rem 3.2rem 3.3rem;row-gap:.14rem;padding:.33rem 0;font-size:.84rem}
+  @media(max-width:865px) {
+    .line {grid-template-columns:8.6rem 1fr 3.2rem 3.2rem 3.3rem 4rem;row-gap:.14rem;padding:.33rem 0;font-size:.84rem}
     .labels .use {display:none}
     .use {grid-column:1/-1;margin-left:1em;font-size:.76rem}
     .market-heading p {font-size:.78rem}
     .evidence-row {grid-template-columns:1fr;gap:.35rem;padding:.28rem .85rem .65rem}
   }
   @media(max-width:500px){
-    .suffix {display:none}
-    .line {grid-template-columns:5.25rem 1fr 2.6rem 2.7rem 2.58rem;font-size:.77rem;column-gap:.28rem}
+    .suffix,.delta {display:none}
+    .scope {font-size:.73rem;line-height:1.35}
+    .line {grid-template-columns:5.25rem 1fr 2.6rem 2.7rem 3.7rem;font-size:.77rem;column-gap:.28rem}
     .line.labels,.scale,.legend {font-size:.68rem}
     .use {font-size:.73rem}
     .scale span:nth-child(2) {display:none}
   }
   @media(max-width:365px){
-    .line {grid-template-columns:4.75rem 1fr 2.5rem 2.5rem 2.38rem;font-size:.71rem}
+    .market-heading p {font-size:.68rem}
+    .line {grid-template-columns:4.75rem 1fr 2.5rem 2.5rem 3.4rem;font-size:.71rem}
   }
 </style>
