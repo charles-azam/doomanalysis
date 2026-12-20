@@ -17,8 +17,8 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
   return {deployment,task,lines,ranked,ceiling,y,max,start:series[0].years[0],ai:lines[1].last}
 })
 ---
-<section id="work">
-  <h2>Humanoids at work</h2>
+<section id="task-models">
+  <h3>Task models and assumptions</h3>
   <p>Reported deployments and trials · Open a row for the evidence and a hypothetical cost model.</p>
   <div class="fields headings" aria-hidden="true">
     <span>Application</span><span>Demonstrated task</span><span>Reported result</span><span>Still unknown</span>
@@ -70,7 +70,7 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
           </div>
         </div>
       </div>
-      <div class="learning"><div>{task.improvement}</div><div class="links">{[task.hardware,task.software].map(id=><a href={'#part-'+id}>{parts.find(p=>p.id===id)?.name} ↓</a>)}</div></div>
+      <div class="learning"><div>{task.improvement}</div><div class="links">{[task.hardware,task.software].map(id=><a href={'#part-'+id}>{parts.find(p=>p.id===id)?.name} ↑</a>)}</div></div>
       <details class="calc">
         <summary>Starting assumptions, rates of progress and limits</summary>
         <div class="split">

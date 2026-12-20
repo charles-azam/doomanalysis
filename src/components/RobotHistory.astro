@@ -1,202 +1,106 @@
 ---
-import { atlasSources, milestones, indexMethod, abilityAxes, experiments } from '../data/robot-atlas.ts'
-import { modelHistory, horizon } from '../data/robot-research.ts'
-import { pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
-
-const timeline = milestones
-const x = (year: number) => 48 + (year - 1996) * 22.5
-const y = (score: number) => 334 - score * 4.6
-const stop = (i: number) => i === 0 ? 8 : (x(timeline[i-1].year) + x(timeline[i].year)) / 2
-const line = (points: readonly { year: number; score: number }[]) => points.map(({ year, score }) => x(year)+','+y(score)).join(' ')
+import { atlasSources, milestones, abilityAxes } from '../data/robot-atlas.ts'
+const x = (year: number) => 43 + (year - 1996) * 21
+const y = (score: number) => 310 - score * 4.4
+const line = milestones.map(({year,score})=>x(year)+','+y(score)).join(' ')
 const labels = new Map([
   [1996, 'Climbing stairs'], [2011, 'Pouring a drink'], [2019, 'Turning a cube'], [2026, 'Household chores'],
 ])
 ---
-<section id="capabilities" data-history>
-  <h2>Milestones · 1996–2026</h2>
-  <p><strong>Invented ability index</strong> · Five skills across different machines · <a href="#index-key">How the 100 points are scored</a></p>
+<section id="capabilities">
+  <h2>1 &ensp; Milestones, 1996–2026</h2>
   <div class="history">
-    <div>
-      <svg viewBox="0 0 784 378" role="group" aria-label="Robotics ability by calendar year. Choose a year below for evidence and scores.">
-        {[0,20,40,60].map((v) => (
-          <g><line x1="48" x2={x(2026)} y1={y(v)} y2={y(v)} stroke="#dbe2e2"/><text x="39" y={y(v)+5} text-anchor="end">{v}</text></g>
+    <figure>
+      <svg viewBox="0 0 710 354" role="slider" tabindex="0" aria-label="Robotics milestone" aria-valuemin="1996" aria-valuemax="2026" aria-valuenow="2026" aria-valuetext="2026, Figure Helix 2.5, 60 points">
+        <defs>
+          <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#127268" stop-opacity=".16"/><stop offset="1" stop-color="#127268" stop-opacity=".01"/>
+          </linearGradient>
+        </defs>
+        {[0,20,40,60].map(v=>(
+          <g><line x1="43" x2="673" y1={y(v)} y2={y(v)} stroke="#d4d7d4" stroke-dasharray="3 4"/>
+          <text x="32" y={y(v)+6} text-anchor="end">{v}</text></g>
         ))}
-        <polyline points={line(milestones)} fill="none" stroke="#17282a" stroke-width="3"/>
+        <text x="43" y="21" font-style="italic">Ability index</text>
+        <path d="M43 40V310H673" fill="none" stroke="#313937"/>
+        <polygon points={line+' 673,310 43,310'} fill="url(#wash)"/>
+        <polyline points={line} class="curve" fill="none" stroke="#07695e" stroke-width="3"/>
+        {[1996,2005,2011,2019,2026].map(year=><text x={x(year)} y="340" text-anchor="middle">{year}</text>)}
         {milestones.map(({year,score}) => (
-          <g><circle cx={x(year)} cy={y(score)} r="4.7" fill="#17282a"/>
-            {labels.has(year) && <text class="point-label" x={x(year)} y={y(score)-(year===2026?23:21)} text-anchor={year===1996?'start':'end'}>{labels.get(year)}</text>}
-          </g>
-        ))}
-        {[1996,2005,2011,2019,2026].map((year) => <text class:list={{minor:year===2005}} x={x(year)} y="362" text-anchor="middle">{year}</text>)}
-        {timeline.map(({year,title},i) => (
-          <g role="button" class="year" data-year={year} aria-label={year + ' · ' + title} aria-pressed={year===2026 ? 'true':'false'}>
-            <rect class="band" x={x(year)-3} y="23" width="6" height="311"/>
-            <rect x={stop(i)} y="23" width={(year===2026?784:stop(i+1))-stop(i)} height="345" fill="transparent"/>
+          <g data-year={year} class:list={{chosen:year===2026}}>
+            <path class="guide" d={'M'+x(year)+' '+y(score)+'V310'} stroke="#11796d" stroke-dasharray="4 4"/>
+            <circle class="halo" cx={x(year)} cy={y(score)} r="13" fill="#087568" fill-opacity=".16"/>
+            <circle cx={x(year)} cy={y(score)} r="5.4" fill="white" stroke="#07695e" stroke-width="2.7"/>
+            {labels.has(year) && <text x={x(year)} y={y(score)-21} text-anchor={year===1996?'start':'end'}>{labels.get(year)}</text>}
           </g>
         ))}
       </svg>
-      <div class="dates">{timeline.map(({year,title}) => <button data-year={year} aria-label={year+' · '+title} aria-pressed={year===2026 ? 'true':'false'}>{year}<span>{title}</span></button>)}</div>
-    </div>
+      <figcaption><b>Figure 1.</b> An <a href="#index-key">invented index</a> of five skills. Select a point for the evidence.</figcaption>
+    </figure>
     <aside aria-live="polite">
-      {milestones.map((m,i) => (
+      {milestones.map(m=>(
         <div data-story={m.year} hidden={m.year!==2026}>
-          <div class="stamp">{m.year} · {m.kind} <b>{m.score}/100</b></div>
-          <h3>{m.name}</h3>
+          <div class="stamp">{m.year} &ensp; {m.kind}</div>
+          <h3><a href={atlasSources[m.source]}>{m.name}</a></h3>
           <p>{m.story}</p>
-          <p class="limit">{m.limit}</p>
-          <div class="marks" aria-label="Score breakdown">{m.grades.map((level,j) => (
-            <div class:list={{changed:level !== (milestones[i-1]?.grades[j] ?? 0)}}>
-              <span>{abilityAxes[j][0]}</span><span>{[1,2,3,4].map(t => <i class:list={{filled:level>=t}}></i>)}</span>
-              <b>{level*5}</b>
-            </div>
-          ))}</div>
-          <div class="sum">({m.grades.join(' + ')}) × 5 = {m.score} points</div>
-          <a href={atlasSources[m.source]}>Evidence ↗</a>
-          {m.year === 2026 && <a class="related" href={atlasSources.kitchen}>Kitchen run ↗</a>}
-          {m.year === 2024 && <a class="related" href={atlasSources.gxo}>2026 · 100,000+ bins ↗</a>}
-          {m.year === 2025 && <a class="related" href={atlasSources.helix}>Helix ↗</a>}
-          {m.year === 2025 && <a class="related" href={atlasSources.bmw}>BMW · ≈1,250 h ↗</a>}
+          <p>{m.limit}</p>
+          <div class="score"><i>Ability index</i><a href="#index-key" title={m.grades.map((v,i)=>abilityAxes[i][0]+' '+v*5).join(', ')}>{m.score} / 100</a></div>
         </div>
       ))}
     </aside>
   </div>
-  <details id="index-key"><summary>Scoring rules and ratings by year</summary>
-    <p>Green rows show which skills gained a level that year. Each filled segment is five points.</p>
-    {indexMethod.map((text) => <p>{text}</p>)}
-    <div class="rules">
-      {abilityAxes.map(([axis,...levels]) => <div><b>{axis}</b>{levels.map((level,i) => <div>{i+1} · {level}</div>)}</div>)}
-    </div>
-    <table><thead><tr><th>Year</th><th>Levels in order above</th><th>Points</th></tr></thead>
-      <tbody>
-        {milestones.map(({year,grades,score}) => <tr><th>{year}</th><td>{grades.join(' · ')}</td><td>{score}</td></tr>)}
-      </tbody>
-    </table>
-  </details>
-  <details><summary>Index growth, AI experiments and recovery rates</summary>
-  <div class="findings">
-    <div><b>Index pace · our ratings</b>
-      {pace.map(({from,to,perYear}) => <div>{from}–{to} &nbsp; <strong>+{perYear.toFixed(2)} pts/year</strong></div>)}
-      <p>Our selection favours recent work. The slope alone cannot isolate AI’s contribution.</p>
-    </div>
-    {experiments.map(({title,value,detail,source}) => <div><b>{title}</b><a href={atlasSources[source]}>{value} ↗</a><p>{detail}</p></div>)}
-    <div><b>Recovery target · hypothetical</b>
-      <a href="/technologies/robotics/notes.md">{recovery.recoveries} of {recovery.misses} misses</a>
-      <p>Assume <a href={atlasSources.gemini}>Apollo 2’s {recovery.successPercent}%</a> on first tries. To need just one human reset per 1,000 picks, a robot must fix {recovery.recoveryPercent}% of misses itself.</p>
-    </div>
-  </div>
-  </details>
-  <div class="breakthroughs" id="models">
-    <h2>Robot models · from instructions to action</h2>
-    <p>Company tests · Each result applies to its own machines and tasks · A specialist learns one job, a generalist shares training across jobs.</p>
-    <div class="horizon">
-      <div><b>Task length at 50% progress</b><p>{horizon.definition}</p></div>
-      {horizon.series.map(([name,time]) => <a href={atlasSources.pi1}><b>{name}</b><span>{time}</span></a>)}
-    </div>
-    {[modelHistory.slice(-6),modelHistory.slice(0,-6)].map((rows,i) => (
-      <details class="record">
-        <summary>{i===0?'2026 · Generalisation, specialisation and recovery':'2022–25 · Shared training and specialists'}</summary>
-        {[...rows].reverse().map(([date,model,change,detail,source]) => (
-          <div class="entry"><time>{date}</time><a href={atlasSources[source]}>{model} ↗</a><div><b>{change}</b> · {detail}</div></div>
-        ))}
-      </details>
-    ))}
-  </div>
 </section>
 <script>
-  const root = document.querySelector<HTMLElement>('[data-history]')!
-  const controls = root.querySelectorAll<HTMLElement>('[data-year]')
+  const root = document.querySelector<HTMLElement>('#capabilities')!
+  const chart = root.querySelector('svg')!
+  const points = Array.from(root.querySelectorAll<SVGGElement>('[data-year]'))
   const panels = root.querySelectorAll<HTMLElement>('[data-story]')
-  let selected = '2026'
-  function show({year}: {year: string}) {
-    panels.forEach((p) => p.hidden = p.dataset.story !== year)
-    controls.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.year === year)))
+  let selected = points.length-1, active=selected
+  function show(index:number) {
+    if(index===active) return
+    active=index
+    panels.forEach((p,i)=>p.hidden=i!==index)
+    points.forEach((p,i)=>p.classList.toggle('chosen',i===index))
+    const year = points[index].dataset.year!
+    chart.setAttribute('aria-valuenow',year)
+    chart.setAttribute('aria-valuetext',year+', '+panels[index].querySelector('h3')!.textContent+', '+panels[index].querySelector('.score a')!.textContent)
   }
-  for (const group of root.querySelectorAll('svg,.dates')) group.addEventListener('pointerleave', () => show({year:selected}))
-  for(const control of controls) {
-    const select = () => { selected = control.dataset.year!; show({year:selected}) }
-    control.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') show({year:control.dataset.year!}) })
-    control.addEventListener('click', select)
-    control.addEventListener('focus', select)
-    control.addEventListener('keydown', (event) => {
-      if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select() }
-      if(event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault()
-        const next = event.key === 'ArrowRight' ? control.nextElementSibling : control.previousElementSibling
-        if(next?.hasAttribute('data-year')) (next as HTMLElement).focus()
-      }
-    })
+  function nearest(clientX:number) {
+    const bounds = chart.getBoundingClientRect()
+    const pos = (clientX-bounds.left)*chart.viewBox.baseVal.width/bounds.width
+    const distances = points.map(p=>Math.abs(p.querySelector('circle')!.cx.baseVal.value-pos))
+    return distances.indexOf(Math.min(...distances))
   }
-  const key = root.querySelector('details')!
-  root.querySelector('a[href="#index-key"]')?.addEventListener('click', () => key.open=true)
+  chart.addEventListener('pointermove',e=>{
+    if (e.pointerType === 'mouse') show(nearest(e.clientX))
+    else if(e.buttons) show(selected=nearest(e.clientX))
+  })
+  chart.addEventListener('pointerleave',()=>show(selected))
+  chart.addEventListener('click',e=>show(selected=nearest(e.clientX)))
+  chart.addEventListener('keydown',e=>{
+    if (e.key==='Home') selected=0
+    else if (e.key==='End') selected=points.length-1
+    else if (['ArrowLeft','ArrowDown'].includes(e.key)) selected=Math.max(0,active-1)
+    else if (['ArrowRight','ArrowUp'].includes(e.key)) selected=Math.min(points.length-1,active+1)
+    else return
+    e.preventDefault()
+    show(selected)
+  })
 </script>
 <style>
-  .history { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(17rem,1fr); gap:1.75rem; align-items:start; margin-top:1.3rem }
-  svg { width:100%; display:block; font-size:13px; font-variant-numeric:tabular-nums }
-  text { fill:#505e60 }
-
-  .related { margin-left:.9rem }
-
-  .point-label { font-size:14px; fill:#1b3435 }
-  .year, button { cursor:pointer }
-  .band { fill:transparent }
-  .year[aria-pressed=true] .band { fill:#007669; opacity:.2 }
-  .dates { display:grid; grid-template-columns:repeat(8,1fr); margin-top:.4rem }
-  button { font-size:.78rem; padding:.46rem 0; border-bottom:1px solid var(--line) }
-  button span { display:block; font-size:.67rem; opacity:.87; letter-spacing:-.03em }
-  button[aria-pressed=true] { color:white; background:#07695e }
-
-
-  .marks { margin-top:.7rem; font-size:.75rem; font-variant-numeric:tabular-nums }
-  .marks > div { display:grid; grid-template-columns:5rem 1fr 1.6rem; align-items:center; gap:.3rem; padding:.1rem 0 }
-  .marks b { text-align:right }
-  .marks span + span { display:flex; gap:3px }
-  .marks i { flex:1; height:.38rem; background:#e9eeee }
-  .marks .filled { background:#90a4a4 }
-  .marks .changed .filled { background:var(--link) }
-  .sum { font-size:.78rem; margin:.45rem 0 .65rem; color:var(--link); font-weight:600 }
-  .breakthroughs { margin-top:2rem; scroll-margin-top:7rem }
-  .entry,.horizon { display:grid; align-items:baseline; gap:1rem; padding:.7rem 0; border-top:1px solid var(--grid); grid-template-columns:5rem 15rem 1fr; line-height:1.55 }
-  .entry time { color:var(--ink-2) }
-  .record summary { font-weight:600; padding:.65rem 0 }
-  .horizon { grid-template-columns:2.5fr .55fr .55fr 1fr; gap:1.8rem; align-items:center; margin-top:.85rem; border-bottom:1px solid var(--line); padding-block:1rem }
-  .horizon a { text-decoration:none; font-size:.8rem }
-  .horizon span { display:block; font:1.45rem var(--serif); margin-top:.3rem }
-  .horizon p { margin-top:.25rem }
-  @media(max-width:850px) {
-    .entry { grid-template-columns:5rem 1fr; gap:.25rem }
-    .entry div,.horizon div { grid-column:1/-1 }
-    .horizon { grid-template-columns:1fr 1fr 1.8fr; gap:.8rem }
-    .horizon span { font-size:1.1rem }
-  }
-
-  .rules,.findings { display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem; margin-top:1rem; line-height:1.55 }
-  .findings { grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); padding-top:1rem; font-size:.81rem }
-  .findings b,.findings > div > a { display:block; margin-bottom:.2rem }
-  .findings > div > a { font:1.55rem/1.36 var(--serif) }
-  .findings p { margin-top:.3rem }
-  aside { border-left:1px solid var(--line); padding-left:1.45rem; min-height:20rem; font-size:.86rem }
-  aside p { font-size:.9rem; color:#20282b; line-height:1.52 }
-  aside .limit { margin:.73rem 0; color:var(--ink-2); font-size:.82rem }
-  .stamp { display:flex; justify-content:space-between; align-items:baseline; color:var(--link); font-size:.8rem; font-weight:550 }
-  h3 { font:1.45rem/1.1 var(--serif); margin:.7rem 0 }
-  details { margin-top:.5rem; scroll-margin-top:7rem; font-size:.8rem }
-  summary { cursor:pointer; color:var(--link) }
-  details p { margin:.5rem 0 }
-  @media(max-width:1050px) {
-    .history { grid-template-columns:minmax(0,1fr); gap:1rem }
-    aside { padding:0; border:none; min-height:13rem }
-  }
-  @media(max-width:1150px) { .findings { grid-template-columns:repeat(2,1fr) } .dates { grid-template-columns:repeat(4,1fr) } }
-  @media(max-width:680px) {
-    .dates { grid-template-columns:repeat(4,1fr) }
-    .rules { grid-template-columns:repeat(2,1fr) }
-    .findings { grid-template-columns:1fr; gap:.8rem }
-    .minor { display:none }
-    .point-label {font-size:22px}
-    svg { font-size:21px }
-
-    .marks { max-width:23rem }
-
-    aside { min-height:14rem }
-  }
+  .history {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(16rem,1fr);gap:2.2rem;align-items:start}
+  svg {width:100%;display:block;font-size:19px;cursor:crosshair;touch-action:pan-y;user-select:none;fill:#253230}
+  .guide,.halo {opacity:0}
+  .chosen .guide,.chosen .halo {opacity:1}
+  .chosen circle:last-of-type {fill:#07695e}
+  aside {min-height:17rem;font-size:1.04rem;line-height:1.42}
+  aside p {margin-top:.65rem}
+  aside p + p {color:#454845}
+  .stamp,.score {font-size:.96rem}
+  .stamp {font-style:italic}
+  .score {display:flex;justify-content:space-between;margin-top:.85rem;border-top:1px solid #ccc;padding-top:.45rem}
+  h3 {margin:.3rem 0 0}
+  h3 a {text-decoration:none}
+  @media(max-width:800px){.history {grid-template-columns:1fr;gap:1.1rem}aside {min-height:12rem} .stamp {float:right} h3 {margin:0} }
+  @media(max-width:580px){svg {font-size:23px} .stamp {float:none} aside {font-size:1rem;min-height:15rem}}
 </style>

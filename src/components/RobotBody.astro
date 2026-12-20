@@ -1,13 +1,14 @@
 ---
 import { parts } from '../data/robot-atlas.ts'
+import RobotArm from './RobotArm.astro'
+import { mechanics } from '../model/robot-atlas.ts'
 const anchors = [
-  [342, 45, 50], [350, 116, 50], [330, 172, 142], [457, 199, 142],
-  [230, 244, 263], [386, 273, 263], [315, 324, 370], [391, 402, 370],
+  [324,45,43], [335,116,95], [325,172,147], [244,193,199],
+  [227,244,251], [389,299,309], [385,324,362], [391,402,412],
 ]
-const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Robot', 'Aluminium', 'Magnets', 'Industrial gears']
 ---
 <div class="body">
-  <svg viewBox="0 0 700 526" preserveAspectRatio="none" aria-label="Humanoid robot, schematic front view. Select a labelled assembly." role="img">
+  <svg viewBox="0 0 610 462" aria-label="Humanoid robot, schematic front view. Select a labelled assembly." role="img">
     <defs>
       <linearGradient id="shell">
         <stop stop-color="#98acb0"/><stop offset=".18" stop-color="#e4edec"/><stop offset=".5" stop-color="#fff"/><stop offset=".88" stop-color="#d5dddf"/><stop offset="1" stop-color="#85979b"/>
@@ -16,7 +17,6 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
         <stop stop-color="#203339"/><stop offset=".4" stop-color="#647b82"/><stop offset=".7" stop-color="#364a52"/><stop offset="1" stop-color="#19262c"/>
       </linearGradient>
       <pattern id="cells" width="8" height="14" patternUnits="userSpaceOnUse"><rect width="6.5" height="13" rx="1" fill="#6ba89d"/></pattern>
-      <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#e4edec" fill="none" stroke-width=".8"/></pattern>
       <pattern id="ribs" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="2" height="6" fill="#97afad"/></pattern>
       <g id="pivot">
         <circle r="15" fill="url(#steel)" stroke="#203339"/>
@@ -25,13 +25,18 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
         <circle r="7" fill="#95a7a9"/><circle r="4" fill="#344852"/>
       </g>
     </defs>
-    <rect x="177" y="0" width="346" height="526" fill="url(#grid)" />
-    <path d="M350 0V526M178 263H522" stroke="#c3d6d3" stroke-dasharray="4 5"/>
-    <g transform="translate(-56 3) scale(1.16)">
-    <ellipse cx="350" cy="438" rx="95" ry="5" fill="#e7eeed"/>
+    <defs>
+      <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".75" fill="#c6d6d6"/></pattern>
+      <radialGradient id="foot-shadow"><stop stop-color="#657d83" stop-opacity=".4"/><stop offset="1" stop-color="#657d83" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="610" height="462" fill="url(#dots)" opacity=".6"/>
+    <g transform="translate(-45 10)">
+    <path d="M350 0V440M158 438H590" stroke="#bfd3d1" stroke-dasharray="4 5"/>
+    <ellipse cx="350" cy="438" rx="120" ry="12" fill="url(#foot-shadow)"/>
+    <RobotArm/>
     {[false, true].map((right) => (
       <g transform={right ? "translate(700,0) scale(-1,1)" : undefined} stroke-linejoin="round" stroke="#5b7176" stroke-width="1.1">
-        <g data-region="motors">
+        {!right && <g><g data-region="motors">
           <path fill="url(#steel)" d="M288 90l-23 13-14 56 24 6 22-52Z"/>
           <path fill="url(#shell)" d="M303 85l-20-4q-16 0-23 16l-4 18 27 5 12-10Z"/>
           <path fill="url(#shell)" d="M258 121l24 7-6 22-25-3Z"/>
@@ -57,6 +62,7 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
             </g>
           ))}
         </g>
+        </g>}
         <g data-region="frame">
           <path fill="url(#steel)" d="M303 223l35 2-6 88-31 6-7-68Z"/>
           <path fill="url(#shell)" d="M298 234l34 7 2 28-8 39-22 4-10-54Z"/>
@@ -124,6 +130,7 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
           <path d="M318 154v37m-3-34v32M332 199h15" stroke="#db975e" stroke-width="2"/>
           {[155,169,183].map(y=><path d={'M323 '+y+'h23'} stroke="#bcead8" stroke-dasharray="3 5"/>)}
         </g>
+        {!right && <g>
         <g data-region="wrist">
           <path d="M246 171l-10 36 11 4 14-34Z" fill="#233c40" stroke="#698087"/>
           {[0,1,2].map(i=><path d={'M'+(248+4*i)+' '+(176+1.6*i)+'l-9 27'} stroke={i===1?'#96d2bc':'#df9f60'} stroke-width="1.8"/>)}
@@ -134,6 +141,7 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
           {[0,1,2,3].map(i=><path d={'M'+(227+i*3.7)+' '+(235+i)+'l-5 13'} stroke="#ecbe7e" stroke-width="1.4"/>)}
           <circle cx="231" cy="241" r="3" fill="#17292c" stroke="#9be2d2"/>
         </g>
+        </g>}
         <g data-region="frame">
           <path d="M318 211h64l-12 16h-40Z" fill="url(#ribs)" stroke="#778989"/>
           <use href="#pivot" transform="translate(314 233) scale(.8)"/>
@@ -154,32 +162,94 @@ const markets = ['Sensors', 'Foundry', 'Cell capacity', 'Figure 02', 'Shadow Rob
     </g>
     </g>
     {anchors.map(([cx,cy,row],i) => (
-      <g data-pin={parts[i].id} transform="translate(-56 3) scale(1.16)">
-        <path d={'M'+(i%2?500:200)+' '+row+'H'+(i%2?489:211)+'L'+cx+' '+cy} fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <circle cx={cx} cy={cy} r="8" fill="white" fill-opacity=".08" stroke="currentColor" stroke-width="2"/>
+      <g data-pin={parts[i].id} transform="translate(-45 10)">
+        <path d={'M'+(i>=5?524:183)+' '+row+'H'+(i>=5?472:202)+'L'+cx+' '+cy} fill="none" stroke="currentColor" stroke-width="1.25"/>
+        <circle cx={cx} cy={cy} r="4" fill="#f9fffd" stroke="currentColor" stroke-width="2"/>
       </g>
     ))}
   </svg>
   {anchors.map(([, , row],i) => (
-    <button class:list={['callout',{right:i%2}]} style={'top:'+(3+row*1.16)/526*100+'%'} id={'part-'+parts[i].id} data-part={parts[i].id}>
-      {parts[i].name}<span>{markets[i]}{parts[i].market && <b>{parts[i].market?.label}</b>}</span>
+    <button class:list={['callout',{right:i>=5}]} style={'top:'+(10+row)/462*100+'%'} id={'part-'+parts[i].id} data-part={parts[i].id}>
+      {parts[i].name}
     </button>
   ))}
+  <div class="instrument">
+    <span>Shoulder torque</span>
+    <strong data-torque>29.4 N·m</strong>
+    <span class="meter"><i></i></span>
+  </div>
+  <button class="motion" aria-label="Pause motion" title="Pause motion">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 4H10V20H6ZM14 4H18V20H14Z"/></svg>
+  </button>
+  <script type="application/json" data-mechanics set:html={JSON.stringify(mechanics)}></script>
 </div>
-<style>
-  .body { position:relative; margin:1.2rem 0 0 }
-  svg { display:block; width:100%; overflow:visible }
-  .callout { position:absolute; transform:translateY(-50%); left:0; width:25%; text-align:left }
-  .right { left:auto; right:0; text-align:right }
-  b { display:block; color:var(--link); font-weight:550 }
-  @media(max-width:620px) {
-    .body { margin-block:1.6rem 1rem }
-    svg { min-height:252px }
-    .callout span { line-height:1.16 }
+<script>
+  import { armPose } from '../model/robot-arm.ts'
+  const root = document.querySelector<HTMLElement>('[data-explorer] .body')!
+  const model = JSON.parse(root.querySelector('[data-mechanics]')!.textContent!)
+  const part = (name:string) => root.querySelector('[data-'+name+']')!
+  const upper = part('upper'), lower = part('lower'), grip = part('grip')
+  const dimension = part('dimension'), distance = part('distance'), label = part('length')
+  const torque = part('torque'), meter = root.querySelector<HTMLElement>('.meter i')!
+  const motion = root.querySelector<HTMLButtonElement>('.motion')!
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = reduced.matches, visible = false, previous = 0, elapsed = 0, frame = 0
+  function render(progress:number) {
+    const pose = armPose({progress,...model})
+    upper.setAttribute('transform','rotate('+pose.upper+')')
+    lower.setAttribute('transform','translate('+pose.ex+' '+pose.ey+') rotate('+pose.lower+')')
+    grip.setAttribute('transform','translate('+pose.dx+' '+pose.dy+')')
+    dimension.setAttribute('d','M0 -51H'+pose.dx+'V'+(pose.dy-16))
+    distance.setAttribute('d','M0 -51H'+pose.dx+'m-4 -4 4 4-4 4M4 -55l-4 4 4 4')
+    label.setAttribute('x',String(pose.dx/2))
+    label.textContent = Math.round(pose.reach*100)+' cm'
+    torque.textContent = pose.torque.toFixed(1)+' N·m'
+    meter.style.transform = 'scaleX('+(pose.reach/model.reaches[1])+')'
   }
-  [data-pin] { color:#667e81; cursor:pointer }
-  [data-region], use { cursor:pointer }
-  [data-region].active { filter:drop-shadow(0 0 5px #009a85) }
-  [data-pin].active { color:#008571 }
-  [data-pin].active circle { r:12px; stroke-width:2.4px; fill:#00c098; fill-opacity:.18 }
+  function tick(now:number) {
+    if (previous) elapsed += Math.min(60,now-previous)
+    previous = now
+    const phase = Math.abs((elapsed % 8400)/4200 - 1)
+    const t = Math.max(0,Math.min(1,(phase-.16)/.68))
+    render(t*t*t*(10+t*(-15+6*t)))
+    frame = requestAnimationFrame(tick)
+  }
+  function sync() {
+    cancelAnimationFrame(frame)
+    previous = 0
+    if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick)
+    const action = paused ? 'Play motion' : 'Pause motion'
+    motion.title = action
+    motion.setAttribute('aria-label',action)
+    motion.querySelector('path')!.setAttribute('d',paused?'M6 3L21 12L6 21Z':'M6 4H10V20H6ZM14 4H18V20H14Z')
+  }
+  motion.addEventListener('click',()=>{paused=!paused;sync()})
+  reduced.addEventListener('change',()=>{paused=reduced.matches;sync()})
+  document.addEventListener('visibilitychange',sync)
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root)
+</script>
+<style>
+  .body {position:relative;background:#fafbf9;isolation:isolate;color:#203638}
+  .body > svg {display:block;width:100%;height:auto;font-variant-numeric:tabular-nums}
+  .body button {cursor:pointer;color:inherit}
+  .callout {position:absolute;left:2%;top:0;width:20%;transform:translateY(-50%);text-align:right;padding:.55rem .32rem;font-size:clamp(.92rem,1.4vw,1.13rem);font-weight:500;scroll-margin-top:10rem}
+  .right {left:auto;right:2%;text-align:left}
+  .callout.active,.callout:hover {color:#006e60;font-weight:700;text-decoration:underline;text-underline-offset:.3rem}
+  [data-pin] {color:#819795;cursor:pointer}
+  [data-region] {cursor:pointer;transition:filter .25s}
+  [data-region].active {filter:drop-shadow(0 0 4px #098e79)}
+  [data-pin].active {color:#007968}
+  [data-pin].active circle {r:8px;stroke-width:2.5px;fill:#80ecd4;fill-opacity:.55}
+  .instrument {position:absolute;left:6%;bottom:12%;width:25%;display:grid;gap:.22rem;color:#31514f;font-size:.95rem}
+  .instrument strong {font:clamp(1.3rem,2.4vw,2rem)/1.14 var(--serif);font-variant-numeric:tabular-nums;color:#075d52}
+  .meter {display:block;background:#d5e4e0;height:4px;margin-top:.18rem}
+  .meter i {display:block;transform-origin:left;height:100%;background:#087667}
+  .motion {position:absolute;right:2%;top:2%;padding:8px}
+  @media(max-width:600px) {
+    .callout {font-size:.78rem;padding:.23rem .05rem}
+    .instrument {font-size:.69rem;width:29%;left:3%;gap:.1rem}
+    .instrument strong {font-size:1.04rem}
+    .motion {padding:6px;right:0;top:0}
+    .body :global([data-length]) {font-size:20px}
+  }
 </style>

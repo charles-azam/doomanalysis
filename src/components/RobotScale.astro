@@ -1,0 +1,45 @@
+---
+import { atlasSources as ref } from '../data/robot-atlas.ts'
+import { currentScale, rows, fleetSeries, requirements } from '../model/robotics-research.ts'
+import { comparisons } from '../model/robot-atlas.ts'
+const notes = '/technologies/robotics/notes.md'
+const x = (year:number)=>52+(year-2026)*20
+const y = (count:number)=>286-(Math.log10(count)-4)*51
+const inks = ['#687383','#986021','#585493','#07695e']
+---
+<section id="scale">
+  <h2>4 &ensp; Manufacturing at scale</h2>
+  <div class="growth">
+    <figure>
+      <svg viewBox="-30 -12 769 350" role="img" aria-label="Fleet size by annual shipment growth through 2050, logarithmic scale">
+        {[1e5,1e6,1e7,1e8,1e9].map((value,i)=><g>
+          <text x="44" y={y(value)+6} text-anchor="end">{['100k','1M','10M','100M','1B'][i]}</text>
+          <path d={'M52 '+y(value)+'H532'} stroke="#c6cecb" stroke-dasharray="3 4"/>
+        </g>)}
+        <path d="M52 22V286H532" stroke="#313937" fill="none"/>
+        {[2026,2032,2038,2044,2050].map(year=><text x={x(year)} y="313" text-anchor="middle">{year}</text>)}
+        <text x="548" y="5" font-size="19" font-style="italic">Rate · 2050 fleet</text>
+        {fleetSeries.map(({years},i)=>(
+          <g fill={inks[i]}>
+            <polyline fill="none" stroke={inks[i]} stroke-width="2.8" points={years.map(p=>x(p.year)+','+y(p.fleet)).join(' ')}/>
+            <circle r="4.3" cx="532" cy={y(years.at(-1)!.fleet)}/>
+            <text x="548" y={y(years.at(-1)!.fleet)+(i===2?17:6)}>{rows[i].growth.replace('.0%', '%')} · {rows[i].late}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption><b>Figure 4.</b> Humanoids in service at four assumed annual shipment growth rates. Each vertical step is a tenfold increase. <a href={notes}>Calculation</a></figcaption>
+    </figure>
+    <div>
+      <p>Starting from an assumed <a href={notes}>{currentScale.base.units.toLocaleString('en-US')} shipments</a> in 2026, reaching a billion robots in service by 2050 takes roughly <a href={notes}>{rows[3].growth.replace('≈','').replace('.0%','%')} growth</a> every year.</p>
+      <p>With a {currentScale.life}-year service life, factories would ship <a href={notes}>{rows[3].annual} robots</a> in 2050. That’s about {comparisons.annualRatio.toFixed(0)} times the number of <a href={ref.cars}>cars built in 2025</a>.</p>
+      <p>At <a href={ref.unitree}>23–43 joint motors</a> per robot, that year alone would require <a href={notes}>{requirements.map(r=>(r.motors/1e9).toFixed(1)).join('–')} billion motors</a>.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .growth {display:grid;grid-template-columns:1.75fr 1fr;gap:2rem;align-items:start}
+  svg {width:100%;fill:#253230;font-size:19px}
+  .growth p+p {margin-top:.75rem}
+  @media(max-width:800px){.growth {grid-template-columns:1fr;gap:1rem}}
+  @media(max-width:520px){svg {font-size:25px}}
+</style>

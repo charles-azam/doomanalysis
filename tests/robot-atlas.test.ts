@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { atlasSources, milestones, parts, abilityAxes, ability, checks, handEvidence } from '../src/data/robot-atlas.ts'
-import { carInputs, comparisons, jointSetYield, torque, fingerLoad, finger, pace, recoveryTest } from '../src/model/robot-atlas.ts'
+import { armPose, upperArm, forearmAndGrip } from '../src/model/robot-arm.ts'
+import { fleetSeries, projections } from '../src/model/robotics-research.ts'
+import { carInputs, mechanics, comparisons, jointSetYield, torque, fingerLoad, finger, pace, recoveryTest } from '../src/model/robot-atlas.ts'
 import { GET as data } from '../src/pages/technologies/robotics/data.json.ts'
 import { GET as notes } from '../src/pages/technologies/robotics/notes.md.ts'
 
@@ -77,4 +79,27 @@ test('component shares have denominators and both exports include the interactiv
   }
   for (const { source } of milestones) assert.ok(md.includes(atlasSources[source]))
   for (const url of Object.values(atlasSources)) assert.ok(md.includes(url), url)
+})
+
+test('the arm preserves both link lengths and the readout uses horizontal reach at every pose', () => {
+  for (let frame=0; frame<=100; frame++) {
+    const { dx, dy, ex, ey, upper, lower, torque: load } = armPose({ progress: frame/100, ...mechanics })
+    const radians = Math.PI/180
+    assert.ok(Math.abs(upperArm * Math.cos(upper*radians) - ex) < 1e-8)
+    assert.ok(Math.abs(upperArm * Math.sin(upper*radians) - ey) < 1e-8)
+    assert.ok(Math.abs(forearmAndGrip * Math.cos(lower*radians) + ex - dx) < 1e-8)
+    assert.ok(Math.abs(forearmAndGrip * Math.sin(lower*radians) + ey - dy) < 1e-8)
+    assert.ok(Math.abs(load - 5*9.81*(.2+.004*frame)) < 1e-8)
+  }
+})
+
+test('the chart and download agree on every year and both fleet milestones', async () => {
+  const json = await data().json()
+  assert.deepEqual(json.illustrativeFleetScenarios.fleetSeries, fleetSeries)
+  for (const [i, series] of fleetSeries.entries()) {
+    assert.equal(series.years.length,25)
+    assert.equal(series.years[0].fleet,50_000)
+    assert.equal(series.years[9].fleet,projections[i].fleet2035)
+    assert.equal(series.years.at(-1)?.fleet,projections[i].fleet2050)
+  }
 })

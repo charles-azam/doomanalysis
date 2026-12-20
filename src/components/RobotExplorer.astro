@@ -1,59 +1,35 @@
 ---
 import { partHistory } from '../data/robot-research.ts'
-import { engineeringTests } from '../model/robot-atlas.ts'
+import { engineeringTests, torque, mechanics } from '../model/robot-atlas.ts'
 import RobotBody from './RobotBody.astro'
-import { parts, atlasSources, checks } from '../data/robot-atlas.ts'
-import { market } from '../data/robotics.ts'
+import { parts, atlasSources } from '../data/robot-atlas.ts'
 ---
 <section id="engineering" data-explorer>
-  <h2>Inside a humanoid</h2>
-  <p>Composite schematic · Hover to inspect, click to pin · Only Whole robot shows humanoid shipment shares.</p>
-  <div class="explore" id="companies">
-    <div class="diagram">
-      <div class="flow">
-        {parts.slice(8).map(({id, name, market, suppliers}) => (
-          <button id={'part-'+id} data-part={id}>{id==='training' ? 'AI compute' : name}<span>{market?.label ?? suppliers[0][0]}</span></button>
-        ))}
-      </div>
-      <div class="feedback"><span>← Vision, touch &amp; position</span></div>
+  <h2>3 &ensp; Inside a humanoid</h2>
+  <p>Holding <a href="/technologies/robotics/notes.md">{mechanics.loadKg} kg</a> at 60 cm takes three times the torque needed at 20 cm. Select a part to inspect it.</p>
+  <div class="explore">
+    <figure>
       <RobotBody/>
-    </div>
+      <figcaption><b>Figure 3.</b> A composite design. <a href="/technologies/robotics/notes.md">{torque[0].toFixed(1)}–{torque[1].toFixed(1)} N·m</a> at the shoulder from the load alone. Arm weight and acceleration excluded.</figcaption>
+      <div class="equation"><a href={atlasSources.torque} aria-label="Holding torque is mass times gravity times horizontal reach"><i>τ</i> = <i>m g r</i> = (5 kg)(9.81 m/s²) <i>r</i></a><span>(1)</span></div>
+    </figure>
     <aside aria-live="polite">
       {parts.map((part) => (
         <div data-info={part.id} hidden={part.id!=='hands'}>
-          <div class="line"><h3>{part.name}</h3><button class="release" hidden>Unpin ×</button></div>
+          <h3>{part.name}</h3>
           <p>{part.category}</p>
-          <div class="suppliers">{part.suppliers.map(([name,source]) => <a href={atlasSources[source]}>{name} ↗</a>)}</div>
+          <div class="suppliers">{part.suppliers.map(([name,source]) => <a href={atlasSources[source]}>{name}</a>)}</div>
+          <div class="limit">{part.constraint}</div>
+          <div class="response">{part.response}</div>
+          {part.market && <a class="market" href={atlasSources[part.market.source]}>
+              <b>{part.market.label}</b> · {part.market.scope}
+          </a>}
           <div class="chronology">
             {partHistory[part.id].map(([when,change,source]) => (
-              <div><a href={atlasSources[source]}>{when} ↗</a><span>{change}</span></div>
+              <div><a href={atlasSources[source]}>{when}</a><span>{change}</span></div>
             ))}
           </div>
-          {part.market ? (
-            <a class="market" href={atlasSources[part.market.source]}>
-              <b>{part.market.label}</b><small>{part.market.scope}</small>
-            </a>
-          ) : <small class="market">Global share unavailable in the cited sources.</small>}
-          {part.id==='assembly' ? (
-            <table aria-label="Global humanoid shipments by company">
-              <tbody>{market.map(({name,share,use}) => (
-                <tr><th scope="row">{name}</th><td>{use}</td><td><a href={atlasSources.tracker}>{share.toFixed(1)}%</a></td></tr>
-              ))}</tbody>
-            </table>
-          ) : (
-            <>
-              <h4>Constraint · our assessment</h4>
-              <div>{part.constraint}</div>
-              <h4>Engineering response</h4>
-              <div>{part.response}</div>
-            </>
-          )}
-          <h4>Proposed test</h4>
-          <div>{checks[part.id]}</div>
-          <details>
-            <summary>Evidence and specifications</summary>
-            <a class="fact" href={atlasSources[part.evidence]}>{part.detail} ↗</a>
-          </details>
+          <a class="fact" href={atlasSources[part.evidence]}>{part.detail} ↗</a>
           {engineeringTests.filter(t=>t.id===part.id).map(t=><a class="fact" href={'#limit-'+part.id}>{t.name} · {t.result} ↓</a>)}
           {part.id==='hands' && <a class="fact" href="#finger">Finger loads and tendon failures ↓</a>}
         </div>
@@ -63,86 +39,61 @@ import { market } from '../data/robotics.ts'
 </section>
 <script>
   const root = document.querySelector<HTMLElement>('[data-explorer]')!
-  const aside = root.querySelector('aside')!
   const targets = root.querySelectorAll<HTMLElement | SVGElement>('[data-part],[data-region],[data-pin]')
-  let pinned = ''
-  let active = ''
-  function inspect({id}: {id:string}) {
-    active = id
+  const panels = root.querySelectorAll<HTMLElement>('[data-info]')
+  let selected = 'hands'
+  function inspect(id:string) {
     for (const el of targets) {
       const match = (el.dataset.part || el.dataset.region || el.dataset.pin) === id
-      el.classList.toggle('active', match)
-      if (el.dataset.part) el.setAttribute('aria-pressed', String(match && pinned === id))
+      el.classList.toggle('active',match)
+      if (el.dataset.part) el.setAttribute('aria-pressed',String(match))
     }
-    for (const panel of root.querySelectorAll<HTMLElement>('[data-info]')) {
-      panel.hidden = panel.dataset.info !== id
-      panel.querySelector<HTMLButtonElement>('.release')!.hidden = !pinned
-    }
+    for (const panel of panels) panel.hidden = panel.dataset.info !== id
   }
-  function release() { pinned = ''; inspect({id:active}) }
-  for(const item of targets) {
-    const id = item.dataset.part || item.dataset.region || item.dataset.pin!
-    const preview = () => { if (!pinned) inspect({id}) }
-    item.addEventListener('pointerenter', preview)
-    item.addEventListener('focus', preview)
-    item.addEventListener('click', () => {
-      pinned = pinned === id ? '' : id
-      inspect({id})
-      if (matchMedia('(max-width: 760px)').matches && aside.getBoundingClientRect().bottom > window.innerHeight)
-        aside.scrollIntoView({block:'start'})
+  for (const el of targets) {
+    const id = el.dataset.part || el.dataset.region || el.dataset.pin!
+    el.addEventListener('click',()=>{
+      selected = id
+      inspect(id)
+      if (matchMedia('(max-width:760px)').matches) {
+        const panel = root.querySelector('aside')!
+        if (panel.getBoundingClientRect().top > innerHeight - 130) panel.scrollIntoView({block:'center'})
+      }
     })
+    if (el.dataset.part) {
+      el.addEventListener('pointerenter',e=>{ if ((e as PointerEvent).pointerType === 'mouse') inspect(id) })
+      el.addEventListener('pointerleave',()=>inspect(selected))
+      el.addEventListener('focus',()=>inspect(id))
+      el.addEventListener('blur',()=>inspect(selected))
+    }
   }
-  for (const button of aside.querySelectorAll('.release')) button.addEventListener('click', release)
-  document.addEventListener('keydown', (event) => { if(event.key === 'Escape' && pinned) release() })
   function initial() {
-    const id = document.getElementById(location.hash.slice(1))?.dataset.part
-    if (id || location.hash === '#companies') {
-      pinned = id ?? 'assembly'
-      inspect({id:pinned})
-      if (matchMedia('(max-width: 760px)').matches) aside.scrollIntoView({block:'start'})
-    } else if (!active) inspect({id:'hands'})
+    const id = location.hash.slice('#part-'.length)
+    if (location.hash.startsWith('#part-') && [...panels].some(p=>p.dataset.info===id)) {
+      selected = id
+      root.scrollIntoView()
+    }
+    inspect(selected)
   }
   initial()
-  window.addEventListener('hashchange', initial)
+  window.addEventListener('hashchange',initial)
 </script>
 <style>
-  .explore { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(22rem,1fr); align-items:start; gap:1.75rem; margin-top:1.55rem; scroll-margin-top:7rem }
-  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem }
-  .feedback { margin:0 12% .5rem 37%; height:1rem; border:solid #a0b7b3; border-width:0 1px 1px; text-align:center; font-size:.75rem; color:#426460 }
-  .feedback span { position:relative; top:.35rem; padding:0 .4rem; background:white }
-  .diagram :global(button) { scroll-margin-top:10rem; font-size:.89rem; line-height:1.4; font-weight:600; padding:.48rem .35rem; border-block:1px solid var(--line); cursor:pointer; position:relative }
-  .diagram :global(.callout) { position:absolute }
-  .diagram :global(button span) { display:block; font-size:.76rem; font-weight:450; color:#526063 }
-  .diagram :global(button.active),.diagram :global(button:hover) { color:var(--link); background:#e9f5f2; border-color:#64a798 }
-  .diagram :global(button.active span) { color:var(--link) }
-  .flow button:not(:last-child)::after { content:'→'; position:absolute; right:-1.3rem; top:calc(50% - .8rem); color:#78858a; font-size:1.1rem }
-  aside { border:1px solid #d5e0df; border-top:3px solid #08786d; border-radius:3px; background:#fcfdfc; padding:1.05rem 1.15rem; font-size:.83rem; line-height:1.46; min-height:34rem; scroll-margin-top:6rem }
-  .chronology { margin-top:.85rem; border-top:1px solid var(--grid); padding-top:.35rem }
-  .chronology > div { display:grid; grid-template-columns:4.2rem 1fr; gap:.3rem; padding:.3rem 0 }
-  .chronology a { font-variant-numeric:tabular-nums; font-weight:550; font-size:.8rem }
-  details { margin-top:.7rem; font-size:.8rem }
-  summary { color:var(--link); cursor:pointer }
-  .line, .suppliers { display:flex; align-items:baseline; gap:.3rem .9rem; flex-wrap:wrap }
-  .line { justify-content:space-between }
-  .release { color:var(--link); cursor:pointer; font-size:.8rem }
-  h3 { font:1.65rem var(--serif) }
-  .suppliers { font-size:.79rem; margin-top:.5rem }
-  .market { display:block; background:#edf4f2; margin:.65rem 0; padding:.52rem .65rem; text-decoration:none }
-  .market b { font-size:1.05rem }
-  h4 { color:var(--ink-2); font-weight:600; font-size:.77rem; margin:.9rem 0 .2rem }
-  .fact { display:block; font-size:.82rem; margin-top:.55rem }
-  table { font-size:.76rem }
-  @media(max-width:1050px) {
-    .explore { grid-template-columns:1fr; gap:1.1rem }
-    aside { min-height:22rem }
-  }
-  @media(max-width:620px) {
-    .feedback { font-size:.64rem }
-    .flow { gap:.7rem }
-    .flow button:not(:last-child)::after { right:-.67rem; font-size:.7rem; top:40% }
-    .diagram :global(button) { font-size:.74rem; padding:.3rem .06rem }
-    .diagram :global(button span) { font-size:.65rem }
-    .diagram :global(.callout) { width:27% }
-    aside { min-height:24rem }
+  .explore { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(21rem,1fr); align-items:start; gap:2.5rem; margin-top:1.1rem }
+  .equation {position:relative;text-align:center;margin-top:1rem;font-size:1.15rem}
+  .equation a {color:inherit;text-decoration:none}
+  .equation span {position:absolute;right:0}
+  @media(max-width:400px) {.equation {font-size:1rem}}
+  aside {font-size:1.01rem;line-height:1.5;padding:.4rem 0;scroll-margin-top:6rem}
+  .suppliers {display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.5rem 0 1.15rem;font-size:.96rem}
+  .response {margin:.6rem 0}
+  .chronology {margin:.85rem 0;border-block:1px solid var(--grid);padding:.55rem 0;font-size:.94rem}
+  .chronology > div {display:grid;grid-template-columns:3rem 1fr;gap:.4rem;padding:.27rem 0}
+  .chronology a {font-weight:550}
+  .market,.fact {display:block;font-size:.94rem;margin-top:.62rem}
+  .market {padding-top:.4rem}
+  @media(max-width:850px) {
+    .explore {grid-template-columns:1fr;gap:.95rem}
+    aside {min-height:21rem}
   }
 </style>

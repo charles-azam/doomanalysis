@@ -1,0 +1,57 @@
+---
+import { atlasSources as ref } from '../data/robot-atlas.ts'
+import { shiftInputs } from '../data/robot-work.ts'
+import { market } from '../data/robotics.ts'
+import { labourThreshold } from '../model/robot-work.ts'
+const notes = '/technologies/robotics/notes.md'
+const tests = [
+  { title: 'Figure · household chores', source: ref.helix25, rows: [['From scratch', 9], ['Pretrained', 56]] },
+  { title: 'NVIDIA · 50 tasks new to the robot', source: ref.gr2, rows: [['No local demos',40],['One demo',71],['Five demos',95]] },
+] as const
+---
+<section id="models">
+  <h2>2 &ensp; Learning from examples</h2>
+  <div class="paired">
+    <figure>
+      {tests.map(test=><div class="trial">
+        <a href={test.source}>{test.title}</a>
+        {test.rows.map(([label,score])=><div class="bar"><span>{label}</span><div><i style={'width:'+score+'%'}></i></div><b>{score}%</b></div>)}
+      </div>)}
+      <figcaption><b>Figure 2.</b> Task success in two company studies. Compare results within each experiment.</figcaption>
+    </figure>
+    <div>
+      <p>Figure held the robot’s architecture and training tasks fixed. Adding examples of human activity before training helped it handle unfamiliar rooms.</p>
+      <p>NVIDIA’s <a href={ref.gr2}>GR00T 2</a> had seen the tasks in videos or on other machines. Five demonstrations supplied less than three minutes of data per task on the target robot.</p>
+      <p><i>Where stronger AI could help.</i> A model could replay failed attempts in simulation, train a recovery and try it on the machine. The test is how often a person still has to intervene.</p>
+    </div>
+  </div>
+</section>
+<slot/>
+<section id="companies">
+  <h2>5 &ensp; Market share and costs</h2>
+  <div class="paired">
+    <figure>
+      {market.map(m=><div class="bar"><span>{m.name}</span><div><i style={'width:'+m.share*100/30+'%'}></i></div><b>{m.share.toFixed(1)}%</b></div>)}
+      <figcaption><b>Figure 5.</b> Share of worldwide humanoid shipments in Q3 2026, including research and entertainment robots. <a href={ref.tracker}>Counterpoint</a></figcaption>
+    </figure>
+    <div id="work">
+      <p>At <a href={ref.gxo}>GXO</a>, Digit moved over 100,000 bins. At <a href={ref.bmw}>BMW</a>, Figure robots handled over 90,000 parts. Neither total tells us how much staff time the robots saved.</p>
+      <p><i>Illustrative break-even.</i> A ${shiftInputs.installedUSD.toLocaleString('en-US')} robot costing <a href={notes}>${labourThreshold.rows[1].annualUSD.toLocaleString('en-US')} a year</a> must save about <a href={notes}>{Math.round(labourThreshold.rows[1].rates[1].netHours)} hours</a> at $20 an hour, after supervision and rework.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .paired {display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:start}
+  .paired p+p {margin-top:.75rem}
+  .trial+.trial {margin-top:.85rem}
+  .trial a {display:inline-block;margin-bottom:.3rem}
+  .bar {display:grid;grid-template-columns:8.2rem 1fr 3.45rem;gap:.45rem;align-items:center;font-size:.98rem;line-height:1.95}
+  .bar i {display:block;background:#0b695f;height:.72rem;transform-origin:left}
+  .bar div {background:#eff2f1}
+  .bar b {text-align:right;font-weight:400}
+  .trial .bar:nth-child(2) i,#companies .bar:last-of-type i {background:#899894}
+  #companies .bar {line-height:2.1}
+  #companies .bar div {background:transparent}
+  @media(max-width:450px){.bar {font-size:.89rem;grid-template-columns:7.25rem 1fr 3rem}}
+  @media(max-width:800px){.paired {grid-template-columns:1fr;gap:1.2rem}}
+</style>

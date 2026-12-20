@@ -12,6 +12,14 @@ export const projections = [0.2, 0.3, 0.4, threshold].map((growth) => ({
   shipped2050: fleetAt({ ...currentScale, growth }).shipped,
 }))
 
+export const fleetSeries = projections.map(({ growth }) => ({
+  growth,
+  years: Array.from({ length: currentScale.end - currentScale.base.year + 1 }, (_, index) => {
+    const year = currentScale.base.year + index
+    return { year, ...fleetAt({ ...currentScale, growth, end: year }) }
+  }),
+}))
+
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
 export const rows = projections.map(({ growth, fleet2035, fleet2050, shipped2050 }) => ({
   growth: growth === threshold ? `≈${(growth * 100).toFixed(1)}%` : `${growth * 100}%`,

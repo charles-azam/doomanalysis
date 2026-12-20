@@ -1,0 +1,43 @@
+---
+import { atlasSources, milestones, indexMethod, abilityAxes, experiments } from '../data/robot-atlas.ts'
+import { modelHistory, horizon } from '../data/robot-research.ts'
+import { pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
+
+---
+<section id="index-key"><h3>Scoring rules</h3>
+    <p>Each level adds five points to the total.</p>
+    {indexMethod.map((text) => <p>{text}</p>)}
+    <div class="rules">
+      {abilityAxes.map(([axis,...levels]) => <div><b>{axis}</b>{levels.map((level,i) => <div>{i+1} · {level}</div>)}</div>)}
+    </div>
+    <table><thead><tr><th>Year</th><th>Levels in order above</th><th>Points</th></tr></thead>
+      <tbody>
+        {milestones.map(({year,grades,score}) => <tr><th>{year}</th><td>{grades.join(' · ')}</td><td>{score}</td></tr>)}
+      </tbody>
+    </table>
+  </section>
+  <div class="findings">
+    <div><b>Index pace · our ratings</b>
+      {pace.map(({from,to,perYear}) => <div>{from}–{to} &nbsp; <strong>+{perYear.toFixed(2)} pts/year</strong></div>)}
+      <p>Our selection favours recent work. The slope alone cannot isolate AI’s contribution.</p>
+    </div>
+    {experiments.map(({title,value,detail,source}) => <div><b>{title}</b><a href={atlasSources[source]}>{value} ↗</a><p>{detail}</p></div>)}
+    <div><b>Recovery target · hypothetical</b>
+      <a href="/technologies/robotics/notes.md">{recovery.recoveries} of {recovery.misses} misses</a>
+      <p>Assume <a href={atlasSources.gemini}>Apollo 2’s {recovery.successPercent}%</a> on first tries. To need just one human reset per 1,000 picks, a robot must fix {recovery.recoveryPercent}% of misses itself.</p>
+    </div>
+  </div>
+  <section class="breakthroughs">
+    <h3>Model releases and experiments</h3>
+    <p>Company tests · Each result applies to its own machines and tasks · A specialist learns one job, a generalist shares training across jobs.</p>
+    <p><a href={atlasSources.pi1}>Physical Intelligence</a> · {horizon.series.map(([name,time]) => name+' '+time).join(' → ')}. {horizon.definition}</p>
+    {[...modelHistory].reverse().map(([date,model,change,detail,source]) => (
+          <div class="entry"><time>{date}</time><a href={atlasSources[source]}>{model} ↗</a><div><b>{change}</b> · {detail}</div></div>
+    ))}
+  </section>
+<style>
+  .rules,.findings {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:1.2rem 0;font-size:.94rem}
+  .findings > div > * {display:block}
+  .entry {display:grid;grid-template-columns:5rem 13rem 1fr;gap:1rem;border-top:1px solid var(--line);padding:.6rem 0}
+  @media(max-width:680px){.entry {grid-template-columns:5rem 1fr;gap:.2rem}.entry div {grid-column:1/-1}}
+</style>

@@ -2,10 +2,14 @@
 import Base from '../../layouts/Base.astro'
 import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../model/robot-atlas.ts'
+import 'computer-modern/cmu-serif.css'
+import RobotBenchmarks from '../../components/RobotBenchmarks.astro'
+import RobotScale from '../../components/RobotScale.astro'
+import RobotHistoryNotes from '../../components/RobotHistoryNotes.astro'
 import RobotHistory from '../../components/RobotHistory.astro'
 import RobotFinger from '../../components/RobotFinger.astro'
 import RobotExplorer from '../../components/RobotExplorer.astro'
-import { atlasSources as ref } from '../../data/robot-atlas.ts'
+import { atlasSources as ref, parts } from '../../data/robot-atlas.ts'
 import { carInputs, comparisons, torque, jointSetYield } from '../../model/robot-atlas.ts'
 import RobotWork from '../../components/RobotWork.astro'
 import { references, firstNineMonths, reviewDate } from '../../data/robotics.ts'
@@ -16,116 +20,128 @@ const numbers = new Intl.NumberFormat('en-US')
 ---
 <Base active="robotics" title="Humanoid robots" description="Explore thirty years of humanoid robot capabilities, the AI models and components behind them, and scenarios for cost and production through 2050.">
   <article class="robotics">
-    <div class="heading">
+    <header class="title">
       <h1>Humanoid robots</h1>
-      <p>{reviewDate} &nbsp;·&nbsp; <a href={notes} download="robotics.md">Markdown ↓</a> &nbsp; <a href="/technologies/robotics/data.json" download="robotics.json">JSON ↓</a></p>
-    </div>
-
+      <p>{reviewDate}</p>
+    </header>
     <p class="lead">In 1996, Honda’s P2 could <a href={ref.p2}>climb stairs</a>. In 2026, Figure tested a humanoid on three chores in 30 unfamiliar homes. It finished the job in <a href={ref.helix25}>56% of trials</a>.</p>
-    <nav class="sections" aria-label="Robotics sections">
-      <a href="#capabilities">Milestones</a><a href="#models">AI models</a><a href="#engineering">Components</a>
-      <a href="#companies">Market shares</a><a href="#work">Work &amp; costs</a><a href="#scale">Production</a>
-    </nav>
     <RobotHistory/>
-    <div class="block">
+    <RobotBenchmarks>
       <RobotExplorer/>
-      <details class="calc"><summary>Engineering limits · batteries, computing, gearing and hands</summary>
-      <section id="limits" class="block">
-        <h2>Engineering limits</h2>
-        <p>Illustrative calculations for different machines · Each example separates a published specification or test from our assumptions.</p>
+      <RobotScale/>
+    </RobotBenchmarks>
+    <div class="endnotes">
+      <details id="appendix">
+        <summary>Appendix &ensp;·&ensp; Data, scoring and calculations</summary>
+        <RobotHistoryNotes/>
+        <section>
+          <h3>From training to assembly</h3>
+          <p>Inspect each stage in <a href="#engineering">Figure 3</a>.</p>
+          <div class="stages">
+            {parts.slice(8).map(part=><div>
+              <a href={'#part-'+part.id}>{part.name}</a>
+              <span>{part.category}</span>
+              <span>{part.suppliers.map(([name,source],i)=><>{i>0?' · ':''}<a href={ref[source]}>{name}</a></>)}</span>
+            </div>)}
+          </div>
+        </section>
+        <section id="limits" class="block">
+          <h2>Engineering limits</h2>
+          <p>Illustrative calculations for different machines · Each example separates a published specification or test from our assumptions.</p>
+          <div class="ledger">
+            {engineeringTests.map(({id,name,fact,result,source,math,fix}) => (
+              <div class="record" id={'limit-'+id}>
+                <div><h3>{name}</h3><a href={notes} class="reading">{result}</a><small><a href={ref[source]}>{fact} ↗</a></small></div>
+                <div>{math}</div><div><b>What would help</b> · {fix}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+        <RobotFinger/>
+        <div class="evidence">
+          <div><h3>Reach multiplies torque</h3>
+            <p>Hold <a href={notes}>5 kg at 20 cm</a> and the joint needs {torque[0].toFixed(1)} N·m. At 60 cm it needs {torque[1].toFixed(1)} N·m, before counting the arm itself.</p></div>
+          <div><h3>Heat limits endurance</h3>
+            <p>Triple the torque with the same motor and gearing. If current triples, <a href={notes}>resistive heating rises ninefold</a>. A brief lift tells you little about a shift.</p></div>
+          <div><h3>Failures compound</h3>
+            <p>With <a href={notes}>30 independent joints at 99% first-pass yield each</a>, only {(100 * jointSetYield).toFixed(0)}% of sets pass together. Figure runs <a href={ref.botq}>over 80 checks</a> per robot.</p></div>
+        </div>
+
+      <div class="block"><RobotWork/></div>
+      <section class="block" id="scenarios"><h3>Superintelligence · four ways to test its impact</h3>
+        <p>In the task models above, faster AI halves errors every six years instead of 16. The combined scenario also improves speed and uptime. Factory growth is a separate calculation.</p>
         <div class="ledger">
-          {engineeringTests.map(({id,name,fact,result,source,math,fix}) => (
-            <div class="record" id={'limit-'+id}>
-              <div><h3>{name}</h3><a href={notes} class="reading">{result}</a><small><a href={ref[source]}>{fact} ↗</a></small></div>
-              <div>{math}</div><div><b>What would help</b> · {fix}</div>
-            </div>
+          <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
+          {siMechanisms.map(([name,detail,source,mechanism,test]) => (
+            <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
           ))}
         </div>
       </section>
-      <RobotFinger/>
-      <div class="evidence">
-        <div><h3>Reach multiplies torque</h3>
-          <p>Hold <a href={notes}>5 kg at 20 cm</a> and the joint needs {torque[0].toFixed(1)} N·m. At 60 cm it needs {torque[1].toFixed(1)} N·m, before counting the arm itself.</p></div>
-        <div><h3>Heat limits endurance</h3>
-          <p>Triple the torque with the same motor and gearing. If current triples, <a href={notes}>resistive heating rises ninefold</a>. A brief lift tells you little about a shift.</p></div>
-        <div><h3>Failures compound</h3>
-          <p>With <a href={notes}>30 independent joints at 99% first-pass yield each</a>, only {(100 * jointSetYield).toFixed(0)}% of sets pass together. Figure runs <a href={ref.botq}>over 80 checks</a> per robot.</p></div>
-      </div>
-      </details>
-    </div>
+      <section class="block" id="cost"><h3>Advertised prices · December 2026</h3>
+        {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
+        <small>Both offers exclude some costs of operating a production station.</small>
+      </section>
 
-    <div class="block"><RobotWork/></div>
-    <details class="calc" id="scenarios">
-      <summary>Superintelligence · four ways to test its impact</summary>
-      <p>In the task models above, faster AI halves errors every six years instead of 16. The combined scenario also improves speed and uptime. Factory growth is a separate calculation.</p>
-      <div class="ledger">
-        <div class="record headings"><b>Current evidence</b><b>How SI could help</b><b>Test before counting the gain</b></div>
-        {siMechanisms.map(([name,detail,source,mechanism,test]) => (
-          <div class="record"><div><h3>{name}</h3><a href={ref[source]}>{detail} ↗</a></div><div>{mechanism}</div><div>{test}</div></div>
-        ))}
-      </div>
-    </details>
-    <details class="calc" id="cost">
-      <summary>Advertised prices · December 2026</summary>
-      {offers.map(({product,price,scope,source}) => <div class="offer"><a href={ref[source]}>{product} · {price} ↗</a><p>{scope}</p></div>)}
-      <small>Both offers exclude some costs of operating a production station.</small>
-    </details>
-
-    <section id="scale" class="block">
-      <h2>One billion robots in service by 2050</h2>
-      <p>Hypothetical target · Work backwards from a billion active units. Count all humanoids, including research and entertainment units.</p>
-      <div class="take">
-        <div><h3>Starting volume</h3><a href={references.tracker}>Counterpoint estimates over {numbers.format(firstNineMonths)} shipments through September 2026</a>. Extend the nine-month pace to a year and round to <a href={notes}>{numbers.format(currentScale.base.units)}</a>.</div>
-        <div><h3>Replacement cycle</h3>Assume every robot enters service immediately and retires after {currentScale.life} years. Only shipments from 2041–50 remain. Their sum must reach a billion, averaging 100 million a year.</div>
-      </div>
-      <ol class="chain">
-        <li><a href={notes}>{rows.at(-1)?.growth}</a><span>annual shipment growth</span><small>Constant from 2026</small></li>
-        <li><a href={notes}>{rows.at(-1)?.annual}</a><span>new robots in 2050</span><small>{comparisons.annualRatio.toFixed(1)}× 2025 car production</small></li>
-        <li><a href={notes}>{requirements.map(({motors}) => (motors / 1e9).toFixed(1)).join('–')}B</a><span>joint motors in 2050</span><small><a href={references.unitree}>{scaleTest.motorsPerUnit.join('–')} per robot · Unitree G1 range</a></small></li>
-        <li><a href={notes}>{requirements.map(({magnetTonnes}) => Math.round(magnetTonnes / 1000)).join('–')} kt</a><span>magnets in 2050</span><small>Assume {scaleTest.assumedMagnetGramsPerMotor} g per motor · no spares</small></li>
-      </ol>
-      <details class="calc"><summary>Slower growth · {rows[1].growth} a year puts {rows[1].late} robots in service</summary>
-        <table class="rates">
-          <thead><tr><th>Annual growth</th><th>Fleet 2035</th><th>Fleet 2050</th><th>Built in 2050</th></tr></thead>
-          <tbody>{rows.map(({growth,early,late,annual}) => <tr><th><a href={notes}>{growth}</a></th><td>{early}</td><td>{late}</td><td>{annual}</td></tr>)}</tbody>
-        </table>
-      </details>
-    </section>
-
-    <details class="calc" id="cars"><summary>Car factories · weight, line speed and labour per machine</summary>
-      <h2>Car production as a benchmark</h2>
-      <p>2025 worldwide · <a href={ref.cars}>78.7 million cars · ACEA</a> · <a href={ref.vehicles}>96.4 million motor vehicles overall · OICA</a></p>
-      <div class="plots">
-        <div class="contrast">
-          <h3>About {comparisons.massRatio.toFixed(0)} robots by weight</h3>
-          <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
-          <h3>One minute versus one hour</h3>
-          {factoryEvidence.map(([name,detail,source]) => <p><a href={ref[source]}>{name} ↗</a> · {detail}</p>)}
-          <p><strong>Our assessment</strong> · Toyota has had years to balance work across stations. Figure was still qualifying suppliers. The sources give no breakdown of the gap or comparable labour hours per machine.</p>
+      <section id="fleet" class="block">
+        <h2>One billion robots in service by 2050</h2>
+        <p>Hypothetical target · Work backwards from a billion active units. Count all humanoids, including research and entertainment units.</p>
+        <div class="take">
+          <div><h3>Starting volume</h3><a href={references.tracker}>Counterpoint estimates over {numbers.format(firstNineMonths)} shipments through September 2026</a>. Extend the nine-month pace to a year and round to <a href={notes}>{numbers.format(currentScale.base.units)}</a>.</div>
+          <div><h3>Replacement cycle</h3>Assume every robot enters service immediately and retires after {currentScale.life} years. Only shipments from 2041–50 remain. Their sum must reach a billion, averaging 100 million a year.</div>
         </div>
-        <div>
-          <h3>Equal factory labour budget</h3>
-          <p>Hypothetical · Assume enough tooling, chips and actuators.</p>
+        <ol class="chain">
+          <li><a href={notes}>{rows.at(-1)?.growth}</a><span>annual shipment growth</span><small>Constant from 2026</small></li>
+          <li><a href={notes}>{rows.at(-1)?.annual}</a><span>new robots in 2050</span><small>{comparisons.annualRatio.toFixed(1)}× 2025 car production</small></li>
+          <li><a href={notes}>{requirements.map(({motors}) => (motors / 1e9).toFixed(1)).join('–')}B</a><span>joint motors in 2050</span><small><a href={references.unitree}>{scaleTest.motorsPerUnit.join('–')} per robot · Unitree G1 range</a></small></li>
+          <li><a href={notes}>{requirements.map(({magnetTonnes}) => Math.round(magnetTonnes / 1000)).join('–')} kt</a><span>magnets in 2050</span><small>Assume {scaleTest.assumedMagnetGramsPerMotor} g per motor · no spares</small></li>
+        </ol>
+
           <table class="rates">
-            <thead><tr><th scope="col">Robot hours ÷ car hours</th><th scope="col">Robots per car</th><th scope="col">Robots per year</th></tr></thead>
-            <tbody>{comparisons.rates.map(({effort,robotsPerCar,annual}) => (
-              <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>
-            ))}</tbody>
+            <thead><tr><th>Annual growth</th><th>Fleet 2035</th><th>Fleet 2050</th><th>Built in 2050</th></tr></thead>
+            <tbody>{rows.map(({growth,early,late,annual}) => <tr><th><a href={notes}>{growth}</a></th><td>{early}</td><td>{late}</td><td>{annual}</td></tr>)}</tbody>
           </table>
-          <p class="method"><b>Parallel testing · hypothetical</b> {lineExample}</p>
-        </div>
-      </div>
-    </details>
 
+      </section>
+
+      <section class="block" id="cars">
+        <h2>Car production as a benchmark</h2>
+        <p>2025 worldwide · <a href={ref.cars}>78.7 million cars · ACEA</a> · <a href={ref.vehicles}>96.4 million motor vehicles overall · OICA</a></p>
+        <div class="plots">
+          <div class="contrast">
+            <h3>About {comparisons.massRatio.toFixed(0)} robots by weight</h3>
+            <p><a href={ref.tesla}>Tesla Model 3 Standard RWD · {numbers.format(carInputs.model3Kg)} kg maximum curb mass in China</a> ÷ <a href={ref.f03}>Figure 03 · 61 kg</a>. This compares mass alone.</p>
+            <h3>One minute versus one hour</h3>
+            {factoryEvidence.map(([name,detail,source]) => <p><a href={ref[source]}>{name} ↗</a> · {detail}</p>)}
+            <p><strong>Our assessment</strong> · Toyota has had years to balance work across stations. Figure was still qualifying suppliers. The sources give no breakdown of the gap or comparable labour hours per machine.</p>
+          </div>
+          <div>
+            <h3>Equal factory labour budget</h3>
+            <p>Hypothetical · Assume enough tooling, chips and actuators.</p>
+            <table class="rates">
+              <thead><tr><th scope="col">Robot hours ÷ car hours</th><th scope="col">Robots per car</th><th scope="col">Robots per year</th></tr></thead>
+              <tbody>{comparisons.rates.map(({effort,robotsPerCar,annual}) => (
+                <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>
+              ))}</tbody>
+            </table>
+            <p class="method"><b>Parallel testing · hypothetical</b> {lineExample}</p>
+          </div>
+        </div>
+      </section>
+
+      </details>
+      <div class="download"><a href={notes} download="robotics.md">Markdown</a> &ensp; <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></div>
+    </div>
     <script>
       function reveal() {
         const node = document.getElementById(location.hash.slice(1))
         if (!node) return
-        const fold = node.closest('details')
-        if (fold && !fold.open) {
+        let fold = node.closest('details')
+        if (!fold) return
+        while (fold) {
           fold.open = true
-          node.scrollIntoView()
+          fold = fold.parentElement?.closest('details') ?? null
         }
+        node.scrollIntoView()
       }
       reveal()
       window.addEventListener('hashchange', reveal)
@@ -134,16 +150,61 @@ const numbers = new Intl.NumberFormat('en-US')
 </Base>
 
 <style is:global>
+.research-paper {
+  --serif: "CMU Serif", "Latin Modern Roman", Georgia, serif;
+  --sans: var(--serif);
+  font-family:var(--serif);
+  color:#141817;
+  font-weight:500;
+  -webkit-font-smoothing:auto;
+}
+.research-paper > header {position:static;background:white}
+.research-paper > header > div {max-width:65rem;margin:auto;padding-block:1.1rem .7rem;border-bottom:1px solid #444}
+.research-paper > header > div > a {background:transparent;color:inherit;padding:0;letter-spacing:.04em}
+.research-paper > header img {display:none}
+.research-paper > header .pill-group, .research-paper > header .pill {background:transparent;box-shadow:none;border:0;border-radius:0;color:inherit}
+.research-paper > header .pill {padding:.1rem .65rem;font-size:.98rem;font-weight:500}
+.research-paper > header .pill[aria-current],.research-paper > header .pill:hover {text-decoration:underline;text-underline-offset:.25rem}
+.research-paper > footer > div {max-width:65rem;margin:auto}
+.research-paper > main {padding-top:0}
 .robotics {
-  & { max-width: 70rem; margin: auto; font-size: .9rem; line-height: 1.4; --link: #08675f }
-  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .65rem }
-  h1, h2 { font-family: var(--serif); line-height: 1.14; letter-spacing: -.025em }
-  h1 { font-size: clamp(2.15rem, 4vw, 2.85rem) }
-  h2 { font-size: 1.65rem; margin-bottom: .28rem }
-  p, small, thead th { font-size: .8125rem; color: var(--ink-2) }
-  a { color: var(--link); text-underline-offset: .19em; text-decoration: underline; text-decoration-color: #9abdb8 }
-  a:hover, a:focus-visible { text-decoration-color: currentColor }
-  section { scroll-margin-top: 7rem }
+  & {max-width:62.5rem;margin:auto;font-size:1.08rem;line-height:1.45;--link:#075d56;--line:#c5cac8}
+  .title {text-align:center;margin:2.55rem 0 1.1rem}
+  .title p {margin-top:.65rem;font-size:1.06rem}
+  h1 {font-size:clamp(2.4rem,4vw,3rem);font-weight:500;line-height:1.1}
+  h2 {font-size:1.58rem;font-weight:700;line-height:1.2;margin:2.35rem 0 1.2rem;text-wrap:balance}
+  h3 {font-weight:700;font-size:1.17rem;line-height:1.25}
+  b,strong {font-weight:700}
+  .lead {max-width:40rem;margin:1.25rem auto 1.7rem;text-align:center;font-size:1.14rem;line-height:1.45;text-wrap:pretty}
+  figcaption {margin-top:.75rem;font-size:.98rem;line-height:1.38;color:#303632}
+  a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#adc2bd}
+  a:hover,a:focus-visible {text-decoration-color:currentColor}
+  :is(section,details,[id]) {scroll-margin-top:2rem}
+  a:focus-visible, button:focus-visible, svg:focus-visible {outline:2px solid var(--link);outline-offset:3px}
+  .endnotes {position:relative;border-block:1px solid #666;padding:.95rem 0;margin-top:2.5rem}
+  .endnotes summary {cursor:pointer;color:var(--link)}
+  #appendix > summary {font-size:1.05rem;width:fit-content}
+  .download {position:absolute;right:0;top:1.02rem;font-size:.96rem}
+  #appendix {font-size:1rem}
+  #appendix > section,#appendix > div {margin-top:1.5rem}
+  #appendix h3 {margin:.75rem 0 .45rem}
+  #appendix p {font-size:.98rem;color:#37413f}
+  #appendix small {display:block}
+  .stages > div {display:grid;grid-template-columns:7rem 1fr 1fr;gap:.45rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+  @media(max-width:660px){.stages > div {grid-template-columns:1fr}}
+  @media print {
+    .download,.motion {display:none}
+    figure,.history,.paired,.growth,.explore {break-inside:avoid}
+    h2 {break-after:avoid}
+  }
+  #appendix h2 {font-size:1.25rem}
+  @media(max-width:767px) {
+    .title {margin:1.55rem 0 1rem}
+    .lead {font-size:1.06rem;text-align:left}
+    h2 {font-size:1.36rem;margin:1.9rem 0 1rem}
+    & {font-size:1.01rem}
+    .download {position:static;margin-top:.7rem}
+  }
   table { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; text-align: left }
   tr { border-bottom: 1px solid var(--grid) }
   thead tr, tbody tr:last-child { border-color: var(--line) }
@@ -159,8 +220,6 @@ const numbers = new Intl.NumberFormat('en-US')
   strong { font-weight:550 }
   .chain, .plots { display:grid; margin-top:1.5rem }
   .evidence { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem; font-size:.845rem; border-top:1px solid var(--grid); padding-top:1.15rem }
-  #capabilities h3, #engineering h3 { font:1.45rem/1.16 var(--serif); margin-bottom:.62rem }
-  h3 { font-weight:600; font-size:1rem; margin-bottom:.2rem }
   .chain { grid-template-columns:repeat(4,1fr); margin:1.35rem 0 .4rem; gap:3rem }
   .chain li { position:relative }
   .chain li + li::before { content:'→'; position:absolute; left:-2.7rem; top:.17rem; font-size:1.45rem; color:#858f90 }
@@ -169,14 +228,8 @@ const numbers = new Intl.NumberFormat('en-US')
   .chain span { font-weight:550 }
   .chain small { font-size:.77rem }
   .plots { grid-template-columns:1fr 1fr; gap:2.5rem }
-  .sections { display:flex; gap:.7rem 1.4rem; flex-wrap:wrap; margin-bottom:1.55rem; font-size:.84rem }
-  p.lead { font:1.16rem/1.45 var(--serif); max-width:42rem; color:var(--ink); margin:.6rem 0 1rem }
-  @media(max-width:590px) {
-    p.lead {font-size:1.04rem}
-    .sections {font-size:.77rem; gap:.45rem 1rem; margin-bottom:1.25rem}
-  }
-  summary {cursor:pointer}
-  details {scroll-margin-top:6rem}
+
+
   @media (max-width:1050px) {
     .plots { gap:1.2rem }
     .chain { gap:1.3rem }
@@ -192,15 +245,6 @@ const numbers = new Intl.NumberFormat('en-US')
   @media (max-width:590px) {
     .block { padding-top:1.3rem; margin-top:1.8rem }
     .chain li > a { font-size:1.55rem }
-  }
-  @media (max-width: 1050px) {
-    & { max-width: 44rem }
-  }
-  @media (max-width: 590px) {
-    & { font-size: .8125rem }
-    h2 { font-size: 1.45rem }
-    p, thead th, small { font-size: .75rem }
-    th, td { padding: .5rem .22rem }
   }
   .ledger { margin-top:1.15rem; border-bottom:1px solid var(--line) }
   .ledger .record { display:grid; grid-template-columns:1fr 1.25fr 1.28fr; gap:1.9rem; padding:.95rem 0; border-top:1px solid var(--grid); font-size:.84rem; line-height:1.55; scroll-margin-top:6rem }
@@ -227,5 +271,10 @@ const numbers = new Intl.NumberFormat('en-US')
   @media(max-width:1050px) {
     .take {grid-template-columns:1fr; gap:.85rem}
   }
+}
+@media(max-width:767px){
+  .research-paper > header > div {justify-content:center;border:none;padding:.75rem 0 .35rem}
+  .research-paper > header > nav {border-bottom:1px solid #777;justify-content:space-evenly}
+  .research-paper > header .pill {font-size:.82rem;padding:.24rem .12rem}
 }
 </style>

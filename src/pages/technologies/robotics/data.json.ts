@@ -6,7 +6,7 @@ import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYi
 import { labourThreshold, studies } from '../../../model/robot-work.ts'
 import { shiftMethod, shiftInputs } from '../../../data/robot-work.ts'
 import {
-  currentScale, projections, requirements, scaleTest,
+  currentScale, projections, fleetSeries, requirements, scaleTest,
 } from '../../../model/robotics-research.ts'
 
 export function GET() {
@@ -21,7 +21,7 @@ export function GET() {
     illustrativeFleetScenarios: {
       assumptions: currentScale, baseSource: 'tracker', janSep2026UnitsOver: firstNineMonths,
       method: 'Annualise the nine-month lower bound and round to one significant digit. All shipments enter service for ten years.',
-      growthUnit: 'fraction per year', finalRowFleetTarget: target, projections,
+      growthUnit: 'fraction per year', finalRowFleetTarget: target, projections, fleetSeries,
       annualInputsAtTarget: { ...scaleTest, motorCountSource: 'unitree', requirements },
     },
     illustrativeWorkScenarios: { labourThreshold, shiftInputs, shiftMethod, lineTimingSource: 'wrist', siMechanisms, studies },
