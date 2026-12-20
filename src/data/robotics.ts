@@ -57,32 +57,32 @@ export const firstHalf = {
 export const productExamples: Record<string, {
   model: string; spec: string; url: string; customers: string
   heightMm: number; heightSource: string; base: 'Wheels' | 'Legs'
-  capability: string; taskSource: string
+  task: string; capability: string; taskSource: string
 }> = {
   AGIBOT: {
     model: 'G2', spec: 'Rated for 5 kg per arm', url: 'https://www.agibot.com/products/G2', customers: 'Chimelong parks · Longcheer factories',
     heightMm: 1795, heightSource: 'https://agibot.com/DOCS/OS/g2-user-manual', base: 'Wheels',
-    capability: 'Loaded and assembled parts in a factory pilot', taskSource: 'https://agibot.com/news/newsroom/post-130',
+    task: 'Assembly', capability: 'Loaded and assembled parts in a factory pilot', taskSource: 'https://agibot.com/news/newsroom/post-130',
   },
   Unitree: {
     model: 'G1', spec: 'Base G1 · Payload depends on arm position · From $13,500', url: 'https://www.unitree.com/g1/', customers: 'Research labs · entertainment fleets',
     heightMm: 1320, heightSource: 'https://www.unitree.com/g1/', base: 'Legs',
-    capability: 'Walks on two legs. Each arm lifts up to ≈2 kg', taskSource: 'https://www.unitree.com/g1/',
+    task: 'Walking', capability: 'Walks on two legs and lifts up to about 2 kg per arm in the base configuration', taskSource: 'https://www.unitree.com/g1/',
   },
   UBTECH: {
     model: 'Walker S2', spec: '15 kg with both arms', url: 'https://www.ubtrobot.com/en/humanoid/products/walker-s2', customers: 'Reception · exhibitions · auto plants',
     heightMm: 1760, heightSource: 'https://docs.ubtrobot.com/walker-s2-edu/docs/user-guide/6/', base: 'Legs',
-    capability: 'Lifts 15 kg and swaps its own battery', taskSource: 'https://www.ubtrobot.com/en/humanoid/products/walker-s2',
+    task: 'Lifting', capability: 'Lifts 15 kg and swaps its own battery', taskSource: 'https://www.ubtrobot.com/en/humanoid/products/walker-s2',
   },
   'Booster Robotics': {
     model: 'K1', spec: '22 degrees of freedom', url: 'https://docs.booster.tech/docs/product-manual/k1/getting-started/overview/', customers: 'Schools · robot competitions',
     heightMm: 950, heightSource: 'https://docs.booster.tech/docs/product-manual/k1/getting-started/specifications', base: 'Legs',
-    capability: 'Tracks, chases and kicks a football on its own', taskSource: 'https://docs.booster.tech/docs/product-manual/k1/getting-started/overview/',
+    task: 'Football', capability: 'Tracks, chases and kicks a football on its own', taskSource: 'https://docs.booster.tech/docs/product-manual/k1/getting-started/overview/',
   },
   Galbot: {
     model: 'G1', spec: '5 kg per wrist · interchangeable grippers', url: 'https://galbot.com/g1/', customers: 'Meituan pharmacies · retail stores',
     heightMm: 1730, heightSource: 'https://galbot.com/g1/', base: 'Wheels',
-    capability: 'Picks store orders with suction cups or grippers', taskSource: 'https://galbot.com/g1/',
+    task: 'Picking', capability: 'Picks store orders with suction cups or grippers', taskSource: 'https://galbot.com/g1/',
   },
 }
 export const profiles: Record<string, string> = {

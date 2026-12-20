@@ -90,9 +90,11 @@ export const milestones = ([
 ] as const satisfies readonly { year: number; grades: Grades; title: string; name: string; kind: string; story: string; limit: string; source: Source }[]).map((m) => ({ ...m, score: ability(m) }))
 
 export const indexMethod = [
-  'Our invented robotics ability index adds five AI-assisted editorial ratings. We weight them equally because we have no data to calibrate their relative importance. Each runs from 0 to 4, worth five points per level. Zero means no example credited here. We keep the highest credited level on each axis across selected humanoids, plus a standalone hand for dexterity and learned control. The separate model tests include other robots.',
-  'Dates mark selected examples, not necessarily firsts. Lines interpolate between them. The slope depends on selection, scoring and gaps in coverage. A 50 does not mean half of human ability.',
-  'The index is historical. Each shift calculation uses task times and error rates independently of these ratings.',
+  'We invented this scale to compare milestones. A score of 60 does not mean a robot has 60% of human ability.',
+  'We assigned each skill a level from 0 to 4 with AI assistance. Each level adds five points. We gave the five skills equal weight because we lack evidence for different weights.',
+  'Each skill keeps its highest rating so far across the examples we selected. Zero means we have yet to credit an example. We included a standalone hand for dexterity and learned control.',
+  'The dates mark selected examples. Earlier examples may exist. The line connects our ratings. Its slope depends on which milestones we chose and how we scored them.',
+  'The work calculations use task times and error rates independently of this index.',
 ]
 
 export const experiments = [

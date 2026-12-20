@@ -8,11 +8,11 @@ const labels = new Map([
 ])
 ---
 <section id="capabilities">
-  <h2>Robotic ability, 1996–2026</h2>
-  <p>Our <a href="#index-key">invented index</a> combines milestones across machines. Drag along the curve to see which skills changed.</p>
+  <h2>Robotics milestones, 1996–2026</h2>
+  <p><strong>We invented this scale</strong> to rate five skills across different robots. <a href="#index-key">Scoring rules</a></p>
   <div class="history">
     <figure>
-      <svg viewBox="0 0 710 354" role="slider" tabindex="0" aria-label="Robotics milestone" aria-valuemin="1996" aria-valuemax="2026" aria-valuenow="2026" aria-valuetext="2026, Figure Helix 2.5, 60 points">
+      <svg viewBox="0 0 710 354" role="slider" tabindex="0" aria-label="Invented ability index, our editorial rating across robots by year" aria-valuemin="1996" aria-valuemax="2026" aria-valuenow="2026" aria-valuetext="2026, Figure Helix 2.5, 60 points">
         <defs>
           <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
             <stop stop-color="#07655d" stop-opacity=".16"/><stop offset="1" stop-color="#07655d" stop-opacity=".01"/>
@@ -22,7 +22,7 @@ const labels = new Map([
           <g><line x1="43" x2="673" y1={y(v)} y2={y(v)} stroke="#d4d7d4" stroke-dasharray="3 4"/>
           <text x="32" y={y(v)+6} text-anchor="end">{v}</text></g>
         ))}
-        <text x="43" y="21" font-style="italic">Ability index</text>
+        <text x="43" y="21" font-weight="600">Ability index (invented)</text>
         <path d="M43 40V310H673" fill="none" stroke="#313937"/>
         <polygon points={line+' 673,310 43,310'} fill="url(#wash)"/>
         <polyline points={line} class="curve" fill="none" stroke="#07655d" stroke-width="3"/>
@@ -49,7 +49,7 @@ const labels = new Map([
       </div>
       {milestones.map(m=>(
         <div data-story={m.year} hidden={m.year!==2026}>
-          <div class="score"><a href="#index-key">{m.score} / 100</a></div>
+          <div class="score"><a href="#index-key"><span>Our rating</span> {m.score} / 100</a></div>
           <div class="grades">
             {m.grades.map((v,i)=><div title={v?abilityAxes[i][v]:'No milestone'}>
               <span>{abilityAxes[i][0]}</span><b>{v*5}</b>
@@ -126,7 +126,10 @@ const labels = new Map([
   .pager button:disabled {opacity:.4;cursor:default}
   .year,.score {font-size:1.32rem;font-weight:650;font-variant-numeric:tabular-nums}
   .score {text-align:right;line-height:2.2rem}
+  .score span {font-size:.77rem;font-weight:500;vertical-align:middle}
   .score a,h3 a {text-decoration:none}
+  .score a:hover {text-decoration:underline}
+  @media(max-width:380px){.score {font-size:1.04rem}.score span {font-size:.67rem}.pager {gap:.36rem}}
   .grades {display:flex;clear:both;gap:.4rem;padding:.7rem 0 1rem}
   .grades div {flex:1;font-size:.7rem;color:#445b78;text-align:center}
   .grades b {font-size:1rem;display:block;color:#112039}

@@ -4,8 +4,7 @@ import { modelHistory, horizon } from '../data/robot-research.ts'
 import { pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
 
 ---
-<section id="index-key"><h3>Scoring rules</h3>
-    <p>Each level adds five points to the total.</p>
+<section id="index-key"><h3>Scoring rules for our invented ability index</h3>
     {indexMethod.map((text) => <p>{text}</p>)}
     <div class="rules">
       {abilityAxes.map(([axis,...levels]) => <div><b>{axis}</b>{levels.map((level,i) => <div>{i+1} · {level}</div>)}</div>)}
