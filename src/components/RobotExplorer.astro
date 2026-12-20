@@ -5,15 +5,16 @@ import RobotBody from './RobotBody.astro'
 import { parts, atlasSources } from '../data/robot-atlas.ts'
 ---
 <section id="engineering" data-explorer>
-  <h2>3 &ensp; Inside a humanoid</h2>
-  <p>Holding <a href="/technologies/robotics/notes.md">{mechanics.loadKg} kg</a> at 60 cm takes three times the torque needed at 20 cm. Select a part to inspect it.</p>
+  <h2>Inside a humanoid</h2>
+  <p>Select a part for suppliers, engineering limits and recent advances.</p>
   <div class="explore">
     <figure>
       <RobotBody/>
-      <figcaption><b>Figure 3.</b> A composite design. <a href="/technologies/robotics/notes.md">{torque[0].toFixed(1)}–{torque[1].toFixed(1)} N·m</a> at the shoulder from the load alone. Arm weight and acceleration excluded.</figcaption>
-      <div class="equation"><a href={atlasSources.torque} aria-label="Holding torque is mass times gravity times horizontal reach"><i>τ</i> = <i>m g r</i> = (5 kg)(9.81 m/s²) <i>r</i></a><span>(1)</span></div>
+      <figcaption>Composite design · Moving a {mechanics.loadKg} kg load from 20 to 60 cm triples shoulder torque. <a href="/technologies/robotics/notes.md">{torque[0].toFixed(1)}–{torque[1].toFixed(1)} N·m</a> at the shoulder from the load alone. Arm weight and acceleration excluded.</figcaption>
+      <div class="equation"><a href={atlasSources.torque} aria-label="Holding torque is mass times gravity times horizontal reach"><i>τ</i> = <i>m g r</i> = (5 kg)(9.81 m/s²) <i>r</i></a></div>
     </figure>
-    <aside aria-live="polite">
+    <aside aria-live="polite" aria-label="Component details">
+      <button class="dismiss" type="button" aria-label="Close component details">×</button>
       {parts.map((part) => (
         <div data-info={part.id} hidden={part.id!=='hands'}>
           <h3>{part.name}</h3>
@@ -42,6 +43,26 @@ import { parts, atlasSources } from '../data/robot-atlas.ts'
   const targets = root.querySelectorAll<HTMLElement | SVGElement>('[data-part],[data-region],[data-pin]')
   const panels = root.querySelectorAll<HTMLElement>('[data-info]')
   let selected = 'hands'
+  const panel = root.querySelector('aside')!
+  const compact = matchMedia('(max-width:850px)')
+  const closeSheet = () => panel.classList.remove('open')
+  function openSheet(y:number) {
+    if (!compact.matches) return
+    const bounds = root.querySelector('.body')!.getBoundingClientRect()
+    const above = y>innerHeight*.58
+    const free = (above ? bounds.top : innerHeight-bounds.bottom) - 16
+    panel.style.setProperty('--room', Math.max(innerHeight*.30,free)+'px')
+    panel.classList.toggle('above',above)
+    panel.classList.add('open')
+    panel.scrollTop=0
+  }
+  panel.querySelector('button')!.addEventListener('click',closeSheet)
+  compact.addEventListener('change',closeSheet)
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet() })
+  document.addEventListener('pointerdown',e=>{ if(!root.contains(e.target as Node)) closeSheet() })
+  new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) closeSheet()
+  }).observe(root.querySelector('figure')!)
   function inspect(id:string) {
     for (const el of targets) {
       const match = (el.dataset.part || el.dataset.region || el.dataset.pin) === id
@@ -52,18 +73,15 @@ import { parts, atlasSources } from '../data/robot-atlas.ts'
   }
   for (const el of targets) {
     const id = el.dataset.part || el.dataset.region || el.dataset.pin!
-    el.addEventListener('click',()=>{
+    el.addEventListener('click',e=>{
       selected = id
       inspect(id)
-      if (matchMedia('(max-width:760px)').matches) {
-        const panel = root.querySelector('aside')!
-        if (panel.getBoundingClientRect().top > innerHeight - 130) panel.scrollIntoView({block:'center'})
-      }
+      openSheet((e as MouseEvent).clientY || el.getBoundingClientRect().top)
     })
     if (el.dataset.part) {
-      el.addEventListener('pointerenter',e=>{ if ((e as PointerEvent).pointerType === 'mouse') inspect(id) })
+      el.addEventListener('pointerenter',e=>{ if (!compact.matches && (e as PointerEvent).pointerType === 'mouse') inspect(id) })
       el.addEventListener('pointerleave',()=>inspect(selected))
-      el.addEventListener('focus',()=>inspect(id))
+      el.addEventListener('focus',()=>{if(!compact.matches) inspect(id)})
       el.addEventListener('blur',()=>inspect(selected))
     }
   }
@@ -72,7 +90,9 @@ import { parts, atlasSources } from '../data/robot-atlas.ts'
     if (location.hash.startsWith('#part-') && [...panels].some(p=>p.dataset.info===id)) {
       selected = id
       root.scrollIntoView()
+      openSheet(0)
     }
+    else closeSheet()
     inspect(selected)
   }
   initial()
@@ -84,16 +104,26 @@ import { parts, atlasSources } from '../data/robot-atlas.ts'
   .equation a {color:inherit;text-decoration:none}
   .equation span {position:absolute;right:0}
   @media(max-width:400px) {.equation {font-size:1rem}}
-  aside {font-size:1.01rem;line-height:1.5;padding:.4rem 0;scroll-margin-top:6rem}
-  .suppliers {display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.5rem 0 1.15rem;font-size:.96rem}
+  #engineering > p {color:#455772;font-size:.89rem}
+  aside {font-size:.91rem;line-height:1.46;background:#eff7f7;padding:1.2rem;border-radius:.9rem;scroll-margin-top:6rem;position:sticky;top:5rem}
+  .dismiss {display:none}
+  aside h3 {color:#045b56}
+  aside p {font-size:.84rem;color:#406363}
+  .equation {font-family:var(--serif)}
+  .suppliers {display:flex;flex-wrap:wrap;gap:.3rem .85rem;margin:.5rem 0 .75rem;font-size:.86rem}
   .response {margin:.6rem 0}
-  .chronology {margin:.85rem 0;border-block:1px solid var(--grid);padding:.55rem 0;font-size:.94rem}
+  .chronology {margin:.85rem 0;border-block:1px solid var(--grid);padding:.55rem 0;font-size:.84rem}
   .chronology > div {display:grid;grid-template-columns:3rem 1fr;gap:.4rem;padding:.27rem 0}
   .chronology a {font-weight:550}
-  .market,.fact {display:block;font-size:.94rem;margin-top:.62rem}
+  .market,.fact {display:block;font-size:.84rem;margin-top:.62rem}
   .market {padding-top:.4rem}
   @media(max-width:850px) {
     .explore {grid-template-columns:1fr;gap:.95rem}
-    aside {min-height:21rem}
+    aside {display:none}
+    aside.open {display:block;position:fixed;inset:auto .6rem max(.7rem,env(safe-area-inset-bottom));z-index:45;max-height:min(40dvh,21rem,var(--room));overflow:auto;overscroll-behavior:contain;border:1px solid #a4c6c7;box-shadow:0 6px 32px #10203938;font-size:.88rem;padding:.9rem 1rem}
+    aside.above {top:max(.7rem,env(safe-area-inset-top));bottom:auto}
+    .dismiss {display:grid;place-items:center;float:right;position:sticky;top:0;width:2.4rem;height:2.4rem;border-radius:50%;background:#102039;color:white;font:1.55rem/1 var(--sans);cursor:pointer}
+    .explore figure {width:min(100%,36rem);margin:auto}
+    .suppliers {margin:.32rem 0 .55rem}
   }
 </style>

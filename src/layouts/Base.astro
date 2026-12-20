@@ -32,7 +32,7 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
-  <body class:list={['min-h-screen', { 'research-paper': active === 'robotics' }]}>
+  <body class="min-h-screen">
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
       <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-3">
         <a href="/" class="inline-flex items-center gap-2 rounded-full bg-black px-3.5 py-1.5 text-white" aria-current={active === 'home' ? 'page' : undefined}>

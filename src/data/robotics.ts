@@ -7,7 +7,7 @@ export const sources = {
   gxo: 'https://investors.agilityrobotics.com/node/6936/pdf#page=1',
 }
 
-export const reviewDate = '19 December 2026'
+export const reviewDate = '20 December 2026'
 
 export const deployments = [
   {
@@ -35,6 +35,27 @@ export const deployments = [
     detail: 'HRP-5P lifted, carried and fastened gypsum board on a mock building site. AIST lists a 1.82 × 0.91 m sheet at about 11 kg. Markers helped it locate the tool. AIST gives no rate for repeated installations on changing sites.',
   },
 ] as const
+
+export const firstHalf = {
+  source: 'https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026',
+  period: 'January–June 2026',
+  // Keep the precision and bounds in the report. Blank means no equivalent figure.
+  shares: { AGIBOT: '>43%', Unitree: '31%', UBTECH: '4.4%', Galbot: '≈5%' } as Record<string, string>,
+  demand: [
+    { sector: 'Entertainment, research & data', share: 60, qualifier: '>', example: 'AGIBOT X2 rentals for live shows', source: 'firstHalf' },
+    { sector: 'Service & guidance', share: 19, qualifier: '≈', example: 'Galbot & Meituan · pharmacies', source: 'firstHalf' },
+    { sector: 'Manufacturing', share: 13, qualifier: '', example: 'BMW · 90,000+ parts loaded in a pilot', source: 'bmw' },
+    { sector: 'Warehousing & logistics', share: 5, qualifier: '', example: 'GXO · 100,000+ bins moved by Digit', source: 'gxo' },
+  ] as const,
+}
+export const profiles: Record<string, string> = {
+  AGIBOT: 'Guides at Chimelong parks. G-series robots load parts in factories.',
+  Unitree: 'The G1 leads its sales. Labs and entertainers buy small fleets.',
+  UBTECH: 'Reception and exhibitions drove growth alongside Walker factory robots.',
+  'Booster Robotics': 'Schools and competition teams buy robots they can program.',
+  Galbot: 'Meituan pharmacies now use its robots in daily operations.',
+  Others: 'All makers outside the top five. Individual shares are undisclosed.',
+}
 
 // Counterpoint, global humanoid shipments in Q3 2026. Shares are percentage points.
 export const quarterOver = 16_000

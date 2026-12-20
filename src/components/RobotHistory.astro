@@ -8,13 +8,14 @@ const labels = new Map([
 ])
 ---
 <section id="capabilities">
-  <h2>1 &ensp; Milestones, 1996–2026</h2>
+  <h2>Robotic ability, 1996–2026</h2>
+  <p>Our <a href="#index-key">invented index</a> combines milestones across machines. Drag along the curve to see which skills changed.</p>
   <div class="history">
     <figure>
       <svg viewBox="0 0 710 354" role="slider" tabindex="0" aria-label="Robotics milestone" aria-valuemin="1996" aria-valuemax="2026" aria-valuenow="2026" aria-valuetext="2026, Figure Helix 2.5, 60 points">
         <defs>
           <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-            <stop stop-color="#127268" stop-opacity=".16"/><stop offset="1" stop-color="#127268" stop-opacity=".01"/>
+            <stop stop-color="#2267d2" stop-opacity=".16"/><stop offset="1" stop-color="#2267d2" stop-opacity=".01"/>
           </linearGradient>
         </defs>
         {[0,20,40,60].map(v=>(
@@ -24,27 +25,40 @@ const labels = new Map([
         <text x="43" y="21" font-style="italic">Ability index</text>
         <path d="M43 40V310H673" fill="none" stroke="#313937"/>
         <polygon points={line+' 673,310 43,310'} fill="url(#wash)"/>
-        <polyline points={line} class="curve" fill="none" stroke="#07695e" stroke-width="3"/>
+        <polyline points={line} class="curve" fill="none" stroke="#2267d2" stroke-width="3"/>
         {[1996,2005,2011,2019,2026].map(year=><text x={x(year)} y="340" text-anchor="middle">{year}</text>)}
         {milestones.map(({year,score}) => (
-          <g data-year={year} class:list={{chosen:year===2026}}>
+          <g data-year={year} data-score={score} class:list={{chosen:year===2026}}>
             <path class="guide" d={'M'+x(year)+' '+y(score)+'V310'} stroke="#11796d" stroke-dasharray="4 4"/>
-            <circle class="halo" cx={x(year)} cy={y(score)} r="13" fill="#087568" fill-opacity=".16"/>
-            <circle cx={x(year)} cy={y(score)} r="5.4" fill="white" stroke="#07695e" stroke-width="2.7"/>
+            <circle class="halo" cx={x(year)} cy={y(score)} r="13" fill="#2267d2" fill-opacity=".16"/>
+            <circle cx={x(year)} cy={y(score)} r="5.4" fill="white" stroke="#2267d2" stroke-width="2.7"/>
             {labels.has(year) && <text x={x(year)} y={y(score)-21} text-anchor={year===1996?'start':'end'}>{labels.get(year)}</text>}
           </g>
         ))}
+        <g pointer-events="none">
+          <rect x="69" y="62" width="270" height="50" rx="8" fill="#eaf3ff"/>
+          <text x="85" y="96" fill="#115bbc" font-weight="650" font-size="26" data-readout>2026 · 60 points</text>
+        </g>
       </svg>
-      <figcaption><b>Figure 1.</b> An <a href="#index-key">invented index</a> of five skills. Select a point for the evidence.</figcaption>
     </figure>
     <aside aria-live="polite">
+      <div class="pager">
+        <button type="button" aria-label="Previous milestone">←</button>
+        <span class="year">2026</span>
+        <button type="button" aria-label="Next milestone">→</button>
+      </div>
       {milestones.map(m=>(
         <div data-story={m.year} hidden={m.year!==2026}>
-          <div class="stamp">{m.year} &ensp; {m.kind}</div>
-          <h3><a href={atlasSources[m.source]}>{m.name}</a></h3>
+          <div class="score"><a href="#index-key">{m.score} / 100</a></div>
+          <div class="grades">
+            {m.grades.map((v,i)=><div title={v?abilityAxes[i][v]:'No milestone'}>
+              <span>{abilityAxes[i][0]}</span><b>{v*5}</b>
+              <i style={{'--value':v*25+'%'}}></i>
+            </div>)}
+          </div>
+          <h3><a href={atlasSources[m.source]}>{m.name} ↗</a></h3>
           <p>{m.story}</p>
           <p>{m.limit}</p>
-          <div class="score"><i>Ability index</i><a href="#index-key" title={m.grades.map((v,i)=>abilityAxes[i][0]+' '+v*5).join(', ')}>{m.score} / 100</a></div>
         </div>
       ))}
     </aside>
@@ -57,11 +71,15 @@ const labels = new Map([
   const panels = root.querySelectorAll<HTMLElement>('[data-story]')
   let selected = points.length-1, active=selected
   function show(index:number) {
+    previous.disabled=index===0
+    next.disabled=index===points.length-1
+    root.querySelector('.year')!.textContent=points[index].dataset.year!
     if(index===active) return
     active=index
     panels.forEach((p,i)=>p.hidden=i!==index)
     points.forEach((p,i)=>p.classList.toggle('chosen',i===index))
     const year = points[index].dataset.year!
+    chart.querySelector('[data-readout]')!.textContent=year+' · '+points[index].dataset.score+' points'
     chart.setAttribute('aria-valuenow',year)
     chart.setAttribute('aria-valuetext',year+', '+panels[index].querySelector('h3')!.textContent+', '+panels[index].querySelector('.score a')!.textContent)
   }
@@ -71,11 +89,17 @@ const labels = new Map([
     const distances = points.map(p=>Math.abs(p.querySelector('circle')!.cx.baseVal.value-pos))
     return distances.indexOf(Math.min(...distances))
   }
-  chart.addEventListener('pointermove',e=>{
-    if (e.pointerType === 'mouse') show(nearest(e.clientX))
-    else if(e.buttons) show(selected=nearest(e.clientX))
+  const [previous,next]=root.querySelectorAll<HTMLButtonElement>('.pager button')
+  previous.addEventListener('click',()=>show(selected=Math.max(0,active-1)))
+  next.addEventListener('click',()=>show(selected=Math.min(points.length-1,active+1)))
+  show(selected)
+  chart.addEventListener('pointerdown',e=>{
+    chart.setPointerCapture(e.pointerId)
+    show(selected=nearest(e.clientX))
   })
-  chart.addEventListener('pointerleave',()=>show(selected))
+  chart.addEventListener('pointermove',e=>{
+    if (e.pointerType==='mouse' || e.buttons) show(selected=nearest(e.clientX))
+  })
   chart.addEventListener('click',e=>show(selected=nearest(e.clientX)))
   chart.addEventListener('keydown',e=>{
     if (e.key==='Home') selected=0
@@ -88,19 +112,35 @@ const labels = new Map([
   })
 </script>
 <style>
-  .history {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(16rem,1fr);gap:2.2rem;align-items:start}
+  #capabilities > p {font-size:.89rem;color:#455772}
+  .history {display:grid;grid-template-columns:1.55fr minmax(20rem,1fr);gap:2%;align-items:center;margin-top:1.1rem}
   svg {width:100%;display:block;font-size:19px;cursor:crosshair;touch-action:pan-y;user-select:none;fill:#253230}
   .guide,.halo {opacity:0}
   .chosen .guide,.chosen .halo {opacity:1}
-  .chosen circle:last-of-type {fill:#07695e}
-  aside {min-height:17rem;font-size:1.04rem;line-height:1.42}
-  aside p {margin-top:.65rem}
-  aside p + p {color:#454845}
-  .stamp,.score {font-size:.96rem}
-  .stamp {font-style:italic}
-  .score {display:flex;justify-content:space-between;margin-top:.85rem;border-top:1px solid #ccc;padding-top:.45rem}
-  h3 {margin:.3rem 0 0}
-  h3 a {text-decoration:none}
-  @media(max-width:800px){.history {grid-template-columns:1fr;gap:1.1rem}aside {min-height:12rem} .stamp {float:right} h3 {margin:0} }
-  @media(max-width:580px){svg {font-size:23px} .stamp {float:none} aside {font-size:1rem;min-height:15rem}}
+  .chosen circle:last-of-type {fill:#2267d2}
+  aside {min-height:21.5rem;font-size:.89rem;line-height:1.44;padding:1rem;background:#eef5ff;border-radius:.85rem}
+  aside p {margin-top:.45rem}
+  aside p + p {color:#465976}
+  .pager {display:flex;align-items:center;gap:.7rem;float:left}
+  .pager button {width:2.2rem;height:2.2rem;background:white;border-radius:50%;font-size:1.3rem;cursor:pointer;color:#115bbc}
+  .pager button:disabled {opacity:.4;cursor:default}
+  .year,.score {font-size:1.32rem;font-weight:650;font-variant-numeric:tabular-nums}
+  .score {text-align:right;line-height:2.2rem}
+  .score a,h3 a {text-decoration:none}
+  .grades {display:flex;clear:both;gap:.4rem;padding:.7rem 0 1rem}
+  .grades div {flex:1;font-size:.7rem;color:#445b78;text-align:center}
+  .grades b {font-size:1rem;display:block;color:#112039}
+  .grades i {display:block;height:4px;background:linear-gradient(to right,#266bd2 var(--value),#d2e0f3 var(--value))}
+  aside h3 {font-size:1rem}
+  @media(max-width:820px) {
+    .history {grid-template-columns:1fr;gap:.78rem}
+    aside {grid-row:1;min-height:16.5rem}
+    svg {max-width:38rem;margin:auto}
+  }
+  @media(max-width:580px){
+    aside {font-size:.84rem;min-height:19.2rem;padding:.8rem}
+    .grades {gap:.22rem}
+    .grades div {font-size:clamp(.56rem,2.65vw,.72rem)}
+    svg {font-size:23px}
+  }
 </style>

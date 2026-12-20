@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro'
 import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../model/robot-atlas.ts'
 import 'computer-modern/cmu-serif.css'
+import RobotMarket from '../../components/RobotMarket.astro'
+import RobotDemand from '../../components/RobotDemand.astro'
 import RobotBenchmarks from '../../components/RobotBenchmarks.astro'
 import RobotScale from '../../components/RobotScale.astro'
 import RobotHistoryNotes from '../../components/RobotHistoryNotes.astro'
@@ -18,25 +20,25 @@ import { currentScale, rows, requirements, scaleTest } from '../../model/robotic
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base active="robotics" title="Humanoid robots" description="Explore thirty years of humanoid robot capabilities, the AI models and components behind them, and scenarios for cost and production through 2050.">
+<Base active="robotics" title="Humanoid robots" description="Compare humanoid robot makers, customers, costs and capabilities. Explore components, AI experiments and production scenarios through 2050.">
   <article class="robotics">
     <header class="title">
       <h1>Humanoid robots</h1>
-      <p>{reviewDate}</p>
+      <p>Technology research · {reviewDate}</p>
     </header>
-    <p class="lead">In 1996, Honda’s P2 could <a href={ref.p2}>climb stairs</a>. In 2026, Figure tested a humanoid on three chores in 30 unfamiliar homes. It finished the job in <a href={ref.helix25}>56% of trials</a>.</p>
+    <RobotMarket/>
+    <RobotDemand/>
     <RobotHistory/>
-    <RobotBenchmarks>
-      <RobotExplorer/>
-      <RobotScale/>
-    </RobotBenchmarks>
+    <RobotBenchmarks/>
+    <RobotExplorer/>
+    <RobotScale/>
     <div class="endnotes">
       <details id="appendix">
         <summary>Appendix &ensp;·&ensp; Data, scoring and calculations</summary>
         <RobotHistoryNotes/>
         <section>
           <h3>From training to assembly</h3>
-          <p>Inspect each stage in <a href="#engineering">Figure 3</a>.</p>
+          <p>Inspect each stage in <a href="#engineering">the robot</a>.</p>
           <div class="stages">
             {parts.slice(8).map(part=><div>
               <a href={'#part-'+part.id}>{part.name}</a>
@@ -150,36 +152,18 @@ const numbers = new Intl.NumberFormat('en-US')
 </Base>
 
 <style is:global>
-.research-paper {
-  --serif: "CMU Serif", "Latin Modern Roman", Georgia, serif;
-  --sans: var(--serif);
-  font-family:var(--serif);
-  color:#141817;
-  font-weight:500;
-  -webkit-font-smoothing:auto;
-}
-.research-paper > header {position:static;background:white}
-.research-paper > header > div {max-width:65rem;margin:auto;padding-block:1.1rem .7rem;border-bottom:1px solid #444}
-.research-paper > header > div > a {background:transparent;color:inherit;padding:0;letter-spacing:.04em}
-.research-paper > header img {display:none}
-.research-paper > header .pill-group, .research-paper > header .pill {background:transparent;box-shadow:none;border:0;border-radius:0;color:inherit}
-.research-paper > header .pill {padding:.1rem .65rem;font-size:.98rem;font-weight:500}
-.research-paper > header .pill[aria-current],.research-paper > header .pill:hover {text-decoration:underline;text-underline-offset:.25rem}
-.research-paper > footer > div {max-width:65rem;margin:auto}
-.research-paper > main {padding-top:0}
 .robotics {
-  & {max-width:62.5rem;margin:auto;font-size:1.08rem;line-height:1.45;--link:#075d56;--line:#c5cac8}
-  .title {text-align:center;margin:2.55rem 0 1.1rem}
-  .title p {margin-top:.65rem;font-size:1.06rem}
-  h1 {font-size:clamp(2.4rem,4vw,3rem);font-weight:500;line-height:1.1}
-  h2 {font-size:1.58rem;font-weight:700;line-height:1.2;margin:2.35rem 0 1.2rem;text-wrap:balance}
+  & {--serif:"CMU Serif",Georgia,serif;--link:#115bbc;--line:#c9d6e5;max-width:67rem;margin:auto;font-size:.96rem;line-height:1.55;color:#112039}
+  .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:.6rem 0 1.15rem}
+  .title p {font-size:.84rem;color:#596c84}
+  h1 {font:700 clamp(2.2rem,4.2vw,3.55rem)/1.1 var(--serif);letter-spacing:-.04em}
+  h2 {font:700 clamp(1.63rem,3vw,2.1rem)/1.16 var(--serif);letter-spacing:-.025em;margin:2.5rem 0 .65rem;text-wrap:balance}
   h3 {font-weight:700;font-size:1.17rem;line-height:1.25}
   b,strong {font-weight:700}
-  .lead {max-width:40rem;margin:1.25rem auto 1.7rem;text-align:center;font-size:1.14rem;line-height:1.45;text-wrap:pretty}
-  figcaption {margin-top:.75rem;font-size:.98rem;line-height:1.38;color:#303632}
-  a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#adc2bd}
+  figcaption {margin-top:.75rem;font-size:.86rem;line-height:1.45;color:#455772}
+  a {color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#a6c1e3}
   a:hover,a:focus-visible {text-decoration-color:currentColor}
-  :is(section,details,[id]) {scroll-margin-top:2rem}
+  :is(section,details,[id]) {scroll-margin-top:7rem}
   a:focus-visible, button:focus-visible, svg:focus-visible {outline:2px solid var(--link);outline-offset:3px}
   .endnotes {position:relative;border-block:1px solid #666;padding:.95rem 0;margin-top:2.5rem}
   .endnotes summary {cursor:pointer;color:var(--link)}
@@ -199,10 +183,10 @@ const numbers = new Intl.NumberFormat('en-US')
   }
   #appendix h2 {font-size:1.25rem}
   @media(max-width:767px) {
-    .title {margin:1.55rem 0 1rem}
-    .lead {font-size:1.06rem;text-align:left}
-    h2 {font-size:1.36rem;margin:1.9rem 0 1rem}
-    & {font-size:1.01rem}
+    .title {margin:-.3rem 0 .9rem}
+    .title p {font-size:.77rem}
+    h2 {margin-top:1.8rem}
+    & {font-size:.93rem}
     .download {position:static;margin-top:.7rem}
   }
   table { width: 100%; margin-top: .9rem; font-variant-numeric: tabular-nums; text-align: left }
@@ -271,10 +255,5 @@ const numbers = new Intl.NumberFormat('en-US')
   @media(max-width:1050px) {
     .take {grid-template-columns:1fr; gap:.85rem}
   }
-}
-@media(max-width:767px){
-  .research-paper > header > div {justify-content:center;border:none;padding:.75rem 0 .35rem}
-  .research-paper > header > nav {border-bottom:1px solid #777;justify-content:space-evenly}
-  .research-paper > header .pill {font-size:.82rem;padding:.24rem .12rem}
 }
 </style>

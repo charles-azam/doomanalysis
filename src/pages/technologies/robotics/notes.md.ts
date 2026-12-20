@@ -4,7 +4,7 @@ import { atlasSources as ref, indexMethod, milestones, parts, abilityAxes, exper
 import { carInputs, comparisons, productionMethod, mechanics, torque, jointSetYield, pace, finger, fingerLoad, recoveryTest as recovery } from '../../../model/robot-atlas.ts'
 import { labourThreshold, studies } from '../../../model/robot-work.ts'
 import { shiftInputs, shiftMethod } from '../../../data/robot-work.ts'
-import { evidence, references, firstNineMonths, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
+import { evidence, references, firstNineMonths, firstHalf, profiles, market, quarterOver, reviewDate, sources, target } from '../../../data/robotics.ts'
 import { currentScale, rows, threshold, requirements, scaleTest } from '../../../model/robotics-research.ts'
 
 const units = new Intl.NumberFormat('en-US')
@@ -91,6 +91,15 @@ ${recovery.attempts} × (1 − ${recovery.successPercent}%) = ${recovery.misses}
 [Counterpoint](${sources.tracker}) estimates over ${units.format(quarterOver)} units. Others = 100% minus the five listed shares.
 
 ${market.map(({ name, share, use }) => `- ${name} ${share.toFixed(1)}%${use === '—' ? '' : ' · ' + use}`).join('\n')}
+
+${market.map(({name}) => `- ${name} · ${profiles[name]}`).join('\n')}
+
+## Share of worldwide shipments · January–June 2026
+
+[Counterpoint](${firstHalf.source}) · Shares of units. Only comparable named vendors are shown. Applications are rounded. Examples illustrate uses across dates.
+
+${Object.entries(firstHalf.shares).map(([name, value]) => `- ${name} ${value}`).join('\n')}
+${firstHalf.demand.map(d => `- ${d.sector} ${d.qualifier}${d.share}% · [${d.example}](${d.source === 'firstHalf' ? firstHalf.source : sources[d.source]})`).join('\n')}
 
 ## Inside a humanoid
 

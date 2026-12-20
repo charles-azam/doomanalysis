@@ -1,57 +1,56 @@
 ---
 import { atlasSources as ref } from '../data/robot-atlas.ts'
-import { shiftInputs } from '../data/robot-work.ts'
-import { market } from '../data/robotics.ts'
-import { labourThreshold } from '../model/robot-work.ts'
-const notes = '/technologies/robotics/notes.md'
 const tests = [
-  { title: 'Figure · household chores', source: ref.helix25, rows: [['From scratch', 9], ['Pretrained', 56]] },
-  { title: 'NVIDIA · 50 tasks new to the robot', source: ref.gr2, rows: [['No local demos',40],['One demo',71],['Five demos',95]] },
+  { title: 'Figure · Helix 2.5', scope:'Three chores in 30 unfamiliar homes', source: ref.helix25, rows: [
+    ['From scratch', 9, 'Figure trained one model per chore. A partial job, like folding only some towels, counted as a failure.'],
+    ['Pretrained', 56, 'Pretraining on human activity added 47 percentage points. Architecture and task training data stayed the same.'],
+  ] },
+  { title: 'NVIDIA · GR00T 2', scope:'50 tasks new to the target robot', source: ref.gr2, rows: [
+    ['No local demos',40, 'The model had seen the tasks in videos or on other machines. This tests how well it transfers that experience.'],
+    ['One demo',71, 'One demonstration per task on this robot added 31 percentage points over the starting model.'],
+    ['Five demos',95, 'Four more demonstrations added another 24 points. Five examples took under three minutes of robot data per task.'],
+  ] },
 ] as const
 ---
 <section id="models">
-  <h2>2 &ensp; Learning from examples</h2>
+  <h2>AI and task success</h2>
+  <p>Choose a bar to inspect the training data. Each company ran a different test.</p>
   <div class="paired">
-    <figure>
-      {tests.map(test=><div class="trial">
-        <a href={test.source}>{test.title}</a>
-        {test.rows.map(([label,score])=><div class="bar"><span>{label}</span><div><i style={'width:'+score+'%'}></i></div><b>{score}%</b></div>)}
-      </div>)}
-      <figcaption><b>Figure 2.</b> Task success in two company studies. Compare results within each experiment.</figcaption>
-    </figure>
-    <div>
-      <p>Figure held the robot’s architecture and training tasks fixed. Adding examples of human activity before training helped it handle unfamiliar rooms.</p>
-      <p>NVIDIA’s <a href={ref.gr2}>GR00T 2</a> had seen the tasks in videos or on other machines. Five demonstrations supplied less than three minutes of data per task on the target robot.</p>
-      <p><i>Where stronger AI could help.</i> A model could replay failed attempts in simulation, train a recovery and try it on the machine. The test is how often a person still has to intervene.</p>
-    </div>
+    {tests.map(test=><figure class="trial">
+      <h3><a href={test.source}>{test.title} ↗</a></h3>
+      <p>{test.scope}</p>
+      {test.rows.map(([label,score,note],i)=><button type="button" aria-pressed={i===test.rows.length-1?'true':'false'} data-note={note}>
+        <span>{label}</span><span class="track"><i style={'width:'+score+'%'}></i></span><b>{score}%</b>
+      </button>)}
+      <figcaption aria-live="polite">{test.rows.at(-1)![2]}</figcaption>
+    </figure>)}
   </div>
 </section>
-<slot/>
-<section id="companies">
-  <h2>5 &ensp; Market share and costs</h2>
-  <div class="paired">
-    <figure>
-      {market.map(m=><div class="bar"><span>{m.name}</span><div><i style={'width:'+m.share*100/30+'%'}></i></div><b>{m.share.toFixed(1)}%</b></div>)}
-      <figcaption><b>Figure 5.</b> Share of worldwide humanoid shipments in Q3 2026, including research and entertainment robots. <a href={ref.tracker}>Counterpoint</a></figcaption>
-    </figure>
-    <div id="work">
-      <p>At <a href={ref.gxo}>GXO</a>, Digit moved over 100,000 bins. At <a href={ref.bmw}>BMW</a>, Figure robots handled over 90,000 parts. Neither total tells us how much staff time the robots saved.</p>
-      <p><i>Illustrative break-even.</i> A ${shiftInputs.installedUSD.toLocaleString('en-US')} robot costing <a href={notes}>${labourThreshold.rows[1].annualUSD.toLocaleString('en-US')} a year</a> must save about <a href={notes}>{Math.round(labourThreshold.rows[1].rates[1].netHours)} hours</a> at $20 an hour, after supervision and rework.</p>
-    </div>
-  </div>
-</section>
+<script>
+  for(const test of document.querySelectorAll('.trial')){
+    const bars=test.querySelectorAll('button')
+    for(const bar of bars){
+      function choose(){
+        for(const other of bars) other.setAttribute('aria-pressed',String(other===bar))
+        test.querySelector('figcaption')!.textContent=bar.dataset.note!
+      }
+      bar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse') choose()})
+      bar.addEventListener('click',choose)
+      bar.addEventListener('focus',choose)
+    }
+  }
+</script>
 <style>
-  .paired {display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:start}
-  .paired p+p {margin-top:.75rem}
-  .trial+.trial {margin-top:.85rem}
-  .trial a {display:inline-block;margin-bottom:.3rem}
-  .bar {display:grid;grid-template-columns:8.2rem 1fr 3.45rem;gap:.45rem;align-items:center;font-size:.98rem;line-height:1.95}
-  .bar i {display:block;background:#0b695f;height:.72rem;transform-origin:left}
-  .bar div {background:#eff2f1}
-  .bar b {text-align:right;font-weight:400}
-  .trial .bar:nth-child(2) i,#companies .bar:last-of-type i {background:#899894}
-  #companies .bar {line-height:2.1}
-  #companies .bar div {background:transparent}
-  @media(max-width:450px){.bar {font-size:.89rem;grid-template-columns:7.25rem 1fr 3rem}}
-  @media(max-width:800px){.paired {grid-template-columns:1fr;gap:1.2rem}}
+  .paired {display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:1.35rem}
+  #models p {font-size:.89rem;color:#455772;margin:.24rem 0 .7rem}
+  .trial h3 a {text-decoration:none;font-size:1.06rem}
+  button {display:grid;grid-template-columns:7rem 1fr 3rem;width:100%;gap:.55rem;align-items:center;font-size:.86rem;text-align:left;cursor:pointer;height:2.55rem}
+  .track {background:#e8eef5;border-radius:.2rem}
+  i {display:block;background:#93b7e9;height:.88rem;border-radius:inherit}
+  button[aria-pressed=true] i {background:#2469d0}
+  .trial+.trial i {background:#8ad6cb}
+  .trial+.trial button[aria-pressed=true] i {background:#078574}
+  button b {text-align:right}
+  figcaption {min-height:4rem}
+  @media(max-width:800px){.paired {grid-template-columns:1fr;gap:1rem}}
 </style>

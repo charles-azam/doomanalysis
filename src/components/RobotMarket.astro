@@ -1,0 +1,119 @@
+---
+import { firstHalf, market, profiles, quarterOver, sources } from '../data/robotics.ts'
+const colors = ['#68a8ff','#41dfc3','#ffad61','#d7a3ff','#f4e469','#687e9c']
+const leaders = market.slice(0,3).reduce((sum,m)=>sum+m.share,0)
+const segments = market.map((m,i)=>({
+  ...m, color:colors[i], start: market.slice(0,i).reduce((sum,item)=>sum+item.share,0),
+}))
+---
+<section id="companies" aria-label="Market share">
+  <div class="board">
+    <div class="market-wheel">
+      <svg viewBox="-160 -160 320 320" aria-label="Worldwide shipment share in Q3 2026. Select a maker in the chart or ranking." role="img">
+        <circle r="154" fill="none" stroke="#90a5bb" opacity=".65" pathLength="100" stroke-width="4" stroke-dasharray=".1 .9"/>
+        {segments.map((m,i)=><circle class="sector" data-maker={i} r="130" fill="none" pathLength="100" transform="rotate(-90)"
+          stroke={m.color} stroke-dasharray={m.share-.43+' '+(100-m.share+.43)} stroke-dashoffset={-m.start}/>)}
+      </svg>
+      <div class="core" aria-live="polite">
+        <div data-bio>
+          <span>Top three firms</span>
+          <strong>{leaders.toFixed(1)}%</strong>
+          <p>of global humanoid shipments in Q3</p>
+        </div>
+        {segments.map(m=><div data-bio hidden>
+          <span style={{color:m.color}}>{m.name}</span>
+          <strong>{m.share.toFixed(1)}%</strong>
+          <p>{profiles[m.name]}</p>
+        </div>)}
+      </div>
+    </div>
+    <div class="rank">
+      <div class="head"><h2>Global shipments</h2><a href={sources.tracker}>{quarterOver.toLocaleString('en-US')}+ units · Q3 2026 ↗</a></div>
+      <div class="row key"><span>Manufacturer</span><a href={firstHalf.source}>Jan–Jun ↗</a><a href={sources.tracker}>Jul–Sep ↗</a></div>
+      {segments.map((m,i)=><button type="button" class="row" data-maker={i} aria-pressed="false" style={{'--tone':m.color}}>
+        <span><i></i>{m.name}</span>
+        <span title={firstHalf.shares[m.name]?undefined:"No comparable share reported"}>{firstHalf.shares[m.name]??'—'}</span>
+        <b>{m.share.toFixed(1)}%</b>
+      </button>)}
+      <p>Select a slice or company · <a href={sources.tracker}>Counterpoint ↗</a></p>
+    </div>
+  </div>
+  <p class="insight">UBTECH’s share rose from <a href={firstHalf.source}>4.4%</a> to <a href={sources.tracker}>19.8%</a> as it sold more reception and exhibition robots. Services drove most of Q3 growth.</p>
+</section>
+<script>
+  const board = document.querySelector<HTMLElement>('#companies .board')!
+  const bios = board.querySelectorAll<HTMLElement>('[data-bio]')
+  const targets = board.querySelectorAll<HTMLElement | SVGElement>('[data-maker]')
+  let pinned = -1
+  function select(index:number) {
+    board.classList.toggle('picked',index!==-1)
+    bios.forEach((bio,i)=>bio.hidden=i!==index+1)
+    for (const target of targets) {
+      const current = Number(target.dataset.maker)===index
+      target.classList.toggle('current',current)
+      if (target instanceof HTMLButtonElement) target.setAttribute('aria-pressed',String(Number(target.dataset.maker)===pinned))
+    }
+  }
+  for(const target of targets) {
+    const index = Number(target.dataset.maker)
+    target.addEventListener('pointerenter',e=>{ if ((e as PointerEvent).pointerType==='mouse') select(index) })
+    target.addEventListener('pointerleave',()=>select(pinned))
+    target.addEventListener('focus',()=>select(index))
+    target.addEventListener('blur',()=>select(pinned))
+    target.addEventListener('click',()=>select(pinned=pinned===index?-1:index))
+  }
+  board.addEventListener('keydown',e=>{ if(e.key==='Escape') select(pinned=-1) })
+</script>
+<style>
+  .board {display:grid;grid-template-columns: .87fr 1.28fr;gap:4%;align-items:center;padding:1.55rem 4%;background:#102039;color:white;border-radius:1.2rem;font-variant-numeric:tabular-nums}
+  .market-wheel {position:relative;width:min(100%,22rem);margin:auto}
+  svg {width:100%;display:block;overflow:visible}
+  .sector {stroke-width:35;cursor:pointer;transition:opacity .15s,stroke-width .15s}
+  .picked .sector:not(.current) {opacity:.53}
+  .sector.current {stroke-width:43}
+  .core {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;container-type:inline-size}
+  .core div {max-width:57cqw}
+  .core span {font-size:4.7cqw;font-weight:600;color:#a8cdfb}
+  .core strong {font-size:12cqw;letter-spacing:-.05em;display:block;line-height:1.15;margin:1.4cqw 0 2cqw}
+  .core div:first-child strong {font-size:15cqw}
+  .core p {font-size:4.35cqw;line-height:1.3;color:#e3eaf5;text-wrap:pretty}
+  .head {display:flex;align-items:baseline;justify-content:space-between;gap:.3rem;flex-wrap:wrap}
+  .board h2 {margin:0;font:700 1.65rem/1.1 var(--serif)}
+  .board a {color:#b4d7ff;text-decoration:none;font-size:.81rem}
+  .board a:hover {text-decoration:underline}
+  .row {display:grid;grid-template-columns:1fr 23% 23%;align-items:center;text-align:right;width:100%;font-size:1rem;padding:.56rem .55rem;border-bottom:1px solid #ffffff20}
+  .row span:first-child {text-align:left;display:flex;align-items:center;gap:.62rem;font-weight:550}
+  .row i {display:block;width:.68rem;height:.68rem;border-radius:50%;background:var(--tone)}
+  button.row {cursor:pointer}
+  .row.current {background:#ffffff12;box-shadow:inset 3px 0 var(--tone)}
+  button b {color:var(--tone);font-weight:650}
+  button:last-of-type b {color:#b6c4d6}
+  .row span+span,.key,.rank p {color:#bdcbde}
+  .row.key {margin-top:.7rem;font-size:.8rem}
+  .rank p {font-size:.8rem;margin-top:.85rem}
+  .board :is(button,a):focus-visible {outline-color:white}
+  .insight {font-size:1rem;line-height:1.48;margin:1rem auto 0;color:#354966;text-wrap:pretty}
+  @media(max-width:900px){
+    .board {gap:2%;padding:1.1rem 2.5%}
+    .row {font-size:.88rem;padding:.47rem .22rem}
+    .board h2 {font-size:1.36rem}
+    .row span:first-child {gap:.4rem}
+    .board a,.key,.rank p {font-size:.75rem}
+  }
+  @media(max-width:680px){
+    .board {display:flex;flex-direction:column;padding:.85rem .95rem .9rem;margin-inline:-.55rem;gap:.2rem}
+    .rank {display:contents}
+    .head {width:100%;order:-1;gap:.22rem}
+    .market-wheel {width:min(72vw,32svh,17rem)}
+    .row.key {margin:0;padding:.1rem .18rem .3rem}
+    .row {min-height:2.4rem}
+    .row.key {min-height:0}
+    .rank p {margin-top:.35rem}
+    .board h2 {font-size:1.12rem}
+    .insight {font-size:.92rem}
+    .core div {line-height:1.15}
+    .core p {font-size:4.62cqw}
+  }
+  @media(max-width:370px){.row {font-size:.79rem}.board {padding-inline:.6rem}}
+  @media(max-height:600px) {.market-wheel {min-width:13.6rem}}
+</style>
