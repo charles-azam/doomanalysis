@@ -1,0 +1,262 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { periods, entries, references } from '../src/data/atlas/relations/lebanon-history.ts'
+import { GET } from '../src/pages/atlas/relations/lebanon.json.ts'
+import {
+  allocationGroups,
+  districtKeys,
+  districtMark,
+  districtMeasures,
+  districtScale,
+  forActor,
+  includesYear,
+  nextActive,
+  partyCodes,
+  periodOf,
+  reportedYears,
+  sessions,
+  sharedLists,
+  sum,
+  totals,
+  yearFor,
+  years,
+  type District,
+  type LebanonBook,
+} from '../src/model/relations/lebanon.ts'
+
+const response = GET()
+const data: LebanonBook = await response.json()
+const { districts, ties } = data
+const all = Object.values(ties).flat()
+
+test('Synthetic ballot accounts distinguish ballots, named list votes and a coalition’s seats', () => {
+  const sample = {
+    page: 1,
+    registered: 40,
+    ballots: 25,
+    invalid: 2,
+    blank: 3,
+    lists: [
+      { name: 'One', arabic: 'أ', page: 1, sponsors: ['Amal', 'Hezbollah'], votes: 15, abroad: 4, seats: 2 },
+      { name: 'Two', arabic: 'ب', page: 1, sponsors: ['ABC'], votes: 5, abroad: 0, seats: 0 },
+    ],
+  }
+  const district: District = {
+    id: 'test',
+    label: 'Example',
+    components: 'Example',
+    quota: [0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+    returns: { 2018: sample, 2022: sample },
+  }
+  const districts = [district]
+  const result = totals({ districts, session: 2018 })
+  assert.equal(result.weight, 20)
+  assert.equal(result.votes, 20)
+  assert.equal(result.noSeatsShare, 25)
+  assert.equal(result.abroadShare, 20)
+  assert.equal(result.turnout, 62.5)
+  assert.equal(result.winners, 1)
+  const joint = sharedLists({ districts, party: 'Amal' })
+  assert.equal(joint.length, 1)
+  assert.equal(joint[0].other, 'Hezbollah')
+  assert.equal(joint[0].total, 2)
+})
+test('Lebanon endpoint partitions 1975–2026 into unbroken periods and validates restored years', () => {
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /json/)
+  assert.equal(years.length, 52)
+  assert.equal(periods.length, 8)
+  for (const y of years) assert.equal(periods.filter((p) => includesYear(p, y)).length, 1)
+  for (const p of periods) {
+    assert.equal(periodOf(p.snapshot), p)
+    assert.ok(p.headline && p.source.href.startsWith('https://'))
+    for (const tie of ties[p.id]) {
+      assert.ok(includesYear(p, tie.year))
+      assert.ok(tie.date && tie.note && tie.kind)
+      assert.ok(data.names[tie.from] && data.names[tie.to])
+      assert.notEqual(tie.from, tie.to)
+      assert.match(tie.source.href, /^https:\/\//)
+      for (const obs of tie.details ?? []) assert.ok(includesYear(p, obs.year))
+    }
+  }
+  assert.equal(periodOf(1974), undefined)
+  assert.equal(periodOf(2027), undefined)
+  assert.equal(yearFor({ requested: 0, actor: '', ties }), 1975)
+  assert.equal(yearFor({ requested: 1988, actor: '', ties }), 1988)
+  assert.equal(yearFor({ requested: 1988.5, actor: '', ties }), 1989)
+  assert.equal(yearFor({ requested: 2024, period: 'taif', actor: '', ties }), 1989)
+  assert.equal(yearFor({ requested: NaN, period: 'border', actor: '', ties }), 2025)
+  assert.equal(yearFor({ requested: 0, actor: 'hezbollah', ties }), 1989)
+  assert.equal(nextActive({ period: periods[0], actor: 'hezbollah', ties }).id, 'taif')
+  assert.equal(nextActive({ period: periods[5], actor: '', ties }), periods[5])
+})
+test('Only named counterparties appear, with dates, provenance and disputed accounts preserved', () => {
+  const names = Object.keys(data.names)
+  assert.equal(names.length, 73)
+  assert.equal(new Set(all.flatMap((r) => [r.from, r.to])).size, names.length)
+  assert.ok(
+    !Object.values(data.names).some((v) =>
+      /civilians|sunni|alawite|christians|muslims|druze|syrian insurgents/i.test(v),
+    ),
+  )
+  for (const actor of names) {
+    const filtered = forActor({ actor, rows: all })
+    assert.ok(filtered.length)
+    assert.ok(filtered.every((r) => r.from === actor || r.to === actor))
+  }
+  assert.ok(
+    entries.every((e) => all.some((t) => t.year === e.year && t.note === e.note && t.from === e.from && t.to === e.to)),
+  )
+  assert.equal(all.filter((r) => r.views).length, 3)
+  for (const r of all.filter((r) => r.views)) {
+    assert.equal(r.views!.length, 2)
+    assert.notEqual(r.views![0].name, r.views![1].name)
+    for (const view of r.views!) assert.ok(view.text && view.source.href.startsWith('https://'))
+  }
+  assert.ok(ties.postwar.find((r) => r.year === 1996 && r.views)?.source.href.endsWith('S_1996_337-EN.pdf#page=1'))
+  assert.ok(ties.border.some((r) => r.year === 2026 && r.views))
+  assert.equal(ties.election.filter((r) => r.kind === 'Cabinet' && r.to === 'hariri').length, 6)
+  assert.equal(ties.election.filter((r) => r.kind === 'Confidence vote').length, 3)
+  for (const href of Object.values(references)) assert.equal(new URL(href).protocol, 'https:')
+})
+test('Armed contacts and joint lists are separate records even for the same organizations', () => {
+  const clashes = ties.taif.find((r) => r.from === 'amal' && r.to === 'hezbollah' && r.details)!
+  assert.deepEqual(
+    clashes.details!.map((r) => [r.year, r.best]),
+    [
+      [1989, 213],
+      [1990, 271],
+    ],
+  )
+  assert.equal(clashes.via, 'events')
+  assert.equal(clashes.directed, undefined)
+  assert.ok(ties.coalitions.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Electoral alliance'))
+  assert.ok(ties.election.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Cabinet boycott'))
+  const rows = all.filter((r) => r.via === 'support')
+  assert.ok(rows.every((r) => r.directed && r.note.includes('against')))
+  assert.ok(rows.some((r) => r.from === 'iran' && r.to === 'hezbollah' && r.note.includes('Funding')))
+  assert.ok(
+    rows.some((r) => r.from === 'usa' && r.to === 'lebanon' && r.note.includes('Troops') && r.note.includes('Funding')),
+  )
+  assert.ok(!rows.some((r) => r.to === 'ETA' || r.note.includes('Spain')))
+  const ids = rows.flatMap((r) => r.source.label.match(/\d+/g) ?? [])
+  assert.equal(ids.length, 78)
+  assert.equal(new Set(ids).size, ids.length)
+  assert.equal(all.flatMap((r) => r.details ?? []).length, 97)
+})
+test('Every district, list total and seat count reconciles in both elections', () => {
+  assert.equal(districts.length, 15)
+  assert.equal(new Set(districts.map((r) => r.id)).size, 15)
+  for (const session of sessions) {
+    const result = totals({ districts, session })
+    assert.equal(result.seats, 128)
+    assert.deepEqual(result.quota, [27, 27, 8, 34, 8, 14, 1, 1, 5, 1, 2])
+    assert.deepEqual(
+      allocationGroups.map((g) => sum(g.columns.map((i) => result.quota[i]))),
+      [64, 64],
+    )
+    assert.deepEqual(
+      [
+        result.registered,
+        result.ballots,
+        result.invalid,
+        result.blank,
+        result.votes,
+        result.abroad,
+        result.noSeats,
+        result.lists,
+        result.winners,
+      ],
+      session === 2018
+        ? [3746675, 1861203, 38909, 15029, 1807265, 45463, 198586, 77, 37]
+        : [3967507, 1951683, 57700, 19308, 1874675, 138832, 230891, 103, 49],
+    )
+    assert.equal(result.turnout.toFixed(2), session === 2018 ? '49.68' : '49.19')
+    for (const district of districts) {
+      const row = district.returns[session]
+      const lists = row.lists
+      assert.equal(sum(district.quota), sum(lists.map((l) => l.seats)))
+      assert.equal(row.ballots - row.blank - row.invalid, sum(lists.map((l) => l.votes)))
+      assert.equal(new Set(lists.map((l) => l.votes)).size, lists.length)
+      for (const l of lists) {
+        assert.ok(l.name && l.arabic)
+        assert.ok(l.abroad >= 0 && l.abroad <= l.votes)
+        assert.ok(l.page >= row.page && l.page <= row.page + 1)
+        if (!l.sponsors.length) {
+          assert.equal(session, 2022)
+          assert.equal(district.id, 's1')
+          assert.equal(l.seats, 0)
+        }
+      }
+    }
+  }
+  const bek = districts.find((d) => d.id === 'e3')!.returns[2022]
+  assert.equal(bek.lists[0].votes, 154358)
+  assert.equal(bek.lists[0].seats, 9)
+  assert.deepEqual(bek.lists[0].sponsors, ['Hezbollah', 'Amal', 'FPM'])
+})
+test('Joint district lists rely on co-listing and are symmetric. Standalone list labels stay outside the matrix.', () => {
+  const joint = sharedLists({ districts, party: 'Hezbollah' }).find((r) => r.other === 'Amal')!
+  assert.deepEqual(
+    joint.previous.map((d) => d.id),
+    ['b2', 'm3', 's2', 's3', 'e3'],
+  )
+  assert.deepEqual(
+    joint.current.map((d) => d.id),
+    ['b2', 'm3', 's2', 's3', 'e1', 'e3'],
+  )
+  for (const party of partyCodes) {
+    const groups = sharedLists({ districts, party })
+    assert.ok(groups.length)
+    for (const g of groups) {
+      const mirror = sharedLists({ districts, party: g.other }).find((r) => r.other === party)
+      assert.deepEqual(g.previous, mirror?.previous)
+      assert.deepEqual(g.current, mirror?.current)
+      for (const d of g.previous)
+        assert.ok(d.returns[2018].lists.some((l) => l.sponsors.includes(party) && l.sponsors.includes(g.other)))
+      for (const d of g.current)
+        assert.ok(d.returns[2022].lists.some((l) => l.sponsors.includes(party) && l.sponsors.includes(g.other)))
+    }
+  }
+})
+test('Approximate polygons cover exactly 15 known districts plus unmatched cadastral areas', () => {
+  const { map } = data
+  assert.equal(map.view, '0 0 410 526')
+  assert.ok(map.beirut)
+  assert.equal(Object.keys(map.paths).length, 16)
+  assert.ok(map.paths.gap)
+  for (const d of districts) {
+    assert.match(map.paths[d.id], /^M[\d., MZ]+Z$/)
+    const [x, y, radius] = map.labels[d.id]
+    assert.ok(x > 0 && x < 410 && y > 0 && y < 526 && radius > 0)
+  }
+  for (const key of districtKeys) {
+    const scale = districtScale(key)
+    const ticks = scale.ticks.map((t) => t.value)
+    assert.deepEqual(ticks, districtMeasures[key][2])
+    for (const session of sessions) {
+      for (const district of districts) {
+        const mark = districtMark({ key, session, district })
+        assert.ok(mark.value >= ticks[0] && mark.value <= ticks.at(-1)!)
+        assert.ok(scale.position(mark.value) >= 0 && scale.position(mark.value) <= 1)
+        assert.ok(mark.display && mark.display !== '—')
+      }
+    }
+  }
+})
+test('Resident and displacement series retain their own windows and allow real zero violence observations', () => {
+  assert.equal(data.population[1975], 2693191)
+  assert.equal(data.population[2022], 5744489)
+  assert.equal(data.population[2023], 5773492)
+  assert.equal(data.population[2024], undefined)
+  assert.equal(data.refugees[2014], 1147494)
+  assert.equal(data.refugees[2025], 532357)
+  assert.equal(data.refugees[2026], undefined)
+  assert.equal(data.internal[2006], 200000)
+  assert.equal(data.internal[2023], undefined)
+  assert.equal(data.internal[2024], 123774)
+  assert.equal(data.deaths.LBN[1988], undefined)
+  assert.equal(data.deaths.LBN[2022][0], 0)
+  assert.deepEqual(reportedYears({ deaths: data.deaths.CHE }), { observed: 37, positive: 0, best: 0 })
+  assert.deepEqual(reportedYears({ deaths: data.deaths.LBN }), { observed: 37, positive: 29, best: 11268 })
+})

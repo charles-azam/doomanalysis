@@ -48,6 +48,7 @@ export const published: Chapter[] = [
   'politics',
   'conflict',
   'relations',
+  'lebanon',
 ]
 export function chapterSlug(key: Chapter) {
   return key === 'climate' || key === 'population' ? undefined : key

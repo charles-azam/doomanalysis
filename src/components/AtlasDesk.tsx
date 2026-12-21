@@ -25,6 +25,7 @@ const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   politics: lazy(() => import('./relations/Politics.tsx')),
   conflict: lazy(() => import('./relations/Conflict.tsx')),
   relations: lazy(() => import('./relations/Relations.tsx')),
+  lebanon: lazy(() => import('./relations/Lebanon.tsx')),
 }
 // A direct link can arrive before the chapter and its country data. Keep
 // its section aligned while the panels above it acquire their final height.
@@ -163,6 +164,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
           ) : (
             <a
               key={key}
+              className={key === 'lebanon' ? 'desk-study' : undefined}
               href={
                 chapterPath({ key, id }) +
                 (['climate', 'population', 'water', 'land', 'forests', 'energy'].includes(key)
@@ -172,7 +174,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
                     : '')
               }
             >
-              {chapters[key][1]}
+              {key === 'lebanon' ? 'Lebanon study' : chapters[key][1]}
             </a>
           ),
         )}

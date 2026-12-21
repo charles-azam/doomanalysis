@@ -1,0 +1,216 @@
+import { keyedScale, figure } from '../society/figures.ts'
+import { periods, type Period, type RecordEntry, type Citation } from '../../data/atlas/relations/lebanon-history.ts'
+import type { Total } from './conflict.ts'
+
+export const sessions = [2018, 2022] as const
+export type Session = (typeof sessions)[number]
+export type List = {
+  name: string
+  arabic: string
+  votes: number
+  abroad: number
+  seats: number
+  page: number
+  sponsors: string[]
+}
+export type Return = {
+  page: number
+  registered: number
+  ballots: number
+  invalid: number
+  blank: number
+  lists: List[]
+}
+export type District = {
+  id: string
+  label: string
+  components: string
+  quota: number[]
+  returns: Record<Session, Return>
+}
+export type Local = {
+  districts: District[]
+  map: { view: string; beirut: string; paths: Record<string, string>; labels: Record<string, [number, number, number]> }
+  refugees: Record<number, number>
+  internal: Record<number, number>
+}
+export type Relationship = {
+  from: string
+  to: string
+  directed?: boolean
+  date: string
+  year: number
+  kind: string
+  note: string
+  source: Citation
+  also?: Citation
+  views?: RecordEntry['views']
+  via?: 'support' | 'events' | 'dyad'
+  details?: { year: number; best: number; low: number; high: number }[]
+}
+export type LebanonBook = Local & {
+  population: Record<number, number>
+  deaths: Record<'LBN' | 'CHE', Record<number, Total>>
+  names: Record<string, string>
+  ties: Record<string, Relationship[]>
+}
+export const years = Array.from({ length: periods.at(-1)!.last - periods[0].first + 1 }, (_, i) => i + periods[0].first)
+export const includesYear = (period: Period, year: number) => year >= period.first && year <= period.last
+export const periodOf = (year: number) => periods.find((p) => includesYear(p, year))
+export function forActor({ actor, rows }: { actor: string; rows: Relationship[] }) {
+  return actor ? rows.filter((r) => r.from === actor || r.to === actor) : rows
+}
+export function yearFor({
+  requested,
+  period,
+  actor,
+  ties,
+}: {
+  requested: number
+  period?: string
+  actor: string
+  ties: LebanonBook['ties']
+}) {
+  const chosen = periods.find((p) => p.id === period) ?? periodOf(requested)
+  const first =
+    chosen ?? (actor ? periods.find((p) => forActor({ actor, rows: ties[p.id] }).length) : undefined) ?? periods[0]
+  if (includesYear(first, requested) && Number.isInteger(requested)) return requested
+  return first.snapshot
+}
+export function nextActive({ period, actor, ties }: { period: Period; actor: string; ties: LebanonBook['ties'] }) {
+  const nearest = periods
+    .filter((p) => forActor({ actor, rows: ties[p.id] }).length)
+    .sort((a, b) => Math.abs(a.snapshot - period.snapshot) - Math.abs(b.snapshot - period.snapshot))
+  return nearest[0] ?? period
+}
+
+export const seats = [
+  'Sunni',
+  'Shia',
+  'Druze',
+  'Maronite',
+  'Greek Catholic',
+  'Greek Orthodox',
+  'Evangelical',
+  'Armenian Catholic',
+  'Armenian Orthodox',
+  'Minorities',
+  'Alawite',
+]
+export const allocationGroups = [
+  { group: 'Christian', columns: [3, 5, 4, 8, 7, 6, 9] },
+  { group: 'Muslim', columns: [0, 1, 2, 10] },
+]
+export const sum = (values: readonly number[]) => values.reduce((n, v) => n + v, 0)
+export function totals({ districts, session }: { districts: District[]; session: Session }) {
+  const returns = districts.map((d) => d.returns[session])
+  const quota = seats.map((_, i) => sum(districts.map((d) => d.quota[i])))
+  const lists = returns.flatMap((d) => d.lists)
+  const registered = sum(returns.map((d) => d.registered))
+  const ballots = sum(returns.map((d) => d.ballots))
+  const votes = sum(lists.map((l) => l.votes))
+  const abroad = sum(lists.map((l) => l.abroad))
+  const noSeats = sum(lists.filter((l) => !l.seats).map((l) => l.votes))
+  const count = sum(quota)
+  return {
+    registered,
+    ballots,
+    votes,
+    abroad,
+    noSeats,
+    quota,
+    seats: count,
+    invalid: sum(returns.map((d) => d.invalid)),
+    blank: sum(returns.map((d) => d.blank)),
+    lists: lists.length,
+    winners: lists.filter((l) => l.seats > 0).length,
+    weight: registered / count,
+    turnout: (100 * ballots) / registered,
+    abroadShare: (100 * abroad) / votes,
+    noSeatsShare: (100 * noSeats) / votes,
+  }
+}
+export const districtMeasures = {
+  weight: ['Registered voters per seat', 'Registered voters ÷ seats', [15000, 22500, 30000, 37500, 45000, 52500]],
+  registered: ['Registered voters', 'Includes voters registered abroad', [0, 100000, 200000, 300000, 400000, 500000]],
+  turnout: ['Turnout', 'Ballots cast ÷ registered voters', [30, 40, 50, 60, 70]],
+  ballots: ['Ballots cast', 'Includes blank and invalid ballots', [0, 50000, 100000, 150000, 200000, 250000]],
+  votes: ['Votes for lists', 'Ballots less blank and invalid ballots', [0, 50000, 100000, 150000, 200000, 250000]],
+  abroadShare: ['Share cast abroad', 'Overseas list votes ÷ all list votes', [0, 4, 8, 12, 16]],
+  abroad: ['List votes cast abroad', 'Votes for lists at overseas polling stations', [0, 5000, 10000, 15000, 20000]],
+  noSeatsShare: [
+    'Share for lists without a seat',
+    'Votes for lists winning no seats here ÷ all list votes',
+    [0, 10, 20, 30, 40, 50],
+  ],
+  noSeats: [
+    'Votes for lists without a seat',
+    'Votes for lists winning no seats in this district',
+    [0, 15000, 30000, 45000, 60000, 75000],
+  ],
+} as const
+export type DistrictKey = keyof typeof districtMeasures
+export const districtKeys = Object.keys(districtMeasures) as DistrictKey[]
+export function percentage(key: DistrictKey) {
+  return key === 'turnout' || key === 'abroadShare' || key === 'noSeatsShare'
+}
+export function districtValue({ key, value }: { key: DistrictKey; value: number }) {
+  return figure({ value, decimals: percentage(key) ? 1 : 0, suffix: percentage(key) ? '%' : '' })
+}
+export function districtScale(key: DistrictKey) {
+  return keyedScale({ breaks: districtMeasures[key][2].slice(), unit: percentage(key) ? '%' : 'people' })
+}
+export function districtMark({ district, session, key }: { district: District; session: Session; key: DistrictKey }) {
+  const result = totals({ districts: [district], session })
+  const value = result[key]
+  return { ...district, ...result, value, display: districtValue({ key, value }) }
+}
+export type DistrictMark = ReturnType<typeof districtMark>
+
+export function reportedYears({ deaths }: { deaths: Record<number, Total> }) {
+  const rows = Object.values(deaths)
+  return { observed: rows.length, positive: rows.filter((r) => r[0] > 0).length, best: sum(rows.map((r) => r[0])) }
+}
+
+// Keys are labels in the EU mission's two result tables. "Independent" or
+// "Newly Emerging Forces" are categories, never organizations on a joint list.
+export const parties = {
+  FPM: 'Free Patriotic Movement',
+  FM: 'Future Movement',
+  LF: 'Lebanese Forces',
+  PSP: 'Progressive Socialist Party',
+  Amal: 'Amal',
+  Hezbollah: 'Hezbollah',
+  Kataeb: 'Kataeb',
+  Marada: 'Marada',
+  Tashnag: 'Tashnag',
+  SSNP: 'Syrian Social Nationalist Party',
+  LDP: 'Lebanese Democratic Party',
+  Ahbash: 'Ahbash',
+  Baath: 'Baath',
+}
+export type PartyCode = keyof typeof parties
+export const partyCodes = Object.keys(parties) as PartyCode[]
+export const linkedActor: Partial<Record<string, PartyCode>> = {
+  fpm: 'FPM',
+  future: 'FM',
+  modernLF: 'LF',
+  psp: 'PSP',
+  amal: 'Amal',
+  hezbollah: 'Hezbollah',
+  kataeb: 'Kataeb',
+}
+export function sharedLists({ districts, party }: { districts: District[]; party: PartyCode }) {
+  const others = partyCodes.filter((other) => other !== party)
+  return others
+    .map((other) => {
+      const shared = (session: Session) =>
+        districts.filter((d) =>
+          d.returns[session].lists.some((l) => l.sponsors.includes(party) && l.sponsors.includes(other)),
+        )
+      const previous = shared(2018)
+      const current = shared(2022)
+      return { other, previous, current, total: previous.length + current.length }
+    })
+    .filter((r) => r.total)
+}

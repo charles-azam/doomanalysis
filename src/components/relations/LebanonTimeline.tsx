@@ -1,0 +1,428 @@
+import { useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { published } from '../../model/atlas-sections.ts'
+import { periods, type Period, type Citation } from '../../data/atlas/relations/lebanon-history.ts'
+import {
+  forActor,
+  includesYear,
+  nextActive,
+  years,
+  type LebanonBook,
+  type Relationship,
+} from '../../model/relations/lebanon.ts'
+import { ucdp } from '../../model/relations/conflict.ts'
+import { censusSeries } from '../../model/society/population.ts'
+import { useRanking } from '../useRanking.tsx'
+import { YearPicker } from './Common.tsx'
+import { count, compact } from './hooks.ts'
+
+type Context = { data: LebanonBook; year: number; chooseYear: (value: number) => void }
+type Focus = Context & { period: Period; actor: string; chooseActor: (value: string) => void }
+
+export function Cite({ source }: { source: Citation }) {
+  return (
+    <a target="_blank" rel="noreferrer" href={source.href}>
+      {source.label}
+    </a>
+  )
+}
+function span(period: Period) {
+  return period.first + '–' + String(period.last).slice(period.first < 2000 && period.last >= 2000 ? 0 : 2)
+}
+
+// Aligned columns share one year. Missing series never fall to the baseline.
+export function TimeStrips({ data, year, chooseYear, period }: { period: Period } & Context) {
+  const [over, setOver] = useState<number>()
+  const at = over ?? year
+  const pop = years.map((y) => data.population[y])
+  const fatalities = years.map((y) => data.deaths.LBN[y]?.[0])
+  const ticks = [1975, 1985, 1995, 2005, 2015, 2026]
+  const position = (y: number) => ((y - years[0] + 0.5) / years.length) * 100 + '%'
+  const getYear = (e: PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    return years[
+      Math.max(0, Math.min(years.length - 1, Math.floor((years.length * (e.clientX - rect.left)) / rect.width)))
+    ]
+  }
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    const value = (
+      {
+        ArrowLeft: year - 1,
+        ArrowDown: year - 1,
+        ArrowUp: year + 1,
+        ArrowRight: year + 1,
+        Home: years[0],
+        End: years.at(-1),
+        PageDown: year - 5,
+        PageUp: year + 5,
+      } as Record<string, number>
+    )[e.key]
+    if (!value) return
+    e.preventDefault()
+    setOver(undefined)
+    chooseYear(Math.max(years[0], Math.min(years.at(-1)!, value)))
+  }
+  const rows = [
+    { name: 'Residents', values: pop, source: censusSeries, range: '1 July · UN', empty: 'Through 2023' },
+    { name: 'Direct deaths', values: fatalities, source: ucdp.deaths, range: 'UCDP', empty: '1989–2025' },
+  ]
+  const datum = (v?: number) => (v === undefined ? '—' : count(v))
+  return (
+    <div className="lb-time">
+      <div className="lb-readings">
+        {rows.map(({ name, values, source, empty, range }) => {
+          const n = values[at - years[0]]
+          const fatalities = data.deaths.LBN[at]
+          return (
+            <div key={name}>
+              <small>
+                {name} · {at}
+              </small>
+              <strong>
+                <a href={source} title={range}>
+                  {datum(n)}
+                </a>
+              </strong>
+              <small>
+                {n === undefined
+                  ? empty
+                  : range === 'UCDP' && fatalities[1] !== fatalities[2]
+                    ? count(fatalities[1]) + '–' + count(fatalities[2])
+                    : range}
+              </small>
+            </div>
+          )
+        })}
+      </div>
+      <div
+        className="lb-series"
+        role="slider"
+        aria-label="Lebanon, year of observation"
+        aria-valuemin={years[0]}
+        aria-valuemax={years.at(-1)}
+        aria-valuenow={year}
+        aria-valuetext={
+          year + ', residents ' + datum(data.population[year]) + ', deaths ' + datum(data.deaths.LBN[year]?.[0])
+        }
+        tabIndex={0}
+        onKeyDown={key}
+        onPointerDown={(e) => {
+          if (e.button !== 0) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          setOver(undefined)
+          chooseYear(getYear(e))
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) chooseYear(getYear(e))
+          else if (e.pointerType !== 'touch') setOver(getYear(e))
+        }}
+        onPointerLeave={() => setOver(undefined)}
+        onBlur={() => setOver(undefined)}
+        onLostPointerCapture={() => setOver(undefined)}
+      >
+        {rows.map(({ name, values }) => {
+          const high = Math.max(...values.filter(Number.isFinite))
+          return (
+            <div className="lb-bars" aria-hidden="true" key={name}>
+              {values.map((v, i) => (
+                <div
+                  key={years[i]}
+                  className={
+                    (v == null ? 'lb-blank ' : '') +
+                    (includesYear(period, years[i]) ? 'lb-in ' : '') +
+                    (years[i] === at ? 'lb-at' : '')
+                  }
+                >
+                  {v != null && <i style={{ height: (100 * v) / high + '%', minHeight: v ? '1.5px' : '0px' }} />}
+                </div>
+              ))}
+              <small>{compact(high)}</small>
+              <small>0</small>
+            </div>
+          )
+        })}
+        <div className="lb-years" aria-hidden="true">
+          {ticks.map((t) => (
+            <small key={t} style={{ left: position(t) }}>
+              {t}
+            </small>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focus & { rows: Relationship[] }) {
+  const rank = useRanking('chronology')
+  const ordered = rank.sort(rows, {
+    date: (r) => r.year,
+    kind: (r) => r.kind,
+    from: (r) => data.names[r.from],
+    to: (r) => data.names[r.to],
+  })
+  const linking = (id: string) => (
+    <button
+      type="button"
+      className="lb-person"
+      aria-pressed={actor === id}
+      onClick={() => chooseActor(actor === id ? '' : id)}
+    >
+      {data.names[id]}
+    </button>
+  )
+  const cabinet = ordered.filter((r) => r.kind === 'Cabinet')
+  const shown = ordered.filter((r) => r.kind !== 'Cabinet' || r === cabinet[0])
+  return (
+    <div className="lb-list">
+      <div className="lb-grid lb-columns">
+        <span>{rank.heading('date', 'Date')}</span>
+        <span>
+          {rank.heading('from', 'Actor', true)} · {rank.heading('to', 'Other party', true)}
+        </span>
+        <span>{rank.heading('kind', 'Relationship', true)} &amp; source</span>
+      </div>
+      {shown.map((r, i) => {
+        const vote = r.kind === 'Cabinet'
+        const from = vote ? cabinet.map((m) => m.from) : [r.from]
+        const detail = r.details
+        const impact = detail?.find((d) => d.year === year)
+        const cabinetAll = vote && cabinet.length > 1
+        const present = impact || r.year === year
+        return (
+          <div
+            className={'lb-grid lb-relation' + (present ? ' lb-current' : '')}
+            key={[r.year, r.from, r.to, r.kind, i].join('-')}
+          >
+            <div className="lb-when">
+              {!r.via ? (
+                <button
+                  type="button"
+                  className="rl-link"
+                  title={'Show observations in ' + r.year}
+                  onClick={() => chooseYear(r.year)}
+                >
+                  {r.date}
+                </button>
+              ) : (
+                r.date
+              )}
+            </div>
+            <div className="lb-names">
+              <span>
+                {from.map((key, i) => (
+                  <span key={key}>
+                    {i ? ', ' : ''}
+                    {linking(key)}
+                  </span>
+                ))}
+              </span>
+              <span className="lb-arrow" aria-label={r.directed ? 'to' : 'and'}>
+                {r.directed ? '→' : '—'}
+              </span>
+              {linking(r.to)}
+            </div>
+            <div className="lb-notes">
+              <strong>{r.kind}</strong>
+              {' · '}
+              {cabinetAll ? 'These parties joined the same unity cabinet.' : r.note}{' '}
+              {detail && (
+                <span className="lb-estimates">
+                  {detail.map((d) => (
+                    <span key={d.year}>
+                      <button
+                        type="button"
+                        className="rl-link"
+                        aria-pressed={year === d.year}
+                        title={'Low ' + count(d.low) + ' · high ' + count(d.high)}
+                        onClick={() => chooseYear(d.year)}
+                      >
+                        {d.year} · {count(d.best)}
+                      </button>
+                      {detail.length === 1 && d.low !== d.high && (
+                        <small>
+                          {' '}
+                          ({count(d.low)}–{count(d.high)})
+                        </small>
+                      )}
+                    </span>
+                  ))}
+                  {impact && detail.length > 1 && impact.low !== impact.high && (
+                    <small>
+                      {impact.year} · bounds {count(impact.low)}–{count(impact.high)}
+                    </small>
+                  )}
+                </span>
+              )}
+              <small>
+                <Cite source={r.source} />
+                {r.also && (
+                  <>
+                    {' '}
+                    · <Cite source={r.also} />
+                  </>
+                )}
+              </small>
+              {r.views && (
+                <div className="lb-views">
+                  {r.views.map((v) => (
+                    <div key={v.name}>
+                      <b>{v.name}</b> {v.text}{' '}
+                      <small>
+                        <Cite source={v.source} />
+                      </small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )
+      })}
+      {!rows.length && <p className="sub">No entry for this selection in {span(period)}.</p>}
+    </div>
+  )
+}
+function Evidence({ rows, ...props }: Focus & { rows: Relationship[] }) {
+  const has = rows.some((r) => r.via)
+  const archive = rows.filter((r) => r.via)
+  const events = rows.filter((r) => !r.via)
+  const show = props.actor || !events.length
+  return (
+    <>
+      {events.length > 0 && <Ties {...props} rows={events} />}
+      {has && (
+        <details className="rl-disclosure lb-archive" key={props.period.id + '-' + props.actor} open={!!show}>
+          <summary>
+            UCDP · Fighting and external support ({archive.length} {archive.length === 1 ? 'record' : 'records'})
+          </summary>
+          <Ties {...props} rows={archive} />
+          <p className="rl-smallsub">
+            <a href={ucdp.dyadBook}>1975–88 · state conflict pairs</a> ·{' '}
+            <a href={ucdp.eventBook}>1989–2025 · direct deaths in Lebanon</a> ·{' '}
+            <a href={ucdp.supportBook}>1975–2017 · external support</a>. A pair can appear in the chronology and the
+            conflict archive.
+          </p>
+        </details>
+      )}
+    </>
+  )
+}
+export function LebanonTimeline(props: Focus) {
+  const { data, period, actor, chooseActor, chooseYear, year } = props
+  const rows = forActor({ actor, rows: data.ties[period.id] })
+  const nearest = nextActive({ actor, period, ties: data.ties })
+  const names = Object.entries(data.names).sort((a, b) => a[1].localeCompare(b[1]))
+  const conflictYear = year >= 1989 && year <= 2025
+  return (
+    <section id="history">
+      <div className="rl-heading">
+        <h2>War and political alliances</h2>
+        <div className="rl-options lb-filters">
+          <select
+            aria-label="Organization, officeholder or government"
+            value={actor}
+            onChange={(e) => chooseActor(e.target.value)}
+          >
+            <option value="">All actors</option>
+            {names.map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <YearPicker year={year} years={years} pick={chooseYear} label="Year of observation" />
+        </div>
+      </div>
+      <p className="sub lb-toplinks">
+        Selected records · 1975–2026 <a href="#districts">Parliament by district</a> <a href="#residents">Residents</a>{' '}
+        <a href="#switzerland">Switzerland</a>
+      </p>
+      <div className="lb-periods" role="group" aria-label="Period">
+        {periods.map((p) => {
+          const matches = forActor({ actor, rows: data.ties[p.id] }).length
+          return (
+            <button
+              type="button"
+              key={p.id}
+              aria-pressed={period.id === p.id}
+              className={matches ? '' : 'lb-quiet'}
+              onClick={() => chooseYear(p.snapshot)}
+            >
+              <small>{span(p)}</small>
+              <b>{p.short}</b>
+              {actor && <small>{matches || '—'}</small>}
+            </button>
+          )
+        })}
+      </div>
+      <div className="lb-summary" aria-live="polite">
+        {period.headline}{' '}
+        <small>
+          <Cite source={period.source} />
+        </small>
+      </div>
+      <TimeStrips data={data} year={year} period={period} chooseYear={chooseYear} />
+      <div className="lb-caption">
+        <span>
+          Separate scales · Hatching marks gaps · <a href={ucdp.deathBook}>UCDP begins in 1989</a>
+        </span>
+        {published.includes('conflict') && year <= 2025 && (
+          <a href={'/societies/conflict/?country=LBN&records=' + year + (conflictYear ? '&year=' + year : '#records')}>
+            {year} · {conflictYear ? 'Violence in Lebanon' : 'Conflict records'} →
+          </a>
+        )}
+      </div>
+      <div className="rl-heading lb-ties-head">
+        <h3>
+          {actor ? data.names[actor] : 'Organizations and governments'} · {span(period)}
+        </h3>
+        {actor ? (
+          <button type="button" className="rl-link" onClick={() => chooseActor('')}>
+            All actors
+          </button>
+        ) : (
+          <small>Choose a name to follow its ties</small>
+        )}
+      </div>
+      {rows.length ? (
+        <Evidence {...props} rows={rows} />
+      ) : (
+        <p className="sub">
+          No entry for this actor in {span(period)}.{' '}
+          <button className="rl-link" type="button" onClick={() => chooseYear(nearest.snapshot)}>
+            Nearest records · {span(nearest)} →
+          </button>
+        </p>
+      )}
+      <details className="rl-disclosure">
+        <summary>Selection, dates and source limits</summary>
+        <p>
+          Each period combines documented events with separate Uppsala Conflict Data Program (UCDP) records. A blank
+          period means we have no matching entry here. The selected year sets the two national charts. An arrow runs
+          from the acting party to the recipient.
+        </p>
+        <p>
+          Sources distinguish the Phalangist militia from Kataeb as an electoral party, the Lebanese Forces militia from
+          the later party and Michel Aoun from forces under his command. A shared cabinet establishes membership only.
+        </p>
+        <p>
+          <a href={ucdp.dyad}>State conflict pairs</a> cover active years before the event series. From 1989 the{' '}
+          <a href={ucdp.events}>event file</a> supplies named opponents and direct deaths by location, including
+          combatants and civilians. The archive leaves out civilian targets, unnamed insurgents and broad population
+          labels. The national chart includes all three forms of organized violence.
+        </p>
+        <p>
+          <a href={ucdp.support}>External Support 18.1</a> covers government conflicts in Lebanon and the
+          Israel–Hezbollah conflict over southern Lebanon. Each line gives the provider, recipient and opposing party.
+          Only recorded forms of confirmed support appear. Codes such as <a href={ucdp.actor + '237'}>NSF</a> and{' '}
+          <a href={ucdp.actor + '6815'}>HTS</a> can span changes of name.
+        </p>
+        <p>
+          <a href={ucdp.source}>UCDP 26.1</a> · Adapted under{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sundberg &amp; Melander (2013), Davies,
+          Pettersson &amp; Öberg (2026), Harbom, Melander &amp; Wallensteen (2008), Meier, Karlén, Pettersson &amp;
+          Croicu (2022).
+        </p>
+      </details>
+    </section>
+  )
+}
