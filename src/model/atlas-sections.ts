@@ -89,6 +89,9 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   }
   if (
     ![
+      '#security',
+      '#cooperation',
+      '#regions',
       '#land-comparison',
       '#gaps',
       '#land-account',

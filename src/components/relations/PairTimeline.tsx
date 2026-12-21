@@ -218,7 +218,7 @@ export default function PairTimeline({
   const aidPeak = Math.max(1, ...rows.map((r) => r.aid.length))
   const balance = current.outbound != null && current.inbound != null ? current.outbound - current.inbound : null
   const maxDeals = Math.max(1, ...rows.map((r) => r.pacts.length))
-  const currentNote = notes.find((n) => n.year === chosen)
+  const currentNotes = notes.filter((n) => n.year === chosen)
   const promise = security && annualObligations({ security, year: chosen })
   const obligations = promise ? compactDuty({ ...promise, id, partner }) : null
   const pledges = security?.records.length
@@ -384,8 +384,10 @@ export default function PairTimeline({
             limit={1}
             style="events"
             href="#diplomacy"
-            label={currentNote ? 'See record' : '—'}
-            title={currentNote?.label}
+            label={
+              currentNotes.length > 1 ? currentNotes.length + ' records' : currentNotes.length ? 'See record' : '—'
+            }
+            title={currentNotes.map((n) => n.label).join(' · ')}
           />
         )}
       </div>
@@ -419,11 +421,11 @@ export default function PairTimeline({
           )}
           {chosen === 2026 && <small>UN votes through 17 September</small>}
         </div>
-        {currentNote && (
-          <p>
+        {currentNotes.map((currentNote) => (
+          <p key={currentNote.label}>
             <a href={currentNote.url}>{currentNote.label}</a> · {currentNote.text}
           </p>
-        )}
+        ))}
         {promise && (
           <p>
             <a href="#security">ATOP · {chosen}</a> · {id} → {partner} · {dutyText(promise.sent)} · {partner} → {id} ·{' '}

@@ -355,3 +355,38 @@
     font-size: 0.86rem;
   }
 }
+
+@media (max-width: 555px) {
+  .pair-book .pair-notes,
+  .pair-book .pair-notes thead,
+  .pair-book .pair-notes tbody {
+    display: block;
+    width: 100%;
+  }
+  .pair-book .pair-notes thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: white;
+  }
+  .pair-book .pair-notes tr {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+  .pair-book .pair-notes tr > :is(td, th) {
+    position: static;
+    width: auto;
+  }
+  .pair-book .pair-notes thead th:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .pair-book .pair-notes tr td:last-child {
+    grid-column: 2;
+    padding-top: 0;
+    line-height: 1.28;
+  }
+}

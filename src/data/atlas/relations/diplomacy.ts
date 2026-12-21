@@ -1,4 +1,5 @@
 import { pairKey } from '../../../model/relations/pairs.ts'
+import { documented } from './official.ts'
 
 export const references = {
   euAid: 'https://www.eeas.europa.eu/eeas/article-427-teu-eus-mutual-assistance-clause_en',
@@ -41,8 +42,7 @@ export type Entry = {
   extra?: [string, string]
 }
 
-// Only membership dates are generalized across members. No inferred affinity,
-// bilateral deployments or extensions of old votes to successor governments.
+// Only shared membership records and dated acts enter this list.
 function membership(rows: Record<number, string>) {
   return new Map(Object.entries(rows).flatMap(([date, list]) => list.split(' ').map((code) => [code, +date] as const)))
 }
@@ -157,7 +157,7 @@ const algeria: Entry[] = [
 
 export function diplomacy({ id, partner }: { id: string; partner: string }) {
   const pair = pairKey({ id, partner })
-  const notes = [...(pair === 'DEUFRA' ? germany : pair === 'DZAFRA' ? algeria : [])]
+  const notes = [...(pair === 'DEUFRA' ? germany : pair === 'DZAFRA' ? algeria : []), ...documented({ id, partner })]
   const fromNato = Math.max(NATO.get(id) ?? Infinity, NATO.get(partner) ?? Infinity)
   if (Number.isFinite(fromNato))
     notes.push({

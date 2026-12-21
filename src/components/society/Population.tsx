@@ -27,6 +27,7 @@ import { useData, useQuery, updateQuery } from './useData.ts'
 import Ranking from './Ranking.tsx'
 import { Series, Waiting } from './Series.tsx'
 import Pyramid from './Pyramid.tsx'
+import RegionalAge from './RegionalAge.tsx'
 import './society.css'
 
 const chooseYear = (year: number) => updateQuery({ year })
@@ -328,7 +329,14 @@ export default function Population(desk: DeskProps) {
   const name = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
   return (
     <div className="soc-data">
-      <PopulationMap desk={desk} metric={metric} year={year} />
+      <nav className="population-skip" aria-label="Population figures">
+        <a href="#settlement">Settlement & indicators</a>
+        <a href="#population">National trends</a>
+        <a href="#regions">Regional age profiles</a>
+      </nav>
+      <div id="settlement">
+        <PopulationMap desk={desk} metric={metric} year={year} />
+      </div>
       <section id="population">
         <div className="chapter">
           <h2>{name} · Population</h2>
@@ -354,6 +362,7 @@ export default function Population(desk: DeskProps) {
         UN DESA, Population Division · <a href="https://population.un.org/wpp/">World Population Prospects 2024</a> ·
         Aggregated age groups and shares · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>
       </p>
+      <RegionalAge key={desk.id} id={desk.id} name={name} />
     </div>
   )
 }

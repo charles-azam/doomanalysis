@@ -1,5 +1,5 @@
 import type { Entry } from '../../data/atlas/relations/diplomacy.ts'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { published } from '../../model/atlas-sections.ts'
 import { sources, topics, type PairSeries } from '../../model/relations/pairs.ts'
 import { missionSource } from '../../model/relations/missions.ts'
@@ -9,11 +9,25 @@ import { ActorPair, ConflictSources } from './Records.tsx'
 
 function Diplomacy({ notes, year, pick }: { notes: Entry[]; year: number; pick: (y: number) => void }) {
   const rank = useRanking('year')
+  const documentSet = notes.map((row) => row.label).join('|')
+  const scroller = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = scroller.current
+    if (!box) return
+    const chosen = box.querySelector<HTMLTableRowElement>('tbody tr.selected')
+    if (!chosen) return
+    const top = chosen.getBoundingClientRect().top - box.getBoundingClientRect().top
+    const heading = box.querySelector('thead')?.getBoundingClientRect().height ?? 0
+    if (top < heading || top + chosen.offsetHeight > box.clientHeight) box.scrollTop += top - heading
+  }, [year, documentSet])
   if (!notes.length) return null
   return (
     <section id="diplomacy">
       <h3>Selected diplomatic records</h3>
-      <div className="scroll rl-scroller">
+      <p className="rl-smallsub">
+        Dated acts and statements. Later treaty changes and withdrawals may fall outside this selection.
+      </p>
+      <div ref={scroller} className="scroll rl-scroller">
         <table className="rl-table pair-notes">
           <thead>
             <tr>
