@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState, type PointerEvent } from 'react'
-import { AtlasMap } from './AtlasMap.tsx'
-import { mapScale } from '../model/map-scale.ts'
+import { useEffect, useMemo, useState } from 'react'
+import { Breakdown, SeriesChart, RankedMap } from './IndustryCharts.tsx'
 import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
 import {
@@ -41,104 +40,7 @@ const years = Array.from({ length: energyYear - energyStart + 1 }, (_, i) => ene
 type View = { id: string; metric: Metric }
 type Props = { isOil: boolean; places: EnergyPlace[]; world: History; extra: Record<string, string> }
 const label = (v: number | undefined, m: Metric) => fmt(v, unit(m))
-function Trend({ history, metric, name, id }: { history: History; metric: Metric; name: string; id: string }) {
-  const [hover, set] = useState<number>()
-  const vals = years.map((y) => value({ r: history[y], metric }))
-  const present = vals.filter((v): v is number => v != null)
-  const high = Math.max(0, ...present),
-    low = Math.min(0, ...present)
-  const x = (i: number) => 66 + (i * 496) / (years.length - 1)
-  const y = (v: number) => 12 + (117 * (high - v)) / (high - low || 1)
-  const d = vals.map((v, i) => (v == null ? '' : (vals[i - 1] == null ? 'M' : 'L') + x(i) + ' ' + y(v))).join(' ')
-  const i = hover ?? years.length - 1
-  const v = vals[i]
-  const estimated = history[years[i]]?.est?.length
-  function inspect(e: PointerEvent<SVGSVGElement>) {
-    const box = e.currentTarget.getBoundingClientRect()
-    const t = (((e.clientX - box.left) * 580) / box.width - 66) / 496
-    set(Math.max(0, Math.min(years.length - 1, Math.round(t * (years.length - 1)))))
-  }
-  return (
-    <section className="en-trend">
-      <div className="en-line">
-        <h3>
-          {name} · {{ ...energyMetrics, ...oilMetrics }[metric]}
-        </h3>
-        <a href={energyFile(id)} download>
-          {years[i]} &nbsp; {label(v, metric)} ↧
-        </a>
-      </div>
-      {!present.length ? (
-        <p className="sub">No observations for this series.</p>
-      ) : (
-        <svg
-          viewBox="0 0 580 158"
-          role="img"
-          aria-label={name + ' · ' + explain[metric] + ' from 2000 to 2024'}
-          onPointerLeave={(e) => {
-            if (e.pointerType === 'mouse') set(undefined)
-          }}
-          onPointerMove={inspect}
-          onPointerDown={inspect}
-        >
-          {[...new Set([high, (high + low) / 2, low, 0])].map((t) => (
-            <g key={t}>
-              <path stroke={t === 0 ? '#88938f' : '#ddd'} d={'M65 ' + y(t) + 'H563'} />
-              {(t === low || t === high || low === 0) && (
-                <text x="59" y={y(t) + 5} textAnchor="end">
-                  {fmt(t)}
-                </text>
-              )}
-            </g>
-          ))}
-          <path d={d} stroke="#12675e" strokeWidth="2.25" fill="none" />
-          {years.map((yr, j) => (
-            <g key={yr}>
-              {vals[j] != null && <circle cx={x(j)} cy={y(vals[j]!)} r={j === i ? 4.8 : 2.1} fill="#12675e" />}
-              {j % 6 === 0 && (
-                <text x={x(j)} y="151" textAnchor="middle">
-                  {yr}
-                </text>
-              )}
-            </g>
-          ))}
-          <path d={'M' + x(i) + ' 8V130'} stroke="#806a43" strokeDasharray="3,3" />
-        </svg>
-      )}
-      <small>
-        {unit(metric)} · UN Statistics{estimated ? ' · Includes estimates in the annual data' : ''}
-      </small>
-    </section>
-  )
-}
-
 type Item = [string, number | undefined]
-function Breakdown({ items, title, units, base }: { items: Item[]; title: string; units: string; base?: number }) {
-  const peak = base ?? Math.max(...items.map(([, v]) => Math.abs(v ?? 0)), 1)
-  return (
-    <section className="en-break">
-      <div className="en-line">
-        <h3>{title}</h3>
-        <small>{units}</small>
-      </div>
-      {items.map(([name, v]) => (
-        <a href={unSource} key={name}>
-          <span>{name}</span>
-          <i>
-            <em
-              style={{
-                width: Math.min(100, (100 * Math.abs(v ?? 0)) / peak) + '%',
-                background: v != null && v < 0 ? '#a16c37' : undefined,
-              }}
-            />
-          </i>
-          <b>{fmt(v)}</b>
-          {base != null && <small>{fmt(v != null && base ? (100 * v) / base : undefined, '%')}</small>}
-        </a>
-      ))}
-    </section>
-  )
-}
 const ej = (v?: number) => (v == null ? undefined : v / 1e6)
 const kilo = (v?: number) => (v == null ? undefined : v / 1000)
 function OilPartners({
@@ -254,9 +156,6 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
     const v = value({ r: p.current, metric })
     return { ...p, value: v, label: label(v, metric) }
   })
-  const ranked = marks.filter((p): p is typeof p & { value: number } => p.value != null).sort((a, b) => b.value - a.value)
-  const scale = mapScale({ values: ranked.map((p) => p.value), unit: unit(metric) })
-  const peak = Math.max(1, ...ranked.map((p) => Math.abs(p.value)))
   const partner = (code: string) => '/economy/?country=' + id + '&product=' + code + '&flow=imports'
   const query = place ? '?country=' + id : ''
   return (
@@ -326,38 +225,13 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
             : ''}
         </p>
       )}
-      <div className="duo energy-map">
-        <div>
-          <AtlasMap
-            marks={marks}
-            chosen={id}
-            interactive
-            scale={scale}
-            onPick={(next) => show({ id: next, metric })}
-            title={explain[metric] + ' by country · 2024'}
-          />
-        </div>
-        <div>
-          <div className="en-line">
-            <b>Country or territory</b>
-            <small>
-              {unit(metric)} · {ranked.length} observations
-            </small>
-          </div>
-          <div key={metric} className="scroll en-ranking">
-            {ranked.map((p, i) => (
-              <button type="button" key={p.id} aria-pressed={id === p.id} onClick={() => show({ id: p.id, metric })}>
-                <small>{i + 1}</small>
-                <span>{p.name}</span>
-                <i>
-                  <em style={{ width: (100 * Math.abs(p.value)) / peak + '%', background: scale.shade(p.value) }} />
-                </i>
-                <b>{p.label}</b>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <RankedMap
+        marks={marks}
+        id={id}
+        metric={explain[metric]}
+        units={unit(metric)}
+        pick={(next) => show({ id: next, metric })}
+      />
       <div className="en-history">
         {!place && (metric === 'dependence' || metric === 'oilDependence') ? (
           <section>
@@ -365,7 +239,19 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
             <p className="sub">Select a country for its import history. World import and export reports differ.</p>
           </section>
         ) : detail ? (
-          <Trend history={detail.history} id={id} name={name} metric={metric} key={id + metric} />
+          <SeriesChart
+            years={years}
+            vals={years.map((y) => value({ r: detail.history[y], metric }))}
+            file={energyFile(id)}
+            name={name}
+            title={{ ...energyMetrics, ...oilMetrics }[metric]}
+            units={unit(metric)}
+            source={
+              'UN Statistics' +
+              (years.some((y) => detail.history[y]?.est?.length) ? ' · Includes estimates in the series' : '')
+            }
+            key={id + metric}
+          />
         ) : (
           <p>{detail === null ? 'History unavailable. Reload to retry.' : 'Loading history…'}</p>
         )}
@@ -485,6 +371,15 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
           )}
         </>
       )}
+      <div className="en-trade">
+        {Object.entries({ 'natural-gas': 'Natural gas', electricity: 'Electricity', nuclear: 'Nuclear', coal: 'Coal' }).map(
+          ([slug, text]) => (
+            <a key={slug} href={'/industries/' + slug + '/' + query}>
+              {text} →
+            </a>
+          ),
+        )}
+      </div>
       <div className="en-line sub en-foot">
         <span>
           {!place

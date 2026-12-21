@@ -1,0 +1,90 @@
+---
+import Bars from './IndustryBars.astro'
+import type {Sector} from '../model/sector.ts'
+import PowerStudy from './PowerStudy.astro'
+interface Props {slug:Sector}
+const {slug}=Astro.props
+const eu='https://energy.ec.europa.eu/document/download/4aebee79-01e9-4a06-927e-8dd42fc4f9a8_en?filename=New+Quarterly+Report+on+European+gas+markets+Q4+2024.pdf#page=7'
+const ferc='https://www.ferc.gov/sites/default/files/2025-03/LNG%20Maps%20for%20the%20Web%20%283-25-2025%29%20-%20Exports.pdf'
+const plants:[string,number][]=[['Cheniere · two sites',4.55+2.40],['Freeport LNG',2.38],['Sempra · Cameron',2.06],['Venture Global',1.7],['BHE · Cove Point',.79],['Kinder Morgan',.35],['Trans-Foreland',.20]]
+const total=plants.reduce((s,[,v])=>s+v,0)
+const iea='https://www.iea.org/commentaries/european-gas-market-volatility-puts-continued-pressure-on-competitiveness-and-cost-of-living'
+const rte='https://analysesetdonnees.rte-france.com/en/annual-review-2024/keyfindings'
+const de='https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20251021_Preisspitzen.html'
+const esa='https://euratom-supply.ec.europa.eu/document/download/4991f977-5fa7-415e-8b7f-04714f01c533_en?filename=ESA+Annual+Report+2024+-+Final+draft+for+website.pdf'
+const wna='https://world-nuclear.org/images/articles/World_Nuclear_Performance_Report_2025_ec7e189b.pdf#page=10'
+const steel='https://worldsteel.org/about-steel/raw-materials/'
+const eia='https://www.eia.gov/coal/annual/pdf/acr.pdf#page=33'
+---
+{slug==='natural-gas'&&<>
+ <div class="chapter"><h2>Europe’s gas supply</h2><a href={eu}>European Commission · EU 2024 ↗</a></div>
+ <div class="en-pair">
+ <section>
+ <div class="en-line"><h3>Imports by route</h3><a href={eu}>273 billion m³</a></div>
+ <a href={eu} class="split-supply"><span style="width:63%">Pipelines 63%</span><span style="width:37%">LNG 37%</span></a>
+ <Bars title="Origins" caption="Share of EU imports · Both routes" source={eu} unit="%" rows={[['Norway',33],['Russia',19],['United States',17],['North Africa',14],['UK',4],['Qatar',4],['Azerbaijan',4]]}/>
+ </section>
+ <section class="en-read">
+ <Bars title="Wholesale gas" caption="EU annual average · €/MWh" source={eu} rows={[['2022',132],['2023',41],['2024',35]]}/>
+ <h3>Industrial exposure</h3>
+ <p>For a plant buying 1 TWh a year at those prices, the change from 2022 to 2024 is <a href={eu}>€97 million</a> a year. This example excludes hedges, taxes and network charges.</p>
+ <p>The <a href={iea}>IEA’s February 2025 comparison</a> put European industrial gas prices since 2022 at five times US levels on average.</p>
+ </section>
+ </div>
+ <div class="chapter"><h2>Getting gas across an ocean</h2></div>
+ <div class="en-pair">
+ <Bars title="US export terminals" caption="FERC · Listed capacity · billion ft³/day · March 2025" source={ferc} digits={2} rows={plants.map(([name,q])=>[name,q,(100*q/total).toFixed(1)+'%'])}/>
+ <section class="en-read"><h3>Liquefaction → shipping → regasification</h3>
+ <p>Cooling gas to liquid cuts its volume about <a href="https://www.cheniere.com/about/lng-101">600-fold</a>. A receiving terminal needs both storage and pipeline capacity to move the gas inland.</p>
+ <p>Cheniere’s <a href={ferc}>Sabine Pass and Corpus Christi</a> account for {(100*plants[0][1]/total).toFixed(1)}% of the eight listed terminals’ capacity. Shares describe terminals grouped by sponsor, before subsequent expansions.</p>
+ <p><a href="https://www.eia.gov/TODAYinEnergy/detail.php?id=68144">Corpus Christi · 2026 expansion ↗</a></p>
+ </section>
+ </div>
+</>}
+{slug==='electricity'&&<>
+ <div class="chapter"><h2>Wholesale prices</h2><a href={rte}>Day-ahead market · €/MWh ↗</a></div>
+ <div class="en-pair">
+ <Bars title="France" caption="RTE · Average spot price" source={rte} rows={[['2022',276],['2023',97],['2024',58]]}/>
+ <section class="en-read"><h3>Hours at the extremes</h3>
+ <p>France recorded <a href={rte}>361 hours below zero</a> in 2024. Flexible loads can move demand into these hours.</p>
+ <p>In Germany, low wind and sunlight in November and December pushed prices <a href={de}>above €900/MWh</a> at the peak. The annual average was about <a href={de}>€79/MWh</a>.</p>
+ </section></div>
+ <PowerStudy extended/>
+</>}
+{slug==='nuclear'&&<>
+ <div class="chapter"><h2>The fuel chain</h2><a href={esa}>Euratom Supply Agency · EU utilities · 2024 ↗</a></div>
+ <div class="en-pair">
+ <Bars title="Uranium conversion" caption="Share of conversion services by supplier" source={esa+'#page=17'} digits={2} unit="%" rows={[['Rosatom',22.37],['ConverDyn',21.78],['Orano',21.34],['Cameco',19.86],['Unspecified',14.65]]}/>
+ <Bars title="Enrichment" caption="Share of separative work by origin" source={esa+'#page=18'} digits={2} unit="%" rows={[['European Union',63.95],['Russia',23.55],['Other',12.5]]}/>
+ </div>
+ <div class="en-pair en-notes">
+ <p>Mining supplies uranium. Conversion prepares it for enrichment. Fuel fabricators turn enriched material into assemblies designed for specific reactors. <a href={esa+'#page=17'}>Fuel procurement ↗</a></p>
+ <p>Russia’s share of EU enrichment fell from <a href={esa+'#page=18'}>37.90% in 2023 to 23.55% in 2024</a>. The country that mines the uranium can differ from the one that enriches it.</p>
+ </div>
+ <div class="chapter"><h2>Construction time</h2><a href={wna}>World Nuclear Association · 2024 ↗</a></div>
+ <div class="en-pair">
+ <Bars title="First concrete to grid connection" caption="Seven new reactors · Months" source={wna} rows={[['China · Zhangzhou 1',61],['Mean · seven units',114],['France · Flamanville 3',204]]}/>
+ <section class="en-read"><h3>Output during a delay</h3>
+ <p>A 1 GW reactor running at 90% capacity factor supplies 7.88 TWh in a 365-day year. Five years of delay would leave <a href="/industries/electricity/">39.4 TWh</a> to replace under those assumptions.</p>
+ <p>The <a href={wna}>observed range</a> excludes planning and licensing before construction. One start date was uncertain.</p>
+ </section></div>
+</>}
+{slug==='coal'&&<>
+ <div class="chapter"><h2>Steelmaking</h2><a href={steel}>World Steel Association · kg per tonne of crude steel ↗</a></div>
+ <div class="en-pair">
+ <section class="en-break">
+ <h3>Material inputs</h3><div class="steel-key"><span>Blast furnace</span><span>Scrap EAF</span></div>
+ {([['Iron ore',1370,586],['Coal',780,150],['Recycled steel',125,710],['Limestone',270,88]] as [string,number,number][]).map(([name,bf,eaf])=><a class="steel-pair" href={steel}><span>{name}</span><i class="en-double"><em style={'width:'+100*bf/1370+'%'}></em><em style={'width:'+100*eaf/1370+'%'}></em></i><small>{bf}</small><b>{eaf}</b></a>)}
+ </section>
+ <section class="en-read"><h3>Replacing metallurgical coal</h3>
+ <p><a href="https://worldsteel.org/about-steel/energy-use-in-the-steel-industry/">Coke</a> supports the ore in a blast furnace and helps remove its oxygen. Scrap is already metallic. An electric arc furnace can melt it directly.</p>
+ <p>At the <a href={steel}>industry averages</a>, shifting one million tonnes of steel to the scrap route saves 630,000 tonnes of coal and requires 585,000 more tonnes of scrap.</p>
+ </section></div>
+ <div class="chapter"><h2>Coal production</h2></div>
+ <div class="en-pair">
+ <Bars title="US producers" caption="EIA · Share of US output · 2024" source={eia} unit="%" rows={[['Peabody Energy',18.7],['Core Natural Resources',16.4],['Navajo Transitional Energy',7.2],['Alliance Resource Partners',6.3]]}/>
+ <section class="en-read"><h3>Thermal coal and coking coal</h3>
+ <p>Power stations buy fuel for its heat. Coke ovens need coal that forms solid, porous coke. <a href={steel}>Blast furnaces</a> typically consume about 450 kg of coke per tonne of pig iron.</p>
+ <p>The UN reports separate coking coal output for only <a href="/industries/coal/?measure=coking">17 economies</a> in 2024. The broader hard coal trade category includes thermal coal.</p>
+ </section></div>
+</>}

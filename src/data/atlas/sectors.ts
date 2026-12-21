@@ -1,0 +1,45 @@
+import { gunzipSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+import iso from 'i18n-iso-countries'
+import { places } from './energy.ts'
+import { sectors, series, sources, type Dataset, type Sector, type Row } from '../../model/sector.ts'
+export const { history, trade } = JSON.parse(
+  gunzipSync(readFileSync('src/data/atlas/sectors.json.gz')).toString(),
+) as Dataset
+const known = new Set(places.map((p) => p.id))
+export const other = Object.fromEntries(
+  Object.keys(trade)
+    .filter((id) => id !== 'WLD' && !known.has(id))
+    .map((id) => [id, id === 'S19' ? 'Other Asia, nes' : (iso.getName(id, 'en', { select: 'alias' }) ?? id)]),
+)
+export function snapshot(slug: Sector) {
+  const { metrics } = sectors[slug]
+  const selected = (r: Row = {}) => Object.fromEntries(metrics.flatMap((k) => (r[k] == null ? [] : [[k, r[k]]])))
+  const countries = places.map(({ id, name, point, numeric }) => ({
+    id,
+    name,
+    point,
+    numeric,
+    current: selected(history[id]?.[2024]),
+  }))
+  if (slug === 'semiconductors')
+    for (const [id, name] of Object.entries(other))
+      countries.push({ id, name, point: undefined, numeric: '', current: selected(history[id]?.[2024]) })
+  return countries
+}
+export const directory = (Object.keys(sectors) as Sector[]).map((slug) => {
+  const entry = sectors[slug],
+    m = entry.metrics[0],
+    [title, , , provider] = series[m]
+  const top = snapshot(slug)
+    .filter((p) => p.current[m] != null)
+    .sort((a, b) => b.current[m] - a.current[m])[0]
+  return {
+    ...entry,
+    slug,
+    title: slug === 'semiconductors' ? 'IC exports' : title,
+    source: sources[provider],
+    leader: top.name,
+    share: (100 * top.current[m]) / history.WLD[2024][m],
+  }
+})

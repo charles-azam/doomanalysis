@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
+import {directory} from '../../data/atlas/sectors.ts'
+const other=industries.filter(i=>!directory.some(d=>d.slug===i.slug))
 import {places,world} from '../../data/atlas/energy.ts'
 import {unSource,formatEnergy} from '../../model/energy.ts'
 const energyPages=[
@@ -14,7 +16,7 @@ import { amount } from '../../model/atlas-present.ts'
 <Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
   <article class="today">
     <div class="mast"><h1>Industries</h1><a href="/world/">World atlas →</a></div>
-    <p class="sub">Production, supply chains and companies · {industries.length+energyPages.length+1} industries</p>
+    <p class="sub">Production, supply chains and companies · {other.length+energyPages.length+directory.length+1} industries</p>
     <div class="directory">
       {energyPages.map(({slug,name,summary,title,key})=>{
         const top=places.filter(p=>p.current[key]!=null).sort((a,b)=>b.current[key]!-a.current[key]!)[0]
@@ -23,7 +25,11 @@ import { amount } from '../../model/atlas-present.ts'
           <a href={unSource} class="sample"><small>{title} · 2024 ↗</small><span>{top.name} <b>{formatEnergy(100*top.current[key]!/world[key]!,'%')}</b></span></a>
         </div>
       })}
-      {industries.map(({name,slug,measures})=>{
+      {directory.map(({slug,name,summary,title,source,leader,share})=><div class="directory-line">
+       <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
+       <a href={source} class="sample"><small>{title} · 2024 ↗</small><span>{leader} <b>{formatEnergy(share,'%')}</b></span></a>
+      </div>)}
+      {other.map(({name,slug,measures})=>{
         const m=measures[0], row=m.entries[0]
         return <div class="directory-line">
           <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{measures.map(m=>m.title).join(' · ')}</span></a>
@@ -35,6 +41,6 @@ import { amount } from '../../model/atlas-present.ts'
         <a class="sample" href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"><small>Shipments · Q3 2026 ↗</small><span>AGIBOT <b>28.8%</b></span></a>
       </div>
     </div>
-    <p class="sub">Right column · leading producer and share of the stated market, or physical output where no share is available.</p>
+    <p class="sub">Right column · leader and share of the stated market, or physical output where no share is available.</p>
   </article>
 </Base>

@@ -1,4 +1,6 @@
 ---
+interface Props {extended?:boolean}
+const {extended=false}=Astro.props
 const eia='https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf#page=12'
 const cf='https://www.eia.gov/totalenergy/data/monthly/pdf/sec7_24.pdf'
 const pjm='https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-27-3ia-elcc-class-ratings.pdf'
@@ -8,8 +10,8 @@ const gwec='https://www.gwec.net/news/gwec-records-sharp-rise-in-wind-turbine-in
 const manufacturers:[string,number][]=[['Goldwind',29.7],['Envision',21.8],['Windey',19.8],['Mingyang',18.6],['Sany',15.1]]
 const grid='https://www.iea.org/news/rising-component-prices-and-supply-chain-pressures-are-hindering-the-development-of-transmission-grid-infrastructure'
 ---
-<div class="chapter"><h2>Building electricity supply</h2><a href="/industries/electricity/">Electricity rankings →</a></div>
-<p class="sub">US reference plants · Capital and lead time are model assumptions. The two percentages measure different things.</p>
+<div class="chapter"><h2>Building electricity supply</h2>{!extended&&<a href="/industries/electricity/">Electricity rankings →</a>}</div>
+<p class="sub">US reference plants · Capital and lead time are model assumptions. Output uses the US fleet. Reliability uses the PJM grid.</p>
 <div class="en-table">
  <div><span>Technology</span><a href={eia}>Capital<br/>$/kW</a><a href={eia}>Lead<br/>years</a><a href={cf}>Capacity<br/>factor</a><a href={pjm}>Capacity<br/>credit</a></div>
  {plants.map(([name,cost,years,factor,credit])=><div><b>{name}</b><a href={eia}>${cost.toLocaleString('en-US')}</a><a href={eia}>{years}</a><a href={cf}>{factor==null?'—':factor+'%'}</a><a href={pjm}>{credit}%</a></div>)}

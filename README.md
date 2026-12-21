@@ -52,6 +52,13 @@ Run `npm run atlas:energy -- --refresh` to rebuild `src/data/atlas/energy.json.g
 The build serves each history at `/atlas/energy/{ISO3}.json`. Field codes, unit conversions
 and the treatment of stock changes and exports are in `src/model/energy.ts`.
 
+Run `npm run atlas:sectors` after refreshing Energy to rebuild the other six industry pages.
+It reuses the energy snapshot and UN balance downloads, plus UN commodity statistics (2000–24),
+USGS Mineral Commodity Summaries and Minerals Yearbook (2020–24), and CEPII BACI HS22 (2022–24).
+Use `-- --refresh` to replace cached downloads. The build reads `sectors.json.gz` offline and emits
+`/atlas/sectors/{ISO3}.json`. Keep six-digit product comparisons separate from their broader
+Economy headings. Refined cobalt and uranium use international coverage excluding the US.
+
 Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
 production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
 stays separate from Jev and the futures.

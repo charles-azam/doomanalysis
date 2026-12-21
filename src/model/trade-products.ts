@@ -56,8 +56,12 @@ export const commonNames: Record<string, string> = {
 }
 export function industryFor(code: string) {
   if (code === '8507') return 'batteries'
-  if (code === '8541' || code === '8542') return 'semiconductors'
+  if (['3818', '8486', '8541', '8542'].includes(code)) return 'semiconductors'
   if (code === '2709' || code === '2710') return 'oil'
+  if (code === '2711') return 'natural-gas'
+  if (['2701', '2702', '2704'].includes(code)) return 'coal'
+  if (['8401', '2844', '2612'].includes(code)) return 'nuclear'
+  if (['2504', '2604', '2605', '2822', '2825', '2836', '2846', '7502', '8105'].includes(code)) return 'critical-minerals'
   if (code === '2716') return 'electricity'
   if (code === '2601' || code === '2603') return 'steel-copper'
   if (code === '2606' || code === '2818') return 'aluminium'

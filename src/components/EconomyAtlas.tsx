@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AtlasMap } from './AtlasMap.tsx'
 import { MapProduct } from './MapProduct.tsx'
-import { productYear, baci, classification } from '../model/trade-products.ts'
+import { sectorName } from '../model/sector.ts'
+import { productYear, baci, classification, industryFor } from '../model/trade-products.ts'
 import { headings, productName, long } from '../model/product-labels.ts'
 import {
   tradeTotals,
@@ -306,6 +307,13 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
             HS {product} ↗
           </a>
           <span title={long[product]}>{long[product]}</span>
+          {['natural-gas', 'coal', 'electricity', 'nuclear', 'semiconductors', 'critical-minerals'].includes(
+            industryFor(product) ?? '',
+          ) && (
+            <a href={'/industries/' + industryFor(product) + '/?country=' + id + '&product=' + product}>
+              {sectorName(industryFor(product)!)} →
+            </a>
+          )}
           {['2709', '2710'].includes(product) && <a href={'/industries/oil/?country=' + id}>Oil balance →</a>}
         </div>
       )}

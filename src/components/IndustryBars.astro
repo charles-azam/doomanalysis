@@ -1,0 +1,13 @@
+---
+interface Props {title:string;caption:string;source:string;rows:[string,number,string?][];unit?:string;digits?:number}
+const {title,caption,source,rows,unit='',digits=1}=Astro.props
+const max=Math.max(...rows.map(([,v])=>v))
+---
+<section class="en-break">
+ <h3>{title}</h3>
+ <p class="sub"><a href={source}>{caption} ↗</a></p>
+ {rows.map(([name,value,aside])=><a href={source}>
+  <span>{name}</span><i><em style={'width:'+100*value/max+'%'}></em></i>
+  <b>{value.toLocaleString('en-US',{maximumFractionDigits:digits})}{unit}</b>{aside&&<small>{aside}</small>}
+ </a>)}
+</section>

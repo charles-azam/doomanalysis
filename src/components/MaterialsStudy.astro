@@ -1,0 +1,69 @@
+---
+import Bars from './IndustryBars.astro'
+import {history,snapshot} from '../data/atlas/sectors.ts'
+import {mcs,series,sources,type Metric} from '../model/sector.ts'
+interface Props {chips:boolean}
+const {chips}=Astro.props
+const cmoc='https://en.cmoc.com/html/2025/News_0324/73.html'
+const glen='https://www.glencore.com/media-and-insights/news/full-year-2024-production-report'
+const iea='https://www.iea.org/files/ee01701d-1d5c-4ba8-9df6-abeeac9de99a/GlobalCriticalMineralsOutlook2024.pdf#page=172'
+const foundry='https://www.trendforce.com/presscenter/news/20261210-13349.html'
+const dram='https://www.trendforce.com/presscenter/news/20261201-13333.html'
+const gpu='https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components'
+const specs:[string,number,number][]=[['H100',80,3.35],['H200',141,4.8],['B200',180,8]]
+const mineral=snapshot('critical-minerals')
+const keys:Metric[]=['cobalt','refCobalt','nickel','lithium','copper','refCopper','graphite','rareEarth']
+const leaders=keys.map(k=>{
+ const top=mineral.filter(p=>p.current[k]>0).sort((a,b)=>b.current[k]-a.current[k])
+ const base=history.WLD[2024][k]
+ return {k,first:top[0],one:100*top[0].current[k]/base,three:100*top.slice(0,3).reduce((s,c)=>s+c.current[k],0)/base}
+}).sort((a,b)=>b.one-a.one)
+---
+{chips?<><div class="chapter"><h2>Chip manufacturing</h2><a href={foundry}>Revenue share · Q3 2026 ↗</a></div>
+<div class="en-pair">
+ <Bars title="Foundries" caption="Contract manufacturing · TrendForce" source={foundry} unit="%" rows={[['TSMC',74],['Samsung Foundry',5.4],['SMIC',5.1]]}/>
+ <Bars title="DRAM" caption="Memory suppliers · TrendForce" source={dram} unit="%" rows={[['Samsung',37.8],['SK hynix',28.7],['Micron',20.6]]}/>
+</div>
+<div class="en-pair en-notes">
+ <p>TSMC’s foundry share rose from <a href="https://www.trendforce.com/presscenter/news/20250310-12510.html">67% in Q4 2024</a> to <a href={foundry}>74% in Q3 2026</a>. Foundries fabricate chips designed by customers.</p>
+ <p>ASML recognised revenue on <a href="https://ourbrand.asml.com/m/ee9da90a119cc9d/original/2024-Financial-performance-section.pdf#page=5">44 EUV systems in 2024</a>. These tools pattern wafers using <a href="https://www.asml.com/en/products/euv-lithography-systems">13.5 nm light</a>.</p>
+</div>
+<div class="chapter"><h2>AI accelerators</h2><a href={gpu}>NVIDIA · SXM specifications ↗</a></div>
+<div class="en-pair">
+ <section class="en-break">
+ <div class="en-line"><h3>Memory bandwidth</h3><small>Per GPU · TB/s</small></div>
+ {specs.map(([name,gb,v])=><a href={gpu}><span>{name} · {gb} GB</span><i><em style={'width:'+v*100/8+'%'}></em></i><b>{v}</b></a>)}
+ <p class="sub">Peak rate · Reading 80 GB once at full speed takes about <a href={gpu}>24 ms on H100 and 10 ms on B200</a>.</p>
+ </section>
+ <section class="en-read">
+ <h3>Logic → memory → packaging</h3>
+ <p>NVIDIA designs the processor. <a href="https://product.skhynix.com/products/dram/hbm.go">HBM</a> stacks memory dies vertically. <a href="https://www.micron.com/about/blog/applications/ai/micron-continues-memory-industry-leadership-with-hbm3e-12-high-36gb">TSMC’s CoWoS</a> connects multiple stacks to logic in one package.</p>
+ <p>Each shipment needs working logic, memory and packaging capacity. The transfer calculation excludes computation and communication between chips.</p>
+ </section>
+</div>
+</>:<>
+ <div class="chapter"><h2>Supply concentration</h2><a href={mcs}>USGS · 2024 ↗</a></div>
+ <div class="sector-concentration">
+ <div><span>Production</span><span>Leader</span><span></span><span>First</span><span>Top 3</span></div>
+ {leaders.map(({k,first,one,three})=><div>
+ <a href={'?country='+first.id+'&measure='+k+'#balance'}>{series[k][0]}</a>
+ <span>{first.id==='COD'?'DR Congo':first.name}</span>
+ <i><em style={'width:'+three+'%'}></em><em style={'width:'+one+'%'}></em></i>
+ <a href={sources[series[k][3]]}>{one.toFixed(1)}%</a>
+ <a href={sources[series[k][3]]}>{three.toFixed(1)}%</a>
+ </div>)}
+ </div>
+ <p class="sub">Share of output from the largest producer and the three largest combined. Refined cobalt covers reporting countries outside the US.</p>
+ <div class="en-pair">
+ <section class="en-read">
+ <h3>Cobalt · Miners</h3>
+ <p><a href={cmoc}>CMOC produced 114,165 tonnes</a> of cobalt in 2024. <a href={glen}>Glencore reported 38,200 tonnes</a> from its own sources. These amounts equal {((114.165/302)*100).toFixed(1)}% and {((38.2/302)*100).toFixed(1)}% of <a href={mcs}>world mine output</a> respectively.</p>
+ <p>Company output and mine ownership can differ. The country map counts extraction at the mine.</p>
+ </section>
+ <section class="en-read">
+ <h3>Graphite · Battery grade</h3>
+ <p>Natural flake graphite for anodes goes through <a href={iea}>shaping, purification and coating</a>. A tonne of mined graphite cannot be counted as a tonne of finished anodes. Synthetic graphite takes a separate route.</p>
+ <p><a href="/industries/batteries/">Battery production →</a></p>
+ </section>
+ </div>
+ </>}
