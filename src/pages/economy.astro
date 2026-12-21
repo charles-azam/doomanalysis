@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../styles/atlas.css'
+import '../styles/france.css'
+import '../styles/economy.css'
+import { EconomyAtlas } from '../components/EconomyAtlas.tsx'
+import { baci, classification, release } from '../model/trade-products.ts'
+import { imf } from '../data/atlas/metrics.ts'
+---
+<Base active="economy" title="Economy & trade" description="Explore trading partners, bilateral flows and product balances by country.">
+<article class="today">
+<EconomyAtlas client:load/>
+<details class="notes"><summary>Trade data, coverage & downloads</summary>
+      <p><a href={imf}>IMF · International Trade in Goods by Partner Country</a> · 2025, including estimates. Export values exclude international freight and insurance. Imports include both. National totals can include unspecified destinations. Partners rank by the sum of available flows. A dash means the direction is missing. Services are excluded.</p>
+      <p><a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 flows</a> reconcile both countries’ reports on a free-on-board basis. We sum six-digit items by <a href={classification}>four-digit HS heading</a> and shorten labels. Expand a row for its definition and leading suppliers. Share = bilateral value ÷ all recorded imports of that product by the buyer. This measures sourcing concentration. Domestic production, inventories and substitutability are outside its scope. The 2025 IMF series uses a different year and valuation.</p>
+<p>Product balances equal exports less imports in current US dollars. Unrecorded flows count as zero in the BACI balance. A supplier share above half measures concentration by value. Domestic production, inventories and alternative sources also affect exposure to shortages.</p>
+</details>
+</article>
+</Base>

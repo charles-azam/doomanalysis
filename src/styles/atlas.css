@@ -143,32 +143,98 @@ body:has(.today) {
   font-weight: bold;
   font-size: 1.1rem;
 }
-.history-strip {
-  position: relative;
+.indicator-history {
+  font-variant-numeric: tabular-nums;
+}
+.series-readout {
   display: flex;
-  overflow: auto;
-  gap: 1px;
-  padding: 2px 0;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  flex-wrap: wrap;
 }
-.history-strip button {
-  flex: 1;
-  background: #f6f6f3;
-  text-align: center;
-  padding: 0.25rem 0.15rem;
+.series-readout a:nth-of-type(2):not(.indicator-source) {
+  color: #865928;
+}
+.series-readout .indicator-source {
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+.series-readout b {
+  font-size: 1.13rem;
+}
+.history-plot {
+  height: clamp(10rem, 21vw, 15rem);
+  margin: 1.15rem 1.5rem 3.1rem 5.2rem;
+  position: relative;
+}
+.history-plot svg {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+}
+.series-line {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dotted #d1d7d4;
+}
+.series-line span {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  transform: translateY(-50%);
   white-space: nowrap;
-  min-width: 3.4rem;
+  font-size: 0.85rem;
+  color: var(--soft);
 }
-.history-strip small,
-.history-strip span {
-  display: block;
-  font-size: 0.8rem;
+.series-year {
+  position: absolute;
+  top: 0;
+  bottom: -1.55rem;
+  width: 10%;
+  transform: translateX(-50%);
+  color: var(--soft);
+  font-size: 0.87rem;
 }
-.history-strip button.chosen {
-  background: #095d54;
-  color: white;
+.series-year span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
-.history-strip button.chosen small {
-  color: white;
+.series-year[aria-pressed='true'] {
+  font-weight: bold;
+  color: var(--link);
+}
+.present .country-stat {
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.country-stat > select {
+  font-size: 1.27rem;
+  font-weight: bold;
+  width: min(22rem, 100%);
+}
+@media (max-width: 650px) {
+  .history-plot {
+    margin-inline: 3.85rem 1rem;
+  }
+  .series-year:nth-of-type(even) span {
+    display: none;
+  }
+  .series-readout .indicator-source {
+    margin-left: 0;
+  }
+  .series-readout small {
+    display: block;
+  }
+  .series-readout {
+    font-size: 0.92rem;
+  }
+  .series-line span {
+    font-size: 0.74rem;
+  }
+  .country-title div {
+    flex-wrap: wrap;
+  }
 }
 .today .scroll {
   overflow-y: auto;
@@ -216,7 +282,7 @@ body:has(.today) {
   background: var(--wash);
   box-shadow: inset 2px 0 var(--link);
 }
-.today :is(.partner:not(.headings), .rankline, .stat, .history-strip button:not(.chosen):enabled):hover {
+.today :is(.partner:not(.headings), .rankline, .stat):hover {
   background: #f2f4f0;
 }
 .trade-view {

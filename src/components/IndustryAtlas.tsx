@@ -103,7 +103,7 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
               >
                 {active.name} →
               </a>
-              <a href={base + '#trade'}>All goods trade →</a>
+              <a href={'/economy/?country=' + active.id}>All goods trade →</a>
             </div>
             <div className="cross">
               {measures.map((m, i) => {

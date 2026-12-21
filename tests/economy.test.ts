@@ -1,6 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { productAccounts, concentrated, sortProducts, balance, type TradeOrder } from '../src/model/economy.ts'
+import {
+  nationalAccounts,
+  bilateralGoods,
+  productAccounts,
+  concentrated,
+  sortProducts,
+  balance,
+  type TradeOrder,
+} from '../src/model/economy.ts'
 import { frenchEconomy } from '../src/data/atlas/france-economy.ts'
 import {
   baseYear,
@@ -123,4 +131,40 @@ test('Energy totals agree within published rounding and company revenue follows 
   assert.ok(Math.abs(electricity - generation.reduce((sum, [, n]) => sum + n, 0)) < 0.11)
   assert.equal(energyBill.reduce((sum, [, n]) => sum + n, 0).toFixed(1), '45.8')
   assert.ok(companies.every(([rank, , , revenue], i) => !i || (rank > companies[i - 1][0] && revenue < companies[i - 1][3])))
+})
+
+test('Bilateral balances reverse with the reporting country and keep one-way products', () => {
+  const imports = {
+    '0101': [
+      ['B', 20],
+      ['C', 70],
+    ],
+    '0303': [['B', 55]],
+  } satisfies import('../src/model/trade-products.ts').Purchases
+  const foreign = { '0101': [['A', 30]], '0202': [['A', 90]] } satisfies import('../src/model/trade-products.ts').Purchases
+  const a = bilateralGoods({ country: 'A', partner: 'B', imports, foreign })
+  const b = bilateralGoods({ country: 'B', partner: 'A', imports: foreign, foreign: imports })
+  assert.deepEqual(
+    sortProducts({ goods: a, order: 'total' }).map((r) => [r.code, balance(r)]),
+    [
+      ['0202', 90],
+      ['0303', -55],
+      ['0101', 10],
+    ],
+  )
+  for (const row of a) assert.equal(balance(row), -balance(b.find((r) => r.code === row.code)!))
+  const books = nationalAccounts({
+    countries: ['A', 'B', 'C', 'D'],
+    buyers: [
+      ['A', imports],
+      ['B', foreign],
+    ],
+  })
+  assert.equal(books.get('A')!.find((r) => r.code === '0101')!.bought, 90)
+  assert.equal(books.get('C')![0].sold, 70)
+  assert.deepEqual(books.get('D'), [])
+  assert.equal(
+    [...books.values()].flat().reduce((n, r) => n + balance(r), 0),
+    0,
+  )
 })

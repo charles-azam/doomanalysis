@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { physicalCodes } from './france.ts'
 import { industries } from '../../model/industry-present.ts'
-import { productAccounts, type Account } from '../../model/economy.ts'
+import { nationalAccounts, type Account } from '../../model/economy.ts'
 import type { Purchases } from '../../model/trade-products.ts'
 
 function* buyers(): Generator<[string, Purchases]> {
@@ -14,7 +14,7 @@ function* buyers(): Generator<[string, Purchases]> {
   }
   yield* Object.entries(read('other-buyers.json.gz') as Record<string, Purchases>)
 }
-export function frenchEconomy(): Account {
+export function economies(countries: string[]): Map<string, Account> {
   const output = physicalCodes.map((code) => {
     const sector = industries.find((s) => s.measures.some((m) => m.code === code))!
     const m = sector.measures.find((m) => m.code === code)!
@@ -31,5 +31,9 @@ export function frenchEconomy(): Account {
       rank: index + 1,
     }
   })
-  return { goods: productAccounts({ country: 'FRA', buyers: buyers() }), output }
+  const books = nationalAccounts({ countries, buyers: buyers() })
+  return new Map([...books].map(([id, goods]) => [id, { goods, output: id === 'FRA' ? output : [] }]))
+}
+export function frenchEconomy(): Account {
+  return economies(['FRA']).get('FRA')!
 }

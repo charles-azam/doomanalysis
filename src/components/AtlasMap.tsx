@@ -39,6 +39,7 @@ export function AtlasMap({
   onPick,
   title,
   origin,
+  connections,
   preview,
   interactive = false,
   scale,
@@ -48,6 +49,7 @@ export function AtlasMap({
   onPick: (id: string) => void
   title: string
   origin?: Mark
+  connections?: Mark[]
   preview?: string
   interactive?: boolean
   scale: MagnitudeScale
@@ -61,9 +63,11 @@ export function AtlasMap({
   const shade = scale.shade
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
-  const destination = current?.point && projection(current.point)
+  const destination = current?.point && current.id !== origin?.id && projection(current.point)
   const route =
-    origin?.point && current?.point ? path({ type: 'LineString', coordinates: [origin.point, current.point] }) : null
+    origin?.point && current?.point && current.id !== origin.id
+      ? path({ type: 'LineString', coordinates: [origin.point, current.point] })
+      : null
   const center = current?.point && projection(current.point)
   function zoom(ratio: number) {
     setView((v) =>
@@ -189,7 +193,7 @@ export function AtlasMap({
                   cx={coords[0]}
                   cy={coords[1]}
                   r={(pinned ? 4.5 : 2.55) / Math.pow(view.k, 0.82)}
-                  fill={shade(row.value)}
+                  fill={row.id === origin?.id ? '#b58a45' : shade(row.value)}
                   stroke={pinned ? '#151e1c' : 'white'}
                   strokeWidth={(pinned ? 1.4 : 0.6) / view.k}
                   className="pickable"
@@ -198,6 +202,20 @@ export function AtlasMap({
                 />
               )
             })}
+            {origin?.point &&
+              connections?.map((p) => {
+                if (!p.point || p.id === current?.id) return null
+                const xy = projection(p.point)
+                const d = path({ type: 'LineString', coordinates: [origin.point!, p.point] })
+                if (!xy || !d) return null
+                return (
+                  <g key={p.id} pointerEvents="none" fill="none" opacity={route ? 0.34 : 0.87}>
+                    <path d={d} stroke="white" strokeWidth={3 / view.k} />
+                    <path d={d} stroke="#184139" strokeWidth={1.4 / view.k} />
+                    <circle cx={xy[0]} cy={xy[1]} r={3.6 / view.k} fill="#184139" stroke="white" strokeWidth={1 / view.k} />
+                  </g>
+                )
+              })}
             {route && (
               <g pointerEvents="none" fill="none">
                 <path d={route} stroke="white" strokeWidth={3 / view.k} />
@@ -242,13 +260,13 @@ export function AtlasMap({
           </div>
         )}
       </div>
-      <div className="magnitude-key">
+      <div className="magnitude-key" hidden={!!connections && !marks.some((m) => m.value != null)}>
         <div className="scale-caption">
           <span>{scale.unit}</span>
           <span>
             {current ? (
               <>
-                {origin && origin.name + ' ↔ '}
+                {origin && origin.id !== current.id && origin.name + ' ↔ '}
                 {current.name} <b>{current.label}</b>
               </>
             ) : null}

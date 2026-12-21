@@ -15,7 +15,7 @@ npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, 
 
 ## World atlas and industries
 
-The present-day atlas at `/world/` uses the committed annual series and bilateral goods data in
+The atlas at `/world/` compares annual country indicators. `/economy/` maps trading partners and shows national and bilateral product balances. Both use the committed data in
 `src/data/atlas/`. The previous country simulation remains at `/country-futures/`.
 Run `npm run atlas -- --refresh` to update the snapshot from World Bank indicators, the World Happiness
 Report workbook and IMF IMTS. Downloads use curl and unzip. Set `ATLAS_CACHE` to reuse a local directory
@@ -30,10 +30,10 @@ Each four-digit heading maps to supplier code and USD pairs, largest first. The 
 all origins, even codes outside the atlas. Keep BACI's 2024 values separate from the 2025 IMF series.
 For example, `/world/?country=DEU&partner=CHN&product=8507#products` opens battery flows.
 
-France’s economic profile at `/world/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
+France’s economic profile at `/economy/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
 Run `npm run atlas:france -- --refresh` to fetch the 2005–2025 series again, or omit `--refresh`
 to reuse `fr.xlsx` in `ATLAS_CACHE`. The branch hierarchy, energy and company figures and their
-sources live in `src/data/atlas/france.ts`. The build creates `/atlas/economy/FRA.json` from the
+sources live in `src/data/atlas/france.ts`. The build creates one trade account per country at `/atlas/economy/{ISO3}.json` from the
 existing BACI snapshot and industry tables. Branch shares use current prices. Compare real
 growth using each branch’s own chain-linked series.
 

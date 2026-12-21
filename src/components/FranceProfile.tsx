@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { amount } from '../model/atlas-present.ts'
-import type { Economy } from '../data/atlas/metrics.ts'
 import {
   accounts,
   baseYear,
@@ -20,11 +19,7 @@ import {
   sdes,
 } from '../data/atlas/france.ts'
 import history from '../data/atlas/france-branches.json'
-import { baci, productYear, classification, commonNames, industryFor } from '../model/trade-products.ts'
-import names from '../data/atlas/product-names.json'
-import { farmLabels } from '../data/atlas/farm-labels.ts'
-import { crops, farmInputs } from '../model/agriculture.ts'
-import { balance, sortProducts, concentrated, type Account, type TradeOrder, type Partner } from '../model/economy.ts'
+import type { Account } from '../model/economy.ts'
 
 const series: Record<string, { current: number[]; real: number[] }> = history
 const end = lastAccount - baseYear
@@ -222,159 +217,6 @@ function ValueAdded() {
   )
 }
 
-const short: Record<string, string> = {
-  ...farmLabels,
-  ...farmInputs,
-  ...commonNames,
-  '7113': 'Jewellery',
-  '4202': 'Luggage, bags & cases',
-  '3304': 'Cosmetics & skincare',
-  '3303': 'Perfume & toilet water',
-  '8544': 'Insulated wire & cable',
-  '8901': 'Passenger & cargo ships',
-  '3826': 'Biodiesel & blends',
-  '9504': 'Consoles & table games',
-  '9102': 'Watches, non-precious cases',
-  '7219': 'Stainless steel sheet',
-  '6907': 'Ceramic tiles',
-  '9403': 'Furniture & parts',
-  '8411': 'Jet engines & gas turbines',
-}
-const long = names as Record<string, string>
-const name = (code: string) => short[code] ?? crops[code]?.[1] ?? long[code]
-const modes: Record<TradeOrder, string> = {
-  exports: 'Largest exports',
-  imports: 'Largest imports',
-  surplus: 'Largest surpluses',
-  deficit: 'Largest deficits',
-  majority: 'Majority suppliers',
-}
-type Props = { data: Account; countries: Map<string, Economy> }
-function TradeBook({ data, countries }: Props) {
-  const [order, sort] = useState<TradeOrder>('exports')
-  const [limit, show] = useState(35)
-  const [query, search] = useState('')
-  const inbound = order === 'imports' || order === 'deficit' || order === 'majority'
-  const sold = data.goods.reduce((a, g) => a + g.sold, 0)
-  const bought = data.goods.reduce((a, g) => a + g.bought, 0)
-  const majority = data.goods.filter(concentrated)
-  const rows = sortProducts({ goods: data.goods, order }).filter((r) =>
-    (r.code + ' ' + name(r.code) + ' ' + long[r.code]).toLowerCase().includes(query.trim().toLowerCase()),
-  )
-  const country = (p: Partner) => countries.get(p.id)?.name ?? (p.id === 'S19' ? 'Other Asia, nes' : p.id)
-  const route = (p: Partner, code: string) =>
-    countries.has(p.id) ? '/world/?country=FRA&partner=' + p.id + '&product=' + code + '#products' : baci
-  return (
-    <section className="fr-book">
-      <div className="fr-cap">
-        <h3>Goods by product</h3>
-        <a href={baci}>CEPII · BACI {productYear} ↗</a>
-      </div>
-      <div className="fr-cap fr-filters">
-        <select
-          aria-label="Rank products by"
-          value={order}
-          onChange={(e) => {
-            sort(e.target.value as TradeOrder)
-            show(35)
-          }}
-        >
-          {Object.entries(modes).map(([k, label]) => (
-            <option key={k} value={k}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <input
-          type="search"
-          aria-label="Search French goods"
-          placeholder={'Search ' + data.goods.length.toLocaleString('en-US') + ' products or HS codes'}
-          value={query}
-          onChange={(e) => {
-            search(e.target.value)
-            show(35)
-          }}
-        />
-        <a href="/atlas/economy/FRA.json" download>
-          Data ↧
-        </a>
-      </div>
-      <p className="sub">
-        {order === 'majority'
-          ? majority.length +
-            ' products with over half of import value from one country · ' +
-            usd(majority.reduce((a, r) => a + r.bought, 0)) +
-            ' in imports'
-          : 'Exports ' + usd(sold) + ' · Imports ' + usd(bought) + ' · Balance ' + usd(sold - bought)}
-      </p>
-      <div className="fr-good fr-head">
-        <span>Product</span>
-        <span>Exports</span>
-        <span>Imports</span>
-        <span>Balance</span>
-        <span>{inbound ? 'Top supplier' : 'Top buyer'}</span>
-        <span>Share</span>
-      </div>
-      <div className="scroll fr-goods" key={order + query}>
-        {rows.slice(0, limit).map((r) => {
-          const partner = (inbound ? r.supplier : r.client)!
-          const share = (partner.value * 100) / (inbound ? r.bought : r.sold)
-          const slug = industryFor(r.code)
-          return (
-            <details key={r.code}>
-              <summary className="fr-good">
-                <span title={long[r.code]}>{name(r.code)}</span>
-                <span>{r.sold ? usd(r.sold) : '—'}</span>
-                <span>{r.bought ? usd(r.bought) : '—'}</span>
-                <b className={balance(r) < 0 ? 'negative' : ''}>
-                  {balance(r) > 0 ? '+' : ''}
-                  {usd(balance(r))}
-                </b>
-                <span>{country(partner)}</span>
-                <span style={{ backgroundSize: share + '% 100%' }}>{pct(share)}</span>
-              </summary>
-              <div className="fr-detail">
-                <p>
-                  <a href={classification}>HS {r.code} ↗</a> · {long[r.code]}
-                </p>
-                {[r.client, r.supplier].map(
-                  (p, i) =>
-                    p && (
-                      <a key={i} href={route(p, r.code)}>
-                        {i ? country(p) + ' → France' : 'France → ' + country(p)} · {usd(p.value)} ·{' '}
-                        {pct((p.value * 100) / (i ? r.bought : r.sold))}
-                      </a>
-                    ),
-                )}
-                {slug && (
-                  <a
-                    href={
-                      '/industries/' +
-                      slug +
-                      '/?country=FRA' +
-                      (slug === 'agriculture'
-                        ? '&product=' + r.code + '&view=' + (inbound ? 'imports' : 'exports') + '#product'
-                        : '')
-                    }
-                  >
-                    Industry →
-                  </a>
-                )}
-              </div>
-            </details>
-          )
-        })}
-        {rows.length > limit && (
-          <button type="button" className="more-goods" onClick={() => show((n) => n + 35)}>
-            More products ↓
-          </button>
-        )}
-        {!rows.length && <p>No products match this selection.</p>}
-      </div>
-    </section>
-  )
-}
-
 function Energy() {
   const bill = energyBill.reduce((a, [, v]) => a + v, 0)
   return (
@@ -481,38 +323,13 @@ function Capacity({ data }: { data: Account }) {
     </div>
   )
 }
-export function FranceProfile({ countries }: { countries: Map<string, Economy> }) {
-  const [state, load] = useState<Account | null>()
+export function FranceProfile({ state }: { state?: Account | null }) {
   useEffect(() => {
-    const request = new AbortController()
-    fetch('/atlas/economy/FRA.json', { signal: request.signal })
-      .then((response) => {
-        if (!response.ok) throw Error('Missing product data')
-        return response.json()
-      })
-      .then((data) => {
-        if (!request.signal.aborted) load(data)
-      })
-      .catch(() => {
-        if (!request.signal.aborted) load(null)
-      })
-    return () => request.abort()
-  }, [])
-  useEffect(() => {
-    if (state !== undefined && ['#economy', '#trade', '#profile', '#products'].includes(location.hash))
-      document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    if (location.hash === '#economy' && state !== undefined) document.getElementById('economy')?.scrollIntoView()
   }, [state])
-
   return (
     <section id="economy" className="france">
       <ValueAdded />
-      {state ? (
-        <TradeBook data={state} countries={countries} />
-      ) : (
-        <p className="sub">
-          {state === null ? 'Product and production tables unavailable. Reload to retry.' : 'Loading goods and production…'}
-        </p>
-      )}
       <Energy />
       {state && <Capacity data={state} />}
       <details className="notes">
@@ -523,14 +340,8 @@ export function FranceProfile({ countries }: { countries: Map<string, Economy> }
           100 in 2005. The dashed line covers the whole economy. The volumes are not additive. 2025 figures are provisional.
         </p>
         <p>
-          <a href={gdpAccount}>GDP at market prices</a> includes taxes on products less subsidies. The atlas above uses
+          <a href={gdpAccount}>GDP at market prices</a> includes taxes on products less subsidies. The world atlas uses
           current US dollars. Net exports of goods exclude services.
-        </p>
-        <p>
-          <a href={baci}>CEPII BACI 2024</a> · All destinations, including territories outside the atlas. Balance = exports
-          less imports, with unrecorded directions counted as zero. Buyer shares use each product’s exports. Supplier shares
-          measure the concentration of imports by value. Domestic production, stockpiles and alternative suppliers also
-          affect exposure to shortages. The partner map below uses the IMF’s separate 2025 series.
         </p>
         <p>
           <a href={rte}>RTE, figure 2.2</a> · Generation in mainland France. Source figures are rounded.{' '}

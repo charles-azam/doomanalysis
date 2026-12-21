@@ -1,0 +1,101 @@
+.trade-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 1.15rem 0 0.85rem;
+}
+.economics .trade-view {
+  align-items: start;
+}
+.economics .country-title div {
+  flex-wrap: wrap;
+}
+.economics .route {
+  border-bottom: 0;
+}
+.economics .goods-book,
+.economics .goods-book .fr-book {
+  margin-top: 0;
+}
+.goods-book .bilateral .fr-good {
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+}
+.economics .fr-book > .notes {
+  margin: 0.65rem 0 0;
+}
+.economics .fr-book > .notes summary {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.economics .partner:hover {
+  background-color: var(--wash);
+}
+.economics .partners {
+  max-height: 23rem;
+}
+.economics .partner span:first-child {
+  color: var(--link);
+}
+.economics .fr-good b.negative {
+  color: #7d3929;
+}
+@media (max-width: 760px) {
+  .economics .trade-view {
+    gap: 0.3rem;
+  }
+  .economics .partners {
+    max-height: 10.4rem;
+  }
+  .economics .trade-heading {
+    font-size: 0.9rem;
+  }
+  .goods-book .bilateral .fr-good {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 4.15rem);
+    gap: 0.15rem;
+    font-size: 0.81rem;
+  }
+  .goods-book .bilateral .fr-good > :nth-child(4) {
+    grid-area: auto;
+  }
+  .goods-book .bilateral .fr-good > span:first-child {
+    -webkit-line-clamp: 3;
+  }
+  .economics .route {
+    gap: 0.45rem 0.7rem;
+  }
+  .economics .country-title div {
+    font-size: 0.92rem;
+  }
+  .economics .route b {
+    font-size: 1.06rem;
+  }
+}
+
+.economics .route {
+  scroll-margin-top: 9rem;
+}
+.economics .magnitude-key[hidden] {
+  display: none;
+}
+.economics .country-title div {
+  column-gap: 0.8rem;
+}
+.economics .trade-heading small {
+  margin-right: auto;
+  margin-left: 0.85rem;
+}
+@media (max-width: 760px) {
+  .economics .trade-heading small {
+    order: 3;
+    margin: 0;
+  }
+  .economics .country-title div {
+    gap: 0.65rem;
+    font-size: 0.86rem;
+  }
+  .economics .route {
+    scroll-margin-top: 11.5rem;
+  }
+}

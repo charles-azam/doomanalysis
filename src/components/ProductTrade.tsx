@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, memo } from 'react'
+import { useState, useMemo, memo } from 'react'
 import { isFarm } from '../model/agriculture.ts'
 import { amount } from '../model/atlas-present.ts'
 import {
@@ -22,35 +22,20 @@ function Direction({
   seller,
   query,
   countries,
+  purchases,
 }: {
+  purchases: Purchases
   buyer: Economy
   seller: Economy
   query: string
   countries: Map<string, Economy>
 }) {
-  const [record, setRecord] = useState<{ id: string; data: Purchases | null; error?: boolean }>()
   const [share, setShare] = useState(false)
   const [filter, onlyMajority] = useState('')
   const majority = filter === seller.id + buyer.id
   const [count, show] = useState(35)
   const file = '/atlas/products/' + buyer.id + '.json'
-  useEffect(() => {
-    const request = new AbortController()
-    fetch(file, { signal: request.signal })
-      .then((response) => {
-        if (!response.ok) throw Error()
-        return response.json()
-      })
-      .then((data: Purchases | null) => setRecord({ id: buyer.id, data }))
-      .catch(() => {
-        if (!request.signal.aborted) setRecord({ id: buyer.id, data: null, error: true })
-      })
-    return () => request.abort()
-  }, [file, buyer.id])
-  const goods = useMemo(
-    () => (record?.id === buyer.id && record.data ? flows({ purchases: record.data, seller: seller.id }) : []),
-    [record, buyer.id, seller.id],
-  )
+  const goods = useMemo(() => flows({ purchases, seller: seller.id }), [purchases, seller.id])
   const dependent = goods.filter((r) => r.share > 50)
   const filtered = (majority ? dependent : goods).filter((r) =>
     (r.code + ' ' + names[r.code] + ' ' + (commonNames[r.code] ?? '')).toLowerCase().includes(query.trim().toLowerCase()),
@@ -62,13 +47,7 @@ function Direction({
         {seller.name} → {buyer.name}
       </h3>
       {!goods.length ? (
-        <p className="sub">
-          {record?.id !== buyer.id
-            ? 'Loading products…'
-            : record.error
-              ? 'Could not load products. Reload to retry.'
-              : 'No product flows available in this direction.'}
-        </p>
+        <p className="sub">No product flows available in this direction.</p>
       ) : (
         <>
           <button
@@ -126,7 +105,7 @@ function Direction({
                       return (
                         <div key={id}>
                           {countries.has(id) && id !== seller.id ? (
-                            <a href={'/world/?country=' + buyer.id + '&partner=' + id + '&product=' + code + '#products'}>
+                            <a href={'/economy/?country=' + buyer.id + '&partner=' + id + '&product=' + code + '#products'}>
                               {name}
                             </a>
                           ) : (
@@ -172,33 +151,41 @@ export const ProductTrade = memo(function ProductTrade({
   country,
   partner,
   countries,
-  product,
+  product: query,
+  imports,
+  foreign,
 }: {
+  imports: Purchases
+  foreign: Purchases
   country: Economy
   partner: Economy
   countries: Map<string, Economy>
   product: string
 }) {
-  const [query, search] = useState(product)
   return (
-    <section id="products">
+    <section className="trade-directions">
       <div className="product-title">
         <h3>Products traded</h3>
         <a href={baci}>CEPII · BACI {productYear} ↗</a>
       </div>
-      <div className="product-filter">
-        <p className="sub">Share of the buyer’s imports of each product · US$ · {productYear}</p>
-        <input
-          type="search"
-          aria-label="Find a product"
-          placeholder="Product or HS code"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-      </div>
+      <p className="sub">Share of the buyer’s imports of each product · US$ · {productYear}</p>
       <div className="product-pair">
-        <Direction key={'to' + country.id} buyer={country} seller={partner} query={query} countries={countries} />
-        <Direction key={'from' + partner.id} buyer={partner} seller={country} query={query} countries={countries} />
+        <Direction
+          key={'to' + country.id}
+          buyer={country}
+          seller={partner}
+          purchases={imports}
+          query={query}
+          countries={countries}
+        />
+        <Direction
+          key={'from' + partner.id}
+          buyer={partner}
+          seller={country}
+          purchases={foreign}
+          query={query}
+          countries={countries}
+        />
       </div>
     </section>
   )

@@ -132,7 +132,7 @@ function Corridors({ data, places, id }: { data: Market; places: Places; id: str
                 const text = world ? places[seller].name + ' → ' + places[buyer].name : places[inbound ? seller : buyer].name
                 const url =
                   places[seller].inAtlas && places[buyer].inAtlas
-                    ? '/world/?country=' +
+                    ? '/economy/?country=' +
                       (id || buyer) +
                       '&partner=' +
                       (id === seller ? buyer : seller) +
@@ -259,7 +259,7 @@ function Detail({
         </label>
         {id ? (
           <div>
-            {places[id].inAtlas && <a href={'/world/?country=' + id + '#trade'}>Country atlas ↗</a>}{' '}
+            {places[id].inAtlas && <a href={'/economy/?country=' + id}>Economy & trade ↗</a>}{' '}
             <button type="button" onClick={() => pick('')}>
               World totals ↑
             </button>
