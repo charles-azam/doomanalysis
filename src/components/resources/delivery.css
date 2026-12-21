@@ -1,0 +1,326 @@
+.delivery .grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  align-items: start;
+  gap: 1.55rem;
+}
+.grid-map {
+  display: block;
+  width: 100%;
+  max-height: 23.5rem;
+  margin: 0.28rem auto;
+}
+.grid-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  min-height: 1.5rem;
+  line-height: 1.25;
+}
+.grid-readout a {
+  white-space: nowrap;
+}
+.grid-map path[role='button'] {
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: fill 0.1s ease;
+}
+.grid-map text {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.grid-map .grid-outline,
+.grid-map .grid-ink {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+.grid-map .grid-ink {
+  stroke: #111;
+  stroke-width: 5;
+}
+.grid-key {
+  display: flex;
+  gap: 1rem;
+  padding: 0.15rem 0.15rem 0;
+  align-items: baseline;
+  font-size: 0.84rem;
+  line-height: 1;
+  min-height: 2rem;
+  color: var(--soft);
+}
+.grid-key > div {
+  flex: 1;
+  height: 0.47rem;
+  position: relative;
+}
+.grid-key > div span {
+  position: absolute;
+  top: 0.76rem;
+}
+.grid-key > div i {
+  position: absolute;
+  width: 2px;
+  height: 0.84rem;
+  background: #161713;
+  transform: translateX(-1px);
+  outline: 1px solid #fff;
+  top: -0.19rem;
+}
+.delivery .grid-map-note {
+  margin-top: 0.4rem;
+}
+.delivery .grid-regions tr > * {
+  padding: 0.32rem 0.3rem;
+}
+.delivery .grid-regions tr > :first-child {
+  min-width: 7rem;
+}
+.delivery .grid-regions a {
+  color: inherit;
+}
+.delivery .grid-active {
+  background: #eff5f0;
+}
+.delivery .res-table.grid-regions .grid-active th button {
+  text-decoration: underline;
+  text-underline-offset: 0.14rem;
+}
+.delivery .grid-profile,
+.delivery .grid-ledgers {
+  margin-top: 0.75rem;
+}
+.delivery .grid-profile h3,
+.delivery .grid-ledgers h3 {
+  font-size: 1.03rem;
+}
+.delivery .grid-profile .res-line {
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+.delivery .grid-months {
+  height: 6.25rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  position: relative;
+  gap: 0.3rem;
+  margin: 0.85rem 0 1.65rem 2rem;
+  color: var(--soft);
+}
+.grid-months .grid-axis {
+  position: absolute;
+  right: calc(100% + 0.26rem);
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.grid-months button {
+  height: 100%;
+  position: relative;
+}
+.grid-months > i {
+  left: 0;
+  right: 0;
+  position: absolute;
+  height: 1px;
+  background: #96a49f;
+}
+.grid-months button i {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  min-height: 1px;
+}
+.grid-months .out i {
+  background: #438c84;
+}
+.grid-months .in i {
+  background: #bb633c;
+}
+.grid-out {
+  color: #155f59;
+}
+.grid-in {
+  color: #93411f;
+}
+.grid-months button > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1.22rem;
+  font-size: 0.82rem;
+}
+.grid-months button:hover i,
+.grid-months button[aria-pressed='true'] i {
+  outline: 2px solid #151e20;
+}
+.grid-seasons {
+  margin-top: 0.47rem;
+  display: grid;
+  gap: 0.05rem;
+}
+.grid-seasons button {
+  min-height: 1.8rem;
+  position: relative;
+  display: grid;
+  align-items: center;
+  text-align: left;
+  grid-template-columns: 4.7rem minmax(0, 1fr) 4.5rem;
+  gap: 0.38rem;
+}
+.grid-seasons span:last-child {
+  text-align: right;
+}
+.grid-seasons button i {
+  height: 0.68rem;
+  background: #eff4f0;
+}
+.grid-seasons i b {
+  display: block;
+  height: 100%;
+  background: #37877f;
+}
+.grid-seasons button:hover span:first-child,
+.grid-seasons button[aria-pressed='true'] span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+.grid-seasons button[aria-pressed='true'] i b {
+  background: #123f47;
+}
+.grid-history {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  position: relative;
+  gap: 0.55rem;
+  height: 4.8rem;
+  margin: 1.6rem 0 1.75rem;
+  border-bottom: 1px solid #9fa4a0;
+}
+.grid-history a {
+  position: relative;
+  display: block;
+  background: #347f77;
+  min-height: 1px;
+}
+.grid-history a:hover {
+  background: #194644;
+}
+.grid-history a b,
+.grid-history a span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  white-space: nowrap;
+}
+.grid-history a b {
+  top: -1.2rem;
+  font-size: 0.95rem;
+  color: #222;
+}
+.grid-history a span {
+  top: calc(100% + 0.26rem);
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+.grid-history a::after {
+  content: '';
+  position: absolute;
+  inset: -1.3rem 0;
+}
+.grid-cost p:not(.res-foot) {
+  margin: 0.48rem 0 0;
+}
+.grid-ledgers dl {
+  margin: 0.28rem 0 0;
+}
+.grid-ledgers dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--fine);
+}
+.grid-ledgers dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.grid-cost .grid-ledgers .res-line a {
+  font-size: 1.05rem;
+}
+@media (max-width: 980px) {
+  .delivery .grid-layout {
+    gap: 1rem;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+  .delivery .grid-regions {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 810px) {
+  .delivery .grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.76rem;
+  }
+  .delivery .grid-regions tr > * {
+    padding: 0.3rem 0.44rem;
+  }
+  .delivery .grid-readout {
+    font-size: 0.97rem;
+  }
+}
+@media (max-width: 590px) {
+  .delivery .grid-profile,
+  .delivery .grid-ledgers {
+    gap: 1rem;
+  }
+  .delivery .grid-regions tr > * {
+    padding: 0.29rem 0.18rem;
+  }
+  .delivery .grid-regions thead th {
+    font-size: 0.83rem;
+  }
+  .delivery .grid-regions tr > :first-child {
+    min-width: 0;
+  }
+  .delivery .grid-regions tbody th button {
+    overflow-wrap: anywhere;
+  }
+  .delivery .grid-regions,
+  .delivery .grid-readout {
+    font-size: 0.91rem;
+  }
+  .grid-months button > span {
+    font-size: 0.76rem;
+  }
+  .grid-history {
+    gap: 0.38rem;
+  }
+}
+@media (max-width: 415px) {
+  .grid-month-rest {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .delivery .grid-regions,
+  .delivery .grid-regions thead th {
+    font-size: 0.78rem;
+  }
+  .grid-months button > span {
+    font-size: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid-map path[role='button'] {
+    transition: none;
+  }
+}

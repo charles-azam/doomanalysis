@@ -35,11 +35,19 @@ const paths = feature(geographyData, geographyData.objects.countries).features.m
 }))
 const sphere = fieldPath({ type: 'Sphere' })!
 const fills = paths.map((p) => p.d).join('')
+export function FieldBackdrop({ land, sea }: { land: string; sea: string }) {
+  return (
+    <>
+      <path d={sphere} fill={sea} />
+      <path d={fills} fill={land} />
+    </>
+  )
+}
 const bounds = new Map(paths.map((p) => [p.numeric, p.d]))
 
 type Flow = [number, string, Coordinate[]]
 type FlowFile = { lakes: Flow[]; streams: Flow[] }
-const Streams = memo(function Streams({ k }: { k: number }) {
+export const Streams = memo(function Streams({ k }: { k: number }) {
   const source = useJSON<FlowFile>('/atlas/earth/rivers.json')
   const tier = k >= 6 ? 7 : k >= 3 ? 5 : 3
   const shapes = useMemo(() => {
@@ -60,7 +68,7 @@ const Streams = memo(function Streams({ k }: { k: number }) {
     </g>
   )
 })
-const Borders = memo(function Borders({ k, active }: { k: number; active: string }) {
+export const Borders = memo(function Borders({ k, active }: { k: number; active: string }) {
   const line = bounds.get(active)
   return (
     <>
@@ -280,8 +288,7 @@ export default function FieldMap({
           <div className="earth-map">
             <svg className="field-under" aria-hidden="true" viewBox="0 0 960 480">
               <g transform={transform}>
-                <path d={sphere} fill={layer.oceans ? '#eaefef' : '#e9f1f3'} />
-                <path d={fills} fill="#e2e1da" />
+                <FieldBackdrop land="#e2e1da" sea={layer.oceans ? '#eaefef' : '#e9f1f3'} />
               </g>
             </svg>
             <canvas hidden={!data} ref={raster} aria-hidden="true" />

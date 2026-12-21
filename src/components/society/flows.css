@@ -1,0 +1,79 @@
+.annual-moves .migration-tools {
+  max-width: 100%;
+}
+.annual-moves .arrival-summary {
+  table-layout: fixed;
+  margin: 0.35rem 0 0.65rem;
+  line-height: 1.28;
+}
+.annual-moves .arrival-summary th,
+.annual-list th,
+.annual-list button {
+  white-space: normal;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.annual-moves .arrival-summary tbody tr:first-child :is(th, td) {
+  font-weight: bold;
+}
+.annual-moves td {
+  white-space: nowrap;
+}
+.annual-moves sup {
+  margin-left: 0.1em;
+  font-size: 0.73em;
+  line-height: 0;
+  font-weight: normal;
+  color: var(--soft);
+}
+.annual-moves .annual-scroll {
+  max-height: 15rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.annual-list thead {
+  background: white;
+  box-shadow: 0 1px #929d95;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.annual-list thead button {
+  text-align: inherit;
+}
+.annual-list input[type='search'] {
+  width: 100%;
+  margin: 0.45rem 0;
+}
+.annual-list tbody th {
+  width: 40%;
+}
+@media (max-width: 620px) {
+  .annual-moves :is(td, th) {
+    font-size: 0.86rem;
+    padding-inline: 0.18rem;
+  }
+  .soc-data .annual-moves .moves-filter {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.28rem;
+  }
+  .soc-data .annual-moves .moves-filter select {
+    width: 100%;
+    min-width: 0;
+    grid-column: span 5;
+    padding-inline: 0.25rem;
+    font-size: clamp(0.8rem, 3.8vw, 0.94rem);
+  }
+  .soc-data .annual-moves .moves-filter select[aria-label='Annual migration source'] {
+    grid-column: 1/-1;
+    width: 100%;
+    max-width: 100%;
+  }
+  .soc-data .annual-moves .moves-filter select:nth-last-child(2) {
+    grid-column: span 7;
+  }
+  .soc-data .annual-moves .moves-filter select:last-child {
+    grid-column: span 3;
+  }
+}

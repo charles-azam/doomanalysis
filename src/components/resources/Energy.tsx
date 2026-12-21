@@ -38,6 +38,7 @@ import { Hydropower } from './Hydropower.tsx'
 import { hydroMetric, riverLabels, type RiverBook } from '../../model/resources/hydropower.ts'
 import hydroSource from '../../data/atlas/resources/hydro-potential.json'
 import { Reliability } from './Reliability.tsx'
+import { Delivery } from './Delivery.tsx'
 import { Supply } from './Supply.tsx'
 import './energy.css'
 
@@ -544,6 +545,7 @@ export default function Energy(props: DeskProps) {
         showMap={() => update({ ...view, metric: 'eligible' }, true)}
       />
       <Reliability />
+      <Delivery />
       <Hydropower
         {...props}
         book={water}

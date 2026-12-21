@@ -169,6 +169,13 @@ function StationDetails({ plant, id }: { plant: HydroPlant; id: string }) {
           </div>
         )}
       </dl>
+      {plant.grand && (
+        <p className="res-foot">
+          <a href={'/planet/storage/?country=' + id + '&reservoir=' + plant.grand + '#reservoirs'}>
+            Monthly storage · 1999–2018 →
+          </a>
+        </p>
+      )}
       {ideal != null && (
         <details>
           <summary>Ideal energy from 1 million m³ · {total(Math.round(ideal))} MWh</summary>

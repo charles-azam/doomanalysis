@@ -1,5 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
+import { Europe } from './Europe.tsx'
+import { europeKeys, isEurope, silc, type EuropeKey } from '../../model/relations/europe.ts'
 import { Opinion } from './Opinion.tsx'
 import {
   actionNames,
@@ -147,9 +149,10 @@ function Comparison({
   )
 }
 
-type PoliticalMeasure = Measure | ValueKey | OpinionKey
+type PoliticalMeasure = Measure | ValueKey | OpinionKey | EuropeKey
 function viewYears(key: PoliticalMeasure) {
   if (isValues(key)) return []
+  if (isEurope(key)) return silc[key].years
   return isOpinion(key) ? waveChoices(key) : periods(key)
 }
 function politicalYear(key: PoliticalMeasure, requested: number) {
@@ -188,6 +191,13 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
           ))}
         </optgroup>
       ))}
+      <optgroup label="Eurostat · Social ties in Europe">
+        {europeKeys.map((k) => (
+          <option key={k} value={k}>
+            {silc[k].title}
+          </option>
+        ))}
+      </optgroup>
       {groupKeys.map((group) => (
         <optgroup key={group} label={'EVS/WVS · ' + groups[group]}>
           {valueGroup(group).map((k) => (
@@ -205,7 +215,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   const [measure, pick] = useState(() =>
     stringChoice<PoliticalMeasure>({
       key: 'measure',
-      allowed: [...indicators, ...valueKeys, ...opinionKeys],
+      allowed: [...indicators, ...valueKeys, ...opinionKeys, ...europeKeys],
       initial: 'turnout',
     }),
   )
@@ -224,6 +234,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
       measure: next,
       year: period || null,
       ballot: null,
+      ...(!isEurope(next) ? { group: null } : {}),
       ...(!isValues(next) ? { study: null, peerStudy: null, region: null } : {}),
     })
   }
@@ -231,11 +242,23 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   const name = countries.find((c) => c.id === id)?.name ?? id
   const list = elections.data?.[id] ?? []
   const current =
-    !isValues(measure) && !isOpinion(measure) && isElection(measure) ? eligible({ list, year }) : undefined
+    !isValues(measure) && !isOpinion(measure) && !isEurope(measure) && isElection(measure)
+      ? eligible({ list, year })
+      : undefined
   return (
     <div className="relations politics">
       {isValues(measure) ? (
         <Civic id={id} choose={choose} countries={countries} measure={measure} pick={setMeasure} controls={controls} />
+      ) : isEurope(measure) ? (
+        <Europe
+          id={id}
+          choose={choose}
+          countries={countries}
+          measure={measure}
+          year={year}
+          selectYear={selectYear}
+          controls={controls}
+        />
       ) : isOpinion(measure) ? (
         <Opinion
           id={id}
@@ -265,19 +288,29 @@ export default function Politics({ id, choose, countries }: DeskProps) {
       )}
       <nav className="political-switch" aria-label="Compare political measures">
         <span>Map</span>
-        {(['turnout', 'largest', 'women', 'polarization', 'people', 'members', 'government'] as const).map((k) => (
-          <button type="button" key={k} className="rl-link" onClick={() => setMeasure(k)} aria-pressed={k === measure}>
-            {k === 'largest'
-              ? 'Largest group'
-              : k === 'people'
-                ? 'Social trust'
-                : k === 'members'
-                  ? 'Party membership'
-                  : k === 'government'
-                    ? 'Trust in government'
-                    : title(k)}
-          </button>
-        ))}
+        {(['turnout', 'largest', 'women', 'polarization', 'people', 'members', 'government', 'formal'] as const).map(
+          (k) => (
+            <button
+              type="button"
+              key={k}
+              className="rl-link"
+              onClick={() => setMeasure(k)}
+              aria-pressed={k === measure}
+            >
+              {k === 'largest'
+                ? 'Largest group'
+                : k === 'people'
+                  ? 'Social trust'
+                  : k === 'members'
+                    ? 'Party membership'
+                    : k === 'government'
+                      ? 'Trust in government'
+                      : k === 'formal'
+                        ? 'Volunteering in Europe'
+                        : title(k)}
+            </button>
+          ),
+        )}
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>
         )}

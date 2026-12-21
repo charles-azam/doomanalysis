@@ -45,6 +45,7 @@ export function AtlasMap({
   direction,
   preview,
   interactive = false,
+  initialView,
   scale,
 }: {
   marks: Mark[]
@@ -58,10 +59,11 @@ export function AtlasMap({
   direction?: 'total' | 'imports' | 'exports'
   preview?: string
   interactive?: boolean
+  initialView?: (project: (point: [number, number]) => [number, number] | null) => typeof overview
   scale: MagnitudeScale
 }) {
   const [hover, setHover] = useState<string>()
-  const [view, setView] = useState(overview)
+  const [view, setView] = useState(() => initialView?.(projection) ?? overview)
   const svg = useRef<SVGSVGElement>(null)
   const tip = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean }>({ x: 0, y: 0, id: -1, moved: false })

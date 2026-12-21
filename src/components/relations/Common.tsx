@@ -57,6 +57,7 @@ export function RankedMap({
   valueTitle = 'Value',
   origin,
   secondary,
+  regionalMap,
 }: {
   marks: Mark[]
   id: string
@@ -67,6 +68,7 @@ export function RankedMap({
   valueTitle?: string
   origin?: Mark
   secondary?: { name: string; values: Record<string, number> }
+  regionalMap?: (preview?: string) => ReactNode
 }) {
   const [needle, find] = useState('')
   const [preview, setPreview] = useState<string>()
@@ -92,7 +94,19 @@ export function RankedMap({
   return (
     <div className="duo rl-map">
       <div>
-        <AtlasMap marks={marks} chosen={id} onPick={choose} title={title} scale={scale} interactive preview={preview} />
+        {regionalMap ? (
+          regionalMap(preview)
+        ) : (
+          <AtlasMap
+            marks={marks}
+            chosen={id}
+            onPick={choose}
+            title={title}
+            scale={scale}
+            interactive
+            preview={preview}
+          />
+        )}
         {caption}
       </div>
       <div className="rl-rank">

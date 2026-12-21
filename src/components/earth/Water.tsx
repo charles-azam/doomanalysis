@@ -208,6 +208,7 @@ export default function Water(props: DeskProps) {
       <div className="earth-ties">
         <a href="#account">{name} · Water account ↓</a>
         <a href="#water-comparison">Country comparison ↓</a>
+        <a href={'/planet/storage/?country=' + id}>Reservoirs & aquifers →</a>
         <a href={'/planet/exposure/?country=' + id + '&risk=spei12'}>Drought →</a>
         <a href={'/planet/exposure/?country=' + id + '#flood'}>Flood exposure →</a>
         <a href={id === 'EGY' ? '#delivery' : '/planet/water/?country=EGY#delivery'}>

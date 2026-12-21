@@ -30,6 +30,8 @@ import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
 import Ranking from './Ranking.tsx'
 import Registers from './Registers.tsx'
+import Flows from './Flows.tsx'
+import Outcomes from './Outcomes.tsx'
 import Protection from './Protection.tsx'
 import Displacement from './Displacement.tsx'
 import './society.css'
@@ -634,14 +636,18 @@ export default function Migration(desk: DeskProps) {
     <div className="soc-data">
       <nav className="migration-skip" aria-label="Migration figures">
         <a href="#stocks">Migrant stock</a>
+        <a href="#flows">Annual migration</a>
         <a href="#refugees">Refugees & asylum</a>
         <a href="#displacement">Internal displacement</a>
         <a href="#registers">Birthplace & citizenship</a>
+        <a href="#outcomes">Work & education</a>
       </nav>
       <Stocks {...desk} />
+      <Flows {...focused(desk, 'flows')} />
       <Protection {...focused(desk, 'refugees')} />
       <Displacement {...focused(desk, 'displacement')} />
       <Registers {...focused(desk, 'registers')} />
+      <Outcomes {...focused(desk, 'outcomes')} />
     </div>
   )
 }

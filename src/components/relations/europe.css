@@ -1,0 +1,164 @@
+.silc-region svg {
+  display: block;
+  width: 100%;
+  background: #f6faf9;
+}
+.silc-region g[data-member] {
+  cursor: pointer;
+}
+.silc-region g[data-member]:focus-visible {
+  outline: none;
+  stroke: #6e3c18;
+  stroke-width: 3px;
+}
+.silc-region g[data-member]:focus-visible path {
+  stroke: inherit;
+  stroke-width: inherit;
+}
+.silc-region .scale-caption span:nth-child(2) {
+  height: 1.2em;
+}
+.silc-region .magnitude-key {
+  margin-bottom: 1.9rem;
+}
+.silc-profiles h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rl-ink);
+}
+.silc-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 1.35rem;
+  margin: 0.6rem 0;
+}
+.silc-tables.single-year {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.silc-tables.history-only {
+  grid-template-columns: minmax(0, 33rem);
+}
+.silc-tables .rl-table :is(td, th) {
+  padding: 0.32rem 0.24rem;
+  font-size: 0.88rem;
+}
+.silc-tables .rl-table .rl-num {
+  min-width: 3.85rem;
+}
+.silc-tables .rl-link {
+  text-align: left;
+}
+.silc-tables .rl-num a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.silc-tables .rl-num a:hover {
+  color: var(--link);
+}
+.silc-tables .rl-table .silc-size {
+  width: 34%;
+  font-size: 0.77rem;
+  min-width: 3.5rem;
+}
+.silc-size span + span {
+  float: right;
+}
+.silc-line {
+  display: block;
+  height: 2px;
+  margin-top: 0.14rem;
+  background: #e8eae6;
+}
+.silc-bars {
+  position: relative;
+  display: block;
+  height: 0.84rem;
+  border-inline: 1px solid var(--rl-rule);
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    #b5beb8 calc(50% - 0.5px),
+    #b5beb8 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+.silc-line i,
+.silc-bars :is(i, b) {
+  display: block;
+  background: var(--rl-mark);
+  height: 100%;
+}
+.silc-bars :is(i, b) {
+  position: absolute;
+  left: 0;
+  top: 21%;
+  height: 58%;
+}
+.silc-bars.double :is(i, b) {
+  top: 5%;
+  height: 36%;
+}
+.silc-bars.double i {
+  top: 59%;
+  background: var(--rl-alt);
+}
+.silc-tables .silc-divider {
+  border-top: 1px solid #9faea8;
+}
+@media (max-width: 1060px) {
+  .silc-tables:not(.single-year, .history-only) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.6rem;
+  }
+  .silc-tables:not(.single-year, .history-only) > div:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .silc-tables:not(.single-year, .history-only) > div:nth-child(2) {
+    grid-row: 2;
+  }
+}
+@media (max-width: 760px) {
+  .politics .rl-heading > .rl-options.silc-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .politics .rl-heading > .rl-options.silc-controls select:first-child {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .silc-tables:is(.single-year, :not(.single-year, .history-only)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .silc-tables:not(.single-year, .history-only) > div:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .silc-tables .rl-table :is(td, th) {
+    font-size: 0.9rem;
+  }
+  .silc-profiles .rl-options {
+    width: 100%;
+  }
+  .silc-profiles .rl-options label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .silc-tables .rl-table :is(td, th) {
+    font-size: 0.84rem;
+    padding: 0.29rem 0.15rem;
+  }
+  .silc-tables .rl-table .rl-num {
+    min-width: 3.25rem;
+  }
+  .silc-tables .rl-table .silc-size {
+    width: 26%;
+  }
+}

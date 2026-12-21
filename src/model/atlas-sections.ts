@@ -10,6 +10,12 @@ export const chapters = {
   ],
   exposure: ['planet', 'Exposure', 'ESP', 'Heat, drought, fires and flood exposure across people and cropland.'],
   water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
+  storage: [
+    'planet',
+    'Water storage',
+    'EGY',
+    'Seasonal water storage in drainage basins and reservoirs, and well trends by aquifer.',
+  ],
   land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and irrigation requirements.'],
   forests: ['planet', 'Forests', 'BRA', 'Forest area, growing stock, harvests and forest change.'],
   oceans: ['planet', 'Oceans', 'PER', 'Marine fisheries, aquaculture, stocks and food supply.'],
@@ -45,6 +51,7 @@ export const published: Chapter[] = [
   'climate',
   'exposure',
   'water',
+  'storage',
   'land',
   'forests',
   'oceans',
@@ -74,6 +81,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   const next = new URL(url)
   next.searchParams.set('country', id)
   for (const k of ['lat', 'lon']) next.searchParams.delete(k)
+  if (url.pathname === '/planet/storage/')
+    for (const k of ['reservoir', 'aquifer', 'reservoirView', 'aquiferView']) next.searchParams.delete(k)
   // Keep the other side of a comparison when the reader changes home country.
   // Choosing the counterpart itself switches sides.
   for (const key of ['partner', 'peer']) {
@@ -113,11 +122,15 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#fuel-map',
       '#fuel-output',
       '#basins',
+      '#reservoirs',
+      '#aquifers',
+      '#basin-storage',
       '#drilling',
       '#energy-country',
       '#energy-curves',
       '#hydro-heat',
       '#reliability',
+      '#delivery',
       '#inventory',
       '#removals',
       '#account',
@@ -126,6 +139,9 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#potential',
       '#registers',
       '#refugees',
+      '#flows',
+      '#outcomes',
+      '#journeys',
       '#displacement',
       '#partners',
       '#missions',

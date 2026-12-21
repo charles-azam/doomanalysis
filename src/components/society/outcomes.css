@@ -1,0 +1,149 @@
+.soc-outcomes .work-view {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+.soc-outcomes h3 {
+  margin-bottom: 0.45rem;
+}
+.soc-outcomes tr .work-short {
+  display: none;
+}
+.soc-outcomes .outcome-number {
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+}
+.soc-outcomes .outcome-number[data-mark] {
+  padding-bottom: 0.12rem;
+  background: linear-gradient(var(--link), var(--link)) no-repeat right bottom;
+}
+.soc-outcomes .outcome-number sup {
+  color: var(--soft);
+  font-size: 0.73em;
+  line-height: 0;
+  font-weight: normal;
+  margin-left: 0.1rem;
+}
+.soc-outcomes :is(th, button) {
+  line-height: 1.24;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.soc-outcomes .migration-tools {
+  max-width: 100%;
+}
+.soc-outcomes .work-people th button {
+  text-align: inherit;
+}
+.soc-outcomes .work-people th button[aria-pressed='true'] {
+  font-weight: bold;
+}
+.soc-outcomes .work-people th[colspan] {
+  padding-top: 0.75rem;
+  border-bottom-color: var(--slate);
+  color: var(--soft);
+  font-size: 0.94rem;
+}
+.soc-outcomes .work-people .sub-birth {
+  padding-left: 0.9rem;
+}
+.soc-outcomes .work-view .soc-row {
+  margin: 0.9rem 0 0.25rem;
+}
+.soc-outcomes .work-view .soc-row select {
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+.soc-outcomes .work-annual th:first-child {
+  width: 16%;
+}
+.soc-outcomes .work-annual th:last-child {
+  width: 18%;
+}
+.soc-outcomes .work-annual th:nth-child(2),
+.soc-outcomes .work-annual th:nth-child(3) {
+  width: 33%;
+}
+.soc-outcomes td:has(.outcome-number[data-mark]) {
+  padding-bottom: 0.18rem;
+}
+.soc-outcomes .work-scroll {
+  max-height: 18rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.soc-outcomes .work-scroll table {
+  color: #242a25;
+  min-width: 31rem;
+}
+.soc-outcomes .work-scroll th button {
+  text-align: inherit;
+}
+.soc-outcomes .work-scroll thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 1px #929d95;
+}
+.soc-outcomes .work-scroll tbody th {
+  position: sticky;
+  left: 0;
+  background: white;
+  width: 25%;
+  box-shadow: 1px 0 var(--fine);
+}
+.soc-outcomes .work-scroll tbody tr.selected th {
+  background: var(--wash);
+}
+.soc-outcomes .work-surveys .soc-row {
+  margin: 0.7rem 0;
+}
+.soc-outcomes .work-module {
+  color: #242a25;
+}
+.soc-outcomes .work-module th {
+  max-width: 9.5rem;
+}
+.soc-outcomes .work-module .module-branch th {
+  padding-left: 0.75rem;
+  color: var(--soft);
+}
+.soc-outcomes .work-module .module-branch:nth-child(7) th,
+.soc-outcomes .work-module .module-branch:nth-child(7) td {
+  border-top: 1px solid var(--slate);
+}
+@media (max-width: 950px) {
+  .soc-outcomes .work-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1020px) and (min-width: 851px), (max-width: 540px) {
+  .soc-outcomes tr .work-full {
+    display: none;
+  }
+  .soc-outcomes tr .work-short {
+    display: inline;
+  }
+}
+@media (max-width: 620px) {
+  .soc-outcomes .work-people thead th,
+  .soc-outcomes .work-module thead th {
+    font-size: 0.83rem;
+  }
+  .soc-outcomes .work-people,
+  .soc-outcomes .work-module {
+    font-size: clamp(0.79rem, 3.8vw, 0.9rem);
+  }
+  .soc-outcomes .work-people .sub-birth {
+    padding-left: 0.5rem;
+  }
+  .soc-outcomes .work-module th {
+    max-width: 6rem;
+  }
+  .soc-outcomes .work-surveys .migration-tools select:first-child {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}

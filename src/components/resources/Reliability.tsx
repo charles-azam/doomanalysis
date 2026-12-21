@@ -512,7 +512,10 @@ export function Reliability() {
     <section id="reliability" className="res-chapter reliability">
       <div className="res-head">
         <h2>Annual output and winter demand · France</h2>
-        <Sources year={year} />
+        <div>
+          <Sources year={year} />
+          <a href="#delivery">Regional flows and grid costs ↓</a>
+        </div>
       </div>
       <p className="sub">
         Mainland France · {year} · {amount(base.annualObserved)} TWh of wind and solar ×{' '}
