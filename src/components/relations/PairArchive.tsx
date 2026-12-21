@@ -1,4 +1,5 @@
 import type { Entry } from '../../data/atlas/relations/diplomacy.ts'
+import type { ReactNode } from 'react'
 import { published } from '../../model/atlas-sections.ts'
 import { sources, topics, type PairSeries } from '../../model/relations/pairs.ts'
 import { missionSource } from '../../model/relations/missions.ts'
@@ -240,6 +241,7 @@ export default function PairArchive({
   actors,
   notes,
   pick,
+  security,
 }: {
   series: PairSeries
   id: string
@@ -247,6 +249,7 @@ export default function PairArchive({
   actors: Actors
   notes: Entry[]
   pick: (year: number) => void
+  security: ReactNode
 }) {
   return (
     <>
@@ -254,6 +257,7 @@ export default function PairArchive({
         <h2>Agreements and participation</h2>
       </div>
       <Diplomacy notes={notes} year={year} pick={pick} />
+      {security}
       <Pacts pacts={series.pacts} year={year} pick={pick} />
       <Military series={series} id={id} year={year} actors={actors} />
       <details className="rl-disclosure">

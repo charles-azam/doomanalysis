@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { published } from '../../model/atlas-sections.ts'
+import { annualObligations, compactDuty, dutyText, type Security } from '../../model/relations/alliances.ts'
 import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
 import { type Entry } from '../../data/atlas/relations/diplomacy.ts'
 import { diplomaticPosts, postColor, rankDetail, rankTitle, type Missions } from '../../model/relations/missions.ts'
@@ -107,6 +108,7 @@ export default function PairTimeline({
   setYear,
   series,
   missions,
+  security,
   notes,
   home,
   peer,
@@ -117,6 +119,7 @@ export default function PairTimeline({
   setYear: (next: number) => void
   series: PairSeries
   missions?: Missions
+  security?: Security
   notes: Entry[]
   home: string
   peer: string
@@ -216,6 +219,11 @@ export default function PairTimeline({
   const balance = current.outbound != null && current.inbound != null ? current.outbound - current.inbound : null
   const maxDeals = Math.max(1, ...rows.map((r) => r.pacts.length))
   const currentNote = notes.find((n) => n.year === chosen)
+  const promise = security && annualObligations({ security, year: chosen })
+  const obligations = promise ? compactDuty({ ...promise, id, partner }) : null
+  const pledges = security?.records.length
+    ? calendar.map((year) => annualObligations({ security, year })?.documents.length ?? null)
+    : []
   const noteYears = [...new Set(notes.map((n) => n.year))].sort((a, b) => a - b)
   const decisions = current.decisions
   const tradeHref =
@@ -277,6 +285,46 @@ export default function PairTimeline({
           }
         />
         {postBands}
+        {pledges.length > 0 && (
+          <Band
+            {...shared}
+            name="Security agreements"
+            peak="ATOP · 1946–2003"
+            values={pledges}
+            limit={Math.max(1, ...pledges.map((n) => n ?? 0))}
+            href="#security"
+            title={
+              promise
+                ? promise.documents.length +
+                  ' shared · ' +
+                  id +
+                  ' → ' +
+                  partner +
+                  ' · ' +
+                  dutyText(promise.sent) +
+                  ' / ' +
+                  partner +
+                  ' → ' +
+                  id +
+                  ' · ' +
+                  dutyText(promise.received)
+                : chosen > 2003
+                  ? 'Beyond ATOP 3.0'
+                  : 'No shared agreement in ATOP'
+            }
+            label={
+              promise ? (
+                <>
+                  {promise.documents.length} <small>{obligations}</small>
+                </>
+              ) : chosen > 2003 ? (
+                <small>Ends in 2003</small>
+              ) : (
+                '—'
+              )
+            }
+          />
+        )}
         {series.pacts.length > 0 && (
           <Band
             {...shared}
@@ -374,6 +422,12 @@ export default function PairTimeline({
         {currentNote && (
           <p>
             <a href={currentNote.url}>{currentNote.label}</a> · {currentNote.text}
+          </p>
+        )}
+        {promise && (
+          <p>
+            <a href="#security">ATOP · {chosen}</a> · {id} → {partner} · {dutyText(promise.sent)} · {partner} → {id} ·{' '}
+            {dutyText(promise.received)}
           </p>
         )}
         {current.pacts.length > 0 && (

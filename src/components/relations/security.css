@@ -1,0 +1,57 @@
+.relations .pact-book h3,
+.relations #security > h3 {
+  margin-top: 1.28rem;
+}
+.pact-book table {
+  table-layout: fixed;
+}
+.pact-roles th:first-child,
+.pact-list th:first-child {
+  width: 19%;
+}
+.pact-book .pact-roles :is(td, th):not(:first-child) {
+  width: 40.5%;
+}
+.pact-book .pact-roles td a {
+  color: inherit;
+  text-decoration-color: #cddfd8;
+}
+.pact-book .pact-list th:last-child {
+  width: 23%;
+}
+.pact-book .pact-cooperation th:first-child,
+.pact-book .pact-cooperation th:nth-child(2) {
+  width: 18%;
+}
+.pact-book .pact-cooperation th:nth-child(3) {
+  width: 28%;
+}
+.pact-book .scroll + .scroll {
+  margin-top: 0.86rem;
+}
+@media (max-width: 760px) {
+  .pact-book .rl-table :is(td, th) {
+    font-size: 0.84rem;
+    padding: 0.34rem 0.19rem;
+  }
+  .pact-book .rl-table button {
+    text-align: left;
+  }
+  .pact-book .rl-table th .order-heading {
+    white-space: normal;
+  }
+  .pact-book .pact-list th:first-child,
+  .pact-book .pact-list th:last-child {
+    width: 25%;
+  }
+  .pact-book .pact-roles th:first-child {
+    width: 25%;
+  }
+  .pact-book .pact-roles :is(td, th):not(:first-child) {
+    width: 37.5%;
+  }
+  .pact-book .pact-cooperation th:first-child,
+  .pact-book .pact-cooperation th:nth-child(2) {
+    width: 20%;
+  }
+}

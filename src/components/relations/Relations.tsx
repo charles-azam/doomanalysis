@@ -3,6 +3,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import type { StockProfile } from '../../model/society/migration.ts'
 import type { Dossier } from '../../model/relations/conflict.ts'
 import type { Missions as Directory } from '../../model/relations/missions.ts'
+import { securityRecord, type Alliances } from '../../model/relations/alliances.ts'
 import {
   calendar,
   initialPartner,
@@ -19,6 +20,7 @@ import PairArchive from './PairArchive.tsx'
 import PairTimeline from './PairTimeline.tsx'
 import Voting from './Voting.tsx'
 import Missions from './Missions.tsx'
+import Security from './Security.tsx'
 import './pair.css'
 
 export default function Relations({ id, countries }: DeskProps) {
@@ -30,6 +32,7 @@ export default function Relations({ id, countries }: DeskProps) {
   const goods = useFile<Goods>('/atlas/relations/goods/' + id + '.json')
   const treaties = useFile<Treaties>('/atlas/relations/treaties.json')
   const missions = useFile<Directory>('/atlas/relations/missions/' + id + '.json')
+  const alliances = useFile<Alliances>('/atlas/relations/alliances.json')
   if (!goods.data) return <Loading what="bilateral trade" request={goods} />
   if (!stock.data) return <Loading what="residence data" request={stock} />
   if (!votes.data) return <Loading what="voting records" request={votes} />
@@ -50,6 +53,7 @@ export default function Relations({ id, countries }: DeskProps) {
     update({ country: id, partner: next, year })
   }
   const notes = diplomacy({ id, partner })
+  const security = alliances.data ? securityRecord({ book: alliances.data, id, partner }) : undefined
   const series = pairedSeries({
     id,
     partner,
@@ -109,6 +113,7 @@ export default function Relations({ id, countries }: DeskProps) {
         setYear={setYear}
         series={series}
         missions={missions.data}
+        security={security}
         notes={notes}
       />
       <Voting
@@ -135,7 +140,21 @@ export default function Relations({ id, countries }: DeskProps) {
           <Loading what="diplomatic posts" request={missions} />
         </div>
       )}
-      <PairArchive series={series} id={id} year={year} actors={history.data.actors} notes={notes} pick={setYear} />
+      <PairArchive
+        series={series}
+        id={id}
+        year={year}
+        actors={history.data.actors}
+        notes={notes}
+        pick={setYear}
+        security={
+          security ? (
+            <Security security={security} id={id} partner={partner} year={year} pick={setYear} />
+          ) : (
+            <Loading what="security agreements" request={alliances} />
+          )
+        }
+      />
     </div>
   )
 }
