@@ -15,6 +15,7 @@ type MapOptions = DeskProps & {
   unit: string
   values: (id: string) => number | undefined
   source: string
+  sourceFor?: (id: string) => string | undefined
   name?: (id: string) => string
   label?: (value: number, id: string) => string
   detail?: (id: string) => string | undefined
@@ -30,6 +31,7 @@ export function ResourceMap({
   unit,
   values,
   source,
+  sourceFor,
   name,
   label,
   detail,
@@ -73,7 +75,7 @@ export function ResourceMap({
         <div className="res-rank-main">
           <b>{current?.name}</b>
           {current?.value != null ? (
-            <a href={source} title={total(current.value) + ' ' + unit}>
+            <a href={sourceFor?.(id) ?? source} title={total(current.value) + ' ' + unit}>
               {current.label}
             </a>
           ) : (
@@ -103,7 +105,7 @@ export function ResourceMap({
                   <i style={{ width: (100 * Math.abs(row.value)) / high + '%' }} />
                 </i>
               </button>
-              <a href={source} title={row.name + ' · ' + total(row.value) + ' ' + unit}>
+              <a href={sourceFor?.(row.id) ?? source} title={row.name + ' · ' + total(row.value) + ' ' + unit}>
                 {row.label}
               </a>
             </div>

@@ -455,6 +455,17 @@ export function SectorAtlas({
               Mineral reserves →
             </a>
           )}
+          {(slug === 'wind' || slug === 'solar' || slug === 'electricity') && (
+            <a
+              href={
+                '/planet/energy/?layer=' +
+                (slug === 'wind' ? 'wind' : 'pv') +
+                (target === 'WLD' ? '' : '&country=' + target)
+              }
+            >
+              Resource potential →
+            </a>
+          )}
           {(isPowerSector(slug) || slug === 'electricity') && <a href="#grid-week">Hourly grid ↓</a>}
           {related && <a href={sectorPath('energy', target)}>Energy →</a>}
         </div>
