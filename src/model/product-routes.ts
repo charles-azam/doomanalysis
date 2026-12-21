@@ -59,3 +59,13 @@ export function exchange({ routes, home, peer }: { routes: ProductRoutes; home: 
     })
     .sort((a, b) => b.value - a.value)
 }
+
+/** IMF directions can be missing. BACI balances treat an unrecorded side as zero only for observed pairs. */
+export function tradeTotals({ trade, partner, product }: { trade?: PartnerTrade; partner: string; product: string }) {
+  const key = partner || 'G001'
+  const sold = trade?.exports[key]
+  const bought = trade?.imports[key]
+  const recorded = sold != null || bought != null
+  const balance = recorded && (product || (sold != null && bought != null)) ? (sold ?? 0) - (bought ?? 0) : undefined
+  return { sold, bought, balance, recorded }
+}

@@ -21,14 +21,12 @@ function Direction({
   buyer,
   seller,
   query,
-  countries,
   purchases,
 }: {
   purchases: Purchases
   buyer: Economy
   seller: Economy
   query: string
-  countries: Map<string, Economy>
 }) {
   const [share, setShare] = useState(false)
   const [filter, onlyMajority] = useState('')
@@ -100,23 +98,6 @@ function Direction({
                       </a>{' '}
                       from {suppliers.length} {suppliers.length === 1 ? 'supplier' : 'suppliers'}.
                     </p>
-                    {suppliers.slice(0, 5).map(([id, v]) => {
-                      const name = countries.get(id)?.name ?? (id === 'S19' ? 'Other Asia, nes' : id)
-                      return (
-                        <div key={id}>
-                          {countries.has(id) && id !== seller.id ? (
-                            <a href={'/economy/?country=' + buyer.id + '&partner=' + id + '&product=' + code + '#products'}>
-                              {name}
-                            </a>
-                          ) : (
-                            <span>{name}</span>
-                          )}
-                          <span>
-                            {usd(v)} · {pct((100 * v) / total)}
-                          </span>
-                        </div>
-                      )
-                    })}
                     {industry && (
                       <a
                         href={
@@ -150,7 +131,6 @@ function Direction({
 export const ProductTrade = memo(function ProductTrade({
   country,
   partner,
-  countries,
   product: query,
   imports,
   foreign,
@@ -159,7 +139,6 @@ export const ProductTrade = memo(function ProductTrade({
   foreign: Purchases
   country: Economy
   partner: Economy
-  countries: Map<string, Economy>
   product: string
 }) {
   return (
@@ -170,22 +149,8 @@ export const ProductTrade = memo(function ProductTrade({
       </div>
       <p className="sub">Share of the buyer’s imports of each product · US$ · {productYear}</p>
       <div className="product-pair">
-        <Direction
-          key={'to' + country.id}
-          buyer={country}
-          seller={partner}
-          purchases={imports}
-          query={query}
-          countries={countries}
-        />
-        <Direction
-          key={'from' + partner.id}
-          buyer={partner}
-          seller={country}
-          purchases={foreign}
-          query={query}
-          countries={countries}
-        />
+        <Direction key={'to' + country.id} buyer={country} seller={partner} purchases={imports} query={query} />
+        <Direction key={'from' + partner.id} buyer={partner} seller={country} purchases={foreign} query={query} />
       </div>
     </section>
   )

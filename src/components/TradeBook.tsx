@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { amount } from '../model/atlas-present.ts'
 import type { Economy } from '../data/atlas/metrics.ts'
 import { ProductTrade } from './ProductTrade.tsx'
-import type { Purchases } from '../model/trade-products.ts'
-import { bilateralGoods, type ProductAccount } from '../model/economy.ts'
+import type { Pair } from './useBilateralGoods.ts'
 import { baci, productYear, classification, industryFor } from '../model/trade-products.ts'
 import { long, productName as name, productMatches } from '../model/product-labels.ts'
 import { balance, sortProducts, type Account, type TradeOrder, type Partner } from '../model/economy.ts'
@@ -19,6 +18,7 @@ const modes: Record<TradeOrder, string> = {
   majority: 'Majority suppliers',
 }
 type Props = {
+  pair?: Pair | null
   home: Economy
   peer?: Economy
   data: Account
@@ -26,34 +26,10 @@ type Props = {
   product: string
   mapProduct: (code: string) => void
 }
-export function TradeBook({ data, countries, home, peer, product, mapProduct }: Props) {
+export function TradeBook({ pair, data, countries, home, peer, product, mapProduct }: Props) {
   const [order, sort] = useState<TradeOrder>('total')
   const [limit, show] = useState(35)
   const [query, search] = useState(product)
-  const [pair, setPair] = useState<{ rows: ProductAccount[]; imports: Purchases; foreign: Purchases } | null>()
-  useEffect(() => {
-    if (!peer) return
-    const controller = new AbortController()
-    Promise.all(
-      [home.id, peer.id].map(async (id) => {
-        const response = await fetch('/atlas/products/' + id + '.json', { signal: controller.signal })
-        if (!response.ok) throw Error('Missing product data')
-        return (await response.json()) as Purchases | null
-      }),
-    )
-      .then(([imports, foreign]) => {
-        if (controller.signal.aborted) return
-        setPair(
-          imports && foreign
-            ? { imports, foreign, rows: bilateralGoods({ country: home.id, partner: peer.id, imports, foreign }) }
-            : null,
-        )
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setPair(null)
-      })
-    return () => controller.abort()
-  }, [home.id, peer])
   const goods = peer ? (pair === null ? null : pair?.rows) : data.goods
   if (!goods?.length)
     return (
@@ -229,15 +205,8 @@ export function TradeBook({ data, countries, home, peer, product, mapProduct }: 
       </div>
       {peer && pair && (
         <details className="notes">
-          <summary>Suppliers & import shares by direction</summary>
-          <ProductTrade
-            country={home}
-            partner={peer}
-            countries={countries}
-            product={query}
-            imports={pair.imports}
-            foreign={pair.foreign}
-          />
+          <summary>Import shares by direction</summary>
+          <ProductTrade country={home} partner={peer} product={query} imports={pair.imports} foreign={pair.foreign} />
         </details>
       )}
     </section>

@@ -303,3 +303,104 @@
     white-space: nowrap;
   }
 }
+
+.economics .country-title h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.economics .country-title label {
+  min-width: 0;
+}
+.economics .country-title label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pair-arrow {
+  font-size: 0.77em;
+  color: var(--soft);
+}
+.pair-direction {
+  display: inline-flex;
+  gap: 1rem;
+  margin-right: 0.35rem;
+}
+.pair-direction button {
+  color: var(--link);
+}
+.pair-direction button[aria-pressed='true'] {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pair-leaders h4 {
+  margin: 0.75rem 0 0.3rem;
+  font-size: 1.04rem;
+}
+.pair-leaders section button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.24rem 0;
+  border-bottom: 1px solid var(--fine);
+  font-variant-numeric: tabular-nums;
+}
+.pair-leaders section button span {
+  background: linear-gradient(to right, #dbebe6, #dbebe6) no-repeat;
+  padding: 0.08rem 0.23rem;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--link);
+}
+.pair-leaders section:last-child button span {
+  background-image: linear-gradient(to right, #eae8df, #eae8df);
+}
+.pair-leaders section button b {
+  width: 4.7rem;
+  font-weight: normal;
+  min-width: 4.7rem;
+  text-align: right;
+}
+.pair-leaders section button:hover span {
+  text-decoration: underline;
+}
+.pair-product .exchange small {
+  display: block;
+  white-space: nowrap;
+}
+.economics .totals a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pair-product .exchange > div {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) repeat(2, minmax(0, 1.12fr));
+  gap: 0.3rem;
+}
+.pair-product h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .economics .country-title h1 {
+    gap: 0.15rem;
+  }
+  .economics .country-title label:after {
+    margin-left: 0.5rem;
+    margin-right: 0.4rem;
+    width: 0.44rem;
+    height: 0.44rem;
+  }
+  .pair-product,
+  .pair-leaders {
+    margin-top: 0.7rem;
+  }
+  .economics .totals a {
+    padding-left: 0.4rem;
+  }
+}

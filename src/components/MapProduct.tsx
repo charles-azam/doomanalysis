@@ -1,17 +1,19 @@
 import { useState, useRef, useMemo } from 'react'
 import { headings, productPriority, productMatches, productName, long } from '../model/product-labels.ts'
-import type { Account } from '../model/economy.ts'
+import type { ProductAccount } from '../model/economy.ts'
 import { amount } from '../model/atlas-present.ts'
 import type { Direction } from '../model/product-routes.ts'
 import { productYear } from '../model/trade-products.ts'
 
 export function MapProduct({
-  account,
+  goods,
+  bilateral,
   product,
   select,
   sort,
 }: {
-  account?: Account | null
+  goods?: ProductAccount[]
+  bilateral: boolean
   product: string
   select: (code: string) => void
   sort: Direction
@@ -22,12 +24,12 @@ export function MapProduct({
   const input = useRef<HTMLInputElement>(null)
   const options = useMemo(() => {
     const values = new Map(
-      account?.goods.map((r) => [r.code, sort === 'total' ? r.bought + r.sold : sort === 'exports' ? r.sold : r.bought]),
+      goods?.map((r) => [r.code, sort === 'total' ? r.bought + r.sold : sort === 'exports' ? r.sold : r.bought]),
     )
-    return headings
+    return (bilateral && values.size ? [...values.keys()] : headings)
       .map((code) => ({ code, value: values.get(code) ?? 0 }))
       .sort((a, b) => b.value - a.value || a.code.localeCompare(b.code))
-  }, [account, sort])
+  }, [goods, sort, bilateral])
   const results = options
     .filter((p) => productMatches({ code: p.code, query }))
     .sort((a, b) => productPriority({ code: a.code, query }) - productPriority({ code: b.code, query }))

@@ -62,12 +62,18 @@ export function AtlasMap({
   const tip = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean }>({ x: 0, y: 0, id: -1, moved: false })
   const rows = new Map(marks.map((r) => [r.numeric, r]))
-  const shade = scale.shade
+  const shade = (row?: Mark) =>
+    origin && chosen ? (row?.id === chosen ? '#24776f' : missingColor) : scale.shade(row?.value)
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
-  const selectedLine = current?.point && current.id !== origin?.id && (!connections || !!current.value) ? current : undefined
+  const focused = !!origin && !!chosen
+  const link = focused ? marks.find((r) => r.id === chosen) : current
+  const selectedLine = link?.point && link.id !== origin?.id && (!connections || !!link.value) ? link : undefined
   const destination = selectedLine?.point && projection(selectedLine.point)
-  const links = [...(connections ?? []).filter((p) => p.id !== selectedLine?.id), ...(selectedLine ? [selectedLine] : [])]
+  const links = [
+    ...(focused ? [] : (connections ?? [])).filter((p) => p.id !== selectedLine?.id),
+    ...(selectedLine ? [selectedLine] : []),
+  ]
   const largest = Math.max(1, ...links.map((p) => p.value ?? 0))
   function drawLink(p: Mark) {
     if (!origin?.point || !p.point) return null
@@ -209,7 +215,7 @@ export function AtlasMap({
                 <path
                   key={key}
                   d={d}
-                  fill={numeric === origin?.numeric ? '#b58a45' : shade(row?.value)}
+                  fill={numeric === origin?.numeric ? '#b58a45' : shade(row)}
                   stroke="white"
                   strokeWidth={0.65 / Math.sqrt(view.k)}
                   className={row ? 'pickable' : ''}
@@ -237,7 +243,7 @@ export function AtlasMap({
                   cx={coords[0]}
                   cy={coords[1]}
                   r={(pinned ? 4.5 : 2.55) / Math.pow(view.k, 0.82)}
-                  fill={row.id === origin?.id ? '#b58a45' : shade(row.value)}
+                  fill={row.id === origin?.id ? '#b58a45' : shade(row)}
                   stroke={pinned ? '#151e1c' : 'white'}
                   strokeWidth={(pinned ? 1.4 : 0.6) / view.k}
                   className="pickable"
@@ -285,7 +291,7 @@ export function AtlasMap({
           </div>
         )}
       </div>
-      <div className="magnitude-key" hidden={!!connections && !marks.some((m) => m.value != null)}>
+      <div className="magnitude-key" hidden={focused || (!!connections && !marks.some((m) => m.value != null))}>
         <div className="scale-caption">
           <span>{scale.unit}</span>
           <span>
