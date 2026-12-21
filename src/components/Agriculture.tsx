@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { magnitudeScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
 import { amount } from '../model/atlas-present.ts'
 import {
@@ -179,7 +180,8 @@ function Detail({
   const [preview, setPreview] = useState('')
   const ordered = ranking({ data, lens })
   const top = ordered[0]?.value || 1
-  const positions = new Map(ordered.map((r, i) => [r.id, i + 1]))
+  const scale = magnitudeScale({ peak: top, unit: titles[lens] + (lens === 'tonnes' ? ' · tonnes' : ' · US$') })
+  const positions = new Map(ordered.map((r, i) => [r.id, '#' + (i + 1) + ' · ' + pct(r.share) + ' of world']))
   const rows = new Map(data.countries.map((r) => [r.id, r]))
   const marks = Object.values(places)
     .filter((p) => p.inAtlas || p.id === id || rows.has(p.id))
@@ -190,7 +192,7 @@ function Detail({
         ...p,
         value,
         label: value == null ? '—' : format(value, lens),
-        detail: (positions.has(p.id) ? '#' + positions.get(p.id) + ' · ' : '') + titles[lens] + ' ' + productYear,
+        detail: positions.get(p.id) ?? titles[lens] + ' ' + productYear,
       }
     })
   const pick = (key: string) => {
@@ -204,6 +206,7 @@ function Detail({
       <div className="crop-map duo">
         <AtlasMap
           interactive
+          scale={scale}
           title={titles[lens] + ' by country'}
           marks={marks}
           chosen={id}
@@ -231,7 +234,7 @@ function Detail({
                 <small>{i + 1}</small>
                 <span>{places[row.id].name}</span>
                 <i>
-                  <em style={{ width: (row.value / top) * 100 + '%' }} />
+                  <em style={{ width: (row.value / top) * 100 + '%', background: scale.shade(row.value) }} />
                 </i>
                 <b>{format(row.value, lens)}</b>
                 <small>{pct(row.share)}</small>

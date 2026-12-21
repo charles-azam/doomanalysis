@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { magnitudeScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
 import { amount } from '../model/atlas-present.ts'
 import type { Measure } from '../model/industry-present.ts'
@@ -8,7 +9,7 @@ function format({ measure: m, value, share }: { measure: Measure; value: number;
   return amount({ value, unit: m.company ? '%' : m.unit })
 }
 
-export function IndustryAtlas({ measures }: { measures: Measure[] }) {
+export function IndustryAtlas({ measures, magnitude = false }: { measures: Measure[]; magnitude?: boolean }) {
   const [index, setIndex] = useState(0)
   const [country, select] = useState('')
   const detail = useRef<HTMLDivElement>(null)
@@ -82,7 +83,13 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
         </p>
         <div className="duo">
           <div>
-            <AtlasMap marks={marks} chosen={active.id} onPick={select} title={m.title + ' · ' + m.period} />
+            <AtlasMap
+              scale={magnitude ? magnitudeScale({ peak: marks[0].value, unit: m.unit }) : undefined}
+              marks={marks}
+              chosen={active.id}
+              onPick={select}
+              title={m.title + ' · ' + m.period}
+            />
             <div className="focus-row">
               <a
                 href={

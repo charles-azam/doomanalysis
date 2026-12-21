@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { magnitudeScale, missingColor } from '../src/model/map-scale.ts'
 import assert from 'node:assert/strict'
 import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
@@ -60,4 +61,30 @@ test('2024 wheat totals and Egypt supplier values match the atlas', () => {
   assert.equal(route.total, wheat.countries.find((c) => c.id === 'EGY')?.imports)
   assert.equal(route.share.toFixed(2), '58.76')
   assert.deepEqual([goods[0].producer?.id, goods[0].seller.id, goods[0].buyer.id], ['CHN', 'RUS', 'EGY'])
+})
+
+test('wheat colours distinguish quantities within the former top fifth', () => {
+  const rows = ranking({ data: markets['1001'], lens: 'tonnes' })
+  const china = rows.find((r) => r.id === 'CHN')!,
+    france = rows.find((r) => r.id === 'FRA')!
+  const scale = magnitudeScale({ peak: rows[0].value, unit: 't' })
+  assert.equal(scale.position(china.value), 1)
+  assert.ok(scale.position(france.value) < 0.5)
+  assert.equal(scale.position(china.value / 4), 0.5)
+  assert.notEqual(scale.shade(china.value), scale.shade(france.value))
+  assert.equal(scale.shade(undefined), missingColor)
+  assert.notEqual(scale.shade(0), missingColor)
+})
+test('numeric keys cover every market and position labels at the indicated value', () => {
+  for (const g of goods)
+    for (const peak of [g.producer?.value, g.seller.value, g.buyer.value]) {
+      if (!peak) continue
+      const scale = magnitudeScale({ peak, unit: 't' })
+      assert.equal(scale.ticks[0].value, 0)
+      assert.equal(scale.ticks.at(-1)?.value, peak)
+      for (const [i, tick] of scale.ticks.entries()) {
+        assert.equal(tick.at, scale.position(tick.value))
+        if (i) assert.ok(tick.at - scale.ticks[i - 1].at > 0.17, g.code)
+      }
+    }
 })

@@ -23,7 +23,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
        <Agriculture goods={goods} initial={markets['1001']} places={countries} client:load/>
        <details class="notes farm-overview">
         <summary>All crops · Land, cereal yields and fertilizer production</summary>
-        <IndustryAtlas measures={sector.measures} client:visible/>
+        <IndustryAtlas measures={sector.measures} magnitude client:visible/>
        </details>
       </> : <>
        <p class="sub">Select a column or a leader to explore the full ranking.</p>
@@ -45,7 +45,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
         <p><a href={fao}>FAOSTAT · Crops and livestock products</a>, <a href={archive}>annual data</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Production in tonnes, harvested area in hectares, yield in kg per harvested hectare. The labels below the graphs identify the source status of the 2024 observation. World totals come from FAO. The China ranking uses mainland China.</p>
         <p><a href={baci}>CEPII · BACI HS22</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 trade</a> in current US dollars, summed once per route at <a href={classification}>four-digit HS level</a>. Exports can include re-exports. Partner percentages use the selected country's imports or exports of that product. Crops and traded products can cover different forms. Related markets group goods with shared inputs or uses. Their export values do not measure value added. A dash means no linked observation.</p>
       </>}
-      <p>Each ranking links to the source used. Figures are rounded for display. Pale grey indicates missing data. Shades group observations into fifths. The companies below the map illustrate production stages.</p>
+      <p>Each ranking links to the source used. Figures are rounded for display. Pale grey indicates missing data. {farming?'Each map runs from zero to the highest country value. The colours follow a square-root scale to keep smaller producers and traders visible. Bar lengths are proportional to the figures.':'Shades group observations into fifths.'} The companies below the map illustrate production stages.</p>
       <p>Data from <a href="https://data.worldbank.org/">World Bank and underlying providers</a> where indicated. Wikipedia tables adapted from the linked revisions under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. World shares use published totals and can sum to less or more than 100% due to rounding and unlisted producers.</p>
       {sector.measures.map(m=><p><a href={m.source}>{m.title} · {m.period} · {m.publisher} ↗</a> · {m.unit} · {m.entries.length} rows</p>)}
     </details>
