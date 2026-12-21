@@ -1,0 +1,385 @@
+.crop-line,
+.crop-tabs,
+.crop-trends figcaption,
+.crop-trends small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+}
+.crop-search {
+  margin: 0.75rem 0;
+  color: var(--soft);
+}
+.farm .crop-search input {
+  width: min(100%, 19rem);
+  margin: 0;
+}
+.crop-row {
+  display: grid;
+  grid-template-columns: 1.13fr 0.83fr 0.82fr repeat(3, minmax(0, 1.65fr));
+  gap: 1.4rem;
+  align-items: center;
+  font-size: 0.96rem;
+  padding: 0 0.45rem;
+  border-bottom: 1px solid var(--fine);
+}
+.crop-row:not(.labels):hover {
+  background: #f2f6f3;
+}
+.crop-row.labels {
+  border-block: 1px solid;
+  padding-block: 0.42rem;
+  font-weight: bold;
+}
+.crop-matrix.searching .scroll {
+  max-height: 14.4rem;
+}
+.crop-row button {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 2.27rem;
+}
+.crop-row button span,
+.crop-row button:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.13;
+  padding: 0.32rem 0;
+}
+.crop-row button:first-child {
+  color: var(--link);
+  font-weight: bold;
+}
+.crop-row button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.crop-row > :nth-child(2),
+.crop-row > :nth-child(3) {
+  text-align: right;
+}
+.crop-row button:nth-child(n + 4) {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-content: space-between;
+}
+.crop-row button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.crop-row b,
+.crop-routes a span:last-child {
+  font-weight: normal;
+  background: linear-gradient(to right, #d4e9e3, #d4e9e3) no-repeat;
+  min-width: 3.75rem;
+  text-align: right;
+  line-height: 1.35rem;
+}
+.crop-detail {
+  padding-top: 1.5rem;
+}
+.crop-detail label {
+  color: var(--link);
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  max-width: 100%;
+}
+.crop-detail label:after {
+  content: '';
+  border: solid var(--link);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: -0.35rem 0.45rem 0 0.7rem;
+  flex-shrink: 0;
+}
+.crop-detail label:hover {
+  background: var(--wash);
+}
+.crop-detail label:focus-within {
+  outline: 2px solid var(--link);
+}
+.farm label select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+}
+.crop-detail h2 {
+  max-width: 100%;
+  font-size: 2rem;
+}
+.crop-tabs button {
+  border-bottom: 2px solid transparent;
+  padding: 0.25rem 0.3rem;
+}
+.crop-tabs button[aria-pressed='true'] {
+  border-color: var(--link);
+  color: var(--link);
+  font-weight: bold;
+}
+.crop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem 1rem;
+  margin-top: 0.36rem;
+  font-size: 0.96rem;
+}
+.crop-detail summary {
+  color: var(--soft);
+}
+.crop-related {
+  margin: 1.6rem 0;
+}
+.crop-related h3 {
+  margin-bottom: 0.55rem;
+}
+.market-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  gap: 1.6rem;
+  text-align: left;
+  align-items: center;
+  border-bottom: 1px solid var(--fine);
+}
+div.market-row {
+  border-block: 1px solid var(--ink);
+  font-weight: bold;
+}
+.market-row > :nth-child(2) {
+  text-align: right;
+}
+button.market-row > :nth-child(2) {
+  background: linear-gradient(to right, #d4e9e3, #d4e9e3) no-repeat;
+  padding-right: 0.18rem;
+}
+button.market-row > :first-child {
+  color: var(--link);
+}
+button.market-row:hover {
+  background: var(--wash);
+}
+button.market-row > :last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.market-row b {
+  font-weight: normal;
+}
+.crop-map.duo {
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  margin: 1rem 0;
+}
+.crop-map .rankline {
+  grid-template-columns: 1.8rem minmax(0, 1fr) 0.55fr 5.3rem 3.65rem;
+  gap: 0.35rem;
+}
+.crop-map .scroll {
+  height: 17.65rem;
+}
+.crop-map .crop-line {
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid #aaa;
+  font-size: 0.95rem;
+}
+.crop-wait {
+  min-height: 32rem;
+}
+.crop-country {
+  border-top: 1px solid #252b29;
+  padding: 0.85rem 0;
+}
+.crop-country label {
+  font-size: 1.5rem;
+}
+.crop-country button {
+  margin-left: 1rem;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.crop-routes,
+.crop-trends > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.crop-routes .scroll {
+  max-height: 11.2rem;
+}
+.crop-routes .scroll a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem 5rem;
+  gap: 0.6rem;
+  align-items: center;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.34rem 0.15rem;
+  text-decoration: none;
+}
+.crop-routes .scroll a:hover {
+  background: var(--wash);
+}
+.crop-routes .scroll b {
+  text-align: right;
+  color: var(--ink);
+}
+.crop-routes .crop-line {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #aaa;
+}
+.crop-routes .crop-line a {
+  font-size: 0.92rem;
+}
+.crop-trends {
+  margin: 1.7rem 0;
+}
+.crop-trends figure {
+  padding-top: 0.6rem;
+  margin-top: 0.65rem;
+  border-top: 1px solid var(--fine);
+}
+.crop-trends svg {
+  width: 100%;
+  cursor: crosshair;
+  margin: 0.35rem 0;
+  touch-action: pan-y;
+}
+.crop-trends small {
+  font-size: 0.8rem;
+}
+.farm-overview {
+  margin-bottom: 1.75rem;
+}
+.farm-overview summary {
+  color: var(--link);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+@media (max-width: 980px) {
+  .crop-row {
+    gap: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .crop-map.duo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .crop-map .scroll {
+    height: 12rem;
+  }
+  .crop-map .rankline {
+    grid-template-columns: 1.45rem minmax(0, 1fr) 0.25fr 4.65rem 3.4rem;
+  }
+}
+@media (max-width: 760px) {
+  .crop-map.duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crop-search {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+  .crop-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+    padding: 0 0.18rem;
+    font-size: 0.81rem;
+  }
+  .crop-row > :nth-child(2),
+  .crop-row > :nth-child(3) {
+    display: none;
+  }
+  .crop-row button:nth-child(n + 4) {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 0;
+    line-height: 1.22;
+  }
+  .crop-row b {
+    text-align: left;
+    min-width: 0;
+    font-size: 0.79rem;
+    line-height: 1.15;
+  }
+  .crop-row button {
+    min-height: 2.65rem;
+  }
+  .crop-row button span {
+    padding: 0;
+    font-size: clamp(0.7rem, 3.39vw, 0.84rem);
+    letter-spacing: -0.02em;
+    hyphens: auto;
+  }
+  .crop-row button:first-child {
+    hyphens: auto;
+  }
+  .market-row > :nth-child(2) {
+    white-space: nowrap;
+    font-size: 0.81rem;
+  }
+  .farm .crop-search input {
+    width: 100%;
+  }
+  .crop-row button:nth-child(n + 4) {
+    align-content: center;
+    gap: 0.12rem;
+    padding-block: 0.28rem;
+  }
+  .crop-meta {
+    font-size: 0.87rem;
+    gap: 0.2rem 0.65rem;
+  }
+  .market-row {
+    font-size: 0.86rem;
+    gap: 0.65rem;
+    overflow-wrap: anywhere;
+    padding: 0.34rem 0.18rem;
+  }
+  button.market-row > :last-child {
+    gap: 0.15rem;
+    display: grid;
+  }
+  .crop-matrix.searching .scroll {
+    max-height: 16.5rem;
+  }
+  .crop-tabs {
+    font-size: 0.93rem;
+    gap: 0.65rem;
+  }
+  .crop-detail h2 {
+    font-size: 1.5rem;
+  }
+  .crop-detail {
+    padding-top: 0.9rem;
+  }
+  .crop-routes,
+  .crop-trends > div {
+    grid-auto-flow: row;
+    gap: 1.25rem;
+  }
+  .crop-routes .scroll a {
+    font-size: 0.9rem;
+    grid-template-columns: minmax(0, 1fr) 5rem 4rem;
+  }
+  .crop-trends > div {
+    gap: 0.3rem;
+  }
+  .crop-trends svg {
+    max-height: 5rem;
+  }
+}

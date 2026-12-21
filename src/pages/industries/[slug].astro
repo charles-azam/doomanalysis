@@ -3,17 +3,32 @@ import Base from '../../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../../styles/atlas.css'
 import { IndustryAtlas } from '../../components/IndustryAtlas.tsx'
+import { Agriculture } from '../../components/Agriculture.tsx'
+import { markets,countries,goods } from '../../data/atlas/agriculture.ts'
+import { fao, archive } from '../../model/agriculture.ts'
+import { baci, classification, release } from '../../model/trade-products.ts'
+import '../../styles/agriculture.css'
 import { industries } from '../../model/industry-present.ts'
 export function getStaticPaths(){
   return industries.map(sector=>({params:{slug:sector.slug},props:{sector}}))
 }
 const { sector }=Astro.props
+const farming=sector.slug==='agriculture'
+const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Processing:'1201'}
 ---
 <Base active="industries" title={sector.name} description={sector.name+' by country and company. '+sector.measures.map(m=>m.title).join(', ')+'.'}>
   <article class="today">
     <div class="mast"><h1>{sector.name}</h1><a href="/industries/">All industries →</a></div>
-    <p class="sub">Select a column or a leader to explore the full ranking.</p>
-    <IndustryAtlas measures={sector.measures} client:load/>
+    {farming ? <>
+       <Agriculture goods={goods} initial={markets['1001']} places={countries} client:load/>
+       <details class="notes farm-overview">
+        <summary>All crops · Land, cereal yields and fertilizer production</summary>
+        <IndustryAtlas measures={sector.measures} client:visible/>
+       </details>
+      </> : <>
+       <p class="sub">Select a column or a leader to explore the full ranking.</p>
+       <IndustryAtlas measures={sector.measures} client:load/>
+      </>}
     <div class="exhibit">
       <section>
         <h2>{sector.focus}</h2>
@@ -21,11 +36,15 @@ const { sector }=Astro.props
       </section>
       <section>
         <h2>Companies</h2>
-        {sector.firms.map(([stage,firm,detail,source])=><div class="firm"><div><small>{stage}</small><a href={source}>{firm} ↗</a></div><p>{detail}</p></div>)}
+        {sector.firms.map(([stage,firm,detail,source])=><div class="firm"><div><small>{farming?<a href={'?product='+stageCodes[stage]+'#product'}>{stage} →</a>:stage}</small><a href={source}>{firm} ↗</a></div><p>{detail}</p></div>)}
       </section>
     </div>
     <details class="notes">
       <summary>Data & definitions</summary>
+      {farming&&<>
+        <p><a href={fao}>FAOSTAT · Crops and livestock products</a>, <a href={archive}>annual data</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Production in tonnes, harvested area in hectares, yield in kg per harvested hectare. The labels below the graphs identify the source status of the 2024 observation. World totals come from FAO. The China ranking uses mainland China.</p>
+        <p><a href={baci}>CEPII · BACI HS22</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 trade</a> in current US dollars, summed once per route at <a href={classification}>four-digit HS level</a>. Exports can include re-exports. Partner percentages use the selected country's imports or exports of that product. Crops and traded products can cover different forms. Related markets group goods with shared inputs or uses. Their export values do not measure value added. A dash means no linked observation.</p>
+      </>}
       <p>Each ranking links to the source used. Figures are rounded for display. Pale grey indicates missing data. Shades group observations into fifths. The companies below the map illustrate production stages.</p>
       <p>Data from <a href="https://data.worldbank.org/">World Bank and underlying providers</a> where indicated. Wikipedia tables adapted from the linked revisions under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. World shares use published totals and can sum to less or more than 100% due to rounding and unlisted producers.</p>
       {sector.measures.map(m=><p><a href={m.source}>{m.title} · {m.period} · {m.publisher} ↗</a> · {m.unit} · {m.entries.length} rows</p>)}

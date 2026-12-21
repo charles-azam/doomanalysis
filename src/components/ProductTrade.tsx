@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, memo } from 'react'
+import { isFarm } from '../model/agriculture.ts'
 import { amount } from '../model/atlas-present.ts'
 import {
   baci,
@@ -104,7 +105,7 @@ function Direction({
             }}
           >
             {filtered.slice(0, count).map(({ code, value, share: part, total, suppliers }) => {
-              const industry = industryFor(code)
+              const industry = isFarm(code) ? 'agriculture' : industryFor(code)
               return (
                 <details key={code}>
                   <summary>
@@ -137,7 +138,19 @@ function Direction({
                         </div>
                       )
                     })}
-                    {industry && <a href={'/industries/' + industry + '/?country=' + seller.id}>Industry profile →</a>}
+                    {industry && (
+                      <a
+                        href={
+                          '/industries/' +
+                          industry +
+                          '/?country=' +
+                          seller.id +
+                          (industry === 'agriculture' ? '&product=' + code + '&view=exports#product' : '')
+                        }
+                      >
+                        {industry === 'agriculture' ? 'World market →' : 'Industry profile →'}
+                      </a>
+                    )}
                   </div>
                 </details>
               )

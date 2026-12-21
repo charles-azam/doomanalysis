@@ -56,16 +56,21 @@ console.log(
   'unmatched importer codes',
   Array.from(importers.keys()).filter((id) => !known.has(id)),
 )
+const outside: Record<string, Purchases> = {}
 let flows = 0
 for (const [id, goods] of importers) {
-  if (!known.has(id)) continue
   const purchases: Purchases = {}
   for (const [code, values] of goods) {
     const suppliers = Array.from(values).sort((a, b) => b[1] - a[1])
     purchases[code] = suppliers
     flows += suppliers.length
   }
+  if (!known.has(id)) {
+    outside[id] = purchases
+    continue
+  }
   writeFileSync(join(folder, id + '.json.gz'), gzipSync(JSON.stringify(purchases), { level: 9 }))
 }
+writeFileSync('src/data/atlas/other-buyers.json.gz', gzipSync(JSON.stringify(outside), { level: 9 }))
 writeFileSync('src/data/atlas/product-names.json', JSON.stringify(titles) + '\n')
 console.log(lines, flows, 'matched importers', Array.from(importers.keys()).filter((id) => known.has(id)).length)

@@ -30,6 +30,12 @@ Each four-digit heading maps to supplier code and USD pairs, largest first. The 
 all origins, even codes outside the atlas. Keep BACI's 2024 values separate from the 2025 IMF series.
 For example, `/world/?country=DEU&partner=CHN&product=8507#products` opens battery flows.
 
+The agriculture page joins the 2024 trade records (including buyers outside the country atlas in
+`other-buyers.json.gz`) to FAOSTAT crop series for 2000–2024. Run `npm run atlas:harvest -- --refresh`
+to rebuild `harvest.json.gz` from the FAOSTAT QCL archive. The crop-to-HS mapping and scope notes are
+in `src/model/agriculture.ts`. Check units and coverage before updating the common year. Each heading
+has its own file, e.g. `/atlas/agriculture/1001.json` for wheat and meslin.
+
 Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
 production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
 stays separate from Jev and the futures.
