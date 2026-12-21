@@ -1,0 +1,227 @@
+.earth-ledger,
+.earth-two > div,
+.earth-pair > figure {
+  min-width: 0;
+}
+.earth-ledger > div,
+.earth-plain-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 0.62rem;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.36rem 0;
+  line-height: 1.26;
+}
+.earth-plain-title {
+  border-bottom: 0;
+}
+.earth-ledger > div:first-child,
+.forest-stocks + .earth-plain-title {
+  border-color: var(--ink, #47524a);
+}
+.earth-ledger > div:first-child > span,
+.earth-plain-title small,
+.forest-intervals > small,
+.earth-two small,
+.forest-pin small,
+.earth-ledger small {
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+.earth-ledger > div > a:first-child {
+  color: inherit;
+  text-decoration: none;
+}
+.earth-ledger > div > a:first-child:hover {
+  text-decoration: underline;
+}
+.earth-ledger > div > a + a,
+.earth-ledger > div > span:last-child {
+  white-space: nowrap;
+  text-align: right;
+}
+.earth-ledger > div:hover {
+  background: #e8f2ed85;
+}
+.earth-ledger small {
+  margin-left: 0.5rem;
+  font-size: 0.78rem;
+}
+.forest-stocks > div {
+  display: grid;
+  grid-template-columns: 2.55rem 1fr 4.1rem;
+  align-items: center;
+  gap: 0.62rem;
+  line-height: 1.18;
+  margin: 0.66rem 0;
+}
+.forest-stocks > div > a:last-child {
+  text-align: right;
+}
+.forest-stocks span,
+.forest-net span {
+  display: block;
+  background: #f0f1ed;
+  height: 0.61rem;
+  position: relative;
+}
+.forest-stocks span i,
+.forest-net i {
+  position: absolute;
+  height: 100%;
+  background: #2e6d54;
+}
+.forest-net {
+  width: 24%;
+}
+.forest-net span:before {
+  content: '';
+  height: 1.1rem;
+  border-left: 1px solid #7f8680;
+  position: absolute;
+  top: -0.23rem;
+  left: 50%;
+}
+.forest-intervals .earth-scroll {
+  margin-bottom: 0.53rem;
+}
+.forest-intervals .earth-scroll :is(td, th) {
+  padding: 0.55rem 0.23rem;
+}
+.earth-two {
+  margin-top: 0.7rem;
+}
+.earth-two .earth-series {
+  margin: 0.32rem 0;
+}
+.earth-ledger + .earth-series {
+  margin-top: 1rem;
+}
+@media (max-width: 970px) {
+  .forest-net {
+    width: 18%;
+  }
+  .forest-intervals .earth-scroll :is(td, th) {
+    font-size: 0.92rem;
+    padding: 0.45rem 0.14rem;
+  }
+  .earth-ledger {
+    font-size: 0.95rem;
+  }
+  .earth-ledger small {
+    margin-left: 0.24rem;
+  }
+}
+@media (max-width: 415px) {
+  .forest-intervals .earth-scroll :is(td, th) {
+    font-size: clamp(0.76rem, 3.8vw, 0.9rem);
+  }
+  .forest-intervals .forest-net {
+    width: 12.5%;
+  }
+  .earth-ledger > div {
+    column-gap: 0.38rem;
+  }
+}
+.crop-composed {
+  margin: 1.04rem 0 0.58rem;
+  font-size: 0.92rem;
+}
+.crop-composed span {
+  display: block;
+  position: relative;
+  background: #b76a34;
+  height: 1.04rem;
+  margin: 0.5rem 0;
+}
+.crop-composed span i {
+  position: absolute;
+  height: 100%;
+  background: #286850;
+  border-right: 1px solid white;
+}
+.crop-composed figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.24rem 0.4rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.crop-composed figcaption:last-child a:last-child {
+  color: #924323;
+}
+.crop-match button,
+.crop-match a {
+  color: var(--link);
+}
+.crop-match button:hover {
+  text-decoration: underline;
+}
+.crop-price p,
+.earth-ledger .sub {
+  margin-top: 0.62rem;
+}
+.earth-ledger.crop-price > small,
+.earth-ledger.crop-match > small {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.32;
+  margin: 0.72rem 0;
+}
+.earth-ledger.crop-price select {
+  padding: 0.12rem 0.32rem;
+  font-size: 0.95rem;
+}
+.land-pin-note {
+  margin-top: 0.32rem !important;
+  font-size: 0.87rem !important;
+}
+.land-tests .earth-split-bar {
+  width: 24%;
+}
+.earth-split-bar em {
+  height: 0.42rem;
+  background: #47835d;
+  display: block;
+}
+.earth-split-bar em + em {
+  background: #29698a;
+  margin-top: 0.14rem;
+}
+.land-tests th:first-child + th + th button {
+  color: #286543;
+}
+.land-tests th:first-child + th + th + th button {
+  color: #205d81;
+}
+.earth-scroll.land-tests :is(th, td) {
+  padding: 0.43rem 0.24rem;
+}
+.land-gaps {
+  max-height: 23rem;
+}
+.land-gaps table td:first-child {
+  max-width: 14rem;
+}
+.land-gaps table th {
+  vertical-align: bottom;
+}
+@media (max-width: 810px) {
+  .earth-scroll.land-gaps :is(th, td):first-child {
+    max-width: 7.5rem;
+  }
+  .land-gaps {
+    max-height: 18rem;
+  }
+}
+@media (max-width: 495px) {
+  .earth-scroll.land-tests :is(th, td) {
+    padding: 0.36rem 0.16rem;
+    font-size: 0.87rem;
+  }
+  .earth-scroll.land-tests .earth-split-bar,
+  .earth-scroll.land-tests th:nth-child(2) {
+    display: none;
+  }
+}

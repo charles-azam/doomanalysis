@@ -17,6 +17,8 @@ export type NationalProps = DeskProps & {
   change: (key: string, year: number) => void
   series?: SeriesBook
   title: string
+  anchor?: string
+  interval?: (year: number) => string
 }
 
 export function NationalMap({
@@ -33,17 +35,20 @@ export function NationalMap({
   choose,
   countries,
   title,
+  anchor,
+  interval,
 }: NationalProps) {
   const order = useRanking('value')
   const [query, filter] = useState('')
   const source = datasetFile(book, year)
   const comparison = useJSON<Snapshot>(source)
   const metric = display[current]
+  const code = metric.code ?? current
   const identity = countries.find((c) => c.id === id)
   const marks = countries.map((place) => {
     const data = comparison?.value
     const value = annual({ data, id: place.id, key: current, metric })
-    const flag = data?.[place.id]?.[current]?.[1]
+    const flag = data?.[place.id]?.[code]?.[1]
     return {
       ...place,
       value,
@@ -69,7 +74,7 @@ export function NationalMap({
     change(current, next)
   }
   return (
-    <section className="earth-block" id={book + '-comparison'}>
+    <section className="earth-block" id={anchor ?? book + '-comparison'}>
       <header>
         <h2>{title}</h2>
         <div className="earth-field-tools">
@@ -82,14 +87,16 @@ export function NationalMap({
           </select>
           <select value={year} aria-label={title + ' year'} onChange={(e) => selectYear(Number(e.target.value))}>
             {years.map((yr) => (
-              <option key={yr}>{yr}</option>
+              <option key={yr} value={yr}>
+                {interval?.(yr) ?? yr}
+              </option>
             ))}
           </select>
         </div>
       </header>
       <p className="sub">
         {metric.note ? metric.note + ' · ' : ''}
-        {metric.unit} · {year} ·{' '}
+        {metric.unit} · {interval?.(year) ?? year} ·{' '}
         {comparison?.value
           ? count + ' of ' + countries.length + ' economies'
           : comparison?.failed
@@ -114,6 +121,15 @@ export function NationalMap({
             <strong>{identity?.name}</strong>
             <a href={href(current, year)}>{selected?.label}</a>
           </div>
+          {metric.denominator &&
+            comparison?.value?.[id]?.[code] &&
+            comparison.value[id][metric.denominator]?.[0] > 0 && (
+              <p className="sub">
+                {quantity(comparison.value[id][code][0], 5)} ÷{' '}
+                {quantity(comparison.value[id][metric.denominator][0], 5)} {edition.variables[code]?.[1]}
+                {metric.factor === 100 ? ' × 100' : ''}
+              </p>
+            )}
           <input
             aria-label={title + ' country search'}
             placeholder="Find a country"
@@ -177,8 +193,8 @@ export function NationalMap({
           — Missing.
         </p>
         <p>
-          {edition.variables[current]?.[0]} · {edition.variables[current]?.[1]} · {edition.variables[current]?.[2]}–
-          {edition.variables[current]?.[3]} · {edition.variables[current]?.[4]} economies with at least one value.{' '}
+          {edition.variables[code]?.[0]} · {edition.variables[code]?.[1]} · {edition.variables[code]?.[2]}–
+          {edition.variables[code]?.[3]} · {edition.variables[code]?.[4]} economies with at least one value.{' '}
           {metric.denominator
             ? 'The flag refers to the numerator. The denominator is ' + edition.variables[metric.denominator]?.[0] + '.'
             : ''}{' '}
@@ -191,6 +207,7 @@ export function NationalMap({
           unit={metric.unit}
           active={year}
           pick={selectYear}
+          dates={years}
           lines={[{ points, color: '#11695f', label: identity?.name ?? id, href: href(current, year), digits: 3 }]}
           start={first}
           compact

@@ -1,0 +1,61 @@
+import type { DeskProps } from '../AtlasDesk.tsx'
+import type { CommunitiesIndex } from '../../model/society/communities.ts'
+import { published } from '../../model/atlas-sections.ts'
+import { useData, useQuery } from './useData.ts'
+import { Waiting } from './Series.tsx'
+import Census from './Census.tsx'
+import Contacts from './Contacts.tsx'
+import CommunityStudies from './CommunityStudies.tsx'
+import Executive from './Executive.tsx'
+import './society.css'
+import './communities.css'
+
+export default function Communities(desk: DeskProps) {
+  const query = useQuery()
+  const result = useData<CommunitiesIndex>('communities')
+  if (!result.data) return <Waiting {...result} label="community surveys" />
+  const { index, surveys } = result.data
+  const country = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
+  const census = <Census key="census" desk={desk} index={index} />
+  const contacts = <Contacts key="contacts" desk={desk} surveys={surveys} />
+  const cases = <CommunityStudies key="cases" id={desk.id} />
+  const first = query.get('first')
+  const local = !surveys[desk.id] && (desk.id === 'CHE' || desk.id === 'LBN')
+  const national = first === 'census' || (!local && !surveys[desk.id])
+  const hasSurvey = !!surveys[desk.id]
+  return (
+    <div className="soc-data community">
+      {national && census}
+      {hasSurvey && contacts}
+      {cases}
+      {!national && census}
+      <Executive {...desk} />
+      <section className="community-block">
+        <h3>{country} · Further sources</h3>
+        <div className="community-links">
+          <a href="https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/">
+            Pew · Religious composition by country
+          </a>
+          <a href={'/societies/?country=' + desk.id}>Age structure →</a>
+          {published.includes('migration') && (
+            <a href={'/societies/migration/?country=' + desk.id}>Birthplace & citizenship →</a>
+          )}
+          {published.includes('politics') && (
+            <a href={'/societies/politics/?country=' + desk.id}>Political representation →</a>
+          )}
+        </div>
+        <div className="community-links">
+          <a href="?country=CHE&topic=language">Switzerland · Language use</a>
+          <a href="?country=LBN">Lebanon · Residents & citizens</a>
+          <a href="?country=FRA#france">France · Religious practice</a>
+        </div>
+      </section>
+      {!hasSurvey && (
+        <details className="soc-notes" id="europe">
+          <summary>European Union · Friends, acquaintances & identity in 27 countries</summary>
+          {contacts}
+        </details>
+      )}
+    </div>
+  )
+}

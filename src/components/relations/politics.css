@@ -1,0 +1,255 @@
+.relations.politics .rl-selected {
+  margin-top: 0.75rem;
+  font-size: 0.99rem;
+}
+.politics .rl-heading > .rl-options select {
+  max-width: min(29rem, 100%);
+}
+.political-trends .rl-heading {
+  margin: 1.2rem 0 0.4rem;
+}
+.political-trends .rl-options select {
+  max-width: 16rem;
+}
+.politics .political-switch {
+  display: flex;
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 0.45rem 0;
+  margin: 0.4rem 0 1.2rem;
+  font-size: 0.9rem;
+  border-block: 1px solid var(--fine);
+}
+.political-switch span {
+  color: var(--soft);
+}
+.political-switch .rl-link[aria-pressed='true'] {
+  color: var(--rl-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.political-numbers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0.6rem 0;
+  border-block: 1px solid var(--rl-rule);
+}
+.political-numbers div {
+  padding: 0.45rem 0.4rem;
+}
+.political-numbers dt {
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+.political-numbers dd {
+  margin-top: 0.08rem;
+  font-weight: 600;
+  font-size: 1.04rem;
+}
+.political-numbers dd small {
+  font-weight: 400;
+}
+.political-numbers a,
+.political-results td a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.political-numbers a:hover,
+.political-results td a:hover {
+  color: var(--link);
+}
+.political-dispute {
+  font-size: 0.87rem;
+  margin: 0.21rem 0;
+  color: var(--soft);
+}
+.political-dispute summary {
+  color: var(--link);
+}
+.politics .political-results {
+  max-height: 27rem;
+}
+.political-results th:first-child {
+  width: 32%;
+  min-width: 9rem;
+}
+.political-results thead .political-band {
+  width: 32%;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.political-band span {
+  display: inline-block;
+  width: 33.333%;
+}
+.political-band span:nth-child(2) {
+  text-align: center;
+}
+.political-band span:last-child {
+  text-align: right;
+}
+.political-band .political-bars {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 1rem;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    #b5beb8 calc(50% - 0.5px),
+    #b5beb8 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  border-inline: 1px solid var(--rl-rule);
+}
+.political-bars i,
+.political-bars b {
+  display: block;
+  position: absolute;
+  height: 36%;
+  left: 0;
+}
+.political-bars i {
+  top: 8%;
+  background: var(--rl-alt);
+}
+.political-bars b {
+  bottom: 8%;
+  background: var(--rl-mark);
+}
+.political-bars b:only-child {
+  height: 60%;
+  bottom: 20%;
+}
+.political-vote::before,
+.political-seat::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 0.42rem;
+  vertical-align: 0.1em;
+  margin-right: 0.27rem;
+  background: var(--rl-mark);
+}
+.political-vote::before {
+  background: var(--rl-alt);
+}
+.political-government {
+  margin-top: 0.45rem;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}
+.political-government strong {
+  color: var(--rl-ink);
+}
+.politics .rl-table {
+  color: #1e2724;
+}
+.politics .rl-table tr.selected {
+  background: var(--rl-pale);
+}
+.political-recent .rl-table,
+.political-cabinets td:first-child {
+  white-space: nowrap;
+}
+.politics .political-cabinets td:last-child {
+  width: 60%;
+}
+.political-trust .rl-table th button {
+  text-align: left;
+}
+@media (max-width: 980px) {
+  .political-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .political-numbers div:nth-child(n + 4) {
+    border-top: 1px solid var(--fine);
+  }
+  .political-results th:first-child {
+    min-width: 0;
+  }
+  .political-results thead .political-band {
+    width: 25%;
+  }
+}
+@media (max-width: 760px) {
+  .politics .rl-heading > .rl-options {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .politics .rl-heading > .rl-options select:first-child {
+    flex: 1;
+    max-width: 100%;
+  }
+  .politics .rl-heading > .rl-options select:nth-child(2) {
+    flex: none;
+  }
+  .politics .political-trends .rl-options label {
+    width: 100%;
+  }
+  .political-trends .rl-options label select {
+    flex: 1;
+  }
+  .politics .political-switch {
+    gap: 0.25rem 0.82rem;
+    font-size: 0.84rem;
+    margin-bottom: 0.8rem;
+  }
+  .political-numbers div {
+    padding: 0.42rem 0.15rem;
+  }
+  .political-numbers dt {
+    font-size: 0.77rem;
+  }
+  .political-numbers dd {
+    font-size: 0.91rem;
+  }
+  .political-dispute {
+    font-size: 0.82rem;
+  }
+  .political-results .political-band {
+    display: none;
+  }
+  .politics .political-results .rl-table :is(td, th) {
+    font-size: 0.84rem;
+    padding: 0.32rem 0.25rem;
+  }
+  .politics .political-results .rl-table thead th {
+    font-size: 0.78rem;
+  }
+  .politics .political-results .rl-num {
+    width: 1%;
+  }
+  .political-results th:first-child {
+    width: auto;
+  }
+  .political-government {
+    font-size: 0.88rem;
+  }
+  .politics .political-cabinets td:last-child {
+    width: auto;
+  }
+  .politics .political-cabinets td:first-child {
+    white-space: normal;
+  }
+  .politics .political-cabinets {
+    min-width: 25rem;
+  }
+  .politics .rl-options select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .politics .political-results .rl-table :is(td, th) {
+    font-size: 0.79rem;
+    padding: 0.3rem 0.16rem;
+  }
+  .political-numbers dt {
+    font-size: 0.73rem;
+  }
+  .political-numbers dd {
+    font-size: 0.84rem;
+  }
+}

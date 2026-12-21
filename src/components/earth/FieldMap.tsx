@@ -93,6 +93,7 @@ export type FieldReadout = { point: Coordinate; value?: number; cell: Coordinate
 type MapProps = DeskProps & {
   layer: FieldLayer
   initial?: View
+  startPoint?: Coordinate
   onPin?: (point: Coordinate) => void
   children?: ReactNode | ((info: FieldReadout) => ReactNode)
   streams?: boolean
@@ -108,6 +109,7 @@ export default function FieldMap({
   countries,
   layer,
   initial,
+  startPoint,
   children,
   heading,
   tools,
@@ -124,7 +126,8 @@ export default function FieldMap({
   const [place, setPlace] = useState(id)
   const pointer = useRef<{ id: number; start: Coordinate; last: Coordinate; moved: boolean } | undefined>(undefined)
   const [, refresh] = useState(0)
-  const point = pointFor({ countries, id, url: new URL(location.href) })
+  const url = new URL(location.href)
+  const point = startPoint && !positionInUrl(url) ? startPoint : pointFor({ countries, id, url })
   const here = countries.find((c) => c.id === id)
   const pins = useMemo(() => new Map(countries.map((p) => [p.numeric, p])), [countries])
   const first = useBinary(layer.url, layer.width * layer.width)

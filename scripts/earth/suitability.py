@@ -14,7 +14,7 @@ from source import CACHE, fetch, packed, publish
 
 BUCKET = "https://storage.googleapis.com/fao-gismgr-gaez-v5-data/DATA/GAEZ-V5/MAPSET/"
 GROUPS = ("WHE","MZE","RCW","RCD","SOY","BRL")
-WATER = "RES05-WDL"
+WATER = "RES05-WDC"
 YIELD = "RES05-YCX"
 
 
@@ -38,7 +38,7 @@ def cover(*,code: str) -> np.ndarray:
 def layer(*, code: str,crop: str,regime: str) -> np.ndarray:
     prefix = "water" if code==WATER else ""
     file = f"GAEZ-V5.{code}.HP0120.AGERA5.HIST.{crop}.{regime}.tif"
-    with rasterio.open(fp=fetch(name=prefix+crop+regime+".tif",url=f"{BUCKET}{code}/{file}")) as source:
+    with rasterio.open(fp=fetch(name=("wdc" if code==WATER else "")+crop+regime+".tif",url=f"{BUCKET}{code}/{file}")) as source:
         values = source.read(indexes=1)
         assert values.shape == (2160,4320) and source.bounds.top==90 and source.bounds.left==-180
         assert np.all(np.rint(values)==values) and values.max()<32768
@@ -60,11 +60,9 @@ def main() -> None:
     np.save(file=CACHE/"cropped.npy",arr=current)
     hectares = weighted(values=cropland/100,area=areas,ids=grid)
     print("All cropland cells (Mha)",current.sum()/1e6,flush=True)
-    for code in ("LC04","LC01","LC12"):
+    for code in ("LC04","LC01"):
         coverage = cover(code=code)
         print(code,"Mha",np.sum(coverage*areas/100)/1e6,flush=True)
-        if code=="LC12":
-            print("Area above cropland",np.maximum(coverage-cropland,0).sum())
     result: dict[str,dict[str,list[int|float|None]]] = {}
     for crop in GROUPS:
         matrix: dict[str,list[int|float|None]] = {}
@@ -74,13 +72,14 @@ def main() -> None:
             total = weighted(values=original,area=valid,ids=grid)
             counts = np.bincount(grid.ravel(),weights=valid.ravel())
             for i,key in enumerate(regions):
-                if not i or not hectares[i] or not counts[i]:
+                if not i or not round(float(hectares[i])) or not round(float(counts[i])):
                     continue
                 row = matrix.setdefault(key,[round(float(hectares[i])),round(float(counts[i])),None,None,None,None])
                 assert row[1]==round(float(counts[i]))
                 row[2+("HRLM","HILM","LRLM","LILM").index(regime)] = round(float(total[i]/counts[i]))
             if regime[1]=="I":
-                layer(code=WATER,crop=crop,regime=regime)
+                deficit = layer(code=WATER,crop=crop,regime=regime)
+                assert np.array_equal(a1=deficit>=0,a2=original>=0)
         result[crop]=matrix
         print(crop,len(matrix),matrix.get("EGY"),matrix.get("FRA"),flush=True)
     publish(path="land/scenarios.json",data=result)

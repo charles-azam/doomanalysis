@@ -1,0 +1,130 @@
+.soc-data .executive-list {
+  max-height: 23rem;
+}
+.soc-data .executive-list table {
+  table-layout: fixed;
+  min-width: 39rem;
+}
+.executive-list th:first-child {
+  width: 23%;
+}
+.executive-list th:nth-child(3) {
+  width: 10.1rem;
+}
+.executive-list th:last-child {
+  width: 5.4rem;
+}
+.soc-data .executive-list :is(td, th):nth-child(2) {
+  vertical-align: middle;
+}
+.access-axis {
+  position: relative;
+  height: 1.15rem;
+  font-size: 0.83rem;
+}
+.access-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.access-axis span:first-child {
+  transform: none;
+}
+.access-axis span:last-child {
+  transform: translateX(-100%);
+}
+.access-track {
+  position: relative;
+  height: 1.15rem;
+  background: #f5f6f5;
+  cursor: crosshair;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.access-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid white;
+}
+.access-track span {
+  position: absolute;
+  top: -0.15rem;
+  bottom: -0.15rem;
+  width: 1px;
+  background: black;
+  box-shadow: 0 0 0 1px white;
+  pointer-events: none;
+}
+.executive-status i,
+.access-legend i {
+  display: inline-block;
+  height: 0.68rem;
+  width: 0.68rem;
+  margin-right: 0.3rem;
+}
+.access-legend {
+  display: flex;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.84rem;
+}
+.executive-detail,
+.executive-glossary {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.3fr);
+  gap: 0 2rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+.soc-data .executive-matches tbody td {
+  white-space: normal;
+}
+.executive-detail .executive-status {
+  white-space: nowrap;
+}
+.soc-data .executive-detail table {
+  font-size: 0.9rem;
+}
+@media (max-width: 850px) {
+  .executive-detail,
+  .executive-glossary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+}
+@media (max-width: 650px) {
+  .soc-data .executive-list {
+    max-height: 23rem;
+  }
+  .soc-data .executive-list :is(table, thead, tbody) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .soc-data .executive-list tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(3.9rem, 0.6fr);
+    align-items: baseline;
+    padding-block: 0.13rem;
+    border-bottom: 1px solid var(--fine);
+  }
+  .soc-data .executive-list :is(td, th) {
+    min-width: 0;
+    width: auto;
+    white-space: normal;
+    border-bottom: 0;
+  }
+  .soc-data .executive-list :is(td, th):nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .soc-data .executive-list .order-heading {
+    white-space: normal;
+    font-size: 0.8rem;
+  }
+  .soc-data .executive-list .executive-status {
+    font-size: 0.84rem;
+  }
+}

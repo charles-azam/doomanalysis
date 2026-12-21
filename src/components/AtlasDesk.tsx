@@ -14,10 +14,14 @@ export type DeskProps = { id: string; choose: (next: string) => void; countries:
 const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   climate: lazy(() => import('./earth/Climate.tsx')),
   water: lazy(() => import('./earth/Water.tsx')),
+  land: lazy(() => import('./earth/Land.tsx')),
+  forests: lazy(() => import('./earth/Forests.tsx')),
   oceans: lazy(() => import('./resources/Oceans.tsx')),
   minerals: lazy(() => import('./resources/Minerals.tsx')),
   population: lazy(() => import('./society/Population.tsx')),
   migration: lazy(() => import('./society/Migration.tsx')),
+  communities: lazy(() => import('./society/Communities.tsx')),
+  politics: lazy(() => import('./relations/Politics.tsx')),
   conflict: lazy(() => import('./relations/Conflict.tsx')),
   relations: lazy(() => import('./relations/Relations.tsx')),
 }

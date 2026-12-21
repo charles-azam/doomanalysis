@@ -1,4 +1,4 @@
-Doom Analysis · Climate and terrain
+Doom Analysis · Planet data
 
 CRU TS 4.10 · 1961–2025 monthly grids
 CRU-CY 4.10 · 1901–2025 area-weighted national series
@@ -53,3 +53,40 @@ https://www.ncei.noaa.gov/products/etopo-global-relief-model
 
 Natural Earth 1:50m physical and cultural boundaries
 https://www.naturalearthdata.com/
+
+Land and crops
+FAO and IIASA. 2025. Global Agro-Ecological Zones version 5. Accessed 21 December 2026.
+https://github.com/un-fao/gaezv5/wiki
+https://data.fao.org/catalog/dataset/b20a9cad-449d-49de-9605-e8ada5543961
+https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/GAEZ-V5/mapsets/RES05-WDC
+https://data.fao.org/catalog/dataset/190bdbf3-dd66-4515-a466-471661808612
+Licence CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+The map pages link the original rasters individually. The land/ files below are adaptations of the grids.
+
+All grids in land/ are 4320 × 2160, in the same orientation as the climate grids. LC01, LC02 and LC04 are land cover percentages (built-up, cropland, tree cover), averaged from 30 arc-seconds by surface area, then multiplied by 10. The maps mask the sea with Natural Earth boundaries. Areas in scenarios.json use grid-cell area and the original fractions before rounding. Stocks of forest land in the national accounts use land use definitions and can differ from tree cover.
+
+Crop keys are WHE wheat, MZE maize, RCW rice, SOY soybeans and BRL barley. The attainable yields use wetland rice (RCW) with a separate dryland case (RCD). The 2020 production data cover paddy rice as a single crop.
+In the seven-letter variable names the crop code comes first followed by management and water codes. HRLM is high-input and rain-fed, HILM high-input and irrigated, LRLM low-input and rain-fed, LILM low-input and irrigated. E.g. WHEHILM.bin contains RES05-YCX attainable kg of dry wheat per hectare on existing cropland using 2001–2020 AgERA5 climate. A zero is a modelled zero. Files prefixed with water use RES05-WDC for net requirement during one crop cycle on current cropland, in mm. Each mm over one hectare is 10 m³.
+scenarios.json contains [cropped ha, matched ha, HRLM, HILM, LRLM, LILM] by crop and place. Yields are cropped-area-weighted kg dry per hectare on matched cells, including zero-yield cells. Places with zero matched hectares after rounding are omitted. The same hectares are tested repeatedly. Do not sum potential across crops.
+
+Grids in land/ with prefixes area, production, actual and gap have different units. E.g. productionWHE.bin holds allocated 2020 wheat harvests from 2019–2021 statistics. After masking 65535, convert the other codes with exp(code / 5000) − 1. Units are harvested hectares (RES06-HAR), harvest tonnes (RES06-PRD), tonnes per harvested hectare (RES06-YLD) and tonnes of apparent production gap (RES07-QGA). Original zeros are flagged missing by the upstream rasters, including in the gap layer. The production grids use WST, both water regimes combined.
+harvested.json uses the original uncompressed values before quantization. Each cell belongs to the place at its centre on the 1:50m Natural Earth grid. The world total includes cells with no assigned country. Each point gives longitude and latitude of a cell with maximum area of the chosen crop in that country. The regional harvest, irrigated and rain values count harvested hectares. Production and gap are tonnes. Matched area (ha) and base output (t) count only cells where a numeric production gap is available.
+
+FAO. 2026. FAOSTAT. Land use, prices received by agricultural producers, forestry production and trade. Accessed 21 December 2026. Licence CC BY 4.0.
+https://www.fao.org/faostat/en/#data/RL
+https://www.fao.org/faostat/en/#data/PP
+https://www.fao.org/faostat/en/#data/FO
+https://www.fao.org/contact-us/terms/db-terms-of-use/en
+land/prices.json contains current USD per tonne by crop, country and year, followed by the FAOSTAT observation flag. The site multiplies dry yield differences divided by the dry share of harvest weight by that producer price. This is a fixed-price comparison before costs.
+FAO. 2026. Global Forest Resources Assessment 2025. Accessed 21 December 2026. Licence CC BY 4.0.
+https://fra-data.fao.org/assessments/fra/2025/WO/home/
+
+Basins and national tables
+FAO. Major Hydrological Basins, version 2. Accessed 21 December 2026.
+https://storage.googleapis.com/fao-maps-catalog-data/projects/SDG6-Basin-Maps/FAO_MBM_v2.zip
+basins.bin uses the five-minute grid with the FAO major basin ID. Zero is outside mapped basins. basins.json links the ID to name, land area by territory and pin choices. Country attribution is approximate and gives no measure of water flows.
+FAO. AQUASTAT. National series, 1961–2023. Accessed 21 December 2026.
+https://www.fao.org/aquastat/en/
+https://data.fao.org/catalog/dataset/945666e6-7803-4621-b8ef-cfd885a84596
+The AQUASTAT dissemination system lists CC BY-NC-SA 4.0. https://creativecommons.org/licenses/by-nc-sa/4.0/
+The water, forest, land and wood folders contain national series and yearly maps. Replace BRA in /atlas/earth/forest/BRA.json with a three-letter country code to obtain that country's series, or an available year for a cross section. Each observation contains the original value and a source flag. Source units are preserved internally. Code D in forest records is the difference of two forest areas divided by the years elapsed.

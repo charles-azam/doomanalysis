@@ -9,7 +9,7 @@ export const chapters = {
     'Local climate, seasonal rainfall, changing temperatures and elevation.',
   ],
   water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
-  land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and the effect of irrigation.'],
+  land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and irrigation requirements.'],
   forests: ['planet', 'Forests', 'BRA', 'Forest area, growing stock, harvests and forest change.'],
   oceans: ['planet', 'Oceans', 'PER', 'Marine fisheries, aquaculture, stocks and food supply.'],
   minerals: ['planet', 'Minerals', 'CHL', 'Mineral reserves, extraction, processing and constraints.'],
@@ -37,10 +37,14 @@ export const catalogue = Object.keys(chapters) as Chapter[]
 export const published: Chapter[] = [
   'climate',
   'water',
+  'land',
+  'forests',
   'oceans',
   'minerals',
   'population',
   'migration',
+  'communities',
+  'politics',
   'conflict',
   'relations',
 ]
@@ -59,6 +63,28 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   const next = new URL(url)
   next.searchParams.set('country', id)
   for (const k of ['lat', 'lon', 'partner', 'peer']) next.searchParams.delete(k)
-  next.hash = ''
+  if (
+    ![
+      '#land-comparison',
+      '#gaps',
+      '#land-account',
+      '#plot',
+      '#value',
+      '#disturbance',
+      '#crop-map',
+      '#access',
+      '#forest-comparison',
+      '#water-comparison',
+      '#inventory',
+      '#removals',
+      '#account',
+      '#harvest',
+      '#market',
+      '#potential',
+      '#registers',
+      '#partners',
+    ].includes(next.hash)
+  )
+    next.hash = ''
   return next
 }

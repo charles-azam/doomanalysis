@@ -1,4 +1,5 @@
 import { useRanking } from './useRanking.tsx'
+import { cropHref } from '../model/earth/land.ts'
 import { useEffect, useRef, useState } from 'react'
 import { magnitudeScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
@@ -297,6 +298,7 @@ function Detail({
       </div>
       <div className="crop-line farm-input-link">
         <span>{name} · Farm inputs</span>
+        {id && places[id].inAtlas && <a href={cropHref({ id, product: data.code })}>Land & crops →</a>}
         {id && places[id].inAtlas && (
           <a href={'/planet/water/?country=' + id + '&measure=4250#account'}>Water account →</a>
         )}

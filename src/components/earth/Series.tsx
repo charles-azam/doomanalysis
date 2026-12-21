@@ -9,22 +9,35 @@ type Props = {
   unit: string
   active: number
   pick: (year: number) => void
+  dates?: number[]
   axisZero?: boolean
   compact?: boolean
 }
-export default function Series({ lines, start, title, unit, active, pick, axisZero = false, compact = false }: Props) {
+export default function Series({
+  lines,
+  start,
+  title,
+  unit,
+  active,
+  pick,
+  dates,
+  axisZero = false,
+  compact = false,
+}: Props) {
   const n = Math.max(...lines.map((r) => r.points.length)),
     end = start + n - 1
   const values = lines.flatMap((r) => r.points.filter((v): v is number => v != null && isFinite(v)))
   if (!values.length) return <p className="sub">{title} · No observations in this series.</p>
   const min = Math.min(...values),
     max = Math.max(...values)
-  const delta = Math.max(0.0000001, max - min)
+  const delta = max === min ? Math.max(1, Math.abs(max) * 0.25) : max - min
   const raw = (axisZero ? Math.max(max, 0) - Math.min(min, 0) : delta) / 3 || 1
   const power = 10 ** Math.floor(Math.log10(raw))
   const step = ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((a) => a * power >= raw) ?? 10) * power
-  const low = Math.floor((axisZero ? Math.min(min, 0) : min) / step) * step
-  const high = Math.ceil((axisZero ? Math.max(max, 0) : max) / step) * step || (low === 0 ? step : 0)
+  const low = Math.floor((axisZero ? Math.min(min, 0) : max === min ? min - delta / 2 : min) / step) * step
+  const high =
+    Math.ceil((axisZero ? Math.max(max, 0) : max === min ? max + delta / 2 : max) / step) * step ||
+    (low === 0 ? step : 0)
   const scale = high - low || step
   const ticks = Array.from({ length: Math.round(scale / step) + 1 }, (_, i) => low + i * step)
   const w = 540,
@@ -41,20 +54,28 @@ export default function Series({ lines, start, title, unit, active, pick, axisZe
         clamp(Math.round(((((e.clientX - pos.left) / pos.width) * w - left) * (n - 1)) / (w - left - pad)), 0, n - 1),
     )
   }
+  function stepYear(direction: number) {
+    if (!dates) return clamp(active + direction, start, end)
+    const valid = dates.filter((v) => (v - active) * direction > 0)
+    return valid.length ? (direction < 0 ? Math.max(...valid) : Math.min(...valid)) : active
+  }
   const labels = new Intl.NumberFormat('en', {
     maximumSignificantDigits: 4,
     notation: Math.max(Math.abs(min), Math.abs(max)) >= 10000 ? 'compact' : 'standard',
   })
   const interval = n > 105 ? 25 : n > 55 ? 15 : n > 30 ? 10 : n > 15 ? 5 : n > 9 ? 3 : 2
-  const years = Array.from(
-    new Set([
-      start,
-      ...Array.from({ length: n }, (_, i) => i + start).filter(
-        (v) => v % interval === 0 && v - start >= interval * 0.62 && end - v >= interval * 0.62,
-      ),
-      end,
-    ]),
-  )
+  const years =
+    dates && dates.length <= 8
+      ? [...dates].sort((a, b) => a - b)
+      : Array.from(
+          new Set([
+            start,
+            ...Array.from({ length: n }, (_, i) => i + start).filter(
+              (v) => v % interval === 0 && v - start >= interval * 0.62 && end - v >= interval * 0.62,
+            ),
+            end,
+          ]),
+        )
   return (
     <figure className="earth-series">
       <figcaption>
@@ -90,13 +111,7 @@ export default function Series({ lines, start, title, unit, active, pick, axisZe
         onKeyDown={(e) => {
           if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
           e.preventDefault()
-          pick(
-            e.key === 'Home'
-              ? start
-              : e.key === 'End'
-                ? end
-                : clamp(active + (e.key === 'ArrowLeft' ? -1 : 1), start, end),
-          )
+          pick(e.key === 'Home' ? start : e.key === 'End' ? end : stepYear(e.key === 'ArrowLeft' ? -1 : 1))
         }}
       >
         {ticks.map((t) => (
