@@ -1,7 +1,7 @@
 import { missingColor, type MagnitudeScale } from '../model/map-scale.ts'
 import { overview, bounded, zoomAt } from '../model/atlas-view.ts'
 import { useState, useRef, useEffect, type PointerEvent } from 'react'
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoNaturalEarth1, geoPath, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json'
@@ -40,6 +40,7 @@ export function AtlasMap({
   title,
   origin,
   connections,
+  direction,
   preview,
   interactive = false,
   scale,
@@ -50,6 +51,7 @@ export function AtlasMap({
   title: string
   origin?: Mark
   connections?: Mark[]
+  direction?: 'total' | 'imports' | 'exports'
   preview?: string
   interactive?: boolean
   scale: MagnitudeScale
@@ -63,11 +65,53 @@ export function AtlasMap({
   const shade = scale.shade
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
-  const destination = current?.point && current.id !== origin?.id && projection(current.point)
-  const route =
-    origin?.point && current?.point && current.id !== origin.id
-      ? path({ type: 'LineString', coordinates: [origin.point, current.point] })
-      : null
+  const selectedLine = current?.point && current.id !== origin?.id && (!connections || !!current.value) ? current : undefined
+  const destination = selectedLine?.point && projection(selectedLine.point)
+  const links = [...(connections ?? []).filter((p) => p.id !== selectedLine?.id), ...(selectedLine ? [selectedLine] : [])]
+  const largest = Math.max(1, ...links.map((p) => p.value ?? 0))
+  function drawLink(p: Mark) {
+    if (!origin?.point || !p.point) return null
+    const to = projection(p.point)
+    const d = path({ type: 'LineString', coordinates: [origin.point, p.point] })
+    if (!to || !d) return null
+    const active = p.id === selectedLine?.id
+    const width = (direction ? 1 + 3.4 * Math.sqrt((p.value ?? 0) / largest) : 1.6) / view.k
+    const color = active ? '#063931' : '#15493f'
+    // Evaluate the great-circle tangent away from the seam of the projected map.
+    let arrow
+    if (direction && direction !== 'total') {
+      const interpolate = geoInterpolate(origin.point, p.point)
+      for (const t of [0.58, 0.45, 0.68]) {
+        const a = projection(interpolate(t - 0.01)),
+          b = projection(interpolate(t + 0.01))
+        if (!a || !b) continue
+        const dx = b[0] - a[0],
+          dy = b[1] - a[1]
+        if (Math.hypot(dx, dy) * view.k < 0.6 || Math.abs(dx) > 100) continue
+        const rotation = (Math.atan2(dy, dx) * 180) / Math.PI + (direction === 'imports' ? 180 : 0)
+        arrow = (
+          <path
+            transform={'translate(' + a.join(' ') + ') rotate(' + rotation + ') scale(' + 1 / view.k + ')'}
+            d="M8 0L-6 -6L-3 0L-6 6Z"
+            fill={color}
+            stroke="white"
+            strokeWidth="1"
+          />
+        )
+        break
+      }
+    }
+    return (
+      <g key={p.id} pointerEvents="none" fill="none" opacity={active ? 1 : selectedLine ? 0.34 : 0.87}>
+        <path d={d} stroke="white" strokeWidth={width + 2 / view.k} />
+        <path d={d} stroke={color} strokeWidth={width} />
+        {arrow}
+        {!active && (
+          <circle cx={to[0]} cy={to[1]} r={4.25 / view.k} fill={color} stroke="white" strokeWidth={1.3 / view.k} />
+        )}
+      </g>
+    )
+  }
   const center = current?.point && projection(current.point)
   function zoom(ratio: number) {
     setView((v) =>
@@ -202,26 +246,7 @@ export function AtlasMap({
                 />
               )
             })}
-            {origin?.point &&
-              connections?.map((p) => {
-                if (!p.point || p.id === current?.id) return null
-                const xy = projection(p.point)
-                const d = path({ type: 'LineString', coordinates: [origin.point!, p.point] })
-                if (!xy || !d) return null
-                return (
-                  <g key={p.id} pointerEvents="none" fill="none" opacity={route ? 0.34 : 0.87}>
-                    <path d={d} stroke="white" strokeWidth={3 / view.k} />
-                    <path d={d} stroke="#184139" strokeWidth={1.4 / view.k} />
-                    <circle cx={xy[0]} cy={xy[1]} r={3.6 / view.k} fill="#184139" stroke="white" strokeWidth={1 / view.k} />
-                  </g>
-                )
-              })}
-            {route && (
-              <g pointerEvents="none" fill="none">
-                <path d={route} stroke="white" strokeWidth={3 / view.k} />
-                <path d={route} stroke="#273935" strokeWidth={1.6 / view.k} />
-              </g>
-            )}
+            {origin?.point && links.map(drawLink)}
             {interactive &&
               [anchor, destination].map(
                 (p, i) =>
@@ -266,7 +291,9 @@ export function AtlasMap({
           <span>
             {current ? (
               <>
-                {origin && origin.id !== current.id && origin.name + ' ↔ '}
+                {origin &&
+                  origin.id !== current.id &&
+                  origin.name + (direction === 'imports' ? ' ← ' : direction === 'exports' ? ' → ' : ' ↔ ')}
                 {current.name} <b>{current.label}</b>
               </>
             ) : null}

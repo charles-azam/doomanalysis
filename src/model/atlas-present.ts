@@ -50,7 +50,13 @@ export function amount({
         : regular.format(absolute)
   return (value < 0 ? '−' : '') + (unit === 'USD' ? '$' : '') + n + (unit.startsWith('%') ? '%' : '')
 }
-export function partners({ trade, sort }: { trade: Trade; sort: 'exports' | 'imports' | 'total' }) {
+export function partners({
+  trade,
+  sort,
+}: {
+  trade: Pick<Trade, 'exports' | 'imports'>
+  sort: 'exports' | 'imports' | 'total'
+}) {
   return [...new Set([...Object.keys(trade.exports), ...Object.keys(trade.imports)])]
     .filter((id) => id !== 'G001')
     .map((id) => {

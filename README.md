@@ -28,7 +28,9 @@ HS22 January 2026 archive and UN Comtrade H6 labels into the same cache. The bui
 committed compressed snapshot and serves one JSON file per buyer at `/atlas/products/FRA.json` etc.
 Each four-digit heading maps to supplier code and USD pairs, largest first. The denominator includes
 all origins, even codes outside the atlas. Keep BACI's 2024 values separate from the 2025 IMF series.
-For example, `/world/?country=DEU&partner=CHN&product=8507#products` opens battery flows.
+The build also groups these records by product at `/atlas/routes/{HS4}.json`, keyed by buyer.
+For example, `/economy/?country=FRA&product=2709&flow=imports` maps France’s crude oil suppliers.
+Omit `flow` for two-way trade, or use `flow=exports` for destinations. Add `partner=USA` for the bilateral balance.
 
 France’s economic profile at `/economy/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
 Run `npm run atlas:france -- --refresh` to fetch the 2005–2025 series again, or omit `--refresh`

@@ -4,34 +4,12 @@ import type { Economy } from '../data/atlas/metrics.ts'
 import { ProductTrade } from './ProductTrade.tsx'
 import type { Purchases } from '../model/trade-products.ts'
 import { bilateralGoods, type ProductAccount } from '../model/economy.ts'
-import { baci, productYear, classification, commonNames, industryFor } from '../model/trade-products.ts'
-import names from '../data/atlas/product-names.json'
-import { farmLabels } from '../data/atlas/farm-labels.ts'
-import { crops, farmInputs } from '../model/agriculture.ts'
+import { baci, productYear, classification, industryFor } from '../model/trade-products.ts'
+import { long, productName as name, productMatches } from '../model/product-labels.ts'
 import { balance, sortProducts, type Account, type TradeOrder, type Partner } from '../model/economy.ts'
 
 const usd = (v: number) => amount({ value: v, unit: 'USD' })
 const pct = (v: number) => (v > 0 && v < 0.05 ? '<0.1' : v.toFixed(1)) + '%'
-const short: Record<string, string> = {
-  ...farmLabels,
-  ...farmInputs,
-  ...commonNames,
-  '7113': 'Jewellery',
-  '4202': 'Luggage, bags & cases',
-  '3304': 'Cosmetics & skincare',
-  '3303': 'Perfume & toilet water',
-  '8544': 'Insulated wire & cable',
-  '8901': 'Passenger & cargo ships',
-  '3826': 'Biodiesel & blends',
-  '9504': 'Consoles & table games',
-  '9102': 'Watches, non-precious cases',
-  '7219': 'Stainless steel sheet',
-  '6907': 'Ceramic tiles',
-  '9403': 'Furniture & parts',
-  '8411': 'Jet engines & gas turbines',
-}
-const long = names as Record<string, string>
-const name = (code: string) => short[code] ?? crops[code]?.[1] ?? long[code]
 const modes: Record<TradeOrder, string> = {
   total: 'Total trade',
   exports: 'Largest exports',
@@ -40,8 +18,15 @@ const modes: Record<TradeOrder, string> = {
   deficit: 'Largest deficits',
   majority: 'Majority suppliers',
 }
-type Props = { home: Economy; peer?: Economy; data: Account; countries: Map<string, Economy>; product: string }
-export function TradeBook({ data, countries, home, peer, product }: Props) {
+type Props = {
+  home: Economy
+  peer?: Economy
+  data: Account
+  countries: Map<string, Economy>
+  product: string
+  mapProduct: (code: string) => void
+}
+export function TradeBook({ data, countries, home, peer, product, mapProduct }: Props) {
   const [order, sort] = useState<TradeOrder>('total')
   const [limit, show] = useState(35)
   const [query, search] = useState(product)
@@ -85,7 +70,7 @@ export function TradeBook({ data, countries, home, peer, product }: Props) {
     )
   const inbound = order === 'imports' || order === 'deficit' || order === 'majority'
   const rows = sortProducts({ goods, order }).filter((r) =>
-    (r.code + ' ' + name(r.code) + ' ' + long[r.code]).toLowerCase().includes(query.trim().toLowerCase()),
+    product ? r.code === product : productMatches({ code: r.code, query }),
   )
   const sold = rows.reduce((n, r) => n + r.sold, 0)
   const bought = rows.reduce((n, r) => n + r.bought, 0)
@@ -100,55 +85,60 @@ export function TradeBook({ data, countries, home, peer, product }: Props) {
         </h3>
         <a href={baci}>CEPII · BACI {productYear} ↗</a>
       </div>
-      <div className="fr-cap fr-filters">
-        <select
-          aria-label="Rank products by"
-          value={order}
-          onChange={(e) => {
-            sort(e.target.value as TradeOrder)
-            show(35)
-          }}
-        >
-          {Object.entries(modes)
-            .filter(([k]) => !peer || k !== 'majority')
-            .map(([k, label]) => (
-              <option key={k} value={k}>
-                {label}
-              </option>
-            ))}
-        </select>
-        <input
-          type="search"
-          aria-label="Search goods by product or HS code"
-          placeholder={'Search ' + goods.length.toLocaleString('en-US') + ' products or HS codes'}
-          value={query}
-          onChange={(e) => {
-            const term = e.target.value
-            const url = new URL(location.href)
-            if (/^\d{4}$/.test(term.trim())) url.searchParams.set('product', term.trim())
-            else url.searchParams.delete('product')
-            history.replaceState(null, '', url)
-            search(term)
-            show(35)
-          }}
-        />
-        {peer ? (
-          <span>
-            <a href={'/atlas/products/' + peer.id + '.json'} download>
-              Exports ↧
-            </a>{' '}
-            ·{' '}
-            <a href={'/atlas/products/' + home.id + '.json'} download>
-              Imports ↧
+      {product ? (
+        <div className="product-actions">
+          <a href="#trade">Back to map ↑</a>
+          <button type="button" onClick={() => mapProduct('')}>
+            All goods
+          </button>
+        </div>
+      ) : (
+        <div className="fr-cap fr-filters">
+          <select
+            aria-label="Rank products by"
+            value={order}
+            onChange={(e) => {
+              sort(e.target.value as TradeOrder)
+              show(35)
+            }}
+          >
+            {Object.entries(modes)
+              .filter(([k]) => !peer || k !== 'majority')
+              .map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+          </select>
+          <input
+            type="search"
+            aria-label="Search goods by product or HS code"
+            placeholder={'Search ' + goods.length.toLocaleString('en-US') + ' products or HS codes'}
+            value={query}
+            onChange={(e) => {
+              const term = e.target.value
+              search(term)
+              show(35)
+            }}
+          />
+          {peer ? (
+            <span>
+              <a href={'/atlas/products/' + peer.id + '.json'} download>
+                Exports ↧
+              </a>{' '}
+              ·{' '}
+              <a href={'/atlas/products/' + home.id + '.json'} download>
+                Imports ↧
+              </a>
+            </span>
+          ) : (
+            <a href={'/atlas/economy/' + home.id + '.json'} download>
+              Data ↧
             </a>
-          </span>
-        ) : (
-          <a href={'/atlas/economy/' + home.id + '.json'} download>
-            Data ↧
-          </a>
-        )}
-      </div>
-      {!!rows.length && (
+          )}
+        </div>
+      )}
+      {!product && !!rows.length && (
         <p className="sub">
           {rows.length.toLocaleString('en-US')} {rows.length === 1 ? 'product' : 'products'}
           {order === 'majority' ? ' with a supplier over 50%' : ''} · Exports {usd(sold)} · Imports {usd(bought)} · Balance{' '}
@@ -174,7 +164,7 @@ export function TradeBook({ data, countries, home, peer, product }: Props) {
           const share = partner ? (partner.value * 100) / (incoming ? r.bought : r.sold) : 0
           const slug = industryFor(r.code)
           return (
-            <details key={r.code}>
+            <details key={r.code} open={product === r.code || undefined}>
               <summary className="fr-good">
                 <span title={long[r.code]}>{name(r.code)}</span>
                 <span>{r.sold ? usd(r.sold) : '—'}</span>
@@ -194,6 +184,11 @@ export function TradeBook({ data, countries, home, peer, product }: Props) {
                 )}
               </summary>
               <div className="fr-detail">
+                {!product && (
+                  <button className="show-routes" type="button" onClick={() => mapProduct(r.code)}>
+                    Map trade routes ↑
+                  </button>
+                )}
                 <p>
                   <a href={classification}>HS {r.code} ↗</a> · {long[r.code]}
                 </p>
@@ -230,7 +225,7 @@ export function TradeBook({ data, countries, home, peer, product }: Props) {
             More products ↓
           </button>
         )}
-        {!rows.length && <p>No products match this selection.</p>}
+        {!rows.length && <p>{product ? 'No recorded flows for this product.' : 'No products match this selection.'}</p>}
       </div>
       {peer && pair && (
         <details className="notes">
