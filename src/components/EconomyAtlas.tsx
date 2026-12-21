@@ -306,6 +306,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
             HS {product} ↗
           </a>
           <span title={long[product]}>{long[product]}</span>
+          {['2709', '2710'].includes(product) && <a href={'/industries/oil/?country=' + id}>Oil balance →</a>}
         </div>
       )}
       <div className="duo trade-view">

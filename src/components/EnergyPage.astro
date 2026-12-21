@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../styles/atlas.css'
+import '../styles/energy.css'
+import {places,data,world,extra} from '../data/atlas/energy.ts'
+import {balanceURL,powerURL,unSource,formatEnergy as fmt} from '../model/energy.ts'
+import {baci,release} from '../model/trade-products.ts'
+import { EnergyFlow } from './EnergyFlow.tsx'
+import { EnergyAtlas } from './EnergyAtlas.tsx'
+import OilStudy from './OilStudy.astro'
+import PowerStudy from './PowerStudy.astro'
+interface Props {isOil:boolean}
+const {isOil}=Astro.props
+const name=isOil?'Oil':'Energy'
+---
+<Base active="industries" title={name} description={isOil?'Crude extraction, refinery intake, oil use, import dependence, suppliers and transit bottlenecks.':'Energy supply and losses, final consumption, import dependence and electricity generation by country.'}>
+<article class="today energy-page">
+ <div class="mast"><h1>{name}</h1><a href="/industries/">All industries →</a></div>
+ {!isOil&&<EnergyFlow world={world} client:load/>}
+ <EnergyAtlas places={places} extra={isOil?extra:{}} world={data.WLD} isOil={isOil} client:load/>
+ {isOil?<OilStudy/>:<PowerStudy/>}
+ <details class="notes"><summary>Data, units & coverage</summary>
+ <p><a href={unSource}>UN Statistics Division</a> · 2000–2024. World values sum available country and territory observations, including areas outside the map. The 2024 balance covers 218 reporting areas. National boundaries and coverage can change. UN balances combine France with Monaco, Italy with San Marino, Norway with Svalbard and Jan Mayen, and Switzerland with Liechtenstein. The electricity and crude series have separate coverage. A dash or grey area means no observation. Estimates are included and flagged in the download.</p>
+ <p>Annual <a href={balanceURL(2020)}>energy balances</a> in terajoules (TJ), displayed in exajoules (1 EJ = 1 million TJ). <a href={powerURL}>Energy statistics</a> in thousands of tonnes or gigawatt-hours, displayed in millions of tonnes (Mt) or terawatt-hours (TWh). The map uses a square-root scale for quantities and a symmetric logarithmic scale across zero.</p>
+ <p>Net imports = imports less exports. Divide by domestic supply for the import ratio. Missing flows contribute zero when a supply total exists. International bunkers and stock movements can push the ratio above 100%. Net exports can exceed domestic use. A net balance cannot establish whether a country can operate without imports.</p>
+ {isOil?<><p>Conventional crude oil (UN 4100) and refinery intake use mass. Final use covers oil products, including material uses. The net import ratio uses the energy content of primary oil and products together. Primary oil includes natural gas liquids and other hydrocarbons. Differences in density prevent a single exact conversion from tonnes to barrels.</p>
+ <p><a href={baci}>CEPII · BACI HS22</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 bilateral flows</a> use reported tonnes and current US dollars. Mass shares exclude routes with incomplete weights. The UN and BACI use different product definitions and reporting methods. Exports can include re-exports. Partner links open the value-based trade map.</p></>:<>
+ <p>Supply starts with production, adds net trade and stock withdrawals, then deducts international fuel bunkers. The bands pool all sources before allocating energy to uses. Net conversion losses include power plants and refining. Own use is <a href={unSource}>{fmt(-world.own!/1e6)} EJ</a> and distribution and other losses are <a href={unSource}>{fmt(-world.loss!/1e6)} EJ</a>. Adjustments equal statistical differences less transfers and recycling.</p>
+ <p>Final consumption includes energy used as material feedstock. Final energy excludes it. The supply diagram counts nuclear heat before conversion and primary electricity at its electrical output. The generation table counts gross electricity, including output from thermal fuels. The renewable share follows the UN balance memo series.</p></>}
+ </details>
+</article>
+</Base>

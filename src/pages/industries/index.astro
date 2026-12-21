@@ -3,13 +3,26 @@ import Base from '../../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
+import {places,world} from '../../data/atlas/energy.ts'
+import {unSource,formatEnergy} from '../../model/energy.ts'
+const energyPages=[
+ {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
+ {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
+] as const
 import { amount } from '../../model/atlas-present.ts'
 ---
 <Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
   <article class="today">
     <div class="mast"><h1>Industries</h1><a href="/world/">World atlas →</a></div>
-    <p class="sub">Production, supply chains and companies · {industries.length+1} industries</p>
+    <p class="sub">Production, supply chains and companies · {industries.length+energyPages.length+1} industries</p>
     <div class="directory">
+      {energyPages.map(({slug,name,summary,title,key})=>{
+        const top=places.filter(p=>p.current[key]!=null).sort((a,b)=>b.current[key]!-a.current[key]!)[0]
+        return <div class="directory-line">
+          <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
+          <a href={unSource} class="sample"><small>{title} · 2024 ↗</small><span>{top.name} <b>{formatEnergy(100*top.current[key]!/world[key]!,'%')}</b></span></a>
+        </div>
+      })}
       {industries.map(({name,slug,measures})=>{
         const m=measures[0], row=m.entries[0]
         return <div class="directory-line">

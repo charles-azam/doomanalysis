@@ -26,7 +26,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
         <IndustryAtlas measures={sector.measures} client:load/>
        </details>
       </> : <>
-       <p class="sub">Select a column or a leader to explore the full ranking.</p>
+       <p class="sub">{['electricity','oil-gas-coal'].includes(sector.slug)&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   </>}Select a column or a leader to explore the full ranking.</p>
        <IndustryAtlas measures={sector.measures} client:load/>
       </>}
     <div class="exhibit">

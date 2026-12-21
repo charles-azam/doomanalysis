@@ -1,0 +1,33 @@
+---
+const eia='https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf#page=12'
+const cf='https://www.eia.gov/totalenergy/data/monthly/pdf/sec7_24.pdf'
+const pjm='https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-27-3ia-elcc-class-ratings.pdf'
+const plants:[string,number,number,number|null,number][]=[
+ ['Gas · combined cycle',1086,3,58.7,77],['Solar · tracking',1484,2,24,13],['Wind · onshore',1712,3,33.8,38],['Nuclear · light water',8255,6,91.1,95],['Battery · 4 hours',1521,1,null,54]]
+const gwec='https://www.gwec.net/news/gwec-records-sharp-rise-in-wind-turbine-installations-as-five-oems-exceed-100-gw'
+const manufacturers:[string,number][]=[['Goldwind',29.7],['Envision',21.8],['Windey',19.8],['Mingyang',18.6],['Sany',15.1]]
+const grid='https://www.iea.org/news/rising-component-prices-and-supply-chain-pressures-are-hindering-the-development-of-transmission-grid-infrastructure'
+---
+<div class="chapter"><h2>Building electricity supply</h2><a href="/industries/electricity/">Electricity rankings →</a></div>
+<p class="sub">US reference plants · Capital and lead time are model assumptions. The two percentages measure different things.</p>
+<div class="en-table">
+ <div><span>Technology</span><a href={eia}>Capital<br/>$/kW</a><a href={eia}>Lead<br/>years</a><a href={cf}>Capacity<br/>factor</a><a href={pjm}>Capacity<br/>credit</a></div>
+ {plants.map(([name,cost,years,factor,credit])=><div><b>{name}</b><a href={eia}>${cost.toLocaleString('en-US')}</a><a href={eia}>{years}</a><a href={cf}>{factor==null?'—':factor+'%'}</a><a href={pjm}>{credit}%</a></div>)}
+</div>
+<div class="en-pair en-notes">
+ <p><a href={cf}>Capacity factor · US fleet, 2025</a><br/>Annual generation divided by the output of continuous full power. Solar and wind figures cover the wider technology class.</p>
+ <p><a href={pjm}>Capacity credit · PJM, 2026–27</a><br/>Contribution to reliability on one US grid. PJM credits 100 MW of tracking solar with 13 MW, and 100 MW of onshore wind with 38 MW.</p>
+</div>
+<div class="chapter"><h2>Equipment & constraints</h2></div>
+<div class="en-pair">
+ <section class="en-break">
+  <h3>Wind turbine suppliers</h3><p class="sub"><a href={gwec}>GWEC · 178 GW installed worldwide in 2025 ↗</a></p>
+  {manufacturers.map(([firm,gw])=><a href={gwec}><span>{firm}</span><i><em style={'width:'+gw*100/29.7+'%'}></em></i><b>{gw} GW</b><small>{(100*gw/178).toFixed(1)}%</small></a>)}
+ </section>
+ <section class="en-read"><h3>Grid connections</h3><p>Transmission cables took <a href={grid}>2–3 years</a> to procure in the IEA survey. Large power transformers took <a href={grid}>up to 4 years</a>.</p>
+ <h3>Storage duration</h3><p>At a constant 1 GW, a week requires 168 GWh. A <a href={eia}>1 GW, four-hour battery</a> delivers 4 GWh per full discharge. Covering that week without recharging would take 42 times the energy capacity, before losses.</p>
+ </section>
+</div>
+<details class="notes"><summary>Plant costs & reliability</summary>
+<p><a href={eia}>EIA Annual Energy Outlook 2026 · Table 3</a>. Total overnight cost in 2025 US dollars per kW, excluding financing. The gas example uses a single-shaft plant. Lead times are EIA assumptions. Fuel, operations, storage, network expansion and financing affect the cost of delivered electricity. Storage shifts generation across hours.</p>
+<p><a href={pjm}>PJM final ELCC class ratings</a> depend on the generation mix, weather and hours of system risk. No output is guaranteed during a particular hour. <a href={gwec}>Wind market shares</a> divide each manufacturer's mechanically installed capacity by the rounded global total.</p></details>

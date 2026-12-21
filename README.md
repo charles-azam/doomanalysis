@@ -45,6 +45,13 @@ to rebuild `harvest.json.gz` from the FAOSTAT QCL archive. The crop-to-HS mappin
 in `src/model/agriculture.ts`. Check units and coverage before updating the common year. Each heading
 has its own file, e.g. `/atlas/agriculture/1001.json` for wheat and meslin.
 
+The energy and oil pages at `/industries/energy/` and `/industries/oil/` use UN energy balances
+and commodity statistics (2000–2024) plus BACI 2024 weights and values for HS 2709 and 2710.
+Run `npm run atlas:energy -- --refresh` to rebuild `src/data/atlas/energy.json.gz`, or omit
+`--refresh` to reuse cached downloads. Keep the trade year in sync with `atlas:products`.
+The build serves each history at `/atlas/energy/{ISO3}.json`. Field codes, unit conversions
+and the treatment of stock changes and exports are in `src/model/energy.ts`.
+
 Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
 production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
 stays separate from Jev and the futures.
