@@ -28,6 +28,9 @@ import Ranking from './Ranking.tsx'
 import { Series, Waiting } from './Series.tsx'
 import Pyramid from './Pyramid.tsx'
 import RegionalAge from './RegionalAge.tsx'
+import Cities from './Cities.tsx'
+import { UrbanMap } from './Urban.tsx'
+import { areaIds, isUrban, urbanAreas, type UrbanArea } from '../../model/society/urban.ts'
 import './society.css'
 
 const chooseYear = (year: number) => updateQuery({ year })
@@ -55,7 +58,7 @@ function Indicator({
   change,
   grid = false,
 }: {
-  metric?: Metric
+  metric?: Metric | UrbanArea
   change: (value?: Metric) => void
   grid?: boolean
 }) {
@@ -64,9 +67,22 @@ function Indicator({
       className="soc-measure"
       aria-label={grid ? 'Population map' : 'Population trend'}
       value={metric ?? 'grid'}
-      onChange={(e) => change(isMetric(e.target.value) ? e.target.value : undefined)}
+      onChange={(e) => {
+        const key = e.target.value
+        if (grid && isUrban(key)) updateQuery({ metric: key, urbanTopic: key, trend: null })
+        else change(isMetric(key) ? key : undefined)
+      }}
     >
       {grid && <option value="grid">Settlement grid · 2020</option>}
+      {grid && (
+        <optgroup label="Settlement types · UN WUP">
+          {areaIds.map((id) => (
+            <option key={id} value={id}>
+              {urbanAreas[id][0]}
+            </option>
+          ))}
+        </optgroup>
+      )}
       <optgroup label="Country estimates">
         {metricIds.map((id) => (
           <option key={id} value={id}>
@@ -78,7 +94,7 @@ function Indicator({
   )
 }
 
-function PopulationMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; year: number }) {
+function CountryMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; year: number }) {
   const [preview, show] = useState<string>()
   const measure = metric ?? 'density'
   const mapYear = metric ? year : 2020
@@ -333,9 +349,21 @@ export default function Population(desk: DeskProps) {
         <a href="#settlement">Settlement & indicators</a>
         <a href="#population">National trends</a>
         <a href="#regions">Regional age profiles</a>
+        <a href="#cities">Cities</a>
+        <a href="#urban">Settlement types</a>
       </nav>
       <div id="settlement">
-        <PopulationMap desk={desk} metric={metric} year={year} />
+        {isUrban(requested) ? (
+          <UrbanMap
+            desk={desk}
+            area={requested}
+            indicator={
+              <Indicator grid metric={requested} change={(next) => updateQuery({ metric: next, trend: null })} />
+            }
+          />
+        ) : (
+          <CountryMap desk={desk} metric={metric} year={year} />
+        )}
       </div>
       <section id="population">
         <div className="chapter">
@@ -363,6 +391,7 @@ export default function Population(desk: DeskProps) {
         Aggregated age groups and shares · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>
       </p>
       <RegionalAge key={desk.id} id={desk.id} name={name} />
+      <Cities key={'cities-' + desk.id} {...desk} />
     </div>
   )
 }

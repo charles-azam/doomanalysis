@@ -1,0 +1,155 @@
+.soc-cities .chapter .regional-options select {
+  max-width: min(100%, 14rem);
+  text-overflow: ellipsis;
+}
+.city-ranking .soc-row {
+  min-height: 2rem;
+  justify-content: space-between;
+}
+.soc-cities .city-panels {
+  grid-template-columns: minmax(0, 1.35fr) minmax(24rem, 1fr);
+}
+.city-panels .city-map svg path {
+  cursor: default;
+}
+.city-map-loading {
+  min-height: 18rem;
+}
+.city-map .city-symbols {
+  cursor: pointer;
+}
+.soc-cities .city-legend,
+.soc-cities .city-change-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.16rem 0;
+  line-height: 1.26;
+}
+.soc-cities .city-legend i {
+  display: inline-block;
+  aspect-ratio: 1;
+  background: #286d60;
+  border-radius: 50%;
+}
+.city-change-key span::before {
+  content: '';
+  display: inline-block;
+  width: 0.64rem;
+  height: 0.64rem;
+  border-radius: 50%;
+  margin-right: 0.28rem;
+  background: #126658;
+}
+.city-change-key span:nth-child(2)::before {
+  background: #a85520;
+}
+.city-change-key span:nth-child(3)::before {
+  background: #868e8a;
+}
+.city-ranking .area-pick i {
+  border-radius: 50%;
+}
+.soc-cities .city-ranking .regional-scroll {
+  max-height: clamp(16rem, 26vw, 23rem);
+}
+.soc-cities .city-ranking thead th,
+.soc-cities .city-ranking td {
+  padding-inline: 0.25rem;
+}
+.soc-cities .city-ranking button.area-pick {
+  min-height: 1.55rem;
+}
+.soc-cities .city-detail .area-composition tbody tr:last-child > * {
+  font-weight: normal;
+}
+.soc-cities .city-detail table td {
+  white-space: nowrap;
+}
+.soc-cities .city-detail table small {
+  white-space: nowrap;
+}
+.soc-cities .city-detail table button:disabled {
+  color: var(--soft);
+}
+.soc-cities .city-links {
+  margin-top: 0.6rem;
+}
+.soc-cities .urban-open,
+.urban-share-table button {
+  color: var(--link);
+  text-align: left;
+}
+.urban-share-table button[aria-pressed='true'],
+.soc-cities .city-detail table button[aria-pressed='true'] {
+  font-weight: bold;
+}
+.soc-cities .urban-open:hover,
+.urban-share-table button:hover {
+  text-decoration: underline;
+}
+.urban-share-table .urban-share {
+  width: 29%;
+  position: relative;
+}
+.urban-share-table .urban-share span {
+  position: absolute;
+  height: 62%;
+  top: 19%;
+  left: 0;
+  background: #d8e9e2;
+  pointer-events: none;
+}
+.urban-share-table .urban-share a {
+  position: relative;
+}
+.urban-share-table tbody + tbody {
+  border-top: 1px solid #9fa5a2;
+}
+.urban-share-table tbody + tbody tr:first-child > * {
+  padding-top: 0.43rem;
+}
+.soc-cities .urban-comparison {
+  margin-top: 0.6rem;
+}
+@media (max-width: 890px) {
+  .soc-cities .city-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .soc-cities .city-ranking .regional-scroll {
+    max-height: 15rem;
+  }
+}
+@media (max-width: 600px) {
+  .soc-cities .chapter .regional-options select {
+    max-width: min(100%, 10rem);
+  }
+  .soc-cities .city-ranking td,
+  .soc-cities .city-ranking thead th,
+  .soc-cities .city-detail td,
+  .soc-cities .city-detail th,
+  .soc-cities .urban-share-table td,
+  .soc-cities .urban-share-table th {
+    padding-inline: 0.16rem;
+    font-size: 0.84rem;
+  }
+  .soc-cities .city-detail .area-composition :is(button, td) {
+    font-size: 0.8rem;
+  }
+  .soc-cities .city-detail .area-composition button {
+    overflow-wrap: anywhere;
+  }
+  .city-ranking .area-pick i {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.18rem;
+  }
+  .soc-cities .city-map figcaption {
+    flex-wrap: wrap;
+  }
+  .soc-cities .city-map figcaption .regional-tools {
+    margin-left: auto;
+  }
+}
