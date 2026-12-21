@@ -2,7 +2,9 @@ import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import FieldMap from '../earth/FieldMap.tsx'
-import { populationLayer } from '../../model/earth/field.ts'
+import { reading, type Coordinate } from '../../model/earth/field.ts'
+import { useBinary } from '../earth/useGrid.ts'
+import { gridChoice, gridDates, settlementLayer, type GridDate } from '../../model/society/settlement.ts'
 import { published } from '../../model/atlas-sections.ts'
 import {
   ageFile,
@@ -73,7 +75,7 @@ function Indicator({
         else change(isMetric(key) ? key : undefined)
       }}
     >
-      {grid && <option value="grid">Settlement grid · 2020</option>}
+      {grid && <option value="grid">Density grid</option>}
       {grid && (
         <optgroup label="Settlement types · UN WUP">
           {areaIds.map((id) => (
@@ -94,31 +96,103 @@ function Indicator({
   )
 }
 
+function PinnedValue({ point, year }: { point: Coordinate; year: GridDate }) {
+  const layer = settlementLayer(year)
+  const bytes = useBinary(layer.url, layer.width * layer.width)
+  const value = bytes?.result ? reading({ point, layer, data: new Uint16Array(bytes.result) }) : undefined
+  return (
+    <tr>
+      <th scope="row">
+        <button type="button" onClick={() => updateQuery({ gridYear: year })}>
+          {year}
+        </button>
+      </th>
+      <td>
+        <a href={layer.url} download>
+          {bytes?.error ? 'Unavailable' : !bytes?.result ? '…' : figure({ value, decimals: 1 })}
+        </a>
+      </td>
+    </tr>
+  )
+}
+
+function PinnedHistory({ point }: { point: Coordinate }) {
+  const [open, read] = useState(false)
+  return (
+    <details className="soc-notes" onToggle={(e) => read(e.currentTarget.open)}>
+      <summary>Five dates at the pin · up to 12 MB</summary>
+      {open && (
+        <>
+          <table className="soc-account">
+            <thead>
+              <tr>
+                <th>Show grid</th>
+                <th>People/km²</th>
+              </tr>
+            </thead>
+            <tbody>
+              {gridDates.map((year) => (
+                <PinnedValue key={year} {...{ point, year }} />
+              ))}
+            </tbody>
+          </table>
+          <p>
+            Same cell including water · GHSL estimates. Grid values and changes are rounded separately. UN country figures below
+            use land area.
+          </p>
+        </>
+      )}
+    </details>
+  )
+}
+
 function CountryMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; year: number }) {
+  const query = useQuery()
+  const grid = gridChoice(query.get('gridYear'))
   const [preview, show] = useState<string>()
   const measure = metric ?? 'density'
-  const mapYear = metric ? year : 2020
+  const mapYear = metric ? year : grid === 'change' ? 2020 : grid
+  const comparing = !metric && grid === 'change'
+  const period = comparing ? 'Δ 1975–2020' : String(mapYear)
   const series = useData<PopulationSeries>('population/' + measure)
   const scale = populationScale({ metric: measure })
   const [label, unit] = metrics[measure]
   const marks: Mark[] = desk.countries.map((country) => {
-    const value = series.data?.[country.id]?.[mapYear - firstYear]
+    const cells = series.data?.[country.id]
+    const last = cells?.[mapYear - firstYear]
+    const value = comparing && cells && last != null ? last - cells[1975 - firstYear] : last
     return {
       ...country,
       value,
-      label: description({ metric: measure, value }),
-      detail: description({ metric: measure, value, full: true }) + ' · ' + unit + ' · ' + mapYear,
+      label: comparing ? figure({ value, signed: true, decimals: 1 }) : description({ metric: measure, value }),
+      detail: description({ metric: measure, value, full: true }) + ' · ' + unit + ' · ' + period,
     }
   })
   const tools = (
     <>
       <Indicator grid metric={metric} change={(next) => updateQuery({ metric: next, trend: null })} />
-      {metric && <Year year={year} map />}
+      {metric ? (
+        <Year year={year} map />
+      ) : (
+        <select
+          aria-label="Settlement grid period"
+          value={grid}
+          onChange={(e) => updateQuery({ gridYear: e.target.value })}
+        >
+          {gridDates
+            .slice()
+            .reverse()
+            .map((yr) => (
+              <option key={yr}>{yr}</option>
+            ))}
+          <option value="change">Δ 1975–2020</option>
+        </select>
+      )}
     </>
   )
   const ranking = series.data ? (
     <Ranking
-      caption={mapYear + ' · UN country estimates · ' + unit}
+      caption={period + ' · UN country estimates · ' + unit}
       heading="Value"
       href={sourceFile(measure)}
       scale={metric ? scale : undefined}
@@ -132,8 +206,13 @@ function CountryMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; 
   )
   if (!metric) {
     return (
-      <FieldMap {...desk} layer={populationLayer} tools={tools} streams>
-        {ranking}
+      <FieldMap {...desk} layer={settlementLayer(grid)} tools={tools} streams>
+        {({ point }) => (
+          <>
+            <PinnedHistory point={point} />
+            {ranking}
+          </>
+        )}
       </FieldMap>
     )
   }

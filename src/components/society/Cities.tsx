@@ -3,6 +3,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { chapterPath, published, type Place } from '../../model/atlas-sections.ts'
 import { globalView, magnify } from '../../model/earth/field.ts'
 import { mapToPixel } from '../../model/earth/projection.ts'
+import { closestGrid } from '../../model/society/settlement.ts'
 import {
   cityColor,
   cityRows,
@@ -367,10 +368,12 @@ function CityDetail({
                 city.id +
                 '&cityYear=' +
                 year +
+                '&gridYear=' +
+                closestGrid(year) +
                 '#settlement'
               }
             >
-              Density at centre ↑
+              Density at centre · {closestGrid(year)} ↑
             </a>
             {published.includes('climate') && (
               <>

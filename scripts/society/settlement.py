@@ -24,8 +24,14 @@ from rasterio.windows import Window
 
 from source import CACHE, ROOT, source
 
-NAME = "GHS_POP_E2020_GLOBE_R2023A_4326_30ss"
-URL = f"https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/{NAME}/V1-0/{NAME}_V1_0.zip"
+BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/"
+FILES = {
+    1975: "9f4184b8723b9bd7aee7497307bb92674bc6961aa99efbddbebe7cfd12a58c02",
+    1990: "c1b51512356fad3865376fae36e8e4908846866a966f2a267b1d51f2138db040",
+    2000: "67304fd1e6bf71619739bbbc560e8a0863da33f4192a42219578a824bd6f0813",
+    2010: "3999a1d42d071db95f8cfb891442212d4ed4c46adecd6f0feed58ac43e26b736",
+    2020: "8de311f475322cebb920edd870dda0f50fb1750a2a2c0f533c9ecf2f41589c45",
+}
 WIDTH = 4320
 HEIGHT = 2160
 FACTOR = 10
@@ -48,16 +54,16 @@ def areas() -> NDArray[np.float64]:
     return result
 
 
-def main() -> None:
-    path = source(name="ghs.zip", url=URL, sha="8de311f475322cebb920edd870dda0f50fb1750a2a2c0f533c9ecf2f41589c45")
-    raster = CACHE / (NAME + ".tif")
+def density(*, year: int, surface: NDArray[np.float64]) -> NDArray[np.float64]:
+    name = f"GHS_POP_E{year}_GLOBE_R2023A_4326_30ss"
+    url = f"{BASE}{name}/V1-0/{name}_V1_0.zip"
+    path = source(name="ghs.zip" if year == 2020 else f"ghs{year}.zip", url=url, sha=FILES[year])
+    raster = CACHE / (name + ".tif")
     with zipfile.ZipFile(path) as archive:
-        with archive.open(NAME + "_V1_0.tif") as file, raster.open("wb") as target:
+        with archive.open(name + "_V1_0.tif") as file, raster.open("wb") as target:
             shutil.copyfileobj(file, target)
-    surface = areas()
-    result = np.full((HEIGHT, WIDTH), MISSING, dtype="<u2")
+    values = np.full((HEIGHT, WIDTH), np.nan, dtype=np.float64)
     total = 0.0
-    recovered = 0.0
     with rasterio.open(raster) as src:
         assert src.crs.to_epsg() == 4326 and src.count == 1
         # The source extends slightly past both datelines, and ends short of
@@ -92,18 +98,46 @@ def main() -> None:
             valid = np.any(grouped >= 0, axis=(1, 3))
             counts = np.maximum(0, grouped).sum(axis=(1, 3))
             km2 = surface[start:stop, None]
-            encoded = np.rint(3000 * np.log1p(counts / km2))
-            assert encoded.max() < MISSING
-            result[start:stop] = np.where(valid, encoded, MISSING).astype("<u2")
-            recovered += float((np.expm1(encoded / 3000) * km2).sum())
-    assert 7.6e9 < total < 8e9 and abs(total - recovered) < 0.0002 * total
-    out = ROOT / "public/atlas/society/density.bin"
+            values[start:stop] = np.where(valid, counts / km2, np.nan)
+    assert 3.8e9 < total < 8e9 and abs(total - np.nansum(values * surface[:, None])) < 0.0001 * total
+    print(year, "source sum", f"{total:,.0f}", "peak", f"{np.nanmax(values):,.0f}")
+    return values
+
+
+def save(*, values: NDArray[np.float64], surface: NDArray[np.float64], suffix: str) -> None:
+    change = suffix == "-change"
+    if change:
+        # A log difference would be a ratio. Subtract the unrounded densities
+        # first and centre a signed logarithmic encoding on 32767.
+        encoded = 32767 + np.rint(2500 * np.sign(values) * np.log1p(np.abs(values)))
+        recovered = np.sign(encoded - 32767) * np.expm1(np.abs(encoded - 32767) / 2500)
+    else:
+        encoded = np.rint(3000 * np.log1p(values))
+        recovered = np.expm1(encoded / 3000)
+    assert np.nanmin(encoded) >= 0 and np.nanmax(encoded) < MISSING
+    result = np.where(np.isnan(values), MISSING, encoded).astype("<u2")
+    start = np.nansum(values * surface[:, None])
+    finish = np.nansum(recovered * surface[:, None])
+    assert abs(start - finish) < 0.0002 * start
+    out = ROOT / f"public/atlas/society/density{suffix}.bin"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(gzip.compress(result.tobytes(), compresslevel=9, mtime=0))
-    print(f"{WIDTH} × {HEIGHT}, {total:,.0f} → {recovered:,.0f} people, {out.stat().st_size:,} bytes")
+    content = gzip.compress(result.tobytes(), compresslevel=9, mtime=0)
+    if not out.exists() or out.read_bytes() != content:
+        out.write_bytes(content)
+    print(f"{out.name} · {WIDTH} × {HEIGHT}, {start:,.0f} → {finish:,.0f} people, {out.stat().st_size:,} bytes")
     for city, x, y in (("Cairo", 31.24, 30.05), ("Paris", 2.35, 48.86), ("Atlantic", -32, 0)):
-        value = result[int((90 - y) * 12), int((x + 180) * 12)]
-        print(city, np.expm1(value / 3000) if value != MISSING else "no data")
+        print(city, recovered[int((90 - y) * 12), int((x + 180) * 12)])
+
+
+def main() -> None:
+    surface = areas()
+    initial = density(year=1975, surface=surface)
+    save(values=initial, surface=surface, suffix="-1975")
+    for year in (1990, 2000, 2010):
+        save(values=density(year=year, surface=surface), surface=surface, suffix=f"-{year}")
+    recent = density(year=2020, surface=surface)
+    save(values=recent, surface=surface, suffix="")
+    save(values=recent - initial, surface=surface, suffix="-change")
 
 
 if __name__ == "__main__":
