@@ -5,6 +5,7 @@ import { useFile } from './useFile.ts'
 import { HistoryPlot, ResourceMap, ProductTrade } from './Shared.tsx'
 import { MarineMap } from './MarineMap.tsx'
 import { SeaSupply } from './SeaSupply.tsx'
+import { Aquaculture } from './Aquaculture.tsx'
 import raw from '../../data/atlas/resources/oceans.json'
 import assessed from '../../data/atlas/resources/stock-status.json'
 import { amount, total, mass, fraction, valid, param, replace } from '../../model/resources/format.ts'
@@ -587,7 +588,7 @@ export default function Oceans(props: DeskProps) {
         <p className="sub">
           {measure[mode]} ·{' '}
           {mode === 'stock' ? <a href={assessment}>FAO · 2023</a> : <a href={fleetSource}>FAO FishStat · {year}</a>} ·{' '}
-          <a href="#supply">2050 supply curves</a>
+          <a href="#aquaculture">Coastal aquaculture</a> · <a href="#supply">2050 supply curves</a>
         </p>
         <RegionalAccount
           {...props}
@@ -673,6 +674,7 @@ export default function Oceans(props: DeskProps) {
           note="· HS 2301 also covers non-aquatic animal meals."
         />
       </section>
+      <Aquaculture {...props} />
       <SeaSupply />
     </div>
   )
