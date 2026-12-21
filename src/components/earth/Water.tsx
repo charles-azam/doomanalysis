@@ -18,6 +18,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { useJSON } from './useGrid.ts'
 import Watershed from './Watershed.tsx'
 import { NationalMap } from './NationalMap.tsx'
+import TexasWater from './TexasWater.tsx'
 import { WaterDelivery } from './WaterDelivery.tsx'
 import '../../styles/water.css'
 const years = changeDates({ from: 1961, to: 2023 })
@@ -210,6 +211,9 @@ export default function Water(props: DeskProps) {
         <a href={id === 'EGY' ? '#delivery' : '/planet/water/?country=EGY#delivery'}>
           Egypt · Cost of delivery {id === 'EGY' ? '↓' : '→'}
         </a>
+        <a href={id === 'USA' ? '#texas' : '/planet/water/?country=USA#texas'}>
+          Texas · Supply by cost {id === 'USA' ? '↓' : '→'}
+        </a>
       </div>
       <section id="account" className="earth-block">
         <header>
@@ -246,6 +250,7 @@ export default function Water(props: DeskProps) {
         </div>
       </section>
       {id === 'EGY' && <WaterDelivery />}
+      {id === 'USA' && <TexasWater />}
       <NationalMap
         {...props}
         title="Water by country"

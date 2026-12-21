@@ -247,7 +247,8 @@ function PotentialTable({
         <summary>Competing uses of one hectare</summary>
         <p>
           One row assumes a single crop across the same physical hectares. Wetland and dryland rice are separate
-          options. Rows cannot be added. No area is assumed available for expansion. Places with zero matched hectares after rounding are omitted.
+          options. Rows cannot be added. No area is assumed available for expansion. Places with zero matched hectares
+          after rounding are omitted.
         </p>
         <p>
           <a href={cropSource('yield')}>GAEZ attainable yield</a> ×{' '}
