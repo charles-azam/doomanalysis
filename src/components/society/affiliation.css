@@ -1,0 +1,53 @@
+.soc-data .affiliation .faith-total {
+  color: inherit;
+  font-size: 1.04rem;
+  margin-bottom: 0.12rem;
+}
+.soc-data .affiliation .faith-rows {
+  max-height: 18.5rem;
+}
+.soc-data .affiliation .faith-rows th:first-child {
+  width: 52%;
+}
+.soc-data .affiliation .faith-rows td:last-child {
+  min-width: 5.2rem;
+}
+.soc-data .affiliation .faith-list {
+  max-height: 17rem;
+}
+.soc-data .affiliation .faith-list tbody tr:hover {
+  background-color: var(--wash);
+}
+.soc-data .affiliation .faith-list td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.soc-data .affiliation .soc-notes p {
+  line-height: 1.38;
+  margin-block: 0.45rem;
+}
+.soc-data .community-skip {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+  row-gap: 0.3rem;
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+}
+.soc-data .community-skip a {
+  color: var(--link);
+  text-decoration-color: #b6d2cb;
+  text-underline-offset: 0.14em;
+}
+@media (max-width: 620px) {
+  .soc-data .community-skip {
+    gap: 0.28rem 0.85rem;
+    font-size: 0.9rem;
+  }
+  .soc-data .affiliation .community-options select {
+    font-size: 0.92rem;
+  }
+  .soc-data .affiliation .community-options select:nth-child(2) {
+    max-width: min(100%, 13rem);
+  }
+}

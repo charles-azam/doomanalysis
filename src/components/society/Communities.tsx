@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { useData, useQuery } from './useData.ts'
 import { Waiting } from './Series.tsx'
+import Affiliation from './Affiliation.tsx'
 import Census from './Census.tsx'
 import Contacts from './Contacts.tsx'
 import CommunityStudies from './CommunityStudies.tsx'
@@ -12,6 +14,20 @@ import './communities.css'
 
 export default function Communities(desk: DeskProps) {
   const query = useQuery()
+  // Keep the map a reader is using in place when they pick another country.
+  const [first] = useState(
+    () =>
+      query.get('first') ||
+      (query.has('faith') || query.has('faithSource')
+        ? 'affiliation'
+        : query.has('contact')
+          ? 'contacts'
+          : desk.id === 'CHE' || desk.id === 'LBN'
+            ? 'cases'
+            : query.has('topic')
+              ? 'census'
+              : 'affiliation'),
+  )
   const result = useData<CommunitiesIndex>('communities')
   if (!result.data) return <Waiting {...result} label="community surveys" />
   const { index, surveys } = result.data
@@ -19,16 +35,35 @@ export default function Communities(desk: DeskProps) {
   const census = <Census key="census" desk={desk} index={index} />
   const contacts = <Contacts key="contacts" desk={desk} surveys={surveys} />
   const cases = <CommunityStudies key="cases" id={desk.id} />
-  const first = query.get('first')
-  const local = !surveys[desk.id] && (desk.id === 'CHE' || desk.id === 'LBN')
-  const national = first === 'census' || (!local && !surveys[desk.id])
   const hasSurvey = !!surveys[desk.id]
+  const local =
+    desk.id === 'FRA'
+      ? ['france', 'TeO2 survey']
+      : desk.id === 'LBN'
+        ? ['lebanon', 'Residents & citizens']
+        : desk.id === 'CHE'
+          ? ['switzerland', 'Language regions']
+          : null
+  const sections = [<Affiliation key="affiliation" {...desk} />, cases, hasSurvey ? contacts : null, census]
+  const links = [
+    ['affiliation', 'Religion'],
+    ...(local ? [local] : []),
+    ...(hasSurvey ? [['contacts', 'EU contacts']] : []),
+    ['census', 'National tables'],
+    ['access', 'Executive access'],
+    ...(!hasSurvey ? [['europe', 'EU contacts']] : []),
+  ]
   return (
     <div className="soc-data community">
-      {national && census}
-      {hasSurvey && contacts}
-      {cases}
-      {!national && census}
+      <nav className="community-skip" aria-label="Community figures">
+        {links.map(([id, text]) => (
+          <a href={'#' + id} key={id}>
+            {text}
+          </a>
+        ))}
+      </nav>
+      {sections.find((section) => section?.key === first)}
+      {sections.filter((section) => section?.key !== first)}
       <Executive {...desk} />
       <section className="community-block">
         <h3>{country} · Further sources</h3>
