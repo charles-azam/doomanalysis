@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
+import { published } from '../../model/atlas-sections.ts'
 import { mapScale } from '../../model/map-scale.ts'
 import {
   annualReading,
@@ -540,6 +541,7 @@ export default function Energy(props: DeskProps) {
         <a href={'/industries/wind/?country=' + id}>Wind</a>
         <a href={'/industries/batteries/?country=' + id}>Batteries</a>
         <a href={'/industries/nuclear/?country=' + id}>Nuclear</a>
+        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>}
         <a href={'/industries/oil/?country=' + id}>Oil</a>
         <a href={'/industries/natural-gas/?country=' + id}>Gas</a>
         <a href={'/industries/coal/?country=' + id}>Coal</a>

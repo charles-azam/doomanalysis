@@ -196,7 +196,11 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
               <a href={'/world/' + query}>Country statistics →</a>
             </>
           )}
-          {!isOil && <a href={'/planet/energy/' + query}>Resource potential →</a>}
+          {isOil ? (
+            <a href={'/planet/fuels/?fuel=oil&measure=reserves' + (place ? '&country=' + id : '')}>Oil reserves →</a>
+          ) : (
+            <a href={'/planet/energy/' + query}>Resource potential →</a>
+          )}
           <a href={'/industries/' + (isOil ? 'energy/' : 'oil/') + query + (place && isOil ? '#balance' : '')}>
             {isOil ? 'Energy' : 'Oil'} →
           </a>

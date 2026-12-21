@@ -18,6 +18,7 @@ const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   forests: lazy(() => import('./earth/Forests.tsx')),
   oceans: lazy(() => import('./resources/Oceans.tsx')),
   minerals: lazy(() => import('./resources/Minerals.tsx')),
+  fuels: lazy(() => import('./resources/Fuels.tsx')),
   energy: lazy(() => import('./resources/Energy.tsx')),
   population: lazy(() => import('./society/Population.tsx')),
   migration: lazy(() => import('./society/Migration.tsx')),

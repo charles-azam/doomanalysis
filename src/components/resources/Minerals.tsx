@@ -393,6 +393,7 @@ export default function Minerals(props: DeskProps) {
         <a href={'/industries/natural-gas/?country=' + id}>Natural gas</a>
         <a href={'/industries/coal/?country=' + id}>Coal</a>
         {published.includes('water') && <a href={'/planet/water/?country=' + id}>Freshwater →</a>}
+        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>}
         {published.includes('energy') && <a href={'/planet/energy/?country=' + id}>Energy potential →</a>}
       </p>
     </div>

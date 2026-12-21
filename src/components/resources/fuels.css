@@ -1,0 +1,480 @@
+.fuels .res-head > div,
+.fuels .earth-field-tools,
+.fuels .res-split > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.fuels .res-head select,
+.fuels .earth-field-tools select {
+  max-width: 100%;
+  font-size: 1rem;
+}
+.fuels h3 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+.fuels .res-table button.res-link,
+.fuels .res-line button.res-link,
+.fuels .fuel-ledger-row button.res-link {
+  text-align: left;
+  line-height: 1.2;
+}
+.fuels .res-table .fuel-selected > * {
+  background: #e7f2ef;
+  font-weight: bold;
+}
+.fuels .res-table .fuel-selected th {
+  padding-left: 0.28rem;
+}
+.fuel-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.36rem 0;
+  border-bottom: 1px solid #e4e9e5;
+  line-height: 1.2;
+}
+.fuel-ledger-row > :last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fuel-ledger-row a {
+  text-decoration: none;
+}
+.fuel-ledger-row a:hover {
+  text-decoration: underline;
+}
+.fuel-note {
+  margin-top: 0.55rem;
+}
+.fuel-note summary {
+  color: var(--link);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.fuel-grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0 1.6rem;
+}
+.fuel-filter {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  min-width: 0;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.fuel-filter input {
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.15rem 0.45rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b5c3bd;
+  background: #fff;
+}
+.fuels .res-table-wrap {
+  margin-top: 0.56rem;
+  max-height: 17.75rem;
+}
+.fuels .petroleum-list table {
+  min-width: 44rem;
+}
+.fuels .petroleum-list tbody tr td:nth-child(2) {
+  white-space: normal;
+  width: 23%;
+}
+.fuels .petroleum-list tbody tr td:nth-child(4) {
+  font-weight: bold;
+}
+.fuels .petroleum-list tbody tr th {
+  width: 33%;
+}
+.fuels .petroleum-list .res-table th:nth-child(2),
+.fuels .petroleum-list .res-table td:nth-child(2) {
+  text-align: left;
+}
+.fuels .petroleum-interval {
+  height: 0.18rem;
+  margin: 1rem 0.2rem 0.72rem;
+  position: relative;
+  background: #e7e5df;
+}
+.petroleum-interval div {
+  height: 100%;
+  position: absolute;
+  background: #946033;
+}
+.petroleum-interval b,
+.petroleum-interval i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  border: 1px solid white;
+  background: #512e1a;
+}
+.petroleum-interval i {
+  width: 0.26rem;
+  height: 0.98rem;
+}
+.petroleum-interval b {
+  width: 0.66rem;
+  height: 0.66rem;
+  border-radius: 100%;
+}
+.petroleum-ticks {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.petroleum-ticks > div {
+  display: flex;
+  gap: 0.03rem;
+  flex-direction: column;
+  text-align: center;
+}
+.petroleum-ticks > div:first-child {
+  text-align: left;
+}
+.petroleum-ticks > div:last-child {
+  text-align: right;
+}
+.petroleum-reading small,
+.norway-trend .res-line span {
+  color: var(--soft);
+}
+.petroleum-reading h3 {
+  margin-top: 0.28rem;
+  line-height: 1.18;
+  font-size: 1.22rem;
+}
+.petroleum-reading .res-foot:first-child {
+  margin-top: 0;
+}
+.petroleum-overlap button {
+  display: flex;
+  width: 100%;
+  gap: 0.65rem;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--link);
+  border-bottom: 1px solid var(--fine);
+  padding: 0.24rem 0.15rem;
+  line-height: 1.12;
+}
+.petroleum-overlap button[aria-pressed='true'] {
+  background: #f7ecdb;
+  font-weight: bold;
+}
+.petroleum-map {
+  min-width: 0;
+}
+.petroleum-map svg {
+  display: block;
+  width: 100%;
+  max-height: 25rem;
+  background: #eef4f3;
+}
+.petroleum-map .res-line {
+  padding-top: 0.35rem;
+}
+.norway-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 1.55rem;
+  align-items: start;
+}
+.fuel-field-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0.83rem 0 0;
+}
+.fuel-field-totals > div {
+  display: flex;
+  flex-direction: column;
+}
+.fuel-field-totals small {
+  color: var(--soft);
+}
+.fuel-field-totals a {
+  font-size: 1.23rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.fuel-field-totals a:hover {
+  text-decoration: underline;
+}
+.fuels .norway-list table {
+  min-width: 42rem;
+}
+.fuels .norway-list tbody th {
+  width: 23%;
+}
+.norway-trend {
+  line-height: 1.2;
+}
+.norway-key {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 1.1rem;
+  flex-wrap: wrap;
+  height: auto;
+  margin: 0.35rem 0 0;
+}
+.norway-key a {
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.norway-key a:hover {
+  text-decoration: underline;
+}
+.norway-key i {
+  display: inline-block;
+  width: 1.35rem;
+  border-top: 2px solid #14685f;
+  margin: 0 0.4rem 0.23em 0;
+}
+.norway-key .norway-water {
+  border-top: 2px dashed #68788f;
+}
+.norway-plot {
+  position: relative;
+  margin: 0.62rem 0.94rem 1.8rem 3.25rem;
+  height: 7.1rem;
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.norway-plot > div,
+.norway-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.norway-plot > div {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.norway-plot > span,
+.norway-plot > small {
+  position: absolute;
+  transform: translateY(-50%);
+  right: calc(100% + 0.42rem);
+  top: 6%;
+  font-size: inherit;
+}
+.norway-plot > div > span {
+  position: absolute;
+  transform: translateX(-50%);
+  top: calc(100% + 0.12rem);
+}
+.norway-plot b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 100%;
+  background: #14685f;
+  border: 1px solid white;
+}
+.fuels .oil-price-scale {
+  width: 32%;
+  min-width: 4rem;
+}
+.fuels .oil-price-scale span {
+  font-weight: normal;
+  color: var(--soft);
+}
+.fuels .oil-price-scale span:first-child {
+  float: left;
+}
+.oil-range {
+  height: 0.12rem;
+  margin: 0 0.1rem;
+  position: relative;
+  background: #d8e2de;
+}
+.oil-range i {
+  display: block;
+  height: 100%;
+  position: absolute;
+  background: #1b6a60;
+}
+.oil-range i::after,
+.oil-range i::before {
+  content: '';
+  display: block;
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 100%;
+  position: absolute;
+  top: 50%;
+  border: 1.5px solid #1b6a60;
+  transform: translate(-50%, -50%);
+  background: white;
+}
+.oil-range i::after {
+  background: #1b6a60;
+  left: 100%;
+}
+.orinoco-recovery {
+  margin-top: 0.6rem;
+}
+.orinoco-recovery > div:last-child {
+  background: #ede9e0;
+  height: 0.46rem;
+  margin: 0.28rem 0 0;
+}
+.orinoco-recovery i {
+  background: #86562f;
+  display: block;
+  height: 100%;
+}
+@media (max-width: 760px) {
+  .norway-grid {
+    grid-template-columns: 1fr;
+    gap: 0.98rem;
+  }
+  .petroleum-map svg {
+    max-height: 21rem;
+  }
+  .fuels .res-table.oil-price tr > * {
+    padding-left: 0.13rem;
+    padding-right: 0.13rem;
+  }
+  .fuels .oil-price-scale {
+    width: 24%;
+  }
+  .fuels .res-table-wrap {
+    max-height: 15rem;
+  }
+  .fuels .res-table-wrap tbody th:first-child {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    border-right: 1px solid #e3e5e2;
+  }
+  .fuels .res-table-wrap thead th:first-child {
+    left: 0;
+    z-index: 2;
+  }
+  .fuels .res-table-wrap .fuel-selected th:first-child {
+    background: #e7f2ef;
+  }
+  .fuel-field-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .fuel-ledger-row {
+    font-size: 0.96rem;
+  }
+  .fuels .petroleum-list tbody tr th {
+    width: 8.6rem;
+  }
+  .fuels .petroleum-list table {
+    min-width: 37.5rem;
+  }
+}
+@media (max-width: 399px) {
+  .fuels .res-table.oil-price {
+    font-size: 0.87rem;
+  }
+  .fuels .res-table.oil-price .oil-price-scale {
+    min-width: 3rem;
+  }
+}
+
+.boem-map svg {
+  width: 100%;
+  display: block;
+  margin: 0.38rem 0;
+}
+.boem-map .res-line a,
+.boem-map .boem-caption {
+  font-size: 0.96rem;
+}
+.boem-caption {
+  min-height: 1.55rem;
+}
+.boem-legend {
+  max-width: 32rem;
+  margin: 0.5rem auto 0;
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+.boem-legend > div:first-child {
+  height: 0.55rem;
+}
+.boem-legend > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.17rem;
+}
+.boem-tables {
+  margin-top: 0.95rem;
+}
+.boem-tables .sub {
+  margin: 0.25rem 0 0.58rem;
+}
+.fuels .boem-list {
+  max-height: 14.4rem;
+}
+.boem-bar {
+  width: 27%;
+}
+.boem-bar div {
+  height: 0.45rem;
+  background: #dde6e3;
+}
+.boem-bar i {
+  display: block;
+  height: 100%;
+  background: #14685f;
+}
+@media (max-width: 980px) {
+  .fuels .boem-tables .res-table tr > * {
+    padding-left: 0.24rem;
+    padding-right: 0.24rem;
+  }
+  .fuels .boem-bar {
+    width: 21%;
+  }
+}
+@media (max-width: 500px) {
+  .fuels .boem-tables .res-table tr > * {
+    padding-left: 0.14rem;
+    padding-right: 0.14rem;
+  }
+  .fuels .boem-tables .res-table .order-heading {
+    font-size: 0.84rem;
+  }
+  .fuels .boem-bar {
+    width: 17%;
+  }
+  .fuels .boem-map .res-line a,
+  .boem-map .boem-caption {
+    font-size: 0.88rem;
+  }
+}
+
+.fuel-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  font-size: 0.9rem;
+  margin: 0.64rem 0 0;
+}
+.fuels .res-rank-main {
+  flex-wrap: wrap;
+  row-gap: 0.2rem;
+}
+.fuels .res-rank-line a {
+  white-space: nowrap;
+}

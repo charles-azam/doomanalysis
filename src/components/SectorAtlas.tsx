@@ -455,6 +455,18 @@ export function SectorAtlas({
               Mineral reserves →
             </a>
           )}
+          {(slug === 'natural-gas' || slug === 'coal') && (
+            <a
+              href={
+                '/planet/fuels/?fuel=' +
+                (slug === 'coal' ? 'coal' : 'gas') +
+                '&measure=reserves' +
+                (target === 'WLD' ? '' : '&country=' + target)
+              }
+            >
+              Reserves →
+            </a>
+          )}
           {(slug === 'wind' || slug === 'solar' || slug === 'electricity') && (
             <a
               href={
