@@ -297,6 +297,9 @@ function Detail({
       </div>
       <div className="crop-line farm-input-link">
         <span>{name} · Farm inputs</span>
+        {id && places[id].inAtlas && (
+          <a href={'/planet/water/?country=' + id + '&measure=4250#account'}>Water account →</a>
+        )}
         <a
           href={
             '/industries/fertilizers/?measure=' +

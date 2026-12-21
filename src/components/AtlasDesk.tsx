@@ -13,14 +13,56 @@ import '../styles/atlas-desk.css'
 export type DeskProps = { id: string; choose: (next: string) => void; countries: Place[] }
 const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   climate: lazy(() => import('./earth/Climate.tsx')),
+  water: lazy(() => import('./earth/Water.tsx')),
   oceans: lazy(() => import('./resources/Oceans.tsx')),
+  minerals: lazy(() => import('./resources/Minerals.tsx')),
   population: lazy(() => import('./society/Population.tsx')),
+  migration: lazy(() => import('./society/Migration.tsx')),
   conflict: lazy(() => import('./relations/Conflict.tsx')),
+  relations: lazy(() => import('./relations/Relations.tsx')),
+}
+// A direct link can arrive before the chapter and its country data. Keep
+// its section aligned while the panels above it acquire their final height.
+function FollowChapterLink() {
+  useEffect(() => {
+    let stop = () => {}
+    function follow() {
+      stop()
+      const key = location.hash.slice(1)
+      if (!key) return
+      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+      const align = () => {
+        const node = document.getElementById(key)
+        if (!node || location.hash !== '#' + key) return
+        if (node instanceof HTMLDetailsElement) node.open = true
+        node.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+      const observer = new ResizeObserver(align)
+      observer.observe(document.body)
+      const expire = window.setTimeout(() => stop(), 6000)
+      function cancel() {
+        clearTimeout(expire)
+        observer.disconnect()
+        for (const event of events) window.removeEventListener(event, cancel)
+      }
+      stop = cancel
+      for (const event of events) window.addEventListener(event, cancel, { passive: true })
+      align()
+    }
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => {
+      stop()
+      window.removeEventListener('hashchange', follow)
+    }
+  }, [])
+  return null
 }
 export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries: Place[] }) {
   const [id, select] = useState('')
   const [turn, reset] = useState(0)
   const [where, setWhere] = useState('')
+  const [pair, setPair] = useState('')
   useEffect(() => {
     function record() {
       const q = new URL(location.href).searchParams
@@ -30,22 +72,42 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
         if (v) result.set(k, v)
       }
       setWhere(result.size ? '&' + result.toString() : '')
+      const linked = new URLSearchParams()
+      if (chapter === 'relations' || chapter === 'migration') {
+        const peer = q.get('partner')
+        if (peer && peer !== id && countries.some((c) => c.id === peer)) linked.set('partner', peer)
+        const year = q.get('year')
+        if (year && ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2024'].includes(year))
+          linked.set('year', year)
+        const product = q.get('product'),
+          flow = q.get('flow')
+        if (product && /^\d{4}$/.test(product)) linked.set('product', product)
+        if (flow === 'exports' || flow === 'imports') linked.set('flow', flow)
+      }
+      setPair(linked.size ? '&' + linked.toString() : '')
     }
     record()
-    window.addEventListener('atlas-position', record)
-    return () => window.removeEventListener('atlas-position', record)
-  }, [id, turn])
+    const events = ['atlas-position', 'society:location', 'popstate']
+    for (const name of events) window.addEventListener(name, record)
+    return () => {
+      for (const name of events) window.removeEventListener(name, record)
+    }
+  }, [id, turn, chapter, countries])
   const [book, title] = chapters[chapter]
   const country = countries.find((p) => p.id === id)
   useEffect(() => {
     const restore = () => {
-      select(placeInUrl({ url: new URL(location.href), countries, key: chapter }))
-      reset((n) => n + 1)
+      const requested = placeInUrl({ url: new URL(location.href), countries, key: chapter })
+      // Browsers also fire popstate on fragment navigation. Remounting
+      // the country page for an in-page link loses both data and position.
+      if (requested === id) return
+      select(requested)
+      if (id) reset((n) => n + 1)
     }
-    restore()
+    if (!id) restore()
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
-  }, [chapter, countries])
+  }, [chapter, countries, id])
   useEffect(() => {
     if (!id) return
     document.title =
@@ -98,7 +160,11 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
               key={key}
               href={
                 chapterPath({ key, id }) +
-                (['climate', 'population', 'water', 'land', 'forests', 'energy'].includes(key) ? where : '')
+                (['climate', 'population', 'water', 'land', 'forests', 'energy'].includes(key)
+                  ? where
+                  : key === 'relations' || key === 'migration'
+                    ? pair
+                    : '')
               }
             >
               {chapters[key][1]}
@@ -108,7 +174,10 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
       </nav>
       <Suspense fallback={<p className="sub">Loading {title.toLowerCase()}…</p>}>
         {country && Component ? (
-          <Component key={turn} id={id} choose={choose} countries={countries} />
+          <>
+            <Component key={turn} id={id} choose={choose} countries={countries} />
+            <FollowChapterLink key={'link' + turn} />
+          </>
         ) : (
           <p className="sub">Loading {title.toLowerCase()}…</p>
         )}

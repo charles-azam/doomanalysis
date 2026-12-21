@@ -513,6 +513,24 @@ function TradeExposure({ country, countries, extra, account, data }: Props & { a
                             {name} ↔ {label(r.id)} →
                           </a>
                         )}
+                        {names.has(r.id) && (
+                          <a
+                            href={
+                              '/societies/relations/?country=' +
+                              id +
+                              '&partner=' +
+                              r.id +
+                              '&year=' +
+                              productYear +
+                              '&product=' +
+                              r.code +
+                              '&flow=' +
+                              side
+                            }
+                          >
+                            Relations →
+                          </a>
+                        )}
                         {industry(id, r.code, side)}
                       </div>
                     </div>

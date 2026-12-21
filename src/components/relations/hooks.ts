@@ -10,6 +10,7 @@ export function update(values: Record<string, string | number | null>) {
     else url.searchParams.set(key, String(value))
   }
   history.replaceState(history.state, '', url)
+  window.dispatchEvent(new Event('atlas-position'))
 }
 
 export function stringChoice<T extends string>({

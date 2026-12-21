@@ -1,0 +1,72 @@
+import type { MagnitudeScale } from '../map-scale.ts'
+import { keyPosition } from './field.ts'
+import { quantity, type Snapshot, type SeriesBook, type RecordValue } from './observations.ts'
+export type Indicator = {
+  name: string
+  unit: string
+  ticks: number[]
+  note?: string
+  factor?: number
+  denominator?: string
+}
+export type Indicators = Record<string, Indicator>
+export function measure({
+  value,
+  baseline,
+  metric,
+}: {
+  value?: RecordValue
+  baseline?: RecordValue
+  metric: Indicator
+}) {
+  if (!value) return
+  if (metric.denominator && (!baseline || baseline[0] <= 0)) return
+  const denominator = metric.denominator ? baseline![0] : 1
+  return (value[0] / denominator) * (metric.factor ?? 1)
+}
+export function annual({ data, id, key, metric }: { data?: Snapshot; id: string; key: string; metric: Indicator }) {
+  const row = data?.[id]
+  return measure({ value: row?.[key], baseline: metric.denominator ? row?.[metric.denominator] : undefined, metric })
+}
+export function longitudinal({
+  data,
+  year,
+  key,
+  metric,
+}: {
+  data?: SeriesBook
+  year: number
+  key: string
+  metric: Indicator
+}) {
+  return measure({
+    value: data?.[key]?.[year],
+    baseline: metric.denominator ? data?.[metric.denominator]?.[year] : undefined,
+    metric,
+  })
+}
+const light = [230, 238, 205],
+  deep = [22, 41, 77]
+const palette = [light, [168, 213, 181], [75, 174, 157], [39, 129, 148], [42, 78, 124], deep]
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 })
+export function countryScale({ ticks, unit }: Indicator): MagnitudeScale {
+  const steps: [number, string][] = ticks.map((value) => [value, ''])
+  const position = (value: number) => keyPosition({ value, stops: steps })
+  const shade = (value?: number) => {
+    if (value == null) return '#e5e5e2'
+    const f = position(value) * (palette.length - 1)
+    const l = Math.floor(f),
+      r = Math.ceil(f)
+    return 'rgb(' + palette[l].map((v, i) => Math.round(v + (f - l) * (palette[r][i] - v))).join(',') + ')'
+  }
+  return {
+    unit,
+    position,
+    shade,
+    ticks: ticks.map((v) => ({ value: v, at: position(v), label: compact.format(v) })),
+    gradient: 'linear-gradient(to right,' + palette.map((v) => 'rgb(' + v.join(',') + ')').join(',') + ')',
+  }
+}
+export function labelFor({ value, unit }: { value?: number; unit: string }) {
+  return value == null ? '—' : quantity(value, 4) + (unit === '%' ? '%' : ' ' + unit)
+}

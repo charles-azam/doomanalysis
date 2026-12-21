@@ -413,3 +413,50 @@
     font-size: 18px;
   }
 }
+.earth-national {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(17rem, 1fr);
+  gap: 1.55rem;
+  align-items: start;
+}
+.earth-national > div {
+  min-width: 0;
+}
+.earth-national .earth-scroll {
+  height: clamp(12.5rem, 25vw, 20.8rem);
+}
+.earth-national .earth-scroll :is(td, th):first-child {
+  max-width: min(13.5vw, 12rem);
+}
+.earth-current {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem;
+  border-bottom: 1px solid var(--fine);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.11rem;
+}
+.earth-national + .earth-credit ~ .earth-series {
+  max-width: 44rem;
+  margin: 1.15rem auto;
+}
+@media (max-width: 800px) {
+  .earth-national {
+    display: block;
+  }
+  .earth-national > div + div {
+    margin-top: 1rem;
+  }
+  .earth-national .earth-scroll :is(td, th):first-child {
+    max-width: 38vw;
+  }
+  .earth-block > header .earth-field-tools {
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+  .earth-block > header .earth-field-tools select:first-child {
+    min-width: 0;
+  }
+}

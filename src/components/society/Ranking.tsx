@@ -34,10 +34,18 @@ export default function Ranking({
     <div className="soc-ranking">
       <div className="soc-rank-current">
         <h3>{selected ? selected.name : heading}</h3>
-        <a href={href} title={selected?.detail}>
-          {selected?.label ?? '—'}
-        </a>
-        <small>{selected ? '№ ' + selected.rank + ' of ' + ranked.length : 'No observation'}</small>
+        {selected && (
+          <a href={href} title={selected.detail}>
+            {selected.label}
+          </a>
+        )}
+        <small>
+          {selected
+            ? '№ ' + selected.rank + ' of ' + ranked.length
+            : chosen
+              ? 'No observation'
+              : ranked.length + ' mapped'}
+        </small>
       </div>
       <p className="soc-caption">{caption}</p>
       <input

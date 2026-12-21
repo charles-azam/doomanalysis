@@ -1,0 +1,357 @@
+.relations.pair-book h2 select {
+  max-width: min(23rem, 100%);
+  font-size: clamp(1.2rem, 2.1vw, 1.58rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.13;
+  color: var(--rl-ink);
+}
+.pair-book .rl-options {
+  gap: 0.55rem 0.95rem;
+}
+.pair-book .rl-options :is(a, button) {
+  font-size: 0.96rem;
+}
+.pair-book .pair-history {
+  border-top: 1px solid #222;
+}
+.pair-row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22%) minmax(0, 1fr) minmax(7.7rem, 13%);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--fine);
+  line-height: 1.13;
+}
+.pair-caption {
+  font-weight: 600;
+}
+.pair-caption small {
+  display: block;
+  margin-top: 0.18rem;
+  font-weight: 400;
+}
+.pair-number {
+  text-align: right;
+  font-size: 1.04rem;
+}
+.pair-number a {
+  font-weight: 600;
+}
+.pair-number a small {
+  font-weight: 400;
+  display: block;
+  margin-top: 0.06rem;
+}
+.pair-section {
+  border-top: 1px solid #b9c9c4;
+}
+.pair-track {
+  --bar: var(--rl-mark);
+  height: 2.55rem;
+  display: flex;
+  position: relative;
+  cursor: crosshair;
+  outline-offset: 2px;
+  box-shadow: inset 0 -1px 0 var(--rl-rule);
+}
+.pair-track:focus-visible {
+  outline: 1px solid var(--link);
+}
+.pair-track i {
+  position: relative;
+  flex: 1;
+}
+.pair-track i b {
+  background: var(--bar);
+  position: absolute;
+  inset: auto 10% 0;
+}
+.pair-track i.pair-cell-chosen {
+  background: var(--rl-pale);
+}
+.pair-track i.pair-cell-chosen:after {
+  content: '';
+  position: absolute;
+  inset: -0.28rem 50%;
+  background: #133c36a6;
+  width: 1px;
+  z-index: 1;
+}
+.pair-track i.pair-cell-chosen b {
+  background: var(--rl-ink);
+}
+.pair-track.pair-gold {
+  --bar: #8d6a41;
+}
+.pair-track.pair-ink {
+  --bar: #426281;
+}
+.pair-track.pair-dots b {
+  width: 2px;
+  left: 50%;
+  transform: translateX(-1px);
+}
+.pair-track.pair-dots b::after,
+.pair-track.pair-events b::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--bar);
+}
+.pair-track.pair-events {
+  box-shadow: none;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(50% - 0.5px),
+    var(--rl-rule) calc(50% - 0.5px),
+    var(--rl-rule) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+.pair-track.pair-events i b {
+  background: none;
+}
+.pair-track.pair-events b::after {
+  top: calc(50% - 0.22rem);
+  background: var(--rl-ink);
+  width: 0.44rem;
+  height: 0.44rem;
+}
+.pair-axis {
+  padding-block: 0.42rem;
+  border-bottom: none;
+}
+.pair-axis .pair-track {
+  height: 1.3rem;
+  box-shadow: none;
+  cursor: default;
+}
+.pair-axis .pair-caption {
+  font-weight: 400;
+  color: var(--soft);
+  font-size: 0.91rem;
+}
+.pair-tick {
+  font-size: 0.84rem;
+  color: var(--soft);
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.pair-year-marker {
+  position: absolute;
+  bottom: -0.4rem;
+  transform: translate(-46%, 0);
+  border-inline: 0.22rem solid transparent;
+  border-top: 0.33rem solid var(--rl-ink);
+}
+.pair-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--soft);
+  font-size: 0.87rem;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+  margin: 0.44rem 0;
+}
+.pair-note > span:last-child {
+  display: flex;
+  gap: 1.15rem;
+  font-size: 0.95rem;
+}
+.pair-year-readout {
+  padding: 0.6rem 0.8rem;
+  background: var(--wash);
+  border-left: 2px solid var(--rl-mark);
+  font-size: 0.96rem;
+  line-height: 1.24;
+}
+.pair-year-readout p {
+  margin-top: 0.18rem;
+}
+.pair-compare {
+  font-size: 0.94rem;
+  line-height: 1.28;
+}
+.pair-ballots td:first-child {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.pair-ballots td:nth-child(2) a {
+  text-decoration-color: #cddfd8;
+}
+.pair-ballots tr.pair-disagree {
+  background: #faf4eb;
+}
+.pair-ballots td:last-child,
+.pair-ballots td:nth-last-child(2) {
+  width: 12%;
+}
+.pair-ballots td:first-child {
+  width: 10%;
+}
+.pair-ballots td:first-child a {
+  text-decoration: none;
+}
+.pair-notes th:nth-child(2) {
+  width: 22%;
+  text-align: left;
+}
+.pair-notes tbody th {
+  font-weight: bold;
+}
+.pair-notes td:first-child {
+  white-space: nowrap;
+  width: 10%;
+}
+.pair-book .rl-table td small a {
+  color: var(--link);
+}
+.pair-book #military h3,
+.pair-book #treaties h3 {
+  margin-top: 1.3rem;
+}
+.pair-treaties,
+.pair-campaigns {
+  table-layout: fixed;
+}
+.pair-treaties th:first-child {
+  width: 21%;
+}
+.pair-treaties th:nth-child(2) {
+  width: 44%;
+}
+.pair-treaties summary {
+  color: var(--link);
+}
+.pair-campaigns th:first-child {
+  width: 20%;
+}
+.pair-campaigns th:nth-child(2) {
+  width: 21%;
+}
+.pair-campaigns th:nth-child(3) {
+  width: 32%;
+}
+@media (max-width: 980px) {
+  .pair-row {
+    grid-template-columns: 10.7rem minmax(0, 1fr) 6.7rem;
+    gap: 0.75rem;
+  }
+  .pair-caption {
+    font-size: 0.93rem;
+  }
+  .pair-tick.pair-minor {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .relations.pair-book h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.48rem;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .relations.pair-book h2 select {
+    min-width: 0;
+    flex: 1;
+  }
+  .pair-book .rl-options {
+    gap: 0.36rem 0.7rem;
+  }
+  .pair-book .rl-heading > .rl-options {
+    justify-content: space-between;
+  }
+  .pair-book .rl-options :is(a, button) {
+    font-size: 0.88rem;
+  }
+  .pair-book .pair-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 0.18rem 0.3rem;
+    padding: 0.32rem 0;
+  }
+  .pair-book .pair-caption {
+    font-size: 0.87rem;
+  }
+  .pair-track {
+    grid-area: 2/1/3/-1;
+    height: 1.65rem;
+    touch-action: pan-y pinch-zoom;
+  }
+  .pair-caption small {
+    display: inline;
+    margin-left: 0.42rem;
+    color: var(--soft);
+    font-size: 0.74rem;
+  }
+  .pair-number {
+    grid-area: 1/2;
+    font-size: 0.91rem;
+  }
+  .pair-number a small {
+    display: inline;
+    font-size: 0.74rem;
+  }
+  .pair-track.pair-events {
+    height: 1.2rem;
+  }
+  .pair-note {
+    font-size: 0.82rem;
+  }
+  .pair-year-readout {
+    font-size: 0.89rem;
+  }
+  .pair-tick:first-child {
+    transform: translate(0, -50%);
+  }
+  .pair-tick:nth-last-child(2) {
+    transform: translate(-100%, -50%);
+  }
+  .pair-tick {
+    font-size: 0.77rem;
+  }
+  .pair-book .pair-ballots,
+  .pair-book .pair-ballots td:first-child {
+    font-size: 0.82rem;
+  }
+  .pair-book .pair-treaties th:first-child {
+    width: 22%;
+  }
+  .pair-book .pair-ballots td:first-child {
+    white-space: normal;
+    width: 18%;
+  }
+  .pair-book .pair-ballots :is(td, th):last-child,
+  .pair-book .pair-ballots :is(td, th):nth-last-child(2) {
+    width: 16%;
+  }
+  .pair-book .rl-options input {
+    width: 100%;
+  }
+  .pair-book .rl-options select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 405px) {
+  .pair-caption small {
+    font-size: 0.69rem;
+  }
+  .pair-book .pair-caption {
+    font-size: 0.82rem;
+  }
+  .pair-number {
+    font-size: 0.86rem;
+  }
+}

@@ -114,6 +114,9 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
               >
                 {active.name} →
               </a>
+              {measures[0].code === 'materials-water' && (
+                <a href={'/planet/water/?country=' + active.id}>River basins →</a>
+              )}
               <a href={'/economy/?country=' + active.id}>All goods trade →</a>
             </div>
             <div className="cross">

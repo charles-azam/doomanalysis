@@ -1,0 +1,169 @@
+.earth-basin select {
+  font-weight: bold;
+  font-size: 1.13rem;
+  width: 100%;
+}
+.earth-basin .earth-scroll {
+  max-height: 18.75rem;
+  margin: 0.5rem 0;
+}
+.earth-basin table {
+  font-size: 0.92rem;
+}
+.earth-basin td,
+.earth-basin th {
+  padding: 0.32rem 0.3rem;
+}
+.earth-basin .earth-scroll :is(td, th):first-child {
+  max-width: 7rem;
+}
+.earth-water-ratios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.3rem 0;
+}
+.earth-water-ratios > div {
+  border-left: 1px solid var(--fine);
+  padding-left: 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: baseline;
+  align-items: baseline;
+  gap: 0.22rem;
+}
+.earth-water-ratios > div:first-child {
+  border: 0;
+  padding: 0;
+}
+.earth-water-ratios b {
+  font-size: 1.45rem;
+}
+.earth-water-ratios small {
+  grid-column: span 2;
+  font-size: 0.95rem;
+}
+.delivery-line,
+.water-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.32rem 0;
+}
+.water-entry a {
+  text-decoration-color: transparent;
+}
+.water-entry small {
+  display: inline-block;
+  text-align: right;
+  width: 1em;
+  font-size: 0.8rem;
+}
+.water-entry.addition {
+  font-weight: bold;
+}
+.earth-water-egypt {
+  margin: 0.8rem 0 0.4rem;
+  line-height: 1.34;
+}
+.earth-water-egypt p {
+  display: inline;
+  margin-left: 0.85rem;
+}
+.delivery-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 4fr) minmax(0, 5fr);
+  gap: 1rem 2rem;
+  margin: 0.75rem 0;
+}
+.delivery-line button {
+  font-size: 0.94rem;
+  color: var(--link);
+}
+.delivery-grid label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 4.7rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.17rem 0;
+}
+.delivery-grid label input {
+  margin: 0;
+  padding: 0.24rem;
+  text-align: right;
+}
+.delivery-grid label input[aria-invalid='true'] {
+  border-color: #9f1127;
+}
+.delivery-grid label span:last-child {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.delivery-grid svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.7rem;
+  max-width: 33rem;
+  font-size: 15px;
+}
+.earth-delivery .earth-pair h3 {
+  margin: 0.42rem 0 0.25rem;
+}
+.delivery-grid a[href='#pump'] {
+  color: #895020;
+}
+@media (max-width: 850px) {
+  .earth-basin .earth-scroll {
+    max-height: 12.2rem;
+  }
+  .earth-basin .earth-scroll :is(td, th):first-child {
+    max-width: 44vw;
+  }
+  .earth-water-ratios {
+    gap: 0.6rem;
+  }
+  .earth-water-ratios > div {
+    display: block;
+    padding-left: 0.6rem;
+  }
+  .earth-water-ratios small {
+    display: block;
+  }
+}
+@media (max-width: 730px) {
+  .delivery-grid,
+  .earth-water-ratios {
+    display: block;
+  }
+  .earth-water-ratios > div,
+  .earth-water-ratios > div:first-child {
+    padding: 0.28rem 0;
+    display: grid;
+    border-left: 0;
+    border-bottom: 1px solid var(--fine);
+  }
+  .earth-water-ratios small {
+    font-size: 0.88rem;
+  }
+  .delivery-grid > div + div {
+    margin-top: 1rem;
+  }
+  .delivery-grid label {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 4rem;
+    font-size: 0.94rem;
+  }
+  .delivery-grid svg {
+    font-size: 17px;
+  }
+  .earth-block > header h2 {
+    font-size: 1.45rem;
+  }
+  .earth-water-egypt p {
+    display: block;
+    margin-left: 0;
+  }
+}

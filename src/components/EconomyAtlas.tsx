@@ -302,6 +302,20 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
           {destination ? (
             <>
               {!product && <a href="#products">Products ↓</a>}
+              <a
+                href={
+                  '/societies/relations/?country=' +
+                  id +
+                  '&partner=' +
+                  target +
+                  '&year=' +
+                  period +
+                  (product ? '&product=' + product : '') +
+                  (sort !== 'total' ? '&flow=' + sort : '')
+                }
+              >
+                Relations →
+              </a>
               <button type="button" className="to-world" onClick={() => showMap(target)}>
                 Explore {destination.name} →
               </button>

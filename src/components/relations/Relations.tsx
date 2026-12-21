@@ -1,0 +1,122 @@
+import { useState } from 'react'
+import type { DeskProps } from '../AtlasDesk.tsx'
+import type { StockProfile } from '../../model/society/migration.ts'
+import type { Dossier } from '../../model/relations/conflict.ts'
+import {
+  calendar,
+  initialPartner,
+  pairedSeries,
+  tradeFilters,
+  type Goods,
+  type Treaties,
+  type Votes,
+} from '../../model/relations/pairs.ts'
+import { diplomacy } from '../../data/atlas/relations/diplomacy.ts'
+import { Loading, YearPicker } from './Common.tsx'
+import { asYear, param, update, useFile } from './hooks.ts'
+import PairArchive from './PairArchive.tsx'
+import PairTimeline from './PairTimeline.tsx'
+import Voting from './Voting.tsx'
+import './pair.css'
+
+export default function Relations({ id, countries }: DeskProps) {
+  const [year, selectYear] = useState(() => asYear({ min: 1946, max: 2026, initial: 2024 }))
+  const [pair, select] = useState(() => ({ id, partner: param('partner') }))
+  const stock = useFile<StockProfile>('/atlas/society/migration/' + id + '.json')
+  const history = useFile<Dossier>('/atlas/relations/conflict/' + id + '.json')
+  const votes = useFile<Votes>('/atlas/relations/votes.json')
+  const goods = useFile<Goods>('/atlas/relations/goods/' + id + '.json')
+  const treaties = useFile<Treaties>('/atlas/relations/treaties.json')
+  if (!goods.data) return <Loading what="bilateral trade" request={goods} />
+  if (!stock.data) return <Loading what="residence data" request={stock} />
+  if (!votes.data) return <Loading what="voting records" request={votes} />
+  if (!treaties.data) return <Loading what="trade agreements" request={treaties} />
+  if (!history.data) return <Loading what="conflict records" request={history} />
+  const available = countries.map((p) => p.id)
+  const partner = initialPartner({ id, requested: pair.id === id ? pair.partner : '', available, goods: goods.data })
+  const names = Object.fromEntries(countries.map((p) => [p.id, p.name]))
+  const home = names[id],
+    peer = names[partner]
+  const setYear = (next: number) => {
+    selectYear(next)
+    update({ country: id, partner, year: next })
+  }
+  const choosePartner = (next: string) => {
+    if (next === id || !available.includes(next)) return
+    select({ id, partner: next })
+    update({ country: id, partner: next, year })
+  }
+  const notes = diplomacy({ id, partner })
+  const series = pairedSeries({
+    id,
+    partner,
+    history: history.data,
+    votes: votes.data,
+    goods: goods.data,
+    treaties: treaties.data,
+    stock: stock.data,
+  })
+  const other = id === 'FRA' ? (partner === 'DZA' ? 'DEU' : 'DZA') : ''
+  return (
+    <div className="relations pair-book">
+      <div className="rl-heading">
+        <h2>
+          Relations with{' '}
+          <select aria-label="Partner country" value={partner} onChange={(e) => choosePartner(e.target.value)}>
+            {countries
+              .filter((p) => p.id !== id)
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+          </select>
+        </h2>
+        <div className="rl-options">
+          {other && (
+            <button type="button" className="rl-link" onClick={() => choosePartner(other)}>
+              {names[other]}
+            </button>
+          )}
+          <a
+            href={
+              '/societies/relations/?country=' +
+              partner +
+              '&partner=' +
+              id +
+              '&year=' +
+              year +
+              tradeFilters({ product: param('product'), flow: param('flow') })
+            }
+          >
+            Reverse pair
+          </a>
+          <YearPicker year={year} years={calendar} pick={setYear} label="Year of comparison" />
+        </div>
+      </div>
+      <p className="sub">
+        {home} ({id}) and {peer} ({partner}) · Select a year to compare the records
+      </p>
+      <PairTimeline
+        id={id}
+        partner={partner}
+        home={home}
+        peer={peer}
+        year={year}
+        setYear={setYear}
+        series={series}
+        notes={notes}
+      />
+      <Voting
+        votes={votes.data}
+        id={id}
+        partner={partner}
+        countries={countries}
+        year={year}
+        setYear={setYear}
+        choosePartner={choosePartner}
+      />
+      <PairArchive series={series} id={id} year={year} actors={history.data.actors} notes={notes} pick={setYear} />
+    </div>
+  )
+}

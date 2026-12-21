@@ -34,7 +34,16 @@ export const chapters = {
 } as const
 export type Chapter = keyof typeof chapters
 export const catalogue = Object.keys(chapters) as Chapter[]
-export const published: Chapter[] = ['climate', 'oceans', 'population', 'conflict']
+export const published: Chapter[] = [
+  'climate',
+  'water',
+  'oceans',
+  'minerals',
+  'population',
+  'migration',
+  'conflict',
+  'relations',
+]
 export function chapterSlug(key: Chapter) {
   return key === 'climate' || key === 'population' ? undefined : key
 }

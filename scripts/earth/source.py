@@ -44,3 +44,16 @@ def publish(*, path: str, data: object) -> None:
     file = PUBLIC / path
     file.parent.mkdir(exist_ok=True, parents=True)
     file.write_text(data=json.dumps(obj=data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))+"\n")
+
+def book(*, name: str, numbers: dict[str, dict[str, dict[int, tuple[float,str]]]],
+         definitions: dict[str,tuple[str,str]], flags: dict[str,str], original: dict[str,str]) -> None:
+    data = json.dumps(obj=numbers, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    (DATA / f"{name}.json.gz").write_bytes(data=gzip.compress(data=data.encode(),compresslevel=9,mtime=0))
+    inventory: dict[str,tuple[str,str,int,int,int,int]] = {}
+    for code,(label,unit) in definitions.items():
+        series = [codes[code] for codes in numbers.values() if code in codes]
+        dates = [year for region in series for year in region]
+        inventory[code] = label,unit,min(dates),max(dates),len(series),len(dates)
+    metadata = dict(variables=inventory, flags=flags,original=original)
+    (DATA / f"{name}.json").write_text(data=json.dumps(obj=metadata,sort_keys=True,ensure_ascii=False,indent=2)+"\n")
+    print(name,len(numbers),"economies",len(definitions),"variables")

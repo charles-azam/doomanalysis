@@ -393,6 +393,27 @@ export function SectorAtlas({
                 : years
   const names = new Map(places.map((p) => [p.id, p.name]))
   const target = extra[id] ? 'WLD' : id
+  const mineral = (
+    {
+      copper: 'copper',
+      steel: 'iron',
+      aluminium: 'bauxite',
+      batteries: 'lithium',
+      fertilizers: metric.startsWith('k') ? 'potash' : 'phosphate',
+      'critical-minerals':
+        (
+          {
+            cobalt: 'cobalt',
+            refCobalt: 'cobalt',
+            nickel: 'nickel',
+            lithium: 'lithium',
+            copper: 'copper',
+            refCopper: 'copper',
+            graphite: 'graphite',
+          } as Record<string, string>
+        )[metric] ?? 'lithium',
+    } as Record<string, string>
+  )[slug]
   const related = slug === 'natural-gas' || slug === 'electricity' || slug === 'coal' || slug === 'nuclear'
   return (
     <section className="energy-atlas" id="balance">
@@ -427,6 +448,11 @@ export function SectorAtlas({
               }
             >
               Supply chains →
+            </a>
+          )}
+          {mineral && (
+            <a href={'/planet/minerals/?mineral=' + mineral + (target === 'WLD' ? '' : '&country=' + target)}>
+              Mineral reserves →
             </a>
           )}
           {(isPowerSector(slug) || slug === 'electricity') && <a href="#grid-week">Hourly grid ↓</a>}

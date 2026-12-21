@@ -82,15 +82,17 @@ function cursorPoint(el: SVGSVGElement, x: number, y: number): Coordinate {
   const rect = el.getBoundingClientRect()
   return [((x - rect.left) * wide) / rect.width, ((y - rect.top) * tall) / rect.height]
 }
-function urlView() {
+function urlView(initial?: View) {
   const url = new URL(location.href)
   const [k, x, y] = (url.searchParams.get('view') ?? '').split(',').map(Number)
+  if (initial && !url.searchParams.has('view') && !positionInUrl(url)) return initial
   return [k, x, y].every(Number.isFinite) && k > 0 ? fit({ x, y, k }) : globalView
 }
 
 export type FieldReadout = { point: Coordinate; value?: number; cell: Coordinate; loading: boolean }
 type MapProps = DeskProps & {
   layer: FieldLayer
+  initial?: View
   onPin?: (point: Coordinate) => void
   children?: ReactNode | ((info: FieldReadout) => ReactNode)
   streams?: boolean
@@ -105,6 +107,7 @@ export default function FieldMap({
   choose,
   countries,
   layer,
+  initial,
   children,
   heading,
   tools,
@@ -117,7 +120,7 @@ export default function FieldMap({
   const svg = useRef<SVGSVGElement>(null)
   const raster = useRef<HTMLCanvasElement>(null)
   const tip = useRef<HTMLDivElement>(null)
-  const [view, setView] = useState(urlView)
+  const [view, setView] = useState(() => urlView(initial))
   const [place, setPlace] = useState(id)
   const pointer = useRef<{ id: number; start: Coordinate; last: Coordinate; moved: boolean } | undefined>(undefined)
   const [, refresh] = useState(0)
@@ -173,11 +176,11 @@ export default function FieldMap({
   }, [colors, data, layer.width, shade, view])
   useEffect(() => {
     const u = new URL(location.href)
-    if (view.k === 1) u.searchParams.delete('view')
+    if (view.k === 1 && !initial) u.searchParams.delete('view')
     else u.searchParams.set('view', [view.k, view.x, view.y].map((x) => Number(x.toFixed(3))).join(','))
     if (u.href !== location.href) history.replaceState(null, '', u)
     window.dispatchEvent(new Event('atlas-position'))
-  }, [view])
+  }, [view, initial])
   useEffect(() => {
     const el = svg.current
     if (!el) return
