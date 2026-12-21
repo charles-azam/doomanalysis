@@ -1,5 +1,6 @@
 import { useState, type ComponentType } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
+import { LebanonDisplacement } from '../society/LebanonDisplacement.tsx'
 import { published } from '../../model/atlas-sections.ts'
 import { eu, references as links } from '../../data/atlas/relations/lebanon-history.ts'
 import {
@@ -137,7 +138,10 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
           />
           <p className="rl-smallsub">
             <a href={links.registrations}>New registrations stopped in May 2015.</a> People absent from the register can
-            still live in Lebanon.
+            still live in Lebanon.{' '}
+            <a href="/societies/migration/?country=LBN&partner=SYR&asylumYear=2026&asylumUnit=country#refugees">
+              Wider coverage in June 2026 →
+            </a>
           </p>
           <dl className="lb-population">
             <div>
@@ -155,6 +159,7 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
             <a href={links.palestinian}>27,932 held Lebanese citizenship</a>.
           </p>
           <h3>Displaced within Lebanon</h3>
+          <LebanonDisplacement />
           <div className="lb-idps">
             {displaced.map(([y, v]) => (
               <div key={y}>
@@ -172,7 +177,16 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
           </div>
           <p className="rl-smallsub">
             <a href={links.definitions}>UNHCR</a> · People at year end. Four positive entries in 1975–2025. Other years
-            are left blank.
+            are left blank.{' '}
+            <a
+              href={
+                '/societies/migration/?country=LBN&cause=conflict&measure=moves&displacedYear=' +
+                (year >= 2008 ? Math.min(year, 2025) : 2025) +
+                '#displacement'
+              }
+            >
+              IDMC · Moves during the year →
+            </a>
           </p>
         </div>
       </div>

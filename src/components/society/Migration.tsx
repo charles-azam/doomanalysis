@@ -30,6 +30,8 @@ import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
 import Ranking from './Ranking.tsx'
 import Registers from './Registers.tsx'
+import Protection from './Protection.tsx'
+import Displacement from './Displacement.tsx'
 import './society.css'
 import './migration.css'
 
@@ -195,7 +197,7 @@ function StockMap({ view }: { view: View }) {
   const complete = countries.filter((c) => atlas.places[c.id]?.residents[index] != null).length
   const title = world ? 'Migrant population' : who
   return (
-    <section>
+    <section id="stocks">
       <div className="soc-row migration-heading">
         <h2>International migrants</h2>
         <div className="migration-tools">
@@ -514,7 +516,7 @@ function AllPartners({ view }: { view: View }) {
 function Notes({ view }: { view: View }) {
   const { name, peer, partner, id, atlas } = view
   return (
-    <section id="stock-method">
+    <section>
       <div className="chapter">
         <h3>Coverage & sources</h3>
         <a href={internationalStock}>International Migrant Stock 2024 ↗</a>
@@ -556,7 +558,7 @@ function Notes({ view }: { view: View }) {
   )
 }
 
-export default function Migration(desk: DeskProps) {
+function Stocks(desk: DeskProps) {
   const query = useQuery()
   const directory = useData<StockAtlas>('migration')
   const comparison = useData<StockProfile>('migration/' + desk.id)
@@ -598,7 +600,7 @@ export default function Migration(desk: DeskProps) {
     peer: names.get(partner) ?? atlas.places[partner]?.name ?? '',
   }
   return (
-    <div className="soc-data">
+    <>
       <StockMap view={view} />
       {hasData && (
         <>
@@ -606,8 +608,40 @@ export default function Migration(desk: DeskProps) {
           <AllPartners key={desk.id + scope + view.unit} view={view} />
         </>
       )}
-      <Registers {...desk} />
-      <Notes view={view} />
+      <details className="soc-notes" id="stock-method">
+        <summary>UN migrant stock · Sources & definitions</summary>
+        <Notes view={view} />
+      </details>
+    </>
+  )
+}
+
+function focused(desk: DeskProps, anchor: string): DeskProps {
+  return {
+    ...desk,
+    choose: (next: string) => {
+      desk.choose(next)
+      if (next === desk.id) return
+      // Keep the selected lower map in view as the sections above it change height.
+      history.replaceState(history.state, '', '#' + anchor)
+      window.dispatchEvent(new Event('hashchange'))
+    },
+  }
+}
+
+export default function Migration(desk: DeskProps) {
+  return (
+    <div className="soc-data">
+      <nav className="migration-skip" aria-label="Migration figures">
+        <a href="#stocks">Migrant stock</a>
+        <a href="#refugees">Refugees & asylum</a>
+        <a href="#displacement">Internal displacement</a>
+        <a href="#registers">Birthplace & citizenship</a>
+      </nav>
+      <Stocks {...desk} />
+      <Protection {...focused(desk, 'refugees')} />
+      <Displacement {...focused(desk, 'displacement')} />
+      <Registers {...focused(desk, 'registers')} />
     </div>
   )
 }

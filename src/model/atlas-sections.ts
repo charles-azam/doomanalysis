@@ -64,7 +64,22 @@ export function placeInUrl({ url, countries, key }: { url: URL; countries: Place
 export function changePlace({ url, id }: { url: URL; id: string }) {
   const next = new URL(url)
   next.searchParams.set('country', id)
-  for (const k of ['lat', 'lon', 'partner', 'peer']) next.searchParams.delete(k)
+  for (const k of ['lat', 'lon']) next.searchParams.delete(k)
+  // Keep the other side of a comparison when the reader changes home country.
+  // Choosing the counterpart itself switches sides.
+  for (const key of ['partner', 'peer']) {
+    const other = url.searchParams.get(key),
+      original = url.searchParams.get('country')
+    if (!other) continue
+    if (!/^\/societies\/(migration|relations|politics)\/$/.test(url.pathname)) {
+      next.searchParams.delete(key)
+      continue
+    }
+    if (other === id) {
+      if (original && original !== id) next.searchParams.set(key, original)
+      else next.searchParams.delete(key)
+    }
+  }
   if (
     ![
       '#land-comparison',
@@ -88,6 +103,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#market',
       '#potential',
       '#registers',
+      '#refugees',
+      '#displacement',
       '#partners',
     ].includes(next.hash)
   )

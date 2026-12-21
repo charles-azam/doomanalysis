@@ -377,6 +377,17 @@ export default function Climate(props: DeskProps) {
               </a>
             ),
         )}
+        <a
+          href={
+            '/societies/migration/?country=' +
+            id +
+            '&cause=disaster&measure=moves&displacedYear=' +
+            (year >= 2008 ? year : 2025) +
+            '#displacement'
+          }
+        >
+          Disaster displacement →
+        </a>
       </div>
       <section className="earth-block">
         <header>

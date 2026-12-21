@@ -376,6 +376,20 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
       )}
       <ConflictSources events />
       <div className="foot">
+        <a href={'/societies/migration/?country=' + id + '&asylumYear=' + year + '#refugees'}>Refugees in {year} →</a>
+        {year >= 2008 && (
+          <a
+            href={
+              '/societies/migration/?country=' +
+              id +
+              '&cause=conflict&measure=moves&displacedYear=' +
+              year +
+              '#displacement'
+            }
+          >
+            Internal displacement →
+          </a>
+        )}
         {published.includes('relations') && (
           <a href={'/societies/relations/?country=' + id + '&year=' + (date || year)}>
             Relations with other countries →

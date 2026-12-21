@@ -126,3 +126,14 @@ test('derived changes match raw fields and exclude insufficient station coverage
       assert.equal(count, key === 'pre' ? (which === '91' ? 56003 : 46222) : which === '91' ? 66988 : 64547)
     }
 })
+
+test('changing the home country holds a counterpart fixed or reverses the pair', () => {
+  const url = new URL(
+    'https://doomanalysis.com/societies/migration/?country=LBN&partner=SYR&asylumYear=2026&asylumUnit=country#refugees',
+  )
+  assert.equal(changePlace({ url, id: 'JOR' }).searchParams.get('partner'), 'SYR')
+  assert.equal(changePlace({ url, id: 'SYR' }).searchParams.get('partner'), 'LBN')
+  assert.equal(changePlace({ url, id: 'JOR' }).hash, '#refugees')
+  const compare = new URL('https://doomanalysis.com/societies/politics/?country=LBN&peer=CHE&year=2020')
+  assert.equal(changePlace({ url: compare, id: 'CHE' }).searchParams.get('peer'), 'LBN')
+})

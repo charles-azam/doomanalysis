@@ -3,7 +3,7 @@ import { useState, type PointerEvent } from 'react'
 type Line = {
   label: string
   values: (number | null | undefined)[]
-  href: string
+  href: string | ((date: number) => string)
 }
 
 export function Waiting({ failed, retry, label }: { failed: boolean; retry: () => void; label: string }) {
@@ -31,6 +31,8 @@ export function Series({
   title,
   unit,
   format,
+  dateLabel = String,
+  tickLabel = String,
   zero = false,
 }: {
   years: number[]
@@ -40,6 +42,8 @@ export function Series({
   title: string
   unit: string
   format: (value?: number | null, full?: boolean) => string
+  dateLabel?: (date: number) => string
+  tickLabel?: (date: number) => string
   zero?: boolean
 }) {
   const [hover, inspect] = useState<number>()
@@ -67,13 +71,19 @@ export function Series({
     return years.reduce((best, yr) => (Math.abs(x(yr) - at) < Math.abs(x(best) - at) ? yr : best))
   }
   const valueText = (date: number) =>
-    date + ' · ' + lines.map((line) => line.label + ' ' + format(line.values[years.indexOf(date)], true)).join(' · ')
+    dateLabel(date) +
+    ' · ' +
+    lines.map((line) => line.label + ' ' + format(line.values[years.indexOf(date)], true)).join(' · ')
   return (
     <section className="soc-series" aria-label={title}>
       <div className="soc-readout">
-        <b>{active}</b>
+        <b>{dateLabel(active)}</b>
         {lines.map((line, n) => (
-          <a key={n} href={line.href} title={format(line.values[index], true)}>
+          <a
+            key={n}
+            href={typeof line.href === 'string' ? line.href : line.href(active)}
+            title={format(line.values[index], true)}
+          >
             {line.label} <b>{format(line.values[index])}</b>
           </a>
         ))}
@@ -159,7 +169,7 @@ export function Series({
         </svg>
         {labels.map((date) => (
           <span key={date} className="soc-date" style={{ left: x(date) + '%' }}>
-            {date}
+            {tickLabel(date)}
           </span>
         ))}
       </div>
