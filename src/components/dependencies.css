@@ -1,0 +1,320 @@
+.dep-heading {
+  margin: 1.35rem 0 0.45rem;
+}
+.dep-heading > a {
+  font-size: 0.96rem;
+}
+.dep-modes {
+  display: flex;
+  margin-right: auto;
+  gap: 1rem;
+  margin-left: 0.85rem;
+}
+.dep-modes button {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--fine);
+  color: var(--soft);
+}
+.dep-modes button[aria-pressed='true'] {
+  color: var(--link);
+  font-weight: bold;
+  border-color: currentColor;
+}
+.dep-map {
+  align-items: start;
+}
+.country-economy .lead-line,
+.relation-line,
+.supply-line,
+.passage-line {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  column-gap: 0.7rem;
+  row-gap: 0.1rem;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.43rem 0.15rem;
+  line-height: 1.26;
+}
+.country-economy .lead-line {
+  grid-template-columns: minmax(0, 1.08fr) 3.25rem 4.65rem minmax(0, 1.35fr);
+  font-size: 0.94rem;
+  column-gap: 0.4rem;
+}
+.lead-line > :first-child,
+.relation-line > :nth-child(-n + 2),
+.supply-line > :first-child,
+.passage-line > :first-child,
+.lead-line > :last-child {
+  text-align: left;
+}
+.lead-line > :first-child,
+.relation-line > :first-child,
+.supply-line > :first-child,
+#links .foot button,
+.more-links {
+  color: var(--link);
+}
+.lead-line > :last-child,
+.relation-line > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lead-line b,
+.relation-line b,
+.supply-line b {
+  font-weight: normal;
+}
+.lead-line b,
+.relation-line > :nth-child(6),
+.passage-line > :nth-child(3) {
+  background: linear-gradient(to right, #dbebe6, #dbebe6) no-repeat;
+  padding-right: 0.12rem;
+}
+.lead-line small {
+  color: var(--soft);
+}
+.lead-list button:is([aria-pressed='true'], :hover),
+.relations summary:hover,
+.supply-list summary:hover,
+.passage-list > div:hover,
+.country-economy details[open] > .relation-line,
+.country-economy details[open] > .supply-line {
+  background: var(--wash);
+}
+.lead-list {
+  max-height: 19rem;
+}
+.country-economy #links {
+  border-top: 1px solid #222;
+  padding-top: 1rem;
+}
+.country-economy #links h3 {
+  margin-right: auto;
+}
+.country-economy .foot input {
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+}
+.country-economy #links select {
+  color: var(--link);
+}
+.country-economy .foot a {
+  font-size: 0.95rem;
+}
+.relation-line {
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.28fr) 0.83fr repeat(3, 0.72fr) 0.6fr;
+}
+.relation-line > :nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.relations {
+  max-height: 22rem;
+}
+.relation-line::-webkit-details-marker,
+.supply-line::-webkit-details-marker {
+  display: none;
+}
+summary.relation-line > :first-child::before,
+summary.supply-line > :first-child::before {
+  content: '+ ';
+  font-weight: bold;
+}
+[open] > summary.relation-line > :first-child::before,
+[open] > summary.supply-line > :first-child::before {
+  content: '− ';
+}
+.country-economy .more-links {
+  width: 100%;
+  padding: 0.55rem 0;
+}
+.rel-detail,
+.supply-detail {
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.3rem;
+  background: #f8faf8;
+  border-bottom: 1px solid var(--fine);
+  font-size: 0.95rem;
+}
+.rel-detail > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem 1.2rem;
+  margin: 0.25rem 0;
+}
+.supply-line {
+  grid-template-columns: minmax(0, 2.25fr) repeat(4, 1fr) 1.35fr 1.1fr;
+}
+.supply-line svg {
+  width: 100%;
+  max-height: 1.8rem;
+}
+.supply-line b.exported {
+  color: #1d6254;
+}
+.supply-line b.imported {
+  color: #964c2a;
+}
+
+.dep-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+}
+.country-economy a.supply-years {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  margin-top: 0.45rem;
+}
+.supply-years > span {
+  display: grid;
+  grid-template-columns: 0.7fr repeat(4, 1fr) 1.15fr;
+  text-align: right;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.19rem 0;
+  border-top: 1px solid var(--fine);
+}
+.supply-years > span:hover {
+  background: var(--wash);
+}
+.supply-years b {
+  color: var(--link);
+  font-weight: normal;
+}
+.supply-years > span > :first-child {
+  text-align: left;
+}
+.food-list {
+  max-height: 21rem;
+}
+.passage-line {
+  grid-template-columns: minmax(0, 2fr) 1fr 1.25fr 1fr;
+}
+.passage-list {
+  max-height: 14rem;
+}
+@media (max-width: 980px) {
+  .country-economy .lead-line {
+    font-size: 0.86rem;
+    grid-template-columns: minmax(0, 1.1fr) 2.8rem 4.4rem minmax(0, 1fr);
+  }
+  .country-economy :is(.relation-line, .supply-line, .passage-line) {
+    font-size: 0.93rem;
+    column-gap: 0.45rem;
+  }
+}
+@media (max-width: 760px) {
+  .dep-heading {
+    margin-top: 0.95rem;
+  }
+  .dep-modes {
+    margin: 0;
+    gap: 0.8rem;
+  }
+  .country-economy .lead-list {
+    max-height: 11rem;
+  }
+  .country-economy .dep-map {
+    gap: 0.65rem;
+  }
+  .country-economy .foot input {
+    font-size: 0.92rem;
+    max-width: 100%;
+    flex: 1;
+    min-width: 9rem;
+  }
+  .country-economy :is(.relation-line, .supply-line, .passage-line) {
+    font-size: clamp(0.78rem, 3.55vw, 0.92rem);
+    column-gap: 0.31rem;
+  }
+  .country-economy .relation-line {
+    grid-template-columns: minmax(0, 1.5fr) 1fr 0.9fr 0.65fr 0.64fr;
+  }
+  .relation-line > :is(:nth-child(4), :nth-child(5)) {
+    display: none;
+  }
+  .supply-line {
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, 1fr) 1.1fr;
+  }
+  .supply-line > :nth-child(6) {
+    display: none;
+  }
+  .supply-line span {
+    overflow-wrap: anywhere;
+  }
+  .supply-line small {
+    font-size: 0.76rem;
+  }
+  .supply-years,
+  .supply-detail {
+    font-size: 0.81rem;
+    gap: 0.45rem 0.14rem;
+  }
+  .rel-detail,
+  .supply-detail {
+    padding: 0.4rem;
+  }
+  .country-economy .passage-line {
+    grid-template-columns: minmax(0, 1.68fr) 1fr 0.85fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .dep-jumps {
+    font-size: clamp(0.72rem, 3.35vw, 0.86rem);
+    gap: 0.22rem 0.58rem;
+  }
+  .country-economy .dep-heading h2 {
+    width: 100%;
+  }
+  .country-economy .dep-heading > a,
+  .country-economy #links select {
+    font-size: 0.88rem;
+  }
+  .country-economy .relation-line {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 4.15rem 3.3rem 2.6rem;
+  }
+  .country-economy summary.relation-line {
+    grid-template-columns: minmax(0, 1fr) 4.15rem 3.3rem 2.6rem;
+    grid-template-rows: auto auto;
+  }
+  .country-economy summary.relation-line > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--soft);
+  }
+  .country-economy summary.relation-line > :nth-child(n + 3) {
+    grid-row: 1/3;
+  }
+  .country-economy .relation-line > :first-child {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .country-economy .supply-line {
+    grid-template-columns: 1.6fr repeat(3, 1fr) 1.1fr;
+    gap: 0.2rem;
+  }
+  .supply-line > :nth-child(2) {
+    display: none;
+  }
+  .supply-line > :first-child {
+    overflow-wrap: anywhere;
+  }
+  .country-economy a.supply-years {
+    font-size: clamp(0.65rem, 3.02vw, 0.8rem);
+  }
+  .country-economy .supply-detail,
+  .country-economy .supply-detail a {
+    font-size: 0.78rem;
+  }
+}

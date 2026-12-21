@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../../styles/atlas.css'
+import '../../styles/economy.css'
+import {CountryEconomy} from '../../components/CountryEconomy.tsx'
+import {places} from '../../data/atlas/energy.ts'
+import {other} from '../../data/atlas/sectors.ts'
+
+export function getStaticPaths(){
+ return (['profile','dependencies'] as const).map(section=>({params:{section},props:{section}}))
+}
+const {section}=Astro.props
+const profile=section==='profile'
+const countries=places.map(({id,name,point,numeric})=>({id,name,point,numeric}))
+---
+<Base active="economy" title={profile?'Economic profile':'Economic dependencies'} description={profile?'Economic activity, jobs, physical production, companies, government budgets and external accounts by country.':'Compare domestic supply with imports and exports. Explore leading suppliers, customers and maritime chokepoints.'}>
+  <article class="today">
+    <CountryEconomy view={section} countries={countries} extra={other} client:load/>
+  </article>
+</Base>

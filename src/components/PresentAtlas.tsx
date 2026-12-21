@@ -425,7 +425,8 @@ export function PresentAtlas() {
             <div>
               <a href="#profile">Statistics ↓</a>
               <a href={'/industries/energy/?country=' + id + '#balance'}>Energy →</a>
-              <a href={'/economy/?country=' + id}>Economy & trade →</a>
+              <a href={'/economy/profile/?country=' + id}>Economy →</a>
+              <a href={'/economy/?country=' + id}>Trade →</a>
             </div>
           </div>
           <div className="country-stat">

@@ -1,3 +1,4 @@
+import { EconomyNavigation } from './EconomyNavigation.tsx'
 import { useRanking } from './useRanking.tsx'
 import { sortRows } from '../model/rank-order.ts'
 import { useEffect, useState } from 'react'
@@ -298,14 +299,18 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
               All partners
             </button>
           )}
-          {(!destination || !product) && <a href="#products">Products ↓</a>}
-          {!destination && id === 'FRA' && <a href="#economy">National accounts ↓</a>}
           {destination ? (
-            <button type="button" className="to-world" onClick={() => showMap(target)}>
-              Explore {destination.name} →
-            </button>
+            <>
+              {!product && <a href="#products">Products ↓</a>}
+              <button type="button" className="to-world" onClick={() => showMap(target)}>
+                Explore {destination.name} →
+              </button>
+            </>
           ) : (
-            <a href={'/world/?country=' + country.id}>Statistics →</a>
+            <>
+              <EconomyNavigation id={id} active="trade" />
+              <a href="#products">Products ↓</a>
+            </>
           )}
         </div>
       </div>

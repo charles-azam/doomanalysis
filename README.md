@@ -36,7 +36,17 @@ The build also groups these records by product at `/atlas/routes/{HS4}.json`, ke
 For example, `/economy/?country=FRA&product=2709&flow=imports` maps France’s crude oil suppliers.
 Omit `flow` for two-way trade, or use `flow=exports` for destinations. Add `partner=USA` for the bilateral balance.
 
-France’s economic profile at `/economy/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
+The country picker is shared across Trade, `/economy/profile/?country=FRA` and
+`/economy/dependencies/?country=FRA`. Use `&flow=exports` for customers, `&partner=CHN` for
+a single majority partner or `&scope=all` for every leading partner in the product table.
+Rebuild the four snapshots with `npm run atlas:structure`, `npm run atlas:fiscal`,
+`npm run atlas:company-profile` and `npm run atlas:reliance`. Each accepts `-- --refresh`.
+Run the last command after updating `atlas:products`. It follows the leading 2024 partner
+back through the two earlier years of BACI HS22 and reads FAO food balances.
+Production, physical energy and fertilizer balances, and shipping dependencies reuse
+the other industry snapshots at build time. See [coverage and calculations](research/industry-coverage.md#country-economies).
+
+France’s branch detail at `/economy/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
 Run `npm run atlas:france -- --refresh` to fetch the 2005–2025 series again, or omit `--refresh`
 to reuse `fr.xlsx` in `ATLAS_CACHE`. The branch hierarchy, energy and company figures and their
 sources live in `src/data/atlas/france.ts`. The build creates one trade account per country at `/atlas/economy/{ISO3}.json` from the
