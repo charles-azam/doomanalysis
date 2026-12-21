@@ -23,6 +23,13 @@ of raw inputs with `npm run atlas`. Update the year range, workbook edition and 
 The build itself runs offline. `/atlas/observations.json` provides annual data and `/atlas/FRA.json` is an
 example of the per-country trade files. G001 is the world total. The mirror series uses partner reports.
 
+Run `npm run atlas:products` for bilateral merchandise by HS heading. It downloads the CEPII BACI
+HS22 January 2026 archive and UN Comtrade H6 labels into the same cache. The build reads the
+committed compressed snapshot and serves one JSON file per buyer at `/atlas/products/FRA.json` etc.
+Each four-digit heading maps to supplier code and USD pairs, largest first. The denominator includes
+all origins, even codes outside the atlas. Keep BACI's 2024 values separate from the 2025 IMF series.
+For example, `/world/?country=DEU&partner=CHN&product=8507#products` opens battery flows.
+
 Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
 production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
 stays separate from Jev and the futures.

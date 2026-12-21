@@ -1,0 +1,71 @@
+export const productYear = 2024
+export const baci = 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
+export const release = 'https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip'
+export const classification = 'https://comtradeapi.un.org/files/v1/app/reference/H6.json'
+export type Purchases = Record<string, [origin: string, usd: number][]>
+
+export function flows({ purchases, seller }: { purchases: Purchases; seller: string }) {
+  return Object.entries(purchases)
+    .flatMap(([code, suppliers]) => {
+      const value = suppliers.find(([id]) => id === seller)?.[1]
+      if (!value) return []
+      const total = suppliers.reduce((sum, [, usd]) => sum + usd, 0)
+      return [{ code, value, share: (100 * value) / total, total, suppliers }]
+    })
+    .sort((a, b) => b.value - a.value)
+}
+export const commonNames: Record<string, string> = {
+  '8703': 'Passenger cars',
+  '8807': 'Aircraft and spacecraft parts',
+  '8708': 'Vehicle parts and accessories',
+  '3004': 'Medicines in doses or retail packs',
+  '3002': 'Blood products, vaccines and cultures',
+  '8701': 'Tractors',
+  '8471': 'Computers and peripherals',
+  '9403': 'Other furniture and parts',
+  '8411': 'Jet engines and gas turbines',
+  '8802': 'Aircraft and spacecraft',
+  '2710': 'Refined petroleum and waste oils',
+  '8507': 'Rechargeable batteries',
+  '8517': 'Phones and networking equipment',
+  '8504': 'Transformers and power converters',
+  '8541': 'Semiconductor devices and solar cells',
+  '8528': 'Monitors, projectors and TVs',
+  '8542': 'Integrated circuits',
+  '2709': 'Crude petroleum',
+  '2711': 'Petroleum gases and other hydrocarbons',
+  '2716': 'Electricity',
+  '7108': 'Gold',
+  '8704': 'Goods vehicles',
+  '9018': 'Medical and surgical instruments',
+  '8473': 'Parts for computers and office machines',
+  '8702': 'Buses and other large passenger vehicles',
+  '8409': 'Engine parts',
+  '8501': 'Electric motors and generators',
+  '8536': 'Low-voltage switches and connectors',
+  '8537': 'Electrical control panels',
+  '8443': 'Printers and printing machinery',
+  '9401': 'Seats and parts',
+  '2204': 'Wine and grape must',
+  '1201': 'Soybeans',
+  '1001': 'Wheat and meslin',
+  '2601': 'Iron ore and concentrates',
+  '2701': 'Coal',
+  '7403': 'Unwrought refined copper and alloys',
+  '7601': 'Unwrought aluminium',
+}
+export function industryFor(code: string) {
+  if (code === '8507') return 'batteries'
+  if (code === '8541' || code === '8542') return 'semiconductors'
+  if (code === '2716') return 'electricity'
+  if (code === '2601' || code === '2603') return 'steel-copper'
+  if (code === '2606' || code === '2818') return 'aluminium'
+  const chapter = Number(code.slice(0, 2))
+  if (chapter <= 24 || chapter === 31) return 'agriculture'
+  if (chapter === 27) return 'oil-gas-coal'
+  if ([44, 47, 48].includes(chapter)) return 'forestry'
+  if ([72, 73, 74].includes(chapter)) return 'steel-copper'
+  if (chapter === 76) return 'aluminium'
+  if (chapter >= 86 && chapter <= 89) return 'transport'
+  return undefined
+}

@@ -12,6 +12,7 @@ import {
   type Trade,
 } from '../data/atlas/metrics.ts'
 import { ranked, referenceYear, latest, amount, partners, years, matchName } from '../model/atlas-present.ts'
+import { ProductTrade } from './ProductTrade.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 
 const rows = observations.rows as unknown as Economy[]
@@ -26,22 +27,26 @@ function CountryPicker({
   label,
   pick,
   optional = false,
+  omit,
 }: {
   id: string
   label: string
   pick: (id: string) => void
   optional?: boolean
+  omit?: string
 }) {
   return (
     <label>
       {label}{' '}
       <select aria-label={label || 'Selected country'} value={id} onChange={(e) => pick(e.target.value)}>
         {optional && <option value="">None</option>}
-        {rows.map((r) => (
-          <option key={r.id} value={r.id}>
-            {r.name}
-          </option>
-        ))}
+        {rows
+          .filter((r) => r.id !== omit)
+          .map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+            </option>
+          ))}
       </select>
     </label>
   )
@@ -112,11 +117,23 @@ function GoodsMix({ country }: { country: Economy }) {
   )
 }
 
-function TradeView({ country, pick }: { country: Economy; pick: (id: string) => void }) {
+function TradeView({
+  country,
+  pick,
+  partner,
+  onPartner,
+  product,
+}: {
+  country: Economy
+  pick: (id: string) => void
+  partner: string
+  product: string
+  onPartner: (id: string) => void
+}) {
   const [record, setRecord] = useState<{ id: string; data: Trade | null; error?: boolean }>()
   const [sort, setSort] = useState<'exports' | 'imports' | 'total'>('total')
   const [query, setQuery] = useState('')
-  const [highlight, setHighlight] = useState('')
+  const [preview, setPreview] = useState('')
   useEffect(() => {
     const request = new AbortController()
     fetch('/atlas/' + country.id + '.json', { signal: request.signal })
@@ -131,10 +148,12 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
     return () => request.abort()
   }, [country.id])
   useEffect(() => {
-    if (record && location.hash === '#profile') document.getElementById('profile')?.scrollIntoView()
+    if (record && ['#profile', '#products', '#trade'].includes(location.hash))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [record])
   const data = record?.id === country.id ? record.data : undefined
-  const title = 'Goods trade · ' + country.name
+  const destinationById = byId.get(partner)
+  const title = 'Trade in goods'
   if (!data)
     return (
       <section id="trade">
@@ -146,21 +165,41 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
               ? 'Could not load trade figures. Reload the page to retry.'
               : 'No separate bilateral series in this IMF release.'}
         </p>
+        {record && !record.error && (
+          <>
+            <CountryPicker id={partner} label="Trading partner" pick={onPartner} omit={country.id} optional />
+            {destinationById && (
+              <ProductTrade country={country} partner={destinationById} countries={byId} product={product} />
+            )}
+          </>
+        )}
       </section>
     )
   const all = partners({ trade: data, sort })
   const filtered = all.filter((p) => matchName({ row: byId.get(p.id)!, text: query }))
-  const marks = all.map((p) => ({ ...byId.get(p.id)!, value: p[sort], label: money(p[sort]) }))
+  const marks = all.map((p) => ({
+    ...byId.get(p.id)!,
+    value: p[sort],
+    label: money(p[sort]),
+    detail: 'Exports ' + money(p.exports) + ' · Imports ' + money(p.imports),
+  }))
   const x = data.exports.G001,
     m = data.imports.G001
   const peak = Math.max(...all.map((p) => Math.max(p.exports ?? 0, p.imports ?? 0)))
-  const target = highlight || filtered[0]?.id
+  const target = partner || all[0]?.id
+  const destination = byId.get(target)
+  function choosePartner(id: string) {
+    onPartner(id)
+    setQuery('')
+    setPreview('')
+  }
   const selected = all.find((p) => p.id === target)
   const mirror = data.basis === 'mirror'
   return (
     <section id="trade">
       <div className="chapter">
         <h2>{title}</h2>
+        <a href="#products">Products by partner ↓</a>
         <span>
           <a href={imf}>IMF · {lastYear} ↗</a> &ensp;{' '}
           <a href={'/atlas/' + country.id + '.json'} download>
@@ -187,13 +226,13 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
             </div>
           )}
           <AtlasMap
+            interactive
             marks={marks}
             chosen={target}
+            preview={preview}
+            origin={{ ...country, label: country.name }}
             title={country.name + ' goods trade by partner'}
-            onPick={(id) => {
-              setQuery(highlight === id ? '' : byId.get(id)!.name)
-              setHighlight(highlight === id ? '' : id)
-            }}
+            onPick={choosePartner}
           />
           <p className="sub">
             {sort === 'total' ? 'Exports + imports' : sort === 'exports' ? 'Export destinations' : 'Import origins'} ·{' '}
@@ -207,7 +246,6 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
             placeholder={'Find a partner · ' + all.length}
             aria-label="Search trading partners"
             onChange={(e) => {
-              setHighlight('')
               setQuery(e.target.value)
             }}
           />
@@ -225,7 +263,12 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
                 type="button"
                 className={'partner ' + (target === p.id ? 'selected' : '')}
                 key={p.id}
-                onClick={() => setHighlight(p.id)}
+                aria-pressed={target === p.id}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setPreview(p.id)
+                }}
+                onPointerLeave={() => setPreview('')}
+                onClick={() => choosePartner(p.id)}
               >
                 <span>{byId.get(p.id)!.name}</span>
                 {[p.exports, p.imports].map((v, i) => (
@@ -237,20 +280,28 @@ function TradeView({ country, pick }: { country: Economy; pick: (id: string) => 
             ))}
             {!filtered.length && <p>No matching partners.</p>}
           </div>
-          {selected && (
-            <div className="foot">
-              <a href={imf}>
-                {selected.exports != null && selected.imports != null
-                  ? 'Balance ' + money(selected.exports - selected.imports)
-                  : 'One direction missing'}
-              </a>
-              <button type="button" onClick={() => pick(selected.id)}>
-                Explore {byId.get(selected.id)!.name} →
-              </button>
-            </div>
-          )}
         </div>
       </div>
+      {destination && (
+        <>
+          <div className="route">
+            <b>
+              {country.name} ↔ {destination.name}
+            </b>
+            {selected && (
+              <a href={imf}>
+                {selected.exports != null && selected.imports != null
+                  ? 'Balance ' + money(selected.exports - selected.imports) + ' · ' + lastYear
+                  : 'One direction missing'}
+              </a>
+            )}
+            <button type="button" onClick={() => pick(destination.id)}>
+              Explore {destination.name} →
+            </button>
+          </div>
+          <ProductTrade country={country} partner={destination} countries={byId} product={product} />
+        </>
+      )}
     </section>
   )
 }
@@ -259,11 +310,15 @@ function readSelection() {
   const url = new URL(location.href)
   const code = metrics.find(([id]) => id === url.searchParams.get('metric'))?.[0] ?? defaultCode
   const id = url.searchParams.get('country') ?? ''
+  const product = url.searchParams.get('product') ?? ''
+  const partner = url.searchParams.get('partner') ?? ''
   const compare = url.searchParams.get('compare') ?? ''
   const year = Number(url.searchParams.get('year'))
   return {
     code,
-    id: byId.has(id) ? id : 'FRA',
+    id: byId.has(id) ? id : '',
+    product: /^\d{4}$/.test(product) ? product : '',
+    partner: byId.has(partner) && partner !== id ? partner : '',
     compare: byId.has(compare) && compare !== id ? compare : '',
     year: available(code).includes(year) ? year : referenceYear({ rows, code }),
   }
@@ -272,11 +327,14 @@ function readSelection() {
 export function PresentAtlas() {
   const [view, setView] = useState({
     code: defaultCode,
-    id: 'FRA',
+    id: '',
+    partner: '',
+    product: '',
     compare: '',
     year: referenceYear({ rows, code: defaultCode }),
   })
   const [query, setQuery] = useState('')
+  const [peek, setPeek] = useState('')
   const root = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -290,33 +348,48 @@ export function PresentAtlas() {
       setQuery('')
     }
     read()
-    if (location.hash === '#trade') requestAnimationFrame(() => document.getElementById('trade')?.scrollIntoView())
+
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
   const { code, id, year, compare } = view
   function change(update: Partial<typeof view>) {
     const next = { ...view, ...update }
-    if (next.id === next.compare) next.compare = ''
+    if (next.id !== view.id) {
+      next.partner = ''
+      next.product = ''
+      setPeek('')
+    }
+    if (!next.id || next.id === next.compare) next.compare = ''
     setView(next)
     setQuery('')
     const url = new URL(location.href)
-    url.searchParams.set('country', next.id)
+    if (next.id) url.searchParams.set('country', next.id)
+    else url.searchParams.delete('country')
+    if (next.partner) url.searchParams.set('partner', next.partner)
+    else url.searchParams.delete('partner')
     url.searchParams.set('metric', next.code)
     url.searchParams.set('year', String(next.year))
     if (next.compare) url.searchParams.set('compare', next.compare)
     else url.searchParams.delete('compare')
+    if (!next.product) url.searchParams.delete('product')
     url.hash = ''
     history.replaceState(null, '', url)
   }
-  const country = byId.get(id)!
+  const country = byId.get(id)
   const other = byId.get(compare)
   const [, title, unit] = metrics.find(([k]) => code === k)!
   const ranks = ranked({ rows, code, year })
   const rank = ranks.findIndex((r) => r.id === id)
   const marks = rows.map((r) => {
     const value = r.series[code]?.[year - firstYear] ?? undefined
-    return { ...r, value, label: amount({ value, unit }) }
+    const index = ranks.findIndex((row) => row.id === r.id)
+    return {
+      ...r,
+      value,
+      label: amount({ value, unit }),
+      detail: index < 0 ? 'No data · ' + year : '#' + (index + 1) + ' of ' + ranks.length + ' · ' + year,
+    }
   })
   const peak = Math.max(...ranks.map((r) => Math.abs(r.value)))
   const selectMetric = (metric: string, when?: number) => {
@@ -324,7 +397,7 @@ export function PresentAtlas() {
     root.current?.scrollIntoView()
   }
   const pick = (key: string) => change({ id: key })
-  const series = country.series[code]
+  const series = country?.series[code]
   const world = [
     'NY.GDP.MKTP.CD',
     'SP.POP.TOTL',
@@ -341,7 +414,7 @@ export function PresentAtlas() {
     : null
   const atYear = series?.[year - firstYear]
   return (
-    <div ref={root} className="present">
+    <div ref={root} id="atlas" className="present">
       <div className="toolbar">
         <select aria-label="Map indicator" value={code} onChange={(e) => selectMetric(e.target.value)}>
           {Object.entries(indicators).map(([group, list]) => (
@@ -365,41 +438,14 @@ export function PresentAtlas() {
         {world && (
           <a className="world-total" href={sourceFor({ code, iso2: '1W' })}>
             World {amount({ value: world, unit })}
-            {atYear != null ? ' · ' + country.name + ' ' + amount({ value: (100 * atYear) / world, unit: '%' }) : ''}
           </a>
         )}
         <a href={sourceFor({ code })}>
           {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {units(unit)} ↗
         </a>
       </div>
-      <div className="duo">
-        <div>
-          <AtlasMap marks={marks} chosen={id} title={title + ' in ' + year} onPick={pick} />
-          <div className="focus-row">
-            <CountryPicker id={id} pick={pick} label="" />
-            <span>
-              <a href={sourceFor({ code, iso2: country.iso2 })}>{amount({ value: atYear, unit })}</a>{' '}
-              <small>{rank < 0 ? 'No value for ' + year : '#' + (rank + 1) + ' of ' + ranks.length}</small>
-            </span>
-            <span className="jump">
-              <a href="#trade">Trade ↓</a> &nbsp;<a href="#profile">Profile ↓</a>
-            </span>
-          </div>
-          <div className="history-strip" ref={strip}>
-            {years.map((y, i) => (
-              <button
-                type="button"
-                key={y}
-                disabled={series?.[i] == null}
-                className={year === y ? 'chosen' : ''}
-                onClick={() => change({ year: y })}
-              >
-                <small>{y}</small>
-                <span>{amount({ value: series?.[i], unit })}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+      <div className="duo global-grid">
+        <AtlasMap interactive marks={marks} chosen={id} preview={peek} title={title + ' in ' + year} onPick={pick} />
         <div className="ranking">
           <input
             type="search"
@@ -416,6 +462,11 @@ export function PresentAtlas() {
                   key={r.id}
                   type="button"
                   className={'rankline ' + (r.id === id ? 'selected' : '')}
+                  aria-pressed={r.id === id}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setPeek(r.id)
+                  }}
+                  onPointerLeave={() => setPeek('')}
                   onClick={() => pick(r.id)}
                 >
                   <small>{ranks.indexOf(r) + 1}</small>
@@ -445,71 +496,132 @@ export function PresentAtlas() {
           </div>
         </div>
       </div>
-      <TradeView
-        key={country.id}
-        country={country}
-        pick={(key) => {
-          pick(key)
-          root.current?.scrollIntoView()
-        }}
-      />
-      <GoodsMix country={country} />
-      <div className="chapter" id="profile">
-        <h2>{country.name}</h2>
-        <CountryPicker id={compare} pick={(compare) => change({ compare })} label="Compare with" optional />
+      <div className="country-title" id="country">
+        <h2>
+          <label>
+            <span>{country?.name ?? 'Choose a country'}</span>
+            <select aria-label="Selected country" value={id} onChange={(e) => pick(e.target.value)}>
+              <option value="">All countries</option>
+              {rows.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </h2>
+        {country ? (
+          <div>
+            <a href="#trade">Trade</a>
+            <a href="#profile">Statistics</a>
+            <a href="#atlas">Map ↑</a>
+          </div>
+        ) : (
+          <small>Click the map or a ranking to see trade and country statistics.</small>
+        )}
       </div>
-      <p className="sub">
-        Latest available by indicator · {firstYear}–{lastYear} · Select a measure to map it. Figures link to sources.
-      </p>
-      <div className="industry-links">
-        {[
-          ['agriculture', 'Agriculture'],
-          ['forestry', 'Forestry'],
-          ['water', 'Water'],
-          ['electricity', 'Electricity'],
-          ['transport', 'Transport'],
-        ].map(([slug, label]) => (
-          <a key={slug} href={'/industries/' + slug + '/?country=' + id}>
-            {label} →
-          </a>
-        ))}
-      </div>
-      <div className={other ? 'sheets comparing' : 'sheets'}>
-        {Object.entries(indicators).map(([group, list]) => (
-          <section key={group}>
-            <h3>
-              {group}
-              {other && (
-                <small>
-                  {id} / {compare}
-                </small>
-              )}
-            </h3>
-            {list.map(([k, label, u]) => {
-              const item = latest({ series: country.series[k] })
-              const second = latest({ series: other?.series[k] })
-              return (
-                <div key={k} className={'stat ' + (k === code ? 'selected' : '')}>
-                  <button type="button" onClick={() => selectMetric(k, item?.year)}>
-                    {label} <small>{units(u)}</small>
-                  </button>
-                  {other ? (
-                    <a href={sourceFor({ code: k, iso2: country.iso2 })}>
-                      {amount({ value: item?.value, unit: u })} <small>{item?.year}</small>
-                    </a>
-                  ) : (
-                    <Spark series={country.series[k]} unit={u} />
+      {country && (
+        <>
+          <div className="country-stat">
+            <span>
+              {title} · {year}
+            </span>
+            <a href={sourceFor({ code, iso2: country.iso2 })}>
+              {amount({ value: atYear, unit })} {unit === 'USD' || unit === '%' ? '' : units(unit)}
+            </a>
+            <span>{rank < 0 ? 'No value for ' + year : '#' + (rank + 1) + ' of ' + ranks.length}</span>
+            {world && atYear != null && <span>{amount({ value: (100 * atYear) / world, unit: '%' })} of world</span>}
+          </div>
+          <div className="history-strip" ref={strip}>
+            {years.map((y, i) => (
+              <button
+                type="button"
+                key={y}
+                disabled={series?.[i] == null}
+                className={year === y ? 'chosen' : ''}
+                onClick={() => change({ year: y })}
+              >
+                <small>{y}</small>
+                <span>{amount({ value: series?.[i], unit })}</span>
+              </button>
+            ))}
+          </div>
+          <TradeView
+            partner={view.partner}
+            product={view.product}
+            onPartner={(partner) => change({ partner })}
+            key={country.id}
+            country={country}
+            pick={(key) => {
+              pick(key)
+              root.current?.scrollIntoView()
+            }}
+          />
+          <GoodsMix country={country} />
+          <div className="chapter" id="profile">
+            <h2>Country statistics</h2>
+            <CountryPicker
+              id={compare}
+              pick={(compare) => change({ compare })}
+              label="Compare with"
+              omit={country.id}
+              optional
+            />
+          </div>
+          <p className="sub">
+            Latest available by indicator · {firstYear}–{lastYear} · Select a measure to map it. Figures link to sources.
+          </p>
+          <div className="industry-links">
+            {[
+              ['agriculture', 'Agriculture'],
+              ['forestry', 'Forestry'],
+              ['water', 'Water'],
+              ['electricity', 'Electricity'],
+              ['transport', 'Transport'],
+            ].map(([slug, label]) => (
+              <a key={slug} href={'/industries/' + slug + '/?country=' + id}>
+                {label} →
+              </a>
+            ))}
+          </div>
+          <div className={other ? 'sheets comparing' : 'sheets'}>
+            {Object.entries(indicators).map(([group, list]) => (
+              <section key={group}>
+                <h3>
+                  {group}
+                  {other && (
+                    <small>
+                      {id} / {compare}
+                    </small>
                   )}
-                  <a href={sourceFor({ code: k, iso2: other?.iso2 ?? country.iso2 })}>
-                    {amount({ value: (other ? second : item)?.value, unit: u })}{' '}
-                    <small>{(other ? second : item)?.year}</small>
-                  </a>
-                </div>
-              )
-            })}
-          </section>
-        ))}
-      </div>
+                </h3>
+                {list.map(([k, label, u]) => {
+                  const item = latest({ series: country.series[k] })
+                  const second = latest({ series: other?.series[k] })
+                  return (
+                    <div key={k} className={'stat ' + (k === code ? 'selected' : '')}>
+                      <button type="button" onClick={() => selectMetric(k, item?.year)}>
+                        {label} <small>{units(u)}</small>
+                      </button>
+                      {other ? (
+                        <a href={sourceFor({ code: k, iso2: country.iso2 })}>
+                          {amount({ value: item?.value, unit: u })} <small>{item?.year}</small>
+                        </a>
+                      ) : (
+                        <Spark series={country.series[k]} unit={u} />
+                      )}
+                      <a href={sourceFor({ code: k, iso2: other?.iso2 ?? country.iso2 })}>
+                        {amount({ value: (other ? second : item)?.value, unit: u })}{' '}
+                        <small>{(other ? second : item)?.year}</small>
+                      </a>
+                    </div>
+                  )
+                })}
+              </section>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }

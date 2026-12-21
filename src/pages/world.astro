@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../styles/atlas.css'
 import { PresentAtlas } from '../components/PresentAtlas.tsx'
+import { baci, classification, release } from '../model/trade-products.ts'
 import { metrics, whr, imf } from '../data/atlas/metrics.ts'
 import observations from '../data/atlas/observations.json'
 ---
@@ -15,6 +16,7 @@ import observations from '../data/atlas/observations.json'
       <summary>Sources, coverage & downloads</summary>
       <p><a href="https://data.worldbank.org/">World Bank and underlying providers</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> where applicable. The map opens on the latest year with at least 80% of peak reporting coverage since 2015. Shades group observations into fifths. Grey and dashes mean unavailable. Profiles use each series’ latest observation. The search includes territories too small to draw.</p>
       <p><a href={imf}>IMF · International Trade in Goods by Partner Country</a> · 2025, including estimates. Export values exclude international freight and insurance. Imports include both. National totals can include unspecified destinations. Partners rank by the sum of available flows. A dash means the direction is missing. Services are excluded.</p>
+      <p><a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 flows</a> reconcile both countries’ reports on a free-on-board basis. We sum six-digit items by <a href={classification}>four-digit HS heading</a> and shorten labels. Expand a row for its definition and leading suppliers. Share = bilateral value ÷ all recorded imports of that product by the buyer. This measures sourcing concentration. Domestic production, inventories and substitutability are outside its scope. The 2025 IMF series uses a different year and valuation.</p>
       <p><a href={whr}>World Happiness Report 2026</a> · Helliwell et al., University of Oxford, Wellbeing Research Centre, figure 2.1, CC BY 4.0. Gallup respondents evaluate their own lives from 0 to 10. Years mark the end of each three-year window.</p>
       <p><a href="https://wbl.worldbank.org/en/data/methodology">Women, Business and the Law</a> · The legal index covers economic rights on paper. Implementation and lived outcomes can differ.</p>
       <p><a href="/atlas/observations.json" download>Download the annual series and source codes · JSON</a></p>
