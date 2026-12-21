@@ -1,6 +1,17 @@
 import { firstYear, lastYear, type Economy, type Series, type Trade } from '../data/atlas/metrics.ts'
 
 export const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => i + firstYear)
+// Keep the published download intact. Withhold only these two anomalous readings
+// from charts and ranks, and accept corrected values in future releases.
+export function displayEconomy(row: Economy): Economy {
+  const code = 'GB.XPD.RSDV.GD.ZS'
+  if (row.id !== 'VEN' || !row.series[code]) return row
+  const flagged: Record<number, number> = { 2015: 13703115850, 2016: 7851616267 }
+  return {
+    ...row,
+    series: { ...row.series, [code]: row.series[code].map((v, i) => (flagged[firstYear + i] === v ? null : v)) },
+  }
+}
 export function ranked({ rows, code, year }: { rows: Economy[]; code: string; year: number }) {
   return rows
     .flatMap((row) => {

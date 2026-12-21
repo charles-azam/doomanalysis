@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { firstYear, metrics, type Economy, type Trade } from '../src/data/atlas/metrics.ts'
-import { amount, latest, partners, ranked, referenceYear, years } from '../src/model/atlas-present.ts'
+import { mapScale, missingColor } from '../src/model/map-scale.ts'
+import { displayEconomy, amount, latest, partners, ranked, referenceYear, years } from '../src/model/atlas-present.ts'
 import { industries } from '../src/model/industry-present.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import bilateral from '../src/data/atlas/trade.json' with { type: 'json' }
@@ -94,4 +95,66 @@ test('industry rankings retain the original denominators and link each mapped pl
   assert.equal(memory.places.find((p) => p.id === 'KOR')!.value, 79)
   const forest = industries.find((i) => i.slug === 'forestry')!.measures[2]
   assert.equal(forest.places.find((p) => p.id === 'CHN')!.value, 168587.5)
+})
+
+test('GDP uses a common dollar legend with different colours for France and China', () => {
+  const code = 'NY.GDP.MKTP.CD'
+  const values = rows.flatMap((row) => row.series[code] ?? []).filter((v): v is number => v != null)
+  const scale = mapScale({ values, unit: 'current US$' })
+  assert.ok(scale.ticks.every((t) => t.label.startsWith('$')))
+  assert.ok(scale.ticks.some((t) => t.label === '$1T'))
+  const value = (id: string) => rows.find((r) => r.id === id)!.series[code].at(-1)!
+  assert.ok(scale.position(value('FRA')) < scale.position(value('CHN')))
+  assert.notEqual(scale.shade(value('FRA')), scale.shade(value('CHN')))
+  assert.notEqual(scale.shade(0), scale.shade(undefined))
+})
+test('scores, percentages and negative flows retain meaningful units and zero', () => {
+  const coverage = mapScale({ values: [31, 100], unit: '% land' })
+  assert.deepEqual(
+    coverage.ticks.map((t) => t.label),
+    ['0%', '25%', '50%', '75%', '100%'],
+  )
+  const stress = mapScale({ values: [0, 250, 1200], unit: '%' })
+  assert.ok(stress.position(250) < 1)
+  assert.equal(mapScale({ values: [4, 8], unit: '/10' }).position(5), 0.5)
+  const growth = mapScale({ values: [-5, 0, 50], unit: '%' })
+  assert.equal(growth.position(0), 0.5)
+  assert.equal(growth.position(-2) + growth.position(2), 1)
+  assert.notEqual(growth.shade(-2), growth.shade(2))
+  assert.equal(growth.ticks[2].label, '0%')
+  assert.equal(growth.shade(undefined), missingColor)
+})
+test('the two flagged readings remain in the download, and future corrections will display', () => {
+  const key = 'GB.XPD.RSDV.GD.ZS'
+  const raw = rows.find((r) => r.id === 'VEN')!
+  assert.deepEqual(displayEconomy(raw).series[key].slice(0, 2), [null, null])
+  assert.equal(raw.series[key][0], 13703115850)
+  assert.equal(displayEconomy({ ...raw, series: { [key]: [0.5] } }).series[key][0], 0.5)
+})
+test('every World and industry measure has ordered ticks and covers its full range', () => {
+  const displayed = rows.map(displayEconomy)
+  const sets = [
+    ...metrics.map(([code, , unit]) => ({
+      unit,
+      values: displayed.flatMap((r) => r.series[code] ?? []).filter((v): v is number => v != null),
+    })),
+    ...industries.flatMap((s) =>
+      s.measures.map((m) => ({ unit: m.company ? '% of revenue' : m.unit, values: m.places.map((p) => p.value) })),
+    ),
+    ...(['imports', 'exports', 'total'] as const).flatMap((sort) =>
+      Object.values(trade).map((data) => ({
+        unit: 'US$',
+        values: partners({ trade: data, sort }).flatMap((p) => p[sort] ?? []),
+      })),
+    ),
+  ]
+  for (const { values, unit } of sets) {
+    const scale = mapScale({ values, unit })
+    assert.ok(scale.ticks[0].value <= Math.min(...values))
+    assert.ok(scale.ticks.at(-1)!.value >= Math.max(...values))
+    for (const [i, t] of scale.ticks.entries()) {
+      assert.equal(t.at, scale.position(t.value))
+      if (i) assert.ok(t.at - scale.ticks[i - 1].at > 0.105, t.label)
+    }
+  }
 })

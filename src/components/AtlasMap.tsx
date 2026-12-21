@@ -23,7 +23,6 @@ const shapes = land.features.map((f) => ({
   d: path(f) ?? '',
 }))
 const large = new Set(shapes.map((s) => s.numeric))
-const palette = ['#d9ece7', '#aad4c8', '#6eb5a5', '#328c7e', '#06584f']
 
 export type Mark = {
   id: string
@@ -51,7 +50,7 @@ export function AtlasMap({
   origin?: Mark
   preview?: string
   interactive?: boolean
-  scale?: MagnitudeScale
+  scale: MagnitudeScale
 }) {
   const [hover, setHover] = useState<string>()
   const [view, setView] = useState(overview)
@@ -59,10 +58,7 @@ export function AtlasMap({
   const tip = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean }>({ x: 0, y: 0, id: -1, moved: false })
   const rows = new Map(marks.map((r) => [r.numeric, r]))
-  const values = scale ? [] : marks.flatMap((m) => (m.value == null ? [] : [m.value])).sort((a, b) => a - b)
-  const cuts = palette.slice(1).map((_, i) => values[Math.floor((values.length * (i + 1)) / palette.length)])
-  const shade =
-    scale?.shade ?? ((value?: number) => (value == null ? '#e7e8e4' : palette[cuts.filter((c) => value >= c).length]))
+  const shade = scale.shade
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
   const destination = current?.point && projection(current.point)
@@ -131,7 +127,7 @@ export function AtlasMap({
     }
   }
   return (
-    <div className={scale ? 'earth scaled-earth' : 'earth'}>
+    <div className="earth">
       <div className="map-frame">
         <svg
           ref={svg}
@@ -246,54 +242,31 @@ export function AtlasMap({
           </div>
         )}
       </div>
-      {scale ? (
-        <div className="magnitude-key">
-          <div className="scale-caption">
-            <span>{scale.unit}</span>
-            <span>
-              {current ? (
-                <>
-                  {current.name} <b>{current.label}</b>
-                </>
-              ) : null}
-            </span>
-            <span>
-              <i style={{ background: missingColor }} />
-              No data
-            </span>
-          </div>
-          <div className="scale-strip" style={{ background: scale.gradient }}>
-            {scale.ticks.map((t) => (
-              <span key={t.value} style={{ left: t.at * 100 + '%' }}>
-                {t.label}
-              </span>
-            ))}
-            {current?.value != null && <i style={{ left: scale.position(current.value) * 100 + '%' }} />}
-          </div>
-        </div>
-      ) : (
-        <div className="map-key">
-          <span>
-            Low{' '}
-            {palette.map((color) => (
-              <i key={color} style={{ background: color }} />
-            ))}{' '}
-            High <small> · quintiles</small>
-          </span>
+      <div className="magnitude-key">
+        <div className="scale-caption">
+          <span>{scale.unit}</span>
           <span>
             {current ? (
               <>
                 {origin && origin.name + ' ↔ '}
                 {current.name} <b>{current.label}</b>
               </>
-            ) : interactive ? (
-              'Select a country'
-            ) : (
-              ''
-            )}
+            ) : null}
+          </span>
+          <span>
+            <i style={{ background: missingColor }} />
+            No data
           </span>
         </div>
-      )}
+        <div className="scale-strip" style={{ background: scale.gradient }}>
+          {scale.ticks.map((t) => (
+            <span key={t.value} style={{ left: t.at * 100 + '%' }}>
+              {t.label}
+            </span>
+          ))}
+          {current?.value != null && <i style={{ left: scale.position(current.value) * 100 + '%' }} />}
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
 import {
   firstYear,
@@ -11,11 +11,12 @@ import {
   type Series,
   type Trade,
 } from '../data/atlas/metrics.ts'
-import { ranked, referenceYear, latest, amount, partners, years, matchName } from '../model/atlas-present.ts'
+import { mapScale } from '../model/map-scale.ts'
+import { displayEconomy, ranked, referenceYear, latest, amount, partners, years, matchName } from '../model/atlas-present.ts'
 import { ProductTrade } from './ProductTrade.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 
-const rows = observations.rows as unknown as Economy[]
+const rows = (observations.rows as unknown as Economy[]).map(displayEconomy)
 const byId = new Map(rows.map((r) => [r.id, r]))
 const defaultCode = 'NY.GDP.MKTP.CD'
 const money = (value?: number) => amount({ value, unit: 'USD' })
@@ -226,6 +227,7 @@ function TradeView({
             </div>
           )}
           <AtlasMap
+            scale={mapScale({ values: marks.flatMap((m) => (m.value == null ? [] : [m.value])), unit: 'US$' })}
             interactive
             marks={marks}
             chosen={target}
@@ -379,6 +381,15 @@ export function PresentAtlas() {
   const country = byId.get(id)
   const other = byId.get(compare)
   const [, title, unit] = metrics.find(([k]) => code === k)!
+  // A given value keeps its colour as the reader moves through time.
+  const scale = useMemo(
+    () =>
+      mapScale({
+        values: rows.flatMap((row) => row.series[code] ?? []).filter((v): v is number => v != null),
+        unit: units(unit),
+      }),
+    [code, unit],
+  )
   const ranks = ranked({ rows, code, year })
   const rank = ranks.findIndex((r) => r.id === id)
   const marks = rows.map((r) => {
@@ -445,7 +456,15 @@ export function PresentAtlas() {
         </a>
       </div>
       <div className="duo global-grid">
-        <AtlasMap interactive marks={marks} chosen={id} preview={peek} title={title + ' in ' + year} onPick={pick} />
+        <AtlasMap
+          scale={scale}
+          interactive
+          marks={marks}
+          chosen={id}
+          preview={peek}
+          title={title + ' in ' + year}
+          onPick={pick}
+        />
         <div className="ranking">
           <input
             type="search"
@@ -474,8 +493,8 @@ export function PresentAtlas() {
                   <i>
                     <em
                       style={{
-                        width: (Math.abs(r.value) / peak) * 100 + '%',
-                        background: r.value < 0 ? '#9c533e' : undefined,
+                        width: (Math.abs(r.value) / (peak || 1)) * 100 + '%',
+                        background: scale.shade(r.value),
                       }}
                     />
                   </i>

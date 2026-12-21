@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { magnitudeScale } from '../model/map-scale.ts'
+import { mapScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
 import { amount } from '../model/atlas-present.ts'
 import type { Measure } from '../model/industry-present.ts'
@@ -9,7 +9,7 @@ function format({ measure: m, value, share }: { measure: Measure; value: number;
   return amount({ value, unit: m.company ? '%' : m.unit })
 }
 
-export function IndustryAtlas({ measures, magnitude = false }: { measures: Measure[]; magnitude?: boolean }) {
+export function IndustryAtlas({ measures }: { measures: Measure[] }) {
   const [index, setIndex] = useState(0)
   const [country, select] = useState('')
   const detail = useRef<HTMLDivElement>(null)
@@ -27,6 +27,7 @@ export function IndustryAtlas({ measures, magnitude = false }: { measures: Measu
   }, [measures])
   const m = measures[index]
   const marks = m.places.map((row) => ({ ...row, label: format({ measure: m, value: row.value }) }))
+  const scale = mapScale({ values: marks.map((p) => p.value), unit: m.company ? '% of revenue' : m.unit })
   const active = marks.find((r) => r.id === country) ?? marks[0]
   const base = '/world/?country=' + active.id
   const peak = Math.max(...m.entries.map((e) => Math.abs(e.value)))
@@ -83,13 +84,7 @@ export function IndustryAtlas({ measures, magnitude = false }: { measures: Measu
         </p>
         <div className="duo">
           <div>
-            <AtlasMap
-              scale={magnitude ? magnitudeScale({ peak: marks[0].value, unit: m.unit }) : undefined}
-              marks={marks}
-              chosen={active.id}
-              onPick={select}
-              title={m.title + ' · ' + m.period}
-            />
+            <AtlasMap scale={scale} marks={marks} chosen={active.id} onPick={select} title={m.title + ' · ' + m.period} />
             <div className="focus-row">
               <a
                 href={
@@ -131,7 +126,7 @@ export function IndustryAtlas({ measures, magnitude = false }: { measures: Measu
                     <em
                       style={{
                         width: (Math.abs(e.value) / peak) * 100 + '%',
-                        background: e.value < 0 ? '#9c533e' : undefined,
+                        background: m.company ? undefined : scale.shade(e.value),
                       }}
                     />
                   </i>
