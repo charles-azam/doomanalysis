@@ -5,13 +5,10 @@ import '../styles/atlas.css'
 import '../styles/france.css'
 import { PresentAtlas } from '../components/PresentAtlas.tsx'
 import { baci, classification, release } from '../model/trade-products.ts'
-import { metrics, whr, imf } from '../data/atlas/metrics.ts'
-import observations from '../data/atlas/observations.json'
+import { whr, imf } from '../data/atlas/metrics.ts'
 ---
 <Base active="world" title="World atlas" description="Compare countries by economy, population, land use, quality of life and women’s rights. Explore bilateral trade in goods.">
   <article class="today">
-    <div class="mast"><h1>World atlas</h1><div><a href="/industries/">Industries →</a> &emsp; <a href="/country-futures/">Country futures →</a></div></div>
-    <p class="sub">{observations.rows.length} countries & territories · {metrics.length} indicators · 2015–2025</p>
     <PresentAtlas client:load/>
     <details class="notes">
       <summary>Sources, coverage & downloads</summary>

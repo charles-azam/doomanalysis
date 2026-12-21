@@ -12,7 +12,18 @@ import {
   type Trade,
 } from '../data/atlas/metrics.ts'
 import { mapScale } from '../model/map-scale.ts'
-import { displayEconomy, ranked, referenceYear, latest, amount, partners, years, matchName } from '../model/atlas-present.ts'
+import {
+  atlasDestination,
+  atlasLink,
+  displayEconomy,
+  ranked,
+  referenceYear,
+  latest,
+  amount,
+  partners,
+  years,
+  matchName,
+} from '../model/atlas-present.ts'
 import { FranceProfile } from './FranceProfile.tsx'
 import { ProductTrade } from './ProductTrade.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
@@ -312,14 +323,15 @@ function TradeView({
 function readSelection() {
   const url = new URL(location.href)
   const code = metrics.find(([id]) => id === url.searchParams.get('metric'))?.[0] ?? defaultCode
-  const id = url.searchParams.get('country') ?? ''
+  const { id, map } = atlasDestination({ url, places: byId })
   const product = url.searchParams.get('product') ?? ''
   const partner = url.searchParams.get('partner') ?? ''
   const compare = url.searchParams.get('compare') ?? ''
   const year = Number(url.searchParams.get('year'))
   return {
     code,
-    id: byId.has(id) ? id : '',
+    id,
+    map,
     product: /^\d{4}$/.test(product) ? product : '',
     partner: byId.has(partner) && partner !== id ? partner : '',
     compare: byId.has(compare) && compare !== id ? compare : '',
@@ -330,6 +342,7 @@ function readSelection() {
 export function PresentAtlas() {
   const [view, setView] = useState({
     code: defaultCode,
+    map: true,
     id: '',
     partner: '',
     product: '',
@@ -338,7 +351,8 @@ export function PresentAtlas() {
   })
   const [query, setQuery] = useState('')
   const [peek, setPeek] = useState('')
-  const root = useRef<HTMLDivElement>(null)
+  const results = useRef<HTMLDivElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const rail = strip.current,
@@ -348,6 +362,7 @@ export function PresentAtlas() {
   useEffect(() => {
     function read() {
       setView(readSelection())
+      setPeek('')
       setQuery('')
     }
     read()
@@ -355,20 +370,25 @@ export function PresentAtlas() {
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
-  const { code, id, year, compare } = view
+  const { code, id, year, compare, map } = view
+  const country = map ? undefined : byId.get(id)
+  useEffect(() => {
+    document.title = (country?.name ?? 'World atlas') + ' · Doom Analysis'
+  }, [country])
+  function toTop() {
+    window.scrollTo(0, 0)
+    heading.current?.focus({ preventScroll: true })
+  }
   function change(update: Partial<typeof view>) {
     const next = { ...view, ...update }
     if (next.id !== view.id) {
       next.partner = ''
       next.product = ''
-      setPeek('')
     }
     if (!next.id || next.id === next.compare) next.compare = ''
     setView(next)
     setQuery('')
-    const url = new URL(location.href)
-    if (next.id) url.searchParams.set('country', next.id)
-    else url.searchParams.delete('country')
+    const url = atlasLink({ url: new URL(location.href), id: next.id, map: next.map })
     if (next.partner) url.searchParams.set('partner', next.partner)
     else url.searchParams.delete('partner')
     url.searchParams.set('metric', next.code)
@@ -376,10 +396,12 @@ export function PresentAtlas() {
     if (next.compare) url.searchParams.set('compare', next.compare)
     else url.searchParams.delete('compare')
     if (!next.product) url.searchParams.delete('product')
-    url.hash = ''
-    history.replaceState(null, '', url)
+    if (next.id !== view.id || next.map !== view.map) {
+      setPeek('')
+      history.pushState(null, '', url)
+      requestAnimationFrame(toTop)
+    } else history.replaceState(null, '', url)
   }
-  const country = byId.get(id)
   const other = byId.get(compare)
   const [, title, unit] = metrics.find(([k]) => code === k)!
   // A given value keeps its colour as the reader moves through time.
@@ -405,10 +427,12 @@ export function PresentAtlas() {
   })
   const peak = Math.max(...ranks.map((r) => Math.abs(r.value)))
   const selectMetric = (metric: string, when?: number) => {
-    change({ code: metric, year: when ?? referenceYear({ rows, code: metric }) })
-    root.current?.scrollIntoView()
+    change({ map: true, code: metric, year: when ?? referenceYear({ rows, code: metric }) })
   }
-  const pick = (key: string) => change({ id: key })
+  const pick = (key: string) => change({ id: key, map: false })
+  const matches = rows.filter((row) => matchName({ row, text: query }))
+  const show = new Set(matches.map((r) => r.id))
+  const pinned = byId.get(id)
   const series = country?.series[code]
   const world = [
     'NY.GDP.MKTP.CD',
@@ -426,125 +450,173 @@ export function PresentAtlas() {
     : null
   const atYear = series?.[year - firstYear]
   return (
-    <div ref={root} id="atlas" className="present">
-      <div className="toolbar">
-        <select aria-label="Map indicator" value={code} onChange={(e) => selectMetric(e.target.value)}>
-          {Object.entries(indicators).map(([group, list]) => (
-            <optgroup key={group} label={group}>
-              {list.map(([k, label]) => (
-                <option key={k} value={k}>
-                  {label}
-                  {group === 'Goods exports' ? ' · exports' : group === 'Goods imports' ? ' · imports' : ''}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        <select aria-label="Observation year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
-          {available(code)
-            .reverse()
-            .map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-        </select>
-        {world && (
-          <a className="world-total" href={sourceFor({ code, iso2: '1W' })}>
-            World {amount({ value: world, unit })}
-          </a>
-        )}
-        <a href={sourceFor({ code })}>
-          {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {units(unit)} ↗
-        </a>
-      </div>
-      <div className="duo global-grid">
-        <AtlasMap
-          scale={scale}
-          interactive
-          marks={marks}
-          chosen={id}
-          preview={peek}
-          title={title + ' in ' + year}
-          onPick={pick}
-        />
-        <div className="ranking">
+    <div id="atlas" className="present">
+      <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
+        <div className="atlas-heading">
+          <div className="atlas-place">
+            <h1 ref={map ? heading : null} tabIndex={-1}>
+              World atlas
+            </h1>
+            {pinned && !query.trim() && (
+              <button className="pinned-country" type="button" onClick={() => pick(id)}>
+                {pinned.name} →
+              </button>
+            )}
+          </div>
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setPeek('')
+            }}
             aria-label="Find a country"
+            aria-controls="world-ranking"
             placeholder="Find a country or territory"
+            enterKeyHint="go"
+            onKeyDown={(e) => {
+              const first = results.current?.querySelector('button')
+              if (e.key === 'ArrowDown' && first) {
+                e.preventDefault()
+                first.focus()
+              }
+              if (e.key === 'Enter' && query.trim() && !e.nativeEvent.isComposing) {
+                const exact = matches.find((r) =>
+                  [r.name, r.id, r.iso2].some((v) => v.toLowerCase() === query.trim().toLowerCase()),
+                )
+                if (exact) pick(exact.id)
+                else first?.click()
+              }
+            }}
           />
-          <div className="scroll leaders" key={code + year + query}>
-            {ranks
-              .filter((r) => matchName({ row: r, text: query }))
-              .map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={'rankline ' + (r.id === id ? 'selected' : '')}
-                  aria-pressed={r.id === id}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType === 'mouse') setPeek(r.id)
-                  }}
-                  onPointerLeave={() => setPeek('')}
-                  onClick={() => pick(r.id)}
-                >
-                  <small>{ranks.indexOf(r) + 1}</small>
-                  <span>{r.name}</span>
-                  <i>
-                    <em
-                      style={{
-                        width: (Math.abs(r.value) / (peak || 1)) * 100 + '%',
-                        background: scale.shade(r.value),
-                      }}
-                    />
-                  </i>
-                  <b>{amount({ value: r.value, unit })}</b>
-                </button>
+        </div>
+        <div className="atlas-meta sub">
+          <span>
+            {rows.length} countries & territories · {metrics.length} indicators · {firstYear}–{lastYear}
+          </span>
+          <span>
+            <a href="/industries/">Industries →</a> &emsp; <a href="/country-futures/">Country futures →</a>
+          </span>
+        </div>
+        <div className="toolbar">
+          <select aria-label="Map indicator" value={code} onChange={(e) => selectMetric(e.target.value)}>
+            {Object.entries(indicators).map(([group, list]) => (
+              <optgroup key={group} label={group}>
+                {list.map(([k, label]) => (
+                  <option key={k} value={k}>
+                    {label}
+                    {group === 'Goods exports' ? ' · exports' : group === 'Goods imports' ? ' · imports' : ''}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <select aria-label="Observation year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
+            {available(code)
+              .reverse()
+              .map((y) => (
+                <option key={y}>{y}</option>
               ))}
-            {marks
-              .filter((r) => r.value == null && matchName({ row: r, text: query }))
-              .map((r) => (
-                <button key={r.id} type="button" className="rankline" onClick={() => pick(r.id)}>
-                  <small>—</small>
-                  <span>{r.name}</span>
-                  <i />
-                  <b>—</b>
-                </button>
-              ))}
-            {!rows.some((r) => matchName({ row: r, text: query })) && <p>No matching country.</p>}
+          </select>
+          {world && (
+            <a className="world-total" href={sourceFor({ code, iso2: '1W' })}>
+              World {amount({ value: world, unit })}
+            </a>
+          )}
+          <a href={sourceFor({ code })}>
+            {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {units(unit)} ↗
+          </a>
+        </div>
+        <div className="duo global-grid">
+          <AtlasMap
+            scale={scale}
+            interactive
+            marks={marks}
+            chosen={id}
+            preview={peek || (matches.length === 1 ? matches[0].id : '')}
+            title={title + ' in ' + year}
+            onPick={pick}
+          />
+          <div className="ranking">
+            {query.trim() && (
+              <div className="search-measure">
+                {title} · {year} · {units(unit)}
+              </div>
+            )}
+            <div id="world-ranking" ref={results} className="scroll leaders" key={code + year + query}>
+              {ranks
+                .filter((r) => show.has(r.id))
+                .map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className={'rankline ' + (r.id === id ? 'selected' : '')}
+                    aria-label={
+                      r.name +
+                      ' · Rank ' +
+                      (ranks.indexOf(r) + 1) +
+                      ' · ' +
+                      amount({ value: r.value, unit }) +
+                      ' · Open country'
+                    }
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse') setPeek(r.id)
+                    }}
+                    onPointerLeave={() => setPeek('')}
+                    onClick={() => pick(r.id)}
+                  >
+                    <small>{ranks.indexOf(r) + 1}</small>
+                    <span>{r.name}</span>
+                    <i>
+                      <em
+                        style={{
+                          width: (Math.abs(r.value) / (peak || 1)) * 100 + '%',
+                          background: scale.shade(r.value),
+                        }}
+                      />
+                    </i>
+                    <b>{amount({ value: r.value, unit })}</b>
+                  </button>
+                ))}
+              {marks
+                .filter((r) => r.value == null && show.has(r.id))
+                .map((r) => (
+                  <button key={r.id} type="button" className="rankline" onClick={() => pick(r.id)}>
+                    <small>—</small>
+                    <span>{r.name}</span>
+                    <i />
+                    <b>—</b>
+                  </button>
+                ))}
+              {!matches.length && <p>No matching country.</p>}
+            </div>
           </div>
         </div>
       </div>
-      <div className="country-title" id="country">
-        <h2>
-          <label>
-            <span>{country?.name ?? 'Choose a country'}</span>
-            <select aria-label="Selected country" value={id} onChange={(e) => pick(e.target.value)}>
-              <option value="">All countries</option>
-              {rows.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </h2>
-        {country ? (
-          <div>
-            {id === 'FRA' && <a href="#economy">Economy</a>}
-            <a href="#trade">Trade</a>
-            <a href="#profile">Statistics</a>
-            <a href="#atlas">Map ↑</a>
-          </div>
-        ) : (
-          <small>
-            Select a country on the map or explore <a href="/world/?country=FRA#economy">France’s economy →</a>
-          </small>
-        )}
-      </div>
       {country && (
         <>
+          <div className="country-title" id="country">
+            <button type="button" className="to-world" onClick={() => change({ map: true })}>
+              ← World atlas
+            </button>
+            <h1 ref={heading} aria-label={country.name} tabIndex={-1}>
+              <label>
+                <span>{country.name}</span>
+                <select aria-label="Selected country" value={id} onChange={(e) => pick(e.target.value)}>
+                  {rows.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </h1>
+            <div>
+              {id === 'FRA' && <a href="#economy">Economy</a>}
+              <a href="#trade">Trade</a>
+              <a href="#profile">Statistics</a>
+            </div>
+          </div>
           <div className="country-stat">
             <span>
               {title} · {year}
@@ -576,10 +648,7 @@ export function PresentAtlas() {
             onPartner={(partner) => change({ partner })}
             key={country.id}
             country={country}
-            pick={(key) => {
-              pick(key)
-              root.current?.scrollIntoView()
-            }}
+            pick={pick}
           />
           <GoodsMix country={country} />
           <div className="chapter" id="profile">

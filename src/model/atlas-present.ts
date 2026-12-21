@@ -81,3 +81,20 @@ export function matchName({ row, text }: { row: Economy; text: string }) {
     row.iso2.toLowerCase() === term
   )
 }
+
+// A country on the map is a highlight. A country link opens its profile by default.
+export function atlasDestination({ url, places }: { url: URL; places: ReadonlyMap<string, Economy> }) {
+  const country = url.searchParams.get('country') ?? ''
+  const id = places.has(country) ? country : ''
+  return { id, map: !id || url.searchParams.get('view') === 'map' || url.hash === '#atlas' }
+}
+
+export function atlasLink({ url, id, map }: { url: URL; id: string; map: boolean }) {
+  const next = new URL(url)
+  next.hash = ''
+  if (id) next.searchParams.set('country', id)
+  else next.searchParams.delete('country')
+  if (map && id) next.searchParams.set('view', 'map')
+  else next.searchParams.delete('view')
+  return next
+}

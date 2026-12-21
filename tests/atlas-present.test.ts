@@ -2,7 +2,17 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { firstYear, metrics, type Economy, type Trade } from '../src/data/atlas/metrics.ts'
 import { mapScale, missingColor } from '../src/model/map-scale.ts'
-import { displayEconomy, amount, latest, partners, ranked, referenceYear, years } from '../src/model/atlas-present.ts'
+import {
+  atlasDestination,
+  atlasLink,
+  displayEconomy,
+  amount,
+  latest,
+  partners,
+  ranked,
+  referenceYear,
+  years,
+} from '../src/model/atlas-present.ts'
 import { industries } from '../src/model/industry-present.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import bilateral from '../src/data/atlas/trade.json' with { type: 'json' }
@@ -157,4 +167,19 @@ test('every World and industry measure has ordered ticks and covers its full ran
       if (i) assert.ok(t.at - scale.ticks[i - 1].at > 0.105, t.label)
     }
   }
+})
+
+test('Country links open a profile. Returning to the atlas keeps the map selection and clears the old section', () => {
+  const places = new Map<string, Economy>([['FRA', { id: 'FRA', name: 'France', numeric: '250', iso2: 'FR', series: {} }]])
+  const url = new URL('https://doomanalysis.com/world/?country=FRA&metric=SP.POP.TOTL&year=2023#trade')
+  const profile = { id: 'FRA', map: false }
+  assert.deepEqual(atlasDestination({ url, places }), profile)
+  const map = atlasLink({ url, id: 'FRA', map: true })
+  assert.deepEqual(atlasDestination({ url: map, places }), { id: 'FRA', map: true })
+  assert.equal(map.hash, '')
+  assert.equal(map.searchParams.get('metric'), 'SP.POP.TOTL')
+  assert.equal(map.searchParams.get('year'), '2023')
+  assert.deepEqual(atlasDestination({ url: atlasLink({ url: map, ...profile }), places }), profile)
+  assert.deepEqual(atlasDestination({ url: new URL('#atlas', url), places }), { id: 'FRA', map: true })
+  assert.deepEqual(atlasDestination({ url: new URL('?country=XXX', url), places }), { id: '', map: true })
 })
