@@ -90,3 +90,50 @@ https://www.fao.org/aquastat/en/
 https://data.fao.org/catalog/dataset/945666e6-7803-4621-b8ef-cfd885a84596
 The AQUASTAT dissemination system lists CC BY-NC-SA 4.0. https://creativecommons.org/licenses/by-nc-sa/4.0/
 The water, forest, land and wood folders contain national series and yearly maps. Replace BRA in /atlas/earth/forest/BRA.json with a three-letter country code to obtain that country's series, or an available year for a cross section. Each observation contains the original value and a source flag. Source units are preserved internally. Code D in forest records is the difference of two forest areas divided by the years elapsed.
+
+Weather exposure
+https://doomanalysis.com/planet/exposure/
+The base URL for all files here is https://doomanalysis.com/atlas/earth/exposure/
+The map, the pin and the country use separate geographic units. No layer estimates deaths, displacement or economic damage.
+
+Drought
+Global SPEI database, CSIC, SPEIbase 2.11.0. CRU TS 4.09 water balance. Units are standardized, local by calendar month.
+https://spei.csic.es/database.html
+https://spei.csic.es/spei_database_2_11/nc/spei03.nc
+https://spei.csic.es/spei_database_2_11/nc/spei12.nc
+The adapted databases in spei03/ and spei12/ are available under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Their individual contents use the Database Contents License 1.0.
+https://opendatacommons.org/licenses/dbcl/1-0/
+Each full year, 1902–2024, counts months where the rolling 3- or 12-month index is ≤ −1.5. Windows overlap. The monthly flags may be separated in time. Year 1901 has incomplete windows and is excluded. No adjustment for irrigation, groundwater, station density or changing vulnerability is made.
+
+Heat
+CPC Global Unified Temperature data provided by NOAA PSL, Boulder, Colorado, USA.
+https://psl.noaa.gov/data/gridded/data.cpc.globaltemp.html
+https://downloads.psl.noaa.gov/Datasets/cpc_global_temp/
+tmin25/ counts 06–06 UTC days with a daily minimum of at least 25 °C, 1979–2025. Measurements are interpolated on a grid. A minimum is not necessarily observed at night.
+Screen for missing values using the file's missing_value flag. Also reject an entire cell-year if any observation is nonfinite, below −100 °C or above 50 °C for daily minima. This atlas screen flags 74 minimum observations in 1982, including one above 77 °C, and 7 in 1998. There is no replacement or clipping. It cannot catch every measurement error. For 1981, 1983–86 and 1992 a day or more is missing in all cells. Land coverage also changes, particularly in 2006.
+
+Fixed geography for heat and drought
+Each weather folder contains counts.json. Bases give 2020 people, then circa-2020 cropland in hectares. Series contain years starting at start. Each year gives people first, then hectares. The first element of each array is the area or population with a complete record that year. The remaining elements give amounts at or above the thresholds, in their listed order. Quantities are summed before rounding. Percentages divide by the matched portion. Countries with less than 90% matched are omitted from comparisons and trend charts. World totals include cells outside the atlas outlines. These are exposure estimates under identical settlement and land cover, including for historical weather.
+Population centres at 30″ come from Schiavina, Freire, Carioli & MacManus (2023), GHS-POP R2023A, © European Union. CC BY 4.0.
+https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE
+Cropland comes from FAO & IIASA GAEZ v5, LC02 aggregated to 5′, CC BY 4.0, as above.
+Use Natural Earth 1:10m contemporary country masks on the two original footprint grids, then sum into 0.5° cells.
+
+Burned area
+Chen et al. (2023), GFED5 Burned Area, CC BY 4.0.
+https://doi.org/10.5281/zenodo.7668424
+https://doi.org/10.5194/essd-15-5227-2023
+Use 240 monthly fields for 2001–2020 from BA.zip. burn/ uses Total, cropFire/ uses Crop and forestFire/ sums Norm land cover 1, 2, 3 and 17. Country sums in burn.json assign 0.25° cell centres to 1:10m Natural Earth outlines. Series rows hold total, crop, forest, deforestation, peat and other km². Other is the residual. Bases give burnable area in km². Some cell centres have no country. Repeated fire can make a sum over months exceed the area of a cell. Layers show km² burned in each cell, whose physical size changes with latitude. The 20-year global mean from the archive is 775.47 million ha/yr, 1.47 million ha/yr above the paper's 774. The cause is unresolved. The maps preserve the archived values.
+
+Grids and time series
+Weather grids are 720 × 360, 0.5°. Fire grids are 1440 × 720, 0.25°. Within any folder use y0.bin for the first year and increment the number for each subsequent year. Example for Spain’s 2022 drought, spei03/y120.bin.
+Each pin0.bin to pin71.bin holds a 30° square over all years. Squares run west to east in 12 columns, then north to south in 6 rows. Each starts with the first year, followed by all subsequent years. A year holds 60 × 60 weather cells or 120 × 120 fire cells. Weather counts are whole days or months. For fire, square the encoded number divided by 1000 to obtain km². All values use the general Grids specification, including the missing value of 65535.
+Drought only, months0.bin to months71.bin hold 12 flags per cell-year in the same layout as the pin files. January is the least significant bit.
+For each weather cutoff n, frequency{n}.bin gives the earlier count of years meeting that cutoff in the high byte, the later count in the low byte. Only cells with a full record in both intervals qualify. Drought compares 1961–1990 with 1991–2020. Heat compares 1994–2009 with 2010–2025. The map shows later minus earlier.
+
+Flood exposure
+Rentschler, Salhab & Jafino (2022). CC BY 4.0. Supplementary table 1.
+https://doi.org/10.1038/s41467-022-30727-4
+flood.json uses the PDF page, country ordinal in the table, original label, population in thousands, exposed population in thousands and published percentage, in that order. The study's model combines river, rain and coastal water depths above 15 cm with 2020 WorldPop. Existing flood protection is excluded. Counts refer to a 1-in-100-year hazard. The table rounds the three quantities independently and includes a zero denominator for Monaco.

@@ -549,6 +549,9 @@ export default function Land(props: DeskProps) {
         <a href="#harvest">Harvest ↓</a>
         <a href="#potential">Compare crops ↓</a>
         <a href="#land-account">Land use ↓</a>
+        <a href={'/planet/exposure/?country=' + id + '&lat=' + point[1] + '&lon=' + point[0] + '&weight=land'}>
+          Cropland drought →
+        </a>
       </div>
       <MarketFigures id={id} crop={crop} name={name} />
       <GapTable {...props} crop={crop} atlas={atlas?.value} />

@@ -361,6 +361,13 @@ export default function Climate(props: DeskProps) {
         )}
       </FieldMap>
       <div className="earth-ties">
+        <a
+          href={
+            '/planet/exposure/?' + locality.toString() + '&risk=spei03&year=' + Math.max(1902, Math.min(year, 2024))
+          }
+        >
+          Heat, drought & fires →
+        </a>
         {(['water', 'land', 'forests', 'population'] as const).map(
           (key) =>
             published.includes(key) && (

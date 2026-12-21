@@ -310,6 +310,7 @@ export default function Forests(props: DeskProps) {
       <div className="earth-ties">
         <a href="#forest-comparison">Country comparison ↓</a>
         <a href="#removals">Wood production ↓</a>
+        <a href={'/planet/exposure/?country=' + id + '&risk=forestFire&unit=absolute'}>Forest fires →</a>
         {published.includes('land') && <a href={'/planet/land/?country=' + id}>Cropland →</a>}
         <a href={'/industries/forestry/?country=' + id}>Forestry & pulp →</a>
       </div>

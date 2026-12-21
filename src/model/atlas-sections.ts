@@ -8,6 +8,7 @@ export const chapters = {
     'FRA',
     'Local climate, seasonal rainfall, changing temperatures and elevation.',
   ],
+  exposure: ['planet', 'Exposure', 'ESP', 'Heat, drought, fires and flood exposure across people and cropland.'],
   water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
   land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and irrigation requirements.'],
   forests: ['planet', 'Forests', 'BRA', 'Forest area, growing stock, harvests and forest change.'],
@@ -42,6 +43,7 @@ export type Chapter = keyof typeof chapters
 export const catalogue = Object.keys(chapters) as Chapter[]
 export const published: Chapter[] = [
   'climate',
+  'exposure',
   'water',
   'land',
   'forests',
@@ -89,6 +91,9 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   }
   if (
     ![
+      '#footprint',
+      '#flood',
+      '#exposure-comparison',
       '#security',
       '#cooperation',
       '#regions',

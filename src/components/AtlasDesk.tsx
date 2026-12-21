@@ -13,6 +13,7 @@ import '../styles/atlas-desk.css'
 export type DeskProps = { id: string; choose: (next: string) => void; countries: Place[] }
 const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   climate: lazy(() => import('./earth/Climate.tsx')),
+  exposure: lazy(() => import('./earth/Exposure.tsx')),
   water: lazy(() => import('./earth/Water.tsx')),
   land: lazy(() => import('./earth/Land.tsx')),
   forests: lazy(() => import('./earth/Forests.tsx')),
@@ -168,7 +169,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
               className={key === 'lebanon' ? 'desk-study' : undefined}
               href={
                 chapterPath({ key, id }) +
-                (['climate', 'population', 'water', 'land', 'forests', 'energy'].includes(key)
+                (['climate', 'population', 'exposure', 'water', 'land', 'forests', 'energy'].includes(key)
                   ? where
                   : key === 'relations' || key === 'migration'
                     ? pair

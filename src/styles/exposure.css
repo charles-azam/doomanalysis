@@ -1,0 +1,173 @@
+.x-exposure .earth-field-title > div:first-child {
+  min-width: 0;
+}
+.x-pin .earth-series {
+  margin: 0 0 0.45rem;
+}
+.x-pin .earth-series svg {
+  font-size: 21px;
+}
+.x-pin small,
+.x-coverage {
+  display: block;
+  color: var(--soft);
+  font-size: 0.87rem;
+  line-height: 1.35;
+  margin-top: 0.35rem;
+}
+.x-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem 0.7rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.28rem 0;
+  border-bottom: 1px solid var(--fine);
+  font-variant-numeric: tabular-nums;
+}
+.x-entry a,
+.x-entry button {
+  font: inherit;
+  color: var(--link);
+}
+.x-entry button {
+  text-decoration: underline;
+}
+.x-entry span {
+  min-width: 0;
+}
+.x-ruler {
+  height: 0.46rem;
+  background: #efefea;
+  flex: 1 1 32px;
+  align-self: center;
+}
+.x-ruler i {
+  display: block;
+  height: 100%;
+  background: #a24a25;
+}
+.x-meter {
+  position: relative;
+  height: 0.55rem;
+  background: #dfdfdb;
+  margin: 0.42rem 0 0.26rem;
+}
+.x-meter > * {
+  position: absolute;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: #f0e2c9;
+}
+.x-meter b {
+  background: #a24a25;
+}
+.x-exposure .earth-pair > .earth-series {
+  margin-top: 0.95rem;
+}
+.x-exposure .earth-series figcaption h3 {
+  line-height: 1.23;
+}
+.x-exposure .earth-pair > div:nth-child(2) .x-meter b {
+  background: #187076;
+}
+.x-country .earth-scroll :is(td, th):first-child {
+  width: 47%;
+  max-width: 8.2rem;
+}
+.x-country .earth-scroll :is(td, th) {
+  padding-right: 0.3rem;
+}
+.x-fire {
+  margin-top: 0.8rem;
+}
+.x-fire .x-entry {
+  display: grid;
+  grid-template-columns: 1fr minmax(4rem, auto) minmax(4.5rem, auto);
+  font-size: 0.97rem;
+}
+.x-fire .x-entry :not(:first-child) {
+  text-align: right;
+}
+.x-fire p,
+.x-flood p {
+  font-size: 0.96rem;
+  margin: 0.5rem 0;
+}
+.x-flood {
+  margin-top: 1.2rem;
+}
+@media (min-width: 851px) and (max-width: 1060px) {
+  .x-exposure .earth-national {
+    grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+  }
+  .x-country .earth-scroll {
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 850px) {
+  .x-exposure .earth-block > .earth-field-tools,
+  .x-exposure .earth-block > header > .earth-field-tools {
+    flex-wrap: wrap;
+  }
+  .x-pin .earth-series svg {
+    font-size: 18px;
+  }
+  .x-pin {
+    max-width: 33rem;
+    margin: auto;
+  }
+}
+@media (max-width: 500px) {
+  .x-exposure .earth-field-title h2 {
+    font-size: 1.48rem;
+  }
+  .x-exposure .earth-field-tools {
+    gap: 0.35rem;
+  }
+  .x-exposure .earth-field-tools select {
+    font-size: 0.97rem;
+    padding-right: 0.15rem;
+    min-width: 0;
+  }
+  .x-pin .earth-series svg {
+    font-size: 20px;
+  }
+  .x-country .earth-scroll :is(td, th) {
+    padding-left: 0.2rem;
+    font-size: 0.94rem;
+  }
+  .x-country .earth-scroll :is(td, th):first-child {
+    max-width: 34vw;
+  }
+  .x-fire .x-entry {
+    gap: 0.25rem;
+  }
+}
+.x-pin a.x-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+  font-size: 0.81rem;
+}
+.x-months span {
+  padding: 0.1rem 0;
+  background: #f4efe6;
+  color: #625b4b;
+}
+.x-months .hit {
+  background: #a24a25;
+  color: #fff;
+  font-weight: bold;
+}
+.x-exposure .earth-layout aside .earth-series figcaption h3 {
+  display: inline;
+  white-space: normal;
+}
+.x-pin small a {
+  white-space: nowrap;
+}

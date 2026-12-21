@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react'
+import { useState, type PointerEvent } from 'react'
 import { clamp } from '../../model/earth/field.ts'
 type Value = number | null | undefined
 export type Line = { label: string; color: string; points: Value[]; dashed?: boolean; href: string; digits?: number }
@@ -10,6 +10,8 @@ type Props = {
   active: number
   pick: (year: number) => void
   dates?: number[]
+  percentScale?: boolean
+  selectOnClick?: boolean
   axisZero?: boolean
   compact?: boolean
 }
@@ -23,7 +25,10 @@ export default function Series({
   dates,
   axisZero = false,
   compact = false,
+  percentScale = false,
+  selectOnClick = false,
 }: Props) {
+  const [preview, inspect] = useState<number>()
   const n = Math.max(...lines.map((r) => r.points.length)),
     end = start + n - 1
   const values = lines.flatMap((r) => r.points.filter((v): v is number => v != null && isFinite(v)))
@@ -33,11 +38,12 @@ export default function Series({
   const delta = max === min ? Math.max(1, Math.abs(max) * 0.25) : max - min
   const raw = (axisZero ? Math.max(max, 0) - Math.min(min, 0) : delta) / 3 || 1
   const power = 10 ** Math.floor(Math.log10(raw))
-  const step = ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((a) => a * power >= raw) ?? 10) * power
+  const step = percentScale ? 25 : ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((a) => a * power >= raw) ?? 10) * power
   const low = Math.floor((axisZero ? Math.min(min, 0) : max === min ? min - delta / 2 : min) / step) * step
-  const high =
-    Math.ceil((axisZero ? Math.max(max, 0) : max === min ? max + delta / 2 : max) / step) * step ||
-    (low === 0 ? step : 0)
+  const high = percentScale
+    ? 100
+    : Math.ceil((axisZero ? Math.max(max, 0) : max === min ? max + delta / 2 : max) / step) * step ||
+      (low === 0 ? step : 0)
   const scale = high - low || step
   const ticks = Array.from({ length: Math.round(scale / step) + 1 }, (_, i) => low + i * step)
   const w = 540,
@@ -46,12 +52,12 @@ export default function Series({
     pad = 21
   const x = (i: number) => left + (i * (w - left - pad)) / (n - 1)
   const y = (number: number) => h - ((h - 14) * (number - low)) / scale
-  const index = clamp(active - start, 0, n - 1)
-  function down(e: PointerEvent<SVGSVGElement>) {
+  const index = clamp((preview ?? active) - start, 0, n - 1)
+  function yearAt(e: PointerEvent<SVGSVGElement>) {
     const pos = e.currentTarget.getBoundingClientRect()
-    pick(
+    return (
       start +
-        clamp(Math.round(((((e.clientX - pos.left) / pos.width) * w - left) * (n - 1)) / (w - left - pad)), 0, n - 1),
+      clamp(Math.round(((((e.clientX - pos.left) / pos.width) * w - left) * (n - 1)) / (w - left - pad)), 0, n - 1)
     )
   }
   function stepYear(direction: number) {
@@ -104,13 +110,22 @@ export default function Series({
         aria-valuemax={end}
         aria-valuenow={index + start}
         tabIndex={0}
-        onPointerDown={down}
+        onPointerDown={(e) => {
+          inspect(undefined)
+          pick(yearAt(e))
+        }}
+        onPointerLeave={() => {
+          if (selectOnClick) inspect(undefined)
+        }}
         onPointerMove={(e) => {
-          if (e.pointerType === 'mouse' || e.buttons) down(e)
+          if (selectOnClick) {
+            if (e.pointerType === 'mouse') inspect(yearAt(e))
+          } else if (e.pointerType === 'mouse' || e.buttons) pick(yearAt(e))
         }}
         onKeyDown={(e) => {
           if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
           e.preventDefault()
+          inspect(undefined)
           pick(e.key === 'Home' ? start : e.key === 'End' ? end : stepYear(e.key === 'ArrowLeft' ? -1 : 1))
         }}
       >
