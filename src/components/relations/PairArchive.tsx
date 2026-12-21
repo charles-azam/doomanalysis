@@ -1,6 +1,7 @@
 import type { Entry } from '../../data/atlas/relations/diplomacy.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { sources, topics, type PairSeries } from '../../model/relations/pairs.ts'
+import { missionSource } from '../../model/relations/missions.ts'
 import { aidLabels, govt, groupYears, spans, ucdp, type Actors } from '../../model/relations/conflict.ts'
 import { useRanking } from '../useRanking.tsx'
 import { ActorPair, ConflictSources } from './Records.tsx'
@@ -283,6 +284,15 @@ export default function PairArchive({
             precedence over an abstention when both occur. No roll call appears for 1964. © United Nations.{' '}
             <a href={sources.unTerms}>Noncommercial reuse with attribution</a>.
           </dd>
+          <dt>Diplomatic posts</dt>
+          <dd>
+            <a href={missionSource.series}>Moyer et al. · Diplometrics v3</a>, University of Denver, 1960–2025. Annual
+            listings from the Europa yearbooks, released under{' '}
+            <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Entries may lag actual changes.
+            Ambassador rank includes nuncios and equivalents. The directory groups interim and permanent chargés. The{' '}
+            <a href={missionSource.manual + '#page=9'}>codebook</a> documents changes in how multiple accreditations
+            were reported around 1982. The map keeps interruptions separate even if the other direction has an entry.
+          </dd>
           <dt>Trade agreements</dt>
           <dd>
             <a href={sources.dta}>World Bank DTA v2</a> · Bilateral worksheet through 2023, restricted to years listed
@@ -292,8 +302,9 @@ export default function PairArchive({
           <dt>Boundaries</dt>
           <dd>
             Economic series follow the source’s geographic codes, including observations before independence or
-            reunification. UN rolls keep distinct predecessor codes separate. Diplomatic records cover selected events
-            and the NATO and EU commitments shown. An empty record leaves other relationships open.
+            reunification. UN rolls keep distinct predecessor codes separate. Diplomatic posts use the Federal Republic
+            for Germany, unified Vietnam from 1976 and Yemen from 1991, and Russia from 1992. The directory excludes
+            Palestine. The separate list of dated diplomatic events is selective.
           </dd>
         </dl>
       </details>

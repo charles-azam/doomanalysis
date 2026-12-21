@@ -106,6 +106,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#refugees',
       '#displacement',
       '#partners',
+      '#missions',
     ].includes(next.hash)
   )
     next.hash = ''

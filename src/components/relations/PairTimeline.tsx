@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 
 import { published } from '../../model/atlas-sections.ts'
 import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
 import { type Entry } from '../../data/atlas/relations/diplomacy.ts'
+import { diplomaticPosts, postColor, rankDetail, rankTitle, type Missions } from '../../model/relations/missions.ts'
 import { compact, count, decimal, param } from './hooks.ts'
 
 const cash = (n: number) => '$' + compact(n)
@@ -16,14 +17,15 @@ type BandProps = {
   hover: (y?: number) => void
   values: (number | null)[]
   limit: number
-  style?: 'gold' | 'dots' | 'ink' | 'events'
+  style?: 'gold' | 'dots' | 'ink' | 'events' | 'posts'
+  shades?: (string | undefined)[]
   peak: string
   href: string
   group?: boolean
   title?: string
 }
 
-function Band({ name, chosen, label, pick, hover, values, limit, style, peak, href, group, title }: BandProps) {
+function Band({ name, chosen, label, pick, hover, values, limit, style, shades, peak, href, group, title }: BandProps) {
   function locate(e: PointerEvent<HTMLDivElement>) {
     const bounds = e.currentTarget.getBoundingClientRect()
     const cell = Math.floor(((e.clientX - bounds.left) / bounds.width) * calendar.length)
@@ -78,7 +80,13 @@ function Band({ name, chosen, label, pick, hover, values, limit, style, peak, hr
         {values.map((n, i) => (
           <i key={calendar[i]} className={calendar[i] === chosen ? 'pair-cell-chosen' : ''}>
             {n !== null && (
-              <b style={{ height: Math.min(100, (n / limit) * 100) + '%', minHeight: n > 0 ? '1.5px' : 0 }} />
+              <b
+                style={{
+                  height: Math.min(100, (n / limit) * 100) + '%',
+                  minHeight: n > 0 ? '1.5px' : 0,
+                  backgroundColor: shades?.[i],
+                }}
+              />
             )}
           </i>
         ))}
@@ -98,6 +106,7 @@ export default function PairTimeline({
   year,
   setYear,
   series,
+  missions,
   notes,
   home,
   peer,
@@ -107,6 +116,7 @@ export default function PairTimeline({
   year: number
   setYear: (next: number) => void
   series: PairSeries
+  missions?: Missions
   notes: Entry[]
   home: string
   peer: string
@@ -120,6 +130,29 @@ export default function PairTimeline({
     setYear(value)
   }
   const shared = { chosen, pick, hover }
+  const posts = missions ? calendar.map((year) => diplomaticPosts({ missions, partner, year })) : []
+  const postBands = (['sent', 'received'] as const).map((direction) => {
+    const forward = direction === 'sent'
+    const list = posts.map((p) => p[direction])
+    const post = list[chosen - 1946]
+    return (
+      list.some(Boolean) && (
+        <Band
+          {...shared}
+          key={direction}
+          name={'Post · ' + (forward ? id + ' → ' + partner : partner + ' → ' + id)}
+          peak={forward ? 'Diplomatic rank' : '1960–2025'}
+          values={list.map((p) => (p ? 1 : null))}
+          limit={1}
+          style="posts"
+          shades={list.map((p) => p && postColor(p))}
+          href="#missions"
+          title={rankDetail(post)}
+          label={rankTitle(post)}
+        />
+      )
+    )
+  })
   const top = (...keys: ('outbound' | 'inbound' | 'abroad' | 'residents')[]) =>
     Math.max(0, ...rows.flatMap((row) => keys.map((key) => row[key] ?? 0)))
   const tradeMax = top('outbound', 'inbound')
@@ -243,6 +276,7 @@ export default function PairTimeline({
               : decisions.same + ' identical votes on ' + decisions.comparable + ' decisions'
           }
         />
+        {postBands}
         {series.pacts.length > 0 && (
           <Band
             {...shared}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { StockProfile } from '../../model/society/migration.ts'
 import type { Dossier } from '../../model/relations/conflict.ts'
+import type { Missions as Directory } from '../../model/relations/missions.ts'
 import {
   calendar,
   initialPartner,
@@ -17,6 +18,7 @@ import { asYear, param, update, useFile } from './hooks.ts'
 import PairArchive from './PairArchive.tsx'
 import PairTimeline from './PairTimeline.tsx'
 import Voting from './Voting.tsx'
+import Missions from './Missions.tsx'
 import './pair.css'
 
 export default function Relations({ id, countries }: DeskProps) {
@@ -27,6 +29,7 @@ export default function Relations({ id, countries }: DeskProps) {
   const votes = useFile<Votes>('/atlas/relations/votes.json')
   const goods = useFile<Goods>('/atlas/relations/goods/' + id + '.json')
   const treaties = useFile<Treaties>('/atlas/relations/treaties.json')
+  const missions = useFile<Directory>('/atlas/relations/missions/' + id + '.json')
   if (!goods.data) return <Loading what="bilateral trade" request={goods} />
   if (!stock.data) return <Loading what="residence data" request={stock} />
   if (!votes.data) return <Loading what="voting records" request={votes} />
@@ -105,6 +108,7 @@ export default function Relations({ id, countries }: DeskProps) {
         year={year}
         setYear={setYear}
         series={series}
+        missions={missions.data}
         notes={notes}
       />
       <Voting
@@ -116,6 +120,21 @@ export default function Relations({ id, countries }: DeskProps) {
         setYear={setYear}
         choosePartner={choosePartner}
       />
+      {missions.data ? (
+        <Missions
+          missions={missions.data}
+          id={id}
+          partner={partner}
+          countries={countries}
+          year={year}
+          setYear={setYear}
+          choosePartner={choosePartner}
+        />
+      ) : (
+        <div id="missions">
+          <Loading what="diplomatic posts" request={missions} />
+        </div>
+      )}
       <PairArchive series={series} id={id} year={year} actors={history.data.actors} notes={notes} pick={setYear} />
     </div>
   )
