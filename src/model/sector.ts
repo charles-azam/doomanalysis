@@ -15,6 +15,8 @@ export const sources = {
   'USGS Vol. III': yearbook,
   'USGS Yearbook': yearbook,
   BACI: baci,
+  'IRENA · solar': 'https://ourworldindata.org/grapher/installed-solar-pv-capacity',
+  'IRENA · wind': 'https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts',
 }
 export const sectors = {
   'natural-gas': {
@@ -29,14 +31,35 @@ export const sectors = {
     summary: 'Generation mix · Grid flows · Costs & reliability',
     metrics: ['power', 'capacity', 'elecIn', 'elecOut', 'elecLoss', 'elecHomes'],
     goods: ['2716', '850423', '850231', '854143'],
-    links: ['nuclear', 'natural-gas', 'critical-minerals'],
+    links: ['nuclear', 'solar', 'wind', 'batteries', 'natural-gas', 'critical-minerals'],
   },
   nuclear: {
     name: 'Nuclear',
     summary: 'Uranium · Fuel supply · Reactors · Construction',
-    metrics: ['reactors', 'nuclearShare', 'reactorGW', 'uranium', 'nuclear', 'nuclearDelta'],
-    goods: ['284410', '840130', '840140'],
-    links: ['electricity', 'critical-minerals'],
+    metrics: ['reactors', 'nuclearShare', 'reactorGW', 'uranium', 'nuclear', 'nuclearDelta', 'fuelOut', 'fuelIn'],
+    goods: ['840130', '284410', '840140'],
+    links: ['electricity', 'steel', 'cement', 'copper', 'critical-minerals'],
+  },
+  solar: {
+    name: 'Solar',
+    summary: 'Electricity · Capacity · Silicon, cells & modules',
+    metrics: ['solar', 'solarShare', 'solarCapacity', 'solarChange', 'moduleOut', 'moduleIn'],
+    goods: ['854143', '854142', '280461', '850440'],
+    links: ['electricity', 'batteries', 'aluminium', 'copper', 'semiconductors'],
+  },
+  wind: {
+    name: 'Wind',
+    summary: 'Electricity · Capacity · Turbine manufacturers',
+    metrics: ['wind', 'windShare', 'windCapacity', 'windChange', 'turbineOut', 'turbineIn'],
+    goods: ['850231', '850511', '850300', '850423'],
+    links: ['electricity', 'batteries', 'steel', 'cement', 'copper', 'critical-minerals'],
+  },
+  batteries: {
+    name: 'Batteries',
+    summary: 'Lithium-ion trade · Cell makers · Materials · Grid storage',
+    metrics: ['batteryOut', 'batteryIn', 'lithium', 'graphite', 'nickel', 'cobalt'],
+    goods: ['850760', '850710', '850720', '850750', '850790', '283691', '282520', '2504', '7502', '810520'],
+    links: ['critical-minerals', 'copper', 'electricity', 'solar', 'wind', 'transport'],
   },
   coal: {
     name: 'Coal',
@@ -50,7 +73,7 @@ export const sectors = {
     summary: 'Iron ore · Scrap · Steelmaking routes · Mill power · End uses',
     metrics: ['crudeSteel', 'ironOre', 'scrapIn', 'steelPower', 'steelUse', 'steelPerson'],
     goods: ['7208', '2601', '7204', '7201', '7203', '7207', '7214', '7210'],
-    links: ['coal', 'electricity', 'natural-gas'],
+    links: ['coal', 'electricity', 'natural-gas', 'wind', 'nuclear'],
   },
   fertilizers: {
     name: 'Fertilizers',
@@ -64,21 +87,21 @@ export const sectors = {
     summary: 'Kiln heat · Clinker trade · Cement production · Concrete',
     metrics: ['cement', 'cementPerson', 'clinkerIn', 'clinkerOut', 'cementIn', 'cementOut'],
     goods: ['252329', '252310', '252321', '252330', '252390', '2520', '6810'],
-    links: ['coal', 'electricity', 'steel'],
+    links: ['coal', 'electricity', 'steel', 'wind', 'nuclear'],
   },
   aluminium: {
     name: 'Aluminium',
     summary: 'Bauxite · Alumina · Smelter electricity · Scrap',
     metrics: ['aluminium', 'bauxite', 'alumina', 'alScrapIn', 'alOut', 'foilOut'],
     goods: ['7601', '2606', '2818', '7602', '7604', '7605', '7606', '7607'],
-    links: ['electricity', 'copper', 'critical-minerals'],
+    links: ['electricity', 'copper', 'critical-minerals', 'solar'],
   },
   copper: {
     name: 'Copper',
     summary: 'Mines · Refineries · Scrap · Cathodes · Wire',
     metrics: ['copper', 'refCopper', 'cuOreIn', 'cuScrapIn', 'cathodesOut', 'wireOut'],
     goods: ['2603', '7403', '740311', '7402', '7404', '7408', '7411'],
-    links: ['critical-minerals', 'electricity', 'aluminium'],
+    links: ['critical-minerals', 'electricity', 'aluminium', 'batteries', 'solar', 'wind', 'nuclear'],
   },
   plastics: {
     name: 'Plastics',
@@ -120,6 +143,23 @@ export const sectors = {
     links: ['critical-minerals', 'electricity', 'robotics'],
   },
 } as const
+export const powerSectors = ['nuclear', 'solar', 'wind', 'batteries'] as const
+export type PowerSector = (typeof powerSectors)[number]
+export const isPowerSector = (slug: string): slug is PowerSector => powerSectors.some((k) => k === slug)
+export const equipment = {
+  solar: ['854143', 'module'],
+  wind: ['850231', 'turbine'],
+  batteries: ['850760', 'battery'],
+  nuclear: ['840130', 'fuel'],
+} as const
+export const equipmentProducts = powerSectors
+  .flatMap((s) => [...sectors[s].goods] as Product[])
+  .filter(
+    (code) =>
+      ![...sectors.nuclear.goods, ...sectors.electricity.goods, ...sectors['critical-minerals'].goods].some(
+        (k) => k === code,
+      ),
+  )
 export type Sector = keyof typeof sectors
 export type Metric = (typeof sectors)[Sector]['metrics'][number]
 export type Product = (typeof sectors)[Sector]['goods'][number]
@@ -181,6 +221,16 @@ export const products: Record<Product, string> = {
   '850423': 'Liquid transformers >10 MVA',
   '850231': 'Wind generating sets',
   '854143': 'PV modules',
+  '854142': 'PV cells outside modules',
+  '280461': 'Silicon ≥99.99% · All uses',
+  '850440': 'Static converters · All uses',
+  '850511': 'Metal permanent magnets · All uses',
+  '850300': 'Motor & generator parts · All uses',
+  '850760': 'Lithium-ion batteries',
+  '850710': 'Lead-acid starter batteries',
+  '850720': 'Other lead-acid batteries',
+  '850750': 'Nickel-metal hydride batteries',
+  '850790': 'Battery parts',
   '284410': 'Natural uranium & compounds',
   '840130': 'Fresh fuel elements',
   '840140': 'Reactor parts',
@@ -251,6 +301,32 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   elecOut: ['Exports', 'TWh', 'Electricity exported across borders', 'UN'],
   elecLoss: ['Losses', 'TWh', 'Electricity lost during transmission and distribution', 'UN'],
   elecHomes: ['Households', 'TWh', 'Electricity consumed in homes', 'UN'],
+  solar: ['Generation', 'TWh', 'Gross solar electricity generated', 'UN'],
+  wind: ['Generation', 'TWh', 'Gross wind electricity generated', 'UN'],
+  solarShare: ['Power share', '%', 'Solar generation ÷ total generation', 'UN'],
+  windShare: ['Power share', '%', 'Wind generation ÷ total generation', 'UN'],
+  solarCapacity: [
+    'Capacity',
+    'GW',
+    'Installed solar capacity · Photovoltaics and concentrated solar power',
+    'IRENA · solar',
+  ],
+  windCapacity: ['Capacity', 'GW', 'Installed wind capacity · Onshore and offshore', 'IRENA · wind'],
+  solarChange: [
+    'Net change',
+    'GW',
+    'Change in solar capacity since previous year · Includes revisions',
+    'IRENA · solar',
+  ],
+  windChange: ['Net change', 'GW', 'Change in wind capacity since previous year · Includes revisions', 'IRENA · wind'],
+  moduleIn: ['Module imports', 'USD', 'Photovoltaic module imports · HS 854143', 'BACI'],
+  moduleOut: ['Module exports', 'USD', 'Photovoltaic module exports · HS 854143', 'BACI'],
+  turbineIn: ['Turbine imports', 'USD', 'Wind generating set imports · HS 850231', 'BACI'],
+  turbineOut: ['Turbine exports', 'USD', 'Wind generating set exports · HS 850231', 'BACI'],
+  batteryIn: ['Li-ion imports', 'USD', 'Lithium-ion accumulator imports · All uses · HS 850760', 'BACI'],
+  batteryOut: ['Li-ion exports', 'USD', 'Lithium-ion accumulator exports · All uses · HS 850760', 'BACI'],
+  fuelIn: ['Fuel imports', 'USD', 'Unirradiated fuel element imports · HS 840130', 'BACI'],
+  fuelOut: ['Fuel exports', 'USD', 'Unirradiated fuel element exports · HS 840130', 'BACI'],
   reactors: ['Generation', 'TWh', 'Gross nuclear electricity generated', 'UN'],
   nuclearShare: ['Power share', '%', 'Nuclear generation ÷ total generation', 'UN'],
   reactorGW: ['Capacity', 'GW', 'Net installed nuclear generating capacity', 'UN'],
@@ -297,7 +373,7 @@ export function sectorName(slug: string) {
       {
         agriculture: 'Agriculture',
         'steel-copper': 'Steel & copper',
-        batteries: 'Batteries',
+        transport: 'Transport',
         robotics: 'Robotics',
         oil: 'Oil',
       } as Record<string, string>
@@ -311,6 +387,10 @@ export function sectorPath(slug: string, id: string) {
 }
 
 export function marketMetric({ slug, product }: { slug: Sector; product: Product }): Metric | undefined {
+  if (slug === 'batteries' && sectors['critical-minerals'].goods.some((k) => k === product))
+    return marketMetric({ slug: 'critical-minerals', product })
+  if (slug === 'nuclear' && product === '284410') return 'uranium'
+  if (isPowerSector(slug) && equipment[slug][0] === product) return (equipment[slug][1] + 'Out') as Metric
   if (isProcess(slug)) return processMetrics[slug][product]
   if (slug === 'steel') {
     if (product === '2601') return 'ironOre'
@@ -355,6 +435,8 @@ const processMetrics: Record<Process, Partial<Record<Product, Metric>>> = {
 export const materialSectors = ['steel', 'fertilizers'] as const
 export const materialProducts = materialSectors.flatMap((s) => [...sectors[s].goods] as Product[])
 export function linkedProduct({ slug, metric, current }: { slug: Sector; metric: Metric; current?: Product }): Product {
+  if (slug === 'nuclear' && metric === 'reactors') return '840130'
+  if (isPowerSector(slug) && series[metric][3] === 'BACI') return equipment[slug][0]
   if (slug === 'cement' && metric === 'clinkerOut') return '252310'
   if (slug === 'plastics' && metric === 'peIn') return '3901'
   if (slug === 'fertilizers') return metric.startsWith('p') ? '3103' : metric.startsWith('k') ? '3104' : '3102'

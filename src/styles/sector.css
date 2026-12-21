@@ -485,3 +485,142 @@
 .process-scale small {
   display: block;
 }
+.grid-week {
+  border-top: 1px solid #222;
+  padding: 1.2rem 0 0;
+  margin-top: 1rem;
+}
+.week-options {
+  margin: 0.65rem 0 1rem;
+  color: var(--soft);
+}
+.week-options button {
+  padding: 0.35rem 0.65rem;
+  border-bottom: 1px solid var(--fine);
+}
+.week-options button[aria-pressed='true'] {
+  color: var(--link);
+  background: var(--wash);
+  border-color: var(--link);
+}
+.week-legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22rem 1rem;
+  flex-wrap: wrap;
+  font-size: 0.98rem;
+}
+.week-legend > b {
+  min-width: 10.3rem;
+}
+.week-legend span b {
+  display: inline-block;
+  min-width: 2.1rem;
+}
+.week-plot {
+  height: clamp(11rem, 24vw, 17rem);
+  position: relative;
+  margin: 1.2rem 0.25rem 3rem 2rem;
+}
+.week-plot svg,
+.week-plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.week-plot input {
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.week-plot:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.week-rule {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid var(--fine);
+}
+.week-rule span {
+  position: absolute;
+  right: 101%;
+  transform: translateY(-50%);
+  color: var(--soft);
+  font-size: 0.87rem;
+}
+.week-days {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  text-align: center;
+  color: var(--soft);
+  font-size: clamp(0.75rem, 2.2vw, 0.93rem);
+}
+.grid-week .s0 {
+  --swatch: #242421;
+}
+.grid-week .s1 {
+  --swatch: #399080;
+}
+.grid-week .s2 {
+  --swatch: #e5b95e;
+}
+.grid-week .s3 {
+  --swatch: #b7c8d1;
+}
+.week-legend .swatch:before {
+  content: '';
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.62rem;
+  background: var(--swatch);
+  margin-right: 0.3rem;
+}
+.week-legend .s0:before {
+  height: 2px;
+  vertical-align: middle;
+}
+@media (max-width: 600px) {
+  .week-legend {
+    font-size: 0.88rem;
+    gap: 0.18rem 0.45rem;
+  }
+  .week-legend > b {
+    width: 100%;
+  }
+  .week-legend span b {
+    min-width: 0;
+  }
+  .week-days {
+    font-size: 0.74rem;
+    line-height: 1.1;
+  }
+}
+
+.grid-week .en-line b {
+  white-space: nowrap;
+}
+.grid-week .week-legend {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 500px) {
+  .week-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+  .week-legend > b {
+    grid-column: 1/3;
+  }
+  .week-legend span:last-child {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .week-legend span:nth-child(4) {
+    grid-column: 1;
+  }
+}

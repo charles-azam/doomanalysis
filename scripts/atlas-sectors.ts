@@ -9,6 +9,8 @@ import { balanceURL, energyYear, energyStart } from '../src/model/energy.ts'
 import { data } from '../src/data/atlas/energy.ts'
 import {
   isProcess,
+  isPowerSector,
+  equipmentProducts,
   processProducts,
   materialProducts,
   materialSectors,
@@ -292,7 +294,7 @@ const countries = new Map(
 
 const headings = new Set(
   (Object.keys(products) as Product[])
-    .filter((k) => !materialProducts.includes(k) && !processProducts.includes(k))
+    .filter((k) => !equipmentProducts.includes(k) && !materialProducts.includes(k) && !processProducts.includes(k))
     .map((k) => k.slice(0, 4)),
 )
 const chips = new Set<string>(sectors.semiconductors.goods)
@@ -329,7 +331,7 @@ for (let year = 2022; year <= productYear; year++) {
       v = Math.round(+n * 1000)
     if (!a || !b || !Number.isFinite(v)) throw Error(l)
     for (const code of [k.slice(0, 4), k] as Product[]) {
-      if (!Object.hasOwn(products, code) || processProducts.includes(code)) continue
+      if (!Object.hasOwn(products, code) || equipmentProducts.includes(code) || processProducts.includes(code)) continue
       if (chips.has(code)) put({ id: a, year, key: code, v })
       if (year !== productYear) continue
       record({ id: a, peer: b, code, side: 'exports', v })
@@ -344,8 +346,9 @@ for (const markets of Object.values(trade))
   for (const m of Object.values(markets)) for (const rows of [m.imports, m.exports]) rows.sort((a, b) => b[1] - a[1])
 for (const [slug, s] of Object.entries(sectors)) {
   if (isProcess(slug) || materialSectors.some((k) => k === slug)) continue
-  for (const m of s.metrics) if (m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
-  for (const c of s.goods) if (!trade.WLD[c]?.exports.length) throw Error(c)
+  for (const m of s.metrics)
+    if (!isPowerSector(slug) && m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
+  for (const c of s.goods) if (!equipmentProducts.includes(c) && !trade.WLD[c]?.exports.length) throw Error(c)
 }
 writeFileSync('src/data/atlas/sectors.json.gz', gzipSync(JSON.stringify({ history, trade }), { level: 9 }))
 console.log(history.WLD[energyYear])

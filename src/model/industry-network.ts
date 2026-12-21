@@ -1,4 +1,4 @@
-import { sectorPath, type Metric } from './sector.ts'
+import { sectorPath, type Metric, type PowerSector } from './sector.ts'
 
 export const studies = {
   kiln: 'https://www.iea.org/reports/cement-3',
@@ -39,11 +39,22 @@ export const inputs = [
   ['natural-gas', 'Natural gas', 'natural-gas', 'gasProd'],
 ] as const
 export const uses = ['Construction', 'Transport', 'Power grids', 'Packaging', 'Agriculture'] as const
+export const powerInputs = [
+  ['uranium', 'Uranium', 'nuclear', 'uranium'],
+  ['tower', 'Steel', 'steel', 'crudeSteel'],
+  ['foundation', 'Cement', 'cement', 'cement'],
+  ['wire', 'Copper', 'copper', 'refCopper'],
+  ['pvSilicon', 'Silicon', 'solar', undefined],
+  ['frame', 'Aluminium', 'aluminium', 'aluminium'],
+  ['lithium', 'Lithium', 'critical-minerals', 'lithium'],
+  ['graphite', 'Graphite', 'critical-minerals', 'graphite'],
+] as const
+const powerUses = ['District heat', 'Grid electricity', 'Storage', 'Vehicles'] as const
 type Link = {
-  slug: 'steel' | 'cement' | 'aluminium' | 'copper' | 'plastics' | 'fertilizers'
+  slug: PowerSector | 'steel' | 'cement' | 'aluminium' | 'copper' | 'plastics' | 'fertilizers'
   metric: Metric
-  feed: (typeof inputs)[number][0][]
-  uses: (typeof uses)[number][]
+  feed: (typeof inputs | typeof powerInputs)[number][0][]
+  uses: (typeof uses | typeof powerUses)[number][]
   note: string
   source: string
 }
@@ -98,7 +109,61 @@ export const routes: Link[] = [
   },
 ]
 
-export const applications: Record<(typeof uses)[number], [string, string, string]> = {
+const heat = 'https://www.iea.org/reports/the-path-to-a-new-era-for-nuclear-energy/status-of-nuclear-energy/'
+const flexibility = 'https://www.iea.org/reports/electricity-2026/flexibility'
+export const windParts =
+  'https://www.energy.gov/sites/default/files/2022-02/Wind%20Supply%20Chain%20Report%20-%20Final%202.25.22.pdf#page=16'
+export const pvParts =
+  'https://www.energy.gov/sites/default/files/2023-02/Building_a_Bridge_to_a_More_Robust_and_Secure_Solar_Energy_Supply_Chain.pdf#page=7'
+export const cells =
+  'https://www.iea.org/files/ef5e9b70-3374-4caa-ba9d-19c72253bfc4/GlobalCriticalMineralsOutlook2025.pdf#page=59'
+export const powerRoutes: Link[] = [
+  {
+    slug: 'nuclear',
+    metric: 'reactors',
+    feed: ['uranium', 'tower', 'foundation', 'wire'],
+    uses: ['District heat', 'Grid electricity'],
+    note: 'Reactors produce heat. Some plants also supply local heating networks alongside electricity.',
+    source: heat,
+  },
+  {
+    slug: 'wind',
+    metric: 'wind',
+    feed: ['tower', 'foundation', 'wire'],
+    uses: ['Grid electricity', 'Storage'],
+    note: 'Onshore turbines typically stand on reinforced concrete. Generators and cables use copper.',
+    source: windParts,
+  },
+  {
+    slug: 'solar',
+    metric: 'solar',
+    feed: ['pvSilicon', 'frame', 'wire'],
+    uses: ['Grid electricity', 'Storage'],
+    note: 'Manufacturers slice silicon into wafers, turn wafers into cells and connect cells inside modules.',
+    source: pvParts,
+  },
+  {
+    slug: 'batteries',
+    metric: 'batteryOut',
+    feed: ['lithium', 'graphite', 'wire'],
+    uses: ['Grid electricity', 'Storage', 'Vehicles'],
+    note: 'Lithium-ion cells serve vehicles and stationary storage. Export values cover all uses.',
+    source: cells,
+  },
+]
+export const applications: Record<(typeof uses | typeof powerUses)[number], [string, string, string]> = {
+  'District heat': [
+    'nuclear',
+    'Some reactors supply heat to nearby buildings through district heating networks.',
+    heat,
+  ],
+  'Grid electricity': [
+    'electricity',
+    'Generators supply electricity. Batteries return previously stored energy to the grid.',
+    flexibility,
+  ],
+  Storage: ['batteries', 'Batteries can move wind and solar energy into hours of higher demand.', flexibility],
+  Vehicles: ['transport', 'Electric vehicles use cells assembled into battery packs.', cells],
   'Power grids': [
     'electricity',
     'Steel and concrete support power lines. Aluminium and copper carry current. Polymers insulate cables.',
@@ -126,13 +191,29 @@ export const applications: Record<(typeof uses)[number], [string, string, string
   ],
 }
 export function traceSupply(focus: string) {
-  const input = inputs.find(([key]) => key === focus)
-  const use = uses.find((label) => label === focus)
-  const material = routes.find((r) => r.slug === focus)
-  const selected = routes.filter((r) =>
-    input ? r.feed.includes(input[0]) : use ? r.uses.includes(use) : r === (material ?? routes[0]),
+  const power =
+    powerRoutes.some((r) => r.slug === focus) ||
+    powerInputs.some((i) => i[0] === focus) ||
+    powerUses.some((u) => u === focus)
+  const feed = power ? powerInputs : inputs,
+    ends = power ? powerUses : uses,
+    paths = power ? powerRoutes : routes
+  const input = feed.find(([key]) => key === focus)
+  const use = ends.find((label) => label === focus)
+  const material = paths.find((r) => r.slug === focus) ?? paths[0]
+  const selected = paths.filter((r) =>
+    input ? r.feed.includes(input[0]) : use ? r.uses.includes(use) : r === material,
   )
-  return { input, use, selected, material: input || use ? undefined : (material ?? routes[0]) }
+  return {
+    input,
+    use,
+    selected,
+    material: input || use ? undefined : material,
+    power,
+    inputs: feed,
+    uses: ends,
+    routes: paths,
+  }
 }
 
 // Reference intensities applied to output, never observed domestic consumption.

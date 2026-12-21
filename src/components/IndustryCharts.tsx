@@ -98,12 +98,14 @@ export function Breakdown({
   title,
   units,
   base,
+  sources,
   source = unSource,
 }: {
   items: Item[]
   title: string
   units: string
   base?: number
+  sources?: Record<string, string>
   source?: string
 }) {
   const peak = base || Math.max(...items.map(([, v]) => Math.abs(v ?? 0)), 1)
@@ -114,7 +116,7 @@ export function Breakdown({
         <small>{units}</small>
       </div>
       {items.map(([name, v]) => (
-        <a href={source} key={name}>
+        <a href={sources?.[name] ?? source} key={name}>
           <span>{name}</span>
           <i>
             <em
@@ -145,7 +147,9 @@ export function RankedMap({
   units: string
   pick: (next: string) => void
 }) {
-  const ranked = marks.filter((p): p is typeof p & { value: number } => p.value != null).sort((a, b) => b.value - a.value)
+  const ranked = marks
+    .filter((p): p is typeof p & { value: number } => p.value != null)
+    .sort((a, b) => b.value - a.value)
   const scale = mapScale({ values: ranked.map((p) => p.value), unit: units })
   const peak = Math.max(0, ...ranked.map((p) => Math.abs(p.value))) || 1
 

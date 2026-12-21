@@ -313,6 +313,10 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
               {sectorName(industryFor(product)!)} →
             </a>
           )}
+          {product === '8541' && (
+            <a href={'/industries/solar/?country=' + id + '&product=854143#trade'}>PV modules →</a>
+          )}
+          {product === '8502' && <a href={'/industries/wind/?country=' + id + '&product=850231#trade'}>Wind sets →</a>}
           {['2709', '2710'].includes(product) && <a href={'/industries/oil/?country=' + id}>Oil balance →</a>}
         </div>
       )}

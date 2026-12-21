@@ -18,3 +18,11 @@ does not establish that one domestic industry buys from another.
 3. Add metered smelter electricity, secondary metal production and imported scrap recovery yields where the coverage is clear.
 4. Quantify copper in concentrates and semis by grade. Test whether mine, scrap and refined flows can be reconciled after stock changes.
 5. Seek industry input-output accounts and physical use tables before giving any connection a numerical weight. Preserve the differences between gross product mass, contained metal, energy and value.
+
+## Power and storage
+
+All four pages use 2024 as their comparison year. [UN Statistics](https://unstats.un.org/unsd/energystats/data/) supplies gross electricity by source. [Solar](https://ourworldindata.org/grapher/installed-solar-pv-capacity) and [wind](https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts) capacity use IRENA via Our World in Data. The UN extract and IRENA give materially different solar capacity for China. Keep their denominators separate and investigate coverage before deriving capacity factors.
+
+BACI measures the customs value of products crossing borders. Fresh fuel elements, photovoltaic modules, wind generating sets and lithium-ion batteries each have a dedicated six-digit category. Trade in converters, magnets and motor parts covers multiple industries. The battery ranking covers all uses. The vehicle chart uses the energy capacity of packs installed in newly registered vehicles.
+
+[Fraunhofer ISE Energy-Charts](https://api.energy-charts.info/) provides net public generation and load. Complete windows start at midnight UTC in each country's local-calendar 2024 file. Windows may overlap. The figure compares wind plus solar output with demand before adding other power sources or adjusting for exports. A full storage sizing study would need joint regional weather, interconnectors, dispatch, recharge constraints and losses.

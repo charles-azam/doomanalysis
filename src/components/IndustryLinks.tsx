@@ -3,6 +3,9 @@ import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
 import {
   sectorPath,
+  isPowerSector,
+  series,
+  type Metric,
   sources,
   sectorFile,
   type Row,
@@ -107,7 +110,7 @@ function Origins({ context, items }: { context: Context; items: [Product, string
         const home = sectorPath(context.slug, id) + (global ? '?' : '&') + 'product=' + code + '#trade'
         const url = global
           ? sectorPath(context.slug, peer) + '&product=' + code + '#trade'
-          : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code + '&flow=imports'
+          : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code.slice(0, 4) + '&flow=imports'
         return (
           <div key={code}>
             <a href={home}>{label} →</a>
@@ -133,6 +136,95 @@ export function IndustryLinks(context: Context) {
   const { slug, id, name, row: r } = context
   function to(slug: Sector | 'agriculture', query: string) {
     return destination(slug, id, query)
+  }
+  if (isPowerSector(slug)) {
+    const items: [Product, string][] = (
+      {
+        nuclear: [
+          ['284410', 'Natural uranium'],
+          ['840130', 'Fuel elements'],
+          ['840140', 'Reactor parts'],
+        ],
+        solar: [
+          ['280461', 'Silicon ≥99.99%'],
+          ['854142', 'PV cells'],
+          ['854143', 'PV modules'],
+          ['850440', 'Static converters'],
+        ],
+        wind: [
+          ['850511', 'Metal magnets'],
+          ['850300', 'Motor & generator parts'],
+          ['850231', 'Wind sets'],
+          ['850423', 'Large transformers'],
+        ],
+        batteries: [
+          ['283691', 'Lithium carbonate'],
+          ['282520', 'Li oxide & hydroxide'],
+          ['2504', 'Natural graphite'],
+          ['850760', 'Li-ion batteries'],
+        ],
+      } satisfies Record<string, [Product, string][]>
+    )[slug]
+    const inputs: [Sector, Metric, string][] = (
+      {
+        nuclear: [
+          ['steel', 'crudeSteel', 'Crude steel'],
+          ['cement', 'cement', 'Cement'],
+          ['electricity', 'power', 'All electricity'],
+        ],
+        solar: [
+          ['aluminium', 'aluminium', 'Primary aluminium'],
+          ['copper', 'refCopper', 'Refined copper'],
+          ['electricity', 'power', 'All electricity'],
+          ['batteries', 'batteryOut', 'Li-ion exports'],
+        ],
+        wind: [
+          ['steel', 'crudeSteel', 'Crude steel'],
+          ['cement', 'cement', 'Cement'],
+          ['copper', 'refCopper', 'Refined copper'],
+          ['critical-minerals', 'rareEarth', 'Rare earths'],
+        ],
+        batteries: [
+          ['critical-minerals', 'lithium', 'Lithium mined'],
+          ['critical-minerals', 'graphite', 'Natural graphite'],
+          ['critical-minerals', 'refCobalt', 'Refined cobalt'],
+          ['copper', 'refCopper', 'Refined copper'],
+        ],
+      } satisfies Record<string, [Sector, Metric, string][]>
+    )[slug]
+    return (
+      <section className="connections">
+        <div className="en-line">
+          <h2>{name} · Supply chain</h2>
+          <a href={sectorFile(id)} download>
+            2024 ↧
+          </a>
+        </div>
+        <div className="en-pair">
+          <section className="input-ledger">
+            <h3>Related industries · All uses</h3>
+            {inputs.map(([sector, key, label]) => (
+              <a key={key} href={to(sector, 'measure=' + key)}>
+                <span>{label}</span>
+                <b>{series[key][1] === 'USD' ? amount({ value: r[key], unit: 'USD' }) : fmt(r[key], series[key][1])}</b>
+                <span>{series[key][3].split(' ')[0]} →</span>
+              </a>
+            ))}
+          </section>
+          <Origins context={context} items={items} />
+        </div>
+        <p className="sub">
+          Shares by trade value · {id === 'WLD' ? 'World exports' : 'Country imports'} ·{' '}
+          {slug === 'wind'
+            ? 'Only wind generating sets are specific to wind.'
+            : slug === 'solar'
+              ? 'Silicon and converters include other uses.'
+              : slug === 'batteries'
+                ? 'Mineral production and battery trade include all uses.'
+                : 'Mining, fuel fabrication and reactor construction can take place in different countries.'}
+        </p>
+      </section>
+    )
   }
   if (slug === 'steel')
     return (
@@ -276,6 +368,13 @@ export function IndustryLinks(context: Context) {
       </section>
     )
   const links: [string, string, string][] = []
+  if (slug === 'electricity')
+    links.push(
+      ['Solar', fmt(r.solar, 'TWh'), to('solar', 'measure=solar')],
+      ['Wind', fmt(r.wind, 'TWh'), to('wind', 'measure=wind')],
+      ['Nuclear', fmt(r.reactors, 'TWh'), to('nuclear', 'measure=reactors')],
+      ['Li-ion exports', amount({ value: r.batteryOut, unit: 'USD' }), to('batteries', 'measure=batteryOut')],
+    )
   if (slug === 'electricity')
     links.push(['Iron & steel consumption', fmt(r.steelPower, 'TWh'), to('steel', 'measure=steelPower')])
   if (slug === 'coal')

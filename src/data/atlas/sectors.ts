@@ -6,7 +6,7 @@ import { sectors, series, sources, type Dataset, type Sector, type Row } from '.
 export const { history, trade } = JSON.parse(
   gunzipSync(readFileSync('src/data/atlas/sectors.json.gz')).toString(),
 ) as Dataset
-for (const path of ['materials', 'processes']) {
+for (const path of ['materials', 'processes', 'generation']) {
   const materials = JSON.parse(gunzipSync(readFileSync('src/data/atlas/' + path + '.json.gz')).toString()) as Dataset
   for (const [id, annual] of Object.entries(materials.history)) {
     const country = (history[id] ??= {})
@@ -14,6 +14,11 @@ for (const path of ['materials', 'processes']) {
   }
   for (const [id, book] of Object.entries(materials.trade)) Object.assign((trade[id] ??= {}), book)
 }
+for (const years of Object.values(history))
+  for (const r of Object.values(years))
+    for (const k of ['solar', 'wind']) {
+      if (r[k] != null && r.power > 0) r[k + 'Share'] = (100 * r[k]) / r.power
+    }
 const known = new Set(places.map((p) => p.id))
 export const other = Object.fromEntries(
   Object.keys(trade)
@@ -30,7 +35,11 @@ export function snapshot(slug: Sector) {
     numeric,
     current: selected(history[id]?.[2024]),
   }))
-  if (['semiconductors', 'plastics', 'copper', 'aluminium', 'cement'].includes(slug))
+  if (
+    ['semiconductors', 'plastics', 'copper', 'aluminium', 'cement', 'solar', 'wind', 'batteries', 'nuclear'].includes(
+      slug,
+    )
+  )
     for (const [id, name] of Object.entries(other))
       countries.push({ id, name, point: undefined, numeric: '', current: selected(history[id]?.[2024]) })
   return countries

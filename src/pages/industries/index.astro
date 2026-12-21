@@ -5,12 +5,12 @@ import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
 import '../../styles/industry-network.css'
 import {IndustryNetwork} from '../../components/IndustryNetwork.tsx'
-import {routes} from '../../model/industry-network.ts'
+import {routes,powerRoutes} from '../../model/industry-network.ts'
 import {directory,history} from '../../data/atlas/sectors.ts'
 const other=industries.filter(i=>i.slug!=='steel-copper'&&!directory.some(d=>d.slug===i.slug))
 import {places,world} from '../../data/atlas/energy.ts'
 import {unSource,formatEnergy} from '../../model/energy.ts'
-const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries(routes.map(r=>[r.metric,history[id]?.[2024]?.[r.metric]]))}))
+const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries([...routes,...powerRoutes].map(r=>[r.metric,history[id]?.[2024]?.[r.metric]]))}))
 const energyPages=[
  {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
  {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}

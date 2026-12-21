@@ -69,7 +69,12 @@ the copper series and HS 2603 and 7403 markets from `atlas:sectors`. The electri
 uses UN generation already in that snapshot. See [coverage and follow-up work](research/industry-coverage.md).
 The supply-chain map at `/industries/` takes its routes and references from `src/model/industry-network.ts`.
 
-Run `npm run atlas:sectors` after refreshing Energy to rebuild the six fuel, power, mineral and chip pages.
+Run `npm run atlas:generation` for solar and wind capacity, equipment trade, and hourly grid comparisons.
+The command uses IRENA via Our World in Data, BACI HS22 and Fraunhofer ISE Energy-Charts. It writes
+`generation.json.gz` and `grid-weeks.json`. Use `-- --refresh` to replace cached downloads.
+The build joins these to the UN generation, nuclear and USGS series from `atlas:sectors` and computes generation shares.
+
+Run `npm run atlas:sectors` after refreshing Energy to rebuild the fuel, power, mineral and chip data.
 It reuses the energy snapshot and UN balance downloads, plus UN commodity statistics (2000–24),
 USGS Mineral Commodity Summaries and Minerals Yearbook (2020–24), and CEPII BACI HS22 (2022–24).
 Use `-- --refresh` to replace cached downloads. The build reads `sectors.json.gz` offline and emits

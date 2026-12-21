@@ -1,0 +1,48 @@
+---
+import Bars from './IndustryBars.astro'
+import {cells,windParts,pvParts} from '../model/industry-network.ts'
+import {industries} from '../model/industry-present.ts'
+interface Props {slug:'solar'|'wind'|'batteries'}
+const {slug}=Astro.props
+const pv='https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS_Trends_2025-.pdf#page=60'
+const wafers='https://www.iea.org/files/7e7f4b17-1bb2-48e4-8a92-fb9355b1d1bd/CleanTechnologyManufacturingRoadmap.pdf#page=9'
+const wind='https://www.gwec.net/news/gwec-records-sharp-rise-in-wind-turbine-installations-as-five-oems-exceed-100-gw'
+const storage='https://www.sneresearch.com/en/insight/release_view/371/page/24?s_cat=%7C&s_keyword=2024'
+const battery=industries.find(s=>s.slug==='batteries')!
+const eia='https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf#page=12'
+const cf='https://www.eia.gov/totalenergy/data/monthly/pdf/sec7_24.pdf'
+const rankings:[string,number][]=[['CATL',339.3],['BYD',153.7],['LG Energy Solution',96.3]]
+---
+{slug==='solar'&&<>
+<div class="chapter"><h2>Solar manufacturers</h2><a href={pv}>IEA PVPS · 2024 ↗</a></div>
+<div class="en-pair">
+<Bars title="Cell production" caption="World leaders · GW produced" source={pv} rows={[['Tongwei',89.1],['JinkoSolar',81.3],['JA Solar',70.4],['LONGi',60.8],['Trina Solar',59.4]]}/>
+<Bars title="Module shipments" caption="World leaders · GW shipped" source={pv} rows={[['JinkoSolar',92.9],['LONGi',75.8],['JA Solar',74.2],['Trina Solar',70.5],['Tongwei',45.7]]}/>
+</div>
+<div class="en-pair en-notes">
+<p><a href={pvParts}>Silicon → wafer → cell → module.</a> A factory assembling panels can import its cells. China held <a href={wafers}>95% of wafer manufacturing capacity</a> in the IEA’s 2024 report.</p>
+<p>At the <a href={cf}>2025 US utility-scale PV fleet’s 24% capacity factor</a>, a hypothetical 1 GW installation produces <b>2.10 TWh</b> in 8,760 hours. The hourly profile determines how much can serve evening demand.</p>
+</div></>}
+{slug==='wind'&&<>
+<div class="chapter"><h2>Turbine manufacturers</h2><a href={wind}>GWEC · 2025 ↗</a></div>
+<div class="en-pair">
+<Bars title="Worldwide" caption="Mechanically installed · GW and share of 178 GW" source={wind} rows={([['Goldwind',29.7],['Envision',21.8],['Windey',19.8],['Mingyang',18.6],['Sany',15.1]] as [string,number][]).map(([name,n])=>[name,n,(100*n/178).toFixed(1)+'%'])}/>
+<Bars title="Outside mainland China" caption="Mechanically installed · GW" source={wind} rows={[['Vestas',12.9],['Nordex',7.7],['GE Vernova',5.8],['Siemens Gamesa',5.4],['Envision',4.2]]}/>
+</div>
+<div class="en-pair en-notes">
+<p><a href={windParts}>Steel towers, concrete foundations and copper wiring</a> serve several turbine designs. Only some generators use rare-earth permanent magnets.</p>
+<p>At the <a href={cf}>2025 US wind fleet’s 33.8% capacity factor</a>, 1 GW produces <b>2.96 TWh</b> in 8,760 hours. </p>
+</div></>}
+{slug==='batteries'&&<>
+<div class="chapter"><h2>Cells & packs</h2><a href={storage}>SNE Research · 2024 ↗</a></div>
+<div class="en-pair">
+<Bars title="Batteries in newly registered vehicles" caption="Electric and hybrid vehicles · GWh and share of 894.4 GWh" source={storage} rows={rankings.map(([name,n])=>[name,n,(100*n/894.4).toFixed(1)+'%'])}/>
+<section class="en-read"><h3>Cell production</h3>
+<p>China produced <a href={cells}>80% of battery cells</a> for EVs and storage in 2024. Its share reached <a href={cells}>98% for lithium iron phosphate cathode material</a>. <a href={battery.source}>LFP cells</a> can dispense with nickel and cobalt.</p>
+<p>{battery.firms.map(([stage,firm,detail,source],i)=><>{i>0?' · ':''}<a href={source} title={detail}>{stage} · {firm} ↗</a></>)}</p></section>
+</div>
+<div class="chapter"><h2>Storage duration</h2><a href={eia}>EIA · Four-hour reference system ↗</a></div>
+<div class="en-pair">
+<Bars title="Energy to deliver 1 GW" caption="Illustration · No recharge or losses · GWh" source={eia} digits={0} rows={[['Four hours',4],['One day',24],['One week',168]]}/>
+<section class="en-read"><h3>Power and energy</h3><p>For a constant 1 GW load, a week requires <b>42 times</b> the energy of one four-hour system. The discharge power stays at 1 GW.</p><p>Actual storage needs depend on other generation, imports, flexible demand and time to recharge. <a href="https://www.iea.org/reports/electricity-2026/flexibility">IEA · Grid flexibility ↗</a></p></section>
+</div></>}

@@ -5,6 +5,7 @@ import { baci } from '../model/trade-products.ts'
 import {
   products,
   isProcess,
+  isPowerSector,
   sectorQuantity,
   sectors,
   series,
@@ -21,6 +22,7 @@ import {
   type Product,
   type SectorTrade,
 } from '../model/sector.ts'
+import { GridWeek } from './GridWeek.tsx'
 import { ProcessScale, ProcessLedger, ProcessComparison } from './ProcessLedger.tsx'
 import { IndustryLinks, SteelRoutes } from './IndustryLinks.tsx'
 import { Breakdown, RankedMap, SeriesChart } from './IndustryCharts.tsx'
@@ -63,19 +65,33 @@ function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row;
       />
     )
   }
-  if (slug === 'electricity') {
+  if (slug === 'batteries')
+    return (
+      <Breakdown
+        title="Lithium-ion trade"
+        units="USD"
+        source={baci}
+        items={[
+          ['Exports', r.batteryOut],
+          ['Imports', r.batteryIn],
+          ['Balance', r.batteryIn != null && r.batteryOut != null ? r.batteryOut - r.batteryIn : undefined],
+        ]}
+      />
+    )
+  if (slug === 'electricity' || slug === 'solar' || slug === 'wind') {
     const cap = metric === 'capacity'
     return (
       <Breakdown
         title={cap ? 'Installed capacity' : 'Gross generation'}
         units={cap ? 'GW' : 'TWh'}
-        base={cap ? r.capacity : r.power}
+        base={cap ? undefined : r.power}
+        sources={cap ? { Solar: sources['IRENA · solar'], Wind: sources['IRENA · wind'] } : undefined}
         items={(
           [
             ['Thermal', cap ? r.thermalGW : r.thermal],
             ['Hydro', cap ? r.hydroGW : r.hydro],
-            ['Solar', cap ? r.solarGW : r.solar],
-            ['Wind', cap ? r.windGW : r.wind],
+            ['Solar', cap ? r.solarCapacity : r.solar],
+            ['Wind', cap ? r.windCapacity : r.wind],
             ['Nuclear', cap ? r.reactorGW : r.reactors],
           ] as [string, number][]
         ).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))}
@@ -336,11 +352,19 @@ export function SectorAtlas({
             </button>
           )}
           {place && !extra[id] && <a href={'/world/?country=' + id}>Country statistics →</a>}
-          {slug !== 'critical-minerals' && slug !== 'nuclear' && slug !== 'semiconductors' && (
-            <a href={'/industries/?focus=' + slug + (target === 'WLD' ? '' : '&country=' + target) + '#connections'}>
+          {slug !== 'critical-minerals' && slug !== 'semiconductors' && (
+            <a
+              href={
+                '/industries/?focus=' +
+                (slug === 'electricity' ? 'Grid+electricity' : slug) +
+                (target === 'WLD' ? '' : '&country=' + target) +
+                '#connections'
+              }
+            >
               Supply chains →
             </a>
           )}
+          {(isPowerSector(slug) || slug === 'electricity') && <a href="#grid-week">Hourly grid ↓</a>}
           {related && <a href={sectorPath('energy', target)}>Energy →</a>}
         </div>
       </div>
@@ -505,6 +529,7 @@ export function SectorAtlas({
           {name} · Data ↧
         </a>
       </div>
+      {(isPowerSector(slug) || slug === 'electricity') && <GridWeek key={id} country={id} />}
     </section>
   )
 }

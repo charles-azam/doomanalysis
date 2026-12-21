@@ -1,9 +1,11 @@
-import { routes, traceSupply, supplyPath, inputExample } from '../src/model/industry-network.ts'
+import { powerRoutes, routes, traceSupply, supplyPath, inputExample } from '../src/model/industry-network.ts'
 import { isFarm } from '../src/model/agriculture.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
 import {
+  equipment,
+  powerSectors,
   processes,
   products,
   sectors,
@@ -18,7 +20,7 @@ import { buyers } from '../src/data/atlas/product-routes.ts'
 import { industryFor } from '../src/model/trade-products.ts'
 
 test('industry maps and market links preserve the chosen country and product', () => {
-  assert.equal(directory.length, 12)
+  assert.equal(directory.length, 15)
   for (const { slug, metrics, goods, share } of directory) {
     assert.ok(share > 0 && share <= 100)
     const places = snapshot(slug)
@@ -150,7 +152,7 @@ test('industrial routes work from an input, a material or its end use', () => {
     ['aluminium', 'plastics'],
   )
   assert.ok(traceSupply('Power grids').selected.some((s) => s.slug === 'plastics'))
-  for (const route of routes) {
+  for (const route of [...routes, ...powerRoutes]) {
     assert.equal(traceSupply(route.slug).material, route)
     assert.ok(sectors[route.slug].metrics.some((m) => m === route.metric))
     for (const item of [...route.feed, ...route.uses]) assert.ok(traceSupply(item).selected.includes(route))
@@ -209,4 +211,48 @@ test('polymer totals reconcile with all fourteen headings, excluding downstream 
   assert.equal(Math.round(history.WLD[2024].clinkerOut), 75)
   assert.equal(history.USA[2024].resinOut, 44039137796)
   assert.equal(history.CHN[2024].cuOreIn, 66203440366)
+})
+
+test('generation, capacity and equipment trade use separate physical and financial series', () => {
+  assert.equal(history.CHN[2024].solarCapacity, 887.0998)
+  assert.equal(history.CHN[2024].windCapacity, 521.26575)
+  assert.equal(history.WLD[2024].batteryOut, 117241841058)
+  for (const k of ['solar', 'wind']) {
+    for (const h of Object.values(history)) {
+      const r = h[2024]
+      if (!r) continue
+      if (r[k] != null && r.power > 0) assert.equal(r[k + 'Share'], (100 * r[k]) / r.power)
+      else assert.equal(r[k + 'Share'], undefined)
+      if (r[k + 'Capacity'] != null && h[2023]?.[k + 'Capacity'] != null)
+        assert.ok(Math.abs(r[k + 'Change'] - (r[k + 'Capacity'] - h[2023][k + 'Capacity'])) < 1e-8)
+      else assert.equal(r[k + 'Change'], undefined)
+    }
+  }
+  for (const slug of powerSectors) {
+    const [code, key] = equipment[slug]
+    for (const y of [2022, 2023, 2024]) {
+      assert.ok(history.WLD[y][key + 'Out'] > 0)
+      assert.equal(history.WLD[y][key + 'In'], history.WLD[y][key + 'Out'])
+    }
+    for (const [id, h] of Object.entries(history)) {
+      for (const side of ['imports', 'exports'] as const) {
+        const v = trade[id]?.[code]?.[side].reduce((s, [, v]) => s + v, 0) ?? 0
+        assert.equal(h[2024]?.[key + (side === 'imports' ? 'In' : 'Out')] ?? 0, v, id + ' ' + code + ' ' + side)
+      }
+    }
+    for (const metric of sectors[slug].metrics) {
+      const good = linkedProduct({ slug, metric })
+      assert.ok(sectors[slug].goods.some((k) => k === good))
+      if (series[metric][3] === 'BACI') assert.equal(good, code)
+    }
+  }
+  assert.equal(industryFor('850231'), 'wind')
+  assert.equal(industryFor('854143'), 'solar')
+  assert.equal(industryFor('850760'), 'batteries')
+  assert.equal(industryFor('8541'), 'semiconductors')
+  assert.equal(traceSupply('Grid electricity').selected.length, 4)
+  assert.deepEqual(
+    traceSupply('graphite').selected.map((r) => r.slug),
+    ['batteries'],
+  )
 })

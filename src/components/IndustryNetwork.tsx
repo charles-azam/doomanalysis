@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { inputs, routes, uses, supplyPath, traceSupply, applications } from '../model/industry-network.ts'
+import { supplyPath, traceSupply, applications } from '../model/industry-network.ts'
 import { sectors, sectorName, series, sectorQuantity, type Row } from '../model/sector.ts'
 import { amount } from '../model/atlas-present.ts'
 
 type Place = { id: string; name: string; values: Row }
 function Lines({ left, active }: { left: boolean; active: string }) {
-  const { selected, input, use } = traceSupply(active)
+  const { selected, input, use, inputs, uses, routes } = traceSupply(active)
   const ends = left ? inputs.map((i) => i[0]) : uses
   const lines = routes
     .flatMap((r, i) => {
@@ -46,7 +46,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
   const [focus, choose] = useState('steel')
   const [hover, preview] = useState<string>()
   const active = hover ?? focus
-  const { input, use, selected, material } = traceSupply(active)
+  const { input, use, selected, material, inputs, uses, routes, power } = traceSupply(active)
   const place = places.find((p) => p.id === id) ?? places[0]
   useEffect(() => {
     function read() {
@@ -77,7 +77,12 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
   const href = material
     ? supplyPath({ slug: material.slug, metric: material.metric, id })
     : input
-      ? supplyPath({ slug: input[2], metric: input[3], id }) + (input[0] === 'limestone' ? '#kiln' : '')
+      ? supplyPath({ slug: input[2], metric: input[3], id }) +
+        (input[0] === 'limestone'
+          ? '#kiln'
+          : input[0] === 'pvSilicon'
+            ? (id === 'WLD' ? '?' : '&') + 'product=280461#trade'
+            : '')
       : supplyPath({ slug: applications[use!][0], id })
   const label =
     use && use !== 'Agriculture' && use !== 'Transport'
@@ -115,12 +120,20 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
           ))}
         </select>
       </div>
-      <p className="sub">
-        Select an input, material or use · 2024 output unless marked · Typical routes · Dashes indicate missing data.
-      </p>
+      <div className="supply-switch">
+        <button type="button" aria-pressed={!power} onClick={() => show(id, 'steel')}>
+          Materials
+        </button>
+        <button type="button" aria-pressed={power} onClick={() => show(id, 'Grid electricity')}>
+          Power & storage
+        </button>
+        <span className="sub">
+          {power ? 'Generation and Li-ion exports' : 'Output unless marked'} · 2024 · Typical routes
+        </span>
+      </div>
       <div className="supply-grid" onPointerLeave={() => preview(undefined)}>
         <h3>Inputs</h3>
-        <h3>Materials</h3>
+        <h3>{power ? 'Power & storage' : 'Materials'}</h3>
         <h3>Uses</h3>
         <div className="supply-inputs">
           {inputs.map(([key, label]) => (
@@ -146,7 +159,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
                   {unit === 'USD' ? amount({ value: n, unit }) : sectorQuantity(n, unit)}
                   {n == null
                     ? ''
-                    : slug === 'plastics'
+                    : slug === 'plastics' || slug === 'batteries'
                       ? ' exports'
                       : slug === 'fertilizers'
                         ? ' N'
@@ -175,7 +188,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
       <div className="supply-note">
         <a href={href}>
           {label}
-          {use === 'Transport' ? '' : ' · ' + place.name} →
+          {use === 'Transport' || use === 'Vehicles' ? '' : ' · ' + place.name} →
         </a>
         <span>
           {note} {source && <a href={source}>Source ↗</a>}
