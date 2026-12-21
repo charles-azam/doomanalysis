@@ -34,6 +34,9 @@ import curves from '../../data/atlas/resources/potential.json'
 import { ResourceMap } from './Shared.tsx'
 import { EnergyMap } from './EnergyMap.tsx'
 import { HydroHeat } from './HydroHeat.tsx'
+import { Hydropower } from './Hydropower.tsx'
+import { hydroMetric, riverLabels, type RiverBook } from '../../model/resources/hydropower.ts'
+import hydroSource from '../../data/atlas/resources/hydro-potential.json'
 import { Reliability } from './Reliability.tsx'
 import { Supply } from './Supply.tsx'
 import './energy.css'
@@ -42,6 +45,7 @@ const profiles: SolarProfiles = wbSolar
 const zones: WindZone[] = wbWind
 const deployment = worldwide as unknown as Deployment
 const sites: PotentialBook = curves
+const water: RiverBook = hydroSource
 const lookup = new Map(zones.flatMap((zone) => (zone.id ? [[zone.id, zone] as const] : [])))
 const labels = {
   yield: 'PV output per kW',
@@ -55,6 +59,7 @@ const labels = {
   installed: 'Installed capacity',
   generation: 'Annual generation',
   eligible: 'Output below cost limit',
+  ...riverLabels,
 }
 type Metric = keyof typeof labels
 const main: Record<MapKey, Metric> = {
@@ -106,6 +111,7 @@ function countryMetric({ metric, tech, year, path, ceiling }: View & SupplyChoic
       }),
     }
   }
+  if (metric === 'river' || metric === 'under100' || metric === 'under500') return hydroMetric({ book: water, metric })
   if (metric === 'eligible') {
     const data = new Map(
       Object.keys(sites[path].rows).map((id) => [
@@ -491,6 +497,12 @@ export default function Energy(props: DeskProps) {
                 <>The GIS data give {amount(zone.floatingGIS)} GW floating, different from the workbook.</>
               )}
             </p>
+          ) : metric === 'river' || metric === 'under100' || metric === 'under500' ? (
+            <p className="res-foot">
+              {name} · {map.at(id) == null ? 'No matched estimate' : map.label(map.at(id)!, id)}
+              {' · '}
+              <a href="#hydro">Flow, cost and generating stations ↓</a>
+            </p>
           ) : metric === 'eligible' ? (
             <p className="res-foot">
               Modelled generation before grid constraints · {scopeNote({ id, path })}{' '}
@@ -532,11 +544,19 @@ export default function Energy(props: DeskProps) {
         showMap={() => update({ ...view, metric: 'eligible' }, true)}
       />
       <Reliability />
+      <Hydropower
+        {...props}
+        book={water}
+        data={deployment}
+        showMetric={(metric) => update({ ...view, metric }, true)}
+        generation={() => update({ tech: 'hydro', metric: 'generation', year: 2024 }, true)}
+      />
       <HydroHeat
         data={deployment}
         open={(k, f) => update({ metric: f === 'mw' ? 'installed' : 'generation', tech: k, year: lastYear[f] }, true)}
       />
       <p className="res-rule energy-links">
+        <a href={'/planet/water/?country=' + id}>Freshwater</a>
         <a href={'/industries/solar/?country=' + id}>Solar industry</a>
         <a href={'/industries/wind/?country=' + id}>Wind</a>
         <a href={'/industries/batteries/?country=' + id}>Batteries</a>

@@ -414,7 +414,7 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
                 <p className="sub">No 2020 monthly profile for {name}.</p>
               )}
               <p className="res-foot">
-                <a href="#energy-curves">Technical potential by cost ↓</a>
+                <a href="#energy-curves">Technical potential by cost ↓</a> · <a href="#hydro">Hydropower ↓</a>
               </p>
             </>
           )

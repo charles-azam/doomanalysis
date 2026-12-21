@@ -1,0 +1,282 @@
+.resources .hydro {
+  font-variant-numeric: tabular-nums;
+}
+.hydro .res-head {
+  align-items: baseline;
+}
+.hydro .res-split {
+  margin-top: 0.63rem;
+}
+.hydro .res-split > * {
+  min-width: 0;
+}
+.hydro .res-split .res-foot {
+  font-size: 0.89rem;
+}
+.hydro h3,
+.hydro .energy-pairs dd {
+  overflow-wrap: anywhere;
+}
+.hydro .energy-pairs > div {
+  grid-template-columns: minmax(7rem, auto) minmax(0, 1fr);
+}
+.hydro .energy-pairs dd {
+  text-align: right;
+}
+.hydro .hydro-metrics {
+  margin: 0.55rem 0 0;
+}
+.hydro .hydro-metrics thead tr th:nth-child(2) {
+  white-space: normal;
+  max-width: 8rem;
+  overflow-wrap: anywhere;
+}
+.hydro .hydro-map > div:first-child {
+  position: relative;
+  background: #e8f1f3;
+  overflow: hidden;
+}
+.hydro .hydro-map svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.hydro .hydro-map svg:focus-visible {
+  outline-offset: -2px;
+}
+.hydro .hydro-zoom {
+  display: grid;
+  position: absolute;
+  top: 0.42rem;
+  left: 0.42rem;
+  border: 1px solid #cbd4ce;
+  background: #ffffffef;
+}
+.hydro .hydro-zoom button {
+  width: 1.8rem;
+  height: 1.8rem;
+  line-height: 1;
+  font-size: 1.12rem;
+  cursor: pointer;
+}
+.hydro .hydro-zoom button + button {
+  border-top: 1px solid #d5dad6;
+}
+.hydro .hydro-zoom button:disabled {
+  opacity: 0.35;
+}
+.hydro .hydro-zoom button:hover:not(:disabled) {
+  background: #edf5f2;
+}
+.hydro-map-label {
+  background: #f0f3f0;
+  color: #233832;
+  padding: 0.34rem 0.58rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+.hydro-search {
+  display: flex;
+  align-items: baseline;
+  padding: 0.25rem 0 0.55rem;
+  gap: 0.6rem;
+}
+.hydro-search input {
+  border-bottom: 1px solid #c3cec6;
+  width: min(19rem, 80%);
+}
+.hydro .hydro-table {
+  color: var(--ink);
+  font-size: 0.91rem;
+}
+.hydro .hydro-table th button {
+  color: var(--link);
+  text-align: left;
+}
+.hydro .hydro-table tbody th:first-child {
+  min-width: 10.5rem;
+  max-width: 19rem;
+}
+.hydro .hydro-current {
+  background: #ebf3f2;
+}
+.hydro .hydro-table tbody td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hydro .hydro-table tbody td:nth-child(2),
+.hydro .hydro-table tbody td:nth-child(3),
+.hydro #small-hydro .hydro-table tbody td {
+  white-space: nowrap;
+}
+.hydro .hydro-table tbody th button:hover {
+  text-decoration: underline;
+}
+.hydro-limits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.91rem;
+  margin-top: 0.2rem;
+}
+.hydro-limits select {
+  max-width: 100%;
+  color: var(--link);
+  font: inherit;
+}
+.hydro-cost-graph {
+  padding: 1.75rem 0.55rem 2.8rem 1.5rem;
+}
+.hydro-cost-graph > div {
+  position: relative;
+  height: clamp(9.8rem, 15vw, 13rem);
+  border-left: 1px solid #cad6d0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.hydro-cost-graph svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hydro-cost-graph svg path {
+  vector-effect: non-scaling-stroke;
+}
+.hydro-cost-graph > div > * {
+  pointer-events: none;
+  user-select: none;
+}
+.hydro-cost-graph b,
+.hydro-cost-graph small,
+.hydro-cost-x,
+.hydro-cost-y {
+  position: absolute;
+  line-height: 1;
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+.hydro-cost-y {
+  right: calc(100% + 0.38rem);
+  transform: translateY(-50%);
+}
+.hydro-cost-x {
+  top: calc(100% + 0.36rem);
+  transform: translateX(-50%);
+}
+.hydro-cost-graph b {
+  bottom: calc(100% + 0.45rem);
+  left: 0;
+  font-weight: normal;
+}
+.hydro-cost-graph small {
+  top: calc(100% + 1.58rem);
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hydro-cost-graph i {
+  position: absolute;
+  width: 0.62rem;
+  height: 0.62rem;
+  background: #80431a;
+  border: 1px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.hydro-score {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--fine);
+  text-align: center;
+  padding: 0.38rem 0;
+  line-height: 1.2;
+}
+.hydro-score small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.82rem;
+}
+.hydro-score a {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.hydro-symbol {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.15rem;
+  display: inline-block;
+  background: #226467;
+  border-radius: 50%;
+}
+.hydro-symbol.muted {
+  background: #b5bdb4;
+}
+.hydro-inspect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+  border-top: 1px solid var(--fine);
+  padding-top: 0.8rem;
+  margin-top: 0.75rem;
+}
+.hydro-inspect p {
+  margin: 0;
+}
+.hydro-inspect dl {
+  margin: 0;
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem 1.2rem;
+}
+.hydro-inspect dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 0.2rem 0 0.4rem;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--fine);
+}
+.hydro-inspect dt {
+  color: var(--soft);
+  font-size: 0.83rem;
+}
+.hydro-inspect dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+@media (max-width: 920px) {
+  .hydro-inspect dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .hydro .res-split,
+  .hydro-inspect {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.72rem;
+  }
+  .hydro .hydro-map-label {
+    font-size: 0.86rem;
+  }
+  .hydro .hydro-metrics tr > * {
+    padding: 0.35rem 0.2rem;
+    font-size: 0.86rem;
+  }
+  .hydro-inspect dl {
+    gap: 0.4rem 0.95rem;
+  }
+  .hydro-inspect dl div {
+    display: block;
+  }
+  .hydro-inspect dt {
+    font-size: 0.82rem;
+  }
+}

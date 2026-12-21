@@ -25,7 +25,7 @@ export function HydroHeat(props: Props) {
   const subsurface = source.geo + '#page=45'
   return (
     <section className="res-chapter" id="hydro-heat">
-      <h2>Hydropower and geothermal energy</h2>
+      <h2>Hydro upgrades and geothermal energy</h2>
       <div className="res-split res-rule">
         <div>
           <h3>Norway · Additional hydropower</h3>
@@ -47,7 +47,7 @@ export function HydroHeat(props: Props) {
                   <a href={source.nve}>4 GW</a>
                 </td>
                 <td>
-                  <a href={source.nve}>14 TWh</a>
+                  <a href={source.nve}>14 TWh</a> · <a href="#small-hydro">Sites ↑</a>
                 </td>
               </tr>
               <tr>
