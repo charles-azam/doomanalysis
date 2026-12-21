@@ -30,6 +30,13 @@ Each four-digit heading maps to supplier code and USD pairs, largest first. The 
 all origins, even codes outside the atlas. Keep BACI's 2024 values separate from the 2025 IMF series.
 For example, `/world/?country=DEU&partner=CHN&product=8507#products` opens battery flows.
 
+France’s economic profile at `/world/?country=FRA#economy` uses INSEE tables 6.201 and 6.202.
+Run `npm run atlas:france -- --refresh` to fetch the 2005–2025 series again, or omit `--refresh`
+to reuse `fr.xlsx` in `ATLAS_CACHE`. The branch hierarchy, energy and company figures and their
+sources live in `src/data/atlas/france.ts`. The build creates `/atlas/economy/FRA.json` from the
+existing BACI snapshot and industry tables. Branch shares use current prices. Compare real
+growth using each branch’s own chain-linked series.
+
 The agriculture page joins the 2024 trade records (including buyers outside the country atlas in
 `other-buyers.json.gz`) to FAOSTAT crop series for 2000–2024. Run `npm run atlas:harvest -- --refresh`
 to rebuild `harvest.json.gz` from the FAOSTAT QCL archive. The crop-to-HS mapping and scope notes are

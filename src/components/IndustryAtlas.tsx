@@ -14,13 +14,20 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
   const [country, select] = useState('')
   const detail = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const id = new URL(location.href).searchParams.get('country')
+    const params = new URL(location.href).searchParams
+    const id = params.get('country')
+    const measure = params.get('measure')
     if (!id) return
     const frame = requestAnimationFrame(() => {
-      const stage = measures.findIndex((m) => m.places.some((p) => p.id === id))
+      const stage = measures.findIndex((m) => (!measure || measure === m.code) && m.places.some((p) => p.id === id))
       if (stage !== -1) {
         setIndex(stage)
         select(id)
+        if (measure && location.hash === '#ranking' && detail.current) {
+          const parent = detail.current.closest('details')
+          if (parent) parent.open = true
+          detail.current.scrollIntoView()
+        }
       }
     })
     return () => cancelAnimationFrame(frame)

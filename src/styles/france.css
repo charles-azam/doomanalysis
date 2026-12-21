@@ -1,0 +1,391 @@
+.present #economy {
+  scroll-margin-top: 9rem;
+}
+.france {
+  font-variant-numeric: tabular-nums;
+  margin: 1.55rem 0 2.45rem;
+}
+.france .chapter {
+  margin-top: 0;
+  border-top: 1px solid var(--fine);
+  padding-top: 1.1rem;
+}
+.fr-bridge,
+.fr-cap,
+.fr-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+}
+.fr-bridge {
+  border-block: 1px solid var(--fine);
+  padding: 0.8rem 0;
+  margin: 0.65rem 0 1.45rem;
+}
+.france .fr-bridge a {
+  text-decoration: none;
+  color: var(--soft);
+}
+.france .fr-bridge b {
+  font-size: 1.16rem;
+  margin-left: 0.4rem;
+  color: var(--link);
+}
+.france .fr-bridge a:hover b {
+  text-decoration: underline;
+}
+.fr-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.1rem;
+}
+.fr-sectors {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+}
+.fr-cap {
+  margin: 0.33rem 0 0.58rem;
+}
+.fr-cap h3 {
+  margin: 0;
+}
+.fr-cap a,
+.france .fr-cap select,
+.france input {
+  font-size: 0.92rem;
+}
+.fr-cap button,
+.france summary {
+  color: var(--link);
+}
+.fr-cap button {
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+.fr-cap select {
+  max-width: 10.4rem;
+}
+.france .fr-sector,
+.fr-good,
+.fr-bar,
+.fr-output,
+.fr-firm {
+  display: grid;
+  align-items: center;
+  gap: 0.56rem;
+  width: 100%;
+  padding: 0.46rem 0.2rem;
+  font-size: 0.96rem;
+  text-align: right;
+  border-bottom: 1px solid var(--fine);
+  line-height: 1.23;
+}
+.france .fr-sector {
+  grid-template-columns: minmax(0, 1fr) repeat(2, 3.8rem) 4.1rem 4.45rem;
+}
+.france :is(.fr-sector, .fr-good, .fr-bar, .fr-output, .fr-firm) > :first-child {
+  text-align: left;
+}
+.france .fr-head {
+  border-bottom: 1px solid #969e98;
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+button.fr-sector > span:first-child {
+  position: relative;
+  padding: 0.12rem 0 0.3rem;
+  color: var(--link);
+}
+.fr-sector i {
+  position: absolute;
+  background: #62a695;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+}
+.france :is(button.fr-sector, summary.fr-good, .fr-bar, .fr-firm, .fr-output):hover {
+  background: var(--wash);
+}
+.france .sub {
+  font-size: 0.88rem;
+  margin: 0.5rem 0;
+}
+.france .negative {
+  color: #934421;
+}
+.fr-history {
+  min-width: 0;
+  margin: 0;
+}
+.fr-readout {
+  border-top: 1px solid var(--fine);
+  padding-top: 0.6rem;
+  font-size: 0.94rem;
+  color: var(--soft);
+  gap: 0.25rem 0.65rem;
+}
+.fr-readout span:first-of-type {
+  color: #06614f;
+}
+.fr-readout span:last-of-type {
+  color: #845b30;
+}
+.fr-history svg {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+  margin-top: 0.35rem;
+}
+.fr-history text {
+  font-size: 13px;
+  fill: var(--soft);
+}
+.france .fr-book,
+.france .fr-energy,
+.france .fr-capacity {
+  border-top: 1px solid #252b29;
+  padding-top: 1.05rem;
+  margin-top: 1.6rem;
+}
+.fr-filters {
+  justify-content: flex-start;
+  align-items: center;
+}
+.fr-filters select {
+  font-weight: bold;
+  max-width: 14rem;
+}
+.fr-filters input {
+  width: 18rem;
+}
+.fr-filters a {
+  margin-left: auto;
+}
+.france .fr-good {
+  grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 0.68fr)) minmax(0, 1fr) minmax(0, 0.68fr);
+  gap: 1rem;
+}
+.fr-goods {
+  max-height: 21.7rem;
+}
+.fr-good > span:first-child,
+.fr-good > span:nth-child(5) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fr-good > span:nth-child(5) {
+  text-align: left;
+}
+.fr-good::-webkit-details-marker {
+  display: none;
+}
+summary.fr-good > span:first-child:before {
+  content: '＋';
+  color: var(--link);
+  margin-right: 0.35rem;
+}
+details[open] > .fr-good > span:first-child:before {
+  content: '−';
+}
+.fr-good > span:last-child:not(.fr-head span) {
+  background: linear-gradient(to right, #cfe5de, #cfe5de) no-repeat;
+  padding-right: 0.15rem;
+}
+.fr-detail {
+  padding: 0.75rem;
+  background: #f2f7f4;
+  font-size: 0.93rem;
+}
+.fr-detail a {
+  display: inline-block;
+  margin: 0.3rem 1.35rem 0 0;
+}
+.france .fr-bar,
+.france .fr-firm {
+  text-decoration: none;
+  color: #181a18;
+}
+.france .fr-bar {
+  grid-template-columns: 5rem 1fr 5.8rem 3.6rem;
+}
+.france .fr-bar.bill {
+  grid-template-columns: 8rem 1fr 3.4rem;
+}
+.fr-bar i {
+  height: 0.62rem;
+  background: #eff1ef;
+  display: block;
+}
+.fr-bar em {
+  display: block;
+  height: 100%;
+  background: #29796f;
+}
+.fr-bar.bill i {
+  background: linear-gradient(to right, #f0f3f1 14.5%, #777 14.5% 14.7%, #f0f3f1 14.7%);
+}
+.fr-total {
+  padding: 0.18rem 0.2rem;
+}
+.fr-energy details {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+}
+.fr-energy details a {
+  display: block;
+}
+.france .fr-output {
+  grid-template-columns: minmax(0, 1fr) 3.2rem 6.4rem 2.9rem;
+}
+.france .fr-firm {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 5rem 3.25rem;
+}
+.france .fr-firm > :nth-child(2) {
+  text-align: left;
+}
+.france .fr-firm b,
+.france .fr-bar b {
+  color: var(--link);
+}
+.france .notes {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 0;
+}
+@media (max-width: 1000px) {
+  .fr-pair {
+    gap: 1.3rem;
+  }
+  .fr-sectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fr-history svg {
+    max-width: 37rem;
+    margin-inline: auto;
+  }
+  .fr-bridge {
+    gap: 0.3rem;
+  }
+  .france .fr-bridge b {
+    display: block;
+    margin-left: 0;
+  }
+  .france .fr-output,
+  .france .fr-firm {
+    font-size: 0.88rem;
+  }
+  .france .fr-good {
+    gap: 0.48rem;
+  }
+}
+@media (max-width: 760px) {
+  .present #economy {
+    scroll-margin-top: 11.5rem;
+  }
+  .fr-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fr-sectors {
+    gap: 0.7rem;
+  }
+  .france .fr-bridge {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .fr-bridge > span {
+    display: none;
+  }
+  .france .fr-bridge a {
+    display: flex;
+    justify-content: space-between;
+  }
+  .france .fr-bridge b {
+    font-size: 1.02rem;
+  }
+  .fr-bridge a:nth-child(3):before {
+    content: '+ ';
+    margin-right: 0.22rem;
+  }
+  .fr-bridge a:nth-child(3) b {
+    margin-left: auto;
+  }
+  .france .fr-sector {
+    font-size: 0.87rem;
+    grid-template-columns: minmax(0, 1fr) 3.05rem 3.05rem 4.65rem;
+    gap: 0.25rem;
+  }
+  .fr-unit,
+  .france .fr-sector > :nth-child(4) {
+    display: none;
+  }
+  .france .fr-cap {
+    gap: 0.32rem 0.5rem;
+  }
+  .france .fr-cap select,
+  .france input {
+    font-size: 1rem;
+  }
+  .fr-filters input {
+    width: 100%;
+    order: 3;
+  }
+  .france .fr-good {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 4.8rem;
+    gap: 0.2rem 0.55rem;
+    font-size: 0.9rem;
+  }
+  .france .fr-good > :nth-child(4) {
+    grid-area: 2 / 3;
+  }
+  .france .fr-good > :nth-child(5) {
+    grid-area: 2 / 1;
+    font-size: 0.85rem;
+  }
+  .france .fr-good > :nth-child(6) {
+    grid-area: 2 / 2;
+  }
+  .fr-good > span:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .fr-good.fr-head > span:nth-child(5) {
+    padding-left: 0.2rem;
+  }
+  .france summary.fr-good > :nth-child(5) {
+    padding-left: 1.22rem;
+    color: var(--soft);
+  }
+  .france summary.fr-good > :nth-child(5):before {
+    content: '↳ ';
+  }
+  .france .fr-output {
+    grid-template-columns: minmax(0, 1fr) 2.45rem 6.05rem 2.2rem;
+    gap: 0.25rem;
+  }
+  .france .fr-firm {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 3.8rem 2.72rem;
+    overflow-wrap: anywhere;
+    gap: 0.25rem;
+  }
+  .france .fr-bar {
+    grid-template-columns: 4rem 1fr 5rem 3rem;
+    font-size: 0.89rem;
+  }
+  .france .fr-readout {
+    font-size: 0.88rem;
+  }
+  .france .fr-cap h3 {
+    font-size: 1.1rem;
+  }
+  .country-title:has(a[href='#economy']) div {
+    gap: 1rem;
+    font-size: 0.91rem;
+  }
+}

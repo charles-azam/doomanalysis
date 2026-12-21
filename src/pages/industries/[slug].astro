@@ -23,7 +23,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
        <Agriculture goods={goods} initial={markets['1001']} places={countries} client:load/>
        <details class="notes farm-overview">
         <summary>All crops · Land, cereal yields and fertilizer production</summary>
-        <IndustryAtlas measures={sector.measures} client:visible/>
+        <IndustryAtlas measures={sector.measures} client:load/>
        </details>
       </> : <>
        <p class="sub">Select a column or a leader to explore the full ranking.</p>

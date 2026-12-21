@@ -13,6 +13,7 @@ import {
 } from '../data/atlas/metrics.ts'
 import { mapScale } from '../model/map-scale.ts'
 import { displayEconomy, ranked, referenceYear, latest, amount, partners, years, matchName } from '../model/atlas-present.ts'
+import { FranceProfile } from './FranceProfile.tsx'
 import { ProductTrade } from './ProductTrade.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 
@@ -531,12 +532,15 @@ export function PresentAtlas() {
         </h2>
         {country ? (
           <div>
+            {id === 'FRA' && <a href="#economy">Economy</a>}
             <a href="#trade">Trade</a>
             <a href="#profile">Statistics</a>
             <a href="#atlas">Map ↑</a>
           </div>
         ) : (
-          <small>Click the map or a ranking to see trade and country statistics.</small>
+          <small>
+            Select a country on the map or explore <a href="/world/?country=FRA#economy">France’s economy →</a>
+          </small>
         )}
       </div>
       {country && (
@@ -565,6 +569,7 @@ export function PresentAtlas() {
               </button>
             ))}
           </div>
+          {id === 'FRA' && <FranceProfile countries={byId} />}
           <TradeView
             partner={view.partner}
             product={view.product}
