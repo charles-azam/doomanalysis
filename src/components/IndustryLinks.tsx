@@ -1,0 +1,296 @@
+import { formatEnergy as fmt } from '../model/energy.ts'
+import { baci } from '../model/trade-products.ts'
+import {
+  sectorPath,
+  sources,
+  sectorFile,
+  type Row,
+  type Sector,
+  type SectorTrade,
+  type Product,
+} from '../model/sector.ts'
+
+type Context = {
+  slug: Sector
+  id: string
+  name: string
+  row: Row
+  trade: SectorTrade
+  names: Map<string, string>
+  extra: Record<string, string>
+}
+function destination(slug: Sector | 'agriculture', id: string, query: string) {
+  return sectorPath(slug, id) + (id === 'WLD' ? '?' : '&') + query
+}
+function Merge() {
+  return (
+    <svg viewBox="0 0 42 46" aria-hidden="true">
+      <path
+        d="M0 10 C16 10 14 23 28 23 H40 M0 36 C16 36 14 23 28 23 M34 19 L40 23 L34 27"
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="1.25"
+      />
+    </svg>
+  )
+}
+
+export function SteelRoutes({ id, row }: { id: string; row: Row }) {
+  const paths = [
+    {
+      route: 'Oxygen furnace',
+      share: row.routeOxygen,
+      inputs: [
+        ['Iron ore', destination('steel', id, 'product=2601#trade')],
+        ['Coking coal', destination('coal', id, 'measure=cokingIn')],
+      ],
+    },
+    {
+      route: 'Electric furnace',
+      share: row.routeElectric,
+      inputs: [
+        ['Metal scrap', destination('steel', id, 'product=7204#trade')],
+        ['Electricity', destination('electricity', id, 'measure=power')],
+      ],
+    },
+  ]
+  return (
+    <section className="mill-routes">
+      <div className="en-line">
+        <h3>Crude steel by process</h3>
+        <a href={sources.worldsteel}>2024 ↗</a>
+      </div>
+      {paths.map(({ route, share, inputs }) => (
+        <div className="mill-route" key={route}>
+          <div>
+            {inputs.map(([label, href]) => (
+              <a key={label} href={href}>
+                {label}
+              </a>
+            ))}
+          </div>
+          <Merge />
+          <a href={sources.worldsteel}>
+            <span>{route}</span>
+            <b>{fmt(share, '%')}</b>
+            <i>
+              <em style={{ width: (share ?? 0) + '%' }} />
+            </i>
+          </a>
+        </div>
+      ))}
+      <small>
+        <a href="https://worldsteel.org/about-steel/raw-materials/">Typical inputs ↗</a> · Electric furnaces can also
+        use <a href={destination('steel', id, 'product=7203#trade')}>reduced iron</a>.{' '}
+        {row.routeOther > 0 && <a href={sources.worldsteel}>Other processes {fmt(row.routeOther, '%')}</a>}
+      </small>
+    </section>
+  )
+}
+
+// This cross-section uses the same product and partner as the trade table below it.
+function Origins({ context, items }: { context: Context; items: [Product, string][] }) {
+  const { id, trade, names, extra } = context
+  const global = id === 'WLD'
+  return (
+    <section className="origins">
+      <div className="en-line">
+        <h3>{global ? 'Leading exporters' : 'Leading suppliers'}</h3>
+        <a href={baci}>By value · BACI ↗</a>
+      </div>
+      {items.map(([code, label]) => {
+        const list = trade[code]?.[global ? 'exports' : 'imports'] ?? []
+        const total = list.reduce((s, [, v]) => s + v, 0)
+        const [peer, amount] = list[0] ?? []
+        const share = total ? (amount * 100) / total : undefined
+        const home = sectorPath(context.slug, id) + (global ? '?' : '&') + 'product=' + code + '#trade'
+        const url = global
+          ? sectorPath(context.slug, peer) + '&product=' + code + '#trade'
+          : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code + '&flow=imports'
+        return (
+          <div key={code}>
+            <a href={home}>{label} →</a>
+            {peer ? (
+              <a href={extra[peer] ? baci : url}>
+                <span>{names.get(peer) ?? extra[peer] ?? peer}</span>
+                <i>
+                  <em style={{ width: share + '%' }} />
+                </i>
+                <b>{fmt(share, '%')}</b>
+              </a>
+            ) : (
+              <span>—</span>
+            )}
+          </div>
+        )
+      })}
+    </section>
+  )
+}
+
+export function IndustryLinks(context: Context) {
+  const { slug, id, name, row: r } = context
+  function to(slug: Sector | 'agriculture', query: string) {
+    return destination(slug, id, query)
+  }
+  if (slug === 'steel')
+    return (
+      <section className="connections">
+        <div className="en-line">
+          <h2>{name} · Steel inputs</h2>
+          <a href={sectorFile(id)} download>
+            2024 ↧
+          </a>
+        </div>
+        <div className="en-pair">
+          <section className="input-ledger">
+            <h3>Imports & energy use</h3>
+            <a href={to('steel', 'product=2601#trade')}>
+              <span>Iron ore imports</span>
+              <b>{fmt(r.oreIn, 'Mt')}</b>
+              <span>Ore trade →</span>
+            </a>
+            <a href={to('steel', 'product=7204#trade')}>
+              <span>Scrap imports</span>
+              <b>{fmt(r.scrapIn, 'Mt')}</b>
+              <span>Scrap trade →</span>
+            </a>
+            <a href={to('coal', 'measure=cokingIn')}>
+              <span>Coking coal imports</span>
+              <b>{fmt(r.cokingIn, 'Mt')}</b>
+              <span>Coal →</span>
+            </a>
+            <a href={to('electricity', 'measure=power')}>
+              <span>Iron & steel power</span>
+              <b>{fmt(r.steelPower, 'TWh')}</b>
+              <span>Electricity →</span>
+            </a>
+            <a href={to('natural-gas', 'measure=gasUse')}>
+              <span>Iron & steel gas</span>
+              <b>{fmt(r.gasSteel, 'EJ')}</b>
+              <span>Gas →</span>
+            </a>
+          </section>
+          <Origins
+            context={context}
+            items={[
+              ['2601', 'Iron ore'],
+              ['7204', 'Scrap'],
+              ['7201', 'Pig iron'],
+              ['7203', 'Reduced iron'],
+              ['7207', 'Semi-finished steel'],
+            ]}
+          />
+        </div>
+        <p className="sub">
+          Imports cover all buyers. <a href={sources['worldsteel 2026']}>Ore ↗</a> ·{' '}
+          <a href={sources.worldsteel}>Scrap ↗</a> · <a href={sources.UN}>Coal, electricity & gas ↗</a>
+          {id === 'WLD' &&
+            ' · UN totals omit unreported countries, including India for electricity and China and India for coking coal.'}
+        </p>
+      </section>
+    )
+  if (slug === 'fertilizers')
+    return (
+      <section className="connections">
+        <div className="en-line">
+          <h2>{name} · Farm inputs</h2>
+          <a href={sources.FAOSTAT}>FAOSTAT · 2024 ↗</a>
+        </div>
+        <div className="en-pair">
+          <section className="input-ledger">
+            <h3>From feedstock to farm · kg/ha</h3>
+            {(
+              [
+                [
+                  'Natural gas',
+                  to('natural-gas', 'measure=gasProd'),
+                  'Ammonia',
+                  to('fertilizers', 'product=2814#trade'),
+                  'N',
+                  '3102',
+                  r.nHa,
+                ],
+                [
+                  'Phosphate rock',
+                  to('fertilizers', 'product=2510#trade'),
+                  'Phosphates',
+                  to('fertilizers', 'product=3103#trade'),
+                  'P₂O₅',
+                  '3103',
+                  r.pHa,
+                ],
+                [
+                  'Potash salts',
+                  'https://pubs.usgs.gov/publication/sir20265081/full',
+                  'Potash',
+                  to('fertilizers', 'product=3104#trade'),
+                  'K₂O',
+                  '3104',
+                  r.kHa,
+                ],
+              ] as const
+            ).map(([input, upstream, label, product, unit, code, v]) => (
+              <div className="farm-route" key={code}>
+                <a href={upstream}>{input}</a>
+                <span>→</span>
+                <a href={product}>{label}</a>
+                <span>→</span>
+                <a
+                  href={to('agriculture', 'product=' + code + '&view=imports#product')}
+                  aria-label={label + ' · ' + fmt(v, 'kg/ha') + ' ' + unit + ' · Trade map'}
+                >
+                  {fmt(v)} {unit}
+                </a>
+              </div>
+            ))}
+            <div className="farm-path">
+              <span>Harvests</span>
+              {[
+                ['1001', 'Wheat'],
+                ['1005', 'Maize'],
+                ['1006', 'Rice'],
+              ].map(([code, crop]) => (
+                <a key={code} href={to('agriculture', 'product=' + code + '&view=tonnes#product')}>
+                  {crop} →
+                </a>
+              ))}
+            </div>
+          </section>
+          <Origins
+            context={context}
+            items={[
+              ['3102', 'Nitrogen'],
+              ['3103', 'Phosphate'],
+              ['3104', 'Potash'],
+              ['3105', 'Mixed & other'],
+            ]}
+          />
+        </div>
+        <p className="sub">
+          Typical production routes · Use per hectare of cropland includes blends. Trade lists blends and small packs
+          separately under HS 3105.
+        </p>
+      </section>
+    )
+  const links: [string, string, string][] = []
+  if (slug === 'electricity')
+    links.push(['Iron & steel consumption', fmt(r.steelPower, 'TWh'), to('steel', 'measure=steelPower')])
+  if (slug === 'coal')
+    links.push(['Steel · Oxygen furnace share', fmt(r.routeOxygen, '%'), to('steel', 'measure=crudeSteel')])
+  if (slug === 'natural-gas' || slug === 'coal')
+    links.push(['Nitrogen fertilizer output', fmt(r.nProd, 'Mt N'), to('fertilizers', 'measure=nProd')])
+  if (slug === 'natural-gas')
+    links.push(['Iron & steel · Direct gas use', fmt(r.gasSteel, 'EJ'), to('steel', 'measure=crudeSteel')])
+  if (!links.length) return null
+  return (
+    <section className="industry-cross">
+      <span>Related industries · 2024</span>
+      {links.map(([label, amount, href]) => (
+        <a href={href} key={label}>
+          {label} <b>{amount}</b> →
+        </a>
+      ))}
+    </section>
+  )
+}

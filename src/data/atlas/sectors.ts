@@ -6,6 +6,12 @@ import { sectors, series, sources, type Dataset, type Sector, type Row } from '.
 export const { history, trade } = JSON.parse(
   gunzipSync(readFileSync('src/data/atlas/sectors.json.gz')).toString(),
 ) as Dataset
+const materials = JSON.parse(gunzipSync(readFileSync('src/data/atlas/materials.json.gz')).toString()) as Dataset
+for (const [id, annual] of Object.entries(materials.history)) {
+  const country = (history[id] ??= {})
+  for (const [year, row] of Object.entries(annual)) Object.assign((country[+year] ??= {}), row)
+}
+for (const [id, book] of Object.entries(materials.trade)) Object.assign((trade[id] ??= {}), book)
 const known = new Set(places.map((p) => p.id))
 export const other = Object.fromEntries(
   Object.keys(trade)
@@ -37,7 +43,7 @@ export const directory = (Object.keys(sectors) as Sector[]).map((slug) => {
   return {
     ...entry,
     slug,
-    title: slug === 'semiconductors' ? 'IC exports' : title,
+    title: slug === 'semiconductors' ? 'IC exports' : slug === 'fertilizers' ? 'Nitrogen output' : title,
     source: sources[provider],
     leader: top.name,
     share: (100 * top.current[m]) / history.WLD[2024][m],

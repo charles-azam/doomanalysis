@@ -6,6 +6,7 @@ export function IndicatorHistory({
   country,
   other,
   code,
+  sourceCode = code,
   title,
   unit,
   year,
@@ -16,6 +17,7 @@ export function IndicatorHistory({
   country: Economy
   other?: Economy
   code: string
+  sourceCode?: string
   title: string
   unit: string
   year: number
@@ -49,12 +51,18 @@ export function IndicatorHistory({
           const value = p.series[code]?.[active]
           const rank = ranks.findIndex((r) => r.id === p.id)
           return (
-            <a key={p.id} href={sourceFor({ code, iso2: p.iso2 })} title={amount({ value, unit, full: true })}>
+            <a
+              key={p.id}
+              href={sourceFor({ code: sourceCode, iso2: p.iso2 })}
+              title={amount({ value, unit, full: true })}
+            >
               {p.name} <b>{label(value)}</b>{' '}
               {rank >= 0 ? (
                 <small>
                   #{rank + 1} of {ranks.length}
-                  {total && value != null ? ' · ' + amount({ value: (100 * value) / total, unit: '%' }) + ' of world' : ''}
+                  {total && value != null
+                    ? ' · ' + amount({ value: (100 * value) / total, unit: '%' }) + ' of world'
+                    : ''}
                 </small>
               ) : (
                 <small>No data</small>
@@ -62,9 +70,9 @@ export function IndicatorHistory({
             </a>
           )
         })}
-        <a className="indicator-source" href={sourceFor({ code })}>
-          {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {unit === 'USD' ? 'current US$' : unit}{' '}
-          ↗
+        <a className="indicator-source" href={sourceFor({ code: sourceCode })}>
+          {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} ·{' '}
+          {unit === 'USD' ? 'current US$' : unit} ↗
         </a>
       </div>
       <div className="history-plot" onPointerLeave={() => inspect(undefined)}>
@@ -100,7 +108,13 @@ export function IndicatorHistory({
                         strokeWidth="2"
                       />
                     )}
-                    <circle cx={x(j) + '%'} cy={y(v) + '%'} r={active === j ? 5 : 3} fill="currentColor" stroke="white" />
+                    <circle
+                      cx={x(j) + '%'}
+                      cy={y(v) + '%'}
+                      r={active === j ? 5 : 3}
+                      fill="currentColor"
+                      stroke="white"
+                    />
                   </g>
                 )
               })}

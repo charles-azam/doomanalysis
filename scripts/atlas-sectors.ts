@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { gzipSync } from 'node:zlib'
 import { balanceURL, energyYear, energyStart } from '../src/model/energy.ts'
 import { data } from '../src/data/atlas/energy.ts'
-import { products, sectors, type Row, type Product, type Dataset, type Market } from '../src/model/sector.ts'
+import { materialProducts, materialSectors, products, sectors, type Row, type Product, type Dataset, type Market } from '../src/model/sector.ts'
 import { release, productYear } from '../src/model/trade-products.ts'
 import iso from 'i18n-iso-countries'
 const cache = process.env.ATLAS_CACHE ?? join(tmpdir(), 'doom-atlas')
@@ -288,7 +288,9 @@ const countries = new Map(
     .map((l) => [l.split(',')[0], l.split(',').at(-1)!]),
 )
 
-const headings = new Set(Object.keys(products).map((k) => k.slice(0, 4)))
+const headings = new Set(
+  (Object.keys(products) as Product[]).filter((k) => !materialProducts.includes(k)).map((k) => k.slice(0, 4)),
+)
 const chips = new Set<string>(sectors.semiconductors.goods)
 function record({ id, peer, code, side, v }: { id: string; peer: string; code: Product; side: keyof Market; v: number }) {
   const book = (trade[id] ??= {})
@@ -324,7 +326,8 @@ for (let year = 2022; year <= productYear; year++) {
 }
 for (const markets of Object.values(trade))
   for (const m of Object.values(markets)) for (const rows of [m.imports, m.exports]) rows.sort((a, b) => b[1] - a[1])
-for (const s of Object.values(sectors)) {
+for (const [slug, s] of Object.entries(sectors)) {
+  if (materialSectors.some((k) => k === slug)) continue
   for (const m of s.metrics) if (m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
   for (const c of s.goods) if (!trade.WLD[c]?.exports.length) throw Error(c)
 }

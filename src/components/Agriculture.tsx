@@ -129,7 +129,9 @@ function Corridors({ data, places, id }: { data: Market; places: Places; id: str
             </div>
             <div className="scroll" key={id + data.code}>
               {flows.map(([seller, buyer, value]) => {
-                const text = world ? places[seller].name + ' → ' + places[buyer].name : places[inbound ? seller : buyer].name
+                const text = world
+                  ? places[seller].name + ' → ' + places[buyer].name
+                  : places[inbound ? seller : buyer].name
                 const url =
                   places[seller].inAtlas && places[buyer].inAtlas
                     ? '/economy/?country=' +
@@ -145,7 +147,11 @@ function Corridors({ data, places, id }: { data: Market; places: Places; id: str
                     key={seller + buyer}
                     href={url}
                     title={
-                      places[seller].name + ' → ' + places[buyer].name + ' · ' + amount({ value, unit: 'USD', full: true })
+                      places[seller].name +
+                      ' → ' +
+                      places[buyer].name +
+                      ' · ' +
+                      amount({ value, unit: 'USD', full: true })
                     }
                   >
                     <span>{text} ↗</span>
@@ -267,6 +273,19 @@ function Detail({
         ) : (
           <small>Choose a country for its suppliers and buyers.</small>
         )}
+      </div>
+      <div className="crop-line farm-input-link">
+        <span>{name} · Farm inputs</span>
+        <a
+          href={
+            '/industries/fertilizers/?measure=' +
+            ({ '3103': 'pUse', '3104': 'kUse' }[data.code] ?? 'nUse') +
+            (id && places[id].inAtlas ? '&country=' + id : '') +
+            (/^310[2-5]$/.test(data.code) ? '&product=' + data.code : '')
+          }
+        >
+          Fertilizer use per hectare →
+        </a>
       </div>
       <Corridors data={data} id={id} places={places} />
       {harvest ? (

@@ -6,12 +6,13 @@ import '../styles/energy.css'
 import '../styles/sector.css'
 import {industries} from '../model/industry-present.ts'
 import {history,trade,snapshot,other} from '../data/atlas/sectors.ts'
-import {sectors,mcs,yearbook,type Sector} from '../model/sector.ts'
+import {sectors,mcs,yearbook,sources,steelBook,nutrientArchive,type Sector} from '../model/sector.ts'
 import {unSource} from '../model/energy.ts'
 import {baci,release,classification} from '../model/trade-products.ts'
 import {SectorAtlas} from './SectorAtlas.tsx'
 import {IndustryAtlas} from './IndustryAtlas.tsx'
 import MaterialsStudy from './MaterialsStudy.astro'
+import ProductionStudy from './ProductionStudy.astro'
 import FuelStudy from './FuelStudy.astro'
 interface Props {slug:Sector}
 const {slug}=Astro.props
@@ -22,15 +23,17 @@ const legacy=industries.find(s=>s.slug===slug)?.measures
 <Base active="industries" title={name} description={name+' by country and company. '+summary}>
  <article class="today energy-page">
  <div class="mast"><h1>{name}</h1><a href="/industries/">All industries →</a></div>
- <SectorAtlas slug={slug} places={snapshot(slug)} world={{history:history.WLD,trade:trade.WLD}} extra={other} client:load/>
- {minerals||chips?<MaterialsStudy chips={chips}/>:<FuelStudy slug={slug}/>}
+ <SectorAtlas slug={slug} places={snapshot(slug)} world={{history:history.WLD,trade:Object.fromEntries(sectors[slug].goods.map(k=>[k,trade.WLD[k]]))}} extra={other} client:load/>
+ {slug==='steel'||slug==='fertilizers'?<ProductionStudy slug={slug}/>:minerals||chips?<MaterialsStudy chips={chips}/>:<FuelStudy slug={slug}/>}
  {legacy&&<details class="notes"><summary>{chips?'Company rankings · Foundries, DRAM & high-bandwidth memory':'Additional rankings · Generation, wind capacity & use per person'}</summary>
  <IndustryAtlas measures={legacy} client:load/>
  <p>{chips?'The map groups companies by home country. The foundry table uses only the top ten as its denominator. HBM is included in DRAM.':'Each column uses its own reporting year and source.'} Tables adapted from the linked Wikipedia revisions under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and World Bank indicators where marked.</p>
  </details>}
  <details class="notes">
  <summary>Data, units & coverage</summary>
- {!minerals&&!chips&&<p><a href={unSource}>UN Statistics Division</a> · 2000–2024. The world series sums reporting areas. Estimates are included. Import and export reports can differ. The balances combine France with Monaco, Italy with San Marino, Norway with Svalbard and Jan Mayen, and Switzerland with Liechtenstein. EJ = exajoules. 1 TWh = 0.0036 EJ. Capacity in GW measures power.</p>}
+ {slug==='steel'&&<p>World Steel Association · <a href={steelBook(2024)}>2024</a>, <a href={sources.worldsteel}>2025</a> and <a href={steelBook(2026)}>2026</a> editions. Crude steel and scrap use the 2025 edition, plus 2022 from the prior edition. Ore figures lag publication by two years. Countries grouped together in the source are omitted from rankings. World totals include those groups. Process shares include estimates and rounding. Apparent use counts finished steel entering the domestic market, before trade in manufactured goods. Mt = million metric tonnes.</p>}
+ {slug==='fertilizers'&&<p><a href={sources.FAOSTAT}>FAOSTAT · Fertilizers by nutrient</a> · <a href={nutrientArchive}>2000–2024 data</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mt = million tonnes of nutrient, including nutrients in compound fertilizers. N measures nitrogen. Phosphate and potash use oxide equivalents. Agricultural use per hectare covers total cropland. The country ranking uses mainland China. FAO world totals include estimates and imputed data. Stocks, other uses and reporting differences can prevent flows from balancing. <a href="https://files-faostat.fao.org/production/RFN/RFN_EN_README.pdf">Methods ↗</a></p>}
+ {!minerals&&!chips&&slug!=='fertilizers'&&<p><a href={unSource}>UN Statistics Division</a> · 2000–2024. The world series sums reporting areas. Estimates are included. Import and export reports can differ. The balances combine France with Monaco, Italy with San Marino, Norway with Svalbard and Jan Mayen, and Switzerland with Liechtenstein. EJ = exajoules. 1 TWh = 0.0036 EJ. Capacity in GW measures power.</p>}
  {slug==='natural-gas'&&<p>The import ratio treats absent trade flows as zero where positive supply is reported. Domestic supply accounts for stock changes and international bunkers. The customs category for gaseous natural gas records its physical state. It cannot identify the pipeline or the country where the gas was extracted.</p>}
  {slug==='electricity'&&<p>Generation is gross output. Capacity is net installed power. Thermal generation includes combustible renewables. Breakdowns show selected sources. Losses are electricity volumes. Electricity trade by value can omit physical flows in integrated markets.</p>}
  {slug==='nuclear'&&<p>Generation share uses gross electricity. Capacity change compares two consecutive reports and can include revisions. The change is blank if either year is missing. Heat is primary energy. Fuel assemblies and uranium compounds count as separate traded goods.</p>}

@@ -1,6 +1,16 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
-import { firstYear, lastYear, metrics, indicators, sourceFor, type Economy, type Series } from '../data/atlas/metrics.ts'
+import {
+  firstYear,
+  lastYear,
+  metrics,
+  indicators,
+  sourceFor,
+  type Economy,
+  type Series,
+} from '../data/atlas/metrics.ts'
+import supplement from '../data/atlas/totals.json'
+import { measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
 import { mapScale } from '../model/map-scale.ts'
 import {
   atlasDestination,
@@ -16,7 +26,12 @@ import {
 import { IndicatorHistory } from './IndicatorHistory.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 
-const rows = (observations.rows as unknown as Economy[]).map(displayEconomy)
+const inputs = supplement.values as unknown as Supplement
+const rows = (observations.rows as unknown as Economy[]).map((row) =>
+  withTotals({ row: displayEconomy(row), extra: inputs[row.id] }),
+)
+const globalSeries: Record<string, Series> = { ...observations.world }
+for (const [key, values] of Object.entries(inputs.WLD)) globalSeries[key] ??= values.slice(1)
 const byId = new Map(rows.map((r) => [r.id, r]))
 const defaultCode = 'NY.GDP.MKTP.CD'
 const available = (code: string) => years.filter((_, i) => rows.some((r) => r.series[code]?.[i] != null))
@@ -79,12 +94,15 @@ function Spark({ series, unit }: { series?: Series; unit: string }) {
 
 function readSelection() {
   const url = new URL(location.href)
-  const code = metrics.find(([id]) => id === url.searchParams.get('metric'))?.[0] ?? defaultCode
+  const metric = metrics.find(([id]) => id === url.searchParams.get('metric'))?.[0] ?? defaultCode
+  const total = url.searchParams.get('units') === 'absolute' || !!pairedRate(metric)
+  const { code } = measurement({ metric, total })
   const { id, map } = atlasDestination({ url, places: byId })
   const compare = url.searchParams.get('compare') ?? ''
   const year = Number(url.searchParams.get('year'))
   return {
-    code,
+    metric,
+    total,
     id,
     map,
     compare: byId.has(compare) && compare !== id ? compare : '',
@@ -94,7 +112,8 @@ function readSelection() {
 
 export function PresentAtlas() {
   const [view, setView] = useState({
-    code: defaultCode,
+    metric: defaultCode,
+    total: false,
     map: true,
     id: '',
     compare: '',
@@ -125,7 +144,16 @@ export function PresentAtlas() {
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
-  const { code, id, year, compare, map } = view
+  const { metric, total, id, year, compare, map } = view
+  // A given value keeps its colour as the reader moves through time.
+  const { code, title, unit, source, rate, rateUnit, pair, active, scale } = useMemo(() => {
+    const measure = measurement({ metric, total })
+    const scale = mapScale({
+      values: rows.flatMap((row) => row.series[measure.code] ?? []).filter((v): v is number => v != null),
+      unit: units(measure.unit),
+    })
+    return { ...measure, scale }
+  }, [metric, total])
   const country = map ? undefined : byId.get(id)
   useEffect(() => {
     document.title = (country?.name ?? 'World atlas') + ' · Doom Analysis'
@@ -144,7 +172,9 @@ export function PresentAtlas() {
     setQuery('')
     const url = atlasLink({ url: new URL(location.href), id: next.id, map: next.map })
     url.searchParams.delete('partner')
-    url.searchParams.set('metric', next.code)
+    url.searchParams.set('metric', next.metric)
+    if (next.total) url.searchParams.set('units', 'absolute')
+    else url.searchParams.delete('units')
     url.searchParams.set('year', String(next.year))
     if (next.compare) url.searchParams.set('compare', next.compare)
     else url.searchParams.delete('compare')
@@ -156,16 +186,7 @@ export function PresentAtlas() {
     } else history.replaceState(null, '', url)
   }
   const other = byId.get(compare)
-  const [, title, unit] = metrics.find(([k]) => code === k)!
-  // A given value keeps its colour as the reader moves through time.
-  const scale = useMemo(
-    () =>
-      mapScale({
-        values: rows.flatMap((row) => row.series[code] ?? []).filter((v): v is number => v != null),
-        unit: units(unit),
-      }),
-    [code, unit],
-  )
+
   const ranks = ranked({ rows, code, year })
 
   const marks = rows.map((r) => {
@@ -179,8 +200,14 @@ export function PresentAtlas() {
     }
   })
   const peak = Math.max(...ranks.map((r) => Math.abs(r.value)))
+  // Some totals already have their own entry in the original indicator list.
+  const selectedOption = metrics.some(([key]) => key === code) ? code : metric
   const selectMetric = (metric: string, when?: number) => {
-    change({ code: metric, year: when ?? referenceYear({ rows, code: metric }) })
+    const directCode = measurement({ metric, total: true }).active?.code
+    const hasSeparateTotal = metrics.some(([key]) => key === directCode)
+    const absolute = !!pairedRate(metric) || (total && !hasSeparateTotal)
+    const next = measurement({ metric, total: absolute })
+    change({ metric, total: absolute, year: when ?? referenceYear({ rows, code: next.code }) })
     if (!map) requestAnimationFrame(toTop)
   }
   const pick = (key: string) => change({ id: key, map: false })
@@ -188,21 +215,40 @@ export function PresentAtlas() {
   const show = new Set(matches.map((r) => r.id))
   const pinned = byId.get(id)
 
-  const world = [
-    'NY.GDP.MKTP.CD',
-    'SP.POP.TOTL',
-    'AG.PRD.CREL.MT',
-    'NV.IND.MANF.CD',
-    'NV.AGR.TOTL.CD',
-    'NV.SRV.TOTL.CD',
-    'AG.LND.FRST.K2',
-    'AG.LND.TOTL.K2',
-    'IS.AIR.PSGR',
-    'IS.SHP.GOOD.TU',
-  ].includes(code)
-    ? (observations.world as Record<string, Series>)[code]?.[year - firstYear]
-    : null
-
+  const additive =
+    (!!active && !active.compute && !['BN.CAB.XOKA.CD', 'BX.KLT.DINV.CD.WD'].includes(code)) ||
+    ['NY.GDP.MKTP.CD', 'SP.POP.TOTL', 'AG.PRD.CREL.MT', 'AG.LND.TOTL.K2', 'IS.AIR.PSGR', 'IS.SHP.GOOD.TU'].includes(
+      code,
+    )
+  const world = additive ? globalSeries[code]?.[year - firstYear] : null
+  function switchUnit(total: boolean) {
+    const next = measurement({ metric: rate, total })
+    const when = available(next.code).includes(year) ? year : referenceYear({ rows, code: next.code })
+    change({ metric: rate, total, year: when })
+  }
+  const choice = pair && (
+    <div role="group" aria-label="Display units" className="atlas-units">
+      <button type="button" aria-pressed={!total} onClick={() => switchUnit(false)}>
+        {rateUnit}
+      </button>
+      <button type="button" aria-pressed={total} onClick={() => switchUnit(true)}>
+        {pair.unit === 'USD' ? 'US$' : pair.unit}
+      </button>
+    </div>
+  )
+  const method = active?.formula && (
+    <div className="unit-method">
+      <span>Calculated · {active.formula}</span>
+      {[...new Set(active.inputs?.map((k) => k.replace(/^prior:/, '')))].map((k, i) => {
+        const label = metrics.find(([key]) => key === k)?.[1] ?? (supplement.names as Record<string, string>)[k]
+        return (
+          <a key={k} href={sourceFor({ code: k, iso2: country?.iso2 })} title={label}>
+            {label || 'Input ' + (i + 1)} ↗
+          </a>
+        )
+      })}
+    </div>
+  )
   return (
     <div id="atlas" className="present">
       <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
@@ -254,12 +300,12 @@ export function PresentAtlas() {
           </span>
         </div>
         <div className="toolbar">
-          <select aria-label="Map indicator" value={code} onChange={(e) => selectMetric(e.target.value)}>
+          <select aria-label="Map indicator" value={selectedOption} onChange={(e) => selectMetric(e.target.value)}>
             {Object.entries(indicators).map(([group, list]) => (
               <optgroup key={group} label={group}>
                 {list.map(([k, label]) => (
                   <option key={k} value={k}>
-                    {label}
+                    {k === selectedOption && !pairedRate(k) ? title : label}
                     {group === 'Goods exports' ? ' · exports' : group === 'Goods imports' ? ' · imports' : ''}
                   </option>
                 ))}
@@ -273,15 +319,17 @@ export function PresentAtlas() {
                 <option key={y}>{y}</option>
               ))}
           </select>
-          {world && (
+          {choice}
+          {world != null && (
             <a className="world-total" href={sourceFor({ code, iso2: '1W' })}>
               World {amount({ value: world, unit })}
             </a>
           )}
-          <a href={sourceFor({ code })}>
+          <a href={sourceFor({ code: source })}>
             {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {units(unit)} ↗
           </a>
         </div>
+        {method}
         <div className="duo global-grid">
           <AtlasMap
             scale={scale}
@@ -373,18 +421,23 @@ export function PresentAtlas() {
             </div>
           </div>
           <div className="country-stat">
-            <select aria-label="Country indicator" value={code} onChange={(e) => selectMetric(e.target.value)}>
+            <select
+              aria-label="Country indicator"
+              value={selectedOption}
+              onChange={(e) => selectMetric(e.target.value)}
+            >
               {Object.entries(indicators).map(([group, list]) => (
                 <optgroup key={group} label={group}>
                   {list.map(([k, label]) => (
                     <option key={k} value={k}>
-                      {label}
+                      {k === selectedOption && !pairedRate(k) ? title : label}
                       {group.startsWith('Goods') ? ' · ' + group.slice(6) : ''}
                     </option>
                   ))}
                 </optgroup>
               ))}
             </select>
+            {choice}
             <CountryPicker
               id={compare}
               pick={(compare) => change({ compare })}
@@ -393,28 +446,40 @@ export function PresentAtlas() {
               optional
             />
           </div>
+          {method}
           <IndicatorHistory
             key={id + code}
             country={country}
             other={other}
             code={code}
+            sourceCode={source}
             title={title}
             unit={unit}
             year={year}
             select={(y) => change({ year: y })}
             rows={rows}
-            world={world != null ? (observations.world as Record<string, Series>)[code] : undefined}
+            world={additive ? globalSeries[code] : undefined}
           />
           <div className="chapter" id="profile">
             <h2>Country statistics</h2>
+            <div role="group" aria-label="Country statistics units" className="atlas-units">
+              <button type="button" aria-pressed={!total} onClick={() => switchUnit(false)}>
+                Rates
+              </button>
+              <button type="button" aria-pressed={total} onClick={() => switchUnit(true)}>
+                Totals
+              </button>
+            </div>
           </div>
           <p className="sub">
-            Latest available by indicator · {firstYear}–{lastYear} · Select a measure to chart its history. Figures link to
-            sources.
+            Latest available · {firstYear}–{lastYear} · {total ? 'Totals' : 'Rates'} where available. Select a measure
+            for its history.
           </p>
           <div className="industry-links">
             {[
               ['agriculture', 'Agriculture'],
+              ['fertilizers', 'Fertilizers'],
+              ['steel', 'Steel'],
               ['forestry', 'Forestry'],
               ['water', 'Water'],
               ['electricity', 'Electricity'],
@@ -436,22 +501,29 @@ export function PresentAtlas() {
                     </small>
                   )}
                 </h3>
-                {list.map(([k, label, u]) => {
-                  const item = latest({ series: country.series[k] })
-                  const second = latest({ series: other?.series[k] })
+                {list.map(([k]) => {
+                  const value = measurement({ metric: k, total: total || !!pairedRate(k) })
+                  const { code: key, unit: u, title: label, source: provider } = value
+                  if (total && k !== key && metrics.some(([other]) => other === key)) return null
+                  const item = latest({ series: country.series[key] })
+                  const second = latest({ series: other?.series[key] })
                   return (
-                    <div key={k} className={'stat ' + (k === code ? 'selected' : '')}>
+                    <div key={k} className={'stat ' + (key === code ? 'selected' : '')}>
                       <button type="button" onClick={() => selectMetric(k, item?.year)}>
-                        {label} <small>{units(u)}</small>
+                        {label}{' '}
+                        <small>
+                          {units(u)}
+                          {value.active?.formula ? ' · calc.' : ''}
+                        </small>
                       </button>
                       {other ? (
-                        <a href={sourceFor({ code: k, iso2: country.iso2 })}>
+                        <a href={sourceFor({ code: provider, iso2: country.iso2 })}>
                           {amount({ value: item?.value, unit: u })} <small>{item?.year}</small>
                         </a>
                       ) : (
-                        <Spark series={country.series[k]} unit={u} />
+                        <Spark series={country.series[key]} unit={u} />
                       )}
-                      <a href={sourceFor({ code: k, iso2: other?.iso2 ?? country.iso2 })}>
+                      <a href={sourceFor({ code: provider, iso2: other?.iso2 ?? country.iso2 })}>
                         {amount({ value: (other ? second : item)?.value, unit: u })}{' '}
                         <small>{(other ? second : item)?.year}</small>
                       </a>

@@ -1210,3 +1210,35 @@ body:has(.today) {
     text-align: left;
   }
 }
+.present .atlas-units {
+  display: inline-flex;
+  border: 1px solid #adbdb8;
+  border-radius: 3px;
+  overflow: hidden;
+  font-size: 0.97rem;
+}
+.atlas-units button {
+  padding: .36rem .74rem;
+  color: var(--link);
+}
+.atlas-units button[aria-pressed=true] {
+  background: var(--link);
+  color: white;
+}
+.atlas-units button:focus-visible {outline-offset:-3px}
+.unit-method {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .16rem .75rem;
+  font-size:.86rem;
+  color:var(--soft);
+  margin: .25rem 0 .7rem;
+}
+.searching .unit-method {display:none}
+@media (max-width:760px) {
+  .present .toolbar {gap:.55rem .65rem}
+  .present .toolbar select:first-child {width:calc(100% - 5.35rem)}
+  .present .toolbar select:nth-child(2) {width:4.7rem}
+  .present .country-stat {row-gap:.55rem}
+  .present .atlas-units button {min-height:2.1rem;padding:.28rem .6rem}
+}

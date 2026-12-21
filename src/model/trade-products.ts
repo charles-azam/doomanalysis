@@ -61,15 +61,18 @@ export function industryFor(code: string) {
   if (code === '2711') return 'natural-gas'
   if (['2701', '2702', '2704'].includes(code)) return 'coal'
   if (['8401', '2844', '2612'].includes(code)) return 'nuclear'
-  if (['2504', '2604', '2605', '2822', '2825', '2836', '2846', '7502', '8105'].includes(code)) return 'critical-minerals'
+  if (['2504', '2604', '2605', '2822', '2825', '2836', '2846', '7502', '8105'].includes(code))
+    return 'critical-minerals'
   if (code === '2716') return 'electricity'
-  if (code === '2601' || code === '2603') return 'steel-copper'
+  if (code === '2601' || code.startsWith('72') || code.startsWith('73')) return 'steel'
+  if (code === '2603') return 'critical-minerals'
+  if (['2510', '2814', '3102', '3103', '3104', '3105'].includes(code)) return 'fertilizers'
   if (code === '2606' || code === '2818') return 'aluminium'
   const chapter = Number(code.slice(0, 2))
   if (chapter <= 24 || chapter === 31) return 'agriculture'
   if (chapter === 27) return 'oil-gas-coal'
   if ([44, 47, 48].includes(chapter)) return 'forestry'
-  if ([72, 73, 74].includes(chapter)) return 'steel-copper'
+  if (chapter === 74) return 'steel-copper'
   if (chapter === 76) return 'aluminium'
   if (chapter >= 86 && chapter <= 89) return 'transport'
   return undefined

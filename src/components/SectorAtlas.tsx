@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { coverage, formatEnergy as fmt } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
@@ -7,6 +7,7 @@ import {
   sectors,
   series,
   marketMetric,
+  linkedProduct,
   sectorFile,
   sectorName,
   sectorPath,
@@ -18,6 +19,7 @@ import {
   type Product,
   type SectorTrade,
 } from '../model/sector.ts'
+import { IndustryLinks, SteelRoutes } from './IndustryLinks.tsx'
 import { Breakdown, RankedMap, SeriesChart } from './IndustryCharts.tsx'
 type Place = { id: string; name: string; numeric: string; point?: [number, number]; current: Row }
 type Detail = { history: Annual; trade: SectorTrade }
@@ -26,6 +28,22 @@ const usd = (v?: number) => amount({ value: v, unit: 'USD' })
 const display = (v: number | undefined, u: string) => (u === 'USD' ? usd(v) : fmt(v, u))
 const years = Array.from({ length: 25 }, (_, i) => 2000 + i)
 function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row; metric: Metric }) {
+  if (slug === 'fertilizers') {
+    const k = metric[0]
+    return (
+      <Breakdown
+        title={{ n: 'Nitrogen · N', p: 'Phosphate · P₂O₅', k: 'Potash · K₂O' }[k]!}
+        units="Mt"
+        source={sources.FAOSTAT}
+        items={[
+          ['Production', r[k + 'Prod']],
+          ['Imports', r[k + 'In']],
+          ['Exports', r[k + 'Out']],
+          ['Farm use', r[k + 'Use']],
+        ]}
+      />
+    )
+  }
   if (slug === 'natural-gas' || slug === 'coal') {
     const f = slug === 'coal' ? 'coal' : 'gas'
     return (
@@ -151,7 +169,8 @@ function Markets({
         <select aria-label="Traded product" value={product} onChange={(e) => change(e.target.value as Product)}>
           {list.map((k) => (
             <option key={k} value={k}>
-              {products[k]} · HS {k}
+              {products[k]}
+              {slug === 'steel' || slug === 'fertilizers' ? '' : ' · HS ' + k}
             </option>
           ))}
         </select>
@@ -159,6 +178,9 @@ function Markets({
           Current US$ · {product.length === 6 ? 'Economy opens the wider HS ' + heading + ' category' : 'HS ' + heading}
         </small>
       </div>
+      {slug === 'steel' && (
+        <p className="sub">Trade covers the selected product. Crude steel output includes all grades.</p>
+      )}
       <div className="en-pair">
         {(['exports', 'imports'] as const).map((flow) => {
           const data = markets[product]?.[flow] ?? []
@@ -225,12 +247,6 @@ export function SectorAtlas({
   const [view, set] = useState(initial)
   const { id, metric, product } = view
   const [loaded, save] = useState<{ id: string; detail: Detail | null }>()
-  const productFor = useCallback(
-    (m: Metric) => {
-      return goods.find((product) => marketMetric({ slug, product }) === m) ?? goods[0]
-    },
-    [goods, slug],
-  )
   useEffect(() => {
     function restore() {
       const q = new URLSearchParams(location.search)
@@ -238,13 +254,18 @@ export function SectorAtlas({
         code = q.get('product') as Product,
         country = q.get('country')
       const good = goods.find((p) => p === code) ?? goods.find((p) => p.slice(0, 4) === code)
-      const metric = keys.find((m) => m === key) ?? (good ? marketMetric({ slug, product: good }) : undefined) ?? keys[0]
-      set({ id: places.find((p) => p.id === country)?.id ?? 'WLD', metric, product: good ?? productFor(metric) })
+      const metric =
+        keys.find((m) => m === key) ?? (good ? marketMetric({ slug, product: good }) : undefined) ?? keys[0]
+      set({
+        id: places.find((p) => p.id === country)?.id ?? 'WLD',
+        metric,
+        product: good ?? linkedProduct({ slug, metric }),
+      })
     }
     restore()
     addEventListener('popstate', restore)
     return () => removeEventListener('popstate', restore)
-  }, [slug, goods, keys, places, productFor])
+  }, [slug, goods, keys, places])
   useEffect(() => {
     if (id === 'WLD') return
     const controller = new AbortController()
@@ -278,7 +299,12 @@ export function SectorAtlas({
   const row = place ? place.current : world.history[2024]
   const [title, unit, definition, source] = series[metric]
   const marks = places.map((p) => ({ ...p, value: p.current[metric], label: display(p.current[metric], unit) }))
-  const time = chips ? years.slice(-3) : source.startsWith('USGS') ? years.slice(-5) : years
+  const time =
+    chips || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
+      ? years.slice(-3)
+      : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
+        ? years.slice(-5)
+        : years
   const names = new Map(places.map((p) => [p.id, p.name]))
   const target = extra[id] ? 'WLD' : id
   const related = slug === 'natural-gas' || slug === 'electricity' || slug === 'coal' || slug === 'nuclear'
@@ -315,9 +341,7 @@ export function SectorAtlas({
             key={k}
             title={series[k][2]}
             aria-pressed={metric === k}
-            onClick={() =>
-              show({ ...view, metric: k, product: chips || slug === 'critical-minerals' ? productFor(k) : product })
-            }
+            onClick={() => show({ ...view, metric: k, product: linkedProduct({ slug, metric: k, current: product }) })}
           >
             <span>{series[k][0]}</span>
             <b>{!place && k === 'gasRatio' ? 'By country' : display(row[k], series[k][1])}</b>
@@ -327,6 +351,7 @@ export function SectorAtlas({
       <div className="en-line sub">
         <span>
           {definition} · {unit}
+          {!place && metric === 'steelPower' ? ' · Reporting areas only, India missing' : ''}
           {source === 'UN' && coverage[id] ? ' · ' + coverage[id] : ''}
           {!place && ['coking', 'cokingIn'].includes(metric) ? ' · Partial coverage, China and India missing' : ''}
         </span>
@@ -370,27 +395,47 @@ export function SectorAtlas({
                 source={source === 'UN' ? 'UN Statistics' : source}
               />
             )}
-            <Related slug={slug} r={detail.history[2024] ?? {}} metric={metric} world={world.history[2024]} />
+            {slug === 'steel' ? (
+              <SteelRoutes id={id} row={detail.history[2024] ?? {}} />
+            ) : (
+              <Related slug={slug} r={detail.history[2024] ?? {}} metric={metric} world={world.history[2024]} />
+            )}
           </div>
           {place && slug === 'natural-gas' && row.gasRatio != null && (
             <p className="en-ratio">
               <a href={sectorFile(id)} download>
-                {fmt((row.gasIn ?? 0) - (row.gasOut ?? 0), 'EJ')} net imports ÷ {fmt(detail.history[2024].gas, 'EJ')} supply
-                = {fmt(row.gasRatio, '%')}
+                {fmt((row.gasIn ?? 0) - (row.gasOut ?? 0), 'EJ')} net imports ÷ {fmt(detail.history[2024].gas, 'EJ')}{' '}
+                supply = {fmt(row.gasRatio, '%')}
               </a>
             </p>
           )}
+          <IndustryLinks
+            slug={slug}
+            id={id}
+            name={name}
+            row={detail.history[2024] ?? {}}
+            trade={detail.trade}
+            names={names}
+            extra={extra}
+          />
           <Markets
             slug={slug}
             view={view}
             names={names}
             extra={extra}
             markets={detail.trade}
-            change={(p) => show({ ...view, product: p, metric: marketMetric({ slug, product: p }) ?? metric })}
+            change={(p) => {
+              const next = marketMetric({ slug, product: p })
+              const use = slug === 'fertilizers' && metric.endsWith('Use')
+              const nextUse = keys.find((k) => k === next?.[0] + 'Use')
+              show({ ...view, product: p, metric: (use ? nextUse : next) ?? metric })
+            }}
           />
         </>
       ) : (
-        <p id="trade">{detail === null ? 'Data unavailable. Reload to retry.' : 'Loading country history and trade…'}</p>
+        <p id="trade">
+          {detail === null ? 'Data unavailable. Reload to retry.' : 'Loading country history and trade…'}
+        </p>
       )}
       <div className="en-line sub en-foot">
         <div className="en-trade">

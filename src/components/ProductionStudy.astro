@@ -1,0 +1,78 @@
+---
+import Bars from './IndustryBars.astro'
+import {places} from '../data/atlas/energy.ts'
+import {history} from '../data/atlas/sectors.ts'
+import {sources} from '../model/sector.ts'
+interface Props { slug:'steel'|'fertilizers' }
+const {slug}=Astro.props
+const raw='https://worldsteel.org/about-steel/raw-materials/'
+const price='https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2-0050012025/original/CMO-Pink-Sheet-February-2025.pdf#page=2'
+const firms:[string,number][]=[['China Baowu',130.09],['ArcelorMittal',65],['Ansteel',59.55],['Nippon Steel',43.64],['HBIS',42.28],['Shagang',40.22]]
+const cf='https://www.cfindustries.com/globalassets/cf-industries/media/documents/reports/annual-reports/cf-industries-2024-annual-report.pdf#page=51'
+const ocp='https://www.ocpgroup.ma/sites/default/files/2025-03/Plaquette%20OCP%20IFRS_31De%CC%81c24_20032025_vUK_0.pdf#page=15'
+const nutrien='https://www.nutrien.com/news/press-releases/nutrien-reports-full-year-2025-results-and-provides-2026-guidance-1741'
+const iea='https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary'
+const usgs='https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-phosphate.pdf'
+const salts='https://pubs.usgs.gov/publication/sir20265081/full'
+const inputs:[string,number,number][]=[['Iron ore',1370,586],['Coal',780,150],['Recycled steel',125,710],['Limestone',270,88]]
+const prices:[string,number,number,number][]=[['Urea',700,358,338.3],['Triple superphosphate',716.1,480.2,474.6],['Potassium chloride',863.4,383.2,295.1]]
+---
+{slug==='steel'?<>
+ <div class="chapter"><h2>One tonne of crude steel</h2><a href={raw}>World Steel Association · Route averages ↗</a></div>
+ <div class="en-pair">
+  <section class="en-break">
+   <h3>Material inputs · kg</h3>
+   <div class="steel-key"><span>Blast furnace</span><span>Scrap electric arc</span></div>
+   {inputs.map(([name,bf,eaf])=><a class="steel-pair" href={raw}><span>{name}</span><i class="en-double"><em style={'width:'+100*bf/1370+'%'}></em><em style={'width:'+100*eaf/1370+'%'}></em></i><small>{bf}</small><b>{eaf}</b></a>)}
+  </section>
+  <section class="en-read">
+   <h3>Ore → iron → steel</h3>
+   <p>In a blast furnace, <a href={raw}>coke</a> provides heat and helps remove oxygen from ore. At <a href={price}>$109.40 per dry tonne</a> for 62% iron fines delivered to China in 2024, 1.37 dry tonnes would cost about $150.</p>
+   <h3>Scrap → steel</h3>
+   <p>Electric arcs melt metal. Mills can mix scrap with freshly reduced iron. The scrap route averages <a href={raw}>2.3 GJ of electricity</a> per tonne, or 639 kWh. At an assumed $100/MWh that costs $64.</p>
+   <small>Illustrative input costs only. Each route also needs other materials, energy and capital.</small>
+  </section>
+ </div>
+ <div class="chapter"><h2>Steelmakers & customers</h2><a href={sources.worldsteel}>World Steel Association · 2024 ↗</a></div>
+ <div class="en-pair">
+  <Bars title="Largest steelmakers" source={sources.worldsteel} caption="Crude steel · Mt and share of world output" digits={2} rows={firms.map(([firm,q])=>[firm,q,(100*q/history.WLD[2024].crudeSteel).toFixed(1)+'%'])}/>
+  <Bars title="Where steel goes" source="https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2025.pdf#page=16" caption="World steel use by sector" unit="%" rows={[['Buildings & infrastructure',52],['Mechanical equipment',16],['Automotive',12],['Metal products',10],['Other transport',5],['Electrical equipment',3],['Home appliances',2]]}/>
+ </div>
+</>:<>
+ <div class="chapter"><h2>From gas and rock to fertilizer</h2><a href={iea}>IEA · Ammonia technology ↗</a></div>
+ <div class="en-pair">
+  <section class="en-read">
+   <h3>The cost of hydrogen</h3>
+   <p>Plants combine hydrogen with nitrogen from air to make ammonia. The <a href={iea}>IEA’s 2021 review</a> attributed just over 70% of ammonia production to natural gas. Coal supplied most of the rest.</p>
+   <p>A modern gas plant can use <a href={iea}>28 GJ per tonne of ammonia</a>. At that rate, a $1/GJ rise in the price of gas adds $28 per tonne if gas supplies all energy and feedstock.</p>
+  </section>
+  <section class="en-read">
+   <h3>Benchmark prices · US$ per tonne</h3>
+   <div class="price-series">
+    <div><span>Product</span><span>2022</span><span>2023</span><span>2024</span></div>
+    {prices.map(([label,...values])=><a href={price}><span>{label}</span>{values.map(v=><b style={'background-size:'+100*v/900+'% 2px'}>{v.toFixed(1)}</b>)}</a>)}
+   </div>
+   <p class="sub"><a href={price}>World Bank · Annual averages ↗</a> · Urea, Middle East. Triple superphosphate, US Gulf. Potassium chloride, Brazil.</p>
+  </section>
+ </div>
+ <div class="chapter"><h2>Producers by nutrient</h2><a href={sources.FAOSTAT}>FAOSTAT · 2024 ↗</a></div>
+ <div class="en-pair">
+  <section class="en-break">
+   <h3>Share of output from the top three countries</h3>
+   {(['nProd','pProd','kProd'] as const).map((key,i)=>{
+     const leaders=Object.entries(history).filter(([id,h])=>id!=='WLD'&&h[2024]?.[key]>0).sort((a,b)=>b[1][2024][key]-a[1][2024][key]).slice(0,3)
+     const share=100*leaders.reduce((s,[,h])=>s+h[2024][key],0)/history.WLD[2024][key]
+     return <div class="nutrient-leaders">
+       <a href={'?measure='+key}><span>{['Nitrogen','Phosphate','Potash'][i]}</span><i><em style={'width:'+share+'%'}></em></i><b>{share.toFixed(1)}%</b></a>
+       <small>{leaders.map(([id,h],j)=><>{j?' · ':''}<a href={'?country='+id+'&measure='+key}>{places.find(p=>p.id===id)?.name??id} {(100*h[2024][key]/history.WLD[2024][key]).toFixed(1)}%</a></>)}</small>
+     </div>
+   })}
+  </section>
+  <section class="en-read">
+   <h3>Company reports · 2024</h3>
+   <p><a href={cf}>CF Industries</a> produced 9.8 million US short tons of ammonia, including ammonia converted into other products.</p>
+   <p><a href={usgs}>Phosphate rock</a> supplies phosphorus for phosphoric acid. Fertilizers accounted for <a href={ocp}>69% of OCP Group revenue</a>.</p>
+   <p><a href={salts}>Potash mines</a> supply potassium salts. <a href={nutrien}>Nutrien</a> produced 14.2 million tonnes of potash product.</p>
+  </section>
+ </div>
+</>}

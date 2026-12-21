@@ -23,6 +23,10 @@ of raw inputs with `npm run atlas`. Update the year range, workbook edition and 
 The build itself runs offline. `/atlas/observations.json` provides annual data and `/atlas/FRA.json` is an
 example of the per-country trade files. G001 is the world total. The mirror series uses partner reports.
 
+Run `npm run atlas:totals -- --refresh` after updating the atlas to fetch the additional World Bank
+series for the unit selector. The snapshot includes one prior year for annual changes. Direct series,
+formulas and source codes live in `src/model/atlas-units.ts`. Missing inputs leave a gap.
+
 Run `npm run atlas:products` for bilateral merchandise by HS heading. It downloads the CEPII BACI
 HS22 January 2026 archive and UN Comtrade H6 labels into the same cache. The build reads the
 committed compressed snapshot and serves one JSON file per buyer at `/atlas/products/FRA.json` etc.
@@ -52,7 +56,13 @@ Run `npm run atlas:energy -- --refresh` to rebuild `src/data/atlas/energy.json.g
 The build serves each history at `/atlas/energy/{ISO3}.json`. Field codes, unit conversions
 and the treatment of stock changes and exports are in `src/model/energy.ts`.
 
-Run `npm run atlas:sectors` after refreshing Energy to rebuild the other six industry pages.
+Run `npm run atlas:materials` after refreshing the Economy product files to build Steel and Fertilizers.
+This joins the published four-digit BACI trade routes with World Steel in Figures (2024–26 editions),
+UN electricity use in iron and steel (7000, transaction 1211), and FAOSTAT Fertilizers by Nutrient.
+The build combines `materials.json.gz` with the other sector data by country and year.
+Keep nutrient mass separate from the customs categories, which group mixed products under HS 3105.
+
+Run `npm run atlas:sectors` after refreshing Energy to rebuild the six fuel, power, mineral and chip pages.
 It reuses the energy snapshot and UN balance downloads, plus UN commodity statistics (2000–24),
 USGS Mineral Commodity Summaries and Minerals Yearbook (2020–24), and CEPII BACI HS22 (2022–24).
 Use `-- --refresh` to replace cached downloads. The build reads `sectors.json.gz` offline and emits

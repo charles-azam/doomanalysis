@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AtlasMap } from './AtlasMap.tsx'
 import { MapProduct } from './MapProduct.tsx'
-import { sectorName } from '../model/sector.ts'
+import { sectorName, sectors } from '../model/sector.ts'
 import { productYear, baci, classification, industryFor } from '../model/trade-products.ts'
 import { headings, productName, long } from '../model/product-labels.ts'
 import {
@@ -161,7 +161,8 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
     if (partner) url.searchParams.set('partner', partner)
     if (code) url.searchParams.set('product', code)
     if (direction !== 'total') url.searchParams.set('flow', direction)
-    if (id === view?.id && partner === target && code === product && direction !== sort) history.replaceState(null, '', url)
+    if (id === view?.id && partner === target && code === product && direction !== sort)
+      history.replaceState(null, '', url)
     else history.pushState(null, '', url)
   }
   function showMap(country: string, partner = '', code = product, direction = sort) {
@@ -307,9 +308,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
             HS {product} ↗
           </a>
           <span title={long[product]}>{long[product]}</span>
-          {['natural-gas', 'coal', 'electricity', 'nuclear', 'semiconductors', 'critical-minerals'].includes(
-            industryFor(product) ?? '',
-          ) && (
+          {Object.hasOwn(sectors, industryFor(product) ?? '') && (
             <a href={'/industries/' + industryFor(product) + '/?country=' + id + '&product=' + product}>
               {sectorName(industryFor(product)!)} →
             </a>

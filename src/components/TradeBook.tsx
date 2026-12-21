@@ -117,8 +117,8 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
       {!product && !!rows.length && (
         <p className="sub">
           {rows.length.toLocaleString('en-US')} {rows.length === 1 ? 'product' : 'products'}
-          {order === 'majority' ? ' with a supplier over 50%' : ''} · Exports {usd(sold)} · Imports {usd(bought)} · Balance{' '}
-          {usd(sold - bought)}
+          {order === 'majority' ? ' with a supplier over 50%' : ''} · Exports {usd(sold)} · Imports {usd(bought)} ·
+          Balance {usd(sold - bought)}
         </p>
       )}
       <div className="fr-good fr-head">
@@ -184,9 +184,9 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
                       slug +
                       '/?country=' +
                       home.id +
-                      (slug === 'agriculture'
-                        ? '&product=' + r.code + '&view=' + (incoming ? 'imports' : 'exports') + '#product'
-                        : '')
+                      '&product=' +
+                      r.code +
+                      (slug === 'agriculture' ? '&view=' + (incoming ? 'imports' : 'exports') + '#product' : '')
                     }
                   >
                     Industry →

@@ -2,7 +2,19 @@ import { unSource } from './energy.ts'
 import { baci } from './trade-products.ts'
 export const mcs = 'https://data.usgs.gov/datacatalog/data/USGS%3A69837e43b66b01367d7ec7c7'
 export const yearbook = 'https://data.usgs.gov/datacatalog/data/USGS%3A6a8490171ba49b3133cd8055'
-export const sources = { UN: unSource, USGS: mcs, 'USGS Vol. III': yearbook, BACI: baci }
+export const steelBook = (edition: number) =>
+  'https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-' + edition + '/'
+export const nutrientArchive =
+  'https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip'
+export const sources = {
+  worldsteel: steelBook(2025),
+  'worldsteel 2026': steelBook(2026),
+  FAOSTAT: 'https://www.fao.org/faostat/en/#data/RFN',
+  UN: unSource,
+  USGS: mcs,
+  'USGS Vol. III': yearbook,
+  BACI: baci,
+}
 export const sectors = {
   'natural-gas': {
     name: 'Natural gas',
@@ -30,7 +42,21 @@ export const sectors = {
     summary: 'Coal & peat · Power stations · Coking coal · Steel',
     metrics: ['coalProd', 'coalIn', 'coalOut', 'coalGrid', 'coking', 'cokingIn'],
     goods: ['2701', '2702', '2704'],
-    links: ['steel-copper', 'electricity', 'natural-gas'],
+    links: ['steel', 'electricity', 'natural-gas'],
+  },
+  steel: {
+    name: 'Steel',
+    summary: 'Iron ore · Scrap · Steelmaking routes · Mill power · End uses',
+    metrics: ['crudeSteel', 'ironOre', 'scrapIn', 'steelPower', 'steelUse', 'steelPerson'],
+    goods: ['7208', '2601', '7204', '7201', '7203', '7207', '7214', '7210'],
+    links: ['coal', 'electricity', 'natural-gas'],
+  },
+  fertilizers: {
+    name: 'Fertilizers',
+    summary: 'Nitrogen · Phosphates · Potash · Farm use · Input prices',
+    metrics: ['nProd', 'pProd', 'kProd', 'nUse', 'pUse', 'kUse'],
+    goods: ['3102', '3103', '3104', '3105', '2814', '2510'],
+    links: ['natural-gas', 'coal', 'agriculture'],
   },
   'critical-minerals': {
     name: 'Critical minerals',
@@ -51,6 +77,20 @@ export type Sector = keyof typeof sectors
 export type Metric = (typeof sectors)[Sector]['metrics'][number]
 export type Product = (typeof sectors)[Sector]['goods'][number]
 export const products: Record<Product, string> = {
+  '2601': 'Iron ore & concentrates',
+  '7201': 'Pig iron & spiegeleisen',
+  '7203': 'Direct reduced iron & sponge iron',
+  '7204': 'Ferrous scrap & remelting ingots',
+  '7207': 'Semi-finished iron & non-alloy steel',
+  '7208': 'Hot-rolled flat steel ≥600 mm',
+  '7210': 'Coated flat steel ≥600 mm',
+  '7214': 'Forged or hot-worked bars & rods',
+  '2814': 'Ammonia',
+  '2510': 'Natural phosphates',
+  '3102': 'Nitrogen fertilizers',
+  '3103': 'Phosphate fertilizers',
+  '3104': 'Potassium fertilizers',
+  '3105': 'Mixed, other & packaged fertilizers',
   '271111': 'LNG',
   '271121': 'Gaseous natural gas',
   '2716': 'Electricity',
@@ -81,6 +121,18 @@ export const products: Record<Product, string> = {
   '848610': 'Wafer & boule machinery',
 }
 export const series: Record<Metric, [title: string, unit: string, definition: string, source: keyof typeof sources]> = {
+  crudeSteel: ['Crude steel', 'Mt', 'Steel output before rolling or finishing', 'worldsteel'],
+  ironOre: ['Iron ore', 'Mt', 'Iron ore production by actual weight', 'worldsteel 2026'],
+  scrapIn: ['Scrap imports', 'Mt', 'Imported ferrous scrap', 'worldsteel'],
+  steelPower: ['Mill power', 'TWh', 'Electricity consumed in iron and steel production', 'UN'],
+  steelUse: ['Steel use', 'Mt', 'Apparent use of finished steel products', 'worldsteel'],
+  steelPerson: ['Per person', 'kg', 'Apparent use of finished steel per person', 'worldsteel'],
+  nProd: ['N output', 'Mt', 'Nitrogen fertilizer production · N content', 'FAOSTAT'],
+  pProd: ['P₂O₅ output', 'Mt', 'Phosphate fertilizer production · P₂O₅ equivalent', 'FAOSTAT'],
+  kProd: ['K₂O output', 'Mt', 'Potash fertilizer production · K₂O equivalent', 'FAOSTAT'],
+  nUse: ['N farm use', 'Mt', 'Agricultural use of nitrogen fertilizers · N content', 'FAOSTAT'],
+  pUse: ['P₂O₅ farm use', 'Mt', 'Agricultural use of phosphate fertilizers · P₂O₅ equivalent', 'FAOSTAT'],
+  kUse: ['K₂O farm use', 'Mt', 'Agricultural use of potash fertilizers · K₂O equivalent', 'FAOSTAT'],
   gasProd: ['Production', 'EJ', 'Natural gas extracted · Energy content', 'UN'],
   gasIn: ['Imports', 'EJ', 'Natural gas imported, including LNG', 'UN'],
   gasOut: ['Exports', 'EJ', 'Natural gas exported, including LNG', 'UN'],
@@ -102,7 +154,12 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   coalProd: ['Production', 'EJ', 'Primary coal and peat production · Energy content', 'UN'],
   coalIn: ['Imports', 'EJ', 'Primary coal and peat imports', 'UN'],
   coalOut: ['Exports', 'EJ', 'Primary coal and peat exports', 'UN'],
-  coalGrid: ['Power & heat', 'EJ', 'Coal and peat input to electricity, combined heat and power, and heat plants', 'UN'],
+  coalGrid: [
+    'Power & heat',
+    'EJ',
+    'Coal and peat input to electricity, combined heat and power, and heat plants',
+    'UN',
+  ],
   coking: ['Coking coal', 'Mt', 'Coking coal production · Coal suitable for metallurgical coke', 'UN'],
   cokingIn: ['Coking imports', 'Mt', 'Coking coal imports · Excludes coke itself', 'UN'],
   cobalt: ['Cobalt mine', 'kt', 'Mined cobalt · Metal content', 'USGS'],
@@ -131,10 +188,13 @@ export function sectorName(slug: string) {
   return (
     sectors[slug as Sector]?.name ??
     (
-      { 'steel-copper': 'Steel & copper', batteries: 'Batteries', robotics: 'Robotics', oil: 'Oil' } as Record<
-        string,
-        string
-      >
+      {
+        agriculture: 'Agriculture',
+        'steel-copper': 'Steel & copper',
+        batteries: 'Batteries',
+        robotics: 'Robotics',
+        oil: 'Oil',
+      } as Record<string, string>
     )[slug]
   )
 }
@@ -145,6 +205,16 @@ export function sectorPath(slug: string, id: string) {
 }
 
 export function marketMetric({ slug, product }: { slug: Sector; product: Product }): Metric | undefined {
+  if (slug === 'steel') {
+    if (product === '2601') return 'ironOre'
+    if (product === '7204') return 'scrapIn'
+    return 'crudeSteel'
+  }
+  if (slug === 'fertilizers') {
+    if (product === '3105') return
+    if (product === '3103' || product === '2510') return 'pProd'
+    return product === '3104' ? 'kProd' : 'nProd'
+  }
   if (slug === 'semiconductors') return sectors.semiconductors.metrics.find((m) => m === product)
   if (slug === 'critical-minerals') {
     const byProduct: Partial<Record<Product, Metric>> = {
@@ -161,4 +231,18 @@ export function marketMetric({ slug, product }: { slug: Sector; product: Product
     }
     return byProduct[product]
   }
+}
+
+export const materialSectors = ['steel', 'fertilizers'] as const
+export const materialProducts = materialSectors.flatMap((s) => [...sectors[s].goods] as Product[])
+export function linkedProduct({ slug, metric, current }: { slug: Sector; metric: Metric; current?: Product }): Product {
+  if (slug === 'fertilizers') return metric.startsWith('p') ? '3103' : metric.startsWith('k') ? '3104' : '3102'
+  if (slug === 'steel') {
+    if (metric === 'ironOre') return '2601'
+    if (metric === 'scrapIn') return '7204'
+    if (metric === 'steelPower') return current ?? '7208'
+    return '7208'
+  }
+  const goods: readonly Product[] = sectors[slug].goods
+  return goods.find((product) => marketMetric({ slug, product }) === metric) ?? current ?? goods[0]
 }

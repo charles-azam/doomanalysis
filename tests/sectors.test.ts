@@ -1,13 +1,14 @@
+import { isFarm } from '../src/model/agriculture.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
-import { products, sectors, series, sectorPath, marketMetric, type Product } from '../src/model/sector.ts'
+import { products, sectors, series, sectorPath, marketMetric, linkedProduct, type Product } from '../src/model/sector.ts'
 import { data } from '../src/data/atlas/energy.ts'
 import { buyers } from '../src/data/atlas/product-routes.ts'
 import { industryFor } from '../src/model/trade-products.ts'
 
 test('industry maps and market links preserve the chosen country and product', () => {
-  assert.equal(directory.length, 6)
+  assert.equal(directory.length, 8)
   for (const { slug, metrics, goods, share } of directory) {
     assert.ok(share > 0 && share <= 100)
     const places = snapshot(slug)
@@ -82,4 +83,49 @@ test('all bilateral flows balance and each product fits its parent Economy headi
   assert.equal(trade.FRA['271121']!.imports[0][0], 'NOR')
   assert.equal(trade.FRA['271111']!.imports[0][0], 'RUS')
   assert.ok(history.WLD[2024]['854231'] + history.WLD[2024]['854232'] < history.WLD[2024]['8542'])
+})
+
+test('steel distinguishes crude output, mill power, imported raw materials and finished demand', () => {
+  const germany = history.DEU[2024]
+  assert.equal(germany.crudeSteel, 37.2)
+  assert.equal(germany.steelPower, 22.107)
+  assert.equal(germany.steelUse, 26)
+  assert.equal(germany.oreIn, 34.9)
+  assert.equal(germany.scrapIn, 4.3)
+  assert.equal(germany.routeElectric, 29.1)
+  assert.equal(history.IND[2024].steelPower, undefined)
+  assert.equal(history.CHN[2024].ironOre, 300.1)
+  assert.equal(history.WLD[2024].crudeSteel, 1884.6)
+  assert.equal(history.WLD[2024].ironOre, 2604.5)
+  assert.equal(history.WLD[2022].crudeSteel, 1890.2)
+  assert.equal(history.FRA[2020].steelUse, 12.2)
+  assert.equal(trade.DEU['2601']!.imports[0][0], 'SWE')
+  for (const rows of Object.values(history)) {
+    const row = rows[2024]
+    if (row?.routeElectric != null)
+      assert.ok(Math.abs(row.routeElectric + row.routeOxygen + row.routeOther - 100) < 0.2)
+  }
+})
+test('fertilizer accounts retain FAO world totals and distinguish mass, area and trade', () => {
+  const world = history.WLD[2024]
+  assert.equal(Math.round(world.nUse + world.pUse + world.kUse), 197)
+  assert.equal(history.BRA[2024].kHa, 132.53)
+  assert.equal(history.BRA[2024].kIn, 8.718811)
+  assert.equal(history.CHN[2024].nProd, 30.161179)
+  assert.equal(history.FRA[2024].kProd, 0)
+  for (const k of sectors.fertilizers.metrics) for (let y = 2000; y <= 2024; y++) assert.ok(history.WLD[y][k] > 0)
+})
+test('trade links follow the selected input and retain fertilizer maps in Agriculture', () => {
+  for (const slug of ['steel', 'fertilizers'] as const) {
+    for (const code of sectors[slug].goods) assert.equal(industryFor(code), slug)
+    for (const metric of sectors[slug].metrics) {
+      const code = linkedProduct({ slug, metric })
+      assert.ok(sectors[slug].goods.some((k) => k === code))
+    }
+  }
+  assert.equal(marketMetric({ slug: 'steel', product: '2601' }), 'ironOre')
+  assert.equal(linkedProduct({ slug: 'fertilizers', metric: 'kUse' }), '3104')
+  assert.equal(marketMetric({ slug: 'fertilizers', product: '3105' }), undefined)
+  assert.ok(isFarm('3104'))
+  assert.ok(!isFarm('2814'))
 })

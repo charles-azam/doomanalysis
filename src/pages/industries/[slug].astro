@@ -26,7 +26,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
         <IndustryAtlas measures={sector.measures} client:load/>
        </details>
       </> : <>
-       <p class="sub">{sector.slug==='oil-gas-coal'&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   <a href="/industries/natural-gas/">Gas →</a>   <a href="/industries/coal/">Coal →</a>   </>}{['steel-copper','batteries'].includes(sector.slug)&&<><a href="/industries/critical-minerals/">Critical minerals →</a>   </>}Select a column or a leader to explore the full ranking.</p>
+       <p class="sub">{sector.slug==='oil-gas-coal'&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   <a href="/industries/natural-gas/">Gas →</a>   <a href="/industries/coal/">Coal →</a>   </>}{sector.slug==='steel-copper'&&<><a href="/industries/steel/">Steel →</a>   </>}{['steel-copper','batteries'].includes(sector.slug)&&<><a href="/industries/critical-minerals/">Critical minerals →</a>   </>}Select a column or a leader to explore the full ranking.</p>
        <IndustryAtlas measures={sector.measures} client:load/>
       </>}
     <div class="exhibit">

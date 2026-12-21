@@ -36,7 +36,9 @@ function Direction({
   const goods = useMemo(() => flows({ purchases, seller: seller.id }), [purchases, seller.id])
   const dependent = goods.filter((r) => r.share > 50)
   const filtered = (majority ? dependent : goods).filter((r) =>
-    (r.code + ' ' + names[r.code] + ' ' + (commonNames[r.code] ?? '')).toLowerCase().includes(query.trim().toLowerCase()),
+    (r.code + ' ' + names[r.code] + ' ' + (commonNames[r.code] ?? ''))
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   )
   if (share) filtered.sort((a, b) => b.share - a.share || b.value - a.value)
   return (
@@ -82,7 +84,7 @@ function Direction({
             }}
           >
             {filtered.slice(0, count).map(({ code, value, share: part, total, suppliers }) => {
-              const industry = isFarm(code) ? 'agriculture' : industryFor(code)
+              const industry = industryFor(code) ?? (isFarm(code) ? 'agriculture' : undefined)
               return (
                 <details key={code}>
                   <summary>
@@ -105,7 +107,9 @@ function Direction({
                           industry +
                           '/?country=' +
                           seller.id +
-                          (industry === 'agriculture' ? '&product=' + code + '&view=exports#product' : '')
+                          '&product=' +
+                          code +
+                          (industry === 'agriculture' ? '&view=exports#product' : '')
                         }
                       >
                         {industry === 'agriculture' ? 'World market →' : 'Industry profile →'}
