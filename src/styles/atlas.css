@@ -1242,3 +1242,14 @@ body:has(.today) {
   .present .country-stat {row-gap:.55rem}
   .present .atlas-units button {min-height:2.1rem;padding:.28rem .6rem}
 }
+
+.atlas-books {display:inline-flex;gap:.85rem;align-items:baseline;font-variant-numeric:tabular-nums}
+.atlas-place .atlas-books{font-size:1.05rem}
+@media(max-width:767px){.atlas-books{gap:.65rem}.atlas-place .atlas-books{font-size:.94rem}}
+@media(max-width:767px){
+ .country-title .country-alternatives,.country-alternatives .atlas-books{
+   column-gap:clamp(.22rem,1.35vw,.8rem);
+   font-size:clamp(.7rem,3.48vw,.93rem);
+ }
+ .country-title .country-alternatives{justify-content:space-between;row-gap:.3rem}
+}

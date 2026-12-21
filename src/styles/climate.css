@@ -1,0 +1,43 @@
+.season > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.season > div:first-child {
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--fine);
+  padding-bottom: 0.24rem;
+}
+.season > div:nth-child(2) {
+  font-size: 1.04rem;
+  margin-bottom: 0.3rem;
+}
+.season > div > a {
+  font-size: 0.84rem;
+}
+.season > small {
+  display: block;
+  margin-top: 0.36rem;
+  line-height: 1.18;
+}
+.season .season-extra {
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+.season svg {
+  width: 100%;
+  font-size: 14px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  fill: #41433f;
+}
+.season svg text {
+  fill: inherit;
+}
+@media (min-width: 521px) and (max-width: 850px) {
+  .season {
+    max-width: 23rem;
+    margin: auto;
+  }
+}

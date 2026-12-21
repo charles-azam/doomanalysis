@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import type { MagnitudeScale } from '../../model/map-scale.ts'
+import type { Mark } from '../AtlasMap.tsx'
+import { useRanking } from '../useRanking.tsx'
+
+export default function Ranking({
+  rows,
+  chosen,
+  onPick,
+  caption,
+  heading,
+  href,
+  scale,
+  onPreview,
+}: {
+  rows: Mark[]
+  chosen: string
+  onPick: (id: string) => void
+  caption: string
+  heading: string
+  href: string
+  scale?: MagnitudeScale
+  onPreview?: (id?: string) => void
+}) {
+  const [filter, search] = useState('')
+  const rank = useRanking()
+  const available = rows.filter((m) => m.value != null).sort((a, b) => b.value! - a.value!)
+  const ranked = available.map((row, i) => ({ ...row, rank: i + 1 }))
+  const selected = ranked.find((r) => chosen === r.id)
+  const term = filter.trim().toLowerCase()
+  const matches = term ? ranked.filter((r) => (r.name + ' ' + r.id).toLowerCase().includes(term)) : ranked
+  const sorted = rank.sort(matches, { name: (m) => m.name, value: (m) => m.value })
+  return (
+    <div className="soc-ranking">
+      <div className="soc-rank-current">
+        <h3>{selected ? selected.name : heading}</h3>
+        <a href={href} title={selected?.detail}>
+          {selected?.label ?? '—'}
+        </a>
+        <small>{selected ? '№ ' + selected.rank + ' of ' + ranked.length : 'No observation'}</small>
+      </div>
+      <p className="soc-caption">{caption}</p>
+      <input
+        type="search"
+        aria-label="Filter ranking"
+        placeholder="Find a country"
+        value={filter}
+        onChange={(e) => search(e.target.value)}
+      />
+      <div className="soc-rank-head">
+        {rank.heading('name', 'Country', true)}
+        {rank.heading('value', heading)}
+      </div>
+      <div className="scroll soc-rank-scroll" key={term + rank.key} onPointerLeave={() => onPreview?.()}>
+        {sorted.map((row) => (
+          <div
+            key={row.id}
+            className={'soc-rank-row' + (row.id === chosen ? ' selected' : '')}
+            onPointerEnter={() => onPreview?.(row.id)}
+          >
+            <button
+              type="button"
+              onClick={() => onPick(row.id)}
+              aria-pressed={row.id === chosen}
+              onFocus={() => onPreview?.(row.id)}
+              onBlur={() => onPreview?.()}
+            >
+              <small>{row.rank}</small> {row.name}
+            </button>
+            {scale && <i aria-hidden="true" style={{ backgroundColor: scale.shade(row.value) }} />}
+            <a href={href} title={row.detail}>
+              {row.label}
+            </a>
+          </div>
+        ))}
+        {!matches.length && <p className="sub">No matches.</p>}
+      </div>
+    </div>
+  )
+}

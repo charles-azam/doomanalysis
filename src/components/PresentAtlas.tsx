@@ -1,3 +1,4 @@
+import { AtlasMenu } from './AtlasMenu.tsx'
 import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
@@ -259,6 +260,7 @@ export function PresentAtlas() {
             <h1 ref={map ? heading : null} tabIndex={-1}>
               World atlas
             </h1>
+            <AtlasMenu active="world" id={id} short />
             {pinned && !query.trim() && (
               <button className="pinned-country" type="button" onClick={() => pick(id)}>
                 {pinned.name} →
@@ -422,9 +424,9 @@ export function PresentAtlas() {
                 </select>
               </label>
             </h1>
-            <div>
+            <div className="country-alternatives">
               <a href="#profile">Statistics ↓</a>
-              <a href={'/industries/energy/?country=' + id + '#balance'}>Energy →</a>
+              <AtlasMenu active="world" id={id} short />
               <a href={'/economy/profile/?country=' + id}>Economy →</a>
               <a href={'/economy/?country=' + id}>Trade →</a>
             </div>
@@ -486,6 +488,7 @@ export function PresentAtlas() {
           </p>
           <div className="industry-links">
             <a href={'/industries/?country=' + id + '#connections'}>Supply chains →</a>
+            <a href={'/industries/energy/?country=' + id + '#balance'}>Energy →</a>
             {[
               ['agriculture', 'Agriculture'],
               ['fertilizers', 'Fertilizers'],

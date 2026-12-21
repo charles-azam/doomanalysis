@@ -1,0 +1,415 @@
+.earth-field {
+  min-width: 0;
+  margin: 0 auto;
+}
+.earth-field-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+.earth-field-title h2 {
+  font-size: clamp(1.45rem, 3.8vw, 1.96rem);
+}
+.earth-field-title .sub {
+  margin-bottom: 0;
+}
+.earth-field-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+}
+.earth-field-tools select {
+  font-size: 1.04rem;
+  max-width: min(100%, 21rem);
+}
+.earth-layout.has-info {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(17rem, 1fr);
+  align-items: start;
+  gap: 1.35rem;
+}
+.earth-layout:not(.has-info) {
+  max-width: 57rem;
+  margin: 0 auto;
+}
+.earth-layout > div,
+.earth-layout > aside {
+  min-width: 0;
+}
+.earth-layout > aside {
+  padding-left: 1rem;
+  border-left: 1px solid var(--fine);
+}
+.earth-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/1;
+  isolation: isolate;
+  overflow: hidden;
+}
+.earth-map > canvas,
+.earth-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.earth-map .field-over {
+  cursor: crosshair;
+  outline-offset: -2px;
+}
+.earth-tip,
+.earth-pending {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  white-space: pre-line;
+  background: #fffef9f7;
+  border: 1px solid #92968e;
+  font-size: 1rem;
+  line-height: 1.23;
+  padding: 0.36rem 0.62rem;
+  box-shadow: 0 2px 6px #16160920;
+  max-width: 50%;
+  overflow-wrap: break-word;
+}
+.earth-tip::first-line {
+  font-weight: bold;
+}
+.earth-pending {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.earth-zoom {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  line-height: 1;
+}
+.earth-zoom button {
+  font:
+    1.15rem/1 Georgia,
+    serif;
+  width: 1.96rem;
+  height: 1.96rem;
+  background: #fffefaed;
+  border: 1px solid #b1b8b2;
+  margin-bottom: -1px;
+}
+.earth-zoom button:hover:not(:disabled) {
+  background: var(--wash);
+}
+.earth-reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  line-height: 1.3;
+  column-gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.44rem 0 0.58rem;
+}
+.earth-reading strong {
+  font-size: 1.1rem;
+}
+.earth-reading span {
+  color: #4b4e49;
+  font-size: 0.95rem;
+}
+.earth-key {
+  display: flex;
+  align-items: start;
+  gap: 1.6rem;
+  line-height: 1;
+  margin: 0.3rem 0.1rem;
+}
+.earth-key > div {
+  flex: 1;
+}
+.earth-key small {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.earth-key small i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: #e2e1da;
+}
+.earth-band {
+  height: 10px;
+  position: relative;
+}
+.earth-band i {
+  position: absolute;
+  top: -3px;
+  height: 16px;
+  border: 1px solid white;
+  background: #171b17;
+  width: 4px;
+  transform: translateX(-2px);
+}
+.earth-ticks {
+  position: relative;
+  height: 1.34rem;
+  padding-top: 0.32rem;
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+.earth-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.earth-ticks span:first-child {
+  transform: none;
+}
+.earth-ticks span:last-child {
+  transform: translateX(-100%);
+}
+.earth-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.86rem;
+  font-size: 0.83rem;
+  color: var(--soft);
+  margin-top: 0.74rem;
+  line-height: 1.4;
+}
+.earth-credit a {
+  color: inherit;
+  text-decoration-color: #c5ccc6;
+}
+.earth-field details > summary {
+  color: var(--link);
+}
+.earth-block {
+  border-top: 1px solid #2d302b;
+  padding-top: 1rem;
+  margin-top: 1.8rem;
+  min-width: 0;
+}
+.earth-block > header {
+  display: flex;
+  gap: 0.6rem 1.1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.earth-block summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.earth-scroll {
+  overflow: auto;
+  max-height: 28rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.earth-scroll table {
+  border-collapse: separate;
+  width: 100%;
+  white-space: nowrap;
+  border-spacing: 0;
+  font-size: 1rem;
+}
+.earth-scroll td,
+.earth-scroll th {
+  text-align: right;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.38rem 0.55rem;
+  vertical-align: baseline;
+}
+.earth-scroll th {
+  text-align: right;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.earth-scroll :is(td, th):first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  padding-left: 0.2rem;
+  background: #fff;
+  max-width: min(36vw, 22rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.earth-scroll th:first-child {
+  z-index: 2;
+}
+.earth-scroll tbody tr:is(:hover, .picked) td {
+  background: var(--wash);
+}
+.earth-scroll button {
+  color: var(--link);
+}
+.earth-scroll button:not(.order-heading) {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+.earth-scroll th small {
+  display: block;
+  font-weight: normal;
+}
+.earth-method {
+  margin-top: 0.72rem;
+  font-size: 0.92rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.earth-method > summary {
+  color: var(--link);
+}
+.earth-method p {
+  margin: 0.5rem 0;
+}
+.earth-ties {
+  display: flex;
+  gap: 0.45rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+@media (max-width: 850px) {
+  .earth-layout.has-info {
+    display: block;
+  }
+  .earth-layout > aside {
+    border-left: 0;
+    padding: 0;
+    margin-top: 0.75rem;
+  }
+  .earth-field-tools select {
+    font-size: 0.96rem;
+    padding: 0.28rem 0.3rem;
+  }
+}
+@media (max-width: 520px) {
+  .earth-key {
+    position: relative;
+    display: block;
+    margin: 0;
+  }
+  .earth-ticks {
+    font-size: 0.76rem;
+  }
+  .earth-key small {
+    font-size: 0.75rem;
+  }
+  .earth-key small i {
+    width: 0.68rem;
+    height: 0.68rem;
+  }
+  .earth-zoom button {
+    width: 1.86rem;
+    height: 1.86rem;
+    font-size: 1.1rem;
+  }
+  .earth-zoom {
+    top: 0;
+    right: 0;
+  }
+  .earth-reading {
+    margin: 0.37rem 0 0.5rem;
+    column-gap: 0.6rem;
+  }
+  .earth-reading span {
+    font-size: 0.87rem;
+  }
+  .earth-reading strong {
+    font-size: 1rem;
+  }
+  .earth-field-tools {
+    gap: 0.4rem;
+  }
+  .earth-field-title .sub {
+    font-size: 0.88rem;
+  }
+  .earth-block {
+    margin-top: 1.4rem;
+  }
+  .earth-scroll table {
+    font-size: 0.93rem;
+  }
+  .earth-scroll td,
+  .earth-scroll th {
+    padding: 0.37rem 0.4rem;
+  }
+}
+.earth-series {
+  min-width: 0;
+  margin: 0.65rem 0;
+}
+.earth-series figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.earth-series figcaption small {
+  font-weight: normal;
+  font-size: 1rem;
+}
+.earth-series > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.05rem 0.95rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  margin: 0.13rem 0;
+}
+.earth-series > div i {
+  display: inline-block;
+  width: 1rem;
+  border-top-width: 2px;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.earth-series svg {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  font-size: 16px;
+  fill: var(--soft);
+  touch-action: pan-y;
+}
+.earth-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+}
+.today .earth-choose {
+  font: inherit;
+  line-height: 1;
+  border: none;
+  border-bottom: 1px dotted #858780;
+  border-radius: 0;
+  color: #123833;
+  padding: 0.1rem 0.24rem 0.12rem 0;
+  max-width: 100%;
+  display: block;
+}
+@media (max-width: 770px) {
+  .earth-pair {
+    grid-template-columns: auto;
+    gap: 0.7rem;
+  }
+  .earth-series svg {
+    font-size: 18px;
+  }
+}

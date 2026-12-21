@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../styles/atlas.css'
+import { AtlasDesk } from '../components/AtlasDesk.tsx'
+import { books, chapters, type Chapter } from '../model/atlas-sections.ts'
+import observations from '../data/atlas/observations.json'
+type Props = { chapter: Chapter }
+const { chapter } = Astro.props
+const [book, name, , description] = chapters[chapter]
+const countries = observations.rows.map(({id, name, point, numeric}) => ({id, name, point: point as [number, number] | undefined, numeric}))
+---
+<Base active="world" title={name + ' · ' + books[book]} description={description}>
+  <article class="today">
+    <AtlasDesk chapter={chapter} countries={countries} client:load/>
+  </article>
+</Base>

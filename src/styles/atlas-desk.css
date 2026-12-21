@@ -1,0 +1,65 @@
+.atlas-desk {
+  font-variant-numeric: tabular-nums;
+}
+.today .atlas-desk [id] {
+  scroll-margin-top: 9rem;
+}
+.atlas-desk .desk-heading div {
+  align-items: baseline;
+}
+.desk-index {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem 1.65rem;
+  flex-wrap: wrap;
+  font-size: 1.04rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--fine);
+  margin-bottom: 1.2rem;
+}
+.desk-index a,
+.atlas-desk .desk-heading a {
+  text-decoration: none;
+}
+.desk-index a:hover,
+.atlas-desk .desk-heading a:hover {
+  text-decoration: underline;
+}
+.desk-return {
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+@media (max-width: 767px) {
+  .today .atlas-desk [id] {
+    scroll-margin-top: 11rem;
+  }
+  .desk-index {
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.92rem;
+    padding: 0.54rem 0;
+  }
+  .atlas-desk .desk-heading div {
+    justify-content: space-between;
+    font-size: clamp(0.8rem, 3.8vw, 0.94rem);
+  }
+  .desk-return {
+    font-size: 0.87rem;
+  }
+}
+.desk-index[hidden] {
+  display: none;
+}
+.desk-index[hidden] + * {
+  margin-top: 1.05rem;
+}
+@media (min-width: 768px) {
+  .today .desk-heading {
+    padding-top: 0.28rem;
+    padding-bottom: 0.32rem;
+  }
+  .desk-index {
+    padding: 0.51rem 0;
+    margin-bottom: 0.84rem;
+  }
+}

@@ -1,0 +1,55 @@
+export type Book = 'planet' | 'societies'
+export type Place = { id: string; name: string; numeric: string; point?: [number, number] }
+export const books = { world: 'Statistics', planet: 'Planet', societies: 'Societies' }
+export const chapters = {
+  climate: [
+    'planet',
+    'Climate & terrain',
+    'FRA',
+    'Local climate, seasonal rainfall, changing temperatures and elevation.',
+  ],
+  water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
+  land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and the effect of irrigation.'],
+  forests: ['planet', 'Forests', 'BRA', 'Forest area, growing stock, harvests and forest change.'],
+  oceans: ['planet', 'Oceans', 'PER', 'Marine fisheries, aquaculture, stocks and food supply.'],
+  minerals: ['planet', 'Minerals', 'CHL', 'Mineral reserves, extraction, processing and constraints.'],
+  energy: ['planet', 'Energy', 'FRA', 'Energy potential, costs, physical constraints and deployment.'],
+  population: [
+    'societies',
+    'Population',
+    'FRA',
+    'Population and age structure, density, births and deaths across countries.',
+  ],
+  migration: ['societies', 'Migration', 'FRA', 'Countries of birth and residence, migration and demographic change.'],
+  communities: ['societies', 'Communities', 'FRA', 'Religious affiliation, languages, communities and representation.'],
+  politics: ['societies', 'Politics', 'FRA', 'Representation, political institutions, elections and parties.'],
+  conflict: ['societies', 'Conflict', 'FRA', 'Organized violence, actors, timing and conflict estimates.'],
+  relations: ['societies', 'Relations', 'FRA', 'Connections between countries over time.'],
+  lebanon: [
+    'societies',
+    'Lebanon',
+    'LBN',
+    'Lebanon’s communities, institutions and political relationships over time.',
+  ],
+} as const
+export type Chapter = keyof typeof chapters
+export const catalogue = Object.keys(chapters) as Chapter[]
+export const published: Chapter[] = ['climate', 'oceans', 'population', 'conflict']
+export function chapterSlug(key: Chapter) {
+  return key === 'climate' || key === 'population' ? undefined : key
+}
+export function chapterPath({ key, id }: { key: Chapter; id?: string }) {
+  const slug = chapterSlug(key)
+  return '/' + chapters[key][0] + '/' + (slug ? slug + '/' : '') + (key !== 'lebanon' && id ? '?country=' + id : '')
+}
+export function placeInUrl({ url, countries, key }: { url: URL; countries: Place[]; key: Chapter }) {
+  const requested = url.searchParams.get('country')
+  return key !== 'lebanon' && countries.some((p) => p.id === requested) ? requested! : chapters[key][2]
+}
+export function changePlace({ url, id }: { url: URL; id: string }) {
+  const next = new URL(url)
+  next.searchParams.set('country', id)
+  for (const k of ['lat', 'lon', 'partner', 'peer']) next.searchParams.delete(k)
+  next.hash = ''
+  return next
+}

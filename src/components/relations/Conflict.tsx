@@ -1,0 +1,388 @@
+import { useState } from 'react'
+import { published } from '../../model/atlas-sections.ts'
+import type { DeskProps } from '../AtlasDesk.tsx'
+import { useRanking } from '../useRanking.tsx'
+import {
+  deathScale,
+  deathValue,
+  kinds,
+  measures,
+  rangeLabel,
+  ucdp,
+  type DeathKey,
+  type Dossier,
+  type Total,
+  type Totals,
+} from '../../model/relations/conflict.ts'
+import { asYear, count, decimal, param, stringChoice, update, useFile, years } from './hooks.ts'
+import { Loading, RankedMap, YearChart, YearPicker } from './Common.tsx'
+import { Actor, ConflictSources, Records } from './Records.tsx'
+
+const calendar = years({ first: 1989, last: 2025 })
+const rates = calendar.filter((y) => y >= 2015)
+const keys = Object.keys(measures) as DeathKey[]
+const explanation: Record<DeathKey, string> = {
+  deaths: 'Deaths at the place of the event, including combatants and civilians',
+  rate: 'Direct deaths divided by the World Bank population in the same year',
+  state: 'Battle deaths in fighting involving at least one government',
+  nonstate: 'Battle deaths in fighting between organized non-state groups',
+  target: 'Civilians deliberately killed by a state or formally organized group',
+  civil: 'Identified civilians across all three kinds of violence',
+  unknown: 'Deaths without a civilian or combatant classification',
+}
+function rateLabel(v: number) {
+  return v > 0 && v < 0.01 ? '<0.01' : decimal(v, 2)
+}
+
+function Breakdown({ name, row, href, claim }: { name: string; row: Total; href: string; claim: boolean }) {
+  const [best, low, high, state, nonstate, one, civil, unknown] = row
+  function group(items: [string, number][]) {
+    return (
+      <dl className="rl-breakdown">
+        {items.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <i>
+                <em style={{ width: (best ? (value / best) * 100 : 0) + '%' }} />
+              </i>
+              <a href={href}>{count(value)}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  return (
+    <section className="rl-breaks">
+      <div className="rl-heading">
+        <h3>
+          {name} · <a href={href}>{count(best)}</a>
+        </h3>
+        <small>{low === high && low === best ? '' : <a href={href}>{rangeLabel({ best, low, high })}</a>}</small>
+      </div>
+      {best > 0 ? (
+        <>
+          {group([
+            ['State-based fighting', state],
+            ['Non-state fighting', nonstate],
+            ['Attacks on civilians', one],
+          ])}
+          {group([
+            ['Identified civilians', civil],
+            ['Fighting parties', best - civil - unknown],
+            ['Status unknown', unknown],
+          ])}
+        </>
+      ) : (
+        <p className="rl-smallsub">No direct deaths recorded{claim ? ' in these districts' : ''}.</p>
+      )}
+      {(low > best || high < best) && <small>¹ The two source bounds do not bracket UCDP’s best estimate.</small>}
+    </section>
+  )
+}
+
+function ActorsAndRegions({ data, year }: { data: Dossier; year: number }) {
+  const incidentRank = useRanking('best')
+  const areas = useRanking()
+  const detail = data.events[year]
+  if (!detail?.actors.length) return null
+  const rows = incidentRank.sort(detail.actors, {
+    names: (r) => r[4] + r[5],
+    type: (r) => r[0],
+    best: (r) => r[6],
+    civil: (r) => r[9],
+  })
+  const conflictBounds = rows.some((r) => r[6] < r[7] || r[6] > r[8])
+  return (
+    <section className="rl-events">
+      <div>
+        <h3>Recorded parties · {year}</h3>
+        <div className="scroll rl-scroller">
+          <table className="rl-table">
+            <thead>
+              <tr>
+                <th>{incidentRank.heading('names', 'Parties', true)}</th>
+                <th>{incidentRank.heading('type', 'Violence', true)}</th>
+                <th className="rl-num">{incidentRank.heading('civil', 'Civilian')}</th>
+                <th className="rl-num">{incidentRank.heading('best', 'Total')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([kind, dyad, a, b, first, second, best, low, high, civil]) => (
+                <tr key={[kind, dyad, a, b, first, second].join('|')}>
+                  <td>
+                    <Actor id={a} name={first} actors={data.actors} />{' '}
+                    <span className="rl-versus">{kind === 3 ? '→' : 'vs'}</span>{' '}
+                    <Actor id={b} name={second} actors={data.actors} />
+                  </td>
+                  <td>{kinds[kind]}</td>
+                  <td className="rl-num">
+                    <a href={ucdp.events}>{count(civil)}</a>
+                  </td>
+                  <td className="rl-num">
+                    <a href={ucdp.events} title={'UCDP GED · pair ' + dyad}>
+                      {count(best)}
+                    </a>
+                    {(low !== high || low !== best) && <small>{rangeLabel({ best, low, high })}</small>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {conflictBounds && <small>¹ Published bounds fall outside the usual order.</small>}
+      </div>
+      <div>
+        <h3>Location · {year}</h3>
+        <div className="scroll rl-scroller">
+          <table className="rl-table">
+            <thead>
+              <tr>
+                <th>{areas.heading('place', 'First-level area', true)}</th>
+                <th className="rl-num">{areas.heading('value', 'Deaths')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {areas.sort(detail.regions, { place: (r) => r[0], value: (r) => r[1] }).map(([region, v]) => (
+                <tr key={region}>
+                  <td>{region}</td>
+                  <td className="rl-num">
+                    <a href={ucdp.events}>{count(v)}</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Timeline({
+  totals,
+  id,
+  name,
+  year,
+  setYear,
+  metric,
+}: {
+  totals: Totals
+  id: string
+  name: string
+  year: number
+  setYear: (y: number) => void
+  metric: DeathKey
+}) {
+  const range = metric === 'rate' ? rates : calendar
+  const chart = (key: string, label: string) => {
+    const points = range.map((date) => {
+      const row = totals[key]?.[date]
+      const value = deathValue({ key: metric, row })
+      if (metric === 'deaths' && row && row[1] <= row[0] && row[0] <= row[2])
+        return { year: date, value, low: row[1], high: row[2] }
+      return { year: date, value }
+    })
+    return (
+      <YearChart
+        name={label}
+        points={points}
+        pick={setYear}
+        year={year}
+        href={key === 'ISR' || key === 'PSE' ? ucdp.events : ucdp.deaths}
+        format={metric === 'rate' ? rateLabel : count}
+        muted={key === 'WLD'}
+      />
+    )
+  }
+  return (
+    <div className="rl-pair">
+      {chart(id, name)}
+      {chart('WLD', 'World')}
+    </div>
+  )
+}
+
+export default function Conflict({ id, choose, countries }: DeskProps) {
+  const [metric, changeMetric] = useState<DeathKey>(() =>
+    stringChoice<DeathKey>({ key: 'measure', allowed: keys, initial: 'deaths' }),
+  )
+  const [year, changeYear] = useState(() => asYear({ min: metric === 'rate' ? 2015 : 1989, max: 2025 }))
+  const [date, archiveYear] = useState(() =>
+    asYear({
+      key: 'records',
+      min: 1946,
+      max: 2025,
+      initial: param('records') === 'all' ? 0 : asYear({ min: 1946, max: 1988, initial: 0 }),
+    }),
+  )
+  const request = useFile<Totals>('/atlas/relations/deaths.json')
+  const country = useFile<Dossier>('/atlas/relations/conflict/' + id + '.json')
+  const totals = request.data
+  if (!totals) return <Loading what="conflict estimates" request={request} />
+  const names = Object.fromEntries(countries.map((p) => [p.id, p.name]))
+  const rate = metric === 'rate'
+  const format = rate ? rateLabel : count
+  const title = measures[metric]
+  const marks = countries.map((p) => {
+    const row = totals[p.id]?.[year]
+    const value = deathValue({ key: metric, row })
+    const detail =
+      p.id === 'PSE'
+        ? 'Gaza Strip and West Bank'
+        : p.id === 'ISR'
+          ? 'Six named districts in UCDP area 666'
+          : row && metric === 'deaths' && row[1] !== row[2]
+            ? 'Low ' + count(row[1]) + ' · high ' + count(row[2])
+            : row && rate
+              ? count(row[0]) + ' deaths'
+              : ''
+    return { ...p, value, label: value != null ? format(value) : '—', detail }
+  })
+  const scale = deathScale({ rate })
+  const selected = totals[id]?.[year]
+  const selectYear = (next: number) => {
+    changeYear(next)
+    if (date) archiveYear(next)
+    update({ year: next, records: date ? next : null })
+  }
+  const setDate = (next: number) => {
+    archiveYear(next)
+    if (next >= 1989) {
+      changeYear(next)
+      if (next < 2015 && rate) changeMetric('deaths')
+    }
+    update({
+      records: next || 'all',
+      year: next >= 1989 ? next : year,
+      measure: next >= 1989 && next < 2015 && rate ? 'deaths' : metric,
+    })
+  }
+  const district = id === 'PSE' || id === 'ISR'
+  const unassigned = totals.GW666[year][0] - totals.ISR[year][0] - totals.PSE[year][0]
+  return (
+    <div className="relations">
+      <div className="rl-heading">
+        <h2>Organized violence</h2>
+        <div className="rl-options">
+          <select
+            value={metric}
+            aria-label="Conflict measure"
+            onChange={(e) => {
+              const next = e.target.value as DeathKey
+              changeMetric(next)
+              if (next === 'rate' && year < 2015) selectYear(2015)
+              update({ measure: next })
+            }}
+          >
+            {keys.map((key) => (
+              <option key={key} value={key}>
+                {measures[key]}
+              </option>
+            ))}
+          </select>
+          <YearPicker year={year} years={rate ? rates : calendar} pick={selectYear} />
+        </div>
+      </div>
+      <p className="sub">
+        {explanation[metric]} · <a href={ucdp.source}>UCDP 26.1</a>
+      </p>
+      <RankedMap
+        id={id}
+        choose={choose}
+        marks={marks}
+        title={title + ' · ' + year}
+        scale={scale}
+        valueTitle={rate ? 'Rate' : 'Deaths'}
+        caption={
+          <div className="rl-selected" aria-live="polite">
+            <span>
+              {names[id]} · {year}&ensp;
+            </span>
+            {selected && (!rate || selected[8]) ? (
+              <>
+                <a href={district ? ucdp.events : ucdp.deaths}>
+                  <b>{format(deathValue({ row: selected, key: metric })!)}</b>
+                </a>
+                {rate ? (
+                  <>
+                    {' '}
+                    per 100,000&ensp;
+                    <span className="rl-subtle">
+                      <a href={ucdp.deaths}>{count(selected[0])}</a> deaths /{' '}
+                      <a href={ucdp.population + '?locations=' + id}>{count(selected[8]!)}</a> people
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {' '}
+                    deaths
+                    {metric === 'deaths' && selected[1] !== selected[2] && (
+                      <span className="rl-subtle">
+                        &ensp;·&ensp;{rangeLabel({ best: selected[0], low: selected[1], high: selected[2] })}
+                      </span>
+                    )}
+                  </>
+                )}
+              </>
+            ) : (
+              <span className="rl-subtle">
+                {rate && selected ? 'No comparable population denominator' : 'Outside this series'}
+              </span>
+            )}
+            {district && (
+              <p className="rl-smallsub">
+                {id === 'PSE' ? 'Gaza Strip and West Bank' : 'Six named districts including Jerusalem'} ·{' '}
+                <a href={ucdp.events}>UCDP area 666</a> · {count(unassigned)} unassigned deaths excluded
+              </p>
+            )}
+          </div>
+        }
+      />
+      <div className="rl-heading">
+        <h3>
+          {title} · {rate ? '2015' : '1989'}–2025
+        </h3>
+        <small>
+          Separate scales{metric === 'deaths' ? ' · Black bars show low to high' : ''} · Hatching marks gaps
+        </small>
+      </div>
+      <Timeline totals={totals} year={year} setYear={selectYear} metric={metric} name={names[id]} id={id} />
+      <div className="chapter">
+        <h2>Deaths in {year}</h2>
+        <a href={ucdp.events}>UCDP event file ↗</a>
+      </div>
+      <p className="sub">
+        The same deaths by kind of violence and by victim status. Civilian counts exclude people of unknown status.
+      </p>
+      <div className="rl-pair">
+        {selected ? (
+          <Breakdown name={names[id]} row={selected} href={district ? ucdp.events : ucdp.deaths} claim={district} />
+        ) : (
+          <p className="rl-smallsub">
+            {names[id]} has no comparable entry for {year}.
+          </p>
+        )}
+        <Breakdown name="World" row={totals.WLD[year]} href={ucdp.deaths} claim={false} />
+      </div>
+      {country.data ? (
+        <>
+          <ActorsAndRegions year={year} data={country.data} />
+          <Records data={country.data} id={id} names={names} date={date} setDate={setDate} />
+        </>
+      ) : (
+        <Loading request={country} what="the country archive" />
+      )}
+      <ConflictSources events />
+      <div className="foot">
+        {published.includes('relations') && (
+          <a href={'/societies/relations/?country=' + id + '&year=' + (date || year)}>
+            Relations with other countries →
+          </a>
+        )}
+        {published.includes('lebanon') && <a href="/societies/lebanon/">Lebanon · 1975 onwards →</a>}
+      </div>
+    </div>
+  )
+}

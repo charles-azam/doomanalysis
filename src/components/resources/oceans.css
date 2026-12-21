@@ -1,0 +1,308 @@
+.resources .sea-chart {
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.sea-figure .map-frame svg {
+  aspect-ratio: 832/380;
+}
+.sea-figure .zoom {
+  bottom: 0;
+}
+.sea-figure .magnitude-key {
+  margin-bottom: 0;
+}
+.resources .sea-time-note {
+  min-height: 1rem;
+  margin-top: 1.55rem;
+  font-size: 0.81rem;
+}
+.sea-wait {
+  position: absolute;
+  inset: 43% 5% auto;
+  text-align: center;
+  color: #345a52;
+}
+.sea-panel {
+  border-left: 1px solid var(--fine);
+  padding-left: 1.28rem;
+}
+.today .sea-panel > select {
+  width: 100%;
+  font-size: 1.16rem;
+  font-weight: bold;
+  margin: 0 0 0.58rem;
+}
+.today .sea-panel .res-line {
+  align-items: center;
+}
+.today .sea-panel .res-line select {
+  font-size: 0.98rem;
+  padding: 0.13rem 0.38rem;
+}
+.sea-panel .res-plot {
+  margin-top: 1.22rem;
+}
+.sea-panel .res-plot-zone {
+  height: 8.7rem;
+}
+.sea-stock {
+  padding: 0.68rem 0 0.2rem;
+  border-top: 1px solid var(--fine);
+  margin-top: 0.62rem;
+}
+.sea-stock-line {
+  height: 0.46rem;
+  margin-top: 0.34rem;
+  background: #e6e9e5;
+}
+.sea-stock-line i {
+  display: block;
+  height: 100%;
+  background: #286d69;
+}
+.resources .sea-stock .res-foot {
+  font-size: 0.86rem;
+  margin-top: 0.33rem;
+}
+.sea-group-rank {
+  margin-top: 0.4rem;
+}
+.sea-group-rank .scroll {
+  max-height: 13.6rem;
+}
+.sea-group-rank .res-rank-line button {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sea-group-rank .res-rank-line button small {
+  display: inline-block;
+  width: 1.3rem;
+}
+.sea-col-header,
+.sea-col-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem 3.65rem;
+  gap: 0.3rem;
+  align-items: baseline;
+  text-align: right;
+  font-size: 0.93rem;
+  position: relative;
+  padding-right: 0.15rem;
+}
+.sea-col-header {
+  font-weight: bold;
+  font-size: 0.92rem;
+  border-bottom: 1px solid #b5c2ba;
+}
+.sea-col-header :first-child,
+.sea-col-row :first-child {
+  text-align: left;
+  padding-left: 0.2rem;
+}
+.sea-col-row {
+  border-bottom: 1px solid #eeefec;
+  line-height: 1.15;
+  padding-block: 0.3rem 0.37rem;
+}
+.sea-col-row > :first-child {
+  overflow-wrap: anywhere;
+}
+.sea-col-row > span:last-of-type:not(:first-child) {
+  color: var(--soft);
+}
+.sea-col-row i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #398a7a9c;
+  height: 2px;
+}
+.today .sea-col-row a {
+  text-decoration: none;
+}
+.today .sea-col-row a:hover {
+  text-decoration: underline;
+}
+.sea-col-row:hover {
+  background: #f2f4f0;
+}
+.sea-composition .scroll {
+  max-height: 12.95rem;
+}
+.resources .sea-accounts {
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+}
+.resources .sea-mini {
+  gap: 1.1rem;
+}
+.sea-mini .sea-col-header,
+.sea-mini .sea-col-row {
+  grid-template-columns: minmax(0, 1fr) 4.65rem 3rem;
+  font-size: 0.88rem;
+}
+.sea-mini .sea-composition .scroll {
+  max-height: 7.45rem;
+}
+.sea-ledger > div,
+.sea-model-key > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  line-height: 1.23;
+  border-bottom: 1px solid #e8ebe7;
+  padding-block: 0.25rem;
+  font-size: 0.98rem;
+}
+.sea-ledger > div:nth-last-child(-n + 2) {
+  font-weight: bold;
+  background: #edf6f3;
+  padding-inline: 0.35rem;
+}
+.sea-ledger > div:nth-last-child(2) {
+  border-top: 1px solid #49635c;
+}
+.today .sea-ledger a,
+.today .sea-model-key a {
+  text-decoration: none;
+}
+.today .sea-ledger a:hover,
+.today .sea-model-key a:hover {
+  text-decoration: underline;
+}
+.sea-models .sea-model {
+  min-width: 0;
+}
+.sea-model-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-top: 0.26rem;
+  font-size: 0.96rem;
+}
+.sea-model-caption button {
+  font-size: 0.84rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14rem;
+  color: var(--link);
+}
+.sea-model-caption button:disabled {
+  color: var(--soft);
+  text-decoration: none;
+}
+.sea-curve {
+  margin: 1rem 1.15rem 2rem 1.9rem;
+}
+.sea-curve .res-plot-zone {
+  height: 8.7rem;
+}
+.sea-curve .res-plot-peak {
+  top: 0;
+}
+.sea-model-key > div {
+  font-size: 0.94rem;
+}
+.sea-model-key dd {
+  white-space: nowrap;
+}
+.sea-model-key dt i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.1rem;
+  margin-right: 0.35rem;
+  border-top-width: 2px;
+}
+.sea-model-key > div:last-child {
+  font-size: 0.91rem;
+  color: var(--soft);
+  border: 0;
+}
+.sea-economics h3 {
+  margin-bottom: 0.55rem;
+}
+.sea-economics p {
+  font-size: 1rem;
+}
+@media (max-width: 980px) {
+  .resources .sea-accounts {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .sea-panel {
+    padding-left: 0.8rem;
+  }
+  .sea-panel .res-plot-zone {
+    height: 6.25rem;
+  }
+  .sea-col-header,
+  .sea-col-row {
+    grid-template-columns: minmax(0, 1fr) 4.55rem 3.1rem;
+    font-size: 0.89rem;
+  }
+  .resources .sea-mini {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sea-model-key > div {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 760px) {
+  .resources .sea-chart {
+    gap: 0.4rem;
+  }
+  .resources .sea-accounts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sea-panel {
+    padding: 0;
+    border-left: none;
+  }
+  .today .sea-panel > select {
+    font-size: 1.08rem;
+  }
+  .sea-panel .res-plot-zone {
+    height: 6.8rem;
+  }
+  .resources .sea-panel .res-line .res-stat {
+    font-size: 1.15rem;
+  }
+  .resources .sea-time-note {
+    margin-top: 1.3rem;
+    min-height: 0;
+  }
+  .sea-figure .magnitude-key {
+    margin-top: 0.45rem;
+  }
+  .resources .sea-models {
+    gap: 0.8rem;
+  }
+  .sea-models .sea-model + .sea-model {
+    border-top: 1px solid var(--fine);
+    padding-top: 0.8rem;
+  }
+  .sea-composition .scroll {
+    max-height: 10.15rem;
+  }
+  .sea-col-header,
+  .sea-col-row {
+    grid-template-columns: minmax(0, 1fr) 5rem 3.45rem;
+    font-size: 0.93rem;
+  }
+  .sea-accounts > div,
+  .sea-accounts > section {
+    min-width: 0;
+  }
+  .resources .res-split.sea-accounts {
+    gap: 0.1rem;
+  }
+  .resources .sea-economics h3 {
+    margin-bottom: 0.38rem;
+  }
+  .sea-model-key > div {
+    font-size: 0.93rem;
+  }
+  .sea-figure .zoom button {
+    font-size: 1.03rem;
+    min-width: 1.75rem;
+    line-height: 1.72rem;
+  }
+}

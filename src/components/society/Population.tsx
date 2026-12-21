@@ -1,0 +1,359 @@
+import { useState } from 'react'
+import type { DeskProps } from '../AtlasDesk.tsx'
+import { AtlasMap, type Mark } from '../AtlasMap.tsx'
+import FieldMap from '../earth/FieldMap.tsx'
+import { populationLayer } from '../../model/earth/field.ts'
+import { published } from '../../model/atlas-sections.ts'
+import {
+  ageFile,
+  censusSeries,
+  description,
+  firstYear,
+  isMetric,
+  metricIds,
+  metrics,
+  populationAccount,
+  populationFile,
+  populationMethod,
+  populationScale,
+  yearIn,
+  years,
+  type Metric,
+  type PopulationProfile,
+  type PopulationSeries,
+} from '../../model/society/population.ts'
+import { figure } from '../../model/society/figures.ts'
+import { useData, useQuery, updateQuery } from './useData.ts'
+import Ranking from './Ranking.tsx'
+import { Series, Waiting } from './Series.tsx'
+import Pyramid from './Pyramid.tsx'
+import './society.css'
+
+const chooseYear = (year: number) => updateQuery({ year })
+const sourceFile = (metric: Metric) => (metrics[metric][2].startsWith('PopTotal') ? ageFile : populationFile)
+
+function Year({ year, map = false }: { year: number; map?: boolean }) {
+  return (
+    <select
+      aria-label={map ? 'Population map year' : 'Population estimate year'}
+      value={year}
+      onChange={(e) => chooseYear(Number(e.target.value))}
+    >
+      {years
+        .slice()
+        .reverse()
+        .map((yr) => (
+          <option key={yr}>{yr}</option>
+        ))}
+    </select>
+  )
+}
+
+function Indicator({
+  metric,
+  change,
+  grid = false,
+}: {
+  metric?: Metric
+  change: (value?: Metric) => void
+  grid?: boolean
+}) {
+  return (
+    <select
+      className="soc-measure"
+      aria-label={grid ? 'Population map' : 'Population trend'}
+      value={metric ?? 'grid'}
+      onChange={(e) => change(isMetric(e.target.value) ? e.target.value : undefined)}
+    >
+      {grid && <option value="grid">Settlement grid · 2020</option>}
+      <optgroup label="Country estimates">
+        {metricIds.map((id) => (
+          <option key={id} value={id}>
+            {metrics[id][0]} · {metrics[id][1]}
+          </option>
+        ))}
+      </optgroup>
+    </select>
+  )
+}
+
+function PopulationMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; year: number }) {
+  const [preview, show] = useState<string>()
+  const measure = metric ?? 'density'
+  const mapYear = metric ? year : 2020
+  const series = useData<PopulationSeries>('population/' + measure)
+  const scale = populationScale({ metric: measure })
+  const [label, unit] = metrics[measure]
+  const marks: Mark[] = desk.countries.map((country) => {
+    const value = series.data?.[country.id]?.[mapYear - firstYear]
+    return {
+      ...country,
+      value,
+      label: description({ metric: measure, value }),
+      detail: description({ metric: measure, value, full: true }) + ' · ' + unit + ' · ' + mapYear,
+    }
+  })
+  const tools = (
+    <>
+      <Indicator grid metric={metric} change={(next) => updateQuery({ metric: next, trend: null })} />
+      {metric && <Year year={year} map />}
+    </>
+  )
+  const ranking = series.data ? (
+    <Ranking
+      caption={mapYear + ' · UN country estimates · ' + unit}
+      heading="Value"
+      href={sourceFile(measure)}
+      scale={metric ? scale : undefined}
+      rows={marks}
+      chosen={desk.id}
+      onPick={desk.choose}
+      onPreview={metric ? show : undefined}
+    />
+  ) : (
+    <Waiting {...series} label="country estimates" />
+  )
+  if (!metric) {
+    return (
+      <FieldMap {...desk} layer={populationLayer} tools={tools} streams>
+        {ranking}
+      </FieldMap>
+    )
+  }
+  return (
+    <section>
+      <div className="earth-field-title">
+        <div>
+          <h2>{label}</h2>
+          <p className="sub">
+            {unit} · {year} · <a href={censusSeries}>UN WPP 2024</a>
+          </p>
+        </div>
+        <div className="earth-field-tools">{tools}</div>
+      </div>
+      <div className="duo soc-map">
+        <div>
+          <AtlasMap
+            title={label + ' in ' + year}
+            marks={marks}
+            scale={scale}
+            interactive
+            chosen={desk.id}
+            onPick={desk.choose}
+            preview={preview}
+          />
+          {series.data && (
+            <p className="soc-caption">
+              <a href={sourceFile(metric)}>
+                World · {description({ metric, value: series.data.WLD[year - firstYear], full: true })}
+              </a>
+              {' · '}
+              {unit} · {marks.filter((m) => m.value != null).length}/{desk.countries.length} countries and areas
+            </p>
+          )}
+        </div>
+        {ranking}
+      </div>
+    </section>
+  )
+}
+
+function Account({
+  profile,
+  year,
+  id,
+  change,
+}: {
+  profile: PopulationProfile
+  year: number
+  id: string
+  change: (metric: Metric) => void
+}) {
+  const { local } = profile
+  const account = populationAccount({ local, year })
+  const rows: [Metric, number, string, Metric][] = [
+    ['births', account.births, 'Births', 'birthRate'],
+    ['deaths', account.deaths, 'Deaths', 'deathRate'],
+    ['natural', account.natural, 'Births less deaths', 'naturalRate'],
+    ['migration', account.migration, 'Net migration', 'migrationRate'],
+    ['growth', account.change, 'Population change', 'growthRate'],
+  ]
+  return (
+    <section>
+      <h3>Population change</h3>
+      <p className="soc-caption">Calendar year · Rates per 1,000 residents · Growth in %</p>
+      <table className="soc-account">
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>People</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([key, count, label, rate]) => (
+            <tr key={key}>
+              <th scope="row">
+                <button title={'Show ' + label.toLowerCase() + ' over time'} onClick={() => change(key)}>
+                  {label}
+                </button>
+              </th>
+              <td>
+                <a href={populationFile}>{figure({ value: count, signed: key !== 'births' && key !== 'deaths' })}</a>
+              </td>
+              <td>
+                <a href={populationFile}>{description({ metric: rate, value: local.stats[rate][year - firstYear] })}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <details className="soc-notes">
+        <summary>Reconcile the change · difference {figure({ value: account.residual, signed: true })}</summary>
+        <p>
+          Births − deaths + net migration = {figure({ value: account.change - account.residual })}. The published
+          January-to-January change is {figure({ value: account.change })}.
+        </p>
+        <p>
+          The UN estimates these series separately. We keep the difference outside net migration. The annual growth rate
+          uses the natural logarithm of the ratio of January populations.
+        </p>
+      </details>
+      {published.includes('migration') && (
+        <p className="soc-caption">
+          <a href={'/societies/migration/?country=' + id}>Residents by country of origin →</a>
+        </p>
+      )}
+    </section>
+  )
+}
+
+function Profile({
+  profile,
+  year,
+  id,
+  name,
+  trend,
+  change,
+}: {
+  profile: PopulationProfile
+  year: number
+  id: string
+  name: string
+  trend: Metric
+  change: (key: Metric) => void
+}) {
+  const { local, region } = profile
+  const i = year - firstYear
+  const [label, unit, field] = metrics[trend]
+  const source = sourceFile(trend)
+  const lines = [{ label: name, values: local.stats[trend], href: source }]
+  if (unit !== 'people') lines.push({ label: region.name, values: region.stats[trend], href: source })
+  const observations: Metric[] = ['population', 'median', 'fertility', 'life']
+  return (
+    <>
+      <div className="soc-overview">
+        {observations.map((key) => (
+          <button type="button" key={key} aria-pressed={key === trend} onClick={() => change(key)}>
+            <small>{key === 'population' ? 'Residents · 1 July' : metrics[key][0]}</small>
+            <b>{description({ metric: key, value: local.stats[key][i], full: key === 'population' })}</b>
+            {key !== 'population' && <span> {metrics[key][1]}</span>}
+          </button>
+        ))}
+      </div>
+      <div className="soc-columns">
+        <Pyramid profile={profile} year={year} />
+        <div>
+          <div className="soc-row">
+            <h3>1950–2023</h3>
+            <Indicator metric={trend} change={(value) => value && change(value)} />
+          </div>
+          <Series
+            years={years}
+            year={year}
+            select={chooseYear}
+            lines={lines}
+            title={label}
+            unit={unit}
+            format={(value, full) => description({ metric: trend, value, full })}
+          />
+          <Account profile={profile} year={year} id={id} change={change} />
+        </div>
+      </div>
+      <details className="soc-notes">
+        <summary>UN estimates · geography, dates and calculations</summary>
+        <p>
+          {local.name} · UN location {local.code} · {region.name}. {local.boundary}
+        </p>
+        <p>
+          <a href={source}>
+            {label} · {field} ↓
+          </a>{' '}
+          · {year} · {description({ metric: trend, value: local.stats[trend][i], full: true })}{' '}
+          {unit.startsWith('%') ? '' : unit}
+        </p>
+        <p>
+          The estimates use the UN’s statistical geographies across the full series. A date can precede a country’s
+          independence. UN regional figures include places outside this atlas.
+        </p>
+        <p>
+          Age shares divide each group’s count by the July population. The pyramid uses the male and female counts
+          separately. Small differences from total population reflect rounding.
+        </p>
+        <p>
+          Fertility applies the year’s age-specific birth rates across a lifetime. Life expectancy uses the year’s
+          mortality rates. Death probabilities refer to a newborn under those rates.
+        </p>
+        <p>
+          Country density uses land area. The settlement grid divides estimated residents by the full cell area,
+          including water. The grid and UN country estimates come from separate releases.
+        </p>
+        <p>
+          <a href={populationMethod}>UN methods</a> · <a href={populationFile}>Demographic indicators ↓</a> ·{' '}
+          <a href={ageFile}>Age and sex ↓</a> · Estimates end in 2023.
+        </p>
+      </details>
+    </>
+  )
+}
+
+export default function Population(desk: DeskProps) {
+  const query = useQuery()
+  const requested = query.get('metric')
+  const metric = isMetric(requested) ? requested : undefined
+  const history = query.get('trend')
+  const trend = metric ?? (isMetric(history) ? history : 'population')
+  const year = yearIn({ requested: query.get('year'), available: years })
+  const profile = useData<PopulationProfile>('age/' + desk.id)
+  const name = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
+  return (
+    <div className="soc-data">
+      <PopulationMap desk={desk} metric={metric} year={year} />
+      <section id="population">
+        <div className="chapter">
+          <h2>{name} · Population</h2>
+          <Year year={year} />
+        </div>
+        <p className="sub">
+          <a href={censusSeries}>UN World Population Prospects 2024</a> · Annual estimates · {year}
+        </p>
+        {profile.data ? (
+          <Profile
+            profile={profile.data}
+            year={year}
+            trend={trend}
+            name={name}
+            id={desk.id}
+            change={(key) => updateQuery(metric ? { metric: key } : { trend: key })}
+          />
+        ) : (
+          <Waiting {...profile} label="age and population estimates" />
+        )}
+      </section>
+      <p className="soc-credit">
+        UN DESA, Population Division · <a href="https://population.un.org/wpp/">World Population Prospects 2024</a> ·
+        Aggregated age groups and shares · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>
+      </p>
+    </div>
+  )
+}

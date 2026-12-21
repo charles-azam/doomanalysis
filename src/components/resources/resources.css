@@ -1,0 +1,388 @@
+.resources {
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.resources .res-head,
+.resources .res-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.resources .res-head > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+}
+.resources .res-head select,
+.resources .res-line select {
+  font-size: 1.04rem;
+  max-width: 100%;
+  font-weight: bold;
+  max-inline-size: min(100%, 23rem);
+}
+.resources .res-chapter {
+  border-top: 1px solid #222;
+  margin-top: 1.65rem;
+  padding-top: 1rem;
+}
+.resources .res-chapter h2,
+.resources .res-head h2 {
+  margin: 0;
+}
+.resources .res-split,
+.resources .resource-grid,
+.resources .res-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 1.55rem;
+  align-items: start;
+}
+.resources .res-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.55rem;
+}
+.resources .res-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.resources .res-rule {
+  border-top: 1px solid var(--fine);
+  padding-top: 0.75rem;
+  margin-top: 0.85rem;
+}
+.resources .res-stat {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.resources p.sub {
+  line-height: 1.32;
+}
+.resources small a,
+.resources a small {
+  color: inherit;
+}
+.resources .res-foot {
+  font-size: 0.87rem;
+  color: var(--soft);
+  line-height: 1.37;
+  margin: 0.5rem 0 0;
+}
+.resources .res-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: #9bbcb4;
+}
+.resources :focus-visible {
+  outline: 2px solid #03675b;
+  outline-offset: 2px;
+}
+.resources .res-table-wrap {
+  overflow: auto;
+  max-height: 23rem;
+  scrollbar-width: thin;
+}
+.resources .res-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.94rem;
+  text-align: right;
+}
+.resources .res-table tr > * {
+  padding: 0.32rem 0.5rem;
+  line-height: 1.18;
+  border-bottom: 1px solid #e8ebe7;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+.resources .res-table tr > :first-child {
+  padding-left: 0.12rem;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.resources .res-table tr > :last-child {
+  padding-right: 0.12rem;
+}
+.resources .res-table thead th {
+  padding-top: 0.25rem;
+  padding-bottom: 0.32rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+  border-bottom: 1px solid #bec9c3;
+}
+.resources .res-table tbody tr:hover {
+  background: #f4f8f6;
+}
+.resources .res-table a,
+.resources .res-rank-line a,
+.resources .res-rank-main a {
+  text-decoration: none;
+}
+.resources .res-table a:hover,
+.resources .res-rank-line a:hover,
+.resources .res-rank-main a:hover {
+  text-decoration: underline;
+}
+.resources .res-table tr.total > * {
+  font-weight: bold;
+  border-top: 1px solid currentColor;
+}
+.resources .res-table tr .res-number {
+  font-variant-numeric: tabular-nums;
+}
+.resources .res-trade {
+  margin-top: 1rem;
+  padding-top: 0.82rem;
+  border-top: 1px solid var(--fine);
+}
+.resources .res-trade .res-table thead tr > :nth-child(4),
+.resources .res-trade .res-table tbody tr > :nth-child(4) {
+  border-left: 1px solid var(--fine);
+}
+.resources .res-trade .res-table span {
+  display: inline-block;
+  min-width: 4rem;
+  padding-left: 0.2rem;
+  color: var(--soft);
+}
+.resources .res-trade .res-table tbody tr > :first-child {
+  min-width: 9.5rem;
+}
+.resources .res-trade .res-table small {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--soft);
+  margin-right: 0.35rem;
+}
+.resources details {
+  font-size: 0.92rem;
+  color: var(--soft);
+  line-height: 1.38;
+  margin: 0.72rem 0;
+}
+.resources details summary {
+  color: var(--link);
+  display: list-item;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.resources details[open] summary {
+  font-weight: bold;
+  margin-bottom: 0.45rem;
+}
+.resources details p + p {
+  margin-top: 0.45rem;
+}
+.res-rank-main,
+.res-rank-head,
+.res-rank-line,
+.res-rank-line button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+.res-rank-main {
+  font-size: 1.2rem;
+  line-height: 1.18;
+  margin-bottom: 0.4rem;
+}
+.res-rank-main a {
+  white-space: nowrap;
+  font-weight: bold;
+}
+.res-rank-head {
+  font-size: 0.92rem;
+  border-bottom: 1px solid #b5c2ba;
+  padding: 0.15rem 0.22rem 0.2rem;
+}
+.res-rank-head small {
+  white-space: nowrap;
+}
+.res-rank-scroll {
+  max-height: 19rem;
+}
+.res-rank-line {
+  min-height: 1.86rem;
+  font-size: 0.93rem;
+  line-height: 1.18;
+  border-bottom: 1px solid #eeefec;
+  align-items: center;
+  padding-right: 0.22rem;
+}
+.res-rank-line:hover {
+  background: #f1f6f4;
+}
+.res-rank-line button {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(1.7rem, 1fr);
+  align-items: center;
+  text-align: left;
+  flex: 1;
+  padding: 0.28rem 0.12rem 0.28rem 0.35rem;
+  min-width: 0;
+}
+.res-rank-line button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.res-rank-line i {
+  display: block;
+  background: #eef0ec;
+  height: 0.48rem;
+}
+.res-rank-line i > i {
+  background: #267970;
+  min-width: 1px;
+}
+.res-rank-line a,
+.res-rank-line > span {
+  text-align: right;
+  min-width: 5.5rem;
+}
+.res-plot {
+  position: relative;
+  margin: 1.1rem 1.15rem 2rem 3.78rem;
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: var(--soft);
+}
+.res-plot-zone {
+  height: 7.7rem;
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  border-bottom: 1px solid #abb8b4;
+}
+.res-plot-zone svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.res-plot-peak,
+.res-plot-floor {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  white-space: nowrap;
+}
+.res-plot-peak {
+  top: 3%;
+  transform: translateY(-50%);
+}
+.res-plot-floor {
+  bottom: 0;
+  transform: translateY(50%);
+}
+.res-plot-zone .res-plot-year {
+  position: absolute;
+  top: calc(100% + 0.48rem);
+  transform: translateX(-50%);
+}
+.res-plot-zone .res-plot-hair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #6b837d;
+}
+.res-plot-zone i {
+  position: absolute;
+  width: 0.49rem;
+  height: 0.49rem;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  background: #055e54;
+  box-shadow: 0 0 0 1px white;
+}
+@media (min-width: 1000px) {
+  .resources .res-table {
+    font-size: 0.97rem;
+  }
+}
+@media (max-width: 940px) {
+  .resources .resource-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .res-rank-scroll {
+    max-height: 15rem;
+  }
+  .res-rank-line button {
+    grid-template-columns: minmax(0, 1.8fr) minmax(1.35rem, 1fr);
+  }
+  .resources .res-split,
+  .resources .res-cols {
+    gap: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  .resources .res-split,
+  .resources .resource-grid,
+  .resources .res-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .res-rank-scroll {
+    max-height: 12.4rem;
+  }
+  .resources .res-table tr > * {
+    padding: 0.33rem 0.39rem;
+  }
+  .resources .res-trade .res-table thead tr > :nth-child(4),
+  .resources .res-trade .res-table tbody tr > :nth-child(4) {
+    border-left: 0;
+  }
+  .resources .res-chapter {
+    margin-top: 1.3rem;
+  }
+  .resources .res-head h2,
+  .resources .res-chapter h2 {
+    font-size: 1.53rem;
+  }
+  .resources .res-head select,
+  .resources .res-line select {
+    font-size: 1rem;
+  }
+  .resources .res-head {
+    row-gap: 0.36rem;
+  }
+  .resources .res-foot {
+    font-size: 0.84rem;
+  }
+  .resources p.sub {
+    font-size: 0.9rem;
+  }
+  .resources .res-trade .res-table span {
+    display: block;
+  }
+  .resources .res-table-wrap {
+    max-height: 19rem;
+  }
+  .resources .res-trade .res-table small {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .resources .res-table {
+    font-size: 0.87rem;
+  }
+  .resources .res-table tr > * {
+    padding: 0.31rem 0.32rem;
+  }
+  .resources .res-trade .res-table tbody tr > :first-child {
+    min-width: 7rem;
+  }
+}

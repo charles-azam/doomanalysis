@@ -1,0 +1,11 @@
+---
+import AtlasPage from '../../layouts/AtlasPage.astro'
+import { published, chapterSlug, chapters } from '../../model/atlas-sections.ts'
+export function getStaticPaths() {
+  return published.filter(key => chapters[key][0] === 'societies').map(chapter => ({
+    params: { topic: chapterSlug(chapter) }, props: { chapter }
+  }))
+}
+const { chapter } = Astro.props
+---
+<AtlasPage chapter={chapter}/>
