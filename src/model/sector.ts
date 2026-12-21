@@ -1,4 +1,4 @@
-import { unSource } from './energy.ts'
+import { unSource, formatEnergy } from './energy.ts'
 import { baci } from './trade-products.ts'
 export const mcs = 'https://data.usgs.gov/datacatalog/data/USGS%3A69837e43b66b01367d7ec7c7'
 export const yearbook = 'https://data.usgs.gov/datacatalog/data/USGS%3A6a8490171ba49b3133cd8055'
@@ -13,6 +13,7 @@ export const sources = {
   UN: unSource,
   USGS: mcs,
   'USGS Vol. III': yearbook,
+  'USGS Yearbook': yearbook,
   BACI: baci,
 }
 export const sectors = {
@@ -58,12 +59,58 @@ export const sectors = {
     goods: ['3102', '3103', '3104', '3105', '2814', '2510'],
     links: ['natural-gas', 'coal', 'agriculture'],
   },
+  cement: {
+    name: 'Cement',
+    summary: 'Kiln heat · Clinker trade · Cement production · Concrete',
+    metrics: ['cement', 'cementPerson', 'clinkerIn', 'clinkerOut', 'cementIn', 'cementOut'],
+    goods: ['252329', '252310', '252321', '252330', '252390', '2520', '6810'],
+    links: ['coal', 'electricity', 'steel'],
+  },
+  aluminium: {
+    name: 'Aluminium',
+    summary: 'Bauxite · Alumina · Smelter electricity · Scrap',
+    metrics: ['aluminium', 'bauxite', 'alumina', 'alScrapIn', 'alOut', 'foilOut'],
+    goods: ['7601', '2606', '2818', '7602', '7604', '7605', '7606', '7607'],
+    links: ['electricity', 'copper', 'critical-minerals'],
+  },
+  copper: {
+    name: 'Copper',
+    summary: 'Mines · Refineries · Scrap · Cathodes · Wire',
+    metrics: ['copper', 'refCopper', 'cuOreIn', 'cuScrapIn', 'cathodesOut', 'wireOut'],
+    goods: ['2603', '7403', '740311', '7402', '7404', '7408', '7411'],
+    links: ['critical-minerals', 'electricity', 'aluminium'],
+  },
+  plastics: {
+    name: 'Plastics',
+    summary: 'Feedstocks · Polymer trade · Packaging · Recycling',
+    metrics: ['resinOut', 'resinIn', 'peOut', 'peIn', 'ppOut', 'plasticScrapIn'],
+    goods: [
+      '3901',
+      '3902',
+      '3903',
+      '3904',
+      '3905',
+      '3906',
+      '3907',
+      '3908',
+      '3909',
+      '3910',
+      '3911',
+      '3912',
+      '3913',
+      '3914',
+      '3915',
+      '3917',
+      '3923',
+    ],
+    links: ['oil', 'natural-gas', 'agriculture'],
+  },
   'critical-minerals': {
     name: 'Critical minerals',
     summary: 'Mine output · Refining concentration · Battery materials',
     metrics: ['cobalt', 'refCobalt', 'nickel', 'lithium', 'copper', 'refCopper', 'graphite', 'rareEarth'],
     goods: ['810520', '2822', '2604', '283691', '2603', '7403', '2504', '2846', '7502', '282520'],
-    links: ['batteries', 'semiconductors', 'electricity'],
+    links: ['copper', 'aluminium', 'batteries', 'semiconductors', 'electricity'],
   },
   semiconductors: {
     name: 'Semiconductors',
@@ -77,6 +124,43 @@ export type Sector = keyof typeof sectors
 export type Metric = (typeof sectors)[Sector]['metrics'][number]
 export type Product = (typeof sectors)[Sector]['goods'][number]
 export const products: Record<Product, string> = {
+  '252329': 'Portland cement, excluding white',
+  '252310': 'Cement clinker',
+  '252321': 'White Portland cement',
+  '252330': 'Aluminous cement',
+  '252390': 'Other hydraulic cements',
+  '2520': 'Gypsum, anhydrite & plasters',
+  '6810': 'Cement, concrete & artificial stone articles',
+  '7601': 'Unwrought aluminium',
+  '2606': 'Aluminium ores & concentrates',
+  '2818': 'Aluminium oxide, artificial corundum & hydroxide',
+  '7602': 'Aluminium waste & scrap',
+  '7604': 'Aluminium bars, rods & profiles',
+  '7605': 'Aluminium wire',
+  '7606': 'Aluminium plates, sheets & strip',
+  '7607': 'Aluminium foil',
+  '740311': 'Refined copper cathodes & cathode sections',
+  '7402': 'Unrefined copper & anodes for refining',
+  '7404': 'Copper waste & scrap',
+  '7408': 'Copper wire',
+  '7411': 'Copper tubes & pipes',
+  '3901': 'Ethylene polymers',
+  '3902': 'Propylene & other olefin polymers',
+  '3903': 'Styrene polymers',
+  '3904': 'Vinyl chloride & other halogenated olefin polymers',
+  '3905': 'Vinyl acetate & other vinyl polymers',
+  '3906': 'Acrylic polymers',
+  '3907': 'Polyesters, polyethers, epoxy resins & related polymers',
+  '3908': 'Polyamides',
+  '3909': 'Amino & phenolic resins and polyurethanes',
+  '3910': 'Silicones',
+  '3911': 'Petroleum resins & other specified polymers',
+  '3912': 'Cellulose & chemical derivatives',
+  '3913': 'Natural & modified natural polymers',
+  '3914': 'Polymer ion exchangers',
+  '3915': 'Plastic waste & scrap',
+  '3917': 'Plastic tubes, pipes, hoses & fittings',
+  '3923': 'Plastic packing articles & closures',
   '2601': 'Iron ore & concentrates',
   '7201': 'Pig iron & spiegeleisen',
   '7203': 'Direct reduced iron & sponge iron',
@@ -121,6 +205,28 @@ export const products: Record<Product, string> = {
   '848610': 'Wafer & boule machinery',
 }
 export const series: Record<Metric, [title: string, unit: string, definition: string, source: keyof typeof sources]> = {
+  cement: ['Cement', 'Mt', 'Hydraulic cement production', 'USGS Yearbook'],
+  cementPerson: ['Per person', 'kg', 'Cement production per resident · USGS ÷ World Bank population', 'USGS Yearbook'],
+  clinkerIn: ['Clinker imports', 'Mt', 'Cement clinker imports', 'BACI'],
+  clinkerOut: ['Clinker exports', 'Mt', 'Cement clinker exports', 'BACI'],
+  cementIn: ['Cement imports', 'Mt', 'Hydraulic cement imports, excluding clinker', 'BACI'],
+  cementOut: ['Cement exports', 'Mt', 'Hydraulic cement exports, excluding clinker', 'BACI'],
+  aluminium: ['Primary metal', 'Mt', 'Primary aluminium production, excluding recycled metal', 'USGS Yearbook'],
+  bauxite: ['Bauxite', 'Mt', 'Bauxite mine output · Wet-only reports omitted', 'USGS Yearbook'],
+  alumina: ['Alumina', 'Mt', 'Alumina refinery output', 'USGS Yearbook'],
+  alScrapIn: ['Scrap imports', 'Mt', 'Aluminium waste and scrap imports', 'BACI'],
+  alOut: ['Metal exports', 'Mt', 'Unwrought aluminium exports, including alloys', 'BACI'],
+  foilOut: ['Foil exports', 'kt', 'Aluminium foil exports', 'BACI'],
+  cuOreIn: ['Ore imports', 'USD', 'Copper ore and concentrate imports', 'BACI'],
+  cuScrapIn: ['Scrap imports', 'kt', 'Copper waste and scrap imports · Gross product mass', 'BACI'],
+  cathodesOut: ['Cathode exports', 'kt', 'Refined copper cathode and cathode section exports', 'BACI'],
+  wireOut: ['Wire exports', 'kt', 'Copper wire exports, including alloys', 'BACI'],
+  resinOut: ['Polymer exports', 'USD', 'Exports of polymers in primary forms · HS 3901–3914', 'BACI'],
+  resinIn: ['Polymer imports', 'USD', 'Imports of polymers in primary forms · HS 3901–3914', 'BACI'],
+  peOut: ['Ethylene polymers out', 'Mt', 'Ethylene polymer exports · Primary forms', 'BACI'],
+  peIn: ['Ethylene polymers in', 'Mt', 'Ethylene polymer imports · Primary forms', 'BACI'],
+  ppOut: ['Propylene group out', 'Mt', 'Propylene and other olefin polymer exports · Primary forms', 'BACI'],
+  plasticScrapIn: ['Scrap imports', 'Mt', 'Plastic waste and scrap imports', 'BACI'],
   crudeSteel: ['Crude steel', 'Mt', 'Steel output before rolling or finishing', 'worldsteel'],
   ironOre: ['Iron ore', 'Mt', 'Iron ore production by actual weight', 'worldsteel 2026'],
   scrapIn: ['Scrap imports', 'Mt', 'Imported ferrous scrap', 'worldsteel'],
@@ -205,6 +311,7 @@ export function sectorPath(slug: string, id: string) {
 }
 
 export function marketMetric({ slug, product }: { slug: Sector; product: Product }): Metric | undefined {
+  if (isProcess(slug)) return processMetrics[slug][product]
   if (slug === 'steel') {
     if (product === '2601') return 'ironOre'
     if (product === '7204') return 'scrapIn'
@@ -233,9 +340,23 @@ export function marketMetric({ slug, product }: { slug: Sector; product: Product
   }
 }
 
+export const processes = ['cement', 'aluminium', 'copper', 'plastics'] as const
+export type Process = (typeof processes)[number]
+export const isProcess = (slug: string): slug is Process => processes.some((s) => s === slug)
+export const processProducts = processes
+  .flatMap((s) => [...sectors[s].goods] as Product[])
+  .filter((code) => !sectors['critical-minerals'].goods.some((k) => k === code))
+const processMetrics: Record<Process, Partial<Record<Product, Metric>>> = {
+  cement: { '252310': 'clinkerIn', '252329': 'cement', '252321': 'cement', '252330': 'cement', '252390': 'cement' },
+  aluminium: { '2606': 'bauxite', '2818': 'alumina', '7601': 'aluminium', '7602': 'alScrapIn', '7607': 'foilOut' },
+  copper: { '2603': 'copper', '7403': 'refCopper', '740311': 'cathodesOut', '7404': 'cuScrapIn', '7408': 'wireOut' },
+  plastics: { '3901': 'peOut', '3902': 'ppOut', '3915': 'plasticScrapIn' },
+}
 export const materialSectors = ['steel', 'fertilizers'] as const
 export const materialProducts = materialSectors.flatMap((s) => [...sectors[s].goods] as Product[])
 export function linkedProduct({ slug, metric, current }: { slug: Sector; metric: Metric; current?: Product }): Product {
+  if (slug === 'cement' && metric === 'clinkerOut') return '252310'
+  if (slug === 'plastics' && metric === 'peIn') return '3901'
   if (slug === 'fertilizers') return metric.startsWith('p') ? '3103' : metric.startsWith('k') ? '3104' : '3102'
   if (slug === 'steel') {
     if (metric === 'ironOre') return '2601'
@@ -244,5 +365,19 @@ export function linkedProduct({ slug, metric, current }: { slug: Sector; metric:
     return '7208'
   }
   const goods: readonly Product[] = sectors[slug].goods
-  return goods.find((product) => marketMetric({ slug, product }) === metric) ?? current ?? goods[0]
+  return (
+    goods.find((product) => marketMetric({ slug, product }) === metric) ??
+    (isProcess(slug) ? goods[0] : (current ?? goods[0]))
+  )
+}
+
+// Use a smaller mass unit on individual labels. The colour key stays in the chart unit.
+export function sectorQuantity(value: number | undefined, unit: string) {
+  if (value != null && value > 0) {
+    if (unit === 'Mt' && value < 0.001) return formatEnergy(value * 1e6, 't')
+    if (unit === 'Mt' && value < 0.1) return formatEnergy(value * 1000, 'kt')
+    if (unit === 'kt' && value < 0.1) return formatEnergy(value * 1000, 't')
+    if (unit === '%' && value < 0.01) return '<0.01%'
+  }
+  return formatEnergy(value, unit)
 }

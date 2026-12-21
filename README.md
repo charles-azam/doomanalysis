@@ -62,6 +62,13 @@ UN electricity use in iron and steel (7000, transaction 1211), and FAOSTAT Ferti
 The build combines `materials.json.gz` with the other sector data by country and year.
 Keep nutrient mass separate from the customs categories, which group mixed products under HS 3105.
 
+Run `npm run atlas:processes` for Cement, Aluminium, Copper and Plastics. Use `--refresh` to replace
+cached USGS tables and the HS22 BACI archive. Run after updating World Bank population and keep
+the same BACI edition as Economy. The snapshot adds to the steel and fertilizer series, reusing
+the copper series and HS 2603 and 7403 markets from `atlas:sectors`. The electricity comparison
+uses UN generation already in that snapshot. See [coverage and follow-up work](research/industry-coverage.md).
+The supply-chain map at `/industries/` takes its routes and references from `src/model/industry-network.ts`.
+
 Run `npm run atlas:sectors` after refreshing Energy to rebuild the six fuel, power, mineral and chip pages.
 It reuses the energy snapshot and UN balance downloads, plus UN commodity statistics (2000–24),
 USGS Mineral Commodity Summaries and Minerals Yearbook (2020–24), and CEPII BACI HS22 (2022–24).

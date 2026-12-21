@@ -4,6 +4,8 @@ import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
 import {
   products,
+  isProcess,
+  sectorQuantity,
   sectors,
   series,
   marketMetric,
@@ -19,13 +21,14 @@ import {
   type Product,
   type SectorTrade,
 } from '../model/sector.ts'
+import { ProcessScale, ProcessLedger, ProcessComparison } from './ProcessLedger.tsx'
 import { IndustryLinks, SteelRoutes } from './IndustryLinks.tsx'
 import { Breakdown, RankedMap, SeriesChart } from './IndustryCharts.tsx'
 type Place = { id: string; name: string; numeric: string; point?: [number, number]; current: Row }
 type Detail = { history: Annual; trade: SectorTrade }
 type View = { id: string; metric: Metric; product: Product }
 const usd = (v?: number) => amount({ value: v, unit: 'USD' })
-const display = (v: number | undefined, u: string) => (u === 'USD' ? usd(v) : fmt(v, u))
+const display = (v: number | undefined, u: string) => (u === 'USD' ? usd(v) : sectorQuantity(v, u))
 const years = Array.from({ length: 25 }, (_, i) => 2000 + i)
 function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row; metric: Metric }) {
   if (slug === 'fertilizers') {
@@ -300,11 +303,13 @@ export function SectorAtlas({
   const [title, unit, definition, source] = series[metric]
   const marks = places.map((p) => ({ ...p, value: p.current[metric], label: display(p.current[metric], unit) }))
   const time =
-    chips || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
-      ? years.slice(-3)
-      : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
-        ? years.slice(-5)
-        : years
+    source === 'USGS Yearbook'
+      ? years.slice(-4)
+      : source === 'BACI' || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
+        ? years.slice(-3)
+        : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
+          ? years.slice(-5)
+          : years
   const names = new Map(places.map((p) => [p.id, p.name]))
   const target = extra[id] ? 'WLD' : id
   const related = slug === 'natural-gas' || slug === 'electricity' || slug === 'coal' || slug === 'nuclear'
@@ -331,10 +336,19 @@ export function SectorAtlas({
             </button>
           )}
           {place && !extra[id] && <a href={'/world/?country=' + id}>Country statistics →</a>}
+          {slug !== 'critical-minerals' && slug !== 'nuclear' && slug !== 'semiconductors' && (
+            <a href={'/industries/?focus=' + slug + (target === 'WLD' ? '' : '&country=' + target) + '#connections'}>
+              Supply chains →
+            </a>
+          )}
           {related && <a href={sectorPath('energy', target)}>Energy →</a>}
         </div>
       </div>
-      <div className={'en-metrics' + (keys.length === 8 ? ' mineral-metrics' : '')}>
+      <div
+        className={
+          'en-metrics' + (isProcess(slug) ? ' process-metrics' : '') + (keys.length === 8 ? ' mineral-metrics' : '')
+        }
+      >
         {keys.map((k) => (
           <button
             type="button"
@@ -351,11 +365,25 @@ export function SectorAtlas({
       <div className="en-line sub">
         <span>
           {definition} · {unit}
+          {source === 'USGS Yearbook' && !place ? ' · Reporting countries' : ''}
+          {metric === 'cementPerson' && (
+            <>
+              {' '}
+              · <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Population ↗</a>
+            </>
+          )}
+          {source === 'BACI' && unit !== 'USD' ? ' · Reported weight' : ''}
           {!place && metric === 'steelPower' ? ' · Reporting areas only, India missing' : ''}
           {source === 'UN' && coverage[id] ? ' · ' + coverage[id] : ''}
           {!place && ['coking', 'cokingIn'].includes(metric) ? ' · Partial coverage, China and India missing' : ''}
         </span>
-        <a href={sources[source]}>{source === 'UN' ? 'UN Statistics' : source} · 2024 ↗</a>
+        {source === 'USGS Yearbook' ? (
+          <span>
+            <a href={sources['USGS Yearbook']}>USGS Yearbook</a> · <a href={sources.USGS}>US figures</a> · 2024 ↗
+          </span>
+        ) : (
+          <a href={sources[source]}>{source === 'UN' ? 'UN Statistics' : source} · 2024 ↗</a>
+        )}
       </div>
       {!place && slug === 'coal' && !['coking', 'cokingIn'].includes(metric) && (
         <p className="sub">Coking coal totals exclude China and India, which lack separate entries.</p>
@@ -365,6 +393,12 @@ export function SectorAtlas({
       )}
       {!place && slug === 'critical-minerals' && metric !== 'refCobalt' && (
         <p className="sub">Refined cobalt covers reporting countries outside the US.</p>
+      )}
+      {slug === 'plastics' && (
+        <p className="sub">
+          In = imports · Out = exports · Primary forms include resins, powders and pellets.{' '}
+          <a href="#output">World production by feedstock ↓</a>
+        </p>
       )}
       {chips && (
         <p className="sub">
@@ -395,7 +429,15 @@ export function SectorAtlas({
                 source={source === 'UN' ? 'UN Statistics' : source}
               />
             )}
-            {slug === 'steel' ? (
+            {isProcess(slug) ? (
+              <ProcessComparison
+                slug={slug}
+                row={detail.history[2024] ?? {}}
+                id={id}
+                world={world.history[2024]}
+                places={places}
+              />
+            ) : slug === 'steel' ? (
               <SteelRoutes id={id} row={detail.history[2024] ?? {}} />
             ) : (
               <Related slug={slug} r={detail.history[2024] ?? {}} metric={metric} world={world.history[2024]} />
@@ -408,6 +450,20 @@ export function SectorAtlas({
                 supply = {fmt(row.gasRatio, '%')}
               </a>
             </p>
+          )}
+          {isProcess(slug) && (
+            <ProcessScale slug={slug} id={id} name={name} row={detail.history[2024] ?? {}} trade={detail.trade} />
+          )}
+          {isProcess(slug) && (
+            <ProcessLedger
+              slug={slug}
+              id={id}
+              name={name}
+              trade={detail.trade}
+              names={names}
+              extra={extra}
+              product={product}
+            />
           )}
           <IndustryLinks
             slug={slug}

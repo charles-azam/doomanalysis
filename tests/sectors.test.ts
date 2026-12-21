@@ -1,14 +1,24 @@
+import { routes, traceSupply, supplyPath, inputExample } from '../src/model/industry-network.ts'
 import { isFarm } from '../src/model/agriculture.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
-import { products, sectors, series, sectorPath, marketMetric, linkedProduct, type Product } from '../src/model/sector.ts'
+import {
+  processes,
+  products,
+  sectors,
+  series,
+  sectorPath,
+  marketMetric,
+  linkedProduct,
+  type Product,
+} from '../src/model/sector.ts'
 import { data } from '../src/data/atlas/energy.ts'
 import { buyers } from '../src/data/atlas/product-routes.ts'
 import { industryFor } from '../src/model/trade-products.ts'
 
 test('industry maps and market links preserve the chosen country and product', () => {
-  assert.equal(directory.length, 8)
+  assert.equal(directory.length, 12)
   for (const { slug, metrics, goods, share } of directory) {
     assert.ok(share > 0 && share <= 100)
     const places = snapshot(slug)
@@ -128,4 +138,75 @@ test('trade links follow the selected input and retain fertilizer maps in Agricu
   assert.equal(marketMetric({ slug: 'fertilizers', product: '3105' }), undefined)
   assert.ok(isFarm('3104'))
   assert.ok(!isFarm('2814'))
+})
+
+test('industrial routes work from an input, a material or its end use', () => {
+  assert.deepEqual(
+    traceSupply('electricity').selected.map((s) => s.slug),
+    ['steel', 'cement', 'aluminium', 'copper'],
+  )
+  assert.deepEqual(
+    traceSupply('Packaging').selected.map((s) => s.slug),
+    ['aluminium', 'plastics'],
+  )
+  assert.ok(traceSupply('Power grids').selected.some((s) => s.slug === 'plastics'))
+  for (const route of routes) {
+    assert.equal(traceSupply(route.slug).material, route)
+    assert.ok(sectors[route.slug].metrics.some((m) => m === route.metric))
+    for (const item of [...route.feed, ...route.uses]) assert.ok(traceSupply(item).selected.includes(route))
+    assert.equal(
+      supplyPath({ id: 'CHN', slug: route.slug, metric: route.metric }),
+      '/industries/' + route.slug + '/?country=CHN&measure=' + route.metric,
+    )
+  }
+  for (const slug of processes) {
+    for (const product of sectors[slug].goods) assert.equal(industryFor(product.slice(0, 4)), slug)
+    for (const metric of sectors[slug].metrics) {
+      const code = linkedProduct({ slug, metric })
+      assert.ok(sectors[slug].goods.some((k) => k === code))
+    }
+  }
+})
+test('industrial production retains separate grades and avoids counting wet and dry ore twice', () => {
+  assert.equal(history.GIN[2024].bauxite, 141.708931)
+  assert.equal(history.IDN[2024].bauxite, undefined)
+  assert.equal(history.USA[2024].bauxite, undefined)
+  assert.equal(history.SAU[2024].bauxite, 6.1)
+  assert.equal(history.CHN[2024].aluminium, 44.005)
+  assert.equal(history.USA[2024].aluminium, 0.676)
+  assert.equal(history.USA[2024].cement, 85)
+  assert.equal(history.IND[2024].cement, 440)
+  assert.equal(Math.round(history.FRA[2024].cementPerson), 218)
+  assert.equal(trade.CHN['2606']!.imports[0][0], 'GIN')
+  for (const field of ['cement', 'aluminium', 'bauxite', 'alumina']) {
+    for (let y = 2021; y <= 2024; y++) {
+      const sum = Object.entries(history).reduce((s, [id, h]) => s + (id !== 'WLD' ? (h[y]?.[field] ?? 0) : 0), 0)
+      assert.ok(Math.abs(history.WLD[y][field] - sum) < 1e-6 && sum > 0)
+    }
+  }
+  assert.equal(inputExample({ slug: 'aluminium', row: { aluminium: 1 } })?.quantity, 13.448)
+  assert.equal(inputExample({ slug: 'cement', row: { cement: 1 } })?.quantity, 0.71 * 3.6)
+  assert.equal(inputExample({ slug: 'cement', row: {} }), undefined)
+})
+test('polymer totals reconcile with all fourteen headings, excluding downstream goods and scrap', () => {
+  for (const [id, h] of Object.entries(history)) {
+    const row = h[2024]
+    if (!row) continue
+    for (const flow of ['imports', 'exports'] as const) {
+      const sum = Array.from({ length: 14 }, (_, i) => trade[id]?.[String(3901 + i) as Product]?.[flow] ?? [])
+        .flat()
+        .reduce((s, [, v]) => s + v, 0)
+      assert.equal(row[flow === 'imports' ? 'resinIn' : 'resinOut'] ?? 0, sum, id)
+    }
+    assert.equal(row.cuOreIn ?? 0, trade[id]?.['2603']?.imports.reduce((s, [, v]) => s + v, 0) ?? 0)
+  }
+  for (const key of ['clinker', 'cement', 'pe'])
+    for (let year = 2022; year <= 2024; year++) {
+      const r = history.WLD[year]
+      assert.ok(r[key + 'In'] > 0 && Math.abs(r[key + 'In'] - r[key + 'Out']) < 1e-6)
+    }
+  assert.equal(Math.round(history.WLD[2024].cementOut), 123)
+  assert.equal(Math.round(history.WLD[2024].clinkerOut), 75)
+  assert.equal(history.USA[2024].resinOut, 44039137796)
+  assert.equal(history.CHN[2024].cuOreIn, 66203440366)
 })

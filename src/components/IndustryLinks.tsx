@@ -1,4 +1,5 @@
 import { formatEnergy as fmt } from '../model/energy.ts'
+import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
 import {
   sectorPath,
@@ -183,8 +184,9 @@ export function IndustryLinks(context: Context) {
           />
         </div>
         <p className="sub">
-          Imports cover all buyers. <a href={sources['worldsteel 2026']}>Ore ↗</a> ·{' '}
-          <a href={sources.worldsteel}>Scrap ↗</a> · <a href={sources.UN}>Coal, electricity & gas ↗</a>
+          <a href={to('cement', 'measure=cement')}>Cement production · {fmt(r.cement, 'Mt')} →</a> · Imports cover all
+          buyers. <a href={sources['worldsteel 2026']}>Ore ↗</a> · <a href={sources.worldsteel}>Scrap ↗</a> ·{' '}
+          <a href={sources.UN}>Coal, electricity & gas ↗</a>
           {id === 'WLD' &&
             ' · UN totals omit unreported countries, including India for electricity and China and India for coking coal.'}
         </p>
@@ -282,6 +284,18 @@ export function IndustryLinks(context: Context) {
     links.push(['Nitrogen fertilizer output', fmt(r.nProd, 'Mt N'), to('fertilizers', 'measure=nProd')])
   if (slug === 'natural-gas')
     links.push(['Iron & steel · Direct gas use', fmt(r.gasSteel, 'EJ'), to('steel', 'measure=crudeSteel')])
+  if (slug === 'electricity')
+    links.push(
+      ['Primary aluminium', fmt(r.aluminium, 'Mt'), to('aluminium', 'measure=aluminium')],
+      ['Refined copper', fmt(r.refCopper, 'kt'), to('copper', 'measure=refCopper')],
+    )
+  if (slug === 'coal') links.push(['Cement production', fmt(r.cement, 'Mt'), to('cement', 'measure=cement')])
+  if (slug === 'natural-gas')
+    links.push([
+      'Plastics · Polymer exports',
+      amount({ value: r.resinOut, unit: 'USD' }),
+      to('plastics', 'measure=resinOut'),
+    ])
   if (!links.length) return null
   return (
     <section className="industry-cross">

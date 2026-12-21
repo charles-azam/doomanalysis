@@ -10,7 +10,7 @@ import { baci, classification, release } from '../../model/trade-products.ts'
 import '../../styles/agriculture.css'
 import { industries } from '../../model/industry-present.ts'
 export function getStaticPaths(){
-  return industries.filter(s=>!['electricity','semiconductors'].includes(s.slug)).map(sector=>({params:{slug:sector.slug},props:{sector}}))
+  return industries.filter(s=>!['electricity','semiconductors','aluminium'].includes(s.slug)).map(sector=>({params:{slug:sector.slug},props:{sector}}))
 }
 const { sector }=Astro.props
 const farming=sector.slug==='agriculture'
@@ -26,7 +26,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
         <IndustryAtlas measures={sector.measures} client:load/>
        </details>
       </> : <>
-       <p class="sub">{sector.slug==='oil-gas-coal'&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   <a href="/industries/natural-gas/">Gas →</a>   <a href="/industries/coal/">Coal →</a>   </>}{sector.slug==='steel-copper'&&<><a href="/industries/steel/">Steel →</a>   </>}{['steel-copper','batteries'].includes(sector.slug)&&<><a href="/industries/critical-minerals/">Critical minerals →</a>   </>}Select a column or a leader to explore the full ranking.</p>
+       <p class="sub">{sector.slug==='oil-gas-coal'&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   <a href="/industries/natural-gas/">Gas →</a>   <a href="/industries/coal/">Coal →</a>   </>}{sector.slug==='steel-copper'&&<><a href="/industries/steel/">Steel →</a>   <a href="/industries/copper/">Copper →</a>   </>}{['steel-copper','batteries'].includes(sector.slug)&&<><a href="/industries/critical-minerals/">Critical minerals →</a>   </>}Select a column or a leader to explore the full ranking.</p>
        <IndustryAtlas measures={sector.measures} client:load/>
       </>}
     <div class="exhibit">

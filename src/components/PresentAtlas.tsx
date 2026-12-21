@@ -476,6 +476,7 @@ export function PresentAtlas() {
             for its history.
           </p>
           <div className="industry-links">
+            <a href={'/industries/?country=' + id + '#connections'}>Supply chains →</a>
             {[
               ['agriculture', 'Agriculture'],
               ['fertilizers', 'Fertilizers'],

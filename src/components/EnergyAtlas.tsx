@@ -323,7 +323,9 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
                   ['Net imports', r.supply ? ej(netOil(r)) : undefined],
                   [
                     'International bunkers',
-                    r.supply ? ej((r.oilMarine ?? 0) + (r.oilAir ?? 0) + (r.fuelMarine ?? 0) + (r.fuelAir ?? 0)) : undefined,
+                    r.supply
+                      ? ej((r.oilMarine ?? 0) + (r.oilAir ?? 0) + (r.fuelMarine ?? 0) + (r.fuelAir ?? 0))
+                      : undefined,
                   ],
                   ['Stock changes', r.supply ? ej((r.oilStocks ?? 0) + (r.fuelStocks ?? 0)) : undefined],
                   ['Domestic supply', r.supply ? ej((r.primary ?? 0) + (r.refined ?? 0)) : undefined],
@@ -372,13 +374,17 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
         </>
       )}
       <div className="en-trade">
-        {Object.entries({ 'natural-gas': 'Natural gas', electricity: 'Electricity', nuclear: 'Nuclear', coal: 'Coal' }).map(
-          ([slug, text]) => (
-            <a key={slug} href={'/industries/' + slug + '/' + query}>
-              {text} →
-            </a>
-          ),
-        )}
+        {Object.entries({
+          'natural-gas': 'Natural gas',
+          electricity: 'Electricity',
+          nuclear: 'Nuclear',
+          coal: 'Coal',
+          plastics: 'Plastics',
+        }).map(([slug, text]) => (
+          <a key={slug} href={'/industries/' + slug + '/' + query}>
+            {text} →
+          </a>
+        ))}
       </div>
       <div className="en-line sub en-foot">
         <span>

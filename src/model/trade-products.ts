@@ -65,14 +65,16 @@ export function industryFor(code: string) {
     return 'critical-minerals'
   if (code === '2716') return 'electricity'
   if (code === '2601' || code.startsWith('72') || code.startsWith('73')) return 'steel'
-  if (code === '2603') return 'critical-minerals'
+  if (['2520', '2523', '6810'].includes(code)) return 'cement'
+  if (code === '2603') return 'copper'
   if (['2510', '2814', '3102', '3103', '3104', '3105'].includes(code)) return 'fertilizers'
   if (code === '2606' || code === '2818') return 'aluminium'
   const chapter = Number(code.slice(0, 2))
   if (chapter <= 24 || chapter === 31) return 'agriculture'
   if (chapter === 27) return 'oil-gas-coal'
   if ([44, 47, 48].includes(chapter)) return 'forestry'
-  if (chapter === 74) return 'steel-copper'
+  if (chapter === 74) return 'copper'
+  if (chapter === 39) return 'plastics'
   if (chapter === 76) return 'aluminium'
   if (chapter >= 86 && chapter <= 89) return 'transport'
   return undefined

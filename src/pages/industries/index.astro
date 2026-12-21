@@ -3,10 +3,14 @@ import Base from '../../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
-import {directory} from '../../data/atlas/sectors.ts'
-const other=industries.filter(i=>!directory.some(d=>d.slug===i.slug))
+import '../../styles/industry-network.css'
+import {IndustryNetwork} from '../../components/IndustryNetwork.tsx'
+import {routes} from '../../model/industry-network.ts'
+import {directory,history} from '../../data/atlas/sectors.ts'
+const other=industries.filter(i=>i.slug!=='steel-copper'&&!directory.some(d=>d.slug===i.slug))
 import {places,world} from '../../data/atlas/energy.ts'
 import {unSource,formatEnergy} from '../../model/energy.ts'
+const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries(routes.map(r=>[r.metric,history[id]?.[2024]?.[r.metric]]))}))
 const energyPages=[
  {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
  {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
@@ -17,22 +21,24 @@ import { amount } from '../../model/atlas-present.ts'
   <article class="today">
     <div class="mast"><h1>Industries</h1><a href="/world/">World atlas →</a></div>
     <p class="sub">Production, supply chains and companies · {other.length+energyPages.length+directory.length+1} industries</p>
+    <IndustryNetwork places={network} client:load/>
+    <div class="mast" style="margin-top:1.5rem"><h2>All industries</h2><a href="/industries/steel-copper/">Steel & copper comparison →</a></div>
     <div class="directory">
       {energyPages.map(({slug,name,summary,title,key})=>{
         const top=places.filter(p=>p.current[key]!=null).sort((a,b)=>b.current[key]!-a.current[key]!)[0]
         return <div class="directory-line">
-          <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
+          <a class="sheet-link" data-sector={slug} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
           <a href={unSource} class="sample"><small>{title} · 2024 ↗</small><span>{top.name} <b>{formatEnergy(100*top.current[key]!/world[key]!,'%')}</b></span></a>
         </div>
       })}
       {directory.map(({slug,name,summary,title,source,leader,share})=><div class="directory-line">
-       <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
+       <a class="sheet-link" data-sector={slug} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
        <a href={source} class="sample"><small>{title} · 2024 ↗</small><span>{leader} <b>{formatEnergy(share,'%')}</b></span></a>
       </div>)}
       {other.map(({name,slug,measures})=>{
         const m=measures[0], row=m.entries[0]
         return <div class="directory-line">
-          <a class="sheet-link" href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{measures.map(m=>m.title).join(' · ')}</span></a>
+          <a class="sheet-link" data-sector={slug==='agriculture'?slug:undefined} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{measures.map(m=>m.title).join(' · ')}</span></a>
           <a href={m.source} class="sample"><small>{m.title} · {m.period} ↗</small><span>{row.name} <b>{row.share==null?amount({value:row.value})+' '+m.unit:amount({value:row.share,unit:'%'})}</b></span></a>
         </div>
       })}

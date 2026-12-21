@@ -1,3 +1,4 @@
+import { csv } from './usgs-csv.ts'
 import { execFileSync, spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -6,7 +7,18 @@ import { tmpdir } from 'node:os'
 import { gzipSync } from 'node:zlib'
 import { balanceURL, energyYear, energyStart } from '../src/model/energy.ts'
 import { data } from '../src/data/atlas/energy.ts'
-import { materialProducts, materialSectors, products, sectors, type Row, type Product, type Dataset, type Market } from '../src/model/sector.ts'
+import {
+  isProcess,
+  processProducts,
+  materialProducts,
+  materialSectors,
+  products,
+  sectors,
+  type Row,
+  type Product,
+  type Dataset,
+  type Market,
+} from '../src/model/sector.ts'
 import { release, productYear } from '../src/model/trade-products.ts'
 import iso from 'i18n-iso-countries'
 const cache = process.env.ATLAS_CACHE ?? join(tmpdir(), 'doom-atlas')
@@ -57,7 +69,8 @@ for (const [id, h] of Object.entries(data))
         'gas',
         'coal',
       ] as const)
-        if (r[key] != null) put({ id, year: +y, key, v: r[key] / (['nuclear', 'gas', 'coal'].includes(key) ? 1e6 : 1000) })
+        if (r[key] != null)
+          put({ id, year: +y, key, v: r[key] / (['nuclear', 'gas', 'coal'].includes(key) ? 1e6 : 1000) })
     }
 // Use the parent 088 transaction alone. Its child electricity and CHP rows overlap it.
 const fuels: Record<string, string> = {
@@ -123,30 +136,6 @@ for (const l of readFileSync(
   put({ id: ids[area] ?? iso.numericToAlpha3(area) ?? 'UN' + area, year: +year, key, v: +n / 1000 })
 }
 
-// Preserve quoted commas, line breaks, dashes and withheld observations in the USGS releases.
-function* csv(file: string) {
-  const input = readFileSync(file, file.endsWith('/mcs.csv') ? 'latin1' : 'utf8')
-  let cells: string[] = [],
-    field = '',
-    quoted = false
-  for (let i = 0; i <= input.length; i++) {
-    const c = input[i] ?? '\n'
-    if (c === '"') {
-      if (quoted && input[i + 1] === '"') {
-        field += '"'
-        i++
-      } else quoted = !quoted
-    } else if (!quoted && (c === ',' || c === '\n')) {
-      cells.push(field.trim().replaceAll('\u00a0', ' '))
-      field = ''
-      if (c === '\n') {
-        if (cells[0]) yield cells
-        cells = []
-      }
-    } else field += c
-  }
-  if (quoted) throw Error('Malformed CSV ' + file)
-}
 const aliases: Record<string, string> = {
   'Congo (Kinshasa)': 'COD',
   Burma: 'MMR',
@@ -161,7 +150,19 @@ const aliases: Record<string, string> = {
   Iran: 'IRN',
   Tanzania: 'TZA',
 }
-function mineral({ key, name, year, num, scale }: { key: string; name: string; year: number; num: string; scale: number }) {
+function mineral({
+  key,
+  name,
+  year,
+  num,
+  scale,
+}: {
+  key: string
+  name: string
+  year: number
+  num: string
+  scale: number
+}) {
   if (/^Other countries/i.test(name) || !num || num === 'W') return
   const clean = name.replace(/\d+$/, '').split(' (overseas')[0].trim()
   const id = clean.startsWith('World total') ? 'WLD' : (aliases[clean] ?? iso.getAlpha3Code(clean, 'en'))
@@ -248,7 +249,8 @@ for (const [chapter, section, , name, stat, t, u, year, num] of csv(
 )) {
   if (!section?.startsWith('World') || +year !== 2024 || stat !== 'Production') continue
   const key = metals[chapter.replaceAll(' ', '').slice(0, 5).toLowerCase()]
-  if (!key || !['COBALT', 'COPPER', 'RARE EARTHS', 'NICKEL', 'GRAPHITE (NATURAL)', 'LITHIUM'].includes(chapter)) continue
+  if (!key || !['COBALT', 'COPPER', 'RARE EARTHS', 'NICKEL', 'GRAPHITE (NATURAL)', 'LITHIUM'].includes(chapter))
+    continue
   mineral({
     name,
     year: 2024,
@@ -289,10 +291,24 @@ const countries = new Map(
 )
 
 const headings = new Set(
-  (Object.keys(products) as Product[]).filter((k) => !materialProducts.includes(k)).map((k) => k.slice(0, 4)),
+  (Object.keys(products) as Product[])
+    .filter((k) => !materialProducts.includes(k) && !processProducts.includes(k))
+    .map((k) => k.slice(0, 4)),
 )
 const chips = new Set<string>(sectors.semiconductors.goods)
-function record({ id, peer, code, side, v }: { id: string; peer: string; code: Product; side: keyof Market; v: number }) {
+function record({
+  id,
+  peer,
+  code,
+  side,
+  v,
+}: {
+  id: string
+  peer: string
+  code: Product
+  side: keyof Market
+  v: number
+}) {
   const book = (trade[id] ??= {})
   const m: Market = (book[code] ??= { imports: [], exports: [] })
   const match = m[side].find(([p]) => p === peer)
@@ -313,7 +329,7 @@ for (let year = 2022; year <= productYear; year++) {
       v = Math.round(+n * 1000)
     if (!a || !b || !Number.isFinite(v)) throw Error(l)
     for (const code of [k.slice(0, 4), k] as Product[]) {
-      if (!Object.hasOwn(products, code)) continue
+      if (!Object.hasOwn(products, code) || processProducts.includes(code)) continue
       if (chips.has(code)) put({ id: a, year, key: code, v })
       if (year !== productYear) continue
       record({ id: a, peer: b, code, side: 'exports', v })
@@ -327,7 +343,7 @@ for (let year = 2022; year <= productYear; year++) {
 for (const markets of Object.values(trade))
   for (const m of Object.values(markets)) for (const rows of [m.imports, m.exports]) rows.sort((a, b) => b[1] - a[1])
 for (const [slug, s] of Object.entries(sectors)) {
-  if (materialSectors.some((k) => k === slug)) continue
+  if (isProcess(slug) || materialSectors.some((k) => k === slug)) continue
   for (const m of s.metrics) if (m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
   for (const c of s.goods) if (!trade.WLD[c]?.exports.length) throw Error(c)
 }

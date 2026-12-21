@@ -1,0 +1,80 @@
+---
+import Bars from './IndustryBars.astro'
+import {studies as s} from '../model/industry-network.ts'
+import type {Process} from '../model/sector.ts'
+interface Props { slug: Process }
+const {slug}=Astro.props
+const cement='https://www.cemex.com/documents/d/cemex/cemex-20-f-2024-eng#page=190'
+const ultra='https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/investor-update/Ultratech%20Corporate%20Dossier%20Q2%20FY25.pdf#page=47'
+const rio='https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2024-annual-report.pdf#page=29'
+const bhp='https://www.bhp.com/ar2024_ofr10etr#page=85'
+const codelco='https://www.codelco.com/prontus_codelco/site/docs/20250329/20250329202724/codelco_annual_report_2024.pdf#page=17'
+---
+{slug==='cement'&&<>
+ <div class="chapter" id="kiln"><h2>From limestone to concrete</h2><a href={s.concrete}>GCCA · Process ↗</a></div>
+ <div class="en-pair">
+ <section class="en-read">
+ <h3>One tonne of cement</h3>
+ <p>A kiln turns limestone and other minerals into clinker. Mills grind it with gypsum and other ingredients. Concrete adds water, sand and aggregate.</p>
+ <a class="split-supply" href={s.kiln}><span style="width:71%">710 kg clinker</span><span style="width:29%">290 kg other</span></a>
+ <p><a href={s.kiln}>IEA · 2022 world average</a> · 0.71 tonnes of clinker × 3.6 GJ per tonne = <b>2.56 GJ of kiln heat</b>. Grinding and other electrical loads are separate.</p>
+ </section>
+ <section class="en-read">
+ <h3>Why the kiln matters</h3>
+ <p>Burning fuel supplies heat. The <a href={s.concrete}>limestone itself releases CO₂</a> as it breaks down. Mills can replace some clinker with <a href={s.slag}>slag from blast furnaces</a>.</p>
+ <p>At the same heat intensity, replacing 100 kg of clinker saves <a href={s.kiln}>0.36 GJ</a> per tonne. This example excludes processing the substitute.</p>
+ <h3>Company volumes</h3>
+ <p><a href={ultra}>UltraTech · 119 Mt in FY2024</a><br/><a href={cement}>Cemex · 52.3 Mt sold in 2024</a></p>
+ </section>
+ </div>
+</>}
+{slug==='aluminium'&&<>
+ <div class="chapter"><h2>One tonne of primary aluminium</h2><a href={s.bauxite}>International Aluminium Institute ↗</a></div>
+ <div class="en-pair">
+ <section class="en-read">
+ <h3><a href={s.bauxite}>4–6 t bauxite → 2 t alumina → 1 t metal</a></h3>
+ <p>Refineries extract alumina from ore. Smelters use electricity to separate the metal from oxygen. At <a href={s.smelter}>China’s 2022 average of 13,448 kWh/t</a>, a $10/MWh price rise adds about <b>$134 per tonne</b>.</p>
+ <p><a href="https://aacom.apps.alcoa.com/australia/en/pdf/eip_pinjarra.pdf#page=12">Alcoa’s Pinjarra refinery</a> illustrates how ore grade changes the ratio. Its example uses 8 tonnes of bauxite for 2 tonnes of alumina.</p>
+ <Bars title="Primary energy per tonne" caption="IAI · Global 2019 · GJ including upstream energy" source={s.recycle} rows={[['Primary metal',186],['Recycled metal',8.3]]}/>
+ </section>
+ <section>
+ <Bars title="Rio Tinto · Attributable output" caption="2024 production · Million tonnes of each material" source={rio} digits={3} rows={[['Bauxite',58.653],['Alumina',7.303],['Aluminium',3.296]]}/>
+ <Bars title="US aluminium consumption" caption="USGS · 2024 · Largest uses" unit="%" source={s.aluminium} rows={[['Transport',36],['Packaging',23],['Buildings',14],['Electrical',9]]}/>
+ </section>
+ </div>
+</>}
+{slug==='copper'&&<>
+ <div class="chapter"><h2>Where copper goes</h2><a href={s.copper}>IEA · 2024 ↗</a></div>
+ <div class="en-pair">
+ <section class="en-read">
+ <Bars title="World demand" caption="Million tonnes of copper" source={s.copper} digits={3} rows={[['Clean technologies',7.737],['Other uses',18.980]]}/>
+ <p><a href={s.copper}>Secondary supply and reuse · 4.441 Mt</a>. Refineries also process scrap. Mine and refinery figures can count the same metal twice.</p>
+ <h3>Mine output</h3>
+ <p><a href={bhp}>BHP · 1,865 kt in FY2024</a><br/><a href={codelco}>Codelco · 1,328 kt from its own operations in 2024</a></p>
+ </section>
+ <section class="en-read">
+ <h3>Moving 1 GW over 100 km</h3>
+ <p><a href={s.cables}>IEA · High-voltage direct current</a> · Approximate conductor needs for two different line designs.</p>
+ <Bars title="Conductor mass" caption="1,000 MW × 100 km × kg per MW-km" source={s.cables} unit=" t" rows={[['Underground copper',2900,'29 kg'],['Overhead aluminium',500,'5 kg']]}/>
+ <p>Cable makers include <a href={s.cables}>Nexans, Prysmian and NKT</a>. The comparison changes both the metal and the installation.</p>
+ </section>
+ </div>
+</>}
+{slug==='plastics'&&<>
+ <div class="chapter" id="output"><h2>World plastics production</h2><a href={s.plastics}>Plastics Europe · 2024 estimates ↗</a></div>
+ <div class="en-pair">
+ <section class="en-read">
+ <Bars title="Feedstocks · 430.9 Mt" caption="Share of plastics produced worldwide" unit="%" source={s.plastics} rows={[['Fossil-based',89.8],['Mechanical recycling',9.5],['Bio-based or attributed',0.6],['Chemical recycling',0.1]]}/>
+ <p>Recycled inputs count post-consumer material. <a href={s.plastics}>Carbon capture supplied under 0.1%</a>. The shares are rounded.</p>
+ <Bars title="Global output" caption="Million tonnes · Plastics Europe" source={s.plastics} rows={[['2018',370.6],['2021',394.2],['2024',430.9]]}/>
+ </section>
+ <section class="en-read">
+ <h3>Oil route · Ludwigshafen</h3>
+ <p>Steam crackers split naphtha from refineries into smaller molecules. Ethylene and propylene feed several industries, including plastics.</p>
+ <Bars title="BASF’s two crackers" caption="Approximate annual volumes · Thousand tonnes" source={s.cracker} rows={[['Naphtha in',2000],['Ethylene out',620],['Propylene out',350]]}/>
+ <p>These two products account for <a href={s.cracker}>970 ÷ 2,000 ≈ 49%</a> of input mass. Other products are omitted.</p>
+ <h3>Gas route · Baytown</h3>
+ <p><a href={s.ethane}>ExxonMobil’s ethane cracker</a> supplies ethylene to neighbouring polyethylene lines in Texas.</p>
+ </section>
+ </div>
+</>}
