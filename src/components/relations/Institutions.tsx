@@ -282,8 +282,9 @@ export function PoliticalMethods() {
         </dd>
         <dt>Trust</dt>
         <dd>
-          <a href={links.oecd}>OECD, Government at a Glance 2025</a> · Trust Survey waves 2021 and 2023. Weighted shares
-          of respondents. Fieldwork dates vary, and country gaps reflect question coverage.{' '}
+          <a href={links.oecd}>OECD, Government at a Glance 2025</a> and the{' '}
+          <a href="https://doi.org/10.1787/9eb63fec-en">OECD Trust Survey reports</a> · Waves 2021, 2023 and 2025.
+          Weighted shares of respondents. Fieldwork dates and question coverage vary.{' '}
           <a href={links.surveyMethod}>Sampling and wording</a> · <a href={links.survey}>Data</a> ·{' '}
           <a href={links.oecdTerms}>OECD terms</a>.
         </dd>

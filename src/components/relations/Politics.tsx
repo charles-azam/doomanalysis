@@ -1,6 +1,16 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
-import { useRanking } from '../useRanking.tsx'
+import { Opinion } from './Opinion.tsx'
+import {
+  actionNames,
+  gapNames,
+  isOpinion,
+  opinionKeys,
+  questionTitle,
+  trustNames,
+  waveChoices,
+  type OpinionKey,
+} from '../../model/relations/opinion.ts'
 import { published } from '../../model/atlas-sections.ts'
 import {
   asReturn,
@@ -10,25 +20,20 @@ import {
   expertSource,
   indicators,
   isElection,
-  isSurvey,
   periods,
   politicalScale,
   politicalSources as links,
-  question,
   returnsKeys,
   series,
-  surveyKeys,
   target,
   title,
   voteDate,
-  yearFor,
   type Elections,
   type Expert,
   type ExpertKey,
   type Government,
   type Measure,
-  type Survey,
-  type SurveyKey,
+  type ReturnKey,
 } from '../../model/relations/politics.ts'
 import { Ballot } from './Ballot.tsx'
 import { Civic } from './Civic.tsx'
@@ -47,10 +52,6 @@ import { compact, count, decimal, param, stringChoice, update, useFile } from '.
 import './politics.css'
 
 const expertLabel = (n: number) => decimal(n, 3)
-const trustLabel = (n?: number) => (n == null ? '—' : decimal(n, 2) + '%')
-const surveys = Object.keys(surveyKeys) as SurveyKey[]
-const now = (measure: Measure) => periods(measure).at(-1)!
-
 function Comparison({
   id,
   countries,
@@ -146,78 +147,15 @@ function Comparison({
   )
 }
 
-function TrustPanel({
-  id,
-  book,
-  name,
-  measure,
-  pick,
-}: {
-  id: string
-  book: Survey
-  name: string
-  measure: SurveyKey
-  pick: (next: Measure) => void
-}) {
-  const rank = useRanking('new')
-  const data = book[id]
-  if (!data) return <p className="rl-smallsub">No observations for {name} in the two published survey waves.</p>
-  const rows = rank.sort(surveys, {
-    question: (k) => title(k),
-    old: (k) => data[2021]?.[k],
-    new: (k) => data[2023]?.[k],
-  })
-  return (
-    <section className="political-trust">
-      <h3>{name} · Survey responses</h3>
-      <div className="scroll">
-        <table className="rl-table">
-          <thead>
-            <tr>
-              <th>{rank.heading('question', 'Measure', true)}</th>
-              <th className="rl-num">{rank.heading('old', '2021')}</th>
-              <th className="rl-num">{rank.heading('new', '2023')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((key) => (
-              <tr key={key} className={measure === key ? 'selected' : ''}>
-                <th scope="row">
-                  <button
-                    title={question(key)}
-                    type="button"
-                    className="rl-link"
-                    aria-pressed={key === measure}
-                    onClick={() => pick(key)}
-                  >
-                    {title(key)}
-                  </button>
-                </th>
-                {[2021, 2023].map((y) => (
-                  <td className="rl-num" key={y}>
-                    {data[y]?.[key] != null ? (
-                      <a href={links.survey} title={question(key)}>
-                        {trustLabel(data[y][key])}
-                      </a>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="rl-smallsub">
-        Share of respondents in each wave. <a href={links.surveyMethod}>Sampling, field dates and wording</a> vary by
-        country.
-      </p>
-    </section>
-  )
+type PoliticalMeasure = Measure | ValueKey | OpinionKey
+function viewYears(key: PoliticalMeasure) {
+  if (isValues(key)) return []
+  return isOpinion(key) ? waveChoices(key) : periods(key)
 }
-
-type PoliticalMeasure = Measure | ValueKey
+function politicalYear(key: PoliticalMeasure, requested: number) {
+  const choices = viewYears(key)
+  return choices.includes(requested) ? requested : (choices.at(-1) ?? 0)
+}
 function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: PoliticalMeasure) => void }) {
   return (
     <select value={measure} aria-label="Political measure" onChange={(e) => pick(e.target.value as PoliticalMeasure)}>
@@ -225,13 +163,27 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
         [
           ['Election results', Object.keys(returnsKeys)],
           ['Institutional assessments', Object.keys(expertKeys)],
-          ['OECD Trust Survey', surveys],
         ] as const
       ).map(([group, keys]) => (
         <optgroup key={group} label={group}>
           {keys.map((k) => (
             <option key={k} value={k}>
               {title(k as Measure)}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {(
+        [
+          ['OECD · Trust and political voice', trustNames],
+          ['OECD · Trust by group', gapNames],
+          ['OECD · Civic participation', actionNames],
+        ] as const
+      ).map(([group, keys]) => (
+        <optgroup key={group} label={group}>
+          {keys.map((k) => (
+            <option key={k} value={k}>
+              {questionTitle(k)}
             </option>
           ))}
         </optgroup>
@@ -251,11 +203,13 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
 
 export default function Politics({ id, choose, countries }: DeskProps) {
   const [measure, pick] = useState(() =>
-    stringChoice<PoliticalMeasure>({ key: 'measure', allowed: [...indicators, ...valueKeys], initial: 'turnout' }),
+    stringChoice<PoliticalMeasure>({
+      key: 'measure',
+      allowed: [...indicators, ...valueKeys, ...opinionKeys],
+      initial: 'turnout',
+    }),
   )
-  const [year, setYear] = useState(() =>
-    isValues(measure) ? 0 : yearFor({ measure, requested: Number(param('year')) }),
-  )
+  const [year, setYear] = useState(() => politicalYear(measure, Number(param('year'))))
   const elections = useFile<Elections>('/atlas/relations/parline.json')
   const institutions = useFile<Government>('/atlas/relations/governments/' + id + '.json')
   const selectYear = (next: number) => {
@@ -263,11 +217,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
     update({ measure, year: next, ballot: null })
   }
   const setMeasure = (next: PoliticalMeasure) => {
-    const period = isValues(next)
-      ? 0
-      : isValues(measure) || year === now(measure)
-        ? now(next)
-        : yearFor({ measure: next, requested: year })
+    const period = politicalYear(next, viewYears(measure).at(-1) === year ? 0 : year)
     pick(next)
     setYear(period)
     update({
@@ -280,11 +230,23 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   const controls = <Measures measure={measure} pick={setMeasure} />
   const name = countries.find((c) => c.id === id)?.name ?? id
   const list = elections.data?.[id] ?? []
-  const current = !isValues(measure) && isElection(measure) ? eligible({ list, year }) : undefined
+  const current =
+    !isValues(measure) && !isOpinion(measure) && isElection(measure) ? eligible({ list, year }) : undefined
   return (
     <div className="relations politics">
       {isValues(measure) ? (
         <Civic id={id} choose={choose} countries={countries} measure={measure} pick={setMeasure} controls={controls} />
+      ) : isOpinion(measure) ? (
+        <Opinion
+          id={id}
+          choose={choose}
+          countries={countries}
+          measure={measure}
+          pick={setMeasure}
+          controls={controls}
+          selectYear={selectYear}
+          year={year}
+        />
       ) : elections.data ? (
         <PoliticalMap
           id={id}
@@ -294,7 +256,6 @@ export default function Politics({ id, choose, countries }: DeskProps) {
           measure={measure}
           year={year}
           selectYear={selectYear}
-          setMeasure={setMeasure}
           controls={controls}
           elections={elections.data}
           government={institutions.data}
@@ -342,22 +303,18 @@ function PoliticalMap({
   measure,
   year,
   selectYear,
-  setMeasure,
   controls,
 }: DeskProps & {
   name: string
   elections: Elections
   government?: Government
-  measure: Measure
+  measure: ReturnKey | ExpertKey
   year: number
   selectYear: (next: number) => void
-  setMeasure: (next: Measure) => void
   controls: ReactNode
 }) {
-  const surveyed = isSurvey(measure)
   const measured = isElection(measure)
-  const survey = useFile<Survey>(surveyed ? '/atlas/relations/trust.json' : '')
-  const expert = useFile<Expert>(!measured && !surveyed ? '/atlas/relations/expert/' + measure + '.json' : '')
+  const expert = useFile<Expert>(!measured ? '/atlas/relations/expert/' + measure + '.json' : '')
   const scale = useMemo(() => politicalScale({ measure, elections }), [measure, elections])
   const list = elections[id] ?? []
   const current = measured ? eligible({ list, year }) : undefined
@@ -370,46 +327,26 @@ function PoliticalMap({
         : short
           ? compact(v)
           : count(v)
-      : surveyed
-        ? trustLabel(v)
-        : expertLabel(v)
+      : expertLabel(v)
   const marks = countries.map((c) => {
     const row = measured ? eligible({ list: elections[c.id], year }) : undefined
     if (row) yearColumn[c.id] = electionYear(row)
     const estimate = c.id !== 'PSE' ? expert.data?.[c.id]?.[year] : undefined
-    const value = measured
-      ? row
-        ? asReturn(row).values[measure]
-        : undefined
-      : surveyed
-        ? survey.data?.[c.id]?.[year]?.[measure]
-        : estimate?.[0]
+    const value = measured ? (row ? asReturn(row).values[measure] : undefined) : estimate?.[0]
     const detail = row
       ? voteDate(row)
       : estimate
         ? '68% interval ' + expertLabel(estimate[1]) + '–' + expertLabel(estimate[2])
-        : surveyed
-          ? 'OECD survey · ' + year
-          : ''
+        : ''
     return { ...c, value, detail, label: value != null ? format(value) : '—' }
   })
   const here = marks.find((c) => c.id === id)
-  const source = measured
-    ? election
-      ? target({ measure, election })
-      : links.ipu
-    : surveyed
-      ? links.oecd
-      : expertSource(measure)
-  const body = measured ? 'Parliamentary elections' : surveyed ? 'Public trust' : 'Political institutions'
+  const source = measured ? (election ? target({ measure, election }) : links.ipu) : expertSource(measure)
+  const body = measured ? 'Parliamentary elections' : 'Political institutions'
   const subtitle = measured ? (
     <>
       {returnsKeys[measure][1]} · Latest full renewal ending in {year - 4}–{year} · <a href={links.ipu}>IPU Parline</a>{' '}
       and linked returns
-    </>
-  ) : surveyed ? (
-    <>
-      {question(measure)} · <a href={links.oecd}>OECD Trust Survey</a> {year}
     </>
   ) : (
     <>
@@ -424,7 +361,7 @@ function PoliticalMap({
         <a href={source}>
           <b>{format(here.value, false)}</b>
         </a>
-      ) : !measured && id === 'PSE' && !surveyed ? (
+      ) : !measured && id === 'PSE' ? (
         ' · Separate Gaza and West Bank estimates below'
       ) : measured && !current ? (
         ''
@@ -433,7 +370,7 @@ function PoliticalMap({
       )}
     </p>
   )
-  const loaded = measured || (surveyed && survey.data) || expert.data
+  const loaded = measured || expert.data
   return (
     <>
       <div className="rl-heading">
@@ -458,15 +395,12 @@ function PoliticalMap({
           scale={scale}
           caption={caption}
           secondary={measured ? { name: 'Year', values: yearColumn } : undefined}
-          valueTitle={measured && measure === 'turnout' ? 'Turnout' : surveyed ? 'Share' : measured ? 'Value' : 'Index'}
+          valueTitle={measured && measure === 'turnout' ? 'Turnout' : measured ? 'Value' : 'Index'}
         />
       ) : (
-        <Loading
-          what={surveyed ? 'survey responses' : 'institutional estimates'}
-          request={surveyed ? survey : expert}
-        />
+        <Loading what="institutional estimates" request={expert} />
       )}
-      {!measured && !surveyed && expert.data && (
+      {!measured && expert.data && (
         <Comparison
           id={id}
           countries={countries}
@@ -476,9 +410,6 @@ function PoliticalMap({
           government={government}
           selectYear={selectYear}
         />
-      )}
-      {surveyed && survey.data && (
-        <TrustPanel id={id} book={survey.data} name={name} measure={measure} pick={setMeasure} />
       )}
     </>
   )

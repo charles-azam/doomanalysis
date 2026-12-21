@@ -1,0 +1,153 @@
+.relations .opinion {
+  margin: 0.75rem 0;
+}
+.opinion-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.14fr);
+  gap: 1.75rem;
+}
+.opinion .rl-link {
+  text-align: left;
+}
+.opinion .rl-table td a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.opinion .rl-table td a:hover {
+  color: var(--link);
+}
+.opinion .rl-table .rl-num {
+  white-space: nowrap;
+  min-width: 3.85rem;
+}
+.opinion .rl-table :is(td, th) {
+  padding: 0.37rem 0.3rem;
+}
+.opinion .opinion-groups .rl-num {
+  vertical-align: bottom;
+}
+.opinion .opinion-groups .op-first span,
+.opinion .opinion-groups .op-second span {
+  display: block;
+  font-size: 0.81rem;
+  white-space: normal;
+  line-height: 1.14;
+  color: var(--soft);
+  text-align: right;
+}
+.opinion-axis {
+  width: 23%;
+}
+th.opinion-axis div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+.opinion-track {
+  display: block;
+  position: relative;
+  margin: 0 0.2rem 0.25rem;
+  height: 0.16rem;
+  min-width: 3rem;
+  background: var(--fine);
+}
+.opinion-track i {
+  position: absolute;
+  height: 100%;
+  background: #68776c;
+}
+.opinion-track b,
+.opinion-track em {
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 0.58rem;
+  width: 0.58rem;
+  background: var(--rl-mark);
+  border-radius: 50%;
+}
+.opinion-track em {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--rl-alt);
+}
+.opinion-groups .rl-table .rl-num.op-first a {
+  font-weight: 600;
+  color: var(--rl-mark);
+}
+.opinion-groups .rl-table .rl-num.op-second a {
+  font-weight: 600;
+  color: var(--rl-alt);
+}
+.opinion-series .rl-num,
+.opinion-actions .rl-num {
+  width: 16%;
+}
+.opinion .opinion-actions {
+  margin: 1rem 0;
+}
+.opinion .opinion-actions .rl-num:last-child {
+  border-left: 1px solid var(--rl-rule);
+}
+.opinion-method {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.opinion-method p {
+  margin: 0.45rem 0;
+}
+.opinion-method summary {
+  color: var(--link);
+}
+@media (max-width: 1030px) {
+  .opinion-split {
+    display: block;
+  }
+  .opinion-split section {
+    margin: 1rem 0;
+  }
+  .opinion-axis {
+    width: 32%;
+  }
+}
+@media (max-width: 530px) {
+  .opinion-axis {
+    display: none;
+  }
+  .opinion .rl-table :is(td, th) {
+    padding: 0.35rem 0.18rem;
+    font-size: 0.84rem;
+  }
+  .opinion .rl-table .rl-num {
+    min-width: 3.2rem;
+  }
+  .opinion-groups .rl-num {
+    width: 21%;
+  }
+  .opinion .opinion-actions .rl-num:last-child {
+    white-space: normal;
+  }
+  .opinion .rl-table .rl-num .order-heading {
+    white-space: normal;
+  }
+}
+@media (max-width: 374px) {
+  .opinion .rl-table :is(td, th) {
+    font-size: 0.77rem;
+  }
+}
+
+.politics:has(.opinion-method) .rl-rankline {
+  grid-template-columns: 1.6rem minmax(0, 1.75fr) minmax(1.7rem, 1fr) 5.85rem;
+}
+@media (max-width: 530px) {
+  .opinion .opinion-groups .rl-num:is(.op-first, .op-second) {
+    width: 23%;
+  }
+  .opinion .opinion-groups :is(.op-first, .op-second) span {
+    font-size: clamp(0.7rem, 3.4vw, 0.81rem);
+    hyphens: auto;
+  }
+}
