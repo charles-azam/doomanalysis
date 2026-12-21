@@ -19,6 +19,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
 <Base active="industries" title={sector.name} description={sector.name+' by country and company. '+sector.measures.map(m=>m.title).join(', ')+'.'}>
   <article class="today">
     <div class="mast"><h1>{sector.name}</h1><a href="/industries/">All industries →</a></div>
+    {sector.slug==='transport'&&<div class="flex flex-wrap gap-4 my-3">{['shipping','automotive','aviation','railways'].map((s,i)=><a href={'/industries/'+s+'/'}>{['Maritime shipping','Automotive','Aviation','Railways'][i]} →</a>)}</div>}
     {farming ? <>
        <Agriculture goods={goods} initial={markets['1001']} places={countries} client:load/>
        <details class="notes farm-overview">

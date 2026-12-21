@@ -1,0 +1,45 @@
+body button.order-heading {
+  background: none;
+  text-align: inherit;
+  color: var(--link);
+  padding-block: 0.2rem;
+  font: inherit;
+  line-height: 1.18;
+  cursor: pointer;
+}
+body button.order-heading > i {
+  display: inline;
+  font-size: 0.86em;
+  font-style: normal;
+  background: none;
+}
+body button.order-heading:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.rank-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--fine);
+}
+.rank-controls > :first-child {
+  margin-right: auto;
+}
+.scroll.market-rows {
+  max-height: 13rem;
+}
+.fr-good.fr-head > span:has(.order-heading) {
+  overflow: visible;
+}
+
+.origins .rank-controls > :first-child {
+  margin: 0;
+  width: 33%;
+  text-align: left;
+}
+.origins .rank-controls > :last-child {
+  margin-left: auto;
+}

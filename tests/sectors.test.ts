@@ -1,9 +1,17 @@
-import { powerRoutes, routes, traceSupply, supplyPath, inputExample } from '../src/model/industry-network.ts'
+import {
+  transportRoutes,
+  powerRoutes,
+  routes,
+  traceSupply,
+  supplyPath,
+  inputExample,
+} from '../src/model/industry-network.ts'
 import { isFarm } from '../src/model/agriculture.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
 import {
+  metricYear,
   equipment,
   powerSectors,
   processes,
@@ -20,7 +28,7 @@ import { buyers } from '../src/data/atlas/product-routes.ts'
 import { industryFor } from '../src/model/trade-products.ts'
 
 test('industry maps and market links preserve the chosen country and product', () => {
-  assert.equal(directory.length, 15)
+  assert.equal(directory.length, 19)
   for (const { slug, metrics, goods, share } of directory) {
     assert.ok(share > 0 && share <= 100)
     const places = snapshot(slug)
@@ -29,7 +37,7 @@ test('industry maps and market links preserve the chosen country and product', (
         places.some((p) => p.current[key] > 0),
         key,
       )
-      for (const p of places) assert.equal(p.current[key], history[p.id]?.[2024]?.[key])
+      for (const p of places) assert.equal(p.current[key], history[p.id]?.[metricYear(key)]?.[key])
       assert.ok(series[key][2])
     }
     for (const product of goods) {
@@ -152,7 +160,7 @@ test('industrial routes work from an input, a material or its end use', () => {
     ['aluminium', 'plastics'],
   )
   assert.ok(traceSupply('Power grids').selected.some((s) => s.slug === 'plastics'))
-  for (const route of [...routes, ...powerRoutes]) {
+  for (const route of [...routes, ...powerRoutes, ...transportRoutes]) {
     assert.equal(traceSupply(route.slug).material, route)
     assert.ok(sectors[route.slug].metrics.some((m) => m === route.metric))
     for (const item of [...route.feed, ...route.uses]) assert.ok(traceSupply(item).selected.includes(route))

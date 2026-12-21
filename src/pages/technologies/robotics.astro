@@ -115,7 +115,7 @@ const numbers = new Intl.NumberFormat('en-US')
           <div>
             <h3>Equal factory labour budget</h3>
             <p>Hypothetical · Assume enough tooling, chips and actuators.</p>
-            <table class="rates">
+            <table class="rates" data-sort-columns="number number number">
               <thead><tr><th scope="col">Robot hours ÷ car hours</th><th scope="col">Robots per car</th><th scope="col">Robots per year</th></tr></thead>
               <tbody>{comparisons.rates.map(({effort,robotsPerCar,annual}) => (
                 <tr><th scope="row"><a href={notes}>{effort}×</a></th><td>{robotsPerCar}</td><td><a href={notes}>{(annual/1e6).toFixed(1)}M</a></td></tr>

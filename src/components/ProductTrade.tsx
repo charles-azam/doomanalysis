@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useState, useMemo, memo } from 'react'
 import { isFarm } from '../model/agriculture.ts'
 import { amount } from '../model/atlas-present.ts'
@@ -28,19 +29,23 @@ function Direction({
   seller: Economy
   query: string
 }) {
-  const [share, setShare] = useState(false)
+  const rank = useRanking()
   const [filter, onlyMajority] = useState('')
   const majority = filter === seller.id + buyer.id
   const [count, show] = useState(35)
   const file = '/atlas/products/' + buyer.id + '.json'
   const goods = useMemo(() => flows({ purchases, seller: seller.id }), [purchases, seller.id])
   const dependent = goods.filter((r) => r.share > 50)
-  const filtered = (majority ? dependent : goods).filter((r) =>
+  const matching = (majority ? dependent : goods).filter((r) =>
     (r.code + ' ' + names[r.code] + ' ' + (commonNames[r.code] ?? ''))
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   )
-  if (share) filtered.sort((a, b) => b.share - a.share || b.value - a.value)
+  const filtered = rank.sort(matching, {
+    name: (r) => commonNames[r.code] ?? names[r.code],
+    value: (r) => r.value,
+    share: (r) => r.share,
+  })
   return (
     <section className="direction">
       <h3>
@@ -65,19 +70,18 @@ function Direction({
                 usd(dependent.reduce((total, row) => total + row.value, 0))}
           </button>
           <div className="product-head">
-            <a href={file} download title="All supplier data for the buyer">
-              Data ↧
-            </a>
-            <button type="button" onClick={() => setShare(false)} aria-pressed={!share}>
-              Value{!share ? ' ↓' : ''}
-            </button>
-            <button type="button" onClick={() => setShare(true)} aria-pressed={share}>
-              Share{share ? ' ↓' : ''}
-            </button>
+            <span>
+              {rank.heading('name', 'Product', true)}{' '}
+              <a href={file} download title="All supplier data for the buyer">
+                Data ↧
+              </a>
+            </span>
+            {rank.heading('value', 'Value')}
+            {rank.heading('share', 'Share')}
           </div>
           <div
             className="scroll product-rows"
-            key={seller.id + query + share + majority}
+            key={seller.id + query + rank.key + majority}
             onScroll={(e) => {
               const el = e.currentTarget
               if (count < filtered.length && el.scrollTop + el.clientHeight > el.scrollHeight - 220) show((c) => c + 35)

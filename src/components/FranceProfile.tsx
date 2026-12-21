@@ -1,4 +1,6 @@
+import { sortRows } from '../model/rank-order.ts'
 import { useState, useEffect } from 'react'
+import '../styles/france-sort.css'
 import { amount } from '../model/atlas-present.ts'
 import {
   accounts,
@@ -23,7 +25,8 @@ import type { Account } from '../model/economy.ts'
 
 const series: Record<string, { current: number[]; real: number[] }> = history
 const end = lastAccount - baseYear
-const euros = (v: number) => '€' + v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + 'bn'
+const euros = (v: number) =>
+  '€' + v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + 'bn'
 const usd = (v: number) => amount({ value: v, unit: 'USD' })
 const pct = (v: number) => (v > 0 && v < 0.05 ? '<0.1' : v.toFixed(1)) + '%'
 const delta = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%'
@@ -67,7 +70,9 @@ function HistoryChart({ code }: { code: string }) {
         onPointerLeave={() => inspect(undefined)}
         onPointerMove={(e) => {
           const box = e.currentTarget.getBoundingClientRect()
-          inspect(Math.min(end, Math.max(0, Math.round(((((e.clientX - box.left) / box.width) * 450 - 48) * end) / 384))))
+          inspect(
+            Math.min(end, Math.max(0, Math.round(((((e.clientX - box.left) / box.width) * 450 - 48) * end) / 384))),
+          )
         }}
       >
         {Array.from({ length: Math.round((max - min) / step) + 1 }, (_, j) => min + j * step).map((v) => (
@@ -105,11 +110,63 @@ function HistoryChart({ code }: { code: string }) {
   )
 }
 
+type SortField<T> = [label: string, value: (row: T) => string | number, description?: string] | [label: string]
+function useOrderedRows<T>({
+  rows,
+  columns,
+  initial,
+}: {
+  rows: readonly T[]
+  columns: SortField<T>[]
+  initial?: number
+}) {
+  const [sort, setSort] = useState({ column: initial, descending: true })
+  const value = sort.column == null ? undefined : columns[sort.column][1]
+  const ordered = value ? sortRows({ rows, value, ascending: !sort.descending }) : rows
+  const headers = columns.map(([label, key, description], column) => {
+    if (!key)
+      return (
+        <span key={label} title="Values use different units">
+          {label}
+        </span>
+      )
+    const active = sort.column === column
+    const descending = active ? !sort.descending : rows.length > 0 && typeof key(rows[0]) === 'number'
+    const direction = descending ? 'descending' : 'ascending'
+    const status = active ? ', sorted ' + (sort.descending ? 'descending' : 'ascending') : ''
+    return (
+      <button
+        key={label}
+        type="button"
+        className="fr-sort"
+        title={'Sort by ' + (description ?? label) + ' ' + direction}
+        aria-label={(description ?? label) + status + ', sort ' + direction}
+        aria-pressed={active}
+        onClick={() => setSort({ column, descending })}
+      >
+        {label}
+        {active && <span aria-hidden="true">{sort.descending ? '↓' : '↑'}</span>}
+      </button>
+    )
+  })
+  return { ordered, headers }
+}
+
 function ValueAdded() {
   const [level, setLevel] = useState('_T')
   const [focus, setFocus] = useState('A5_BE')
-  const children = [...branches[level]].sort((a, b) => share(b, end) - share(a, end))
-  const peak = share(children[0], end)
+  const { ordered: children, headers } = useOrderedRows({
+    rows: branches[level],
+    initial: 2,
+    columns: [
+      ['Activity', (code) => labels[code]],
+      ['2005', (code) => share(code, 0), '2005 share'],
+      ['2025', (code) => share(code, end), '2025 share'],
+      ['€bn', (code) => series[code].current[end], '€bn in 2025'],
+      ['Real Δ', (code) => indexed(code)[end] - 100, 'Real change since 2005'],
+    ],
+  })
+  const peak = Math.max(...children.map((code) => share(code, end)))
   function open(code: string) {
     setFocus(code)
     setLevel(branches[code] ? code : parent(code))
@@ -174,12 +231,8 @@ function ValueAdded() {
                 ))}
             </select>
           </div>
-          <div className="fr-sector fr-head">
-            <span>Activity</span>
-            <span>2005</span>
-            <span>2025</span>
-            <span>€bn</span>
-            <span>Real Δ</span>
+          <div className="fr-sector fr-head" role="group" aria-label="Sort economic activities">
+            {headers}
           </div>
           {children.map((code) => {
             const growth = indexed(code)[end] - 100
@@ -275,6 +328,20 @@ function Energy() {
   )
 }
 function Capacity({ data }: { data: Account }) {
+  const production = useOrderedRows({
+    rows: data.output,
+    columns: [['Measure', (r) => r.title], ['Year', (r) => Number(r.period)], ['France'], ['Rank', (r) => r.rank]],
+  })
+  const firms = useOrderedRows({
+    rows: companies,
+    initial: 2,
+    columns: [
+      ['Group', (r) => r[1]],
+      ['Activity', (r) => r[2]],
+      ['Revenue', (r) => r[3]],
+      ['World', (r) => r[0], 'World rank'],
+    ],
+  })
   return (
     <div className="fr-pair fr-capacity">
       <section>
@@ -282,13 +349,10 @@ function Capacity({ data }: { data: Account }) {
           <h3>Resources & production</h3>
           <a href="/industries/">Industries →</a>
         </div>
-        <div className="fr-output fr-head">
-          <span>Measure</span>
-          <span>Year</span>
-          <span>France</span>
-          <span>Rank</span>
+        <div className="fr-output fr-head" role="group" aria-label="Sort resources and production">
+          {production.headers}
         </div>
-        {data.output.map((r) => (
+        {production.ordered.map((r) => (
           <div key={r.code} className="fr-output">
             <a href={'/industries/' + r.slug + '/?country=FRA&measure=' + r.code + '#ranking'}>{r.title}</a>
             <span>{r.period}</span>
@@ -305,13 +369,10 @@ function Capacity({ data }: { data: Account }) {
           <h3>French companies</h3>
           <a href={fortune}>Fortune Global 500 · 2025 ↗</a>
         </div>
-        <div className="fr-firm fr-head">
-          <span>Group</span>
-          <span>Activity</span>
-          <span>Revenue</span>
-          <span>World</span>
+        <div className="fr-firm fr-head" role="group" aria-label="Sort French companies">
+          {firms.headers}
         </div>
-        {companies.map(([rank, name, sector, millions]) => (
+        {firms.ordered.map(([rank, name, sector, millions]) => (
           <a href={fortune} key={rank} className="fr-firm">
             <span>{name}</span>
             <small>{sector}</small>
@@ -335,9 +396,10 @@ export function FranceProfile({ state }: { state?: Account | null }) {
       <details className="notes">
         <summary>Economic profile · Sources & definitions</summary>
         <p>
-          <a href={accounts}>INSEE national accounts</a> · <a href={workbook}>Tables 6.201 and 6.202</a> · 2005–2025. Share =
-          branch value added ÷ national value added at current prices. The chart indexes each branch’s chain-linked volume to
-          100 in 2005. The dashed line covers the whole economy. The volumes are not additive. 2025 figures are provisional.
+          <a href={accounts}>INSEE national accounts</a> · <a href={workbook}>Tables 6.201 and 6.202</a> · 2005–2025.
+          Share = branch value added ÷ national value added at current prices. The chart indexes each branch’s
+          chain-linked volume to 100 in 2005. The dashed line covers the whole economy. The volumes are not additive.
+          2025 figures are provisional.
         </p>
         <p>
           <a href={gdpAccount}>GDP at market prices</a> includes taxes on products less subsidies. The world atlas uses
@@ -349,8 +411,8 @@ export function FranceProfile({ state }: { state?: Account | null }) {
         </p>
         <p>
           Production ranks compare reporting countries in each linked industry table. Company ranks use consolidated
-          worldwide revenue in the <a href={fortune}>2025 Fortune Global 500</a>, including operations abroad. Revenue is
-          distinct from domestic value added.
+          worldwide revenue in the <a href={fortune}>2025 Fortune Global 500</a>, including operations abroad. Revenue
+          is distinct from domestic value added.
         </p>
       </details>
     </section>

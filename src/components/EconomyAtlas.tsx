@@ -1,3 +1,5 @@
+import { useRanking } from './useRanking.tsx'
+import { sortRows } from '../model/rank-order.ts'
 import { useEffect, useState } from 'react'
 import { AtlasMap } from './AtlasMap.tsx'
 import { MapProduct } from './MapProduct.tsx'
@@ -22,6 +24,7 @@ import { imf, lastYear, firstYear, indicators, sourceFor, type Economy, type Tra
 import { sortProducts, type Account } from '../model/economy.ts'
 import { amount, matchName, partners, years } from '../model/atlas-present.ts'
 import { mapScale } from '../model/map-scale.ts'
+import './partner-order.css'
 
 const rows = observations.rows as unknown as Economy[]
 const byId = new Map(rows.map((r) => [r.id, r]))
@@ -69,6 +72,16 @@ function GoodsMix({ country }: { country: Economy }) {
 }
 
 const initial = { id: 'FRA', partner: '', product: '', sort: 'total' as Direction }
+const partnerColumns = [
+  ['name', 'Partner'],
+  ['total', 'Total'],
+  ['exports', 'Exports'],
+  ['imports', 'Imports'],
+  ['balance', 'Balance'],
+  ['share', 'Share'],
+] as const
+type PartnerColumn = (typeof partnerColumns)[number][0]
+type PartnerOrder = { field: PartnerColumn; ascending: boolean }
 function read() {
   const params = new URL(location.href).searchParams
   const requested = params.get('country') ?? ''
@@ -87,11 +100,14 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
   const nameOf = (key: string) => byId.get(key)?.name ?? extra[key] ?? key
   const [view, setView] = useState<typeof initial>()
   const [query, setQuery] = useState('')
+  const directions = useRanking()
+  const [partnerOrder, orderPartners] = useState<PartnerOrder>()
   const [preview, setPreview] = useState('')
   const [file, loaded] = useState<{ code: string; routes: ProductRoutes | null }>()
   const [record, save] = useState<{ id: string; data: Account | null }>()
 
   const { id, partner: target, product, sort } = view ?? initial
+  const order = partnerOrder ?? { field: sort, ascending: false }
   const ready = !!view
   const country = byId.get(id)!
   const routes = file?.code === product ? file.routes : undefined
@@ -121,6 +137,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
   useEffect(() => {
     function restore() {
       setView(read())
+      orderPartners(undefined)
       setPreview('')
       setQuery('')
     }
@@ -153,16 +170,19 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
   }, [account, target, routes])
   function navigate(id: string, partner = '', code = product, direction = sort) {
     if (id === view?.id && partner === view.partner && code === product && sort === direction) return
+    const changeFlow = id === view?.id && partner === target && code === product
     setView({ id, partner, product: code, sort: direction })
-    setQuery('')
+    if (!changeFlow) {
+      setQuery('')
+      orderPartners(undefined)
+    }
     setPreview('')
     const url = new URL('/economy/', location.href)
     url.searchParams.set('country', id)
     if (partner) url.searchParams.set('partner', partner)
     if (code) url.searchParams.set('product', code)
     if (direction !== 'total') url.searchParams.set('flow', direction)
-    if (id === view?.id && partner === target && code === product && direction !== sort)
-      history.replaceState(null, '', url)
+    if (changeFlow) history.replaceState(null, '', url)
     else history.pushState(null, '', url)
   }
   function showMap(country: string, partner = '', code = product, direction = sort) {
@@ -172,18 +192,30 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
   function choosePartner(next: string) {
     showMap(id, next === id ? '' : next)
   }
-  const ranked = data ? partners({ trade: data, sort }) : []
-  const all = product ? ranked.filter((p) => !!p[sort]) : ranked
-  const filtered = all.filter((p) =>
-    byId.has(p.id)
-      ? matchName({ row: byId.get(p.id)!, text: query })
-      : nameOf(p.id).toLowerCase().includes(query.trim().toLowerCase()),
-  )
+  function sortPartners({ field, ascending }: PartnerOrder) {
+    // Flow columns also choose what the map shows. Other columns only reorder the visible rows.
+    if (field === 'total' || field === 'exports' || field === 'imports') navigate(id, target, product, field)
+    orderPartners({ field, ascending })
+  }
+  const all = data ? partners({ trade: data, sort }) : []
+  const matching = all
+    .filter((p) =>
+      byId.has(p.id)
+        ? matchName({ row: byId.get(p.id)!, text: query })
+        : nameOf(p.id).toLowerCase().includes(query.trim().toLowerCase()),
+    )
+    .map((p) => ({
+      ...p,
+      name: nameOf(p.id),
+      balance: tradeTotals({ trade: data, partner: p.id, product }).balance,
+      share: data && product ? routeShare({ trade: data, partner: p.id, sort }) : undefined,
+    }))
+  const filtered = sortRows({ rows: matching, value: (p) => p[order.field], ascending: order.ascending })
   const percentage = (partner: string) => {
     const share = data && routeShare({ trade: data, partner, sort })
     return share == null ? '—' : percent(share)
   }
-  const lookup = new Map(ranked.map((p) => [p.id, p]))
+  const lookup = new Map(all.map((p) => [p.id, p]))
   const marks = rows.map((r) => {
     const p = target && target !== r.id ? undefined : lookup.get(r.id)
     return {
@@ -418,13 +450,19 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
               {selected && routes && (
                 <div className="exchange">
                   <div>
-                    <span>Seller → Buyer</span>
-                    <span>Value</span>
-                    <span>Share of seller’s exports</span>
-                    <span>Share of buyer’s imports</span>
+                    <span>{directions.heading('seller', 'Seller → Buyer', true)}</span>
+                    <span>{directions.heading('value', 'Value')}</span>
+                    <span>{directions.heading('exports', 'Share of seller’s exports')}</span>
+                    <span>{directions.heading('imports', 'Share of buyer’s imports')}</span>
                   </div>
-                  {exchange({ routes, home: id, peer: target }).map(
-                    ({ seller, buyer, value, exportShare, importShare, totalExports, totalImports }) => (
+                  {directions
+                    .sort(exchange({ routes, home: id, peer: target }), {
+                      seller: (r) => nameOf(r.seller),
+                      value: (r) => r.value,
+                      exports: (r) => r.exportShare,
+                      imports: (r) => r.importShare,
+                    })
+                    .map(({ seller, buyer, value, exportShare, importShare, totalExports, totalImports }) => (
                       <div key={seller}>
                         <span>
                           {nameOf(seller)} → {nameOf(buyer)}
@@ -447,8 +485,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
                           {percent(importShare)} <small>of {money(totalImports)}</small>
                         </button>
                       </div>
-                    ),
-                  )}
+                    ))}
                 </div>
               )}
               <div className="product-actions">
@@ -515,25 +552,38 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
                 setQuery(e.target.value)
               }}
             />
-            <div className="partner headings">
-              {(['total', 'exports', 'imports'] as const).map((field, i) => (
-                <button
-                  type="button"
-                  key={field}
-                  onClick={() => navigate(id, target, product, field)}
-                  aria-pressed={field === sort}
-                >
-                  {['Total trade', 'Exports', 'Imports'][i]}
-                  {field === sort ? ' ↓' : ''}
-                </button>
-              ))}
-              {product && (
-                <small title={country.name + ' · Share of ' + (sort === 'total' ? 'total product trade' : sort)}>
-                  Share
-                </small>
-              )}
+            <div className="partner headings" role="group" aria-label="Sort trading partners">
+              {partnerColumns
+                .filter(([field]) => product || field !== 'share')
+                .map(([field, label]) => {
+                  const active = field === order.field
+                  const status = active ? ', sorted ' + (order.ascending ? 'ascending' : 'descending') : ''
+                  const ascending = active ? !order.ascending : field === 'name'
+                  return (
+                    <button
+                      type="button"
+                      key={field}
+                      title={
+                        field === 'share'
+                          ? country.name + ' · Share of ' + (sort === 'total' ? 'total product trade' : sort)
+                          : field === 'balance'
+                            ? 'Exports minus imports'
+                            : undefined
+                      }
+                      onClick={() => sortPartners({ field, ascending })}
+                      aria-pressed={active}
+                      aria-label={label + status + ', sort ' + (ascending ? 'ascending' : 'descending')}
+                    >
+                      {label}
+                      {active && <i aria-hidden="true">{order.ascending ? '↑' : '↓'}</i>}
+                    </button>
+                  )
+                })}
             </div>
-            <div className="scroll partners" key={country.id + query + sort + product}>
+            <div
+              className="scroll partners"
+              key={[country.id, query, sort, product, order.field, order.ascending].join('/')}
+            >
               {filtered.map((p) => (
                 <button
                   type="button"
@@ -547,13 +597,15 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
                   onPointerLeave={() => setPreview('')}
                   onClick={() => choosePartner(p.id)}
                 >
-                  <span>{nameOf(p.id)}</span>
+                  <span>{p.name}</span>
+                  <b>{money(p.total)}</b>
                   {[p.exports, p.imports].map((v, i) => (
                     <span key={i} style={{ backgroundSize: ((v ?? 0) / peak) * 100 + '% 100%' }}>
                       {money(v)}
                     </span>
                   ))}
-                  {product && <small>{percentage(p.id)}</small>}
+                  <b className={p.balance != null && p.balance < 0 ? 'negative' : ''}>{money(p.balance)}</b>
+                  {product && <small>{p.share == null ? '—' : percent(p.share)}</small>}
                 </button>
               ))}
               {!filtered.length && (

@@ -35,22 +35,26 @@ export type Mark = {
 }
 export function AtlasMap({
   marks,
+  pins,
   chosen,
   onPick,
   title,
   origin,
   connections,
+  endpointsOnly = false,
   direction,
   preview,
   interactive = false,
   scale,
 }: {
   marks: Mark[]
+  pins?: { items: Mark[]; active: string; pick: (id: string) => void }
   chosen: string
   onPick: (id: string) => void
   title: string
   origin?: Mark
   connections?: Mark[]
+  endpointsOnly?: boolean
   direction?: 'total' | 'imports' | 'exports'
   preview?: string
   interactive?: boolean
@@ -64,10 +68,11 @@ export function AtlasMap({
   const rows = new Map(marks.map((r) => [r.numeric, r]))
   const shade = (row?: Mark) =>
     origin && chosen ? (row?.id === chosen ? '#24776f' : missingColor) : scale.shade(row?.value)
+  const hoveredPin = pins?.items.find((p) => p.id === hover)
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
   const focused = !!origin && !!chosen
-  const link = focused ? marks.find((r) => r.id === chosen) : current
+  const link = endpointsOnly ? undefined : focused ? marks.find((r) => r.id === chosen) : current
   const selectedLine = link?.point && link.id !== origin?.id && (!connections || !!link.value) ? link : undefined
   const destination = selectedLine?.point && projection(selectedLine.point)
   const links = [
@@ -188,7 +193,10 @@ export function AtlasMap({
           viewBox="0 0 832 380"
           role="img"
           aria-label={title}
-          style={{ touchAction: view.k > 1 ? 'pinch-zoom' : 'pan-y pinch-zoom', cursor: view.k > 1 ? 'grab' : undefined }}
+          style={{
+            touchAction: view.k > 1 ? 'pinch-zoom' : 'pan-y pinch-zoom',
+            cursor: view.k > 1 ? 'grab' : undefined,
+          }}
           onPointerDown={(e) => {
             drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false }
           }}
@@ -253,6 +261,30 @@ export function AtlasMap({
               )
             })}
             {origin?.point && links.map(drawLink)}
+            {pins?.items.map((pin) => {
+              const xy = pin.point && projection(pin.point)
+              if (!xy) return null
+              const active = pin.id === pins.active
+              return (
+                <circle
+                  key={pin.id}
+                  cx={xy[0]}
+                  cy={xy[1]}
+                  r={(active || hover === pin.id ? 6 : 3.4) / view.k}
+                  fill={active ? '#ba5b13' : '#543d29'}
+                  stroke="white"
+                  strokeWidth={1.2 / view.k}
+                  className="pickable"
+                  data-place={pin.id}
+                  onClick={() => {
+                    if (!drag.current.moved) {
+                      setHover(undefined)
+                      pins.pick(pin.id)
+                    }
+                  }}
+                />
+              )
+            })}
             {interactive &&
               [anchor, destination].map(
                 (p, i) =>
@@ -271,8 +303,8 @@ export function AtlasMap({
               )}
           </g>
         </svg>
-        <div ref={tip} className="map-hover" hidden={!hover || !current} aria-hidden="true">
-          <b>{current?.name}</b> {current?.label}
+        <div ref={tip} className="map-hover" hidden={!hover || (!current && !hoveredPin)} aria-hidden="true">
+          <b>{hoveredPin?.name ?? current?.name}</b> {hoveredPin?.label ?? current?.label}
           {current?.detail && <small>{current.detail}</small>}
         </div>
         {interactive && (

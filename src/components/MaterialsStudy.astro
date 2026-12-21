@@ -43,14 +43,14 @@ const leaders=keys.map(k=>{
 </div>
 </>:<>
  <div class="chapter"><h2>Supply concentration</h2><a href={mcs}>USGS · 2024 ↗</a></div>
- <div class="sector-concentration">
- <div><span>Production</span><span>Leader</span><span></span><span>First</span><span>Top 3</span></div>
- {leaders.map(({k,first,one,three})=><div>
+ <div class="sector-concentration" data-sort-columns="text text - number number">
+ <div data-sort-head><span>Production</span><span>Leader</span><span></span><span>First</span><span>Top 3</span></div>
+ {leaders.map(({k,first,one,three})=><div data-sort-row>
  <a href={'?country='+first.id+'&measure='+k+'#balance'}>{series[k][0]}</a>
  <span>{first.id==='COD'?'DR Congo':first.name}</span>
  <i><em style={'width:'+three+'%'}></em><em style={'width:'+one+'%'}></em></i>
- <a href={sources[series[k][3]]}>{one.toFixed(1)}%</a>
- <a href={sources[series[k][3]]}>{three.toFixed(1)}%</a>
+ <a data-sort-value={one} href={sources[series[k][3]]}>{one.toFixed(1)}%</a>
+ <a data-sort-value={three} href={sources[series[k][3]]}>{three.toFixed(1)}%</a>
  </div>)}
  </div>
  <p class="sub">Share of output from the largest producer and the three largest combined. Refined cobalt covers reporting countries outside the US.</p>

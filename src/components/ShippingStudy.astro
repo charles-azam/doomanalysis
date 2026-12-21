@@ -1,0 +1,23 @@
+---
+import Bars from './IndustryBars.astro'
+import {routeStudy,portSource,countSource} from '../model/shipping.ts'
+const un='https://unctad.org/system/files/official-document/rmt2025ch2_en.pdf#page=16'
+const maersk='https://investor.maersk.com/static-files/75fac9de-c2cc-421c-8eaf-17d5c5d86135#page=37'
+const detour='https://www.maersk.com/news/articles/2024/06/12/navigating-challenges-in-red-sea-and-beyond'
+const imf='https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade'
+---
+<div class="chapter"><h2>Container shipping</h2><a href={un}>UN Trade and Development ↗</a></div>
+<div class="en-pair">
+<Bars title="Liner capacity" source={un} caption="Share of world container slots · April 2025" rows={[['MSC',20],['Maersk',14],['CMA CGM',12],['COSCO',10],['Hapag-Lloyd',7]]} unit="%" digits={0}/>
+<Bars title="Maersk freight rates" source={maersk} caption="US$ per loaded forty-foot equivalent · Q4 2025 vs Q4 2024" rows={[['North–south',2891,'−17%'],['East–west',2081,'−24%'],['Intra-regional',1269,'−20%'],['All routes',2046,'−23%']]} digits={0}/>
+</div>
+<div class="chapter"><h2>The Red Sea detour</h2><a href={imf}>IMF · Jan–Feb 2024 vs 2023 ↗</a></div>
+<div class="en-pair en-notes">
+<p>Estimated trade volume through Suez fell <a href={imf}>50%</a> while traffic around the Cape of Good Hope rose <a href={imf}>74%</a> by volume. The map counts vessel transits separately.</p>
+<p>Maersk reported <a href={detour}>about 4,000 extra miles</a> per voyage. On a weekly service, each extra week of round-trip sailing would tie up one additional ship to maintain the same schedule.</p>
+</div>
+<details class="notes"><summary>Ports, passages &amp; routes</summary>
+<p><a href={routeStudy}>Verschuur &amp; Hall · Revised country dependencies</a> from <a href="https://www.nature.com/articles/s41467-025-65403-w">Verschuur, Lumma &amp; Hall (2025)</a>. Estimated dollar values for 2022 are divided by seaborne trade in the same direction. “All” includes land and air. Multiple passages can carry the same shipment. Landlocked countries can trade through foreign ports. Values are rounded and matched by passage name under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A British Virgin Islands export estimate for Mona Passage exceeds the maritime total and is omitted.</p>
+<p><a href={portSource}>IMF PortWatch · Ports</a> · Up to three ports per country or territory ranked by annual average vessel calls in 2019–25. The five leading previous and next calls use total vessel capacity. Commodity groups are estimates by volume. A stopover can be a transfer or refuelling stop. Connections show consecutive calls, without reconstructing ships’ paths or assigning a cargo destination.</p>
+<p><a href={countSource}>IMF PortWatch · Daily transits</a> · Annual sums of AIS-based crossing counts, 2019–25. A vessel can transit repeatedly. The crossing series covers more passages than the exposure estimates. Customs figures for shipbuilding and trade partners cover all transport modes.</p>
+</details>

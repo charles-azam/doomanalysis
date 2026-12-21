@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useState, type PointerEvent } from 'react'
 import { formatEnergy as fmt, unSource } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
@@ -135,18 +136,21 @@ export function Breakdown({
 }
 
 export function RankedMap({
+  year = 2024,
   marks,
   metric,
   id,
   units,
   pick,
 }: {
+  year?: number
   marks: Mark[]
   metric: string
   id: string
   units: string
   pick: (next: string) => void
 }) {
+  const rank = useRanking()
   const ranked = marks
     .filter((p): p is typeof p & { value: number } => p.value != null)
     .sort((a, b) => b.value - a.value)
@@ -162,20 +166,20 @@ export function RankedMap({
           interactive
           scale={scale}
           onPick={(next) => pick(next)}
-          title={metric + ' by country · 2024'}
+          title={metric + ' by country · ' + year}
         />
       </div>
       <div>
         <div className="en-line">
-          <b>Country or territory</b>
+          <b>{rank.heading('name', 'Country or territory', true)}</b>
           <small>
-            {units} · {ranked.length} observations
+            {rank.heading('value', units || 'Value')} · {ranked.length}
           </small>
         </div>
-        <div key={metric} className="scroll en-ranking">
-          {ranked.map((p, i) => (
+        <div key={metric + rank.key} className="scroll en-ranking">
+          {rank.sort(ranked, { name: (r) => r.name, value: (r) => r.value }).map((p) => (
             <button type="button" key={p.id} aria-pressed={id === p.id} onClick={() => pick(p.id)}>
-              <small>{i + 1}</small>
+              <small>{ranked.indexOf(p) + 1}</small>
               <span>{p.name}</span>
               <i>
                 <em style={{ width: (100 * Math.abs(p.value)) / peak + '%', background: scale.shade(p.value) }} />

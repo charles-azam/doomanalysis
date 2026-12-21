@@ -46,7 +46,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
   const [focus, choose] = useState('steel')
   const [hover, preview] = useState<string>()
   const active = hover ?? focus
-  const { input, use, selected, material, inputs, uses, routes, power } = traceSupply(active)
+  const { input, use, selected, material, inputs, uses, routes, power, transport } = traceSupply(active)
   const place = places.find((p) => p.id === id) ?? places[0]
   useEffect(() => {
     function read() {
@@ -121,19 +121,27 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
         </select>
       </div>
       <div className="supply-switch">
-        <button type="button" aria-pressed={!power} onClick={() => show(id, 'steel')}>
+        <button type="button" aria-pressed={!power && !transport} onClick={() => show(id, 'steel')}>
           Materials
         </button>
         <button type="button" aria-pressed={power} onClick={() => show(id, 'Grid electricity')}>
           Power & storage
         </button>
+        <button type="button" aria-pressed={transport} onClick={() => show(id, 'shipping')}>
+          Transport
+        </button>
         <span className="sub">
-          {power ? 'Generation and Li-ion exports' : 'Output unless marked'} · 2024 · Typical routes
+          {transport ? (
+            'Rail 2021 · Aviation 2023 · Other figures 2024'
+          ) : (
+            <>{power ? 'Generation and Li-ion exports' : 'Output unless marked'} · 2024</>
+          )}{' '}
+          · Typical routes
         </span>
       </div>
       <div className="supply-grid" onPointerLeave={() => preview(undefined)}>
         <h3>Inputs</h3>
-        <h3>{power ? 'Power & storage' : 'Materials'}</h3>
+        <h3>{transport ? 'Transport' : power ? 'Power & storage' : 'Materials'}</h3>
         <h3>Uses</h3>
         <div className="supply-inputs">
           {inputs.map(([key, label]) => (
@@ -154,7 +162,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
               unit = series[metric][1]
             return (
               <button key={slug} type="button" {...events(slug)} data-lit={selected.some((r) => r.slug === slug)}>
-                <b>{sectors[slug].name}</b>
+                <b>{slug === 'shipping' ? 'Shipping' : sectors[slug].name}</b>
                 <span>
                   {unit === 'USD' ? amount({ value: n, unit }) : sectorQuantity(n, unit)}
                   {n == null
@@ -188,7 +196,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
       <div className="supply-note">
         <a href={href}>
           {label}
-          {use === 'Transport' || use === 'Vehicles' ? '' : ' · ' + place.name} →
+          {use === 'Transport' ? '' : ' · ' + place.name} →
         </a>
         <span>
           {note} {source && <a href={source}>Source ↗</a>}

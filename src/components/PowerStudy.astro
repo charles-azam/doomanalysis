@@ -12,9 +12,9 @@ const grid='https://www.iea.org/news/rising-component-prices-and-supply-chain-pr
 ---
 <div class="chapter"><h2>Building electricity supply</h2>{!extended&&<a href="/industries/electricity/">Electricity rankings →</a>}</div>
 <p class="sub">US reference plants · Capital and lead time are model assumptions. Output uses the US fleet. Reliability uses the PJM grid.</p>
-<div class="en-table">
- <div><span>Technology</span><a href={eia}>Capital<br/>$/kW</a><a href={eia}>Lead<br/>years</a><a href={cf}>Capacity<br/>factor</a><a href={pjm}>Capacity<br/>credit</a></div>
- {plants.map(([name,cost,years,factor,credit])=><div><b>{name}</b><a href={eia}>${cost.toLocaleString('en-US')}</a><a href={eia}>{years}</a><a href={cf}>{factor==null?'—':factor+'%'}</a><a href={pjm}>{credit}%</a></div>)}
+<div class="en-table" data-sort-columns="text number number number number">
+ <div data-sort-head><span>Technology</span><span>Capital<br/>$/kW</span><span>Lead<br/>years</span><span>Capacity<br/>factor</span><span>Capacity<br/>credit</span></div>
+ {plants.map(([name,cost,years,factor,credit])=><div data-sort-row><b>{name}</b><a href={eia}>${cost.toLocaleString('en-US')}</a><a href={eia}>{years}</a><a href={cf}>{factor==null?'—':factor+'%'}</a><a href={pjm}>{credit}%</a></div>)}
 </div>
 <div class="en-pair en-notes">
  <p><a href={cf}>Capacity factor · US fleet, 2025</a><br/>Annual generation divided by the output of continuous full power. Solar and wind figures cover the wider technology class.</p>

@@ -1,0 +1,77 @@
+<script>
+  import { orderRows } from '../model/table-order.ts'
+
+  // Only opt-in server-rendered comparisons. A dash reserves a non-comparable column.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sort-columns]')) {
+    const table = root instanceof HTMLTableElement
+    const body = table ? root.tBodies[0] : root
+    const head = table ? root.tHead?.rows[0] : root.querySelector<HTMLElement>('[data-sort-head]')
+    if (!body || !head) continue
+    const rows = Array.from(body.querySelectorAll<HTMLElement>(table ? ':scope > tr' : ':scope > [data-sort-row]'))
+    if (rows.length < 2) continue
+    // Keep trailing totals, legends and aggregate rows in place.
+    const end = rows[rows.length - 1].nextSibling
+    const columns = root.dataset.sortColumns!.split(' ')
+    const controls: { header: Element; button: HTMLButtonElement }[] = []
+    Array.from(head.children).forEach((header, i) => {
+      const kind = columns[i]
+      if (kind !== 'text' && kind !== 'number') return
+      const values = rows.map(row => {
+        const cells = row instanceof HTMLDetailsElement ? row.querySelector('summary')! : row
+        const cell = cells.children[i] as HTMLElement
+        return cell.dataset.sortValue ?? cell.textContent ?? ''
+      })
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'table-sort'
+      // Keep unit labels on their own line.
+      for (const child of Array.from(header.childNodes)) {
+        if (!(child instanceof HTMLElement && child.tagName === 'SMALL')) button.append(child)
+      }
+      const label = header.getAttribute('title') ?? Array.from(button.childNodes, node => node.textContent).join(' ').trim()
+      button.setAttribute('aria-label', label)
+      button.title = 'Sort by ' + label
+      header.prepend(button)
+      controls.push({ header, button })
+      button.addEventListener('click', () => {
+        const descending = button.dataset.direction ? button.dataset.direction === 'ascending' : kind === 'number'
+        for (const control of controls) {
+          control.header.removeAttribute('aria-sort')
+          delete control.button.dataset.direction
+          control.button.removeAttribute('aria-pressed')
+          control.button.removeAttribute('aria-description')
+        }
+        const direction = descending ? 'descending' : 'ascending'
+        button.dataset.direction = direction
+        if (table) header.setAttribute('aria-sort', direction)
+        else {
+          button.setAttribute('aria-pressed', 'true')
+          button.setAttribute('aria-description', 'Sorted ' + direction)
+        }
+        for (const index of orderRows({ values, kind, descending })) body.insertBefore(rows[index], end)
+      })
+    })
+  }
+</script>
+<style is:global>
+  button.table-sort {
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    padding: .08rem 0;
+  }
+  button.table-sort::after {
+    content: '↕';
+    opacity: .58;
+    margin-left: .16em;
+    font: normal .8em system-ui, sans-serif;
+  }
+  button.table-sort[data-direction='ascending']::after { content: '↑'; opacity: 1 }
+  button.table-sort[data-direction='descending']::after { content: '↓'; opacity: 1 }
+  button.table-sort[data-direction], button.table-sort:hover { color: var(--link, #025f56) }
+  button.table-sort:hover { text-decoration: underline; text-underline-offset: .15em }
+  button.table-sort:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+  @media print { button.table-sort::after { display:none } }
+</style>

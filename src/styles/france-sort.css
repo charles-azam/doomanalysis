@@ -1,0 +1,36 @@
+.france .fr-head .fr-sort {
+  position: relative;
+  text-align: inherit;
+  color: var(--link);
+  white-space: nowrap;
+  padding-block: 0.38rem;
+  margin-block: -0.38rem;
+}
+.france .fr-head .fr-sort:hover,
+.france .fr-head .fr-sort:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.france .fr-sort[aria-pressed='true'] {
+  font-weight: bold;
+}
+.france .fr-sort span {
+  font-size: 0.86em;
+}
+@media (max-width: 760px) {
+  .france .fr-output .fr-sort span,
+  .france .fr-firm .fr-sort span {
+    position: absolute;
+    bottom: -0.2rem;
+    right: 0;
+    line-height: 1;
+  }
+  .france .fr-sort:first-child span,
+  .france .fr-firm .fr-sort:nth-child(2) span {
+    position: static;
+  }
+}
+.france .fr-head .fr-sort:first-child,
+.france .fr-firm .fr-sort:nth-child(2) {
+  text-align: left;
+}

@@ -81,6 +81,12 @@ Use `-- --refresh` to replace cached downloads. The build reads `sectors.json.gz
 `/atlas/sectors/{ISO3}.json`. Keep six-digit product comparisons separate from their broader
 Economy headings. Refined cobalt and uranium use international coverage excluding the US.
 
+Run `npm run atlas:transport` after refreshing Energy to rebuild the transport indicators,
+vehicle production (OICA PDF via `uv` and PyMuPDF), electric car sales shares and BACI equipment trade.
+Run `npm run atlas:shipping` to refresh the separate PortWatch and country dependency data.
+Both scripts cache downloads in `ATLAS_CACHE` or the temporary `doom-atlas` directory.
+Pass `-- --refresh` to replace cached sources. See [coverage](research/industry-coverage.md) for periods and exclusions.
+
 Industry pages at `/industries/` combine these series with the pinned Wikipedia tables. Edit the
 production stages, source links and companies in `src/data/atlas/industries.ts`. All of this research
 stays separate from Jev and the futures.

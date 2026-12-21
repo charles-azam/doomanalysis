@@ -1,0 +1,125 @@
+---
+import Bars from './IndustryBars.astro'
+
+const airbus = 'https://www.airbus.com/sites/default/files/2026-01/airbus-reports-793-commercial-aircraft-deliveries-in-2025-12012026.pdf#page=1'
+const boeing = 'https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Fourth-Quarter-Results/'
+const engines = 'https://www.iata.org/contentassets/85b59d951fc04c1c83fa2aab47824300/single-aisle-aircraft-engines-mro.pdf'
+const safran = 'https://www.safran-group.com/pressroom/safran-reports-excellent-financial-performance-2025-and-raises-its-2028-ambitions-2026-02-13'
+const pratt = 'https://www.rtx.com/news/news-center/2023/09/11/rtx-provides-update-on-pratt-whitney-gtf-fleet-updates-2023-and-2025-outlook'
+const cfm = 'https://www.cfmaeroengines.com/leap'
+const oag = 'https://www.oag.com/blog/air-travel-statistics-2025'
+const outlook = 'https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-june-2026/'
+const fuelSource = outlook + '#page=32'
+const profitSource = outlook + '#page=25'
+
+const makers = [
+  {name:'Airbus', source:airbus, backlog:8754, floor:false, families:[
+    ['A320',602,607], ['A220',75,93], ['A350',57,57], ['A330',32,36],
+  ]},
+  {name:'Boeing', source:boeing, backlog:6100, floor:true, families:[
+    ['737',265,447], ['787',51,88], ['777',14,35], ['767',18,30],
+  ]},
+] as const
+const scale = Math.max(...makers.flatMap(m => m.families.flatMap(([,prior,latest]) => [prior,latest])))
+const totals = makers.map(m => m.families.reduce((n,[,,latest]) => n + latest, 0))
+const combined = totals.reduce((a,b) => a+b, 0)
+
+// Engine options by aircraft family. The dash means no offering in that column.
+const options = [
+  ['Airbus A320neo','LEAP-1A','PW1100G'],
+  ['Boeing 737 MAX','LEAP-1B','—'],
+  ['COMAC C919','LEAP-1C','—'],
+  ['Airbus A220','—','PW1500G'],
+  ['Embraer E190/195-E2','—','PW1900G'],
+]
+
+const seats: [string,number][] = [
+  ['American Airlines',279.6], ['Delta Air Lines',246.9], ['Southwest',229.2], ['United Airlines',225.5], ['Ryanair',213.1],
+]
+const seatKm: [string,number][] = [
+  ['United Airlines',536.5], ['American Airlines',487.9], ['Delta Air Lines',483.7], ['Emirates',380.6], ['Southwest',290.8],
+]
+const distance = (name:string) => Math.round(1000 * seatKm.find(([airline])=>airline===name)![1] / seats.find(([airline])=>airline===name)![1]).toLocaleString('en-US')
+
+// IATA June 2026, tables 9 and 7. Both estimates refer to 2025.
+const gallons = 104
+const operatingProfit = 76.4
+const extraCost = gallons * 0.1
+const consumption: [string,number,number][] = [
+  ['2019',96,190], ['2020',52,80], ['2021',62,106], ['2022',76,215],
+  ['2023',92,269], ['2024',99,261], ['2025 est.',gallons,252],
+]
+---
+<div class="chapter"><h2>Commercial aircraft deliveries</h2><span class="sub">Aircraft by family · Share of Airbus and Boeing combined</span></div>
+<div class="en-pair">
+  {makers.map(({name,source,families,backlog,floor},i) =>
+    <section class="en-break" data-sort-columns="text - number number">
+      <div class="en-line">
+        <h3>{name}</h3>
+        <a href={source}>2025 · {totals[i]} aircraft ↗</a>
+      </div>
+      <div class="en-line">
+        <a href={source} class="share">{(100*totals[i]/combined).toFixed(1)}% of {combined.toLocaleString('en-US')}</a>
+        <div class="steel-key" data-sort-head><b>Family</b><i hidden></i><span>2024</span><span>2025</span></div>
+      </div>
+      {families.map(([model,prior,latest]) =>
+        <a class="steel-pair" data-sort-row href={source}>
+          <span>{model}</span>
+          <i class="en-double" aria-hidden="true">
+            <em style={'width:'+100*prior/scale+'%'}></em>
+            <em style={'width:'+100*latest/scale+'%'}></em>
+          </i>
+          <small>{prior}</small><b>{latest}</b>
+        </a>
+      )}
+      <p class="sub">Year-end backlog · <a href={source}>{floor?'Over ':''}{backlog.toLocaleString('en-US')} aircraft · {floor?'over '+Math.floor(backlog/totals[i]):(backlog/totals[i]).toFixed(1)} years</a> at the 2025 pace</p>
+    </section>
+  )}
+</div>
+<div class="chapter"><h2>Single-aisle engines</h2><a href={engines+'#page=5'}>IATA & Emerton · Engine options ↗</a></div>
+<div class="en-pair">
+  <table class="air-engines" data-sort-columns="text text text">
+    <thead><tr><th>Aircraft</th><th>CFM</th><th>Pratt & Whitney</th></tr></thead>
+    <tbody>{options.map(([model,leap,gtf]) =>
+      <tr>
+        <th scope="row"><a href={engines+'#page=5'}>{model}</a></th>
+        <td>{leap==='—'?leap:<a href={cfm}>{leap}</a>}</td><td>{gtf==='—'?gtf:<a href={engines+'#page=2'}>{gtf}</a>}</td>
+      </tr>
+    )}</tbody>
+  </table>
+  <section class="en-read">
+    <h3>New engines</h3>
+    <p><a href={cfm}>GE Aerospace and Safran</a> each own half of CFM. It delivered <a href={safran}>1,802 LEAP engines in 2025</a>, up from <a href={safran}>1,407 in 2024</a>.</p>
+    <h3>Maintenance capacity</h3>
+    <p>A <a href={pratt}>powder metal defect</a> forced extra engine inspections. In March 2025, <a href={engines+'#page=10'}>648 aircraft, 28% of the Pratt & Whitney GTF fleet</a>, were in storage for inspections or other technical reasons.</p>
+  </section>
+</div>
+
+<div class="chapter"><h2>Airline capacity</h2><a href={oag}>OAG · 2025 schedules ↗</a></div>
+<div class="en-pair">
+  <Bars title="Seats offered" caption="World leaders · Million seats" source={oag} rows={seats}/>
+  <Bars title="Seats × distance" caption="World leaders · Billion seat-kilometres" source={oag} rows={seatKm}/>
+</div>
+<p class="sub">Average distance per seat · <a href={oag}>United {distance('United Airlines')} km</a> · <a href={oag}>Southwest {distance('Southwest')} km</a> · Includes empty seats.</p>
+
+<div class="chapter"><h2>Jet fuel</h2><a href="/industries/oil/?measure=refinery#balance">Oil refining by country →</a></div>
+<div class="en-pair">
+  <Bars title="Global airline fuel use" source={fuelSource} caption="IATA · Billion US gallons and annual fuel bill" rows={consumption.map(([year,n,cost])=>[year,n,'$'+cost+'B'])}/>
+  <section class="en-read">
+    <h3>Operating costs</h3>
+    <p>Fuel accounted for <a href={fuelSource}>25.4% of airline operating costs</a> in IATA’s 2025 estimate. Jet fuel averaged <a href={fuelSource}>$90 per barrel</a>, including a <a href={fuelSource}>$21 premium over crude oil</a>.</p>
+    <h3>Illustration · 10¢ more per gallon</h3>
+    <p>At <a href={fuelSource}>{gallons} billion gallons</a> a year, the extra <a href={fuelSource}><b>${extraCost.toFixed(1)} billion</b></a> equals <a href={profitSource}>{(100*extraCost/operatingProfit).toFixed(1)}% of the industry’s estimated ${operatingProfit} billion operating profit</a>.</p>
+    <small>Fixed fuel volume and fares, before hedging. IATA · June 2026.</small>
+  </section>
+</div>
+<style>
+  .share {font-size: .94rem}
+  .air-engines {width:100%;border-collapse:collapse;font-size:.96rem;line-height:1.2}
+  .air-engines :is(th,td) {text-align:right;padding:.4rem 0 .4rem .3rem;border-bottom:1px solid var(--fine);font-weight:normal}
+  .air-engines th:first-child {text-align:left;padding-left:0}
+  .air-engines thead {font-size:.9rem;color:var(--soft)}
+  .air-engines tbody a {text-decoration:none}
+  .air-engines tbody tr:hover {background:var(--wash)}
+  @media(max-width:440px){.air-engines {font-size:.86rem}.air-engines thead{font-size:.82rem}}
+</style>

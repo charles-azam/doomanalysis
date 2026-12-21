@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef } from 'react'
 import { mapScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
@@ -32,6 +33,7 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
     })
     return () => cancelAnimationFrame(frame)
   }, [measures])
+  const rank = useRanking()
   const m = measures[index]
   const marks = m.places.map((row) => ({ ...row, label: format({ measure: m, value: row.value }) }))
   const scale = mapScale({ values: marks.map((p) => p.value), unit: m.company ? '% of revenue' : m.unit })
@@ -91,13 +93,22 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
         </p>
         <div className="duo">
           <div>
-            <AtlasMap scale={scale} marks={marks} chosen={active.id} onPick={select} title={m.title + ' · ' + m.period} />
+            <AtlasMap
+              scale={scale}
+              marks={marks}
+              chosen={active.id}
+              onPick={select}
+              title={m.title + ' · ' + m.period}
+            />
             <div className="focus-row">
               <a
                 href={
                   base +
                   (m.publisher === 'World Bank'
-                    ? '&metric=' + (m.code === 'forest-change' ? 'AG.LND.FRST.K2' : m.code) + '&year=' + m.period.slice(-4)
+                    ? '&metric=' +
+                      (m.code === 'forest-change' ? 'AG.LND.FRST.K2' : m.code) +
+                      '&year=' +
+                      m.period.slice(-4)
                     : '')
                 }
               >
@@ -119,13 +130,18 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
           </div>
           <div>
             <div className="foot">
-              <b>{m.company ? 'Manufacturer' : 'Country or territory'}</b>
-              <small>{m.total && m.unit[0] !== '%' ? (m.company ? 'Revenue · share' : 'Output · share') : m.unit}</small>
+              <b>{rank.heading('name', m.company ? 'Manufacturer' : 'Country or territory', true)}</b>
+              <small>
+                {rank.heading(
+                  'value',
+                  m.total && m.unit[0] !== '%' ? (m.company ? 'Revenue · share' : 'Output · share') : m.unit,
+                )}
+              </small>
             </div>
-            <div className="scroll leaders" key={m.code}>
-              {m.entries.map((e, i) => (
+            <div className="scroll leaders" key={m.code + rank.key}>
+              {rank.sort(m.entries, { name: (e) => e.name, value: (e) => e.value }).map((e) => (
                 <div className={'rankline ' + (e.id === active.id ? 'selected' : '')} key={e.name}>
-                  <small>{i + 1}</small>
+                  <small>{m.entries.indexOf(e) + 1}</small>
                   <button type="button" disabled={!marks.some((p) => p.id === e.id)} onClick={() => select(e.id!)}>
                     {e.name}
                   </button>

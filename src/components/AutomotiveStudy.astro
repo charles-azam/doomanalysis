@@ -1,0 +1,163 @@
+---
+const markLines = 'https://www.marklines.com/en/statistics/sales/sales_ranking_2025'
+const sne = 'https://www.sneresearch.com/en/insight/release_view/589/page/72'
+const outlook = 'https://www.iea.org/reports/global-ev-outlook-2026/'
+const stock = outlook + 'trends-in-electric-cars/'
+const trade = outlook + 'manufacturing-and-trade'
+const packs = outlook + 'electric-vehicle-batteries'
+const industry = 'https://www.iea.org/files/0b32e014-f1c6-43f6-9c9f-ee9bfc8c2e65/Whatnextfortheglobalcarindustry.pdf'
+const cost = industry + '#page=111'
+const motor = industry + '#page=133'
+const clepa = 'https://www.clepa.eu/wp-content/uploads/2025/06/Statement_export-restrictions-by-China-rare-earths_PR_June-2025-CLEPA.pdf#page=1'
+// Independent panels. Use the share in each provider's annual table, never divide one panel by the other.
+const markets = [
+  {
+    title: 'All powertrains',
+    caption: 'MarkLines · Sales by group, including estimates',
+    source: markLines,
+    rows: [
+      ['Toyota', 10.81, 11.8],
+      ['Volkswagen', 8.65, 9.5],
+      ['Hyundai–Kia', 6.91, 7.6],
+      ['Stellantis', 5.36, 5.9],
+      ['General Motors', 4.36, 4.8],
+      ['BYD', 4.20, 4.6],
+    ],
+  },
+  {
+    title: 'Battery electric & plug-in hybrid',
+    caption: 'SNE Research · 21.47M deliveries across 80 countries',
+    source: sne,
+    rows: [
+      ['BYD', 4.12, 19.2],
+      ['Geely', 2.23, 10.4],
+      ['Tesla', 1.64, 7.6],
+      ['Volkswagen', 1.42, 6.6],
+      ['SAIC', 1.22, 5.7],
+      ['Changan', 0.90, 4.2],
+    ],
+  },
+] as const
+const comparisons = [
+  {
+    title: 'Electric share of passenger cars',
+    caption: 'IEA · Battery electric and plug-in hybrid · 2025',
+    source: stock,
+    labels: ['New sales', 'On the road'],
+    max: 100,
+    rows: [['China', 55, 13], ['Europe', 28, 5], ['World', 25, 5]],
+    format: (n: number) => n + '%',
+  },
+  {
+    title: 'Premium for a battery electric SUV',
+    caption: 'IEA estimates · Small SUV vs combustion model · 2024',
+    source: cost,
+    labels: ['Price', 'Factory cost'],
+    max: 14000,
+    rows: [['Germany', 14000, 6200], ['China', 2700, 2200]],
+    format: (n: number) => '$' + n.toLocaleString('en-US'),
+  },
+] as const
+---
+<div class="chapter" id="automakers">
+  <h2>Vehicle manufacturers</h2>
+  <span class="sub">2025 · Volume and share of each market</span>
+</div>
+<div class="en-pair">
+  {markets.map(market => (
+    <section class="en-break automakers" data-sort-columns="text - number number">
+      <h3>{market.title}</h3>
+      <p class="sub"><a href={market.source}>{market.caption} ↗</a></p>
+      <div class="maker-key" data-sort-head><span>Group</span><span></span><span>Sales</span><span>Share</span></div>
+      {market.rows.map(([company, sales, share]) => (
+        <a data-sort-row href={market.source}>
+          <span>{company}</span>
+          <i><em style={'width:' + share * 5 + '%'}></em></i>
+          <b>{sales.toFixed(2)}M</b><small>{share.toFixed(1)}%</small>
+        </a>
+      ))}
+    </section>
+  ))}
+</div>
+<p class="sub">Bars share a 0–20% scale. Each survey uses its own market coverage and group definitions.</p>
+
+<div class="chapter">
+  <h2>Electric cars</h2>
+  <a href={trade}>IEA · Nearly 22 million built in 2025 ↗</a>
+</div>
+<div class="en-pair">
+  {comparisons.map(chart => (
+    <section class="auto-pair" data-sort-columns="text - number number">
+      <h3>{chart.title}</h3>
+      <p class="sub"><a href={chart.source}>{chart.caption} ↗</a></p>
+      <div class="auto-row key" data-sort-head>
+        <span>Market</span><span></span><span>{chart.labels[0]}</span><span>{chart.labels[1]}</span>
+      </div>
+      {chart.rows.map(([region, first, second]) => (
+        <a data-sort-row class="auto-row" href={chart.source}>
+          <span>{region}</span>
+          <span aria-hidden="true">
+            <i style={'width:' + 100 * first / chart.max + '%'}></i>
+            <i style={'width:' + 100 * second / chart.max + '%'}></i>
+          </span>
+          <b>{chart.format(first)}</b><span>{chart.format(second)}</span>
+        </a>
+      ))}
+    </section>
+  ))}
+</div>
+<div class="en-pair en-notes">
+  <p>China built <a href={trade}>16 million electric cars</a> in 2025 and exported <a href={trade}>over 2.5 million</a>. Globally, electric cars displaced an estimated <a href={stock}>1.2 million barrels of oil per day</a>.</p>
+  <p>The IEA weights models by local sales. Batteries averaged <a href={industry + '#page=112'}>68 kWh in Germany and 60 kWh in China</a>. Factory cost covers parts and assembly. Trim and pricing strategies also affect the retail premium.</p>
+</div>
+
+<div class="chapter"><h2>Two constraints on production</h2></div>
+<div class="en-pair en-read">
+  <section>
+    <h3><a href="/industries/batteries/">Battery packs →</a></h3>
+    <p>One million cars with <a href={packs}>70 kWh packs</a> would require <a href={packs}>70 GWh</a>, roughly <a href={packs}>6%</a> of the <a href={packs}>1.2 TWh</a> of batteries fitted to electric vehicles worldwide in 2025.</p>
+  </section>
+  <section>
+    <h3><a href="/industries/critical-minerals/?measure=rareEarth">Motor magnets →</a></h3>
+    <p>Motors account for about <a href={motor}>5% of manufacturing cost</a>. Chinese restrictions on rare earths and magnets <a href={clepa}>halted European production lines in 2025</a>. <a href={motor}>Induction motors</a> avoid rare earths at the cost of lower power density and efficiency.</p>
+  </section>
+</div>
+<style>
+  .maker-key {display:grid;gap:.45rem;text-align:right;font-size:.81rem;color:var(--soft);border-bottom:1px solid var(--fine)}
+  .maker-key span:first-child {text-align:left}
+  .maker-key, :global(.energy-page) .automakers > a:has(small) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 3.8rem 3.1rem;
+  }
+  :global(.energy-page) .automakers > a > span { white-space: normal }
+  .automakers b {
+    color: var(--soft);
+    font-size: .9rem;
+  }
+  .automakers small {
+    color: inherit;
+    font-weight: bold;
+    font-size: inherit;
+  }
+  .auto-row {
+    display: grid;
+    grid-template-columns: 4.6rem minmax(0, 1fr) 4.1rem 5.5rem;
+    align-items: center;
+    gap: .35rem;
+    font-size: .97rem;
+    border-bottom: 1px solid var(--fine);
+    padding: .38rem 0;
+    text-align: right;
+  }
+  .auto-row > :first-child { text-align: left }
+  .auto-row.key { color: var(--soft); font-size: .86rem; padding-top: 0 }
+  .auto-pair a.auto-row { color: inherit; text-decoration: none }
+  .auto-pair a.auto-row:hover { background: var(--wash) }
+  .auto-row i { display: block; height: .42rem; background: #347b6d }
+  .auto-row i + i { background: #a4b9b2; margin-top: .13rem }
+  .auto-row > :nth-child(3) { color: var(--link); font-weight: bold }
+  @media (max-width: 460px) {
+    .maker-key, :global(.energy-page) .automakers > a:has(small) { grid-template-columns: 1.5fr .8fr 3.3rem 2.8rem }
+    .auto-row { grid-template-columns: 4.1rem minmax(0, 1fr) 3.45rem 4.85rem; gap: .23rem; font-size: .9rem }
+    .auto-row.key { font-size: .8rem }
+  }
+</style>

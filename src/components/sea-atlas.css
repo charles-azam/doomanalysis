@@ -1,0 +1,167 @@
+.sea {
+  border-top: 1px solid #222;
+  margin: 1rem 0 2rem;
+  scroll-margin-top: 7rem;
+}
+.sea .sea-controls {
+  margin: 0.5rem 0 1rem;
+  gap: 0.45rem;
+}
+.sea-controls button {
+  padding: 0.32rem 0.58rem;
+  color: var(--soft);
+  border-bottom: 1px solid var(--fine);
+}
+.sea button[aria-pressed='true'],
+.sea button:hover {
+  background: var(--wash);
+  color: var(--link);
+}
+.sea-controls button[aria-pressed='true'] {
+  border-color: var(--link);
+  font-weight: bold;
+}
+.sea .sea-title {
+  margin-bottom: 1rem;
+}
+.sea .sea-title select {
+  font-size: 1.17rem;
+  font-weight: bold;
+  max-width: 100%;
+  color: var(--link);
+}
+.sea-title a,
+.sea-counts > a,
+.sea-foot,
+.sea-main > section > a {
+  font-size: 0.94rem;
+}
+.sea-main {
+  align-items: start;
+}
+.sea-main h3 {
+  margin: 0 0 0.45rem;
+}
+.sea-counts {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--fine);
+  padding-top: 0.6rem;
+}
+.sea-counts > div {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+.sea-counts > div a {
+  display: grid;
+  grid-template-rows: auto 2.25rem auto;
+  text-align: center;
+  align-items: end;
+  line-height: 1.25;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+.sea-counts i {
+  width: 55%;
+  margin: auto auto 0;
+  background: #48796d;
+}
+.sea-counts b {
+  font-weight: normal;
+}
+.sea .sea-ranks {
+  max-height: 21rem;
+}
+.sea-ranks button,
+.sea-peers > button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 4.1rem 3.8rem;
+  gap: 0.45rem;
+  padding: 0.37rem 0.12rem;
+  text-align: right;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  border-bottom: 1px solid var(--fine);
+}
+.sea-ranks button span:first-child,
+.sea-peers > button span:first-of-type {
+  text-align: left;
+  color: var(--link);
+}
+.sea-ranks i {
+  background: #eeefea;
+}
+.sea-ranks em {
+  height: 0.52rem;
+  background: #347b6d;
+  display: block;
+}
+.sea-ranks b {
+  font-weight: normal;
+}
+.sea-peers > button {
+  grid-template-columns: 1.2rem 1fr 1fr;
+}
+.sea-peers {
+  margin: 0.85rem 0;
+}
+.sea-main > section > small {
+  display: block;
+  margin-top: 0.5rem;
+  line-height: 1.35;
+}
+.sea-foot,
+.sea-foot > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+}
+.sea-foot {
+  justify-content: space-between;
+  border-top: 1px solid var(--fine);
+  padding-top: 0.75rem;
+}
+.sea-foot button {
+  color: var(--link);
+}
+@media (max-width: 980px) {
+  .sea-ranks button {
+    grid-template-columns: minmax(0, 1.6fr) 0.55fr 3.7rem 3.2rem;
+    font-size: 0.86rem;
+    gap: 0.28rem;
+  }
+  .sea-counts > div a {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 760px) {
+  .sea .sea-controls {
+    font-size: 0.95rem;
+  }
+  .sea .sea-ranks {
+    max-height: 13rem;
+  }
+  .sea-counts > div a {
+    font-size: clamp(0.72rem, 3.3vw, 0.93rem);
+  }
+  .sea-counts > div {
+    gap: 0.12rem;
+  }
+  .sea-main .sea-counts {
+    margin-top: 0.7rem;
+  }
+  .sea .sea-controls button {
+    padding: 0.35rem 0.4rem;
+  }
+}
+
+.sea-peers .rank-controls > :first-child {
+  margin: 0;
+}
+.sea-peers .rank-controls > :last-child {
+  margin-left: auto;
+}

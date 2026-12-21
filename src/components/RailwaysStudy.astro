@@ -1,0 +1,119 @@
+---
+const uic = 'https://uic.org/media-files/2026-10/Table_2024.pdf'
+const art = 'https://www.autorite-transports.fr/wp-content/uploads/2026/06/art-bilan-ferroviaire-france-europe-2024.pdf'
+const steel = 'https://rails.arcelormittal.com/profiles/transport-rails/european-standards/rail-uic60-60e1/'
+const terminal = 'https://www.networkrailmediacentre.co.uk/news/southampton-freight-upgrade-completed'
+const sci = 'https://www.sci.de/shop/productfiles/p18/WorldwideRollingStockManufacturers2025readingsample.pdf#page=10'
+const crrc = 'https://www.crrcgc.cc/en/2025-02/13/article_2025021317203082305.html'
+const alstom = 'https://www.alstom.com/press-releases-news/2025/3/alstom-delivers-500th-electric-locomotive-indian-railways-its-madhepura-site'
+const siemens = 'https://press.siemens.com/global/en/pressrelease/milestone-eu3-billion-project-siemens-hands-over-first-locomotives-commercial'
+
+// UIC's 2024 column. Line km, million passenger-km, million tonne-km.
+// Published global totals differ slightly from the sum of rounded regional values.
+const world = [1168354, 4195012, 11805258]
+const regions: [string, number[]][] = [
+  ['Asia Pacific', [454947, 3466925, 7927790]],
+  ['Americas', [343021, 73150, 3129605]],
+  ['Europe', [258113, 549159, 546581]],
+  ['Africa', [79682, 57170, 140986]],
+  ['Middle East', [32591, 48607, 60296]],
+]
+const metrics = [['Lines','km'],['Passengers','bn passenger-km'],['Freight','bn tonne-km']]
+const format = (n: number, column: number) => (column === 0 ? n : n / 1000).toLocaleString('en-US', {maximumFractionDigits: 1})
+const electric = [
+  {title:'Electrified lines', share:62, page:4},
+  {title:'Electric train-km', share:78, page:5},
+]
+const topTen = 45.4
+const market = 64.6
+const concentration = 100 * topTen / market
+const routeKm = 100
+const kgPerMetre = 60.21
+const tonnes = routeKm * 4 * kgPerMetre
+---
+<div class="chapter"><h2>Rail traffic by region</h2><a href={uic}>UIC · 2024 ↗</a></div>
+<p class="sub">Bars show world shares · Passenger-km count people × distance travelled. Tonne-km count freight mass × distance hauled.</p>
+<table class="rail-traffic" data-sort-columns="text number number number">
+  <thead>
+    <tr>
+      <th scope="col">Region</th>
+      {metrics.map(([title,unit])=><th scope="col">{title}<small>{unit}</small></th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {regions.map(([region,values])=>
+      <tr>
+        <th scope="row">{region}</th>
+        {values.map((n,i)=>{
+          const share=100*n/world[i]
+          return <td data-sort-value={n}><a href={uic}>
+            <span>{format(n,i)}</span>
+            <small><i aria-hidden="true"><em style={'width:'+share+'%'}></em></i>{share.toFixed(1)}%</small>
+          </a></td>
+        })}
+      </tr>
+    )}
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">World</th>{world.map((n,i)=><td><a href={uic}>{format(n,i)}</a></td>)}</tr>
+  </tfoot>
+</table>
+<div class="chapter"><h2>Rail infrastructure & equipment</h2></div>
+<div class="en-pair">
+  <section class="en-read">
+    <h3>Electric rail in France</h3>
+    <p class="sub"><a href={art+'#page=4'}>French Transport Regulatory Authority · 2024 ↗</a></p>
+    {electric.map(({title,share,page})=>
+      <a href={art+'#page='+page} class="rail-ratio">
+        <span>{title}</span><i><em style={'width:'+share+'%'}></em></i><b>{share}%</b>
+      </a>
+    )}
+    <p>One kilometre of line counts once in the network. Every train that runs over it adds another train-km.</p>
+    <h3>Freight capacity at Southampton</h3>
+    <p>Longer sidings, new track and signals raised the train length limit at Redbridge from <a href={terminal}>520 to 775 m</a> in 2021. With six longer trains a day and 14 extra containers each, <a href={terminal}>Network Rail estimated room for 84 more containers daily</a>. <a href="/industries/shipping/?country=GBR#ports">UK ports →</a></p>
+  </section>
+  <section class="en-read">
+    <h3>Rolling stock manufacturers</h3>
+    <p class="sub"><a href={sci}>SCI Verkehr · Global new vehicle revenue · 2024 ↗</a></p>
+    <a class="rail-ratio" href={sci}><span>Top ten suppliers</span><i><em style={'width:'+concentration+'%'}></em></i><b>{concentration.toFixed(1)}%</b></a>
+    <p>The ten largest suppliers accounted for <a href={sci}>€{topTen}bn of €{market}bn</a> in estimated sales.</p>
+    <h3><a href={sci}>Top three by revenue ↗</a></h3>
+    <ol class="rail-firms">
+      <li><a href={crrc}>CRRC</a> designed its CR450 prototype for <a href={crrc}>400 km/h</a> service.</li>
+      <li><a href={alstom}>Alstom</a> delivered the <a href={alstom}>500th of 800</a> electric freight locomotives to Indian Railways in March 2025.</li>
+      <li><a href={siemens}>Siemens Mobility</a> handed over its first D9s in May 2026. India’s <a href={siemens}>€3bn order for 1,200 locomotives</a> includes <a href={siemens}>35 years of maintenance</a>.</li>
+    </ol>
+  </section>
+</div>
+<details class="notes">
+  <summary>Steel for a double-track line</summary>
+  <p>For {routeKm} km of double track, four rails at <a href={steel}>{kgPerMetre} kg/m</a> weigh <a href={steel}><b>{tonnes.toLocaleString('en-US')} tonnes</b></a> in total. This example uses ArcelorMittal’s 60E1 rail profile and excludes sidings and switches.</p>
+</details>
+
+<style>
+.rail-traffic {width:100%; table-layout:fixed; border-collapse:collapse; margin:.8rem 0 1.5rem; text-align:right}
+.rail-traffic th, .rail-traffic td {vertical-align:middle; padding:.38rem .55rem; border-bottom:1px solid var(--fine)}
+.rail-traffic th:first-child {text-align:left; width:17%; padding-left:0}
+.rail-traffic tbody th {font-weight:normal}
+.rail-traffic thead th {vertical-align:top}
+.rail-traffic small {display:block; color:var(--soft); font-weight:normal; line-height:1.2}
+.rail-traffic td a {display:block; color:inherit; text-decoration:none}
+.rail-traffic td a:hover, .rail-ratio:hover {background:var(--wash)}
+.rail-traffic td small {display:grid; grid-template-columns:1fr 3.2rem; align-items:center}
+.rail-traffic i,.rail-ratio i {display:block; background:#efefeb; height:.5rem}
+.rail-traffic em,.rail-ratio em {display:block; height:100%; background:#347b6d}
+.rail-traffic tfoot {font-weight:bold; border-top:1px solid #222}
+.rail-ratio {display:grid; grid-template-columns:9rem 1fr 3.6rem; gap:.3rem; align-items:center; padding:.3rem 0; border-bottom:1px solid var(--fine); text-decoration:none; color:inherit}
+.rail-ratio b {text-align:right}
+.rail-firms {padding-left:1.2rem; margin:.4rem 0; list-style:decimal}
+.rail-firms li {margin:.3rem 0}
+@media(max-width:600px){
+  .rail-traffic{font-size:clamp(.76rem,3.55vw,.96rem)}
+  .rail-traffic th,.rail-traffic td {padding:.37rem .14rem}
+  .rail-traffic th:first-child {width:20%}
+  .rail-traffic small {font-size:.92em}
+  .rail-traffic td small {grid-template-columns:1fr 3.08em}
+  .rail-traffic thead small{overflow-wrap:anywhere}
+  .rail-ratio {grid-template-columns:8.8rem 1fr 3rem}
+}
+</style>

@@ -55,6 +55,10 @@ export const commonNames: Record<string, string> = {
   '7601': 'Unwrought aluminium',
 }
 export function industryFor(code: string) {
+  if (code === '8609' || code.startsWith('89')) return 'shipping'
+  if (code.startsWith('86') || code === '7302') return 'railways'
+  if (['8702', '8703', '8704', '8708'].includes(code.slice(0, 4))) return 'automotive'
+  if (code.startsWith('88') || code === '8411') return 'aviation'
   if (code === '850231') return 'wind'
   if (code === '854142' || code === '854143') return 'solar'
   if (code.startsWith('8507')) return 'batteries'

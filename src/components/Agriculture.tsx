@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { magnitudeScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
@@ -110,6 +111,8 @@ function Trends({ harvest, place }: { harvest: Harvest; place: string }) {
 }
 
 function Corridors({ data, places, id }: { data: Market; places: Places; id: string }) {
+  const incoming = useRanking(),
+    outgoing = useRanking()
   const country = data.countries.find((r) => r.id === id)
   const lists = country ? (['imports', 'exports'] as const) : (['world'] as const)
   return (
@@ -118,6 +121,9 @@ function Corridors({ data, places, id }: { data: Market; places: Places; id: str
         const inbound = side === 'imports',
           world = side === 'world'
         const flows = world ? data.routes : data.routes.filter((r) => r[inbound ? 1 : 0] === id)
+        const rank = inbound ? incoming : outgoing
+        const title = ([seller, buyer]: Market['routes'][number]) =>
+          world ? places[seller].name + ' → ' + places[buyer].name : places[inbound ? seller : buyer].name
         const total = world ? data.trade : country?.[side]
         return (
           <section key={side}>
@@ -127,41 +133,48 @@ function Corridors({ data, places, id }: { data: Market; places: Places; id: str
                 {world ? 'World trade' : inbound ? 'Imports' : 'Exports'} · {usd(total)}
               </a>
             </div>
-            <div className="scroll" key={id + data.code}>
-              {flows.map(([seller, buyer, value]) => {
-                const text = world
-                  ? places[seller].name + ' → ' + places[buyer].name
-                  : places[inbound ? seller : buyer].name
-                const url =
-                  places[seller].inAtlas && places[buyer].inAtlas
-                    ? '/economy/?country=' +
-                      (id || buyer) +
-                      '&partner=' +
-                      (id === seller ? buyer : seller) +
-                      '&product=' +
-                      data.code +
-                      '#products'
-                    : baci
-                return (
-                  <a
-                    key={seller + buyer}
-                    href={url}
-                    title={
-                      places[seller].name +
-                      ' → ' +
-                      places[buyer].name +
-                      ' · ' +
-                      amount({ value, unit: 'USD', full: true })
-                    }
-                  >
-                    <span>{text} ↗</span>
-                    <b>{usd(value)}</b>
-                    <span style={{ backgroundSize: (100 * value) / (total || 1) + '% 100%' }}>
-                      {pct((100 * value) / (total || 1))}
-                    </span>
-                  </a>
-                )
-              })}
+            <div className="rank-controls">
+              {rank.heading('name', world ? 'Route' : 'Country', true)}
+              {rank.heading('value', 'US$')}
+              {rank.heading('share', 'Share')}
+            </div>
+            <div className="scroll" key={id + data.code + rank.key}>
+              {rank
+                .sort(flows, { name: title, value: (r) => r[2], share: (r) => r[2] })
+                .map(([seller, buyer, value]) => {
+                  const text = world
+                    ? places[seller].name + ' → ' + places[buyer].name
+                    : places[inbound ? seller : buyer].name
+                  const url =
+                    places[seller].inAtlas && places[buyer].inAtlas
+                      ? '/economy/?country=' +
+                        (id || buyer) +
+                        '&partner=' +
+                        (id === seller ? buyer : seller) +
+                        '&product=' +
+                        data.code +
+                        '#products'
+                      : baci
+                  return (
+                    <a
+                      key={seller + buyer}
+                      href={url}
+                      title={
+                        places[seller].name +
+                        ' → ' +
+                        places[buyer].name +
+                        ' · ' +
+                        amount({ value, unit: 'USD', full: true })
+                      }
+                    >
+                      <span>{text} ↗</span>
+                      <b>{usd(value)}</b>
+                      <span style={{ backgroundSize: (100 * value) / (total || 1) + '% 100%' }}>
+                        {pct((100 * value) / (total || 1))}
+                      </span>
+                    </a>
+                  )
+                })}
               {!flows.length && <p className="sub">No recorded flows.</p>}
             </div>
           </section>
@@ -184,6 +197,7 @@ function Detail({
 }) {
   const { id, lens } = view
   const [preview, setPreview] = useState('')
+  const rank = useRanking()
   const ordered = ranking({ data, lens })
   const top = ordered[0]?.value || 1
   const scale = magnitudeScale({ peak: top, unit: titles[lens] + (lens === 'tonnes' ? ' · tonnes' : ' · US$') })
@@ -226,26 +240,33 @@ function Detail({
             </b>
             <a href={source(lens)}>{lens === 'tonnes' ? 'FAO · tonnes' : 'BACI · US$'} ↗</a>
           </div>
-          <div className="scroll" key={lens} onPointerLeave={() => setPreview('')}>
-            {ordered.map((row, i) => (
-              <button
-                type="button"
-                className={'rankline ' + (row.id === id ? 'selected' : '')}
-                key={row.id}
-                onClick={() => pick(row.id)}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') setPreview(row.id)
-                }}
-              >
-                <small>{i + 1}</small>
-                <span>{places[row.id].name}</span>
-                <i>
-                  <em style={{ width: (row.value / top) * 100 + '%', background: scale.shade(row.value) }} />
-                </i>
-                <b>{format(row.value, lens)}</b>
-                <small>{pct(row.share)}</small>
-              </button>
-            ))}
+          <div className="rank-controls">
+            {rank.heading('name', 'Country', true)}
+            {rank.heading('value', lens === 'tonnes' ? 'Tonnes' : 'US$')}
+            {rank.heading('share', 'Share')}
+          </div>
+          <div className="scroll" key={lens + rank.key} onPointerLeave={() => setPreview('')}>
+            {rank
+              .sort(ordered, { name: (r) => places[r.id].name, value: (r) => r.value, share: (r) => r.share })
+              .map((row) => (
+                <button
+                  type="button"
+                  className={'rankline ' + (row.id === id ? 'selected' : '')}
+                  key={row.id}
+                  onClick={() => pick(row.id)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setPreview(row.id)
+                  }}
+                >
+                  <small>{ordered.indexOf(row) + 1}</small>
+                  <span>{places[row.id].name}</span>
+                  <i>
+                    <em style={{ width: (row.value / top) * 100 + '%', background: scale.shade(row.value) }} />
+                  </i>
+                  <b>{format(row.value, lens)}</b>
+                  <small>{pct(row.share)}</small>
+                </button>
+              ))}
           </div>
         </div>
       </div>
@@ -368,15 +389,26 @@ export function Agriculture({ goods, places, initial }: { goods: Product[]; plac
     if (g.full.toLowerCase().includes(term)) return 3
     return 4
   }
-  const results = term
+  const rank = useRanking('')
+  const matching = term
     ? goods.filter((g) => match(g) < 4).sort((a, b) => match(a) - match(b))
     : staples.includes(code)
       ? main
       : [product, ...main]
+  const results = rank.sort(matching, {
+    name: (r) => r.name,
+    harvest: (r) => r.tonnes,
+    trade: (r) => r.trade,
+    producer: (r) => r.producer?.share,
+    seller: (r) => r.seller?.share,
+    buyer: (r) => r.buyer?.share,
+  })
   return (
     <div className="farm">
       <div className="crop-line crop-search">
-        <span>{productYear} · Leading countries by world share</span>
+        <span>
+          {productYear} · Leading countries by world share · <a href={fao}>FAO ↗</a> · <a href={baci}>BACI ↗</a>
+        </span>
         <input
           type="search"
           value={query}
@@ -390,14 +422,14 @@ export function Agriculture({ goods, places, initial }: { goods: Product[]; plac
       </div>
       <div className={term ? 'crop-matrix searching' : 'crop-matrix'}>
         <div className="crop-row labels">
-          <span>Product</span>
-          <a href={fao}>Harvest ↗</a>
-          <a href={baci}>Trade ↗</a>
-          <span>Producer</span>
-          <span>Exporter</span>
-          <span>Importer</span>
+          <span>{rank.heading('name', 'Product', true)}</span>
+          <span>{rank.heading('harvest', 'Harvest')}</span>
+          <span>{rank.heading('trade', 'Trade')}</span>
+          <span>{rank.heading('producer', 'Producer')}</span>
+          <span>{rank.heading('seller', 'Exporter')}</span>
+          <span>{rank.heading('buyer', 'Importer')}</span>
         </div>
-        <div className="scroll" key={query}>
+        <div className="scroll" key={query + rank.key}>
           {results.map((g) => (
             <div key={g.code} className={'crop-row ' + (g.code === code ? 'selected' : '')}>
               <button type="button" title={g.full} onClick={() => open(g)}>

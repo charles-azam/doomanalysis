@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useEffect, useMemo, useState } from 'react'
 import { Breakdown, SeriesChart, RankedMap } from './IndustryCharts.tsx'
 import { amount } from '../model/atlas-present.ts'
@@ -54,6 +55,8 @@ function OilPartners({
   places: EnergyPlace[]
   extra: Record<string, string>
 }) {
+  const importsRank = useRanking('mass'),
+    exportsRank = useRanking('mass')
   const [code, select] = useState('2709')
   const byId = new Map(places.map((p) => [p.id, p.name]))
   return (
@@ -74,25 +77,35 @@ function OilPartners({
       </div>
       <div className="en-pair">
         {(['imports', 'exports'] as const).map((flow) => {
+          const rank = flow === 'imports' ? importsRank : exportsRank
           const list = oil[code]?.[flow] ?? []
           const total = list.reduce((sum, l) => sum + (l.tonnes ?? 0), 0)
           const url = '/economy/?country=' + id + '&product=' + code + '&flow=' + flow
           return (
             <section key={flow}>
               <div className="oil-peer">
-                <b>{flow === 'imports' ? 'Suppliers' : 'Customers'}</b>
-                <small>Mt</small>
-                <small>Mass share</small>
-                <small>Value</small>
+                <b>{rank.heading('name', flow === 'imports' ? 'Suppliers' : 'Customers', true)}</b>
+                <small>{rank.heading('mass', 'Mt')}</small>
+                <small>{rank.heading('share', 'Mass share')}</small>
+                <small>{rank.heading('value', 'Value')}</small>
               </div>
-              {list.slice(0, 6).map((row) => (
-                <a className="oil-peer" href={byId.has(row.id) ? url + '&partner=' + row.id : baci} key={row.id}>
-                  <span>{byId.get(row.id) ?? extra[row.id] ?? row.id}</span>
-                  <span>{fmt(row.tonnes == null ? undefined : row.tonnes / 1e6)}</span>
-                  <span>{fmt(row.tonnes != null && total ? (100 * row.tonnes) / total : undefined, '%')}</span>
-                  <span>{amount({ value: row.usd, unit: 'USD' })}</span>
-                </a>
-              ))}
+              <div className="scroll market-rows" key={id + code + rank.key}>
+                {rank
+                  .sort(list, {
+                    name: (r) => byId.get(r.id) ?? extra[r.id] ?? r.id,
+                    mass: (r) => r.tonnes,
+                    share: (r) => r.tonnes,
+                    value: (r) => r.usd,
+                  })
+                  .map((row) => (
+                    <a className="oil-peer" href={byId.has(row.id) ? url + '&partner=' + row.id : baci} key={row.id}>
+                      <span>{byId.get(row.id) ?? extra[row.id] ?? row.id}</span>
+                      <span>{fmt(row.tonnes == null ? undefined : row.tonnes / 1e6)}</span>
+                      <span>{fmt(row.tonnes != null && total ? (100 * row.tonnes) / total : undefined, '%')}</span>
+                      <span>{amount({ value: row.usd, unit: 'USD' })}</span>
+                    </a>
+                  ))}
+              </div>
               {list.length ? <a href={url}>All {flow} by value →</a> : <p className="sub">No reported flows</p>}
               {list.some((l) => l.tonnes == null) && (
                 <small> · {list.filter((l) => l.tonnes == null).length} missing weights</small>
@@ -380,6 +393,9 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
           nuclear: 'Nuclear',
           coal: 'Coal',
           plastics: 'Plastics',
+          ...(isOil
+            ? { shipping: 'Shipping', aviation: 'Aviation', automotive: 'Automotive' }
+            : { railways: 'Railways' }),
         }).map(([slug, text]) => (
           <a key={slug} href={'/industries/' + slug + '/' + query}>
             {text} →

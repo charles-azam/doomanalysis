@@ -2,11 +2,19 @@ import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
 import iso from 'i18n-iso-countries'
 import { places } from './energy.ts'
-import { sectors, series, sources, type Dataset, type Sector, type Row } from '../../model/sector.ts'
+import {
+  metricYear,
+  isTransportSector,
+  sectors,
+  series,
+  sources,
+  type Dataset,
+  type Sector,
+} from '../../model/sector.ts'
 export const { history, trade } = JSON.parse(
   gunzipSync(readFileSync('src/data/atlas/sectors.json.gz')).toString(),
 ) as Dataset
-for (const path of ['materials', 'processes', 'generation']) {
+for (const path of ['materials', 'processes', 'generation', 'transport']) {
   const materials = JSON.parse(gunzipSync(readFileSync('src/data/atlas/' + path + '.json.gz')).toString()) as Dataset
   for (const [id, annual] of Object.entries(materials.history)) {
     const country = (history[id] ??= {})
@@ -27,21 +35,28 @@ export const other = Object.fromEntries(
 )
 export function snapshot(slug: Sector) {
   const { metrics } = sectors[slug]
-  const selected = (r: Row = {}) => Object.fromEntries(metrics.flatMap((k) => (r[k] == null ? [] : [[k, r[k]]])))
+  const selected = (id: string) =>
+    Object.fromEntries(
+      metrics.flatMap((k) => {
+        const v = history[id]?.[metricYear(k)]?.[k]
+        return v == null ? [] : [[k, v]]
+      }),
+    )
   const countries = places.map(({ id, name, point, numeric }) => ({
     id,
     name,
     point,
     numeric,
-    current: selected(history[id]?.[2024]),
+    current: selected(id),
   }))
   if (
+    isTransportSector(slug) ||
     ['semiconductors', 'plastics', 'copper', 'aluminium', 'cement', 'solar', 'wind', 'batteries', 'nuclear'].includes(
       slug,
     )
   )
     for (const [id, name] of Object.entries(other))
-      countries.push({ id, name, point: undefined, numeric: '', current: selected(history[id]?.[2024]) })
+      countries.push({ id, name, point: undefined, numeric: '', current: selected(id) })
   return countries
 }
 export const directory = (Object.keys(sectors) as Sector[]).map((slug) => {
@@ -57,6 +72,7 @@ export const directory = (Object.keys(sectors) as Sector[]).map((slug) => {
     title: slug === 'semiconductors' ? 'IC exports' : slug === 'fertilizers' ? 'Nitrogen output' : title,
     source: sources[provider],
     leader: top.name,
-    share: (100 * top.current[m]) / history.WLD[2024][m],
+    year: metricYear(m),
+    share: (100 * top.current[m]) / history.WLD[metricYear(m)][m],
   }
 })

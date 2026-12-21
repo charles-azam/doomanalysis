@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useEffect, useState } from 'react'
 import { coverage, formatEnergy as fmt } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
@@ -6,6 +7,8 @@ import {
   products,
   isProcess,
   isPowerSector,
+  metricYear,
+  isTransportSector,
   sectorQuantity,
   sectors,
   series,
@@ -22,6 +25,8 @@ import {
   type Product,
   type SectorTrade,
 } from '../model/sector.ts'
+import { SeaAtlas } from './SeaAtlas.tsx'
+import type { Shipping } from '../model/shipping.ts'
 import { GridWeek } from './GridWeek.tsx'
 import { ProcessScale, ProcessLedger, ProcessComparison } from './ProcessLedger.tsx'
 import { IndustryLinks, SteelRoutes } from './IndustryLinks.tsx'
@@ -33,6 +38,44 @@ const usd = (v?: number) => amount({ value: v, unit: 'USD' })
 const display = (v: number | undefined, u: string) => (u === 'USD' ? usd(v) : sectorQuantity(v, u))
 const years = Array.from({ length: 25 }, (_, i) => 2000 + i)
 function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row; metric: Metric }) {
+  if (isTransportSector(slug)) {
+    const items: Record<string, [string, number][]> = {
+      automotive: [
+        ['Passenger vehicles', r.carOut],
+        ['Of which electric-only', r.evOut],
+        ['Vehicle parts', r.partOut],
+      ],
+      railways: [
+        ['Railcar exports', r.railOut],
+        ['Railcar imports', r.railIn],
+        ['Parts exports', r.railParts],
+      ],
+      aviation: [
+        ['Exports', r.planeOut],
+        ['Imports', r.planeIn],
+      ],
+      shipping: [
+        ['Passenger & cargo', r.shipOut],
+        ['Of which tankers', r.tankerOut],
+        ['Other cargo & mixed', r.cargoOut],
+      ],
+    }
+    return (
+      <Breakdown
+        title={
+          {
+            aviation: 'Aircraft over 15 t',
+            automotive: 'Vehicle exports',
+            railways: 'Rolling stock trade',
+            shipping: 'Vessel exports',
+          }[slug] + ' · 2024'
+        }
+        units="USD"
+        source={baci}
+        items={items[slug]}
+      />
+    )
+  }
   if (slug === 'fertilizers') {
     const k = metric[0]
     return (
@@ -173,6 +216,8 @@ function Markets({
   names: Map<string, string>
   extra: Record<string, string>
 }) {
+  const exportsRank = useRanking(),
+    importsRank = useRanking()
   const { id, product } = view
   const list = sectors[slug].goods
   const global = id === 'WLD'
@@ -205,34 +250,45 @@ function Markets({
           const data = markets[product]?.[flow] ?? []
           const total = data.reduce((s, [, v]) => s + v, 0)
           const out = flow === 'exports'
+          const rank = out ? exportsRank : importsRank
           const url = '/economy/?country=' + id + '&product=' + heading + '&flow=' + flow
           return (
             <section key={flow}>
               <div className="market-line">
-                <b>{global ? (out ? 'Exporters' : 'Importers') : out ? 'Customers' : 'Suppliers'}</b>
+                <b>
+                  {rank.heading(
+                    'name',
+                    global ? (out ? 'Exporters' : 'Importers') : out ? 'Customers' : 'Suppliers',
+                    true,
+                  )}
+                </b>
                 <i />
-                <b>{data.length ? usd(total) : '—'}</b>
-                <small>Share</small>
+                <b>{data.length ? rank.heading('value', usd(total)) : '—'}</b>
+                <small>{rank.heading('share', 'Share')}</small>
               </div>
-              {data.slice(0, 6).map(([p, v]) => {
-                const href = global
-                  ? names.has(p)
-                    ? '?country=' + p + '&measure=' + view.metric + '&product=' + product + '#trade'
-                    : baci
-                  : extra[p] || extra[id]
-                    ? baci
-                    : url + '&partner=' + p
-                return (
-                  <a className="market-line" key={p} href={href}>
-                    <span>{names.get(p) ?? extra[p] ?? p}</span>
-                    <i>
-                      <em style={{ width: (100 * v) / data[0][1] + '%' }} />
-                    </i>
-                    <span>{usd(v)}</span>
-                    <span>{fmt((100 * v) / total, '%')}</span>
-                  </a>
-                )
-              })}
+              <div className="scroll market-rows" key={rank.key + product + id}>
+                {rank
+                  .sort(data, { name: ([p]) => names.get(p) ?? extra[p] ?? p, value: (r) => r[1], share: (r) => r[1] })
+                  .map(([p, v]) => {
+                    const href = global
+                      ? names.has(p)
+                        ? '?country=' + p + '&measure=' + view.metric + '&product=' + product + '#trade'
+                        : baci
+                      : extra[p] || extra[id]
+                        ? baci
+                        : url + '&partner=' + p
+                    return (
+                      <a className="market-line" key={p} href={href}>
+                        <span>{names.get(p) ?? extra[p] ?? p}</span>
+                        <i>
+                          <em style={{ width: (100 * v) / data[0][1] + '%' }} />
+                        </i>
+                        <span>{usd(v)}</span>
+                        <span>{fmt((100 * v) / total, '%')}</span>
+                      </a>
+                    )
+                  })}
+              </div>
               {!data.length ? (
                 <p className="sub">No reported flows</p>
               ) : !global && !extra[id] ? (
@@ -248,6 +304,7 @@ function Markets({
   )
 }
 export function SectorAtlas({
+  ocean,
   slug,
   places,
   world,
@@ -255,6 +312,7 @@ export function SectorAtlas({
 }: {
   slug: Sector
   places: Place[]
+  ocean?: Shipping
   world: Detail
   extra: Record<string, string>
 }) {
@@ -315,17 +373,24 @@ export function SectorAtlas({
   const detail = id === 'WLD' ? world : loaded?.id === id ? loaded.detail : undefined
   const place = places.find((p) => p.id === id),
     name = place?.name ?? 'World'
-  const row = place ? place.current : world.history[2024]
+  const row = place ? place.current : Object.fromEntries(keys.map((k) => [k, world.history[metricYear(k)]?.[k]]))
+  const year = metricYear(metric)
   const [title, unit, definition, source] = series[metric]
   const marks = places.map((p) => ({ ...p, value: p.current[metric], label: display(p.current[metric], unit) }))
   const time =
-    source === 'USGS Yearbook'
-      ? years.slice(-4)
-      : source === 'BACI' || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
-        ? years.slice(-3)
-        : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
-          ? years.slice(-5)
-          : years
+    year !== 2024
+      ? years.filter((y) => y <= year)
+      : metric === 'vehicles'
+        ? years.slice(-6)
+        : metric === 'evShare'
+          ? years.slice(-15)
+          : source === 'USGS Yearbook'
+            ? years.slice(-4)
+            : source === 'BACI' || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
+              ? years.slice(-3)
+              : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
+                ? years.slice(-5)
+                : years
   const names = new Map(places.map((p) => [p.id, p.name]))
   const target = extra[id] ? 'WLD' : id
   const related = slug === 'natural-gas' || slug === 'electricity' || slug === 'coal' || slug === 'nuclear'
@@ -368,6 +433,15 @@ export function SectorAtlas({
           {related && <a href={sectorPath('energy', target)}>Energy →</a>}
         </div>
       </div>
+      {ocean && (
+        <>
+          <SeaAtlas ocean={ocean} id={id} places={places} choose={(next) => show({ ...view, id: next })} />
+          <div className="chapter">
+            <h2>Ports, fuel & shipbuilding</h2>
+            <a href="#trade">Vessel trade ↓</a>
+          </div>
+        </>
+      )}
       <div
         className={
           'en-metrics' + (isProcess(slug) ? ' process-metrics' : '') + (keys.length === 8 ? ' mineral-metrics' : '')
@@ -381,7 +455,10 @@ export function SectorAtlas({
             aria-pressed={metric === k}
             onClick={() => show({ ...view, metric: k, product: linkedProduct({ slug, metric: k, current: product }) })}
           >
-            <span>{series[k][0]}</span>
+            <span>
+              {series[k][0]}
+              {(slug === 'railways' || slug === 'aviation') && <small> · {metricYear(k)}</small>}
+            </span>
             <b>{!place && k === 'gasRatio' ? 'By country' : display(row[k], series[k][1])}</b>
           </button>
         ))}
@@ -406,7 +483,9 @@ export function SectorAtlas({
             <a href={sources['USGS Yearbook']}>USGS Yearbook</a> · <a href={sources.USGS}>US figures</a> · 2024 ↗
           </span>
         ) : (
-          <a href={sources[source]}>{source === 'UN' ? 'UN Statistics' : source} · 2024 ↗</a>
+          <a href={sources[source]}>
+            {source === 'UN' ? 'UN Statistics' : source} · {year} ↗
+          </a>
         )}
       </div>
       {!place && slug === 'coal' && !['coking', 'cokingIn'].includes(metric) && (
@@ -429,7 +508,24 @@ export function SectorAtlas({
           Exports include re-exports. “Other Asia, nes” is often used as a proxy for Taiwan and is unshaded on the map.
         </p>
       )}
-      <RankedMap marks={marks} id={id} metric={definition} units={unit} pick={(next) => show({ ...view, id: next })} />
+      {slug === 'railways' && year === 2021 && !place && (
+        <p className="sub">
+          Total for {marks.filter((m) => m.value != null).length} reporting economies · Coverage varies by measure.
+        </p>
+      )}
+      {metric === 'vehicles' && (
+        <p className="sub">
+          Germany and Finland report cars only. France and Argentina include light commercial vehicles.
+        </p>
+      )}
+      <RankedMap
+        year={year}
+        marks={marks}
+        id={id}
+        metric={definition}
+        units={unit}
+        pick={(next) => show({ ...view, id: next })}
+      />
       {detail ? (
         <>
           <div className="en-history">

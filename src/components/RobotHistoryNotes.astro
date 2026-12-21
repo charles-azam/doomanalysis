@@ -9,7 +9,7 @@ import { pace, recoveryTest as recovery } from '../model/robot-atlas.ts'
     <div class="rules">
       {abilityAxes.map(([axis,...levels]) => <div><b>{axis}</b>{levels.map((level,i) => <div>{i+1} · {level}</div>)}</div>)}
     </div>
-    <table><thead><tr><th>Year</th><th>Levels in order above</th><th>Points</th></tr></thead>
+    <table data-sort-columns="number - number"><thead><tr><th>Year</th><th>Levels in order above</th><th>Points</th></tr></thead>
       <tbody>
         {milestones.map(({year,grades,score}) => <tr><th>{year}</th><td>{grades.join(' · ')}</td><td>{score}</td></tr>)}
       </tbody>

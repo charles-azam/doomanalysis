@@ -5,20 +5,20 @@ import RobotLineup from './RobotLineup.astro'
 const units = new Intl.NumberFormat('en-US')
 const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.name]}))
 ---
-<section id="companies" aria-label="Market share">
+<section data-sort-columns="text - number number number" id="companies" aria-label="Market share">
   <div class="market-heading">
     <h2>Global shipments</h2>
     <p>2026 &ensp; <a href={firstHalf.source}>Jan–Jun &gt;{units.format(firstHalf.unitsOver)}</a> &nbsp;·&nbsp; <a href={sources.tracker}>Jul–Sep &gt;{units.format(quarterOver)}</a> units</p>
   </div>
   <RobotLineup/>
-  <div class="line labels">
-    <span><span class="suffix">Manufacturer · </span>All models</span>
+  <div class="line labels" data-sort-head>
+    <span>Maker<span class="suffix"> · All models</span></span>
     <span class="scale"><span>0</span><span>25</span><span>50%</span></span>
-    <a href={firstHalf.source} title="Share, January to June"><em></em> H1</a>
-    <a href={sources.tracker} title="Share, July to September"><i></i> Q3</a>
-    <a href={sources.tracker} title="Estimated shipments, July to September">Q3 units</a>
+    <span title="Share, January to June"><em></em> H1</span>
+    <span title="Share, July to September"><i></i> Q3</span>
+    <span title="Estimated shipments, July to September">Q3 units</span>
   </div>
-  {rankings.map(m=><details>
+  {rankings.map(m=><details data-sort-row={m.name==='Others'?undefined:''}>
     <summary class="line">
       <span class="name">{m.name==='Booster Robotics'?<>Booster<span class="suffix"> Robotics</span></>:m.name}</span>
       <span class="plot" aria-hidden="true">
@@ -52,7 +52,7 @@ const rankings = shipmentComparison.map(m=>({...m, product:productExamples[m.nam
   .line {display:grid;grid-template-columns:11rem 1fr 5rem 5rem 6rem;align-items:center;text-align:right;column-gap:1.2rem;line-height:1.35;padding:.56rem 0;font-size:.88rem}
   .line > span:first-child {text-align:left}
   .labels {font-size:.78rem;font-style:italic;color:#535d60;padding:.45rem 0;border-block:1px solid #293334}
-  .labels a {text-decoration:none}
+  .labels > span {white-space:nowrap}
   .scale {display:flex;justify-content:space-between;font-size:.7rem}
   .plot {position:relative;background:linear-gradient(to right,#e1e4e3 1px,transparent 1px) left center/50% 100%;height:1.22rem;display:flex;align-items:center;border-right:1px solid #e1e4e3}
   .plot i,.labels i {background:var(--link);height:.54rem;display:inline-block}

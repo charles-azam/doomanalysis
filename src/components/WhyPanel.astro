@@ -23,10 +23,10 @@ const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 
         {asked.option === null ? null : <p class="mt-1 text-sm">Option: <span class="serif">“{asked.option}”</span></p>}
         {asked.given.length === 0 ? null : <p class="mt-1 text-xs ink-2">Taken as given: {asked.given.join(' ')}</p>}
         <div class="mt-2 overflow-x-auto">
-          <table class="data text-xs">
+          <table class="data text-xs" data-sort-columns={["text","number", ...formNames.map(()=>"number")].join(" ")}>
             <thead>
               <tr>
-                <th />
+                <th>Option</th>
                 <th class="num">Jev</th>
                 {formNames.filter((name) => asked.rows.some((row) => row.forms.some((form) => form.name === name))).map((name) => <th class="num font-normal">{name}</th>)}
               </tr>
@@ -35,10 +35,10 @@ const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 
               {asked.rows.map((row) => (
                 <tr>
                   <td>{row.label}</td>
-                  <td class="num font-semibold">{percent(row.value)}</td>
+                  <td class="num font-semibold" data-sort-value={row.value}>{percent(row.value)}</td>
                   {formNames.filter((name) => asked.rows.some((entry) => entry.forms.some((form) => form.name === name))).map((name) => {
                     const form = row.forms.find((entry) => entry.name === name)
-                    return <td class="num muted">{form === undefined ? '' : percent(form.value)}</td>
+                    return <td class="num muted" data-sort-value={form?.value}>{form === undefined ? '' : percent(form.value)}</td>
                   })}
                 </tr>
               ))}

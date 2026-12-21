@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
 import {
@@ -187,6 +188,7 @@ export function PresentAtlas() {
   }
   const other = byId.get(compare)
 
+  const rank = useRanking()
   const ranks = ranked({ rows, code, year })
 
   const marks = rows.map((r) => {
@@ -346,8 +348,13 @@ export function PresentAtlas() {
                 {title} · {year} · {units(unit)}
               </div>
             )}
-            <div id="world-ranking" ref={results} className="scroll leaders" key={code + year + query}>
-              {ranks
+            <div className="rank-controls">
+              {rank.heading('name', 'Country or territory', true)}
+              {rank.heading('value', units(unit) || 'Value')}
+            </div>
+            <div id="world-ranking" ref={results} className="scroll leaders" key={code + year + query + rank.key}>
+              {rank
+                .sort(ranks, { name: (r) => r.name, value: (r) => r.value })
                 .filter((r) => show.has(r.id))
                 .map((r) => (
                   <button
@@ -381,7 +388,8 @@ export function PresentAtlas() {
                     <b>{amount({ value: r.value, unit })}</b>
                   </button>
                 ))}
-              {marks
+              {rank
+                .sort(marks, { name: (r) => r.name })
                 .filter((r) => r.value == null && show.has(r.id))
                 .map((r) => (
                   <button key={r.id} type="button" className="rankline" onClick={() => pick(r.id)}>

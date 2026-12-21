@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { formatEnergy as fmt } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
@@ -96,38 +97,52 @@ export function SteelRoutes({ id, row }: { id: string; row: Row }) {
 function Origins({ context, items }: { context: Context; items: [Product, string][] }) {
   const { id, trade, names, extra } = context
   const global = id === 'WLD'
+  const rank = useRanking('')
+  const entries = items.map(([code, label]) => {
+    const list = trade[code]?.[global ? 'exports' : 'imports'] ?? []
+    const total = list.reduce((s, [, v]) => s + v, 0)
+    const [peer, value] = list[0] ?? []
+    return { code, label, peer, share: total ? (value * 100) / total : undefined }
+  })
   return (
     <section className="origins">
       <div className="en-line">
         <h3>{global ? 'Leading exporters' : 'Leading suppliers'}</h3>
         <a href={baci}>By value · BACI ↗</a>
       </div>
-      {items.map(([code, label]) => {
-        const list = trade[code]?.[global ? 'exports' : 'imports'] ?? []
-        const total = list.reduce((s, [, v]) => s + v, 0)
-        const [peer, amount] = list[0] ?? []
-        const share = total ? (amount * 100) / total : undefined
-        const home = sectorPath(context.slug, id) + (global ? '?' : '&') + 'product=' + code + '#trade'
-        const url = global
-          ? sectorPath(context.slug, peer) + '&product=' + code + '#trade'
-          : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code.slice(0, 4) + '&flow=imports'
-        return (
-          <div key={code}>
-            <a href={home}>{label} →</a>
-            {peer ? (
-              <a href={extra[peer] ? baci : url}>
-                <span>{names.get(peer) ?? extra[peer] ?? peer}</span>
-                <i>
-                  <em style={{ width: share + '%' }} />
-                </i>
-                <b>{fmt(share, '%')}</b>
-              </a>
-            ) : (
-              <span>—</span>
-            )}
-          </div>
-        )
-      })}
+      <div className="en-line rank-controls">
+        {rank.heading('product', 'Product', true)}
+        {rank.heading('leader', 'Leader', true)}
+        {rank.heading('share', 'Share')}
+      </div>
+      {rank
+        .sort(entries, {
+          product: (r) => r.label,
+          leader: (r) => names.get(r.peer) ?? extra[r.peer] ?? r.peer,
+          share: (r) => r.share,
+        })
+        .map(({ code, label, peer, share }) => {
+          const home = sectorPath(context.slug, id) + (global ? '?' : '&') + 'product=' + code + '#trade'
+          const url = global
+            ? sectorPath(context.slug, peer) + '&product=' + code + '#trade'
+            : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code.slice(0, 4) + '&flow=imports'
+          return (
+            <div key={code}>
+              <a href={home}>{label} →</a>
+              {peer ? (
+                <a href={extra[peer] ? baci : url}>
+                  <span>{names.get(peer) ?? extra[peer] ?? peer}</span>
+                  <i>
+                    <em style={{ width: share + '%' }} />
+                  </i>
+                  <b>{fmt(share, '%')}</b>
+                </a>
+              ) : (
+                <span>—</span>
+              )}
+            </div>
+          )
+        })}
     </section>
   )
 }
@@ -368,6 +383,25 @@ export function IndustryLinks(context: Context) {
       </section>
     )
   const links: [string, string, string][] = []
+  if (slug === 'automotive' || slug === 'railways' || slug === 'shipping')
+    links.push(['Crude steel', fmt(r.crudeSteel, 'Mt'), to('steel', 'measure=crudeSteel')])
+  if (slug === 'automotive' || slug === 'aviation')
+    links.push(
+      ['Primary aluminium', fmt(r.aluminium, 'Mt'), to('aluminium', 'measure=aluminium')],
+      ['Chip exports', amount({ value: r['8542'], unit: 'USD' }), to('semiconductors', 'measure=8542')],
+    )
+  if (slug === 'automotive')
+    links.push(['Li-ion exports', amount({ value: r.batteryOut, unit: 'USD' }), to('batteries', 'measure=batteryOut')])
+  if (slug === 'railways')
+    links.push(
+      ['Electricity', fmt(r.power, 'TWh'), to('electricity', 'measure=power')],
+      ['Refined copper', fmt(r.refCopper, 'kt'), to('copper', 'measure=refCopper')],
+    )
+  if (slug === 'shipping' || slug === 'aviation')
+    links.push(
+      ['International marine fuel', fmt(r.marineFuel, 'PJ'), to('shipping', 'measure=marineFuel')],
+      ['International aviation fuel', fmt(r.jetFuel, 'PJ'), to('aviation', 'measure=jetFuel')],
+    )
   if (slug === 'electricity')
     links.push(
       ['Solar', fmt(r.solar, 'TWh'), to('solar', 'measure=solar')],

@@ -1,3 +1,4 @@
+import { useRanking } from './useRanking.tsx'
 import { useState } from 'react'
 import { amount } from '../model/atlas-present.ts'
 import type { Economy } from '../data/atlas/metrics.ts'
@@ -10,11 +11,11 @@ import { balance, sortProducts, type Account, type TradeOrder, type Partner } fr
 const usd = (v: number) => amount({ value: v, unit: 'USD' })
 const pct = (v: number) => (v > 0 && v < 0.05 ? '<0.1' : v.toFixed(1)) + '%'
 const modes: Record<TradeOrder, string> = {
-  total: 'Total trade',
-  exports: 'Largest exports',
-  imports: 'Largest imports',
-  surplus: 'Largest surpluses',
-  deficit: 'Largest deficits',
+  total: 'All products',
+  exports: 'With exports',
+  imports: 'With imports',
+  surplus: 'Surpluses only',
+  deficit: 'Deficits only',
   majority: 'Majority suppliers',
 }
 type Props = {
@@ -27,6 +28,7 @@ type Props = {
   mapProduct: (code: string) => void
 }
 export function TradeBook({ pair, data, countries, home, peer, product, mapProduct }: Props) {
+  const rank = useRanking('total')
   const [order, sort] = useState<TradeOrder>('total')
   const [limit, show] = useState(35)
   const [query, search] = useState(product)
@@ -45,12 +47,30 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
       </section>
     )
   const inbound = order === 'imports' || order === 'deficit' || order === 'majority'
-  const rows = sortProducts({ goods, order }).filter((r) =>
+  const filtered = sortProducts({ goods, order }).filter((r) =>
     product ? r.code === product : productMatches({ code: r.code, query }),
   )
+  const country = (p: Partner) => countries.get(p.id)?.name ?? (p.id === 'S19' ? 'Other Asia, nes' : p.id)
+  function info(r: (typeof filtered)[number]) {
+    const incoming = order === 'total' ? r.bought > r.sold : inbound
+    const partner = incoming ? r.supplier : r.client
+    const share = partner ? (partner.value * 100) / (incoming ? r.bought : r.sold) : 0
+    return { partner, incoming, share }
+  }
+  const rows = rank.sort(filtered, {
+    name: (r) => name(r.code),
+    exports: (r) => r.sold || undefined,
+    imports: (r) => r.bought || undefined,
+    balance,
+    partner: (r) => {
+      const { partner } = info(r)
+      return partner && country(partner)
+    },
+    share: (r) => info(r).share || undefined,
+  })
+  const head = product ? (_field: string, label: string) => label : rank.heading
   const sold = rows.reduce((n, r) => n + r.sold, 0)
   const bought = rows.reduce((n, r) => n + r.bought, 0)
-  const country = (p: Partner) => countries.get(p.id)?.name ?? (p.id === 'S19' ? 'Other Asia, nes' : p.id)
   const route = (p: Partner, code: string) =>
     countries.has(p.id) ? '/economy/?country=' + home.id + '&partner=' + p.id + '&product=' + code + '#products' : baci
   return (
@@ -71,10 +91,15 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
       ) : (
         <div className="fr-cap fr-filters">
           <select
-            aria-label="Rank products by"
+            aria-label="Filter products"
             value={order}
             onChange={(e) => {
-              sort(e.target.value as TradeOrder)
+              const next = e.target.value as TradeOrder
+              sort(next)
+              rank.set({
+                field: next === 'surplus' || next === 'deficit' ? 'balance' : next === 'majority' ? 'imports' : next,
+                ascending: next === 'deficit',
+              })
               show(35)
             }}
           >
@@ -122,22 +147,22 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
         </p>
       )}
       <div className="fr-good fr-head">
-        <span>Product</span>
-        <span>Exports</span>
-        <span>Imports</span>
-        <span>Balance</span>
+        <span>{head('name', 'Product', true)}</span>
+        <span>{head('exports', 'Exports')}</span>
+        <span>{head('imports', 'Imports')}</span>
+        <span>{head('balance', 'Balance')}</span>
         {!peer && (
           <>
-            <span>{order === 'total' ? '→ Buyer / ← Supplier' : inbound ? 'Top supplier' : 'Top buyer'}</span>
-            <span>Share</span>
+            <span>
+              {head('partner', order === 'total' ? 'Buyer / Supplier' : inbound ? 'Top supplier' : 'Top buyer', true)}
+            </span>
+            <span>{head('share', 'Share')}</span>
           </>
         )}
       </div>
-      <div className="scroll fr-goods" key={order + query}>
+      <div className="scroll fr-goods" key={order + query + rank.key}>
         {rows.slice(0, limit).map((r) => {
-          const incoming = order === 'total' ? r.bought > r.sold : inbound
-          const partner = incoming ? r.supplier : r.client
-          const share = partner ? (partner.value * 100) / (incoming ? r.bought : r.sold) : 0
+          const { incoming, partner, share } = info(r)
           const slug = industryFor(r.code)
           return (
             <details key={r.code} open={product === r.code || undefined}>

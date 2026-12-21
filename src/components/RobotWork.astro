@@ -55,7 +55,7 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
         </a>
         <div class="results">
           <h3>2050 · One robot</h3>
-          <table>
+          <table data-sort-columns="text number number number number">
             <thead><tr><th>Path</th><th>Output</th><th>Help</th><th>$/unit</th><th>Target year</th></tr></thead>
             <tbody>{lines.map(({label,firstYear,last,colour}) => (
               <tr><th style={'color:'+colour}>{label}</th>
@@ -79,7 +79,7 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
             <p>{task.handlingSeconds} s handling per attempt · {task.batch} {task.batch===1?task.unit:task.plural} per success · {task.missedPercent}% misses · {task.resetMinutes} min per manual reset · {start.available} min available.</p>
             <p>{start.attempts.toFixed(1)} attempts → {start.units.toFixed(1)} accepted {task.plural} · {start.humanMinutes.toFixed(1)} min human help · ${start.costUSD.toFixed(2)} per shift.</p>
             {d.id==='sheet' && <p>{shiftMethod[3]}</p>}
-            <table><thead><tr><th>Years to halve</th><th>Errors</th><th>Handling &amp; downtime</th></tr></thead>
+            <table data-sort-columns="text number number"><thead><tr><th>Years to halve</th><th>Errors</th><th>Handling &amp; downtime</th></tr></thead>
               <tbody>{lines.map(l=><tr><th>{l.label}</th><td>{l.errorYears}</td><td>{l.hardwareYears}</td></tr>)}</tbody>
             </table>
             <p>{shiftMethod[4]}</p>
@@ -87,7 +87,7 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
           <div>
             <h3>2050 · Faster AI</h3>
             <p>{ai.settings.handlingSeconds.toFixed(1)} s handling · {ai.cycle.toFixed(1)} s cycle · {(ai.settings.miss*100).toFixed(2)}% misses · {ai.settings.offlineMinutes.toFixed(1)} min offline.</p>
-            <table><thead><tr><th>Reduce one input by 20%</th><th>Extra {task.plural} / shift</th></tr></thead>
+            <table data-sort-columns="text number"><thead><tr><th>Reduce one input by 20%</th><th>Extra {task.plural} / shift</th></tr></thead>
               <tbody>{ranked.map(({label,gain})=><tr><th>{label}</th><td>+{gain.toFixed(3)}</td></tr>)}</tbody>
             </table>
             <p>Each test starts from the same station. Gains overlap.</p>
@@ -101,7 +101,7 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
         <summary>Cost per {task.unit} and break-even labour time</summary>
         <div class="split">
           <div><p>{shiftMethod[6]}</p><p>{shiftMethod[7]}</p></div>
-          <div><table><thead><tr><th>2050</th><th>Cost / shift</th><th>Manual time / {task.unit}</th></tr></thead>
+          <div><table data-sort-columns="text number number"><thead><tr><th>2050</th><th>Cost / shift</th><th>Manual time / {task.unit}</th></tr></thead>
             <tbody>{lines.map(({label,last})=><tr><th>{label}</th><td>${last.costUSD.toFixed(2)}</td><td>{(last.breakEvenMinutes*60).toFixed(1)} s</td></tr>)}</tbody>
           </table><p>Comparable human-only times are missing.</p></div>
         </div>
@@ -112,13 +112,13 @@ const graphs = studies.map(({deployment,task,series,ranked,ceiling}) => {
     <div>
       <h3>Break-even labour savings</h3>
       <p>Net hours per year at the same output and quality · Hypothetical costs</p>
-      <table class="threshold">
+      <table class="threshold" data-sort-columns={["number", ...labourThreshold.rows[0].rates.map(()=>"number")].join(" ")}>
         <thead><tr><th>Installed cost</th>{labourThreshold.rows[0].rates.map(r=><th>${r.hourlyUSD}/h</th>)}</tr></thead>
         <tbody>
           {labourThreshold.rows.map(row => (
             <tr>
               <th scope="row">${format.format(row.installedUSD)}</th>
-              {row.rates.map(r=><td><a href={notes}>{format.format(r.netHours)} h</a></td>)}
+              {row.rates.map(r=><td data-sort-value={r.netHours}><a href={notes}>{format.format(r.netHours)} h</a></td>)}
             </tr>
           ))}
         </tbody>

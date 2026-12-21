@@ -131,7 +131,7 @@ const sections = [
       {
         sorted.length > 0 && (
           <div class="mt-3 overflow-x-auto">
-            <table class="data">
+            <table class="data" data-sort-columns="text - number">
               <thead><tr><th>Most moved by their form</th><th class="num">Answer</th><th class="num">Gap</th></tr></thead>
               <tbody>
                 {sorted.slice(0, 5).map((entry) => (
@@ -179,7 +179,7 @@ const sections = [
       {
         gaps.length > 0 && (
           <div class="mt-3 overflow-x-auto">
-            <table class="data">
+            <table class="data" data-sort-columns="text number number">
               <thead><tr><th>Widest gaps between Jev and the simulation</th><th class="num">Jev</th><th class="num">Simulated</th></tr></thead>
               <tbody>
                 {gaps.slice(0, 3).map((row) => (

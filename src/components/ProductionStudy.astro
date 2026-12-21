@@ -20,10 +20,10 @@ const prices:[string,number,number,number][]=[['Urea',700,358,338.3],['Triple su
 {slug==='steel'?<>
  <div class="chapter"><h2>One tonne of crude steel</h2><a href={raw}>World Steel Association · Route averages ↗</a></div>
  <div class="en-pair">
-  <section class="en-break">
+  <section class="en-break" data-sort-columns="text - number number">
    <h3>Material inputs · kg</h3>
-   <div class="steel-key"><span>Blast furnace</span><span>Scrap electric arc</span></div>
-   {inputs.map(([name,bf,eaf])=><a class="steel-pair" href={raw}><span>{name}</span><i class="en-double"><em style={'width:'+100*bf/1370+'%'}></em><em style={'width:'+100*eaf/1370+'%'}></em></i><small>{bf}</small><b>{eaf}</b></a>)}
+   <div class="steel-key" data-sort-head><b>Input</b><i hidden></i><span>Blast furnace</span><span>Scrap electric arc</span></div>
+   {inputs.map(([name,bf,eaf])=><a class="steel-pair" data-sort-row href={raw}><span>{name}</span><i class="en-double"><em style={'width:'+100*bf/1370+'%'}></em><em style={'width:'+100*eaf/1370+'%'}></em></i><small>{bf}</small><b>{eaf}</b></a>)}
   </section>
   <section class="en-read">
    <h3>Ore → iron → steel</h3>

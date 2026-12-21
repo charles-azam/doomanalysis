@@ -10,6 +10,8 @@ import { data } from '../src/data/atlas/energy.ts'
 import {
   isProcess,
   isPowerSector,
+  isTransportSector,
+  transportProducts,
   equipmentProducts,
   processProducts,
   materialProducts,
@@ -294,7 +296,13 @@ const countries = new Map(
 
 const headings = new Set(
   (Object.keys(products) as Product[])
-    .filter((k) => !equipmentProducts.includes(k) && !materialProducts.includes(k) && !processProducts.includes(k))
+    .filter(
+      (k) =>
+        !transportProducts.includes(k) &&
+        !equipmentProducts.includes(k) &&
+        !materialProducts.includes(k) &&
+        !processProducts.includes(k),
+    )
     .map((k) => k.slice(0, 4)),
 )
 const chips = new Set<string>(sectors.semiconductors.goods)
@@ -331,7 +339,13 @@ for (let year = 2022; year <= productYear; year++) {
       v = Math.round(+n * 1000)
     if (!a || !b || !Number.isFinite(v)) throw Error(l)
     for (const code of [k.slice(0, 4), k] as Product[]) {
-      if (!Object.hasOwn(products, code) || equipmentProducts.includes(code) || processProducts.includes(code)) continue
+      if (
+        !Object.hasOwn(products, code) ||
+        transportProducts.includes(code) ||
+        equipmentProducts.includes(code) ||
+        processProducts.includes(code)
+      )
+        continue
       if (chips.has(code)) put({ id: a, year, key: code, v })
       if (year !== productYear) continue
       record({ id: a, peer: b, code, side: 'exports', v })
@@ -345,7 +359,7 @@ for (let year = 2022; year <= productYear; year++) {
 for (const markets of Object.values(trade))
   for (const m of Object.values(markets)) for (const rows of [m.imports, m.exports]) rows.sort((a, b) => b[1] - a[1])
 for (const [slug, s] of Object.entries(sectors)) {
-  if (isProcess(slug) || materialSectors.some((k) => k === slug)) continue
+  if (isTransportSector(slug) || isProcess(slug) || materialSectors.some((k) => k === slug)) continue
   for (const m of s.metrics)
     if (!isPowerSector(slug) && m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
   for (const c of s.goods) if (!equipmentProducts.includes(c) && !trade.WLD[c]?.exports.length) throw Error(c)

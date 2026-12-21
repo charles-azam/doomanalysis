@@ -1,4 +1,4 @@
-import { sectorPath, type Metric, type PowerSector } from './sector.ts'
+import { sectorPath, type Metric, type TransportSector, type PowerSector } from './sector.ts'
 
 export const studies = {
   kiln: 'https://www.iea.org/reports/cement-3',
@@ -50,11 +50,21 @@ export const powerInputs = [
   ['graphite', 'Graphite', 'critical-minerals', 'graphite'],
 ] as const
 const powerUses = ['District heat', 'Grid electricity', 'Storage', 'Vehicles'] as const
+const mobilityInputs = [
+  ['shipSteel', 'Steel', 'steel', 'crudeSteel'],
+  ['roadMetal', 'Aluminium', 'aluminium', 'aluminium'],
+  ['traction', 'Copper', 'copper', 'refCopper'],
+  ['petroleum', 'Oil', 'oil', undefined],
+  ['roadCells', 'Batteries', 'batteries', 'batteryOut'],
+  ['motors', 'Electricity', 'electricity', 'power'],
+  ['autoChips', 'Chips', 'semiconductors', '8542'],
+] as const
+const mobilityUses = ['Containers', 'Bulk goods', 'Passengers', 'Vehicles carried'] as const
 type Link = {
-  slug: PowerSector | 'steel' | 'cement' | 'aluminium' | 'copper' | 'plastics' | 'fertilizers'
+  slug: TransportSector | PowerSector | 'steel' | 'cement' | 'aluminium' | 'copper' | 'plastics' | 'fertilizers'
   metric: Metric
-  feed: (typeof inputs | typeof powerInputs)[number][0][]
-  uses: (typeof uses | typeof powerUses)[number][]
+  feed: (typeof inputs | typeof powerInputs | typeof mobilityInputs)[number][0][]
+  uses: (typeof uses | typeof powerUses | typeof mobilityUses)[number][]
   note: string
   source: string
 }
@@ -151,7 +161,61 @@ export const powerRoutes: Link[] = [
     source: cells,
   },
 ]
-export const applications: Record<(typeof uses | typeof powerUses)[number], [string, string, string]> = {
+const ships = 'https://unctad.org/system/files/official-document/rmt2025_en.pdf'
+const cars = 'https://www.iea.org/reports/global-ev-outlook-2026/'
+const rail = 'https://uic.org/media-files/2026-10/Table_2024.pdf'
+const air =
+  'https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-june-2026/'
+export const transportRoutes: Link[] = [
+  {
+    slug: 'shipping',
+    metric: 'containers',
+    feed: ['shipSteel', 'petroleum'],
+    uses: ['Containers', 'Bulk goods', 'Vehicles carried', 'Passengers'],
+    note: 'Ports count containers in twenty-foot equivalents. A transfer between ships can count the same box twice.',
+    source: 'https://data.worldbank.org/indicator/IS.SHP.GOOD.TU',
+  },
+  {
+    slug: 'railways',
+    metric: 'railKm',
+    feed: ['shipSteel', 'traction', 'petroleum', 'motors'],
+    uses: ['Containers', 'Bulk goods', 'Passengers', 'Vehicles carried'],
+    note: 'Route length counts a double-track line once. Passenger-km and tonne-km measure how much it carries.',
+    source: 'https://data.worldbank.org/indicator/IS.RRS.TOTL.KM',
+  },
+  {
+    slug: 'automotive',
+    metric: 'vehicles',
+    feed: ['shipSteel', 'roadMetal', 'traction', 'petroleum', 'roadCells', 'motors', 'autoChips'],
+    uses: ['Passengers', 'Bulk goods', 'Containers'],
+    note: 'Car and truck production draws on metals and chips. Electric vehicles also depend on cells and charging networks.',
+    source: cars,
+  },
+  {
+    slug: 'aviation',
+    metric: 'airPassengers',
+    feed: ['roadMetal', 'petroleum', 'autoChips'],
+    uses: ['Passengers', 'Containers'],
+    note: 'Airlines carry freight in dedicated aircraft and in the holds of passenger flights.',
+    source: air,
+  },
+]
+export const applications: Record<
+  (typeof uses | typeof powerUses | typeof mobilityUses)[number],
+  [string, string, string]
+> = {
+  Containers: [
+    'shipping',
+    'Ports transfer freight between ships, trains and trucks. Air cargo uses its own containers.',
+    ships,
+  ],
+  'Bulk goods': ['railways', 'Bulk cargo can travel from mine to port by train or truck, then by ship.', rail],
+  Passengers: ['aviation', 'Airlines and rail operators report different measures of passenger traffic.', air],
+  'Vehicles carried': [
+    'automotive',
+    'Vehicles can travel from factories by rail and cross oceans on roll-on, roll-off ships.',
+    ships,
+  ],
   'District heat': [
     'nuclear',
     'Some reactors supply heat to nearby buildings through district heating networks.',
@@ -163,7 +227,7 @@ export const applications: Record<(typeof uses | typeof powerUses)[number], [str
     flexibility,
   ],
   Storage: ['batteries', 'Batteries can move wind and solar energy into hours of higher demand.', flexibility],
-  Vehicles: ['transport', 'Electric vehicles use cells assembled into battery packs.', cells],
+  Vehicles: ['automotive', 'Electric vehicles use cells assembled into battery packs.', cells],
   'Power grids': [
     'electricity',
     'Steel and concrete support power lines. Aluminium and copper carry current. Polymers insulate cables.',
@@ -195,9 +259,13 @@ export function traceSupply(focus: string) {
     powerRoutes.some((r) => r.slug === focus) ||
     powerInputs.some((i) => i[0] === focus) ||
     powerUses.some((u) => u === focus)
-  const feed = power ? powerInputs : inputs,
-    ends = power ? powerUses : uses,
-    paths = power ? powerRoutes : routes
+  const transport =
+    transportRoutes.some((r) => r.slug === focus) ||
+    mobilityInputs.some((i) => i[0] === focus) ||
+    mobilityUses.some((u) => u === focus)
+  const feed = transport ? mobilityInputs : power ? powerInputs : inputs,
+    ends = transport ? mobilityUses : power ? powerUses : uses,
+    paths = transport ? transportRoutes : power ? powerRoutes : routes
   const input = feed.find(([key]) => key === focus)
   const use = ends.find((label) => label === focus)
   const material = paths.find((r) => r.slug === focus) ?? paths[0]
@@ -210,6 +278,7 @@ export function traceSupply(focus: string) {
     selected,
     material: input || use ? undefined : material,
     power,
+    transport,
     inputs: feed,
     uses: ends,
     routes: paths,

@@ -6,7 +6,26 @@ export const steelBook = (edition: number) =>
   'https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-' + edition + '/'
 export const nutrientArchive =
   'https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip'
+export const transportIndicators = {
+  railKm: 'IS.RRS.TOTL.KM',
+  railFreight: 'IS.RRS.GOOD.MT.K6',
+  railPassengers: 'IS.RRS.PASG.KM',
+  airPassengers: 'IS.AIR.PSGR',
+  airFreight: 'IS.AIR.GOOD.MT.K1',
+  departures: 'IS.AIR.DPRT',
+  containers: 'IS.SHP.GOOD.TU',
+} as const
+const wb = 'https://data.worldbank.org/indicator/'
 export const sources = {
+  OICA: 'https://oica.net/wp-content/uploads/2025/10/By-country-region-2024.pdf#page=1',
+  IEA: 'https://ourworldindata.org/grapher/electric-car-sales-share',
+  'Rail km': wb + transportIndicators.railKm,
+  'Rail freight': wb + transportIndicators.railFreight,
+  'Rail passengers': wb + transportIndicators.railPassengers,
+  'ICAO · passengers': wb + transportIndicators.airPassengers,
+  'ICAO · freight': wb + transportIndicators.airFreight,
+  'ICAO · departures': wb + transportIndicators.departures,
+  UNCTAD: wb + transportIndicators.containers,
   worldsteel: steelBook(2025),
   'worldsteel 2026': steelBook(2026),
   FAOSTAT: 'https://www.fao.org/faostat/en/#data/RFN',
@@ -19,6 +38,34 @@ export const sources = {
   'IRENA · wind': 'https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts',
 }
 export const sectors = {
+  shipping: {
+    name: 'Maritime shipping',
+    summary: 'Ports · Chokepoints · Container lines · Shipbuilding',
+    metrics: ['containers', 'marineFuel', 'shipOut', 'shipIn', 'tankerOut', 'cargoOut'],
+    goods: ['8901', '890120', '890190', '890130', '890110', '8609'],
+    links: ['oil', 'steel', 'agriculture', 'automotive', 'railways', 'aviation'],
+  },
+  automotive: {
+    name: 'Automotive',
+    summary: 'Vehicle production · Electric cars · Assemblers · Components',
+    metrics: ['vehicles', 'evShare', 'carOut', 'carIn', 'evOut', 'partOut'],
+    goods: ['8703', '870380', '870360', '870370', '8704', '8702', '8708', '4011', '850760'],
+    links: ['batteries', 'steel', 'aluminium', 'copper', 'oil', 'semiconductors', 'shipping'],
+  },
+  aviation: {
+    name: 'Aviation',
+    summary: 'Aircraft & engines · Passenger traffic · Freight · Jet fuel',
+    metrics: ['airPassengers', 'airFreight', 'departures', 'jetFuel', 'planeOut', 'planeIn'],
+    goods: ['880240', '880230', '880730', '841112', '841191', '880720'],
+    links: ['oil', 'aluminium', 'semiconductors', 'railways', 'shipping'],
+  },
+  railways: {
+    name: 'Railways',
+    summary: 'Route length · Passengers · Freight · Rolling stock',
+    metrics: ['railKm', 'railFreight', 'railPassengers', 'railOut', 'railIn', 'railParts'],
+    goods: ['8601', '8602', '8603', '8605', '8606', '8607', '7302'],
+    links: ['steel', 'electricity', 'batteries', 'copper', 'shipping', 'aviation'],
+  },
   'natural-gas': {
     name: 'Natural gas',
     summary: 'Production · Pipelines · LNG terminals · Gas prices',
@@ -31,7 +78,7 @@ export const sectors = {
     summary: 'Generation mix · Grid flows · Costs & reliability',
     metrics: ['power', 'capacity', 'elecIn', 'elecOut', 'elecLoss', 'elecHomes'],
     goods: ['2716', '850423', '850231', '854143'],
-    links: ['nuclear', 'solar', 'wind', 'batteries', 'natural-gas', 'critical-minerals'],
+    links: ['nuclear', 'solar', 'wind', 'batteries', 'natural-gas', 'critical-minerals', 'railways'],
   },
   nuclear: {
     name: 'Nuclear',
@@ -59,7 +106,7 @@ export const sectors = {
     summary: 'Lithium-ion trade · Cell makers · Materials · Grid storage',
     metrics: ['batteryOut', 'batteryIn', 'lithium', 'graphite', 'nickel', 'cobalt'],
     goods: ['850760', '850710', '850720', '850750', '850790', '283691', '282520', '2504', '7502', '810520'],
-    links: ['critical-minerals', 'copper', 'electricity', 'solar', 'wind', 'transport'],
+    links: ['critical-minerals', 'copper', 'electricity', 'solar', 'wind', 'automotive', 'railways'],
   },
   coal: {
     name: 'Coal',
@@ -73,7 +120,7 @@ export const sectors = {
     summary: 'Iron ore · Scrap · Steelmaking routes · Mill power · End uses',
     metrics: ['crudeSteel', 'ironOre', 'scrapIn', 'steelPower', 'steelUse', 'steelPerson'],
     goods: ['7208', '2601', '7204', '7201', '7203', '7207', '7214', '7210'],
-    links: ['coal', 'electricity', 'natural-gas', 'wind', 'nuclear'],
+    links: ['coal', 'electricity', 'natural-gas', 'wind', 'nuclear', 'automotive', 'railways', 'shipping'],
   },
   fertilizers: {
     name: 'Fertilizers',
@@ -94,14 +141,24 @@ export const sectors = {
     summary: 'Bauxite · Alumina · Smelter electricity · Scrap',
     metrics: ['aluminium', 'bauxite', 'alumina', 'alScrapIn', 'alOut', 'foilOut'],
     goods: ['7601', '2606', '2818', '7602', '7604', '7605', '7606', '7607'],
-    links: ['electricity', 'copper', 'critical-minerals', 'solar'],
+    links: ['electricity', 'copper', 'critical-minerals', 'solar', 'aviation', 'automotive'],
   },
   copper: {
     name: 'Copper',
     summary: 'Mines · Refineries · Scrap · Cathodes · Wire',
     metrics: ['copper', 'refCopper', 'cuOreIn', 'cuScrapIn', 'cathodesOut', 'wireOut'],
     goods: ['2603', '7403', '740311', '7402', '7404', '7408', '7411'],
-    links: ['critical-minerals', 'electricity', 'aluminium', 'batteries', 'solar', 'wind', 'nuclear'],
+    links: [
+      'critical-minerals',
+      'electricity',
+      'aluminium',
+      'batteries',
+      'solar',
+      'wind',
+      'nuclear',
+      'automotive',
+      'railways',
+    ],
   },
   plastics: {
     name: 'Plastics',
@@ -133,16 +190,28 @@ export const sectors = {
     summary: 'Mine output · Refining concentration · Battery materials',
     metrics: ['cobalt', 'refCobalt', 'nickel', 'lithium', 'copper', 'refCopper', 'graphite', 'rareEarth'],
     goods: ['810520', '2822', '2604', '283691', '2603', '7403', '2504', '2846', '7502', '282520'],
-    links: ['copper', 'aluminium', 'batteries', 'semiconductors', 'electricity'],
+    links: ['copper', 'aluminium', 'batteries', 'semiconductors', 'electricity', 'automotive'],
   },
   semiconductors: {
     name: 'Semiconductors',
     summary: 'Chip design · Foundries · Memory · Equipment · AI accelerators',
     metrics: ['8542', '854231', '854232', '3818', '848620', '848610'],
     goods: ['8542', '854231', '854232', '3818', '848620', '848610'],
-    links: ['critical-minerals', 'electricity', 'robotics'],
+    links: ['critical-minerals', 'electricity', 'robotics', 'automotive', 'aviation'],
   },
 } as const
+export const transportSectors = ['shipping', 'automotive', 'aviation', 'railways'] as const
+export type TransportSector = (typeof transportSectors)[number]
+export const isTransportSector = (slug: string): slug is TransportSector => transportSectors.some((k) => k === slug)
+export const transportProducts: Product[] = transportSectors
+  .flatMap((k) => [...sectors[k].goods] as Product[])
+  .filter((code) => code !== '850760')
+export const metricYear = (metric: Metric) =>
+  ['railKm', 'railFreight', 'railPassengers'].includes(metric)
+    ? 2021
+    : ['airPassengers', 'airFreight', 'departures'].includes(metric)
+      ? 2023
+      : 2024
 export const powerSectors = ['nuclear', 'solar', 'wind', 'batteries'] as const
 export type PowerSector = (typeof powerSectors)[number]
 export const isPowerSector = (slug: string): slug is PowerSector => powerSectors.some((k) => k === slug)
@@ -164,6 +233,33 @@ export type Sector = keyof typeof sectors
 export type Metric = (typeof sectors)[Sector]['metrics'][number]
 export type Product = (typeof sectors)[Sector]['goods'][number]
 export const products: Record<Product, string> = {
+  '8901': 'Passenger and cargo vessels',
+  '890120': 'Tankers',
+  '890190': 'Other cargo and mixed vessels',
+  '890130': 'Refrigerated vessels',
+  '890110': 'Passenger ships and ferries',
+  '8609': 'Intermodal freight containers',
+  '8703': 'Passenger vehicles',
+  '870380': 'Electric-only passenger vehicles',
+  '870360': 'Petrol plug-in hybrids',
+  '870370': 'Diesel plug-in hybrids',
+  '8704': 'Goods vehicles',
+  '8702': 'Buses and other large passenger vehicles',
+  '8708': 'Vehicle parts and accessories',
+  '4011': 'New pneumatic tyres · All uses',
+  '880240': 'Aircraft over 15 t unladen',
+  '880230': 'Aircraft over 2 t to 15 t unladen',
+  '880730': 'Other aeroplane and helicopter parts',
+  '841112': 'Turbojets over 25 kN',
+  '841191': 'Turbojet and turboprop parts',
+  '880720': 'Landing gear and parts',
+  '8601': 'Electric locomotives',
+  '8602': 'Other locomotives and tenders',
+  '8603': 'Self-propelled railcars and trams',
+  '8605': 'Passenger coaches and service cars',
+  '8606': 'Rail freight wagons',
+  '8607': 'Rail vehicle parts',
+  '7302': 'Steel track material',
   '252329': 'Portland cement, excluding white',
   '252310': 'Cement clinker',
   '252321': 'White Portland cement',
@@ -257,6 +353,45 @@ export const products: Record<Product, string> = {
 export const series: Record<Metric, [title: string, unit: string, definition: string, source: keyof typeof sources]> = {
   cement: ['Cement', 'Mt', 'Hydraulic cement production', 'USGS Yearbook'],
   cementPerson: ['Per person', 'kg', 'Cement production per resident · USGS ÷ World Bank population', 'USGS Yearbook'],
+  vehicles: ['Production', 'M units', 'Motor vehicles produced · Coverage varies by country', 'OICA'],
+  evShare: ['EV sales share', '%', 'Battery-electric and plug-in hybrid share of new car sales', 'IEA'],
+  carOut: ['Car exports', 'USD', 'Passenger vehicle exports · HS 8703', 'BACI'],
+  carIn: ['Car imports', 'USD', 'Passenger vehicle imports · HS 8703', 'BACI'],
+  evOut: ['Electric exports', 'USD', 'Electric-only passenger vehicle exports · Included in car exports', 'BACI'],
+  partOut: ['Parts exports', 'USD', 'Motor vehicle parts and accessories exported · HS 8708', 'BACI'],
+  containers: ['Port traffic', 'M TEU', 'Containers handled at ports · Million twenty-foot equivalents', 'UNCTAD'],
+  marineFuel: ['Marine fuel', 'PJ', 'Petroleum products supplied to international shipping', 'UN'],
+  shipOut: ['Ship exports', 'USD', 'Passenger and cargo ship exports · HS 8901', 'BACI'],
+  shipIn: ['Ship imports', 'USD', 'Passenger and cargo ship imports · HS 8901', 'BACI'],
+  tankerOut: ['Tanker exports', 'USD', 'Tanker exports · Included in ship exports', 'BACI'],
+  cargoOut: ['Other cargo', 'USD', 'Other cargo and mixed vessel exports · HS 890190', 'BACI'],
+  airPassengers: ['Passengers', 'M trips', 'Passengers carried by nationally registered airlines', 'ICAO · passengers'],
+  airFreight: [
+    'Air freight',
+    'bn t-km',
+    'Freight carried by nationally registered airlines · Billion tonne-km',
+    'ICAO · freight',
+  ],
+  departures: [
+    'Departures',
+    'k flights',
+    'Departures by nationally registered airlines · Thousands',
+    'ICAO · departures',
+  ],
+  jetFuel: ['Aviation fuel', 'PJ', 'Petroleum products supplied to international aviation', 'UN'],
+  planeOut: ['Aircraft exports', 'USD', 'Aircraft over 15 t unladen exported · HS 880240', 'BACI'],
+  planeIn: ['Aircraft imports', 'USD', 'Aircraft over 15 t unladen imported · HS 880240', 'BACI'],
+  railKm: ['Network', 'km', 'Rail route length · Reporting networks only', 'Rail km'],
+  railFreight: ['Rail freight', 'bn t-km', 'Billion tonne-kilometres · Reporting networks only', 'Rail freight'],
+  railPassengers: [
+    'Passengers',
+    'bn p-km',
+    'Billion passenger-kilometres · Reporting networks only',
+    'Rail passengers',
+  ],
+  railOut: ['Railcar exports', 'USD', 'Self-propelled railcar and tram exports · HS 8603', 'BACI'],
+  railIn: ['Railcar imports', 'USD', 'Self-propelled railcar and tram imports · HS 8603', 'BACI'],
+  railParts: ['Parts exports', 'USD', 'Rail vehicle parts exported · HS 8607', 'BACI'],
   clinkerIn: ['Clinker imports', 'Mt', 'Cement clinker imports', 'BACI'],
   clinkerOut: ['Clinker exports', 'Mt', 'Cement clinker exports', 'BACI'],
   cementIn: ['Cement imports', 'Mt', 'Hydraulic cement imports, excluding clinker', 'BACI'],
@@ -387,6 +522,20 @@ export function sectorPath(slug: string, id: string) {
 }
 
 export function marketMetric({ slug, product }: { slug: Sector; product: Product }): Metric | undefined {
+  if (isTransportSector(slug))
+    return (
+      {
+        '8901': 'shipOut',
+        '890120': 'tankerOut',
+        '890190': 'cargoOut',
+        '8703': 'carOut',
+        '870380': 'evOut',
+        '8708': 'partOut',
+        '880240': 'planeOut',
+        '8603': 'railOut',
+        '8607': 'railParts',
+      } as Partial<Record<Product, Metric>>
+    )[product]
   if (slug === 'batteries' && sectors['critical-minerals'].goods.some((k) => k === product))
     return marketMetric({ slug: 'critical-minerals', product })
   if (slug === 'nuclear' && product === '284410') return 'uranium'
@@ -435,6 +584,10 @@ const processMetrics: Record<Process, Partial<Record<Product, Metric>>> = {
 export const materialSectors = ['steel', 'fertilizers'] as const
 export const materialProducts = materialSectors.flatMap((s) => [...sectors[s].goods] as Product[])
 export function linkedProduct({ slug, metric, current }: { slug: Sector; metric: Metric; current?: Product }): Product {
+  if (isTransportSector(slug)) {
+    if (metric === 'railIn') return '8603'
+    return sectors[slug].goods.find((product) => marketMetric({ slug, product }) === metric) ?? sectors[slug].goods[0]
+  }
   if (slug === 'nuclear' && metric === 'reactors') return '840130'
   if (isPowerSector(slug) && series[metric][3] === 'BACI') return equipment[slug][0]
   if (slug === 'cement' && metric === 'clinkerOut') return '252310'

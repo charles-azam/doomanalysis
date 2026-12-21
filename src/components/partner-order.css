@@ -1,0 +1,69 @@
+.economics .flow-ranking {
+  min-width: 0;
+  container: partner-list / inline-size;
+}
+.economics .trade-view .flow-ranking .partner {
+  --values: minmax(0, 1fr) repeat(3, 4.65em) 5.2em;
+  grid-template-columns: var(--values);
+  gap: 0.4em;
+  font-size: clamp(0.82rem, 3cqi, 0.94rem);
+  font-variant-numeric: tabular-nums;
+}
+.economics .trade-view .product-ranking .partner {
+  grid-template-columns: var(--values) 3.65em;
+}
+.economics .flow-ranking .partner b {
+  font-weight: normal;
+}
+.economics .flow-ranking .partner b.negative {
+  color: #7d3929;
+}
+.economics .flow-ranking .partner span:first-child {
+  overflow-wrap: anywhere;
+}
+.economics .flow-ranking .partner span:nth-child(3) {
+  background-image: linear-gradient(to right, #dbebe6, #dbebe6);
+}
+.economics .flow-ranking .partner span:nth-child(4) {
+  background-image: linear-gradient(to right, #eae8df, #eae8df);
+}
+.economics .flow-ranking .partner.headings button {
+  white-space: nowrap;
+  color: var(--link);
+  font-size: 0.96em;
+  padding-block: 0.25rem;
+}
+.economics .flow-ranking .partner.headings i {
+  font-size: 0.86em;
+  font-style: normal;
+}
+.economics .flow-ranking .partner.headings button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@container partner-list (width < 23.5rem) {
+  .economics .trade-view .flow-ranking .partner {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 4.35em) 4.95em;
+    font-size: clamp(0.72rem, 3.85cqi, 0.86rem);
+    column-gap: 0.28em;
+    row-gap: 0;
+  }
+  .economics .product-ranking .partner > :nth-child(6) {
+    grid-area: 2 / 1;
+    text-align: left;
+  }
+  .economics .product-ranking .partner > :nth-child(n + 2):nth-child(-n + 5) {
+    grid-row: span 2;
+  }
+}
+
+.economics .flow-ranking .headings button:first-child {
+  text-align: left;
+}
+@container partner-list (min-width:23.5rem) and (max-width:29rem) {
+  .economics .trade-view .product-ranking .partner {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 4.2em) 4.8em 3.5em;
+    font-size: clamp(0.75rem, 3.2cqi, 0.86rem);
+    gap: 0.25em;
+  }
+}
