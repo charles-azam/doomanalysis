@@ -1,0 +1,175 @@
+.relations .civic-nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+  padding: 0.34rem 0;
+  border-top: 1px solid var(--fine);
+  font-size: 0.91rem;
+}
+.civic-nav .rl-link[aria-pressed='true'] {
+  color: var(--rl-ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.civic-section .rl-heading {
+  margin: 0.3rem 0 0.45rem;
+}
+.civic-section .rl-options select {
+  width: min(17rem, 100%);
+}
+.civic-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin: 0.2rem 0 0.65rem;
+  font-size: 0.91rem;
+  line-height: 1.28;
+}
+.civic-note:before {
+  content: '';
+  display: inline-block;
+  vertical-align: 0.1em;
+  width: 1.15rem;
+  height: 0.4rem;
+  margin-right: 0.4rem;
+  background: var(--rl-mark);
+}
+.civic-note.second:before {
+  background: var(--rl-alt);
+}
+.civic-section .rl-pair {
+  gap: 1.5rem;
+}
+.civic-table .civic-scale {
+  width: 31%;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.civic-table .civic-scale div {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.civic-table .civic-scale span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.civic-title-mobile {
+  display: none;
+}
+.civic-bars {
+  position: relative;
+  display: block;
+  min-width: 3.75rem;
+  height: 0.94rem;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    #b5beb8 calc(50% - 0.5px),
+    #b5beb8 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  border-inline: 1px solid var(--rl-rule);
+}
+.civic-bars i,
+.civic-bars b {
+  position: absolute;
+  display: block;
+  left: 0;
+  height: 36%;
+  top: 8%;
+  background: var(--rl-mark);
+}
+.civic-bars i {
+  top: 56%;
+  background: var(--rl-alt);
+}
+.civic-table tbody .rl-link {
+  text-align: left;
+}
+.civic-table a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.civic-table a:hover {
+  color: var(--link);
+}
+.civic-table .rl-num {
+  min-width: 3.6rem;
+}
+.civic-method {
+  margin: 0.55rem 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--soft);
+  max-width: 76rem;
+}
+.civic-method summary {
+  color: var(--link);
+}
+.civic-method p {
+  margin: 0.5rem 0;
+}
+@media (max-width: 900px) {
+  .civic-section .rl-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+@media (max-width: 760px) {
+  .politics .rl-heading > .rl-options.civic-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .politics .rl-heading > .rl-options.civic-controls select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .civic-title-mobile {
+    display: block;
+    color: var(--rl-ink);
+    margin-bottom: 0.15rem;
+  }
+}
+@media (max-width: 520px) {
+  .civic-section .rl-options label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+  .civic-section .rl-options select {
+    width: 100%;
+  }
+  .civic-table .civic-scale {
+    width: 25%;
+    font-size: 0.75rem;
+  }
+  .civic-table .rl-num {
+    min-width: 3.2rem;
+  }
+  .civic-table :is(td, th) {
+    padding: 0.36rem 0.18rem;
+    font-size: 0.86rem;
+  }
+  .civic-bars {
+    min-width: 3.5rem;
+  }
+  .civic-samples {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 460px) {
+  .civic-table .civic-scale span:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .civic-table .civic-scale {
+    width: 21%;
+  }
+  .civic-bars {
+    min-width: 2.6rem;
+  }
+}
