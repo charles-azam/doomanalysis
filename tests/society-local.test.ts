@@ -11,10 +11,15 @@ import {
   localValue,
   localView,
   type LocalBook,
+  type LocalBoundaries,
   type LocalSheet,
 } from '../src/model/society/local.ts'
 import type { RegionalBook } from '../src/model/society/regions.ts'
 import { GET, getStaticPaths } from '../src/pages/atlas/society/local/[division].json.ts'
+import {
+  GET as getBoundaries,
+  getStaticPaths as historicalPaths,
+} from '../src/pages/atlas/society/historic/[division].json.ts'
 
 test('A protected small area, an observed zero and a missing denominator all retain their meanings', () => {
   const sheet: LocalSheet = {
@@ -49,19 +54,27 @@ test('A protected small area, an observed zero and a missing denominator all ret
 
 const regions = book<RegionalBook>({ name: 'regions' })
 const acs = book<Record<string, LocalBook>>({ name: 'communities-acs' })
+const india = book<Record<string, LocalBook>>({ name: 'communities-india' })
+const historic = book<Record<string, LocalBoundaries>>({ name: 'historic-india' })
 const sheets = Object.fromEntries(
   getStaticPaths().map(({ params }) => [
     params.division,
-    acs[params.division] ?? book<LocalBook>({ name: 'communities-' + params.division }),
+    acs[params.division] ?? india[params.division] ?? book<LocalBook>({ name: 'communities-' + params.division }),
   ]),
 )
 const view = (id: string, search: string) => {
   const query = new URLSearchParams(search)
   const { scope, district } = localScope({ id, query })
-  return localView({ scope, district, query, book: sheets[scope], regions: regions[localGeography({ id, scope })] })
+  return localView({
+    scope,
+    district,
+    query,
+    book: sheets[scope],
+    regions: historic[scope] ?? regions[localGeography({ id, scope })],
+  })
 }
 
-test('Independent regional downloads match the age map geography once per country, with all columns present', async () => {
+test('Regional downloads match their source geography once per country, with all columns present', async () => {
   assert.equal(GET({ params: { division: 'constructor' } }).status, 404)
   assert.deepEqual(Object.keys(sheets).sort(), Object.keys(divisions).sort())
   for (const [id, scopes] of Object.entries(localCountries)) {
@@ -106,8 +119,11 @@ test('Independent regional downloads match the age map geography once per countr
         assert.ok(dataView.scale.ticks.every(({ at }) => at <= 1 && at >= 0))
       }
     }
-    const profiles = [...new Set(scopes.map((scope) => localGeography({ scope, id })))]
-    assert.deepEqual([...areas].sort(), profiles.flatMap((profile) => regions[profile].areas.map((a) => a.id)).sort())
+    const profiles = [...new Set(scopes.map((scope) => (historic[scope] ? scope : localGeography({ scope, id }))))]
+    assert.deepEqual(
+      [...areas].sort(),
+      profiles.flatMap((profile) => (historic[profile] ?? regions[profile]).areas.map((a) => a.id)).sort(),
+    )
   }
 })
 
@@ -409,4 +425,79 @@ test('All county and state ACS bases and published margins keep controlled and i
   }
   assert.equal(counties, 3143)
   assert(controlled > 1000 && wide > 1000)
+})
+
+test('India keeps its 2011 district boundaries and state reference when selecting a district', async () => {
+  const language = view('IND', 'localTopic=language&district=001&localGroup=8')
+  assert.equal(language.year, 2011)
+  assert.equal(language.scope, 'in01')
+  assert.equal(language.config.heading, 'Jammu and Kashmir')
+  assert.equal(language.national.total, 12541302)
+  assert.equal(language.place.area.name, 'Kupwara')
+  assert.equal(language.place.total, 870354)
+  assert.equal(language.selected.label, 'Kashmiri')
+  assert.equal(language.place.n, 619592)
+  assert.equal(language.groups.length, 122)
+  assert.deepEqual(divisionQuery({ division: 'ind', view: language, book: india.in01 }), {
+    division: 'ind',
+    district: '01',
+    localTopic: 'language',
+    localGroup: 8,
+    localBase: 0,
+  })
+  assert.equal(view('IND', 'district=640').scope, 'in35')
+  assert.equal(view('IND', 'district=641').scope, 'ind')
+  assert.equal(view('IND', 'area=IND.001').scope, 'ind')
+  assert.equal(view('IND', 'localTopic=language&district=01').national.n, 528347193)
+  const religion = view('IND', 'localTopic=religion&district=001&localGroup=2&localBase=8')
+  assert.equal(religion.sheet.strata[religion.base], 'Urban · Females')
+  assert.equal(religion.place.n, 42095)
+  assert.equal(religion.place.total, 42577)
+  const empty = view('IND', 'district=025&localBase=6')
+  assert.equal(empty.place.total, 0)
+  assert.equal(empty.place.n, 0)
+  assert.equal(empty.place.value, undefined)
+  assert.equal(getBoundaries({ params: { division: 'constructor' } }).status, 404)
+  assert.equal(getBoundaries({ params: { division: 'IND' } }).status, 404)
+  assert.equal(historicalPaths().length, 36)
+  const seen = new Set<string>()
+  for (const { params } of historicalPaths()) {
+    const file = getBoundaries({ params })
+    const boundaries = historic[params.division]
+    assert.equal(file.status, 200)
+    assert.deepEqual(await file.json(), boundaries)
+    for (const area of boundaries.areas) {
+      assert.ok(area.name && area.d && area.point)
+      assert(!seen.has(area.id))
+      seen.add(area.id)
+      assert.equal(localScope({ id: 'IND', query: new URLSearchParams({ district: area.id }) }).scope, params.division)
+    }
+  }
+  assert.equal(seen.size, 675)
+})
+
+test('All 640 Indian districts reconcile to the 35 state and territory tables across sex and rural/urban bases', () => {
+  assert.deepEqual(
+    india.ind.religion.rows.total[0],
+    [1210854977, 966257353, 172245158, 27819588, 20833116, 8442972, 4451753, 7937734, 2867303],
+  )
+  for (const [scope, data] of Object.entries(india)) {
+    const areas = Object.keys(data.language.rows).filter((k) => k !== 'total')
+    for (const [topic, sheet] of Object.entries(data)) {
+      if (scope !== 'ind') assert.deepEqual(sheet.rows.total, india.ind[topic].rows[scope.slice(2)])
+      for (const [base, totals] of sheet.rows.total.entries()) {
+        const sums: number[] = Array(totals.length).fill(0)
+        for (const area of areas) {
+          const values = sheet.rows[area][base] as number[]
+          assert.equal(values[0], data.religion.rows[area][base][0])
+          assert.equal(
+            values[0],
+            values.slice(1).reduce((a, b) => a + b, 0),
+          )
+          for (const [group, count] of values.entries()) sums[group] += count
+        }
+        assert.deepEqual(sums, totals)
+      }
+    }
+  }
 })

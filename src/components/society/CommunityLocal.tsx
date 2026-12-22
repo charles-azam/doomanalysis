@@ -2,10 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { divisions, localSources, localTitle } from '../../data/atlas/society/local.ts'
 import { acsDivisions, acsSources, localGeography, localAgeLink } from '../../data/atlas/society/us-local.ts'
+import { indiaDivisions, indiaSources } from '../../data/atlas/society/india-local.ts'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
 import { figure } from '../../model/society/figures.ts'
-import { divisionQuery, localScope, localView, type LocalBook } from '../../model/society/local.ts'
-import type { LocalReading, RegionalSheet } from '../../model/society/regions.ts'
+import {
+  divisionQuery,
+  localScope,
+  localView,
+  type LocalBook,
+  type LocalBoundaries,
+} from '../../model/society/local.ts'
+import type { LocalReading } from '../../model/society/regions.ts'
 import { Waiting, Series } from './Series.tsx'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import RegionalMap from './RegionalMap.tsx'
@@ -29,13 +36,23 @@ const marginText = (view: View, datum: ReturnType<View['value']>) =>
 function Options({ view, options, change }: { view: View; options: string[]; change: (division: string) => void }) {
   const { scope, config, topic, topics, sheet, groups, group, count, base, households } = view
   const us = Object.hasOwn(acsDivisions, scope)
+  const india = Object.hasOwn(indiaDivisions, scope)
   return (
     <div className="community-options local-options">
       {options.length > 1 && (
         <select aria-label="Census jurisdiction" value={scope} onChange={(e) => change(e.target.value)}>
           {options.map((k) => (
             <option key={k} value={k}>
-              {divisions[k].heading} · {us ? (k === 'usa' ? 'States' : 'Counties') : divisions[k].date}
+              {divisions[k].heading} ·{' '}
+              {us
+                ? k === 'usa'
+                  ? 'States'
+                  : 'Counties'
+                : india
+                  ? k === 'ind'
+                    ? 'States and territories'
+                    : 'Districts'
+                  : divisions[k].date}
             </option>
           ))}
         </select>
@@ -216,7 +233,11 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
             </option>
           ))}
         </select>
-        <a href={localAgeLink({ scope: view.scope, id, district: place.area.id })}>Age profile →</a>
+        {id === 'IND' ? (
+          <a href="/societies/?country=IND#regions">2019 age map →</a>
+        ) : (
+          <a href={localAgeLink({ scope: view.scope, id, district: place.area.id })}>Age profile →</a>
+        )}
       </div>
       <h3>
         {current.area.name} ·{' '}
@@ -261,7 +282,9 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
               <th>{rank.heading('label', measure.name, true)}</th>
               <th>{rank.heading('count', households ? 'Count' : 'People')}</th>
               <th>{rank.heading('share', 'Local')}</th>
-              <th>{rank.heading('reference', config.reference)}</th>
+              <th title={config.reference}>
+                {rank.heading('reference', config.reference.length > 10 ? 'Overall' : config.reference)}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -303,6 +326,27 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
 function Credit({ view }: { view: View }) {
   const { scope, measure } = view
   const refs = localSources
+  if (Object.hasOwn(indiaDivisions, scope))
+    return (
+      <>
+        <p className="soc-credit">
+          Office of the Registrar General &amp; Census Commissioner, India · Census 2011 · Open Government Data Platform
+          India · <a href={indiaSources.religion}>C-01 Religious community, catalogue 13 Jan 2017</a> ·{' '}
+          <a href={indiaSources.language}>C-16 Mother tongue, catalogue 16 Sep 2020</a> ·{' '}
+          <a href={indiaSources.licence}>Government Open Data License – India</a>.
+        </p>
+        <p className="soc-credit">
+          {view.topic === 'language' ? (
+            <a href={indiaSources.extract}>C-16 extract by Choudhary &amp; Shetwe · censusindia 0.3.0</a>
+          ) : (
+            <a href={indiaSources.sheets}>C-01 spreadsheets archived by Mady356</a>
+          )}{' '}
+          · <a href={indiaSources.geography}>DataMeet · 2011 districts</a>, simplified and grouped by state ·{' '}
+          <a href={indiaSources.shapeLicence}>CC BY 2.5 India</a> ·{' '}
+          <a href={'/atlas/society/local/' + scope + '.json'}>Tables ↓</a>
+        </p>
+      </>
+    )
   if (Object.hasOwn(acsDivisions, scope))
     return (
       <p className="soc-credit">
@@ -421,7 +465,7 @@ function Content({
   district,
 }: {
   book: LocalBook
-  regions: RegionalSheet
+  regions: LocalBoundaries
   scope: string
   options: string[]
   id: string
@@ -482,6 +526,18 @@ function Content({
           )}
         </p>
       )}
+      {id === 'IND' && (
+        <p className="soc-caption">
+          <button
+            type="button"
+            className="area-pick"
+            onClick={() => change(scope === 'ind' ? 'in' + place.area.id : 'ind')}
+          >
+            {scope === 'ind' ? place.area.name + ' · Districts →' : '← India · States and territories'}
+          </button>{' '}
+          · Historical boundaries from the 2011 census
+        </p>
+      )}
       <div className="soc-row local-current">
         <h3>{selected.short}</h3>
         <span>
@@ -515,7 +571,9 @@ function Content({
 
 function Loader({ id, scope, district, options }: { id: string; scope: string; district: string; options: string[] }) {
   const records = useData<LocalBook>('local/' + scope)
-  const shapes = useData<RegionalSheet>('regions/' + localGeography({ id, scope }))
+  const shapes = useData<LocalBoundaries>(
+    id === 'IND' ? 'historic/' + scope : 'regions/' + localGeography({ id, scope }),
+  )
   if (!records.data) return <Waiting {...records} label="regional census tables" />
   if (!shapes.data) return <Waiting {...shapes} label="local boundaries" />
   return <Content {...{ id, scope, district, options }} book={records.data} regions={shapes.data} />

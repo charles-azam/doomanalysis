@@ -1,4 +1,5 @@
 import { acsDivisions, usScopes } from './us-local.ts'
+import { indiaDivisions } from './india-local.ts'
 
 const nomis = 'https://www.nomisweb.co.uk/output/census/2021/census2021-ts'
 const ni = 'https://www.nisra.gov.uk/publications/census-2021-bulk-download'
@@ -101,6 +102,7 @@ const brazil = (id: number, name: string, main: number, detail: string, denomina
 
 export const divisions: Record<string, LocalSource> = {
   ...acsDivisions,
+  ...indiaDivisions,
   ew: {
     heading: 'England & Wales',
     region: 'Local authority',
@@ -384,6 +386,7 @@ export const divisions: Record<string, LocalSource> = {
 }
 export const localCountries: Record<string, string[]> = {
   USA: usScopes,
+  IND: Object.keys(indiaDivisions),
   PRI: ['pri'],
   GBR: ['ew', 'ni', 'sc'],
   CAN: ['can'],
@@ -391,5 +394,6 @@ export const localCountries: Record<string, string[]> = {
   BRA: ['bra'],
 }
 export function localTitle({ id }: { id: string }) {
+  if (id === 'IND') return '2011 census'
   return id === 'CHE' ? 'Canton survey' : id === 'USA' || id === 'PRI' ? 'Community survey' : 'Regional census'
 }

@@ -357,12 +357,20 @@ function Content(view: View) {
         <AreaList {...{ rows, pick, selected, show, scale, settings }} survey={data.kind === 'survey'} />
       </div>
       <RegionalDetail {...{ data, id, selected, settings }} />
-      {localCountries[id] && (
+      {id === 'IND' ? (
         <p className="soc-caption">
-          <a href={'/societies/communities/?country=' + id + '&district=' + selected.area.id + '#local'}>
-            {selected.area.name} · {localTitle({ id })} →
+          <a href="/societies/communities/?country=IND#local">
+            2011 census · Religion and mother tongue on historical boundaries →
           </a>
         </p>
+      ) : (
+        localCountries[id] && (
+          <p className="soc-caption">
+            <a href={'/societies/communities/?country=' + id + '&district=' + selected.area.id + '#local'}>
+              {selected.area.name} · {localTitle({ id })} →
+            </a>
+          </p>
+        )
       )}
       <Notes {...view} selected={selected} />
     </>

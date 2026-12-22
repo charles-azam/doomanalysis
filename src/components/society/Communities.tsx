@@ -93,6 +93,7 @@ export default function Communities(desk: DeskProps) {
             England & Wales · Religions at home
           </a>
           <a href="?country=CAN&localTopic=language#local">Canada · Home languages</a>
+          <a href="?country=IND&localTopic=language#local">India · Mother tongues</a>
         </div>
       </section>
       {!hasSurvey && (

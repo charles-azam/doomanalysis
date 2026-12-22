@@ -1,7 +1,10 @@
 import { divisions, localCountries } from '../../data/atlas/society/local.ts'
 import { acsDivisions, localUSScope } from '../../data/atlas/society/us-local.ts'
+import { indianScope, indiaDivisions } from '../../data/atlas/society/india-local.ts'
 import { keyedScale, share } from './figures.ts'
-import type { RegionalSheet } from './regions.ts'
+import type { RegionalArea, RegionalSheet } from './regions.ts'
+
+export type LocalBoundaries = Pick<RegionalSheet, 'labels'> & { areas: Omit<RegionalArea, 'values'>[] }
 
 export type LocalSheet = {
   labels: string[]
@@ -27,10 +30,10 @@ export function divisionQuery({
 }) {
   const { topic, group, base, scope, sheet } = view
   const acs = Object.hasOwn(acsDivisions, scope)
-  const shared = acs && Object.hasOwn(divisions[division].topics, topic)
+  const shared = (acs || Object.hasOwn(indiaDivisions, scope)) && Object.hasOwn(divisions[division].topics, topic)
   const next = {
     division,
-    district: division === 'usa' && scope !== 'usa' ? scope.slice(2) : null,
+    district: (division === 'usa' || division === 'ind') && division !== scope ? scope.slice(2) : null,
     localTopic: shared ? topic : acs ? null : topic,
     localGroup: shared ? group : null,
     localBase: shared ? base : null,
@@ -48,7 +51,8 @@ export function divisionQuery({
 }
 export function localScope({ id, query }: { id: string; query: URLSearchParams }) {
   const options = localCountries[id] ?? []
-  const district = query.get('district') ?? query.get('area')?.split('.')[1] ?? ''
+  // The Indian population survey and historical census have different boundaries.
+  const district = query.get('district') ?? (id === 'IND' ? '' : query.get('area')?.split('.')[1]) ?? ''
   const preferred =
     id === 'GBR'
       ? district.startsWith('N')
@@ -58,7 +62,9 @@ export function localScope({ id, query }: { id: string; query: URLSearchParams }
           : 'ew'
       : id === 'USA'
         ? localUSScope({ district })
-        : ''
+        : id === 'IND'
+          ? indianScope({ district })
+          : ''
   const scope = options.find((k) => k === query.get('division')) ?? options.find((k) => k === preferred) ?? options[0]
   return { scope, options, district }
 }
@@ -166,7 +172,7 @@ export function localView({
   scope: string
   query: URLSearchParams
   book: LocalBook
-  regions: RegionalSheet
+  regions: LocalBoundaries
   district: string
 }) {
   const config = divisions[scope]
@@ -188,7 +194,12 @@ export function localView({
   const households = topic.endsWith('House')
   const count = query.get('localUnit') === 'count'
   const value = (area: string, k = group, at = base) => localValue({ sheet, area, base: at, group: k, count })
-  const rows = regions.areas.filter((a) => sheet.rows[a.id]).map((area) => ({ area, ...value(area.id) }))
+  const rows = regions.areas
+    .filter((a) => sheet.rows[a.id])
+    .map((area) => ({
+      area: { values: [], ...area },
+      ...value(area.id),
+    }))
   const place =
     rows.find((r) => r.area.id === district) ??
     rows.reduce((best, row) => ((best.total ?? 0) >= (row.total ?? 0) ? best : row))
