@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { HistoryPlot } from './Shared.tsx'
-import { fraction, mass, param, replace, total } from '../../model/resources/format.ts'
+import { FeedInputs } from './FeedInputs.tsx'
+import { fraction, mass, param, share, total } from '../../model/resources/format.ts'
 import source from '../../data/atlas/resources/feed.json'
 import costs from '../../data/atlas/resources/salmon-costs.json'
 
@@ -82,7 +83,7 @@ export function Feed() {
               onChange={(event) => {
                 const next = event.target.value as Fish
                 setFish(next)
-                replace({ feed: next })
+                share({ section: 'feed', values: { feed: next } })
               }}
             >
               {Object.entries(names).map(([id, name]) => (
@@ -101,14 +102,14 @@ export function Feed() {
             year={year}
             setYear={(next) => {
               setYear(next)
-              replace({ feedyear: next })
+              share({ section: 'feed', values: { feedyear: next } })
             }}
             label={names[fish] + ' feed used in Norwegian seawater farms'}
             format={mass}
           />
           <p className="res-foot">
-            <a href="#anchoveta">Peru · Fishmeal and oil exports ↑</a> · The feed register gives total feed use.
-            Ingredient origins are unreported.
+            <a href="#feed-origins">Ingredient origins · 2020 survey ↓</a> ·{' '}
+            <a href="#anchoveta">Peru · Export markets ↑</a>
           </p>
           <Areas />
         </div>
@@ -160,6 +161,7 @@ export function Feed() {
           </details>
         </div>
       </div>
+      <FeedInputs />
     </div>
   )
 }

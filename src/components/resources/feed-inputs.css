@@ -1,0 +1,50 @@
+.feed-inputs .res-line {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+}
+.feed-inputs .res-line h3 {
+  margin: 0;
+}
+.feed-inputs dl {
+  margin: 0;
+}
+.feed-inputs dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  border-bottom: 1px solid #e8ebe7;
+  padding: 0.38rem 0;
+}
+.feed-inputs dd {
+  margin: 0;
+}
+.feed-inputs .input-history {
+  max-width: 38rem;
+}
+.feed-inputs .ingredient-track {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(2rem, 1fr) 3.2rem;
+  gap: 0.5rem;
+}
+.feed-inputs .ingredient-track i {
+  height: 0.54rem;
+  background: #edf1ef;
+}
+.feed-inputs .ingredient-track span {
+  height: 100%;
+  display: block;
+  background: #2c796b;
+}
+.feed-inputs .input-history tr > *:last-child {
+  width: 50%;
+}
+@media (max-width: 480px) {
+  .resources .feed-inputs .res-table tr > * {
+    font-size: 0.87rem;
+    padding: 0.3rem 0.14rem;
+  }
+  .feed-inputs .ingredient-track {
+    gap: 0.22rem;
+  }
+}

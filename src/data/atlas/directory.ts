@@ -192,6 +192,12 @@ export const directory: Directory = {
     ['Norway · Salmon farm sites', '#salmon', 'aquaculture fish farming permits', 'NOR'],
     ['Norway · Fish farming permit auctions', '#rights', 'aquaculture prices salmon licenses biomass', 'NOR'],
     ['Norway · Cost of raising salmon', '#farm-costs', 'farmed seafood prices feed aquaculture', 'NOR'],
+    [
+      'Norway · Salmon feed by fishing ground',
+      'feedyear=2020#feed-origins',
+      'forage fish yield salmon meal feed origin oil plant crops Norway Pacific Aas ingredient',
+      'NOR',
+    ],
     ['Norway · Feed ingredients', '#feed', 'salmon fish feed aquaculture soy fishmeal', 'NOR'],
   ],
   minerals: [

@@ -452,7 +452,7 @@ function Buyers({ countries }: Pick<DeskProps, 'countries'>) {
           from BCRP. These flows cannot identify the fishing vessel or the final use.
         </p>
         <a href={peruSalesLink({ product })}>Peru · HS {product.slice(0, 4)} in Trade ↗</a> ·{' '}
-        <a href="#feed">Norway · Farm feed ↓</a>
+        <a href="#feed-origins">Norway · Feed ingredients ↓</a>
       </details>
     </div>
   )
@@ -464,7 +464,7 @@ export function Peru({ countries }: Pick<DeskProps, 'countries'>) {
     <section id="anchoveta" className="res-chapter peru">
       <div className="res-head">
         <h2>Peru · Anchoveta, fishmeal & oil</h2>
-        <a href="#feed">Norway · Farm feed ↓</a>
+        <a href="#feed-origins">Norway · Feed ingredients ↓</a>
       </div>
       <p className="sub">
         Peru’s industrial anchoveta catch fell{' '}
