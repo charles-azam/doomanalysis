@@ -185,7 +185,7 @@ function ProvinceList({
       </div>
       <div
         className="scroll res-table-wrap petroleum-list"
-        key={ranking.key + measure + phrase}
+        key={measure + phrase}
         role="region"
         aria-label="Conventional resource estimates"
       >

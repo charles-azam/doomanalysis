@@ -171,7 +171,7 @@ function ZoneTable({ zones, locate, id }: Pick<Props, 'zones' | 'id'> & { locate
   return (
     <details id="offshore-zones">
       <summary>{zones.length} World Bank zones · fixed and floating foundations</summary>
-      <div className="scroll res-table-wrap" key={ranking.key}>
+      <div className="scroll res-table-wrap">
         <table className="res-table">
           <thead>
             <tr>

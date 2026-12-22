@@ -157,7 +157,7 @@ function FlowDetails({ countries, id, mineral, book }: { book: MineralMarkets } 
             </option>
           </select>
         </div>
-        <div className="scroll res-table-wrap ore-partners" key={code + side + ranking.key}>
+        <div className="scroll res-table-wrap ore-partners" key={code + side}>
           <table className="res-table">
             <thead>
               <tr>

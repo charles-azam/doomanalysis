@@ -141,7 +141,7 @@ export function ZoneAccount({
             placeholder="Search countries"
           />
         </label>
-        <div className="res-table-wrap scroll" key={rank.key + phrase}>
+        <div className="res-table-wrap scroll" key={phrase}>
           <table className="res-table aqua-list">
             <thead>
               <tr>
@@ -227,7 +227,7 @@ function SiteRegister({ sites, locate }: { sites: SalmonSite[]; locate: ShowSite
           placeholder="Name, ID, county or result"
         />
       </label>
-      <div className="res-table-wrap scroll" key={rank.key + phrase}>
+      <div className="res-table-wrap scroll" key={phrase}>
         <table className="res-table aqua-list">
           <thead>
             <tr>

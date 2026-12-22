@@ -97,7 +97,7 @@ function ResolutionList({
           />
         </div>
       </div>
-      <div className="scroll rl-scroller" key={query + filter + rank.key + year}>
+      <div className="scroll rl-scroller" key={query + filter + year}>
         <table className="rl-table pair-ballots">
           <thead>
             <tr>

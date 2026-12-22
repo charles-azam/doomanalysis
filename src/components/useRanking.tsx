@@ -19,7 +19,13 @@ export function useRanking(field = 'value') {
           ', ' +
           action.toLowerCase()
         }
-        onClick={() => set({ field: column, ascending })}
+        onClick={(event) => {
+          // A table's header stays mounted so keyboard focus and horizontal
+          // position survive sorting. Bring the new top row into view.
+          const holder = event.currentTarget.closest('table')?.parentElement
+          if (holder instanceof HTMLDivElement) holder.scrollTop = 0
+          set({ field: column, ascending })
+        }}
       >
         {label}
         {active && <i aria-hidden="true">{order.ascending ? '↑' : '↓'}</i>}

@@ -200,6 +200,7 @@ function Comparison({ data, selection: { family, current, year, metric, years },
         </div>
         <div>
           <Series
+            selectOnClick
             title={name}
             unit={metric.unit}
             start={first}
@@ -267,6 +268,7 @@ function Consumption({ data, name, id, selection: { year }, pick, map }: Country
       ) : (
         <div className="carbon-pair">
           <Series
+            selectOnClick
             title="Annual emissions"
             unit="Mt CO₂"
             start={1990}

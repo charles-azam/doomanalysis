@@ -245,7 +245,6 @@ function PlanningTable({
       </p>
       <div
         className="scroll res-table-wrap boem-list"
-        key={ranking.key}
         role="region"
         aria-label="Planning area ranking"
       >

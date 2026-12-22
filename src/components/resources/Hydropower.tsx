@@ -262,7 +262,7 @@ function StationTable({
           onChange={(e) => filter(e.currentTarget.value)}
         />
       </label>
-      <div className="res-table-wrap scroll" key={phrase + rank.key}>
+      <div className="res-table-wrap scroll" key={phrase}>
         <table className="res-table hydro-table">
           <thead>
             <tr>

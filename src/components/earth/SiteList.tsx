@@ -97,7 +97,7 @@ export default function SiteList<T extends Named>({
               {matches.length.toLocaleString('en')} sites · {period}
             </span>
           </div>
-          <div className="store-list scroll" key={phrase + rank.key + full}>
+          <div className="store-list scroll" key={phrase + full}>
             <table>
               <thead>
                 <tr>

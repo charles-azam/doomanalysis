@@ -144,7 +144,7 @@ function AccessOrder({ item, pick }: { item: Access; pick: (key: string) => void
         <h3>Share of economic resources</h3>
         <a href={table(10)}>Tables 3, 10–12 ↗</a>
       </div>
-      <div className="scroll res-table-wrap au-coverage" key={ranking.key}>
+      <div className="scroll res-table-wrap au-coverage">
         <table className="res-table">
           <thead>
             <tr>

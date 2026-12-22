@@ -194,7 +194,7 @@ function Irrigation({
         </div>
         <div>
           <h3>Field demand by crop · {year}</h3>
-          <div className="earth-scroll eg-crops" key={rank.key}>
+          <div className="earth-scroll eg-crops">
             <table aria-label="Crop irrigation requirements">
               <thead>
                 <tr>
@@ -567,7 +567,7 @@ function Governorates({
               )}
             </div>
           )}
-          <div className="earth-scroll eg-area-rows" key={source + rank.key} onPointerLeave={() => preview(undefined)}>
+          <div className="earth-scroll eg-area-rows" key={source} onPointerLeave={() => preview(undefined)}>
             <table aria-label="Water volume by governorate">
               <thead>
                 <tr>

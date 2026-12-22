@@ -324,7 +324,7 @@ function Comparison({ selection, desk, shapes }: { selection: Selection; desk: D
               {selected.flags.map((k) => ' · ' + flags[k])}
             </p>
           )}
-          <div key={rank.key + '-' + year + '-' + key} className="t-rank" onMouseLeave={() => highlight(undefined)}>
+          <div key={year + '-' + key} className="t-rank" onMouseLeave={() => highlight(undefined)}>
             <table>
               <thead>
                 <tr>

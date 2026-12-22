@@ -143,7 +143,7 @@ function Ranking({ local, pick, over, site, year, selected }: Study & { selected
   })
   return (
     <div>
-      <div className="scroll res-table-wrap cu-ranking" key={ranking.key} onPointerLeave={() => over()}>
+      <div className="scroll res-table-wrap cu-ranking" onPointerLeave={() => over()}>
         <table className="res-table">
           <thead>
             <tr>

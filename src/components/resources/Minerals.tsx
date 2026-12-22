@@ -202,7 +202,7 @@ function OtherMinerals({ id, name, mineral, year, view }: Props) {
             {ordered.length} of {minerals.length} chapters · Mine output {year === 2025 ? '2025 estimate' : '2024'}
             {entries.some((r) => r.key === 'pgm') ? ' · Platinum only for PGM output' : ''}
           </p>
-          <div className="scroll res-table-wrap ore-across" key={ranking.key + id}>
+          <div className="scroll res-table-wrap ore-across" key={id}>
             <table className="res-table">
               <thead>
                 <tr>

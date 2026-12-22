@@ -364,7 +364,7 @@ function YearList({ year, change }: { year: number; change: (next: Sample) => vo
     <>
       <h3>Largest seven-day gap in each year</h3>
       <p className="sub">TWh · Demand less scaled wind and solar</p>
-      <div className="scroll res-table-wrap power-years" key={order.key}>
+      <div className="scroll res-table-wrap power-years">
         <table className="res-table">
           <thead>
             <tr>

@@ -208,7 +208,7 @@ function Rows({ book, ocean, mapGround }: PageProps & { book: LandingBook }) {
           </div>
           <div
             className="res-table-wrap quay-list"
-            key={[ranking.key, group, route, year, focus?.key, plants].join('-')}
+            key={[group, route, year, focus?.key, plants].join('-')}
             tabIndex={0}
             role="region"
             aria-label="Landing records"

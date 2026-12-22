@@ -257,6 +257,7 @@ export function NationalMap({
       </details>
       {showHistory && points.some((p) => p != null) && (
         <Series
+          selectOnClick
           title={metric.name}
           unit={metric.unit}
           active={year}

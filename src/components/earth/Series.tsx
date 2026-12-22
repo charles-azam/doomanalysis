@@ -1,4 +1,5 @@
 import { useState, type PointerEvent } from 'react'
+import { yearTicks, lineReading, spokenYear } from '../../model/earth/axis.ts'
 import { clamp } from '../../model/earth/field.ts'
 type Value = number | null | undefined
 export type Line = { label: string; color: string; points: Value[]; dashed?: boolean; href: string; digits?: number }
@@ -50,7 +51,7 @@ export default function Series({
     h = compact ? 110 : 144,
     left = 55,
     pad = 21
-  const x = (i: number) => left + (i * (w - left - pad)) / (n - 1)
+  const x = (i: number) => left + (n === 1 ? (w - left - pad) / 2 : (i * (w - left - pad)) / (n - 1))
   const y = (number: number) => h - ((h - 14) * (number - low)) / scale
   const index = clamp((preview ?? active) - start, 0, n - 1)
   function yearAt(e: PointerEvent<SVGSVGElement>) {
@@ -69,19 +70,11 @@ export default function Series({
     maximumSignificantDigits: 4,
     notation: Math.max(Math.abs(min), Math.abs(max)) >= 10000 ? 'compact' : 'standard',
   })
-  const interval = n > 105 ? 25 : n > 55 ? 15 : n > 30 ? 10 : n > 15 ? 5 : n > 9 ? 3 : 2
-  const years =
-    dates && dates.length <= 8
-      ? [...dates].sort((a, b) => a - b)
-      : Array.from(
-          new Set([
-            start,
-            ...Array.from({ length: n }, (_, i) => i + start).filter(
-              (v) => v % interval === 0 && v - start >= interval * 0.62 && end - v >= interval * 0.62,
-            ),
-            end,
-          ]),
-        )
+  const years = yearTicks({ start, end, dates })
+  const readings = lines.map((r) => ({
+    label: r.label,
+    value: lineReading({ value: r.points[index], digits: r.digits }),
+  }))
   return (
     <figure className="earth-series">
       <figcaption>
@@ -91,13 +84,11 @@ export default function Series({
         <b>{start + index}</b>
       </figcaption>
       <div>
-        {lines.map((line) => {
-          const value = line.points[index]
+        {lines.map((line, i) => {
           return (
             <a key={line.label} href={line.href} target="_blank" rel="noreferrer" style={{ color: line.color }}>
               <i style={{ borderTopStyle: line.dashed ? 'dashed' : 'solid' }} />
-              {line.label}{' '}
-              <b>{value == null ? '—' : value.toLocaleString('en', { maximumFractionDigits: line.digits ?? 1 })}</b>
+              {line.label} <b>{readings[i].value}</b>
             </a>
           )
         })}
@@ -109,6 +100,7 @@ export default function Series({
         aria-valuemin={start}
         aria-valuemax={end}
         aria-valuenow={index + start}
+        aria-valuetext={spokenYear({ year: index + start, unit, values: readings })}
         tabIndex={0}
         onPointerDown={(e) => {
           inspect(undefined)

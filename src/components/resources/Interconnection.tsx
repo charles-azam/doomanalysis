@@ -289,7 +289,7 @@ function SiteTable({ curve, active, pick, source }: Pick<Shared, 'curve' | 'acti
           {total(rows.length)} cells · <a href={source}>Source CSV</a>
         </span>
       </div>
-      <div className="scroll res-table-wrap" key={term + rank.key}>
+      <div className="scroll res-table-wrap" key={term}>
         <table className="res-table">
           <thead>
             <tr>

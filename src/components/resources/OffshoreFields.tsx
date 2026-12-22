@@ -469,7 +469,7 @@ function FieldList({
       </div>
       <div
         className="scroll res-table-wrap norway-list"
-        key={ranking.key + fuel}
+        key={fuel}
         role="region"
         aria-label="Norway field accounts"
       >

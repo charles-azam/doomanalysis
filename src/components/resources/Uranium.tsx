@@ -256,7 +256,6 @@ function Production({ id, names, choose }: Table) {
         role="region"
         aria-label="Uranium supply and requirements by country"
         tabIndex={0}
-        key={rank.key}
       >
         <table className="res-table">
           <thead>

@@ -165,7 +165,7 @@ function SiteTable({
       </div>
       <div
         className="scroll res-table-wrap au-sites"
-        key={ranking.key + survey + state + view.item.id}
+        key={survey + state + view.item.id}
         onPointerLeave={() => inspect()}
       >
         <table className="res-table">
