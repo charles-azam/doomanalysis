@@ -182,6 +182,47 @@
   font-size: 0.94rem;
   line-height: 1.28;
 }
+.pair-book .pair-ballot-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  width: min(45rem, 100%);
+}
+.pair-book .pair-ballot-filters :is(input, select) {
+  width: 100%;
+}
+@media (max-width: 965px) {
+  .pair-book .pair-ballot-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .pair-book .pair-ballot-filters input {
+    grid-column: span 2;
+    width: 100%;
+  }
+}
+@media (max-width: 385px) {
+  .pair-book .pair-ballot-filters select {
+    font-size: 0.87rem;
+    padding-inline: 0.2rem;
+  }
+}
+.pair-common {
+  margin: 0.4rem 0 1rem;
+}
+.pair-common .rl-table {
+  table-layout: fixed;
+}
+.pair-common .rl-table th {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.pair-common .rl-table td small {
+  display: inline;
+  margin-inline-start: 0.5rem;
+}
+.pair-book .pair-triple :is(td, th).rl-num {
+  width: 10%;
+}
 .pair-ballots td:first-child {
   white-space: nowrap;
   font-size: 0.9rem;
@@ -336,6 +377,14 @@
   .pair-book .pair-ballots :is(td, th):last-child,
   .pair-book .pair-ballots :is(td, th):nth-last-child(2) {
     width: 16%;
+  }
+  .pair-book .pair-triple :is(td, th).rl-num {
+    width: 13%;
+    padding-inline: 0.12rem;
+  }
+  .pair-common .rl-table td small {
+    display: block;
+    margin-inline-start: 0;
   }
   .pair-book .rl-options input {
     width: 100%;

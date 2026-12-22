@@ -1,5 +1,7 @@
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { dutyLabel, observedExamples, operationName, type Peacekeeping } from '../../model/relations/peacekeeping.ts'
+import { productYear } from '../../model/trade-products.ts'
+import { lastYear } from '../../data/atlas/metrics.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { lebanonParticipant, lebanonEntry, type LebanonIndex } from '../../model/relations/lebanon-links.ts'
 import { annualObligations, compactDuty, dateLabel, dutyText, type Security } from '../../model/relations/alliances.ts'
@@ -477,7 +479,7 @@ export default function PairTimeline({
         </span>
         <span>
           <a href="#institutions">Voting rights →</a>
-          <a href={tradeHref}>Trade →</a>
+          <a href={tradeHref}>Trade · {tradeHref.includes('&product=') ? productYear : lastYear} →</a>
           {migrationActive && <a href={migration.href}>Migration · {migration.year} →</a>}
         </span>
       </div>

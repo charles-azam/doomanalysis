@@ -621,6 +621,11 @@ export const directory: Directory = {
     ['Diplomatic representation', '#missions', 'embassies diplomatic missions ambassadors Diplometrics'],
     ['Diplomatic acts', '#diplomacy', 'treaties recognition relations bilateral history'],
     ['UN General Assembly votes', '#votes', 'diplomacy United Nations resolutions disagreement roll call UNGA'],
+    [
+      'Compare UN resolutions',
+      '#resolution-register',
+      'third country common agenda votes agreement United Nations voting',
+    ],
     ['Defence commitments', '#security', 'NATO military alliances security treaties defense obligations ATOP'],
     ['Defence cooperation', '#cooperation', 'DCAD treaties military defense cooperation'],
     ['Military involvement', '#military', 'war countries fighting support armed conflict opponents foreign'],

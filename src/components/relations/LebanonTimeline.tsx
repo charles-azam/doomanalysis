@@ -352,7 +352,7 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
           </div>
         )
       })}
-      {!rows.length && <p className="sub">No entry for this selection in {span(period)}.</p>}
+      {!rows.length && <p className="sub">No matching relationship in the {span(period)} chronology.</p>}
     </div>
   )
 }
@@ -486,9 +486,15 @@ export function LebanonTimeline(props: Focus) {
         <Evidence {...props} rows={rows} />
       ) : (
         <p className="sub">
-          No entry for this actor in {span(period)}.{' '}
+          No matching relationship for this actor in the {span(period)} chronology.{' '}
+          {actorId != null && data.eventYears.includes(year) && (
+            <>
+              <a href="#incidents">Event records · {year} ↓</a>
+              {' · '}
+            </>
+          )}
           <button className="rl-link" type="button" onClick={() => chooseYear(periodYear(nearest))}>
-            Nearest records · {span(nearest)} →
+            Nearest period in the chronology · {span(nearest)} →
           </button>
         </p>
       )}

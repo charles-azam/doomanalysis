@@ -90,6 +90,11 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   for (const k of ['lat', 'lon']) next.searchParams.delete(k)
   if (url.pathname === '/planet/storage/')
     for (const k of ['reservoir', 'aquifer', 'reservoirView', 'aquiferView']) next.searchParams.delete(k)
+  if (url.pathname === '/societies/relations/' && url.searchParams.get('rollPeer') === id) {
+    const previous = url.searchParams.get('country')
+    if (previous && previous !== id) next.searchParams.set('rollPeer', previous)
+    else next.searchParams.delete('rollPeer')
+  }
   if (url.pathname === '/societies/politics/')
     for (const k of ['poll', 'cabinet', 'caucus']) next.searchParams.delete(k)
   // Keep the other side of a comparison when the reader changes home country.
@@ -191,6 +196,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#multilateral',
       '#treaties',
       '#vote-rights',
+      '#votes',
+      '#resolution-register',
       '#contingents',
       '#records',
       '#incidents',

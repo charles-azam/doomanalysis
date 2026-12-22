@@ -140,8 +140,30 @@ export function decisions({
     const a = rolls[index][from] as Vote,
       b = rolls[index][to] as Vote
     const category = voteCategory({ a, b })
-    return category ? [{ id, date, symbol, title, note, a, b, category }] : []
+    return category ? [{ id, date, symbol, title, note, a, b, category, index }] : []
   })
+}
+
+export type Decision = ReturnType<typeof decisions>[number]
+export type Alignment = 'both' | 'partner' | 'other' | 'neither'
+export type DecisionRow = Decision & { c?: 'Y' | 'N'; alignment?: Alignment }
+
+// Use the original ballot index, since missing membership rows already
+// dropped out of the selected pair. Do not zip two filtered registers.
+export function sharedRolls({ list, rolls, third }: { list: Decision[]; rolls: string[]; third: number }) {
+  const aligned: DecisionRow[] = []
+  const counts: Record<Alignment | 'all', number> = { all: 0, both: 0, partner: 0, other: 0, neither: 0 }
+  for (const entry of list) {
+    if (entry.category !== 'same' && entry.category !== 'opposed') continue
+    const c = rolls[entry.index]?.[third]
+    if (c !== 'Y' && c !== 'N') continue
+    const match = entry.a === c
+    const alignment = entry.a === entry.b ? (match ? 'both' : 'partner') : match ? 'other' : 'neither'
+    aligned.push({ ...entry, c, alignment })
+    counts[alignment]++
+  }
+  counts.all = aligned.length
+  return { aligned, counts, withPartner: counts.both + counts.partner, withOther: counts.both + counts.other }
 }
 
 export function pairKey({ id, partner }: { id: string; partner: string }) {

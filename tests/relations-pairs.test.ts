@@ -4,6 +4,7 @@ import { records } from '../src/model/relations/files.ts'
 import {
   tally,
   decisions,
+  sharedRolls,
   pairedSeries,
   stocks,
   twoWay,
@@ -171,6 +172,46 @@ test('All 5,730 UN decisions line up with the year-specific linked register', as
   assert.equal(list.filter((r) => r.category === 'opposed').length, 2)
   assert.equal(list.filter((r) => r.category === 'nonvote').length, 1)
   assert.ok(list.some((r) => r.id === 4068137 && r.symbol === 'A/RES/79/82'))
+})
+
+test('A common agenda uses original resolution indices and never treats a missing country as a no', () => {
+  const rolls = ['-YY', 'YYY', 'AAA', 'NYN', 'YYN', 'YYX', 'NYY', 'NXN', 'YY-', 'YYA']
+  const metadata = rolls.map((_, i): Resolution => [i, '2024-12-01', String(i), 'Placeholder', 0])
+  const list = decisions({ metadata, rolls, from: 0, to: 1 })
+  assert.equal(list.length, 9)
+  const joint = sharedRolls({ list, rolls, third: 2 })
+  assert.deepEqual(
+    joint.aligned.map((r) => [r.id, r.alignment, r.c]),
+    [
+      [1, 'both', 'Y'],
+      [3, 'other', 'N'],
+      [4, 'partner', 'N'],
+      [6, 'neither', 'Y'],
+    ],
+  )
+  assert.deepEqual(joint.counts, { all: 4, both: 1, partner: 1, other: 1, neither: 1 })
+  assert.equal(sharedRolls({ list, rolls, third: -1 }).counts.all, 0)
+})
+
+test('All three members decide the same 58 resolutions for France, Germany and Algeria in 2024', () => {
+  const metadata = voteFiles().find((f) => f.params.year === '2024')!.props.rows
+  const rolls = votes.years[2024]
+  const [from, de, dz] = ['FRA', 'DEU', 'DZA'].map((k) => votes.members.indexOf(k))
+  function compare({ to, third }: { to: number; third: number }) {
+    const value = tally({ rolls, from, to })
+    const list = decisions({ metadata, rolls, from, to })
+    const joint = sharedRolls({ list, rolls, third })
+    return {
+      results: [value.same, value.comparable, joint.withPartner, joint.withOther, joint.counts.all],
+      ids: joint.aligned.map((r) => r.id),
+    }
+  }
+  const first = compare({ to: de, third: dz }),
+    second = compare({ to: dz, third: de })
+  assert.deepEqual(first.results, [68, 70, 56, 33, 58])
+  assert.deepEqual(second.results, [36, 64, 33, 56, 58])
+  assert.deepEqual(first.ids, second.ids)
+  assert.equal(new Set(first.ids).size, 58)
 })
 
 test('France, Germany and Algeria retain the same units on independent annual timelines', async () => {

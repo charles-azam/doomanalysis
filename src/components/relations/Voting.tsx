@@ -6,6 +6,8 @@ import { mapScale } from '../../model/map-scale.ts'
 import {
   calendar,
   decisions,
+  sharedRolls,
+  type DecisionRow,
   sources,
   tally,
   voteNames,
@@ -21,7 +23,21 @@ type Filter = keyof typeof voteTypes
 const filters = Object.keys(voteTypes) as Filter[]
 const relevance = { opposed: 4, abstention: 3, nonvote: 2, same: 1 }
 
+const alignments = ['all', 'both', 'partner', 'other', 'neither'] as const
+type JointFilter = (typeof alignments)[number]
+function agreement(same: number, total: number) {
+  return total ? (
+    <a href={sources.un} title="Same votes / comparable votes">
+      {same} / {total} <small>{decimal((100 * same) / total)}%</small>
+    </a>
+  ) : (
+    '—'
+  )
+}
+
 function ResolutionList({
+  countries,
+  rollPeer,
   votes,
   id,
   partner,
@@ -32,11 +48,16 @@ function ResolutionList({
   id: string
   partner: string
   year: number
+  countries: DeskProps['countries']
+  rollPeer: string
   value: Tally
 }) {
   const rank = useRanking('difference')
   const [filter, select] = useState<Filter>(() =>
     stringChoice<Filter>({ key: 'ballots', allowed: filters, initial: 'all' }),
+  )
+  const [alignment, setAlignment] = useState<JointFilter>(() =>
+    stringChoice<JointFilter>({ key: 'matchVotes', allowed: alignments, initial: 'all' }),
   )
   const [query, search] = useState(() => param('vote').slice(0, 120))
   const lookup = useFile<Resolution[]>('/atlas/relations/resolutions/' + year + '.json')
@@ -53,37 +74,91 @@ function ResolutionList({
         Resolution details are unavailable. <a href={sources.un}>Open the source</a>
       </p>
     )
+  const options = countries.filter((p) => p.id !== id && p.id !== partner && votes.members.includes(p.id))
+  const peer = options.find((p) => p.id === rollPeer)
+  const home = countries.find((p) => p.id === id)?.name ?? id
+  const other = countries.find((p) => p.id === partner)?.name ?? partner
+  const third = peer ? votes.members.indexOf(peer.id) : -1
+  const rolls = votes.years[year]
+  const joint = peer ? sharedRolls({ list, rolls, third }) : undefined
+  const comparison = tally({ rolls, from: votes.members.indexOf(id), to: third })
   const match = strip(query)
-  const found = list.filter(
-    (r) => (filter === 'all' || filter === r.category) && strip(r.title + ' ' + r.symbol).includes(match),
+  const labels = {
+    all: 'All shared',
+    both: 'Both match',
+    partner: partner + ' only',
+    other: peer?.id + ' only',
+    neither: 'Neither',
+  }
+  const visible: DecisionRow[] = joint?.aligned ?? list
+  const found = visible.filter(
+    (r) =>
+      (joint ? alignment === 'all' || r.alignment === alignment : filter === 'all' || filter === r.category) &&
+      strip(r.title + ' ' + r.symbol).includes(match),
   )
   const rows = rank.sort(found, {
     date: (r) => r.date,
     issue: (r) => r.title,
     from: (r) => r.a,
     to: (r) => r.b,
-    difference: (r) => relevance[r.category],
+    peer: (r) => r.c,
+    difference: (r) =>
+      r.alignment ? (r.alignment === 'both' ? 1 : r.alignment === 'neither' ? 3 : 2) : relevance[r.category],
   })
   const counts = { all: value.records, ...value }
   return (
     <>
       <div className="rl-heading">
         <h3>Resolutions · {year}</h3>
-        <div className="rl-options">
+        <div className="rl-options pair-ballot-filters">
           <select
-            aria-label="Filter by vote"
-            value={filter}
+            aria-label="Compare on the same votes"
+            value={peer?.id ?? ''}
             onChange={(e) => {
-              select(e.target.value as Filter)
-              update({ ballots: e.target.value === 'all' ? null : e.target.value })
+              setAlignment('all')
+              if (!e.target.value) rank.set({ field: 'difference', ascending: false })
+              update({ country: id, partner, year, rollPeer: e.target.value, matchVotes: null })
             }}
           >
-            {filters.map((key) => (
-              <option key={key} value={key}>
-                {voteTypes[key]} ({counts[key]})
+            <option value="">Third country</option>
+            {options.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
               </option>
             ))}
           </select>
+          {joint ? (
+            <select
+              aria-label="Filter common votes"
+              title={'Votes matching ' + home}
+              value={alignment}
+              onChange={(e) => {
+                setAlignment(e.target.value as JointFilter)
+                update({ matchVotes: e.target.value === 'all' ? null : e.target.value })
+              }}
+            >
+              {alignments.map((key) => (
+                <option key={key} value={key}>
+                  {labels[key]} ({joint.counts[key]})
+                </option>
+              ))}
+            </select>
+          ) : (
+            <select
+              aria-label="Filter by vote"
+              value={filter}
+              onChange={(e) => {
+                select(e.target.value as Filter)
+                update({ ballots: e.target.value === 'all' ? null : e.target.value })
+              }}
+            >
+              {filters.map((key) => (
+                <option key={key} value={key}>
+                  {voteTypes[key]} ({counts[key]})
+                </option>
+              ))}
+            </select>
+          )}
           <input
             aria-label="Search resolutions"
             placeholder="Subject or resolution number"
@@ -97,19 +172,65 @@ function ResolutionList({
           />
         </div>
       </div>
-      <div className="scroll rl-scroller" key={query + filter + year}>
-        <table className="rl-table pair-ballots">
+      {peer && joint && (
+        <div className="pair-common" aria-live="polite">
+          <table className="rl-table" aria-label={'Votes matching ' + home + ' in ' + year}>
+            <thead>
+              <tr>
+                <th>Same as {home}</th>
+                <th className="rl-num">Each pair</th>
+                <th className="rl-num">Same resolutions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{other}</th>
+                <td className="rl-num">{agreement(value.same, value.comparable)}</td>
+                <td className="rl-num">{agreement(joint.withPartner, joint.counts.all)}</td>
+              </tr>
+              <tr>
+                <th scope="row">{peer.name}</th>
+                <td className="rl-num">{agreement(comparison.same, comparison.comparable)}</td>
+                <td className="rl-num">{agreement(joint.withOther, joint.counts.all)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="rl-smallsub">
+            {joint.counts.all ? (
+              <>
+                All three voted yes or no on {joint.counts.all} of {rolls.length} recorded resolutions.
+              </>
+            ) : (
+              <>No shared yes/no votes for these three countries.</>
+            )}
+            {year === 2026 && ' Through 17 September.'} Filter the list by who matched {home}.
+          </p>
+          {boundaries({ id, partner: peer.id, year })
+            .filter((n) => n.voting && !boundaries({ id, partner, year }).some((b) => b.voting && n.text === b.text))
+            .map((note) => (
+              <p key={note.text} className="rl-smallsub">
+                {note.text} <a href={note.source}>Record ↗</a>
+              </p>
+            ))}
+        </div>
+      )}
+      <div className="scroll rl-scroller" key={[query, filter, year, alignment, partner, rollPeer].join('|')}>
+        <table className={'rl-table pair-ballots' + (peer ? ' pair-triple' : '')}>
           <thead>
             <tr>
               <th>{rank.heading('date', 'Date')}</th>
               <th>{rank.heading('issue', 'Resolution', true)}</th>
               <th className="rl-num">{rank.heading('from', id, true)}</th>
               <th className="rl-num">{rank.heading('to', partner, true)}</th>
+              {peer && <th className="rl-num">{rank.heading('peer', peer.id, true)}</th>}
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.id} className={row.category === 'opposed' ? 'pair-disagree' : ''}>
+              <tr
+                key={row.id}
+                className={(joint ? row.alignment !== 'both' : row.category === 'opposed') ? 'pair-disagree' : ''}
+              >
                 <td>
                   <a href={sources.unRecord + row.id} target="_blank" rel="noreferrer">
                     {row.date.slice(5)}
@@ -124,6 +245,7 @@ function ResolutionList({
                 </td>
                 <td className="rl-num">{voteNames[row.a]}</td>
                 <td className="rl-num">{voteNames[row.b]}</td>
+                {row.c && <td className="rl-num">{voteNames[row.c]}</td>}
               </tr>
             ))}
           </tbody>
@@ -145,6 +267,7 @@ export default function Voting({
   countries,
   id,
   partner,
+  rollPeer,
   choosePartner,
 }: {
   votes: Votes
@@ -153,6 +276,7 @@ export default function Voting({
   countries: DeskProps['countries']
   id: string
   partner: string
+  rollPeer: string
   choosePartner: (next: string) => void
 }) {
   const from = votes.members.indexOf(id)
@@ -237,7 +361,21 @@ export default function Voting({
         </p>
       )}
       <div id="resolution-register">
-        {value.records > 0 && <ResolutionList votes={votes} id={id} partner={partner} year={year} value={value} />}
+        {value.records === 0 ? (
+          <p className="rl-smallsub">
+            No joint resolution record for {home} and {peer} in {year}. <a href="#votes">Change year ↑</a>
+          </p>
+        ) : (
+          <ResolutionList
+            countries={countries}
+            rollPeer={rollPeer}
+            votes={votes}
+            id={id}
+            partner={partner}
+            year={year}
+            value={value}
+          />
+        )}
       </div>
     </section>
   )

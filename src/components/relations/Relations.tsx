@@ -57,7 +57,8 @@ function ReversePair({
       href={
         pairJourney({ id, partner, year, query: params, reverse: true }).href +
         bankFilter({ requested: query('bank'), year: query('bankYear'), unit: query('rights') }) +
-        (operations && Object.hasOwn(operations, query('mission')) ? '&mission=' + query('mission') : '')
+        (operations && Object.hasOwn(operations, query('mission')) ? '&mission=' + query('mission') : '') +
+        (/^[A-Z]{3}$/.test(query('rollPeer')) ? '&rollPeer=' + query('rollPeer') : '')
       }
     >
       Reverse pair
@@ -67,6 +68,11 @@ function ReversePair({
 
 export default function Relations({ id, countries }: DeskProps) {
   const [year, selectYear] = useState(() => asYear({ min: 1946, max: 2026, initial: 2024 }))
+  const rollPeer = useSyncExternalStore(
+    subscribe,
+    () => param('rollPeer'),
+    () => '',
+  )
   const requested = useSyncExternalStore(
     subscribe,
     () => param('partner'),
@@ -102,7 +108,7 @@ export default function Relations({ id, countries }: DeskProps) {
   }
   const choosePartner = (next: string) => {
     if (next === id || !available.includes(next)) return
-    update({ country: id, partner: next, year })
+    update({ country: id, partner: next, year, ...(next === rollPeer ? { rollPeer: partner } : {}) })
   }
   const notes = diplomacy({ id, partner })
   const links = register.data ? tradeMilestones({ book: register.data, id, partner }) : undefined
@@ -161,6 +167,7 @@ export default function Relations({ id, countries }: DeskProps) {
       />
       <Voting
         votes={votes.data}
+        rollPeer={rollPeer}
         id={id}
         partner={partner}
         countries={countries}
