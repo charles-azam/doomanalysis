@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { pairMissions, type Operations } from '../../model/relations/peacekeeping.ts'
+import Peacekeeping from './Peacekeeping.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { StockProfile } from '../../model/society/migration.ts'
 import type { Dossier } from '../../model/relations/conflict.ts'
@@ -33,13 +35,20 @@ export default function Relations({ id, countries }: DeskProps) {
   const treaties = useFile<Treaties>('/atlas/relations/treaties.json')
   const missions = useFile<Directory>('/atlas/relations/missions/' + id + '.json')
   const alliances = useFile<Alliances>('/atlas/relations/alliances.json')
+  const operations = useFile<Operations>('/atlas/relations/peacekeeping.json')
+  const available = countries.map((p) => p.id)
+  const partner = goods.data
+    ? initialPartner({ id, requested: pair.id === id ? pair.partner : '', available, goods: goods.data })
+    : ''
+  const peacekeeping = useMemo(
+    () => (operations.data && partner ? pairMissions({ book: operations.data, id, partner }) : undefined),
+    [id, partner, operations.data],
+  )
   if (!goods.data) return <Loading what="bilateral trade" request={goods} />
   if (!stock.data) return <Loading what="residence data" request={stock} />
   if (!votes.data) return <Loading what="voting records" request={votes} />
   if (!treaties.data) return <Loading what="trade agreements" request={treaties} />
   if (!history.data) return <Loading what="conflict records" request={history} />
-  const available = countries.map((p) => p.id)
-  const partner = initialPartner({ id, requested: pair.id === id ? pair.partner : '', available, goods: goods.data })
   const names = Object.fromEntries(countries.map((p) => [p.id, p.name]))
   const home = names[id],
     peer = names[partner]
@@ -93,7 +102,10 @@ export default function Relations({ id, countries }: DeskProps) {
               id +
               '&year=' +
               year +
-              tradeFilters({ product: param('product'), flow: param('flow') })
+              tradeFilters({ product: param('product'), flow: param('flow') }) +
+              (operations.data && Object.hasOwn(operations.data, param('mission'))
+                ? '&mission=' + param('mission')
+                : '')
             }
           >
             Reverse pair
@@ -114,6 +126,7 @@ export default function Relations({ id, countries }: DeskProps) {
         series={series}
         missions={missions.data}
         security={security}
+        peacekeeping={peacekeeping}
         notes={notes}
       />
       <Voting
@@ -138,6 +151,22 @@ export default function Relations({ id, countries }: DeskProps) {
       ) : (
         <div id="missions">
           <Loading what="diplomatic posts" request={missions} />
+        </div>
+      )}
+      {operations.data && peacekeeping ? (
+        <Peacekeeping
+          book={operations.data}
+          record={peacekeeping}
+          id={id}
+          partner={partner}
+          countries={countries}
+          year={year}
+          setYear={setYear}
+          choosePartner={choosePartner}
+        />
+      ) : (
+        <div id="peacekeeping">
+          <Loading what="UN peacekeeping records" request={operations} />
         </div>
       )}
       <PairArchive

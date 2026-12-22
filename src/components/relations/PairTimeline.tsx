@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { dutyLabel, observedExamples, operationName, type Peacekeeping } from '../../model/relations/peacekeeping.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { annualObligations, compactDuty, dutyText, type Security } from '../../model/relations/alliances.ts'
 import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
@@ -109,6 +110,7 @@ export default function PairTimeline({
   series,
   missions,
   security,
+  peacekeeping,
   notes,
   home,
   peer,
@@ -120,6 +122,7 @@ export default function PairTimeline({
   series: PairSeries
   missions?: Missions
   security?: Security
+  peacekeeping?: Peacekeeping
   notes: Entry[]
   home: string
   peer: string
@@ -225,6 +228,8 @@ export default function PairTimeline({
     ? calendar.map((year) => annualObligations({ security, year })?.documents.length ?? null)
     : []
   const noteYears = [...new Set(notes.map((n) => n.year))].sort((a, b) => a - b)
+  const sharedOperations = peacekeeping?.byYear[chosen]
+  const reported = chosen === 2026 ? observedExamples({ id, partner }) : []
   const decisions = current.decisions
   const tradeHref =
     '/economy/?country=' + id + '&partner=' + partner + tradeFilters({ product: param('product'), flow: param('flow') })
@@ -284,6 +289,25 @@ export default function PairTimeline({
               : decisions.same + ' identical votes on ' + decisions.comparable + ' decisions'
           }
         />
+        {peacekeeping && peacekeeping.rows.length > 0 && (
+          <Band
+            {...shared}
+            name="Shared UN missions"
+            peak="Same month · 1990–2020"
+            values={calendar.map((y) => peacekeeping.byYear[y]?.length ?? null)}
+            limit={Math.max(...Object.values(peacekeeping.byYear).map((v) => v.length))}
+            href="#peacekeeping"
+            title={dutyLabel({ record: peacekeeping, year: chosen })}
+            label={
+              peacekeeping.byYear[chosen]?.length ??
+              (chosen > 2020 || chosen < 1990 ? (
+                <small>{dutyLabel({ record: peacekeeping, year: chosen })}</small>
+              ) : (
+                '—'
+              ))
+            }
+          />
+        )}
         {postBands}
         {pledges.length > 0 && (
           <Band
@@ -426,6 +450,18 @@ export default function PairTimeline({
             <a href={currentNote.url}>{currentNote.label}</a> · {currentNote.text}
           </p>
         ))}
+        {sharedOperations && (
+          <p>
+            <a href="#peacekeeping">Shared UN missions · {chosen}</a> ·{' '}
+            {sharedOperations.map(operationName).join(' · ')}
+          </p>
+        )}
+        {reported.length > 0 && (
+          <p>
+            <a href="#peacekeeping">UN report · 31 Aug 2026</a> ·{' '}
+            {reported.map((r) => r.operation + ' (' + r.area + ')').join(' · ')}
+          </p>
+        )}
         {promise && (
           <p>
             <a href="#security">ATOP · {chosen}</a> · {id} → {partner} · {dutyText(promise.sent)} · {partner} → {id} ·{' '}
