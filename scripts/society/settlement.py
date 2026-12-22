@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["numpy>=2.2,<3", "pyproj>=3.7,<4", "rasterio>=1.4,<2"]
+# dependencies = ["numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2"]
 # ///
 """uv run scripts/society/settlement.py
 

@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = []
+# ///
 """IBGE 2022 Census. National and state observations from the SIDRA API."""
 
 import gzip

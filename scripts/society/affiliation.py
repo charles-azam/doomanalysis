@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = []
+# ///
 """Archived World Factbook, country Religions entries. Run with Python 3.13."""
 
 import html

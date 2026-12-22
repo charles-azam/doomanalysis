@@ -133,13 +133,14 @@ export function UrbanMap({ desk, area, indicator }: { desk: DeskProps; area: Urb
       </div>
       <p className="soc-caption">
         {area === 'nationalUrban'
-          ? 'National criteria vary by place and year.'
+          ? 'UN estimate using national definitions. Criteria vary by place and year.'
           : area === 'cities'
             ? 'Dense clusters from 50,000 people · 1 km² grid.'
             : area === 'towns'
               ? 'Clusters outside cities from 5,000 people · Includes suburban areas.'
               : 'UN Degree of Urbanization · Common thresholds on a 1 km² grid.'}
-        {year > 2020 && ' Spatial model after 2020.'}
+        {area !== 'nationalUrban' && year < 1975 && ' Reconstructed before 1975.'}
+        {area !== 'nationalUrban' && year > 2020 && ' Spatial model after 2020.'}
         {year > 2023 && ' WPP projected country totals.'}
       </p>
     </section>
@@ -191,9 +192,10 @@ function Sources({ profile }: { profile: UrbanProfile }) {
         </p>
       )}
       <p>
-        <a href={wup.methods + '#page=30'}>Estimates</a> · Before 1975 the UN reconstructs the distribution. Spatial
-        inputs after 2020 use the CRISP model. The 2024 and 2025 estimates use projected national totals from WPP.
-        Surface measures stop in 2020.
+        The UN estimates the <a href={wup.methods + '#page=34'}>national urban share</a> separately. The common
+        settlement classes use <a href={wup.methods + '#page=42'}>reconstructions before 1975</a> and the{' '}
+        <a href={wup.methods + '#page=43'}>CRISP spatial model after 2020</a>. Surface measures stop in 2020. The 2024
+        and 2025 estimates use projected national totals from WPP.
       </p>
       <p>
         <a href={wup.level1}>Broad classes ↓</a> · <a href={wup.level2}>Detailed classes ↓</a> ·{' '}
@@ -317,7 +319,11 @@ export function UrbanTrends({ profile, world, name }: { profile: UrbanProfile; w
       </div>
       <p className="sub">
         <a href={wup.root}>UN World Urbanization Prospects 2025</a> · {year}
-        {year > 2020 && ' · Modelled grid'}
+        {area === 'nationalUrban'
+          ? ' · National definition'
+          : year < 1975
+            ? ' · Reconstructed'
+            : year > 2020 && ' · Modelled grid'}
         {year > 2023 && ' · WPP projected national total'}
       </p>
       <div className="soc-columns urban-comparison">

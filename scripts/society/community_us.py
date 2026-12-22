@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = []
+# ///
 """2020–24 ACS and Puerto Rico Community Survey tables, by state then county."""
 
 import csv

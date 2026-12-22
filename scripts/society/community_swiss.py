@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["openpyxl==3.1.5"]
+# ///
 """Swiss FSO Structural Survey. Rebuild with Python 3.13 and openpyxl."""
 
 import gzip

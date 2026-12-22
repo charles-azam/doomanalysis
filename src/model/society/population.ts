@@ -3,7 +3,7 @@ import { figure, keyedScale } from './figures.ts'
 export const firstYear = 1950
 export const lastYear = 2023
 export const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index)
-export const censusSeries = 'https://population.un.org/wpp/Download/Standard/CSV/'
+export const censusSeries = 'https://population.un.org/wpp/'
 export const populationMethod = 'https://population.un.org/wpp/assets/Files/WPP2024_Methodology.pdf'
 const files = 'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_'
 export const populationFile = files + 'Demographic_Indicators_Medium.csv.gz'

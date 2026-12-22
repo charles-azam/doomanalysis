@@ -10,7 +10,7 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from source import CACHE, atlas, source
+from source import CACHE, atlas, require_download, source
 
 ARCHIVE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SPAS_R2026/V1-0/"
 CACHE_DIR = CACHE / "spas"
@@ -37,6 +37,7 @@ def countries() -> list[str]:
 
 def transfer(*, code: str, span: str, limit: int, path: Path) -> bytes:
     if not path.exists():
+        require_download(path=path)
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         pending = path.with_suffix(path.suffix + ".partial")
         subprocess.run(

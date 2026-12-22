@@ -27,10 +27,16 @@ def atlas() -> list[Place]:
     return json.loads((ATLAS / "observations.json").read_text())["rows"]
 
 
+def require_download(*, path: Path) -> None:
+    if os.environ.get("ATLAS_CACHE_ONLY") == "1":
+        raise FileNotFoundError(f"Offline import requires a cached source at {path}")
+
+
 def source(*, name: str, url: str, sha: str | None = None, refresh: bool = False) -> Path:
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / name
     if refresh or not path.exists():
+        require_download(path=path)
         pending = path.with_suffix(path.suffix + ".partial")
         subprocess.run(
             ["curl", "-fsSL", "--retry", "3", "-o", str(pending), url],

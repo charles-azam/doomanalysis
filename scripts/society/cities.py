@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["openpyxl>=3.1,<4"]
+# dependencies = ["openpyxl==3.1.5"]
 # ///
 """uv run scripts/society/cities.py
 

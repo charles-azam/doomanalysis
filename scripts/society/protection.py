@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = []
+# ///
 """Reconcile the bilateral UNHCR population table with all three sets of margins."""
 
 import csv
