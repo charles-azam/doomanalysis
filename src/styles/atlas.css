@@ -109,10 +109,41 @@ body:has(.today) {
 .toolbar select, .country-stat select {
   min-height: 2.4rem;
 }
-.toolbar select:first-child {
-  width: min(20rem, 70%);
-  font-size: 1.12rem;
+.indicator-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(20rem, 100%);
+  min-height: 2.4rem;
+  padding: .36rem 1.65rem .36rem .65rem;
+  font-size: 1.1rem;
   font-weight: bold;
+  line-height: 1.2;
+  color: #141615;
+  border: 1px solid #c9cdc9;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.indicator-field::after {
+  content: '';
+  position: absolute;
+  right: .73rem;
+  width: .45rem;
+  height: .45rem;
+  margin-top: -.25rem;
+  border: solid #38615b;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.indicator-field:hover { border-color: #76998f; }
+.indicator-field:focus-within { outline: 2px solid #025f56; }
+.today .indicator-field select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
 }
 .toolbar a {
   margin-left: auto;
@@ -209,11 +240,6 @@ body:has(.today) {
 .present .country-stat {
   justify-content: space-between;
   margin-bottom: 0.6rem;
-}
-.country-stat > select {
-  font-size: 1.12rem;
-  font-weight: bold;
-  width: min(20rem, 100%);
 }
 @media (max-width: 650px) {
   .history-plot {
@@ -1124,14 +1150,77 @@ body:has(.today) {
 .searching .unit-method {display:none}
 @media (max-width:760px) {
   .present .toolbar {gap:.55rem .65rem}
-  .present .toolbar select:first-child {width:calc(100% - 5.35rem)}
+  .present .toolbar .indicator-field {width:calc(100% - 5.35rem)}
   .present .toolbar select:nth-child(2) {width:4.7rem}
-  .present .country-stat {row-gap:.55rem}
-  .present .country-stat > select {width:100%}
-  .present .country-stat label {display:flex;align-items:center;gap:.45rem;min-width:0;flex:1;white-space:nowrap}
-  .present .country-stat label select {min-width:0;width:100%}
-  .present .country-stat a {display:flex;align-items:center;min-height:2.4rem;font-size:.9rem}
-  .present .country-stat .atlas-units {order:1}
+  .present .country-stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: .55rem .7rem;
+  }
+  .present .country-stat > .indicator-field {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .present .country-stat label {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .present .country-stat label select {
+    min-width: 0;
+    width: 100%;
+    max-width: 17rem;
+    text-overflow: ellipsis;
+  }
+  .present .country-stat a {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    min-height: 2.4rem;
+    font-size: .9rem;
+  }
+  .present .country-stat .atlas-units {
+    justify-self: start;
+    max-width: 100%;
+  }
+  /* A unit choice and a comparison must never fight for the same row. */
+  .country-stat:has(.atlas-units) label {
+    grid-area: 3 / 1 / auto / -1;
+  }
   .atlas-meta.sub {text-wrap:balance}
   .present .atlas-units button {min-height:2.1rem;padding:.28rem .6rem}
+}
+
+@media (min-width: 520px) and (max-width: 760px) {
+  .present .country-stat:has(.atlas-units) > .indicator-field {
+    grid-column: 1;
+  }
+  .present .country-stat .atlas-units {
+    justify-self: end;
+  }
+  .country-stat:has(.atlas-units) label {
+    grid-area: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  .present .country-stat:has(.atlas-units) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: .55rem 1rem;
+  }
+  .country-stat:has(.atlas-units) .indicator-field { width: 100%; }
+  .country-stat:has(.atlas-units) :is(.atlas-units, a) { justify-self: end; }
+}
+@media (max-width: 370px) {
+  .country-stat:not(:has(.atlas-units)) label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .15rem;
+    white-space: normal;
+  }
+  .present .country-stat a {align-self: end}
+  .present .country-stat .atlas-units button {padding-inline:.35rem;font-size:.88rem}
 }

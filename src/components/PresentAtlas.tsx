@@ -40,6 +40,47 @@ const defaultCode = 'NY.GDP.MKTP.CD'
 const available = (code: string) => years.filter((_, i) => rows.some((r) => r.series[code]?.[i] != null))
 const units = (unit: string) => (unit === 'USD' ? 'current US$' : unit)
 
+// The native menu stays keyboard and touch accessible. The selected measure
+// can use a second line when the year or unit buttons leave little room.
+function IndicatorPicker({
+  label,
+  value,
+  title,
+  select,
+}: {
+  label: string
+  value: string
+  title: string
+  select: (next: string) => void
+}) {
+  const groups = Object.entries(indicators).map(([group, list]) => ({
+    group,
+    options: list.map(([code, name]) => ({
+      code,
+      text:
+        (code === value && !pairedRate(code) ? title : name) +
+        (group.startsWith('Goods') ? ' · ' + group.slice(6) : ''),
+    })),
+  }))
+  const current = groups.flatMap(({ options }) => options).find((option) => option.code === value)
+  return (
+    <div className="indicator-field">
+      <span aria-hidden="true">{current?.text ?? title}</span>
+      <select aria-label={label} value={value} onChange={(event) => select(event.target.value)}>
+        {groups.map(({ group, options }) => (
+          <optgroup key={group} label={group}>
+            {options.map(({ code, text }) => (
+              <option key={code} value={code}>
+                {text}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+  )
+}
+
 function CountryPicker({
   id,
   label,
@@ -307,18 +348,7 @@ export function PresentAtlas() {
       </AtlasMenu>
       <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
         <div className="toolbar">
-          <select aria-label="Map indicator" value={selectedOption} onChange={(e) => selectMetric(e.target.value)}>
-            {Object.entries(indicators).map(([group, list]) => (
-              <optgroup key={group} label={group}>
-                {list.map(([k, label]) => (
-                  <option key={k} value={k}>
-                    {k === selectedOption && !pairedRate(k) ? title : label}
-                    {group === 'Goods exports' ? ' · exports' : group === 'Goods imports' ? ' · imports' : ''}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+          <IndicatorPicker label="Map indicator" value={selectedOption} title={title} select={selectMetric} />
           <select aria-label="Observation year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
             {available(code)
               .reverse()
@@ -418,22 +448,7 @@ export function PresentAtlas() {
       {country && (
         <>
           <div className="country-stat">
-            <select
-              aria-label="Country indicator"
-              value={selectedOption}
-              onChange={(e) => selectMetric(e.target.value)}
-            >
-              {Object.entries(indicators).map(([group, list]) => (
-                <optgroup key={group} label={group}>
-                  {list.map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {k === selectedOption && !pairedRate(k) ? title : label}
-                      {group.startsWith('Goods') ? ' · ' + group.slice(6) : ''}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            <IndicatorPicker label="Country indicator" value={selectedOption} title={title} select={selectMetric} />
             {choice}
             <CountryPicker
               id={compare}
