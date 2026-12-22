@@ -11,6 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(os.environ.get("EARTH_CACHE", str(Path(gettempdir()) / "doom-atlas" / "earth")))
+DOWNLOADS = Path(os.environ.get("EARTH_DOWNLOADS", str(CACHE)))
 PUBLIC = ROOT / "public" / "atlas" / "earth"
 DATA = ROOT / "src" / "data" / "atlas" / "earth"
 for base in (CACHE, PUBLIC, DATA):
@@ -23,12 +24,22 @@ def places() -> Iterator[tuple[str, str, str]]:
 
 
 def fetch(*, name: str, url: str) -> Path:
-    location = CACHE / name
+    location = DOWNLOADS / name
     if not location.exists():
+        if os.environ.get("ATLAS_CACHE_ONLY") == "1":
+            raise FileNotFoundError(f"Missing source {location} from {url}")
+        location.parent.mkdir(exist_ok=True, parents=True)
         temp = location.with_suffix(location.suffix + ".part")
         subprocess.run(args=["curl", "--max-time", "1200", "--fail", "--retry", "3", "-LsS", "-o", str(temp), url],
                        check=True)
         temp.replace(target=location)
+    # During an isolated replay, keep a list of the requested originals.
+    # A successful run can check both the source files and the derived output.
+    if target := os.environ.get("EARTH_RECEIPTS"):
+        receipt = Path(target) / (name + ".urls")
+        receipt.parent.mkdir(parents=True, exist_ok=True)
+        with receipt.open(mode="a", encoding="utf-8") as entries:
+            entries.write(url + "\n")
     return location
 
 

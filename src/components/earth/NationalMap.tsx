@@ -373,7 +373,10 @@ export function NationalMap({
           {metric.denominator
             ? 'The flag refers to the numerator. The denominator is ' + edition.variables[metric.denominator]?.[0] + '.'
             : ''}{' '}
-          Each end colour includes values beyond the last mark. The key stays fixed across years.
+          Each end colour includes values beyond the last mark. The key stays fixed across years.{' '}
+          <a href="/atlas/earth/coverage.json" download>
+            All series, units and annual coverage ↓
+          </a>
         </p>
       </details>
     </section>

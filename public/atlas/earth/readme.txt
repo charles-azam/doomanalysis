@@ -1,5 +1,9 @@
 Doom Analysis · Planet data
 
+National data dictionary
+https://doomanalysis.com/atlas/earth/coverage.json
+Water, land, forest, wood and emissions. Look up each variable's unit, source and number of reporting areas by year. The area and year files give the same observations in two orders. For Egypt's 2023 water dependency ratio (percent) read ["4192"]["2023"] from https://doomanalysis.com/atlas/earth/water/EGY.json or ["EGY"]["4192"] from https://doomanalysis.com/atlas/earth/water/2023.json. Each result is [value, flag]. Use the flag key in books.water.flags. A missing entry means unavailable, while a recorded zero is included. In the emissions book, check flags for combined territories.
+
 CRU TS 4.10 · 1961–2025 monthly grids
 CRU-CY 4.10 · 1901–2025 area-weighted national series
 Climatic Research Unit, University of East Anglia

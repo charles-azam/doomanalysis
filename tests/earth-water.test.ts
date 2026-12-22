@@ -121,7 +121,7 @@ test('AQUASTAT country and yearly extracts reconcile with metadata and SDG 6.4.2
         if (code === '4550') {
           const ratio = waterStress({ records, year: Number(date) })
           if (ratio) {
-            assert.ok(Math.abs(value[0] - ratio.stress) < 0.1)
+            assert.ok(Math.abs(value[0] - ratio.stress) < 0.005)
             matches++
           }
         }
