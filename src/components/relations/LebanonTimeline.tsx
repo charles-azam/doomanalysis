@@ -4,10 +4,13 @@ import { periods, references, type Period, type Citation } from '../../data/atla
 import {
   activeYears,
   forActor,
+  haririPositions,
   includesYear,
+  namedParticipant,
   nearestObservation,
   nextActive,
   opponentSupport,
+  timelineRows,
   years,
   type LebanonBook,
   type Relationship,
@@ -159,7 +162,7 @@ export function TimeStrips({ data, year, chooseYear, period }: { period: Period 
 function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focus & { rows: Relationship[] }) {
   const rank = useRanking('chronology')
   const ordered = rank.sort(rows, {
-    date: (r) => r.year,
+    date: (r) => rows.indexOf(r),
     kind: (r) => r.kind,
     from: (r) => data.names[r.from],
     to: (r) => data.names[r.to],
@@ -174,8 +177,32 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
       {data.names[id]}
     </button>
   )
-  const cabinet = ordered.filter((r) => r.kind === 'Cabinet')
-  const shown = ordered.filter((r) => r.kind !== 'Cabinet' || r === cabinet[0])
+  const shown = timelineRows(ordered)
+  const positions = shown.some((r) => r.entry.roster === 'hariri') ? haririPositions(data.ties.election) : null
+  function participants(row: Relationship) {
+    const roster = row.participants
+    if (!roster?.length) return null
+    const names = (
+      <dl className="lb-offices">
+        {roster.map((p) => (
+          <div key={'person' in p ? p.person : p.name}>
+            <dt>{'person' in p ? linking(p.person) : p.name}</dt>
+            <dd>
+              {p.role}
+              {p.party && <> · {linking(p.party)}</>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+    if (roster.length < 3) return names
+    return (
+      <details className="lb-delegates" open={!!namedParticipant({ actor, row })}>
+        <summary>{roster.length} participants and their offices</summary>
+        {names}
+      </details>
+    )
+  }
   return (
     <div className="lb-list">
       <div className="lb-grid lb-columns">
@@ -185,12 +212,9 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
         </span>
         <span>{rank.heading('kind', 'Relationship', true)} &amp; source</span>
       </div>
-      {shown.map((r, i) => {
-        const vote = r.kind === 'Cabinet'
-        const from = vote ? cabinet.map((m) => m.from) : [r.from]
+      {shown.map(({ entry: r, actors: from }, i) => {
         const detail = r.details
         const impact = detail?.find((d) => d.year === year)
-        const cabinetAll = vote && cabinet.length > 1
         const present = activeYears(r).includes(year)
         return (
           <div
@@ -225,7 +249,7 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
                 r.date
               )}
             </div>
-            <div className="lb-names">
+            <div className={'lb-names' + (from.length > 1 ? ' lb-roster' : '')}>
               <span>
                 {from.map((key, i) => (
                   <span key={key}>
@@ -243,8 +267,7 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
               <strong>{r.kind}</strong>
               {r.caution && <strong className="lb-caution"> · {r.caution}</strong>}
               {' · '}
-              {cabinetAll ? 'These parties joined the same unity cabinet.' : r.note}{' '}
-              {r.against && <>· against {linking(r.against)} </>}
+              {r.note} {r.against && <>· against {linking(r.against)} </>}
               {detail && (
                 <span className="lb-estimates">
                   {detail.map((d) => (
@@ -335,7 +358,46 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
                     · <Cite source={r.also} />
                   </>
                 )}
+                {published.includes('conflict') && r.source.href.startsWith('https://www.peaceagreements.org/') && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <a href={'/societies/conflict/?country=LBN&measure=peace&year=' + r.year + '#peacemaking'}>
+                      Agreements · {r.year} →
+                    </a>
+                  </>
+                )}
+                {published.includes('politics') && r.roster === 'hariri' && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <a href="/societies/politics/?country=LBN&ballot=LB-LC01-E20180506#ballot">
+                      2018 parliamentary blocs →
+                    </a>
+                  </>
+                )}
+                {r.kind === 'Electoral alliance' && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <a href={'/societies/lebanon/?actor=' + r.from + '&year=' + r.year + '#electoral-alliances'}>
+                      Shared lists →
+                    </a>
+                  </>
+                )}
               </small>
+              {r.roster === 'hariri' && positions?.source && (
+                <div className="lb-handover">
+                  <a href="/societies/lebanon/?year=2019&actor=hassan#history">
+                    December · {positions.backing.length} backed Diab, {positions.opposition.length} declared opposition
+                    →
+                  </a>{' '}
+                  <small>
+                    <Cite source={positions.source} />
+                  </small>
+                </div>
+              )}
+              {participants(r)}
               {r.views && (
                 <div className="lb-views">
                   {r.views.map((v) => (
@@ -423,7 +485,7 @@ export function LebanonTimeline(props: Focus) {
       </p>
       <div className="lb-periods" role="group" aria-label="Period">
         {periods.map((p) => {
-          const matches = forActor({ actor, rows: data.ties[p.id] }).length
+          const matches = timelineRows(forActor({ actor, rows: data.ties[p.id] })).length
           return (
             <button
               type="button"
@@ -448,6 +510,11 @@ export function LebanonTimeline(props: Focus) {
       <TimeStrips data={data} year={year} period={period} chooseYear={chooseYear} />
       <div className="lb-caption">
         <span>
+          {actor && (
+            <>
+              <b>Both charts cover all of Lebanon.</b>{' '}
+            </>
+          )}
           Separate scales · Hatching marks gaps · <a href={ucdp.deathBook}>UCDP begins in 1989</a>
         </span>
         {published.includes('conflict') && year <= 2025 && (
@@ -503,11 +570,25 @@ export function LebanonTimeline(props: Focus) {
         <p>
           Each period combines documented events with separate Uppsala Conflict Data Program (UCDP) records. A blank
           period means we have no matching entry here. The selected year sets the two national charts. An arrow runs
-          from the acting party to the recipient.
+          from an actor to its counterpart, meeting or cabinet.
         </p>
         <p>
           Sources distinguish the Phalangist militia from Kataeb as an electoral party, the Lebanese Forces militia from
           the later party and Michel Aoun from forces under his command. A shared cabinet establishes membership only.
+          Support for a nominee and a vote of confidence in a cabinet are separate decisions.
+        </p>
+        <p>
+          <a href="https://www.peaceagreements.org/agreements/729/">PA-X</a> lists organizations at Doha. The{' '}
+          <a href="https://digitallibrary.un.org/record/639813/files/S_2008_654-EN.pdf#page=7">UN</a> names leaders and
+          their offices at the September talks. The actor filter includes only roles the source identifies. Attending
+          the same talks says nothing about a bilateral alliance.
+        </p>
+        <p>
+          <a href="https://www.peaceagreements.org/">PA-X</a> · Bell and Badanjak (2019), Bell et al. (2026). Professor
+          Christine Bell conceived the database. © University of Edinburgh, copyright and database rights. Selected
+          roles adapted under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+          {' · '}
+          <a href="https://www.peaceagreements.org/media/documents/Terms_of_Use.pdf">Terms</a>.
         </p>
         <p>
           <a href={ucdp.dyad}>State conflict pairs</a> cover active years before the event series. From 1989 the{' '}

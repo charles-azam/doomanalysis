@@ -208,11 +208,49 @@
   color: var(--soft);
   text-align: center;
 }
-.lb-names button {
+.lb-names button,
+.lb-offices button {
   display: inline;
   text-align: left;
   overflow-wrap: anywhere;
   line-height: 1.2;
+}
+.lb-names.lb-roster {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.18rem 0.32rem;
+}
+.lb-roster > span:first-child {
+  grid-column: 1 / -1;
+}
+.lb-delegates {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+}
+.lb-delegates summary {
+  color: var(--link);
+  cursor: pointer;
+}
+.lb-handover {
+  border-top: 1px solid var(--fine);
+  margin-top: 0.3rem;
+  padding-top: 0.28rem;
+  font-size: 0.9rem;
+}
+.lb-offices {
+  font-size: 0.87rem;
+  margin: 0.3rem 0 0;
+}
+.lb-offices > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 0.55rem;
+  padding: 0.21rem 0;
+  border-top: 1px solid var(--fine);
+  overflow-wrap: anywhere;
+}
+.lb-offices :is(dt, dd) {
+  margin: 0;
 }
 .lb-person {
   font-weight: 600;

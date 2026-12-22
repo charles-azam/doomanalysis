@@ -16,6 +16,7 @@ import {
 import { censusSeries, populationMethod } from '../../model/society/population.ts'
 import { ucdp } from '../../model/relations/conflict.ts'
 import {
+  ballotForYear,
   linkedActor,
   nearestObservation,
   nextActive,
@@ -353,14 +354,14 @@ function Study({ data }: { data: LebanonBook }) {
     yearFor({ requested: Number(param('year')), period: param('period'), actor, ties: data.ties }),
   )
   const [session, pickSession] = useState<Session>(() =>
-    year === 2018 ? 2018 : year === 2022 ? 2022 : param('ballot') === '2018' ? 2018 : 2022,
+    ballotForYear({ year, fallback: param('ballot') === '2018' ? 2018 : 2022 }),
   )
   const period = periodOf(year)!
   function chooseYear(value: number) {
     const next = periodOf(value)
     if (!next) return
     pickYear(value)
-    const ballot = value === 2018 || value === 2022 ? value : session
+    const ballot = ballotForYear({ year: value, fallback: session })
     pickSession(ballot)
     update({
       year: value,

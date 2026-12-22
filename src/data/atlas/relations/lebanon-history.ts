@@ -21,6 +21,16 @@ const report = (page: number) => un(4133236, 'S/2026/905', page)
 const election = (page: number) => un(3990952, 'S/2022/749', page)
 const doha = (page: number) => un(639813, 'S/2008/654', page)
 const president = (page: number) => un(4082001, 'S/2025/254', page)
+const hariri = (page: number) => un(3796985, 'S/2019/237', page)
+const diab = un(3859643, 'S/2020/329', 2)
+const mikati = un(3949314, 'S/2021/953', 8)
+const talks = source(
+  'UN Lebanon · 2020 · p. 7',
+  'https://lebanon.un.org/sites/default/files/2021-11/2100336%20UNCT%20Annual%20Report%20-%20Lebanon%20-FINAL%20-%20WEB.pdf#page=7',
+)
+const chamber = (id: number) =>
+  source('Lebanese Parliament · Arabic', 'https://lp.gov.lb/ContentRecordDetails?Id=' + id)
+const pax = (id: number) => source('PA-X · ' + id, 'https://www.peaceagreements.org/agreements/' + id + '/')
 const qana = un(212595, 'S/1996/337', 10)
 const war = source('US Office of the Historian', 'https://history.state.gov/milestones/1981-1988/lebanon')
 export const electionReports = {
@@ -162,8 +172,11 @@ export const actors = {
   hariri: 'Saad Hariri’s 2019 cabinet',
   previous: 'Saad Hariri’s 2016 cabinet',
   saad: 'Saad Hariri',
+  hassan: 'Hassan Diab',
+  najib: 'Najib Mikati',
+  nawaf: 'Nawaf Salam',
   diab: 'Hassan Diab’s cabinet',
-  unity: '2008 unity cabinet',
+  unity: 'Fouad Siniora’s 2008 cabinet',
   courts: 'Constitutional Council',
   lnm: 'Lebanese National Movement',
   front: 'Lebanese Front',
@@ -176,12 +189,16 @@ export const actors = {
   fpm: 'Free Patriotic Movement',
   future: 'Future Movement',
   psp: 'Progressive Socialist Party',
+  ssnp: 'Syrian Social Nationalist Party',
+  ldp: 'Lebanese Democrat Party · PA-X',
+  marada: 'Marada Movement',
   march8: 'March 8 alliance',
   march14: 'March 14 alliance',
   amal: 'Amal',
   hezbollah: 'Hezbollah',
   plo: 'Palestine Liberation Organization',
   fatah: 'Fatah',
+  un: 'United Nations',
   unifil: 'UNIFIL',
   council: 'UN Security Council',
   league: 'Arab League',
@@ -219,6 +236,20 @@ type Kind =
   | 'Talks'
   | 'Mandate'
   | 'Opposition'
+  | 'Memorandum'
+  | 'Agreement parties'
+  | 'National dialogue'
+  | 'Formation'
+  | 'Resignation'
+  | 'Designation'
+  | 'Nomination support'
+  | 'Caretaker government'
+  | 'Withdrawal from talks'
+  | 'Aid conference'
+
+// A role is attached to one meeting. Only a representative explicitly
+// identified in the source can make the record searchable under a party.
+export type Participant = ({ person: Actor } | { name: string }) & { role: string; party?: Actor }
 export type RecordEntry = {
   event?: number
   year: number
@@ -230,7 +261,18 @@ export type RecordEntry = {
   note: string
   source: Citation
   also?: Citation
+  caution?: string
+  participants?: Participant[]
+  roster?: 'mediators' | 'doha' | 'hariri' | 'diab-pro' | 'diab-opposition' | 'boycott'
   views?: [{ name: string; text: string; source: Citation }, { name: string; text: string; source: Citation }]
+}
+// Expand only the documented role of each participant, never a set of
+// pairwise ties or a seat allocation. The view folds identical roles together.
+function roles({
+  from,
+  ...entry
+}: Omit<RecordEntry, 'from'> & { from: Actor[]; roster: NonNullable<RecordEntry['roster']> }): RecordEntry[] {
+  return from.map((actor) => ({ ...entry, from: actor, directed: true }))
 }
 // ESD 18.1 marks 8638 as confirmed. Retain the source code, and make the
 // disagreement about the reported deployment visible with that exact row.
@@ -497,6 +539,20 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2006,
+    date: '6 Feb 2006',
+    from: 'fpm',
+    to: 'hezbollah',
+    kind: 'Memorandum',
+    note: 'The parties called for a national defence strategy and set out when Hezbollah could justify keeping its arms.',
+    participants: [
+      { person: 'michel', role: 'Free Patriotic Movement' },
+      { name: 'Hassan Nasrallah', role: 'Hezbollah' },
+    ],
+    source: pax(1262),
+    also: source('Text · § 10', 'https://www.peaceagreements.org/media/documents/ag1262_56d828a8a7df9.pdf#page=5'),
+  },
+  {
+    year: 2006,
     date: '11 Aug 2006',
     from: 'israel',
     to: 'hezbollah',
@@ -507,16 +563,27 @@ export const entries: RecordEntry[] = [
       'https://digitallibrary.un.org/record/581053/files/S_RES_1701%282006%29-EN.pdf#page=2',
     ),
   },
-  {
+  ...roles({
+    roster: 'mediators',
     year: 2008,
     date: '16–21 May 2008',
-    from: 'qatar',
+    from: ['qatar', 'league'],
     to: 'dialogue',
     kind: 'Mediation',
-    directed: true,
     note: 'Qatar and the Arab League mediated the Doha talks among Lebanese political leaders.',
     source: doha(2),
-  },
+  }),
+  ...roles({
+    roster: 'doha',
+    year: 2008,
+    date: '21 May 2008',
+    from: ['hezbollah', 'amal', 'ssnp', 'ldp', 'psp', 'future', 'lebanon'],
+    to: 'dialogue',
+    kind: 'Agreement parties',
+    note: 'PA-X lists seven parties to the accord. They pledged to resolve disputes without violence.',
+    source: pax(729),
+    also: un(636377, 'S/2008/578', 4, 'Doha agreement'),
+  }),
   {
     year: 2008,
     date: '25 May 2008',
@@ -529,13 +596,50 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2008,
+    date: '11 Jul 2008',
+    from: 'sleiman',
+    to: 'unity',
+    kind: 'Formation',
+    directed: true,
+    note: 'Sleiman’s decree put the Doha formula into practice. The majority took 16 posts, the opposition 11 and the president’s nominees three.',
+    source: doha(11),
+  },
+  {
+    year: 2008,
     date: '12 Aug 2008',
     from: 'parliament',
     to: 'unity',
     kind: 'Confidence vote',
     directed: true,
-    note: 'Parliament endorsed the cabinet formed on 11 July and its programme.',
-    source: doha(2),
+    note: 'Parliament endorsed Siniora’s cabinet and its programme.',
+    source: doha(11),
+  },
+  {
+    year: 2008,
+    date: '16 Sep 2008',
+    from: 'sleiman',
+    to: 'dialogue',
+    kind: 'National dialogue',
+    directed: true,
+    note: 'Sleiman chaired talks on defence with 14 leaders the UN identifies as participants in the Doha signing.',
+    participants: [
+      { person: 'parliamentChair', role: 'Speaker of Parliament' },
+      { name: 'Fouad Siniora', role: 'Prime minister' },
+      { person: 'saad', role: 'Leader', party: 'future' },
+      { name: 'Walid Jumblatt', role: 'Leader', party: 'psp' },
+      { person: 'michel', role: 'Leader', party: 'fpm' },
+      { name: 'Mohammad Raad', role: 'MP representing the secretary-general', party: 'hezbollah' },
+      { name: 'Samir Geagea', role: 'Leader', party: 'modernLF' },
+      { name: 'Amine Gemayel', role: 'Former president and leader', party: 'kataeb' },
+      { name: 'Elias Skaff', role: 'Minister' },
+      { name: 'Mohammad Safadi', role: 'Minister' },
+      { name: 'Hagop Pakradounian', role: 'MP' },
+      { name: 'Ghassan Tueni', role: 'MP' },
+      { name: 'Boutros Harb', role: 'MP' },
+      { name: 'Michel Murr', role: 'MP' },
+    ],
+    source: doha(7),
+    also: doha(8),
   },
   {
     year: 2008,
@@ -561,13 +665,24 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2016,
+    date: '18 Dec 2016',
+    from: 'saad',
+    to: 'previous',
+    kind: 'Formation',
+    directed: true,
+    note: 'Saad Hariri formed a government after the presidential vacancy ended.',
+    source: un(861993, 'S/2017/201', 1),
+  },
+  {
+    year: 2016,
     date: '28 Dec 2016',
     from: 'parliament',
     to: 'previous',
     kind: 'Confidence vote',
     directed: true,
-    note: 'Parliament endorsed Saad Hariri’s government ten days after its formation.',
-    source: un(861993, 'S/2017/201', 1),
+    note: '87 in favour, four against and one abstention.',
+    source: chamber(24599),
+    also: un(861993, 'S/2017/201', 1),
   },
   {
     year: 2017,
@@ -622,13 +737,86 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2019,
+    date: '31 Jan 2019',
+    from: 'saad',
+    to: 'hariri',
+    kind: 'Formation',
+    directed: true,
+    note: 'Hariri announced a 30-member cabinet nearly nine months after the election. Four ministers were women.',
+    source: hariri(9),
+  },
+  ...roles({
+    roster: 'hariri',
+    year: 2019,
+    date: '31 Jan 2019',
+    from: ['future', 'modernLF', 'psp', 'hezbollah', 'amal', 'fpm'],
+    to: 'hariri',
+    kind: 'Cabinet',
+    note: 'EU election observers identify six parties in the unity government.',
+    source: eu(2022, 10),
+    also: hariri(9),
+  }),
+  {
+    year: 2019,
     date: '15 Feb 2019',
     from: 'parliament',
     to: 'hariri',
     kind: 'Confidence vote',
     directed: true,
-    note: 'Hariri’s unity cabinet secured 111 votes in the 128-seat chamber.',
-    source: un(3796985, 'S/2019/237', 10),
+    caution: 'Counts differ',
+    note: 'Parliament records 110 votes for Hariri’s cabinet. The UN reports 111.',
+    source: chamber(29128),
+    also: hariri(10),
+  },
+  {
+    year: 2019,
+    date: '29 Oct 2019',
+    from: 'saad',
+    to: 'hariri',
+    kind: 'Resignation',
+    directed: true,
+    note: 'Hariri resigned amid nationwide protests.',
+    source: diab,
+  },
+  {
+    year: 2019,
+    date: '19 Dec 2019',
+    from: 'michel',
+    to: 'hassan',
+    kind: 'Designation',
+    directed: true,
+    note: 'Aoun asked Diab to form a government after 69 of 128 MPs backed him in consultations.',
+    source: diab,
+  },
+  ...roles({
+    roster: 'diab-pro',
+    year: 2019,
+    date: '19 Dec 2019',
+    from: ['amal', 'fpm', 'hezbollah', 'marada'],
+    to: 'hassan',
+    kind: 'Nomination support',
+    note: 'The UN names these parties among those backing Diab for prime minister.',
+    source: diab,
+  }),
+  ...roles({
+    roster: 'diab-opposition',
+    year: 2019,
+    date: 'Dec 2019',
+    from: ['future', 'kataeb', 'modernLF', 'psp'],
+    to: 'hassan',
+    kind: 'Opposition',
+    note: 'The UN records four parties announcing they would join the opposition.',
+    source: diab,
+  }),
+  {
+    year: 2020,
+    date: '21 Jan 2020',
+    from: 'hassan',
+    to: 'diab',
+    kind: 'Formation',
+    directed: true,
+    note: 'President Michel Aoun signed the decree creating Diab’s cabinet. Six of its 20 ministers were women.',
+    source: diab,
   },
   {
     year: 2020,
@@ -637,9 +825,85 @@ export const entries: RecordEntry[] = [
     to: 'diab',
     kind: 'Confidence vote',
     directed: true,
-    note: 'Diab’s cabinet secured 63 votes from 84 members present. His government resigned on 10 August after the port explosion.',
-    source: un(3859643, 'S/2020/329', 2),
+    note: 'Of 84 MPs present, 63 voted for, 20 against and one abstained.',
+    source: chamber(29979),
+    also: diab,
+  },
+  {
+    year: 2020,
+    date: '9 Aug 2020',
+    from: 'france',
+    to: 'un',
+    kind: 'Aid conference',
+    note: 'France and the UN convened an emergency conference five days after the Beirut port explosion.',
+    source: source(
+      'Joint statement',
+      'https://www.elysee.fr/emmanuel-macron/2020/08/09/international-conference-on-assistance-and-support-to-beirut-and-the-lebanese-people.en',
+    ),
     also: un(3888375, 'S/2020/1032', 2),
+  },
+  {
+    year: 2020,
+    date: '10 Aug 2020',
+    from: 'hassan',
+    to: 'diab',
+    kind: 'Resignation',
+    directed: true,
+    note: 'Diab announced the resignation of his cabinet after the Beirut port explosion.',
+    source: un(3888375, 'S/2020/1032', 2),
+  },
+  {
+    year: 2020,
+    date: '22 Oct 2020',
+    from: 'michel',
+    to: 'saad',
+    kind: 'Designation',
+    directed: true,
+    note: 'Hariri was asked to form another cabinet. He and President Aoun had reached no agreement by year-end.',
+    source: talks,
+  },
+  {
+    year: 2020,
+    date: '2 Dec 2020',
+    from: 'france',
+    to: 'un',
+    kind: 'Aid conference',
+    note: 'At a second conference, participants urged Lebanese leaders to form a government and carry out reforms.',
+    source: source(
+      'Co-chairs · French',
+      'https://www.elysee.fr/emmanuel-macron/2020/12/02/communique-conclusions-des-co-presidences-france-et-nations-unies-a-loccasion-de-la-conference-de-soutien-a-la-population-libanaise',
+    ),
+    also: talks,
+  },
+  {
+    year: 2021,
+    date: '15 Jul 2021',
+    from: 'saad',
+    to: 'michel',
+    kind: 'Withdrawal from talks',
+    note: 'Hariri gave up his attempt to form another government after nearly nine months.',
+    source: mikati,
+    also: talks,
+  },
+  {
+    year: 2021,
+    date: '26 Jul 2021',
+    from: 'michel',
+    to: 'najib',
+    kind: 'Designation',
+    directed: true,
+    note: 'Mikati had the backing of 72 of 118 MPs. Ten seats were vacant.',
+    source: mikati,
+  },
+  {
+    year: 2021,
+    date: '10 Sep 2021',
+    from: 'najib',
+    to: 'mikati',
+    kind: 'Formation',
+    directed: true,
+    note: 'Mikati and President Michel Aoun signed the decree. One of the 24 ministers was a woman.',
+    source: mikati,
   },
   {
     year: 2021,
@@ -648,21 +912,24 @@ export const entries: RecordEntry[] = [
     to: 'mikati',
     kind: 'Confidence vote',
     directed: true,
-    note: 'Parliament backed Mikati’s government by 85 votes to 15.',
-    source: un(3949314, 'S/2021/953', 8),
+    caution: 'Counts differ',
+    note: 'Parliament records 80 votes in favour. The UN reports 85. Both record 15 against.',
+    source: chamber(30993),
+    also: mikati,
   },
-  {
+  ...roles({
+    roster: 'boycott',
     year: 2021,
-    date: 'Oct–Dec 2021',
-    from: 'amal',
-    to: 'hezbollah',
+    date: '12 Oct–Dec 2021',
+    from: ['amal', 'hezbollah'],
+    to: 'mikati',
     kind: 'Cabinet boycott',
-    note: 'Ministers from both parties stopped attending cabinet meetings over the investigation of the Beirut port explosion.',
+    note: 'Amal and Hezbollah ministers refused to attend over the port investigation. The cabinet did not meet again that year.',
     source: source(
       'UN Lebanon · p. 6',
       'https://lebanon.un.org/sites/default/files/2022-04/2021%20UN%20Country%20Annual%20Results%20Report_Lebanon_online%20version-FINAL.pdf#page=6',
     ),
-  },
+  }),
   {
     year: 2022,
     date: 'May 2022',
@@ -692,12 +959,32 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2022,
+    date: '22 May 2022',
+    from: 'najib',
+    to: 'mikati',
+    kind: 'Caretaker government',
+    directed: true,
+    note: 'Mikati’s cabinet became a caretaker government when the new parliamentary term began.',
+    source: election(2),
+  },
+  {
+    year: 2022,
     date: '31 May 2022',
     from: 'parliament',
     to: 'parliamentChair',
     kind: 'Election',
     directed: true,
     note: 'Nabih Berri of Amal secured a seventh consecutive term as speaker with 65 votes in the 128-seat chamber.',
+    source: election(2),
+  },
+  {
+    year: 2022,
+    date: '23 Jun 2022',
+    from: 'michel',
+    to: 'najib',
+    kind: 'Designation',
+    directed: true,
+    note: 'Mikati received a new mandate with 54 MPs’ support. Talks on a cabinet were still under way in September.',
     source: election(2),
   },
   {
@@ -739,13 +1026,35 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2025,
+    date: '13 Jan 2025',
+    from: 'president',
+    to: 'nawaf',
+    kind: 'Designation',
+    directed: true,
+    note: 'Joseph Aoun asked Salam to form a government after 84 of 128 MPs backed him.',
+    source: president(3),
+  },
+  {
+    year: 2025,
     date: '8 Feb 2025',
     from: 'president',
     to: 'cabinet',
-    kind: 'Appointment',
+    kind: 'Formation',
     directed: true,
-    note: 'Aoun signed the decree forming Nawaf Salam’s cabinet. Five of its 24 ministers were women.',
+    note: 'Aoun signed the decree forming Salam’s cabinet. Five of its 24 ministers were women.',
+    participants: [{ person: 'nawaf', role: 'Prime minister' }],
     source: president(4),
+  },
+  {
+    year: 2025,
+    date: '26 Feb 2025',
+    from: 'parliament',
+    to: 'cabinet',
+    kind: 'Confidence vote',
+    directed: true,
+    note: '95 voted for Salam’s government, 12 against and four abstained.',
+    source: chamber(34041),
+    also: president(4),
   },
   {
     year: 2026,
@@ -787,8 +1096,24 @@ export const entries: RecordEntry[] = [
     note: 'The two governments and the US agreed on a framework linking Lebanese state control, disarmament and Israeli redeployment. The UN reported disputes over implementation.',
     source: report(1),
   },
+  {
+    year: 2026,
+    date: '28 Jun 2026',
+    from: 'nawaf',
+    to: 'parliamentChair',
+    kind: 'Talks',
+    note: 'Salam and Berri called for unity despite disagreement over the framework for negotiations.',
+    source: report(9),
+  },
+  {
+    year: 2026,
+    date: '16 Sep 2026',
+    from: 'parliament',
+    to: 'cabinet',
+    kind: 'Confidence vote',
+    directed: true,
+    note: 'Parliament renewed confidence in Salam’s government with 68 votes for, 12 against and two abstentions.',
+    source: chamber(36998),
+    also: report(10),
+  },
 ]
-
-// These parties took part in one cabinet. Joint membership does not
-// establish a bilateral alliance between each pair of parties.
-export const unityMembers: Actor[] = ['future', 'modernLF', 'psp', 'hezbollah', 'amal', 'fpm']

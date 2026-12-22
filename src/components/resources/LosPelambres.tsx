@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { anto, oreCase, waterDuty } from '../../model/resources/minerals.ts'
-import { amount, dollars, param, share, total } from '../../model/resources/format.ts'
-import { copperSources } from '../../model/resources/copper.ts'
+import { amount, dollars, fraction, param, share, total } from '../../model/resources/format.ts'
+import { copperSources, pelambresWater } from '../../model/resources/copper.ts'
+import book from '../../data/atlas/resources/copper.json'
 import { useRanking } from '../useRanking.tsx'
 import { Tailings } from './Tailings.tsx'
 import { project } from '../../model/resources/pelambres.ts'
 const update = anto.current + '#page=4'
 const plan = anto.report + '#page=39'
 const waterProject = anto.report + '#page=38'
+const water = pelambresWater({ book })
+const intake = copperSources.pdf + '#page=65'
 const coefficients = anto.commission + '#page=31'
 const observations = [
   { label: 'Mill feed', unit: 'kt/day', dp: 1, values: [185.6, 172.5, 169.6, 165.6] },
@@ -76,7 +79,7 @@ function GradeSensitivity() {
       </table>
       <p className="res-foot">
         <i className="ore-rule" /> <a href={plan}>205 kt/day average under study</a> · At {recovery}% recovery the mill
-        would need at least <b>{threshold.toFixed(3)}% copper</b> to match the reference.
+        would need about <b>{threshold.toFixed(3)}% copper</b> to match the reference.
       </p>
       <details>
         <summary>Grade, recovery and copper output</summary>
@@ -100,7 +103,7 @@ function GradeSensitivity() {
 }
 function WaterCost() {
   const [price, set] = useQuantity({ key: 'power', values: tariffs, initial: 50 })
-  const flow = 400
+  const flow = water.plant.capacity
   const lift = 1000
   const distance = 61
   const duty = waterDuty({ litresPerSecond: flow, lift, distance, price })
@@ -108,7 +111,7 @@ function WaterCost() {
   return (
     <div>
       <div className="res-line">
-        <h3>Power for 400 L/s</h3>
+        <h3>Power at {flow} L/s</h3>
         <select aria-label="Illustrative power price" value={price} onChange={(e) => set(+e.target.value)}>
           {tariffs.map((n) => (
             <option key={n} value={n}>
@@ -136,13 +139,14 @@ function WaterCost() {
         ))}
       </dl>
       <p className="res-foot">
-        Full-year operation · {amount(duty.m3 / 1e6)} million m³ · <b>{dollars(duty.electricity)}/year</b> for
-        electricity to the first reservoir.
+        At design flow for 365 days, desalinating {amount(duty.m3 / 1e6)} million m³ and pumping it to the first
+        reservoir would cost <b>{dollars(duty.electricity)}</b> in electricity.
       </p>
       <details>
         <summary>Power calculation and excluded costs</summary>
         <p>
-          At continuous flow, {flow} L/s × 31,536 = {total(duty.m3)} m³/year.{' '}
+          The calculation assumes uninterrupted flow at rated capacity. It uses no metered deliveries.{' '}
+          {flow} L/s × 86,400 s/day × 365 days ÷ 1,000 L/m³ = {total(duty.m3)} m³.{' '}
           <a href={coefficients}>Cochilco’s model</a> uses 3.27 kWh/m³ for desalination. Its pumping term is 0.004696 ×{' '}
           {lift} m + 0.001592 × {distance} km = {duty.pump.toFixed(3)} kWh/m³. Multiplying annual power use by ${price}
           /MWh gives the displayed cost.
@@ -159,6 +163,7 @@ function WaterCost() {
 }
 
 export function LosPelambres() {
+  const { year, region, plant, mineSeaPercent } = water
   useEffect(() => {
     if (location.hash === '#pelambres') document.getElementById('pelambres')?.scrollIntoView()
   }, [])
@@ -227,16 +232,41 @@ export function LosPelambres() {
           <h3>Water and investment</h3>
           <dl className="ore-facts">
             <div>
-              <dt>2025</dt>
+              <dt>Plant · {year}</dt>
               <dd>
-                <a href={anto.water}>400 L/s</a> of desalination capacity, running at full output.
+                Antofagasta reports its <a href={anto.water}>{plant.capacity}&nbsp;L/s desalination plant</a> ran at
+                full capacity.
+              </dd>
+            </div>
+            <div>
+              <dt>Mine · {year}</dt>
+              <dd>
+                Seawater supplied <a href={anto.report + '#page=55'}>{mineSeaPercent}% of withdrawals</a> at Los
+                Pelambres.
+              </dd>
+            </div>
+            <div>
+              <dt>{region.name}</dt>
+              <dd>
+                In {year}, copper operations reported <a href={copperSources.series}>{amount(region.desal)}&nbsp;L/s</a>{' '}
+                of desalinated seawater,{' '}
+                <a href={intake}>
+                  {fraction({ value: region.desal, sum: region.water })} of their {total(region.water)}&nbsp;L/s intake
+                </a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Q3 2026</dt>
+              <dd>
+                <a href={anto.current + '#page=2'}>Hydraulic tests began on the lower concentrate pipeline</a>.
+                The desalination expansion was in pre-commissioning.
               </dd>
             </div>
             <div>
               <dt>2027 target</dt>
               <dd>
-                <a href={waterProject}>800 L/s</a>. About $1B for desalination and $1B for the concentrate pipeline and
-                enclosures. <a href={anto.current + '#page=2'}>Testing began in 2026</a>.
+                <a href={anto.water}>{plant.target}&nbsp;L/s</a> of desalination capacity. Antofagasta budgets{' '}
+                <a href={waterProject}>about $1B each</a> for the expansion and for the pipeline and enclosures.
               </dd>
             </div>
             <div>
@@ -247,10 +277,23 @@ export function LosPelambres() {
               </dd>
             </div>
           </dl>
-          <p className="res-foot">
-            Across Chilean copper mines, <a href={anto.forecast + '#page=2'}>Cochilco projects seawater use</a> rising
-            from 7.5 m³/s in 2024 to 13.9 m³/s in 2034.
-          </p>
+          <details>
+            <summary>Plant capacity, mine withdrawals and regional intake</summary>
+            <p>
+              COCHILCO’s <a href={intake}>regional survey</a> counts water entering copper operations from outside.
+              It excludes internal recirculation. In <a href={copperSources.series}>table 6.1</a>, Coquimbo reported{' '}
+              {total(region.continental)}&nbsp;L/s of continental water and {total(region.raw)}&nbsp;L/s of untreated
+              seawater. Mines can produce or buy desalinated water.
+            </p>
+            <p>
+              The survey gives no flow from the <a href={anto.report + '#page=54'}>Los Vilos plant</a> to the mine.
+              Subtracting regional intake from plant capacity cannot identify sales, losses or downtime.
+            </p>
+            <p>
+              Across Chilean copper mines, <a href={anto.forecast + '#page=2'}>COCHILCO projects seawater demand</a>{' '}
+              rising from 7.5&nbsp;m³/s in 2024 to 13.9&nbsp;m³/s in 2034, including untreated water.
+            </p>
+          </details>
         </div>
         <WaterCost />
       </div>

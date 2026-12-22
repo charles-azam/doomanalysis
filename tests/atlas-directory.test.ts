@@ -267,3 +267,14 @@ test('The last comparison changed determines which forest or crop chart a saved 
   assert.equal(datedAnchor({ url: crop, changes: { harvest: 2020 } }), '#harvest')
   assert.equal(datedAnchor({ url: crop, changes: { inputs: 'H' } }), '#plot')
 })
+
+test('The treaty calendar starts with the first agreement pair, after the trade flows begin', () => {
+  const links = query()
+  const treaties = (year: number) =>
+    links('France Germany trade agreements ' + year).items.filter((row) => row.href.endsWith('#treaties'))
+  assert.equal(treaties(1948).length, 0)
+  assert.equal(treaties(1957).length, 0)
+  assert.equal(treaties(1958).length, 1)
+  assert.equal(treaties(2023).length, 1)
+  assert.equal(treaties(2024).length, 0)
+})

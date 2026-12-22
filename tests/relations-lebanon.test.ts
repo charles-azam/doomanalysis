@@ -14,13 +14,17 @@ import { spans, type History, type Events } from '../src/model/relations/conflic
 import {
   activeYears,
   allocationGroups,
+  ballotForYear,
   districtKeys,
   districtMark,
   districtMeasures,
   districtReading,
   districtScale,
   forActor,
+  haririPositions,
   includesYear,
+  linkedActor,
+  namedParticipant,
   nearestObservation,
   nextActive,
   opponentSupport,
@@ -30,6 +34,7 @@ import {
   sessions,
   sharedLists,
   sum,
+  timelineRows,
   totals,
   yearFor,
   years,
@@ -45,8 +50,16 @@ const all = Object.values(ties).flat()
 test('Only identified foreign governments link to the country pair in either direction, on a documented date', async () => {
   const index: LebanonIndex = await getIndex().json()
   assert.equal(Object.keys(index).length, 19)
-  assert.equal(Object.values(index).flatMap((r) => Object.keys(r.dates)).length, 99)
+  assert.equal(Object.values(index).flatMap((r) => Object.keys(r.dates)).length, 100)
   assert.deepEqual(index.FRA.dates[1984], ['Support'])
+  assert.deepEqual(index.FRA.dates[2020], ['Aid conference'])
+  assert.deepEqual(
+    ties.election.filter((r) => r.from === 'france').map((r) => [r.date, r.to]),
+    [
+      ['9 Aug 2020', 'un'],
+      ['2 Dec 2020', 'un'],
+    ],
+  )
   assert.deepEqual(index.FRA.dates[2024], ['Mediation'])
   assert.deepEqual(index.QAT.dates, { 2008: ['Mediation'] })
   assert.equal(index.IRN.dates[2005], undefined)
@@ -135,9 +148,9 @@ test('Lebanon endpoint partitions 1975–2026 into unbroken periods and validate
   assert.equal(nextActive({ period: periods[0], actor: 'hezbollah', ties }).id, 'taif')
   assert.equal(nextActive({ period: periods[5], actor: '', ties }), periods[5])
 })
-test('Only named counterparties appear, with dates, provenance and disputed accounts preserved', () => {
+test('Only named counterparties and participants appear, with dates, provenance and disputed accounts preserved', () => {
   const names = Object.keys(data.names)
-  assert.equal(names.length, 73)
+  assert.equal(names.length, 80)
   assert.equal(new Set(all.flatMap((r) => [r.from, r.to])).size, names.length)
   assert.ok(
     !Object.values(data.names).some((v) =>
@@ -147,7 +160,7 @@ test('Only named counterparties appear, with dates, provenance and disputed acco
   for (const actor of names) {
     const filtered = forActor({ actor, rows: all })
     assert.ok(filtered.length)
-    assert.ok(filtered.every((r) => r.from === actor || r.to === actor))
+    assert.ok(filtered.every((r) => r.from === actor || r.to === actor || namedParticipant({ actor, row: r })))
   }
   assert.ok(
     entries.every((e) => all.some((t) => t.year === e.year && t.note === e.note && t.from === e.from && t.to === e.to)),
@@ -164,6 +177,150 @@ test('Only named counterparties appear, with dates, provenance and disputed acco
   assert.equal(ties.election.filter((r) => r.kind === 'Confidence vote').length, 3)
   for (const href of Object.values(references)) assert.equal(new URL(href).protocol, 'https:')
 })
+test('Named memorandum signers and UN delegates remain separate from PA-X agreement parties and cabinet posts', () => {
+  const rows = ties.doha
+  const memo = rows.find((r) => r.kind === 'Memorandum')!
+  assert.deepEqual([memo.date, memo.from, memo.to], ['6 Feb 2006', 'fpm', 'hezbollah'])
+  assert.equal(memo.source.href, 'https://www.peaceagreements.org/agreements/1262/')
+  assert.equal(memo.also?.href.endsWith('#page=5'), true)
+  assert.deepEqual(memo.participants, [
+    { person: 'michel', role: 'Free Patriotic Movement' },
+    { name: 'Hassan Nasrallah', role: 'Hezbollah' },
+  ])
+  assert.equal(yearFor({ requested: 0, actor: 'fpm', ties }), 2008)
+  assert.equal(nearestObservation({ actor: 'fpm', rows, year: 2006 }), 2006)
+  const allRoles = rows.filter((r) => r.roster === 'doha')
+  assert.deepEqual(
+    rows.filter((r) => r.roster === 'mediators').map((r) => r.from),
+    ['qatar', 'league'],
+  )
+  assert.deepEqual(
+    allRoles.map((r) => r.from),
+    ['hezbollah', 'amal', 'ssnp', 'ldp', 'psp', 'future', 'lebanon'],
+  )
+  for (const r of allRoles) {
+    assert.equal(r.source.href, 'https://www.peaceagreements.org/agreements/729/')
+    assert.deepEqual([r.date, r.to, r.kind], ['21 May 2008', 'dialogue', 'Agreement parties'])
+  }
+  const delegates = rows.find((r) => r.kind === 'National dialogue')!
+  assert.equal(delegates.date, '16 Sep 2008')
+  assert.deepEqual([delegates.source.label, delegates.also?.label], ['S/2008/654 · p. 7', 'S/2008/654 · p. 8'])
+  assert.equal(delegates.participants?.length, 14)
+  assert.deepEqual(namedParticipant({ actor: 'fpm', row: delegates }), {
+    person: 'michel',
+    role: 'Leader',
+    party: 'fpm',
+  })
+  assert.ok(forActor({ actor: 'michel', rows }).includes(memo))
+  assert.ok(!forActor({ actor: 'loyalists', rows }).includes(memo))
+  assert.ok(!forActor({ actor: 'lf', rows }).includes(delegates))
+  assert.ok(forActor({ actor: 'modernLF', rows }).includes(delegates))
+  assert.ok(!forActor({ actor: 'amal', rows }).includes(delegates))
+  assert.ok(forActor({ actor: 'parliamentChair', rows }).includes(delegates))
+  assert.deepEqual(
+    rows.filter((r) => r.to === 'unity').map((r) => r.date),
+    ['11 Jul 2008', '12 Aug 2008'],
+  )
+  assert.equal(
+    rows.some((r) => r.kind === 'Cabinet'),
+    false,
+  )
+  for (const row of all)
+    for (const who of row.participants ?? []) {
+      if ('person' in who) assert.ok(data.names[who.person])
+      if (who.party) assert.ok(data.names[who.party])
+    }
+})
+test('A governing coalition can split over the next nominee. Each role stays attached to its own decision.', () => {
+  const rows = ties.election
+  const hariri = timelineRows(forActor({ actor: 'hariri', rows }))
+  assert.deepEqual(
+    hariri.map((r) => [r.entry.date, r.entry.kind]),
+    [
+      ['31 Jan 2019', 'Formation'],
+      ['31 Jan 2019', 'Cabinet'],
+      ['15 Feb 2019', 'Confidence vote'],
+      ['29 Oct 2019', 'Resignation'],
+    ],
+  )
+  const parties = hariri[1].actors
+  const positions = haririPositions(rows)
+  assert.deepEqual(positions.backing, ['amal', 'fpm', 'hezbollah'])
+  assert.deepEqual(positions.opposition, ['future', 'modernLF', 'psp'])
+  assert.deepEqual(new Set([...positions.backing, ...positions.opposition]), new Set(parties))
+  assert.equal(positions.source?.label, 'S/2020/329 · p. 2')
+  assert.equal(hariri[0].entry.from, 'saad')
+  assert.deepEqual(parties, ['future', 'modernLF', 'psp', 'hezbollah', 'amal', 'fpm'])
+  assert.equal(hariri[1].entry.source.href, eu(2022, 10).href)
+  assert.deepEqual(
+    hariri.slice(0, 2).map((r) => r.entry.also?.label ?? r.entry.source.label),
+    ['S/2019/237 · p. 9', 'S/2019/237 · p. 9'],
+  )
+  for (const [roster, expected] of [
+    ['diab-pro', ['hezbollah', 'amal', 'fpm']],
+    ['diab-opposition', ['future', 'modernLF', 'psp']],
+  ] as const) {
+    const subset = rows.filter((r) => r.roster === roster)
+    assert.ok(subset.every((r) => r.to === 'hassan' && r.year === 2019 && r.source.label === 'S/2020/329 · p. 2'))
+    assert.deepEqual(
+      parties.filter((party) => subset.some((r) => r.from === party)),
+      expected,
+    )
+  }
+  const nominated = forActor({ actor: 'hassan', rows }).filter((r) => r.year === 2019)
+  assert.equal(timelineRows(nominated).length, 3)
+  assert.equal(timelineRows(nominated.toReversed()).length, 3)
+  assert.ok(rows.every((r) => r.kind !== 'Cabinet' || r.to === 'hariri'))
+  assert.deepEqual(
+    timelineRows(forActor({ actor: 'amal', rows }))
+      .filter((r) => r.entry.roster)
+      .map((r) => r.actors),
+    [['amal'], ['amal'], ['amal']],
+  )
+  assert.equal(linkedActor.marada, 'Marada')
+  assert.equal(linkedActor.ssnp, 'SSNP')
+  assert.equal(linkedActor.ldp, undefined)
+  assert.ok(entries.every((entry, i) => !i || entry.year >= entries[i - 1].year))
+  for (const entry of entries.filter((entry) => entry.roster)) {
+    const other = entries.filter((r) => r.roster === entry.roster)
+    assert.equal(new Set(other.map((r) => r.from)).size, other.length)
+    assert.equal(new Set(other.map((r) => JSON.stringify({ ...r, from: null }))).size, 1)
+  }
+})
+test('Parliamentary decisions show the local tally and preserve two distinct conflicts with the UN reports', () => {
+  const decisions = all.filter((r) => r.kind === 'Confidence vote')
+  assert.deepEqual(
+    decisions.map((r) => [r.date, r.to, new URL(r.source.href).searchParams.get('Id')]),
+    [
+      ['12 Aug 2008', 'unity', null],
+      ['28 Dec 2016', 'previous', '24599'],
+      ['15 Feb 2019', 'hariri', '29128'],
+      ['11 Feb 2020', 'diab', '29979'],
+      ['20 Sep 2021', 'mikati', '30993'],
+      ['26 Feb 2025', 'cabinet', '34041'],
+      ['16 Sep 2026', 'cabinet', '36998'],
+    ],
+  )
+  const disputed = decisions.filter((r) => r.caution)
+  assert.deepEqual(
+    disputed.map((r) => r.also?.label),
+    ['S/2019/237 · p. 10', 'S/2021/953 · p. 8'],
+  )
+  assert.match(disputed[0].note, /110.*111/)
+  assert.match(disputed[1].note, /80.*85.*15/)
+  assert.match(decisions[5].note, /95.*12.*four/)
+  assert.match(decisions[6].note, /68.*12.*two/)
+  assert.ok(
+    decisions.every((r) => all.some((t) => t.to === r.to && t.kind === 'Formation' && all.indexOf(t) < all.indexOf(r))),
+  )
+  assert.deepEqual(
+    ties.election.filter((r) => r.to === 'mikati').map((r) => r.kind),
+    ['Formation', 'Confidence vote', 'Cabinet boycott', 'Cabinet boycott', 'Caretaker government'],
+  )
+  for (const year of [2018, 2019, 2020, 2021]) assert.equal(ballotForYear({ year, fallback: 2022 }), 2018)
+  for (const year of [2022, 2023, 2024, 2025, 2026]) assert.equal(ballotForYear({ year, fallback: 2018 }), 2022)
+  for (const fallback of sessions) assert.equal(ballotForYear({ year: 1989, fallback }), fallback)
+})
 test('Armed contacts and joint lists are separate records even for the same organizations', () => {
   const clashes = ties.taif.find((r) => r.from === 'amal' && r.to === 'hezbollah' && r.details)!
   assert.deepEqual(
@@ -176,7 +333,13 @@ test('Armed contacts and joint lists are separate records even for the same orga
   assert.equal(clashes.via, 'events')
   assert.equal(clashes.directed, undefined)
   assert.ok(ties.coalitions.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Electoral alliance'))
-  assert.ok(ties.election.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Cabinet boycott'))
+  assert.deepEqual(
+    ties.election.filter((r) => r.kind === 'Cabinet boycott').map((r) => [r.from, r.to]),
+    [
+      ['amal', 'mikati'],
+      ['hezbollah', 'mikati'],
+    ],
+  )
   const rows = all.filter((r) => r.via === 'support')
   assert.ok(rows.every((r) => r.directed && r.against && data.names[r.against]))
   assert.ok(rows.some((r) => r.from === 'iran' && r.to === 'hezbollah' && r.note.includes('Funding')))

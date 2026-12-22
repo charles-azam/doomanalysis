@@ -14,16 +14,20 @@ import {
   locationSource,
   mineReport,
   netReliance,
+  pelambresWater,
   producerSource,
   readCopper,
   regions,
   unitValue,
+  waterIntake,
   type CopperBook,
   type Mine,
   type Run,
 } from '../src/model/resources/copper.ts'
 
 import { sortRows } from '../src/model/rank-order.ts'
+import { fraction } from '../src/model/resources/format.ts'
+import { waterDuty } from '../src/model/resources/minerals.ts'
 const copper = JSON.parse(readFileSync('src/data/atlas/resources/copper.json', 'utf8')) as CopperBook
 const { national, costs, acid, reports, intensity } = copper
 const mines: Mine[] = copper.mines
@@ -83,6 +87,26 @@ test('All 26 vintages tie independently across operations, producing regions and
   // Two official breakdowns disagree locally. Never synthesize a regional total from pins.
   close(sum(areaMines({ mines, area: 4 }).map((m) => m.output[12])), 511.4)
   assert.equal(area[4].output[12], 497.8)
+})
+
+test('Los Pelambres plant design, mine share and surveyed Coquimbo intake have separate denominators', () => {
+  const { year, region, plant, mineSeaPercent } = pelambresWater({ book: copper })
+  const row = area[site('pelambres').region!]
+  assert.equal(year, 2025)
+  assert.equal(row.name, 'Coquimbo')
+  assert.deepEqual(region, { name: row.name, ...waterIntake({ row, year }) })
+  assert.equal(region.water, 1516.7)
+  assert.equal(region.continental, 1209.2)
+  assert.equal(region.desal, 307.5)
+  assert.equal(region.raw, 0)
+  assert.equal(fraction({ value: region.sea, sum: region.water }), '20.3%')
+  assert.equal(waterIntake({ row, year: 2024 }).sea, 365)
+  assert.equal(waterIntake({ row, year: 2014 }).sea, null)
+  assert.equal(mineSeaPercent, 44)
+  assert.deepEqual(plant, { capacity: 400, target: 800 })
+  const design = waterDuty({ litresPerSecond: plant.capacity, distance: 61, lift: 1000, price: 50 })
+  assert.equal(design.m3, 12_614_400)
+  assert.equal(design.gwh.toFixed(2), '101.71')
 })
 
 test('33 reference points are individually sourced and remain visible at national and regional zoom', () => {

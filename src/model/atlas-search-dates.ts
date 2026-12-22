@@ -94,7 +94,7 @@ export function topicDate({ key, link, year }: { key: Section; link: URL; year: 
       if (hash === '#missions') return span(1960, 2025)
       if (hash === '#peacekeeping') return year === 2026 ? 'year' : span(1990, 2020)
       if (hash === '#cooperation') return span(1980, 2010)
-      if (hash === '#treaties') return span(1948, 2023)
+      if (hash === '#treaties') return span(1958, 2023)
       break
     case 'lebanon':
       if (hash === '#districts') return year === 2018 || year === 2022 ? 'year' : undefined

@@ -388,13 +388,16 @@ export function MineReports({ site }: { site: Mine }) {
               title="Water · L/t ore"
               first={2009}
               rows={[
-                { label: 'Mill · land', values: national.millWater.slice(9).map((v) => (v == null ? null : v * 1000)) },
+                {
+                  label: 'Mill · continental',
+                  values: national.millWater.slice(9).map((v) => (v == null ? null : v * 1000)),
+                },
                 {
                   label: 'Mill · all',
                   values: national.allMillWater.slice(9).map((v) => (v == null ? null : v * 1000)),
                 },
                 {
-                  label: 'Leach · land',
+                  label: 'Leach · continental',
                   values: national.hydroWater.slice(9).map((v) => (v == null ? null : v * 1000)),
                 },
                 {
@@ -404,7 +407,9 @@ export function MineReports({ site }: { site: Mine }) {
               ]}
             />
             <p>
-              <a href={refs.series}>Table 6.3</a> · Water consumed per tonne of ore. Total includes seawater.
+              <a href={refs.series}>Table 6.3</a> · Water consumed per tonne of ore. From 2015, totals include seawater
+              and COCHILCO estimates each process’s continental use from the operation’s intake mix.
+              {' '}<a href={refs.pdf + '#page=66'}>Water sold or transferred</a> counts as discharge.
             </p>
           </div>
         </div>

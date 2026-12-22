@@ -1,12 +1,4 @@
-import {
-  actors,
-  entries,
-  eu,
-  periods,
-  references,
-  somaliaAccounts,
-  unityMembers,
-} from '../../data/atlas/relations/lebanon-history.ts'
+import { actors, entries, periods, references, somaliaAccounts } from '../../data/atlas/relations/lebanon-history.ts'
 import {
   actorName,
   aidLabels,
@@ -78,16 +70,6 @@ export function connections({ history, events }: { history: Record<string, Histo
     return key
   }
   const ties: Record<string, Relationship[]> = {}
-  const cabinet: Relationship[] = unityMembers.map((from) => ({
-    from,
-    to: 'hariri',
-    directed: true,
-    kind: 'Cabinet',
-    year: 2019,
-    date: 'Jan 2019',
-    source: eu(2022, 10),
-    note: 'The party joined the national unity government formed after the 2018 election.',
-  }))
   // Only Lebanon as the physical location. UCDP also records collective
   // group labels, attacks on civilians and unidentified insurgents. Those
   // remain in the full conflict record, outside the organization index.
@@ -109,9 +91,7 @@ export function connections({ history, events }: { history: Record<string, Histo
 
   for (const period of periods) {
     const active = (r: { year: number }) => includesYear(period, r.year)
-    const lead: Relationship[] = [...entries, ...cabinet]
-      .filter(active)
-      .sort((a, b) => a.year - b.year || Number(b.kind === 'Cabinet') - Number(a.kind === 'Cabinet'))
+    const lead: Relationship[] = entries.filter(active)
     const records: Relationship[] = []
     for (const { row, years } of groupYears({ rows: campaigns.filter(active), key: (r) => String(r.id) })) {
       records.push({

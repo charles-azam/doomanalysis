@@ -11,6 +11,11 @@ import type { Total } from './conflict.ts'
 
 export const sessions = [2018, 2022] as const
 export type Session = (typeof sessions)[number]
+// Select the election that supplied the chamber for the cabinets in the
+// chronology. Before the first result here, keep the separate comparison.
+export function ballotForYear({ year, fallback }: { year: number; fallback: Session }): Session {
+  return year >= 2022 ? 2022 : year >= 2018 ? 2018 : fallback
+}
 export type List = {
   name: string
   arabic: string
@@ -60,6 +65,8 @@ export type Relationship = {
   note: string
   source: Citation
   also?: Citation
+  participants?: RecordEntry['participants']
+  roster?: RecordEntry['roster']
   views?: RecordEntry['views']
   via?: 'support' | 'events' | 'dyad'
   observed?: number[]
@@ -81,8 +88,35 @@ export type LebanonBook = Local & {
 export const years = Array.from({ length: periods.at(-1)!.last - periods[0].first + 1 }, (_, i) => i + periods[0].first)
 export const includesYear = (period: Period, year: number) => year >= period.first && year <= period.last
 export const periodOf = (year: number) => periods.find((p) => includesYear(p, year))
+export function namedParticipant({ actor, row }: { actor: string; row: Relationship }) {
+  return row.participants?.find((p) => ('person' in p && p.person === actor) || p.party === actor)
+}
 export function forActor({ actor, rows }: { actor: string; rows: Relationship[] }) {
-  return actor ? rows.filter((r) => r.from === actor || r.to === actor) : rows
+  return actor ? rows.filter((r) => r.from === actor || r.to === actor || namedParticipant({ actor, row: r })) : rows
+}
+// Group after filtering. Two roles with the same year or the same recipient
+// (e.g. backing and opposing a nomination) must stay on separate lines.
+export function timelineRows(rows: readonly Relationship[]) {
+  const grouped = new Map<string, { entry: Relationship; actors: string[] }>()
+  for (const [i, entry] of rows.entries()) {
+    const key = entry.roster ?? String(i)
+    const existing = grouped.get(key)
+    if (existing) existing.actors.push(entry.from)
+    else grouped.set(key, { entry, actors: [entry.from] })
+  }
+  return [...grouped.values()]
+}
+// Restrict both December positions to the same six parties the EU mission
+// identified in January. Marada and Kataeb are outside that denominator.
+export function haririPositions(rows: readonly Relationship[]) {
+  const incumbents = new Set(rows.filter((r) => r.roster === 'hariri').map((r) => r.from))
+  const overlap = (key: 'diab-pro' | 'diab-opposition') =>
+    rows.filter((r) => r.roster === key && incumbents.has(r.from)).map((r) => r.from)
+  return {
+    backing: overlap('diab-pro'),
+    opposition: overlap('diab-opposition'),
+    source: rows.find((r) => r.roster === 'diab-pro')?.source,
+  }
 }
 export function opponentSupport({ actor, rows }: { actor: string; rows: Relationship[] }) {
   return actor ? rows.filter((r) => r.against === actor) : []
@@ -274,6 +308,8 @@ export const linkedActor: Partial<Record<string, PartyCode>> = {
   amal: 'Amal',
   hezbollah: 'Hezbollah',
   kataeb: 'Kataeb',
+  marada: 'Marada',
+  ssnp: 'SSNP',
 }
 export function sharedLists({ districts, party }: { districts: District[]; party: PartyCode }) {
   const others = partyCodes.filter((other) => other !== party)

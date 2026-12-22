@@ -19,6 +19,27 @@ export function isPin(site: Mine): site is Pin {
 }
 export const cuYears = Array.from({ length: 26 }, (_, i) => 2025 - i)
 export const regions = ['arica', 'tarapaca', 'antofagasta', 'atacama', 'coquimbo', 'valparaiso', 'santiago', 'ohiggins']
+// COCHILCO table 6.1 reports external withdrawals for copper operations, in L/s.
+// The workbook starts in 2000, but its water coverage starts in 2015.
+export function waterIntake({ row, year }: { row: CopperRegion | CopperBook['national']; year: number }) {
+  const i = year - 2000
+  const raw = row.raw[i]
+  const desal = row.desal[i]
+  const sea = raw == null || desal == null ? null : raw + desal
+  return { water: row.water[i], continental: row.continental[i], raw, desal, sea }
+}
+// Antofagasta reports the plant's capacity and the mine's own withdrawal mix
+// separately. Neither can be derived from the regional survey.
+export function pelambresWater({ book }: { book: CopperBook }) {
+  const year = 2025
+  const row = book.regions[regions.indexOf('coquimbo')]
+  return {
+    year,
+    plant: { capacity: 400, target: 800 },
+    mineSeaPercent: 44,
+    region: { name: row.name, ...waterIntake({ row, year }) },
+  }
+}
 export type CopperView = { mine: string; year: number; area?: number }
 export function areaMines({ mines, area }: { mines: Mine[]; area?: number }) {
   return area == null ? mines : mines.filter((m) => m.region === area)

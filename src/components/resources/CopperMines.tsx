@@ -13,6 +13,7 @@ import {
   mineReport,
   producerSource,
   readCopper,
+  waterIntake,
   type CopperView,
   type Mine,
   type Pin,
@@ -199,11 +200,9 @@ function WaterSplit({ site, year }: Props) {
   const row = area ?? national
   const i = year - 2000
   const share = (v: number | null, base: number | null) => fraction({ value: v, sum: base })
-  const water = row.water[i]
   const output = row.output[i]
-  const raw = row.raw[i],
-    desal = row.desal[i]
-  const sea = raw != null && desal != null ? raw + desal : undefined
+  const { water, continental, desal, raw, sea } = waterIntake({ row, year })
+  const flows = [continental, desal, raw]
   const product = year >= 2016 ? refs.pdf + '#page=17' : refs.series
   return (
     <div className="cu-local">
@@ -226,7 +225,7 @@ function WaterSplit({ site, year }: Props) {
           </dd>
         </div>
         <div>
-          <dt>Water intake</dt>
+          <dt>External water intake</dt>
           <dd>
             <a href={refs.series}>{water == null ? 'From 2015' : total(water) + ' L/s'}</a>
           </dd>
@@ -236,7 +235,7 @@ function WaterSplit({ site, year }: Props) {
             <dt>From the sea</dt>
             <dd>
               <a href={refs.series} title={total(sea) + ' L/s'}>
-                {share(sea ?? null, water)}
+                {share(sea, water)}
               </a>
             </dd>
           </div>
@@ -245,13 +244,13 @@ function WaterSplit({ site, year }: Props) {
       {water != null && water > 0 && (
         <div className="cu-water">
           <div aria-hidden="true">
-            {[row.continental[i], desal, raw].map((n, j) => (
+            {flows.map((n, j) => (
               <i key={j} style={{ width: ((n ?? 0) / water) * 100 + '%' }} />
             ))}
           </div>
-          {['Land', 'Desalinated', 'Raw sea'].map((l, j) => (
-            <a href={refs.series} key={l} title={l + ' · ' + total([row.continental[i], desal, raw][j]) + ' L/s'}>
-              {l} <b>{share([row.continental[i], desal, raw][j], water)}</b>
+          {['Continental', 'Desalinated', 'Raw sea'].map((l, j) => (
+            <a href={refs.series} key={l} title={l + ' · ' + total(flows[j]) + ' L/s'}>
+              {l} <b>{share(flows[j], water)}</b>
             </a>
           ))}
         </div>
@@ -401,9 +400,10 @@ export function CopperMines() {
             kt. COCHILCO does not reconcile the difference in these two tables.
           </p>
           <p>
-            Regional <a href={refs.series}>water intake, table 6.1</a> covers the region’s copper operations. Land water
-            covers surface, groundwater and third-party supplies. The sea total includes both untreated and desalinated
-            water. Internal circulation is excluded.
+            <a href={refs.pdf + '#page=65'}>Water intake</a> covers reporting copper operations across each region
+            from 2015. It excludes water recovered or recirculated on site. In <a href={refs.series}>table 6.1</a>,
+            continental water includes surface water, groundwater and third-party supplies. Desalinated seawater
+            can also come from a supplier. See <a href="#pelambres">Los Pelambres and Coquimbo ↓</a>.
           </p>
           <p>
             <a href={refs.sites}>USGS facility records from 2014–15</a> mark 31 reference sites. They include Río Blanco
