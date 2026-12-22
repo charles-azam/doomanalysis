@@ -3,6 +3,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { ResourceMap } from './Shared.tsx'
 import { LosPelambres } from './LosPelambres.tsx'
+import { AustralianAccess } from './AustralianAccess.tsx'
 import { CopperMines } from './CopperMines.tsx'
 import { MineralTrade } from './MineralTrade.tsx'
 import { published } from '../../model/atlas-sections.ts'
@@ -298,7 +299,13 @@ export default function Minerals(props: DeskProps) {
   function view(next: Mineral, metric: Measure, scroll = false) {
     const nextMeasure = measures(next).includes(metric) ? metric : 'reserve'
     set({ mineral: next, measure: nextMeasure, year })
-    replace({ mineral: next, measure: nextMeasure, ...(next !== mineral ? { goods: null, direction: null } : {}) })
+    replace({
+      mineral: next,
+      measure: nextMeasure,
+      ...(next !== mineral
+        ? { goods: null, direction: null, auMineral: null, auState: null, auSurvey: null, auSite: null }
+        : {}),
+    })
     if (scroll) document.getElementById('mineral-map')?.scrollIntoView({ block: 'start' })
   }
   const profile = { ...selection, id, name: country, view }
@@ -376,15 +383,16 @@ export default function Minerals(props: DeskProps) {
             <a href={source} title={measureValue(record(id))}>
               {record(id) != null ? mineralLabel(record(id)) : 'No separate figure'}
             </a>
-            {share(id) != null && ' · ' + mineralShare(share(id)) + ' of world total'} ·{' '}
-            <a href={mineral === 'copper' ? '#chile' : '/planet/minerals/?country=CHL&mineral=copper#chile'}>
-              Chile’s copper mines {mineral === 'copper' ? '↓' : '→'}
-            </a>{' '}
-            ·{' '}
-            <a href={mineral === 'copper' ? '#pelambres' : '/planet/minerals/?country=CHL&mineral=copper#pelambres'}>
-              Los Pelambres · Chilean copper {mineral === 'copper' ? '↓' : '→'}
-            </a>
+            {share(id) != null && ' · ' + mineralShare(share(id)) + ' of world total'}
           </p>
+          <nav className="mineral-nav" aria-label="Mineral case studies">
+            <span>Case studies</span>
+            <a href={mineral === 'copper' ? '#chile' : '/planet/minerals/?country=CHL&mineral=copper#chile'}>
+              Chile · copper mines {mineral === 'copper' ? '↓' : '→'}
+            </a>
+            <a href="#australia">Australia · resource access ↓</a>
+            {mineral === 'copper' && <a href="#pelambres">Los Pelambres · mill costs ↓</a>}
+          </nav>
         </ResourceMap>
       </section>
       <section className="res-split res-rule">
@@ -398,6 +406,7 @@ export default function Minerals(props: DeskProps) {
           <LosPelambres />
         </>
       )}
+      <AustralianAccess mineral={mineral} key={'au-' + mineral} />
       <p className="res-rule ore-links">
         <span>Fuel balances</span> <a href={'/industries/oil/?country=' + id}>Oil</a>
         <a href={'/industries/natural-gas/?country=' + id}>Natural gas</a>

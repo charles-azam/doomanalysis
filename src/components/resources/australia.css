@@ -1,0 +1,365 @@
+.au-access .res-line h3,
+.au-access .res-head h3 {
+  margin: 0;
+  font-size: 1.13rem;
+}
+.au-access .res-line {
+  margin-bottom: 0.5rem;
+}
+.au-access .res-line a,
+.au-access .res-line select {
+  font-size: 0.93rem;
+}
+.au-access .res-split {
+  min-width: 0;
+}
+.au-access .res-split > div {
+  min-width: 0;
+}
+.au-measures > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 4.65rem;
+  gap: 0.5rem;
+  align-items: center;
+  line-height: 1.2;
+  padding: 0.36rem 0;
+  border-bottom: 1px solid #e7ece8;
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+.au-measures > a > span {
+  color: #171a18;
+}
+.au-measures > a:hover > span {
+  text-decoration: underline;
+}
+.au-measures i {
+  height: 0.58rem;
+  background: #edf0ec;
+}
+.au-measures b {
+  display: block;
+  height: 100%;
+  background: #11695d;
+}
+.au-measures a:nth-child(1) b {
+  background: #84aaa1;
+}
+.au-measures a:nth-child(2) b {
+  background: #559083;
+}
+.au-measures strong {
+  text-align: right;
+  font-weight: 400;
+}
+.au-location,
+.au-cost {
+  border-top: 1px solid var(--fine);
+  padding-top: 0.65rem;
+  margin-top: 0.72rem;
+}
+.au-band {
+  display: flex;
+  margin-top: 0.5rem;
+  height: 0.68rem;
+}
+.au-band i:first-child {
+  background: #0b5b51;
+}
+.au-band i:nth-child(2) {
+  background: #69a096;
+}
+.au-band i:last-child {
+  background: #c9d5d0;
+}
+.au-band-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.28rem;
+}
+.au-band-label a {
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.au-band-label a:hover {
+  text-decoration: underline;
+}
+.au-band-label a:last-child {
+  text-align: right;
+}
+.au-cost dl,
+.au-facts {
+  margin: 0.3rem 0 0;
+}
+.au-cost dl > div,
+.au-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.12rem 0;
+  font-size: 0.94rem;
+}
+.au-cost dd,
+.au-facts dd {
+  margin: 0;
+}
+.au-access .au-coverage {
+  max-height: 21.75rem;
+}
+.au-access .au-coverage .res-table tr > * {
+  padding-inline: 0.3rem;
+}
+.au-coverage td a {
+  position: relative;
+  display: block;
+  min-width: 2.55rem;
+}
+.au-coverage td i {
+  position: absolute;
+  background: #d9ebe5;
+  right: 0;
+  top: -0.1rem;
+  bottom: -0.1rem;
+}
+.au-coverage td span {
+  position: relative;
+}
+.au-coverage .res-table tr.selected,
+.au-sites .res-table tr.selected {
+  background: #eef6f3;
+  box-shadow: inset 2px 0 0 #04574a;
+}
+.au-access .au-locations .res-head select {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.au-access .au-sites {
+  max-height: 25rem;
+}
+.au-sites .res-table tr td a {
+  font-size: 0.9rem;
+}
+.au-sites .res-table tr td a:hover {
+  text-decoration: underline;
+}
+.au-map {
+  position: relative;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+}
+.au-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.au-state {
+  fill: #eff2ef;
+  stroke: #9aaa9f;
+  stroke-width: 0.75;
+}
+.au-state.in-use {
+  cursor: zoom-in;
+}
+.au-state.in-use.focused {
+  cursor: zoom-out;
+}
+.au-state.active {
+  fill: #deeae6;
+}
+.au-state.in-use:hover {
+  fill: #d2e5df;
+}
+.au-focus {
+  pointer-events: none;
+}
+.au-spot {
+  cursor: pointer;
+}
+.au-spot.operating .au-mark {
+  fill: #005b4d;
+  stroke: white;
+  stroke-width: 0.8;
+}
+.au-spot.developing .au-mark {
+  stroke: #07594c;
+  fill: white;
+  stroke-width: 1.6;
+}
+.au-spot.suspended .au-mark {
+  stroke: #171918;
+  stroke-width: 1.9;
+  fill: none;
+}
+.au-spot.deposit .au-mark {
+  fill: #76847e;
+  stroke: white;
+  stroke-width: 0.6;
+}
+.au-distance {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0.35rem;
+  left: 2%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--soft);
+  width: 100%;
+}
+.au-distance i {
+  height: 0.35rem;
+  display: block;
+  border: 1px solid currentColor;
+  border-top: none;
+  flex: none;
+}
+.au-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem 1rem;
+  font-size: 0.86rem;
+  color: var(--soft);
+  align-items: center;
+}
+.au-symbol {
+  position: relative;
+  display: inline-block;
+  width: 0.53rem;
+  height: 0.53rem;
+  vertical-align: 0.06rem;
+  margin-right: 0.35rem;
+}
+.au-symbol.operating {
+  border-radius: 100%;
+  background: #005b4d;
+}
+.au-symbol.deposit {
+  border-radius: 100%;
+  background: #76847e;
+  transform: scale(0.65);
+}
+.au-symbol.developing {
+  box-sizing: border-box;
+  border: 1.5px solid #07594c;
+  background: white;
+  transform: rotate(45deg) scale(0.9);
+}
+.au-symbol.suspended:before,
+.au-symbol.suspended:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.6px;
+  background: #171918;
+  transform: rotate(45deg);
+}
+.au-symbol.suspended:after {
+  transform: rotate(-45deg);
+}
+.au-selected {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--fine);
+  min-height: 4rem;
+}
+.au-selected .res-line {
+  font-size: 0.97rem;
+  margin-bottom: 0;
+}
+.au-selected .res-foot {
+  margin-top: 0.25rem;
+}
+.au-selected .res-line span {
+  font-size: 0.89rem;
+}
+.au-cases .res-line {
+  margin-bottom: 0.26rem;
+}
+.au-cases .sub {
+  margin-bottom: 0.55rem;
+}
+.au-cases .res-foot {
+  line-height: 1.33;
+}
+.au-access .res-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+.mineral-nav {
+  display: flex;
+  gap: 0.25rem 1.05rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 0.91rem;
+  margin: 0.52rem 0;
+}
+.mineral-nav span {
+  color: var(--soft);
+}
+@media (max-width: 1020px) {
+  .au-access .au-coverage .res-table tr > * {
+    padding-inline: 0.19rem;
+    font-size: 0.89rem;
+  }
+  .au-access .au-coverage .res-table tr > th {
+    font-size: 0.86rem;
+  }
+  .au-access .au-cases .res-table tr > * {
+    padding-inline: 0.25rem;
+  }
+  .au-band-label b {
+    display: block;
+  }
+  .au-measures > a {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 4.3rem;
+    gap: 0.4rem;
+  }
+}
+@media (max-width: 760px) {
+  .au-access .au-sites {
+    max-height: 14rem;
+  }
+  .au-access .au-coverage {
+    max-height: 15rem;
+  }
+  .au-map {
+    width: min(100%, 26rem);
+  }
+  .au-access .au-selected {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .au-measures > a {
+    font-size: 0.93rem;
+  }
+  .au-cost dl > div {
+    font-size: 0.91rem;
+  }
+  .au-cases .res-table tr > * {
+    font-size: 0.9rem;
+  }
+  .mineral-nav {
+    font-size: 0.85rem;
+    gap: 0.21rem 0.79rem;
+  }
+}
+@media (max-width: 430px) {
+  .au-access .au-coverage .res-table tr > * {
+    padding-inline: 0.12rem;
+    font-size: 0.84rem;
+  }
+  .au-access .au-coverage .res-table tr > th {
+    font-size: 0.81rem;
+  }
+  .au-access .au-cases .res-table tr > * {
+    padding-inline: 0.16rem;
+    font-size: 0.86rem;
+  }
+  .au-band-label a {
+    font-size: 0.78rem;
+  }
+}
