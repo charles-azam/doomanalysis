@@ -5,6 +5,7 @@ import {
   dateLabel,
   electionURL,
   politicalSources as links,
+  target,
   voteDate,
   type Election,
 } from '../../model/relations/politics.ts'
@@ -24,7 +25,8 @@ export function ShareBars({ vote, seat }: { vote?: number; seat?: number }) {
 }
 
 function Participation({ row }: { row: Election }) {
-  const { url, record, official, turnout, voters, registered, ipuTurnout } = asReturn(row)
+  const election = asReturn(row)
+  const { url, record, official, turnout, voters, registered, ipuTurnout } = election
   const participation = record?.turnout
   const disputed = participation && ipuTurnout != null && (row.voters !== voters || row.registered !== registered)
   const title =
@@ -35,17 +37,13 @@ function Participation({ row }: { row: Election }) {
         <div>
           <dt>Registered</dt>
           <dd>
-            <a href={official ?? url}>{tally(registered)}</a>
+            <a href={target({ measure: 'registered', election })}>{tally(registered)}</a>
           </dd>
         </div>
         <div>
           <dt>Voters</dt>
           <dd>
-            <a
-              href={participation?.secondary?.label === 'Voter count' ? participation.secondary.url : (official ?? url)}
-            >
-              {tally(voters)}
-            </a>
+            <a href={target({ measure: 'voters', election })}>{tally(voters)}</a>
           </dd>
         </div>
         <div>
@@ -81,11 +79,14 @@ function Participation({ row }: { row: Election }) {
       {disputed && (
         <details className="political-dispute">
           <summary>
-            Turnout · {participation.source} {turnoutLabel(turnout)} / IPU {turnoutLabel(ipuTurnout)}
+            {turnout != null ? 'Turnout' : 'Ballots cast'} · {participation.source}{' '}
+            {turnout != null ? turnoutLabel(turnout) : tally(voters)} / IPU{' '}
+            {turnout != null ? turnoutLabel(ipuTurnout) : tally(row.voters)}
           </summary>
           <p>
-            <a href={participation.url}>{participation.source}</a> · {tally(voters)} of {tally(registered)} registered.{' '}
-            <a href={url}>IPU Parline</a> · {tally(row.voters)} of {tally(row.registered)}. {participation.note}
+            <a href={participation.url}>{participation.source}</a> · {tally(voters)}
+            {registered != null ? ' of ' + tally(registered) + ' registered' : ' votes'}. <a href={url}>IPU Parline</a>{' '}
+            · {tally(row.voters)} of {tally(row.registered)}. {participation.note}
             {participation.secondary && (
               <>
                 {' '}
@@ -106,11 +107,12 @@ function Participation({ row }: { row: Election }) {
 
 function Breakdown({ row }: { row: Election }) {
   const rank = useRanking('seats')
-  const { record, breakdown, total, denominator, atStake, url, seatsURL } = asReturn(row)
+  const { record, breakdown, total, denominator, atStake, url, seatsURL, outsideVotes } = asReturn(row)
   const votes = record?.votes
   const sorted = rank.sort(breakdown, {
     name: (p) => p.name,
     votes: (p) => p.vote,
+    count: (p) => p.raw,
     seats: (p) => p.seats,
     portion: (p) => p.share,
   })
@@ -127,7 +129,17 @@ function Breakdown({ row }: { row: Election }) {
         {votes && (
           <>
             <span className="political-vote">{votes.ballot}</span> ·{' '}
-            <a href={votes.url}>{votes.valid ? count(votes.valid) + ' valid votes' : votes.source}</a> &ensp;
+            <a href={votes.url}>{votes.valid ? count(votes.valid) + ' valid votes' : votes.source}</a>
+            {outsideVotes != null && outsideVotes > 0 && (
+              <>
+                {' '}
+                ·{' '}
+                <a href={votes.url} title={count(votes.valid!) + ' valid votes less the sum of listed vote counts'}>
+                  {count(outsideVotes)} outside these rows
+                </a>
+              </>
+            )}{' '}
+            &ensp;
           </>
         )}
         <span className="political-seat">Seats</span> ·{' '}
@@ -149,6 +161,7 @@ function Breakdown({ row }: { row: Election }) {
           <thead>
             <tr>
               <th>{rank.heading('name', caption, true)}</th>
+              {votes?.valid && <th className="rl-num political-vote-total">{rank.heading('count', 'Votes')}</th>}
               {votes && <th className="rl-num">{rank.heading('votes', 'Vote %')}</th>}
               {denominator && (
                 <th className="political-band">
@@ -169,11 +182,19 @@ function Breakdown({ row }: { row: Election }) {
                     {p.name}
                   </a>
                 </th>
+                {votes?.valid && (
+                  <td className="rl-num political-vote-total">
+                    {p.raw == null ? '—' : <a href={votes.url}>{count(p.raw)}</a>}
+                  </td>
+                )}
                 {votes && (
                   <td className="rl-num">
                     {p.vote != null ? (
                       <a
                         href={votes.url}
+                        aria-label={
+                          votes.valid && p.raw != null ? count(p.raw) + ' votes, ' + partyShare(p.vote) : undefined
+                        }
                         title={
                           votes.valid && p.raw != null
                             ? count(p.raw) + ' ÷ ' + count(votes.valid) + ' valid votes'
@@ -181,6 +202,9 @@ function Breakdown({ row }: { row: Election }) {
                         }
                       >
                         {partyShare(p.vote)}
+                        {votes.valid && p.raw != null && (
+                          <small className="political-mobile-total">{count(p.raw)}</small>
+                        )}
                       </a>
                     ) : (
                       '—'

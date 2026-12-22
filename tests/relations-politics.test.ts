@@ -14,6 +14,7 @@ import {
   returnsKeys,
   series,
   surveyKeys,
+  target,
   yearFor,
   type Election,
   type Elections,
@@ -125,12 +126,70 @@ test('Every national party entry matches an election, and unrepresented votes re
       assert.ok(share != null && share >= 0 && share <= 100)
     }
     assert.ok(Object.values(values).reduce((a, b) => a + b, 0) <= (valid ?? 100))
+    if (valid) {
+      const { outsideVotes, voters } = asReturn(row)
+      assert.ok(voters && valid <= voters)
+      assert.ok(outsideVotes != null && Number.isInteger(outsideVotes) && outsideVotes >= 0)
+      assert.equal(parts.reduce((sum, party) => sum + (party.raw ?? 0), 0) + outsideVotes, valid)
+    } else assert.equal(asReturn(row).outsideVotes, undefined)
   }
   const sweden = asReturn(archived.SWE[0])
   const listed = sweden.breakdown.reduce((a, b) => a + b.raw!, 0)
   assert.equal(listed + 107199 + 66984, 6834413)
   assert.equal(archived.CHE[0].parties.length, 10)
   assert.equal(asReturn(archived.CHE[0]).breakdown.filter((p) => p.vote != null).length, 5)
+})
+test('Election authorities distinguish parties, chambers, voting rounds, residents and votes cast abroad', () => {
+  const result = (id: string) => asReturn(archived[id][0])
+  const singapore = result('SGP')
+  assert.equal(singapore.voters! - archived.SGP[0].voters!, 5966 + 3363)
+  assert.equal(singapore.record!.votes!.valid, singapore.voters! - 42945)
+  assert.equal(singapore.turnout!.toFixed(2), '92.83')
+  assert.equal(singapore.breakdown.find((r) => r.seats === 87)?.raw, 1570803)
+  assert.equal(singapore.outsideVotes, 465701)
+  const nz = result('NZL')
+  assert.equal(nz.voters, archived.NZL[0].voters! + 16263 + 26451)
+  assert.equal(nz.record!.votes!.valid, archived.NZL[0].voters! + 20)
+  assert.match(target({ measure: 'registered', election: nz }), /preliminary-results/)
+  assert.match(target({ measure: 'turnout', election: nz }), /official-results/)
+  assert.match(target({ measure: 'voters', election: result('IND') }), /page89/)
+  assert.ok(nz.breakdown[0].raw! < nz.breakdown[1].raw! && nz.breakdown[0].seats > nz.breakdown[1].seats)
+  const id = result('IDN')
+  assert.equal(id.voters, 151793293 + 15883845)
+  assert.equal(id.record!.votes!.valid, 151793293)
+  assert.equal(id.breakdown.find((r) => r.seats === 110)?.raw, 25384673)
+  assert.match(target({ measure: 'registered', election: id }), /page=2/)
+  assert.equal(archived.IDN[0].voters, 164227475)
+  const mx = result('MEX')
+  assert.equal(mx.outsideVotes, 0)
+  assert.equal(mx.record!.votes!.valid, mx.voters! - 48789 - 2158902)
+  assert.ok(mx.record!.votes!.valid! > archived.MEX[0].voters!)
+  assert.equal(mx.turnout, undefined)
+  assert.equal(mx.registered, undefined)
+  assert.equal(result('SEN').breakdown[0].raw, 1991770)
+  assert.equal(result('ISR').record!.votes!.valid, 5717397 - 25971)
+  assert.equal(result('ZAF').breakdown.length, 18)
+  assert.equal(result('ZAF').breakdown[0].raw, 6459284)
+  assert.equal(result('AUS').breakdown[1].raw, 4929402)
+})
+test('District votes and competing lists use each commission’s original count and a single denominator', () => {
+  const result = (id: string) => asReturn(archived[id][0])
+  const nl = result('NLD')
+  assert.equal(nl.record!.votes!.valid, 10640324 - 40128 - 28206)
+  assert.equal(nl.breakdown.find((p) => p.key === 'nl-denk')?.raw, 250368)
+  assert.equal(nl.breakdown.find((p) => p.key === 'nl-christian_union_cu')?.raw, 201361)
+  assert.equal(nl.breakdown.find((p) => p.key === 'nl-party_animals_pvdd')?.raw, 219371)
+  const pt = result('PRT')
+  assert.equal(pt.record!.votes!.valid, pt.voters! - 87654 - 172994)
+  assert.equal(pt.breakdown.find((r) => r.seats === 88)?.raw, 1971602)
+  assert.equal(pt.breakdown.find((r) => r.key.endsWith('_ppm_'))?.raw, 36886)
+  assert.equal(pt.turnout!.toFixed(2), '58.25')
+  assert.equal(result('FIN').voters, 3095604 + 14434)
+  assert.equal(result('FIN').registered, 4540437)
+  assert.equal(result('FIN').breakdown.at(-1)?.vote, undefined)
+  assert.equal(result('NOR').record!.votes!.valid, 3251828 - 26430 - 5510)
+  assert.equal(result('AUT').record!.votes!.valid, 4929745 - 46857)
+  assert.equal(result('POL').record!.votes!.valid, 21966891 - 370217)
 })
 test('Election, survey and expert maps retain their own years, source scales and missing geometry', () => {
   assert.equal(indicators.length, 30)

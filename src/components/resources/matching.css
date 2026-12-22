@@ -1,0 +1,129 @@
+.matching .matching-cost,
+.matching .matching-items {
+  margin-top: 0.4rem;
+}
+.matching .matching-cost {
+  table-layout: fixed;
+}
+.matching .matching-cost thead th:first-child {
+  width: 24%;
+}
+.resources .matching .matching-cost th,
+.resources .matching .matching-cost td {
+  padding-inline: 0.25rem;
+  white-space: nowrap;
+}
+.resources .matching .matching-cost td {
+  padding-block: 0.1rem;
+}
+.matching .matching-cost td button {
+  position: relative;
+  display: block;
+  padding: 0.23rem 0.36rem;
+  width: 100%;
+  line-height: 1.26;
+  text-align: right;
+  color: #152d28;
+  background: transparent;
+}
+.matching .matching-cost td button i {
+  position: absolute;
+  inset: 0.15rem auto 0.15rem 0;
+  background: #d5e8e4;
+}
+.matching .matching-cost td button[aria-pressed='true'] {
+  color: white;
+  font-weight: bold;
+  background: #03594e;
+}
+.matching .matching-cost td button[aria-pressed='true'] i {
+  background: #03594e;
+}
+.matching .matching-cost td button:hover:not([aria-pressed='true']) i {
+  background: #abcfc6;
+}
+.matching .matching-cost td button span {
+  position: relative;
+}
+.matching .matching-break td,
+.matching .matching-break th {
+  border-top: 1px solid #87978f;
+}
+.matching .matching-cost thead th button,
+.matching .matching-items thead th button {
+  white-space: nowrap;
+}
+.matching .res-table.matching-items tr > * {
+  padding-block: 0.27rem;
+}
+.matching .matching-items td a {
+  color: inherit;
+}
+.matching .res-line {
+  font-size: 0.98rem;
+  line-height: 1.23;
+}
+.matching .matching-detail .res-line {
+  gap: 0.15rem 0.4rem;
+}
+.matching-cover,
+.matching-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.34rem;
+  font-size: 0.91rem;
+}
+.matching-label {
+  font-size: 0.84rem;
+  margin-top: 0.18rem;
+  color: var(--soft);
+}
+.matching-bar {
+  display: flex;
+  background: #e2e4df;
+  height: 0.57rem;
+  margin-top: 0.34rem;
+  overflow: hidden;
+}
+.matching-bar i {
+  display: block;
+  background: var(--link);
+}
+.matching-bar i + i {
+  background: #78ada4;
+}
+.matching-path {
+  font-size: 0.87em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .resources .matching .res-split {
+    grid-template-columns: 1fr;
+    gap: 0.88rem;
+  }
+  .resources .matching .matching-detail {
+    border-top: 1px solid var(--fine);
+    padding-top: 0.82rem;
+  }
+}
+@media (max-width: 420px) {
+  .matching .matching-cost,
+  .matching .matching-items {
+    font-size: 0.89rem;
+  }
+  .matching .res-line {
+    font-size: 0.94rem;
+  }
+  .matching .matching-cost td button {
+    padding-inline: 0.25rem;
+  }
+  .matching .matching-label {
+    font-size: 0.8rem;
+  }
+  .resources .matching .matching-cost th,
+  .resources .matching .matching-cost td {
+    padding-inline: 0.15rem;
+  }
+}

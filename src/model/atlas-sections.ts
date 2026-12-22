@@ -135,6 +135,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#drilling',
       '#energy-country',
       '#energy-curves',
+      '#matching',
       '#hydro-heat',
       '#reliability',
       '#delivery',

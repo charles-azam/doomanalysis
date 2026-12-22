@@ -104,6 +104,14 @@ function elections() {
         if (asReturn(election).values[key] != null) count.add({ id, year: electionYear(election) })
     count.publish()
   }
+  const ballots = counter({ label: 'Parties with official vote shares', link: 'politics/?country=SGP#ballot' })
+  for (const id of ids) {
+    for (const election of base[id] ?? []) {
+      for (const party of asReturn(election).breakdown)
+        if (party.vote != null) ballots.add({ id, year: electionYear(election) })
+    }
+  }
+  ballots.publish()
   lines.push(
     '',
     '2022–26 window · ' +
@@ -114,7 +122,9 @@ function elections() {
       recent.filter((r) => r.values.women != null).length +
       ' with women’s seat share, ' +
       recent.filter((r) => r.values.largest != null).length +
-      ' with a complete party breakdown.',
+      ' with a complete party breakdown, ' +
+      recent.filter((r) => r.record?.votes).length +
+      ' with directly matched vote shares. The final row counts party or bloc results. Each vote denominator includes all valid votes for that ballot.',
     '',
   )
   heading({

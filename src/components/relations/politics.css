@@ -79,6 +79,9 @@
   font-size: 0.78rem;
   white-space: nowrap;
 }
+.political-results .rl-table .political-mobile-total {
+  display: none;
+}
 .political-band span {
   display: inline-block;
   width: 33.333%;
@@ -174,6 +177,14 @@
   }
 }
 @media (max-width: 760px) {
+  .politics .political-results .political-vote-total {
+    display: none;
+  }
+  .political-results .rl-table .political-mobile-total {
+    display: block;
+    color: var(--soft);
+    font-size: 0.75rem;
+  }
   .politics .rl-heading > .rl-options {
     display: flex;
     flex-wrap: nowrap;

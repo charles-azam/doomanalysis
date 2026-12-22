@@ -846,7 +846,17 @@ function SwissStudy({ book, regions }: { book: SwissBook; regions: RegionalSheet
     set((s) => ({ ...s, year }))
     update({ council: year })
   }
-  const local = '/societies/communities/?country=CHE&district=' + cantons[canton] + '&localYear=2024&localTopic='
+  const local =
+    '/societies/communities/?' +
+    new URLSearchParams({
+      country: 'CHE',
+      district: cantons[canton],
+      proposal: String(number),
+      council: String(year),
+      align: group,
+      localYear: '2024',
+    }) +
+    '&localTopic='
   return (
     <>
       <Picker key={revision} {...{ all, selected, pick }} />

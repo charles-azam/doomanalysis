@@ -222,6 +222,11 @@ export const directory: Directory = {
       '#energy-curves',
       'electricity cost price wind solar supply curve technical potential',
     ],
+    [
+      'Clean power at the time of use',
+      '#matching',
+      'storage batteries cost price hourly wind solar electricity renewable contracts matching hydrogen firm supply',
+    ],
     ['Hydropower sites', '#hydro', 'power dams potential hydroelectric reservoirs'],
     ['Norway · Small hydropower', '#small-hydro', 'projects electricity cost grid connection', 'NOR'],
     [

@@ -422,6 +422,7 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
         <a href="#energy-curves">Cost curves</a>
         <a href="#interconnection">US connection costs</a>
         <a href="#reliability">French winter demand</a>
+        <a href="#matching">Clean power contracts</a>
         <a href="#delivery">Grid bottlenecks</a>
         <a href="#hydro">Hydropower</a>
         <a href="#small-hydro">Norwegian projects</a>

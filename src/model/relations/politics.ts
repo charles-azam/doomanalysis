@@ -263,6 +263,11 @@ export function asReturn(row: Election) {
     const share = percent(seats, denominator)
     return { key, name, seats, share, raw: n, vote }
   })
+  // Keep the full ballot denominator. This residual includes any unmatched
+  // represented party as well as votes cast for lists that won no seats.
+  const outsideVotes = record?.votes?.valid
+    ? record.votes.valid - breakdown.reduce((sum, party) => sum + (party.raw ?? 0), 0)
+    : undefined
   return {
     url,
     seatsURL,
@@ -274,12 +279,15 @@ export function asReturn(row: Election) {
     ipuTurnout,
     values,
     breakdown,
+    outsideVotes,
     total,
     denominator,
     atStake,
   }
 }
 export function target({ measure, election }: { measure: ReturnKey; election: ReturnType<typeof asReturn> }) {
+  const other = election.record?.turnout?.secondary
+  if (other?.field === measure) return other.url
   if (['turnout', 'voters', 'registered'].includes(measure)) return election.official ?? election.url
   return measure === 'largest' ? election.seatsURL : election.url
 }

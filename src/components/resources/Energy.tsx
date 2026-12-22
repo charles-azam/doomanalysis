@@ -38,6 +38,7 @@ import { Hydropower } from './Hydropower.tsx'
 import { hydroMetric, riverLabels, type RiverBook } from '../../model/resources/hydropower.ts'
 import hydroSource from '../../data/atlas/resources/hydro-potential.json'
 import { Reliability } from './Reliability.tsx'
+import { Matching } from './Matching.tsx'
 import { Delivery } from './Delivery.tsx'
 import { Supply } from './Supply.tsx'
 import { Interconnection } from './Interconnection.tsx'
@@ -547,6 +548,7 @@ export default function Energy(props: DeskProps) {
       />
       <Interconnection />
       <Reliability />
+      <Matching />
       <Delivery />
       <Hydropower
         {...props}

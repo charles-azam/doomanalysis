@@ -42,6 +42,17 @@ The OECD importer consumes the SDMX extract produced by `politics.py`. The trade
 - [OECD Survey on Drivers of Trust](https://doi.org/10.1787/9eb63fec-en) and [SDMX tables](https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_GOV_INT@DF_GOV_TDG_2025,1.0/?format=csvfilewithlabels) cover 90 waves in 39 places. Reported samples sum to 184,389 interviews across waves. We keep 3,138 published estimates and the original StatLink sheet references. Some 2021 fieldwork occurred in 2020 or 2022. Each subgroup gap requires the two published percentages for that comparison. France lacks the group discrimination split. We withheld two 2021 national government proxies, a 2021 political alignment comparison with an inconsistent note, a nonstandard Irish age group and a 2025 government-by-age chart with an inconsistent note. The latter is distinct from the 2025 parliament comparison. Four extra workbook samples lacked survey metadata. [OECD terms](https://www.oecd.org/en/about/terms-conditions.html) apply to statistics. The 2026 report is CC BY 4.0.
 - Eurostat EU-SILC provides 17,628 published estimates in 37 places. The six metrics use table pairs ilc_pw03/04, ilc_pw06/07, ilc_pw10/11 and ilc_scp19/20. Age and sex totals differ from the household table in 79 overlapping cases. Each view retains its own reference population. All French general trust observations have a low-reliability flag. We preserve breaks, provisional and reliability flags on the chart and in the table. [Eurostat conditions](https://ec.europa.eu/eurostat/help/copyright-notice) limit reuse for the UK and Kosovo to noncommercial purposes. The atlas selected and reformatted the data. Eurostat bears no responsibility for the analysis.
 
+### Verifying a vote against the seats won
+
+The national returns in [national.ts](../src/data/atlas/relations/national.ts) are hand-checked counts, keyed by election date, chamber and party. The vote columns cover parties or lists with corresponding seat records. A total outside the rows equals the source’s valid ballot count less the matched votes. This can include votes for unrepresented lists and for groups lacking a direct match. When a source gives only percentages, we show those without inferring counts. We never infer a party’s vote from its seat share. Dates and source links are attached to the relevant figures.
+
+- [Australia](https://results.aec.gov.au/31496/Website/HouseStateFirstPrefsByParty-31496-NAT.htm) uses first preferences. The coalition combines the Liberal, Queensland LNP, National and NT Country Liberal rows to match the seat category. [Singapore](https://www.eld.gov.sg/press/2025/Media%20Release%20on%20Total%20Votes%20Cast%20for%20GE2025.pdf) adds the valid votes for each party across 32 contested divisions. Overseas ballots increase the turnout numerator by 9,329. The seat count also covers [five unopposed members](https://www.eld.gov.sg/finalresults2025.html).
+- [Indonesia](https://www.kpu.go.id/dmdocument/1759822082Lembar%20Fakta%20KPU%20edisi%201%20OKE.pdf#page=5) gives separate presidential and legislative results. The IPU voter count equals the presidential valid votes on page 4. DPR turnout uses 151,793,293 valid plus 15,883,845 invalid legislative votes. [New Zealand](https://elections.nz/media-and-news/2026/2026-general-election-official-results) included informal and disallowed ballots in its turnout figure. The [December recount](https://www.electionresults.govt.nz/electionresults_2026/) separately increased the valid party total by 20.
+- [Senegal](https://conseilconstitutionnel.sn/wp-content/uploads/2026/10/20E2024-Cc.pdf#page=2) combines seats from national lists and departments. [South Africa](https://results.elections.org.za/home/NPEPublicReports/1334/National%20Ballot/Results%20Report/National.pdf) shows the national ballot alongside the full chamber, which includes regional seats. [Mexico](https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/176480/JGEex202409-02-ap-2-1.pdf#page=12) uses the district vote. The district count on page 5 exceeds the IPU voter total. The separate proportional count also differs. We show the IPU register in the discrepancy note and withhold the rate for that election.
+- [Statistics Finland](https://pxdata.stat.fi/PXWeb/pxweb/en/StatFin/StatFin__evaa/13sx.px) supplies the electorate at home and abroad. Use table 13sx with 2023, both sexes, whole country and [13sw](https://pxdata.stat.fi/PXWeb/pxweb/en/StatFin/StatFin__evaa/13sw.px) for all parties. [Portugal](https://diariodarepublica.pt/dr/legislacao-consolidada/mapa-oficial/2025-924052233) retains two separate PSD-led lists. [Norway](https://www.ssb.no/valg/stortingsvalg/statistikk/stortingsvalet/) compares the 3,219,888 party votes in table 4 to all ballots including blanks and rejects in table 1.
+
+The cross-national V-Dem variables for the largest vote-getters aggregate by the maximum in a year and group independents together. A party ranked first by seats may rank differently by votes. We do not attach those ranks to the IPU rows. The [CLEA archive](https://electiondataarchive.org/data-and-documentation/clea-lower-chamber-elections-archive/) would require a separately licensed, reproducible district aggregation. Its data are absent from this release.
+
 ## Conflict, peace processes and intervention
 
 - [UCDP](https://ucdp.uu.se/downloads/) · CC BY 4.0. All 417,968 GED 26.1 events reconcile to 7,132 original Organized Violence country-years by type, low, best, high, identified civilians and unknown status. Country rankings use event locations. The source covers 1989–2025. The 2025 world estimate is 245,464 direct deaths. It includes events outside the matched places. Data from historical states stay outside current successor totals. The transformed map has 7,136 place-years because of exclusions and the geographic split below.
@@ -101,17 +112,18 @@ One complete or partial return per full renewal of the lower or sole chamber. Co
 
 | Measure | First | Last | Places | Places in last year | Records |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Voter turnout](https://doomanalysis.com/societies/politics/?measure=turnout) | 2003 | 2026 | 162 | 28 | 396 |
+| [Voter turnout](https://doomanalysis.com/societies/politics/?measure=turnout) | 2003 | 2026 | 162 | 28 | 395 |
 | [Voters](https://doomanalysis.com/societies/politics/?measure=voters) | 2003 | 2026 | 162 | 28 | 396 |
-| [Registered voters](https://doomanalysis.com/societies/politics/?measure=registered) | 2003 | 2026 | 178 | 30 | 447 |
+| [Registered voters](https://doomanalysis.com/societies/politics/?measure=registered) | 2003 | 2026 | 178 | 30 | 446 |
 | [Women elected](https://doomanalysis.com/societies/politics/?measure=women) | 1994 | 2026 | 192 | 41 | 571 |
 | [Women elected · number](https://doomanalysis.com/societies/politics/?measure=womenCount) | 1994 | 2026 | 192 | 42 | 572 |
 | [Seats at stake](https://doomanalysis.com/societies/politics/?measure=seats) | 1994 | 2026 | 192 | 44 | 581 |
 | [Largest group’s seat share](https://doomanalysis.com/societies/politics/?measure=largest) | 2003 | 2026 | 165 | 35 | 459 |
 | [Parties winning seats](https://doomanalysis.com/societies/politics/?measure=winning) | 2011 | 2026 | 167 | 19 | 428 |
 | [Parties in government](https://doomanalysis.com/societies/politics/?measure=governing) | 2013 | 2026 | 141 | 14 | 306 |
+| [Parties with official vote shares](https://doomanalysis.com/societies/politics/?country=SGP#ballot) | 2023 | 2026 | 22 | 4 | 203 |
 
-2022–26 window · 180 latest renewals, 110 with turnout, 174 with women’s seat share, 138 with a complete party breakdown.
+2022–26 window · 180 latest renewals, 109 with turnout, 174 with women’s seat share, 138 with a complete party breakdown, 22 with directly matched vote shares. The final row counts party or bloc results. Each vote denominator includes all valid votes for that ballot.
 
 ### Party archives
 
