@@ -1,3 +1,4 @@
+import type { Area } from '../europe-shapes.ts'
 import { mapScale, type MagnitudeScale } from '../map-scale.ts'
 
 export const eurostat = {
@@ -104,7 +105,7 @@ export function groupName(group: Cohort) {
 
 export type Point = [value: number, flag: '' | 'b' | 'bu' | 'u' | 'p']
 export type Sample = Partial<Record<Cohort, Point>>
-export type Area = { name: string; numeric: string; d: string; center: [number, number]; area: number }
+export type { Area } from '../europe-shapes.ts'
 export type SilcData = {
   codes: Record<string, string>
   metrics: Record<EuropeKey, Record<string, Record<number, Sample>>>

@@ -117,6 +117,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#plot',
       '#value',
       '#disturbance',
+      '#timber',
       '#crop-map',
       '#access',
       '#forest-comparison',

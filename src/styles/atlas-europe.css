@@ -1,0 +1,23 @@
+.atlas-europe svg {
+  display: block;
+  width: 100%;
+  background: #f6faf9;
+}
+.atlas-europe g[data-member] {
+  cursor: pointer;
+}
+.atlas-europe g[data-member]:focus-visible {
+  outline: none;
+  stroke: #6e3c18;
+  stroke-width: 3px;
+}
+.atlas-europe g[data-member]:focus-visible path {
+  stroke: inherit;
+  stroke-width: inherit;
+}
+.atlas-europe .scale-caption span:nth-child(2) {
+  height: 1.2em;
+}
+.atlas-europe .magnitude-key {
+  margin-bottom: 1.9rem;
+}

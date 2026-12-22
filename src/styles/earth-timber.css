@@ -1,0 +1,182 @@
+.timber .earth-pair {
+  align-items: start;
+}
+.timber .earth-pair > div {
+  min-width: 0;
+}
+.timber .t-maps {
+  margin: 1rem 0 1.65rem;
+  grid-template-columns: 1.04fr 0.96fr;
+}
+.timber .t-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.22rem 0.45rem;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.35rem 0;
+}
+.timber .t-heading {
+  border-color: #899792;
+}
+.timber .t-heading > span {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+.timber table {
+  font-size: 0.96rem;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.timber .t-rank {
+  overflow: auto;
+  max-height: 17rem;
+  margin: 0.45rem 0;
+  scrollbar-gutter: stable;
+}
+.t-rank thead {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+  box-shadow: 0 1px #93a09c;
+}
+.timber :is(th, td) {
+  border-bottom: 1px solid var(--fine);
+  padding: 0.3rem 0.24rem;
+  line-height: 1.24;
+  vertical-align: baseline;
+}
+.timber th {
+  font-weight: normal;
+  text-align: right;
+}
+.timber th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.timber :is(th, td):last-child {
+  padding-right: 0;
+}
+.timber .selected,
+.timber tbody tr:hover {
+  background: var(--wash);
+}
+.timber .selected th:first-child {
+  box-shadow: inset 2px 0 var(--link);
+  padding-left: 0.36rem;
+}
+.timber sup {
+  margin-left: 0.13rem;
+  font-size: 0.73em;
+}
+.timber td {
+  white-space: nowrap;
+}
+.timber tbody th button {
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #cdd8d5;
+  text-underline-offset: 0.18rem;
+}
+.timber .t-break {
+  margin: 1.3rem 0 0.45rem;
+  border-top: 1px solid var(--fine);
+  padding-top: 0.65rem;
+}
+.timber .t-classes {
+  margin: 0.94rem 0 0.42rem;
+}
+.timber .t-classes th:first-child {
+  max-width: 10rem;
+}
+.t-flow {
+  display: grid;
+  grid-template-columns: minmax(7rem, 32%) 1fr minmax(4rem, 20%);
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.31rem 0;
+  font-size: 0.94rem;
+}
+.t-flow > div {
+  position: relative;
+  height: 0.98rem;
+}
+.t-flow > div > * {
+  position: absolute;
+}
+.t-flow > div i {
+  border-left: 1px solid #6b716c;
+  inset-block: -0.29rem;
+}
+.t-flow > div b {
+  height: 100%;
+  min-width: 1px;
+}
+.t-grow {
+  background: #38806e;
+}
+.t-loss {
+  background: #af7752;
+}
+.t-delta {
+  font-weight: bold;
+  border-top: 1px solid #81928d;
+}
+.t-delta > div b {
+  background: #253e4a;
+}
+.t-flow > :last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.timber .earth-pair .sub {
+  font-size: 0.9rem;
+  margin: 0.48rem 0;
+  line-height: 1.38;
+}
+.timber .earth-credit {
+  margin-top: 1rem;
+}
+.timber .earth-method sup {
+  margin-left: 0.6rem;
+  font-weight: bold;
+}
+@media (max-width: 770px) {
+  .timber .t-maps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timber .t-rank {
+    max-height: 13rem;
+  }
+  .timber .t-classes,
+  .timber table,
+  .t-flow {
+    font-size: clamp(0.77rem, 3.8vw, 0.94rem);
+  }
+  .timber .earth-field-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 100%;
+    width: 100%;
+  }
+  .timber .earth-field-tools select {
+    width: 100%;
+    min-width: 0;
+  }
+  .timber .earth-field-tools select:first-child {
+    grid-column: 1/-1;
+  }
+  .timber .t-row {
+    font-size: 0.89rem;
+  }
+  .t-flow {
+    grid-template-columns: 7rem 1fr minmax(4rem, 22%);
+  }
+  .timber .atlas-europe .scale-caption span:nth-child(2) {
+    height: auto;
+  }
+}

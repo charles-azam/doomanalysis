@@ -25,6 +25,7 @@ import FieldMap from './FieldMap.tsx'
 import { NationalMap } from './NationalMap.tsx'
 import { ResourceTable } from './ResourceTable.tsx'
 import Series from './Series.tsx'
+import Timber from './Timber.tsx'
 import '../../styles/earth-produce.css'
 
 const groupings = {
@@ -309,6 +310,7 @@ export default function Forests(props: DeskProps) {
       </FieldMap>
       <div className="earth-ties">
         <a href="#forest-comparison">Country comparison ↓</a>
+        <a href="#timber">Growth & removals ↓</a>
         <a href="#removals">Wood production ↓</a>
         <a href={'/planet/exposure/?country=' + id + '&risk=forestFire&unit=absolute'}>Forest fires →</a>
         {published.includes('land') && <a href={'/planet/land/?country=' + id}>Cropland →</a>}
@@ -409,6 +411,7 @@ export default function Forests(props: DeskProps) {
           )}
         </div>
       </section>
+      <Timber {...props} />
       <section className="earth-block" id="removals">
         <header>
           <h2>{name} · Wood production</h2>
