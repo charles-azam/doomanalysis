@@ -1,3 +1,4 @@
+import { useNearbySection } from '../earth/useNearbySection.ts'
 import { useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import FieldMap from '../earth/FieldMap.tsx'
@@ -38,9 +39,9 @@ const layers = Object.fromEntries(options.map((k) => [k, farmLayer(k)])) as Reco
   ReturnType<typeof farmLayer>
 >
 const noSites: SalmonSite[] = []
-function useSeaGrid(key: keyof SeaGrids) {
+function useSeaGrid(key: keyof SeaGrids, active: boolean) {
   const layer = layers[key]
-  const layerData = useBinary(layer.url, layer.width ** 2)
+  const layerData = useBinary(active ? layer.url : undefined, layer.width ** 2)
   const raw = layerData?.result
   const grid = useMemo(() => (raw ? new Uint16Array(raw) : undefined), [raw])
   return { grid, error: !!layerData?.error }
@@ -233,16 +234,17 @@ function Filters() {
 }
 
 export function Aquaculture(props: DeskProps) {
+  const { active, ref } = useNearbySection({ ids: ['aquaculture', 'salmon', 'rights', 'farm-costs'] })
   const { id, choose } = props
   const [layer, select] = useState<FarmLayer>(() => valid({ key: 'farm', labels: farmLabels, fallback: 'finfish' }))
   const [reset, remount] = useState(0)
-  const sites = useFile<SalmonSite[]>(siteUrl)
-  const ports = useFile<Port[]>(portUrl)
-  const depth = useSeaGrid('depth'),
-    finfish = useSeaGrid('finfish'),
-    bivalves = useSeaGrid('bivalves'),
-    cold = useSeaGrid('cold'),
-    warm = useSeaGrid('warm')
+  const sites = useFile<SalmonSite[]>(active ? siteUrl : undefined)
+  const ports = useFile<Port[]>(active ? portUrl : undefined)
+  const depth = useSeaGrid('depth', active),
+    finfish = useSeaGrid('finfish', active),
+    bivalves = useSeaGrid('bivalves', active),
+    cold = useSeaGrid('cold', active),
+    warm = useSeaGrid('warm', active)
   const grids = { depth: depth.grid, finfish: finfish.grid, bivalves: bivalves.grid, cold: cold.grid, warm: warm.grid }
   const error = [depth, finfish, bivalves, cold, warm].some((item) => item.error)
   const start = coastPoint({ zone: zones[id], layer })
@@ -277,9 +279,10 @@ export function Aquaculture(props: DeskProps) {
     locate('NOR', point, 'finfish', 30)
   }
   return (
-    <section id="aquaculture" className="res-chapter aqua">
+    <section ref={ref} id="aquaculture" className="res-chapter aqua">
       <FieldMap
         {...props}
+        active={active}
         key={reset}
         layer={layers[layer]}
         startPoint={start}

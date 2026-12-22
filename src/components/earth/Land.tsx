@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useNearbySection } from './useNearbySection.ts'
 import { useRanking } from '../useRanking.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { faoterms } from '../../model/earth/cover.ts'
@@ -488,24 +489,10 @@ export default function Land(props: DeskProps) {
   const url = new URL(location.href)
   const explicit = positionInUrl(url)
   const point: Coordinate = explicit ?? row?.point ?? pointFor({ id, countries, url })
-  const anchor = useRef<HTMLDivElement>(null)
-  const [draw, load] = useState(() =>
-    ['#plot', '#value', '#potential', '#screen', '#land-account', '#land-comparison'].includes(location.hash),
-  )
-  useEffect(() => {
-    if (!anchor.current) return
-    const sensor = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          load(true)
-          sensor.disconnect()
-        }
-      },
-      { rootMargin: '380px' },
-    )
-    sensor.observe(anchor.current)
-    return () => sensor.disconnect()
-  }, [])
+  const { ref: anchor, active: draw } = useNearbySection<HTMLDivElement>({
+    ids: ['plot', 'value', 'potential', 'screen', 'land-account', 'land-comparison'],
+    margin: 380,
+  })
   function change(c: CropCode) {
     grow(c)
     updateSearch({ crop: c })

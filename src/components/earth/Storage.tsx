@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useNearbySection } from './useNearbySection.ts'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import StoredWater from './StoredWater.tsx'
 import Reservoirs from './Reservoirs.tsx'
@@ -6,20 +7,7 @@ import Aquifers from './Aquifers.tsx'
 import { storageRoot } from '../../model/earth/storage.ts'
 import '../../styles/storage.css'
 function Near({ anchor, children, title }: { anchor: string; children: ReactNode; title: string }) {
-  const ref = useRef<HTMLElement>(null)
-  const [load, expand] = useState(() => location.hash === '#' + anchor)
-  useEffect(() => {
-    if (load || !ref.current) return
-    const target = ref.current
-    const observer = new IntersectionObserver(
-      (events) => {
-        if (events.some((e) => e.isIntersecting)) expand(true)
-      },
-      { rootMargin: '220px' },
-    )
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [load])
+  const { ref, active: load } = useNearbySection({ ids: [anchor], margin: 220 })
   return (
     <section id={anchor} ref={ref} className="store-section">
       {load ? (

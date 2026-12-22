@@ -1,4 +1,5 @@
-import { useState, useMemo, useRef, useEffect, type KeyboardEvent } from 'react'
+import { useState, useMemo, type KeyboardEvent } from 'react'
+import { useNearbySection } from './useNearbySection.ts'
 import { useRanking } from '../useRanking.tsx'
 import { useJSON } from './useGrid.ts'
 import { updateSearch } from '../../model/earth/field.ts'
@@ -680,19 +681,7 @@ function LoadStudy() {
   return <TxStudy plan={result.value} />
 }
 export default function TexasWater() {
-  const node = useRef<HTMLElement>(null)
-  const [load, present] = useState(() => location.hash === '#texas')
-  useEffect(() => {
-    if (!node.current || load) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) present(true)
-      },
-      { rootMargin: '490px' },
-    )
-    observer.observe(node.current)
-    return () => observer.disconnect()
-  }, [load])
+  const { ref: node, active: load } = useNearbySection({ ids: ['texas'], margin: 490 })
   return (
     <section className="earth-block tx-plan" id="texas" ref={node}>
       {load ? <LoadStudy /> : <h2>Texas · Cost of water</h2>}

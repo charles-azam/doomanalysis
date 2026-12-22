@@ -1,4 +1,5 @@
-import { useState, useMemo, useRef, useEffect, type KeyboardEvent } from 'react'
+import { useNearbySection } from '../earth/useNearbySection.ts'
+import { useState, useMemo, useRef, type KeyboardEvent } from 'react'
 import { useBinary } from '../earth/useGrid.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
@@ -513,26 +514,7 @@ export function Interconnection() {
   const [view, set] = useState(() =>
     readConnection({ states, query: new URLSearchParams(typeof location === 'undefined' ? '' : location.search) }),
   )
-  const [ready, load] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (typeof IntersectionObserver === 'undefined' || location.hash === '#interconnection'),
-  )
-  const anchor = useRef<HTMLElement>(null)
-  useEffect(() => {
-    if (ready || !anchor.current) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          load(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '900px' },
-    )
-    observer.observe(anchor.current)
-    return () => observer.disconnect()
-  }, [ready])
+  const { active: ready, ref: anchor } = useNearbySection({ ids: ['interconnection'] })
   const request = useBinary(ready ? stateFile(view.state) : undefined)
   const data = useMemo(
     () => (request?.result ? (JSON.parse(new TextDecoder().decode(request.result)) as StateFile) : undefined),

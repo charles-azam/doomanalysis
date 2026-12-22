@@ -29,6 +29,7 @@ import {
   type Inventory,
   type Term,
 } from '../../model/earth/timber.ts'
+import { useNearbySection } from './useNearbySection.ts'
 import { useJSON } from './useGrid.ts'
 import Series from './Series.tsx'
 import '../../styles/earth-timber.css'
@@ -369,15 +370,16 @@ function Comparison({ selection, desk, shapes }: { selection: Selection; desk: D
 }
 export default function Timber(desk: DeskProps) {
   const [view, set] = useState(() => readTimber(new URL(location.href).searchParams))
-  const data = useJSON<TimberData>(timberFile),
-    outlines = useJSON<Area[]>('/atlas/europe.json')
+  const { ref, active } = useNearbySection({ ids: ['timber'] })
+  const data = useJSON<TimberData>(active ? timberFile : undefined),
+    outlines = useJSON<Area[]>(active ? '/atlas/europe.json' : undefined)
   const update: Select = (patch) => {
     const next = { ...view, ...patch }
     set(next)
     updateSearch({ stand: next.scope, timber: next.key, timberYear: next.year })
   }
   return (
-    <section className="earth-block timber" id="timber">
+    <section className="earth-block timber" id="timber" ref={ref}>
       <header>
         <h2>Timber growth & removals</h2>
         <div className="earth-field-tools">

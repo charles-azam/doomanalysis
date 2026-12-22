@@ -99,6 +99,7 @@ function urlView(initial?: View) {
 
 export type FieldReadout = { point: Coordinate; value?: number; cell: Coordinate; loading: boolean }
 type MapProps = DeskProps & {
+  active?: boolean
   layer: FieldLayer
   initial?: View
   startPoint?: Coordinate
@@ -116,6 +117,7 @@ export default function FieldMap({
   choose,
   countries,
   layer,
+  active = true,
   initial,
   startPoint,
   children,
@@ -138,9 +140,9 @@ export default function FieldMap({
   const point = startPoint && !positionInUrl(url) ? startPoint : pointFor({ countries, id, url })
   const here = countries.find((c) => c.id === id)
   const pins = useMemo(() => new Map(countries.map((p) => [p.numeric, p])), [countries])
-  const first = useBinary(layer.url, layer.width * layer.width * (layer.frames?.count ?? 1))
-  const base = useBinary(layer.minus?.url, layer.width * layer.width)
-  const hill = useBinary(layer.terrain ? '/atlas/earth/light.bin' : undefined, 2160 * 1080)
+  const first = useBinary(active ? layer.url : undefined, layer.width * layer.width * (layer.frames?.count ?? 1))
+  const base = useBinary(active ? layer.minus?.url : undefined, layer.width * layer.width)
+  const hill = useBinary(active && layer.terrain ? '/atlas/earth/light.bin' : undefined, 2160 * 1080)
   const shade = useMemo(() => (hill?.result ? new Int8Array(hill.result) : undefined), [hill])
   const data = useMemo(() => combine({ main: first?.result, extra: base?.result, layer }), [first, base, layer])
   const error = first?.error || base?.error
@@ -186,12 +188,13 @@ export default function FieldMap({
     }
   }, [colors, data, layer.width, shade, view])
   useEffect(() => {
+    if (!active) return
     const u = new URL(location.href)
     if (view.k === 1 && !initial) u.searchParams.delete('view')
     else u.searchParams.set('view', [view.k, view.x, view.y].map((x) => Number(x.toFixed(3))).join(','))
     if (u.href !== location.href) history.replaceState(null, '', u)
     window.dispatchEvent(new Event('atlas-position'))
-  }, [view, initial])
+  }, [active, view, initial])
   useEffect(() => {
     const el = svg.current
     if (!el) return
@@ -348,7 +351,7 @@ export default function FieldMap({
               <g transform={transform}>
                 {layer.clipToLand && <path d={sphere + fills} fill="#e9f1f3" fillRule="evenodd" pointerEvents="none" />}
                 <Borders active={here?.numeric ?? ''} k={view.k} />
-                {streams && <Streams k={view.k} />}
+                {active && streams && <Streams k={view.k} />}
                 {overlay && <g pointerEvents="none">{overlay(view)}</g>}
               </g>
               <g transform={'translate(' + pixel.join(' ') + ')'} pointerEvents="none">

@@ -1,3 +1,4 @@
+import { useNearbySection } from '../earth/useNearbySection.ts'
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
@@ -291,9 +292,10 @@ function Rows({ book, ocean, mapGround }: PageProps & { book: LandingBook }) {
 }
 
 export function Landings(props: PageProps) {
-  const book = useFile<LandingBook>(landingFile)
+  const { active, ref } = useNearbySection({ ids: ['landings'] })
+  const book = useFile<LandingBook>(active ? landingFile : undefined)
   return (
-    <section id="landings" className="res-chapter quay">
+    <section ref={ref} id="landings" className="res-chapter quay">
       {book ? (
         <Rows {...props} book={book} />
       ) : (

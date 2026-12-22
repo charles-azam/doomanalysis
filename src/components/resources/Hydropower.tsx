@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useNearbySection } from '../earth/useNearbySection.ts'
+import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
@@ -325,27 +326,10 @@ type Props = DeskProps & {
 export function Hydropower({ id, countries, book, data, showMetric, generation }: Props) {
   const country = countries.find((c) => c.id === id)!
   const [requested, select] = useState(() => param('plant'))
-  const [ready, load] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (typeof IntersectionObserver === 'undefined' ||
-        ['#hydro', '#plants', '#small-hydro', '#projects'].includes(location.hash)),
-  )
-  const anchor = useRef<HTMLElement>(null)
-  useEffect(() => {
-    if (ready || !anchor.current) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          load(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '1000px' },
-    )
-    observer.observe(anchor.current)
-    return () => observer.disconnect()
-  }, [ready])
+  const { active: ready, ref: anchor } = useNearbySection({
+    ids: ['hydro', 'plants', 'small-hydro', 'projects'],
+    margin: 1000,
+  })
   const stations = useFile<HydroPlant[]>(ready ? hydroFile(id) : undefined)
   const rivers = useFile<Rivers>(ready ? '/atlas/earth/rivers.json' : undefined)
   const active = stations && plantAt({ plants: stations, requested })

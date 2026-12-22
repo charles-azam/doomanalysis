@@ -1,3 +1,4 @@
+import { useNearbySection } from '../earth/useNearbySection.ts'
 import { useState, useMemo } from 'react'
 import { useFile } from './useFile.ts'
 import { StoragePlants } from './StoragePlants.tsx'
@@ -498,7 +499,8 @@ function IdealStorage({
 export function Reliability() {
   const [choice, select] = useState(selectedWeek)
   const { year, start } = choice
-  const profile = useFile<PowerTrace>('/atlas/resources/reliability/' + year + '.json')
+  const { active, ref } = useNearbySection({ ids: ['reliability', 'storage-method'] })
+  const profile = useFile<PowerTrace>(active ? '/atlas/resources/reliability/' + year + '.json' : undefined)
   const original = reports[year]
   const base = balance(original)
   const week = profile
@@ -513,7 +515,7 @@ export function Reliability() {
     })
   }
   return (
-    <section id="reliability" className="res-chapter reliability">
+    <section ref={ref} id="reliability" className="res-chapter reliability">
       <div className="res-head">
         <h2>Annual output and winter demand · France</h2>
         <div>
