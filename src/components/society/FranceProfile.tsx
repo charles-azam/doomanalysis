@@ -2,6 +2,7 @@ import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
+import { householdsLink } from '../../model/society/households.ts'
 import {
   frHistory,
   frName,
@@ -45,7 +46,7 @@ function Composition({ view }: { view: View }) {
       <div className="soc-row">
         <h3>France · 2025</h3>
         <small>
-          <a href={frSources.definitions}>Insee</a> · Provisional
+          <a href={frSources.definitions}>Source: Insee</a> · 25 Jun 2026 · Provisional
         </small>
       </div>
       <dl className="fr-summary">
@@ -314,6 +315,10 @@ function Loaded({ desk, book }: { desk: DeskProps; book: FranceBook }) {
         <Timeline view={view} />
         <Entries view={view} />
       </div>
+      <p className="soc-credit">
+        Source: Insee · <a href={frSources.stock}>Birthplace</a> · <a href={frSources.nationality}>Nationality</a> ·{' '}
+        <a href={frSources.entries}>Arrivals</a> · 4 Jun 2026 · <a href={frSources.parents}>Parents</a> · 22 Jun 2026
+      </p>
       <Origins view={view} />
       <details
         className="soc-notes"
@@ -326,6 +331,9 @@ function Loaded({ desk, book }: { desk: DeskProps; book: FranceBook }) {
         {unfold && <FranceAreas names={names} />}
       </details>
       <FranceFamily data={book.family} timing={view.timing} />
+      <p className="soc-caption">
+        <a href={householdsLink({ query, group: view.group })}>Family origins · Partners and languages at home →</a>
+      </p>
     </>
   )
 }

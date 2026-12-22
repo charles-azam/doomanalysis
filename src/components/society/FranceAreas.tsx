@@ -444,7 +444,7 @@ function Content({ names, data, archive }: { names: Map<string, string>; data: R
       </div>
       {metric === 'previous' ? <FormerResidence view={view} /> : metric === 'birth' ? <Activity view={view} /> : null}
       <p className="soc-caption">
-        <a href={frSources.census}>Insee RP2023</a> · <a href={frSources.coverage}>Geography</a> ·{' '}
+        <a href={frSources.census}>Source: Insee RP2023</a> · 20 Oct 2026 · <a href={frSources.coverage}>Geography</a> ·{' '}
         <a href={frSources.precision}>Precision</a> · <a href="/atlas/society/france-areas.json">Data ↓</a> ·{' '}
         <a href={regionalSources.ign}>IGN ADMIN EXPRESS COG CARTO PE 2026</a>, simplified ·{' '}
         <a href={regionalSources.open}>Licence Ouverte 2.0</a>. Regional census counts and the national population
@@ -452,8 +452,8 @@ function Content({ names, data, archive }: { names: Map<string, string>; data: R
       </p>
       {metric === 'previous' && (
         <p className="soc-caption">
-          <a href={frSources.flow}>Insee RP2023 · Residential migration</a> · 17,515,462 observations weighted by
-          IPONDI.
+          <a href={frSources.flow}>Source: Insee RP2023 · Residential migration</a> · 25 Jun 2026 · 17,515,462
+          observations weighted by IPONDI.
           <a href={frSources.dictionary}> PRAN12</a> gives the previous country, INATC citizenship and INAI birthplace.
           TACT 11 includes paid trainees. DIPL 108–111 covers qualifications from bac+2.{' '}
           <a href={frSources.previous}>Eligibility</a> · <a href={frSources.terms}>Reuse</a>.

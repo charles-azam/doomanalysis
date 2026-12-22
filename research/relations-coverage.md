@@ -14,7 +14,7 @@ Snapshot of 22 December 2026. The map selector contains 221 countries and territ
 Run from the root of the repository. Scripts cache the source files under `$ATLAS_CACHE/relations`, by default `$TMPDIR/doom-atlas/relations`. Use a fresh cache or `--refresh` to recheck original sources. Current providers sometimes revise old values. Inspect every changed checksum, reconciliation and date before replacing a release. The published compressed extracts have deterministic gzip timestamps. The app reads them through static JSON routes in `src/pages/atlas/relations`.
 
 ```sh
-for source in conflict incidents pairs treaties parline politics lebanon missions switzerland
+for source in conflict incidents pairs treaties parline politics lebanon missions switzerland representation
 do
   uv run "scripts/relations/$source.py" || exit 1
 done
@@ -41,6 +41,14 @@ The OECD importer consumes the SDMX extract produced by `politics.py`. The trade
 - [EVS and WVS Joint Dataset](https://doi.org/10.4232/1.14320) provided 2,953 published weighted distributions from 102 samples, 66 WVS and 36 EVS. We used the [June 2024 table report](https://access.gesis.org/dbk/69549?download_purpose=-99) and [documentation](https://access.gesis.org/dbk/69548?download_purpose=-99). The 2017–22 release includes fieldwork finishing in 2023. No microdata are published. Response shares keep nonresponse in the denominator. The app offers both studies where available and defaults to the later study. It omits unasked or entirely missing questions. [Study attribution and conditions](https://www.worldvaluessurvey.org/WVSEVSjoint2017.jsp) apply to noncommercial research.
 - [OECD Survey on Drivers of Trust](https://doi.org/10.1787/9eb63fec-en) and [SDMX tables](https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_GOV_INT@DF_GOV_TDG_2025,1.0/?format=csvfilewithlabels) cover 90 waves in 39 places. Reported samples sum to 184,389 interviews across waves. We keep 3,138 published estimates and the original StatLink sheet references. Some 2021 fieldwork occurred in 2020 or 2022. Each subgroup gap requires the two published percentages for that comparison. France lacks the group discrimination split. We withheld two 2021 national government proxies, a 2021 political alignment comparison with an inconsistent note, a nonstandard Irish age group and a 2025 government-by-age chart with an inconsistent note. The latter is distinct from the 2025 parliament comparison. Four extra workbook samples lacked survey metadata. [OECD terms](https://www.oecd.org/en/about/terms-conditions.html) apply to statistics. The 2026 report is CC BY 4.0.
 - Eurostat EU-SILC provides 17,628 published estimates in 37 places. The six metrics use table pairs ilc_pw03/04, ilc_pw06/07, ilc_pw10/11 and ilc_scp19/20. Age and sex totals differ from the household table in 79 overlapping cases. Each view retains its own reference population. All French general trust observations have a low-reliability flag. We preserve breaks, provisional and reliability flags on the chart and in the table. [Eurostat conditions](https://ec.europa.eu/eurostat/help/copyright-notice) limit reuse for the UK and Kosovo to noncommercial purposes. The atlas selected and reformatted the data. Eurostat bears no responsibility for the analysis.
+
+### Parliamentary representation
+
+- [IPU Parline](https://data.ipu.org/data-age-data-tools/) compiles legislative ages at renewal and records changes at specific dates. The [chamber API](https://api.data.ipu.org/v1/chambers/LB-LC01?fields=age_sex_breakdown,age_sex_unavailable,total_members_in_breakdown,total_younger_45&date_range%5Bfrom%5D=2022-05-31&date_range%5Bto%5D=2022-06-01) gives 768 dated age profiles in 182 countries through 1 December 2026. All 30 age-by-sex cells reconcile to the total and the three cumulative age cutoffs. Effective dates can also represent revisions or repeated tallies. A separate average-age field lies outside the range implied by the bands in 29 profiles even with a half-year rounding allowance. We use the observed median band instead. Exactly 420 records match a full election return on chamber code and first sitting date. Both the 40 and 45 cutoffs in the [December release](https://api.data.ipu.org/v1/reports/age-brackets?month=12&year=2026) reconcile with member counts in all 198 covered chambers.
+- The [UK July 2024 return](https://api.data.ipu.org/v1/chambers/GB-LC01?fields=age_sex_breakdown,age_sex_unavailable,total_members_in_breakdown,total_younger_45&date_range%5Bfrom%5D=2024-07-09&date_range%5Bto%5D=2024-07-10) has 523 known ages and 127 missing. Its 223 MPs aged 45 or younger correspond to 42.64% of known ages. There are 26 profiles with explicit missing counts exceeding 10% of known and missing cases together. An omitted missing-age field stays blank. Service counts and the [women’s ranking](https://data.ipu.org/women-ranking/?date_month=1&date_year=2026) are monthly snapshots. Shares use current counts before rounding.
+- [SDG 16.7.1(a)](https://unstats.un.org/sdgs/metadata/files/Metadata-16-07-01a.pdf#page=12) uses the group’s share in the chamber divided by its share of the population at or above the minimum age for office. Local electoral eligibility rules differ. The UN series use IPU Parline with World Population Prospects figures for 2020 in the 2022 report, 2021 in 2023–24 and 2023 in 2025–26. No population year is inferred for 2021. All 1,350 numerical country-age ratios match [IPU’s two spreadsheets](https://data.ipu.org/dataset/2021-2023-sdg-16-7-1a-ratio-of-youth-in-parliament/) within publication rounding before filtering. The [Lebanon return](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SG_DMK_PARLYTHR_LC&areaCode=422&timePeriod=2026&pageSize=200) includes overlapping 40 and 45 cutoffs.
+- We omit suspended chambers and the inactive Tunisian chamber in January 2023. Guinea’s transitional body appears in the January 2022 report with a later start date and is excluded. The Turkmenistan 2023 ratio is withheld because the source note names an unrelated legislature. Of 1,169 January country-chamber returns with a count at age 45 or below, 1,087 match dated profiles on the age numbers and shares after rounding, 62 differ, and 20 lack a matching date or comparable share. No annual total is filled from a different source. Data are descriptive and assign no interests or political preferences.
+- IPU [Speaker and chair reports](https://unstats.un.org/sdgs/metadata/files/Metadata-16-07-01a.pdf#page=10) record offices. The 2026 age splits overlap. The import checks counts before retaining the split at 45 only. A single portfolio can have multiple chairs, and one committee can cover multiple subjects. Of 8,305 annual office rows, 134 are for [joint committees](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SG_DMK_PARLCC_JC&areaCode=372&timePeriod=2026&pageSize=200). Sex or age unknown, a vacancy, no committee and missing records remain distinct. All IPU-derived tables, including the Parline observations via the UN Statistics Division, are separately attributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ### Verifying a vote against the seats won
 
@@ -150,6 +158,46 @@ One election or cabinet start per date and source identifier. A change to the ca
 | [ParlGov · cabinets](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2023 | 37 | 8 | 1,198 |
 | [ParlGov · elections](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2023 | 37 | 5 | 637 |
 | [V-Party · elections](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2019 | 172 | 44 | 2,442 |
+
+### Representation · lower or sole chamber
+
+One chamber per 1 January. December 2026 is separate. Age profiles count dated IPU records including revisions. The last row counts office reports by year, portfolio, sex and age band, including explicit vacancies and zeros.
+
+| Measure | First | Last | Places | Places in last year | Records |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [MPs aged 45 or under · representation ratio](https://doomanalysis.com/societies/politics/?measure=youngRatio) | 2021 | 2026 | 174 | 149 | 820 |
+| [MPs aged 40 or under · representation ratio](https://doomanalysis.com/societies/politics/?measure=earlyRatio) | 2026 | 2026 | 149 | 149 | 149 |
+| [Women in parliament · representation ratio](https://doomanalysis.com/societies/politics/?measure=womenRatio) | 2021 | 2026 | 190 | 183 | 1,080 |
+| [MPs aged 45 or under · share](https://doomanalysis.com/societies/politics/?measure=youngShare) | 2021 | 2026 | 175 | 149 | 841 |
+| [MPs aged 40 or under · share](https://doomanalysis.com/societies/politics/?measure=earlyShare) | 2026 | 2026 | 149 | 149 | 149 |
+| [Women in office · share](https://doomanalysis.com/societies/politics/?measure=womenShare) | 2021 | 2026 | 190 | 184 | 1,116 |
+| [MPs aged 45 or under · count](https://doomanalysis.com/societies/politics/?measure=youngCount) | 2021 | 2026 | 175 | 149 | 842 |
+| [MPs aged 40 or under · count](https://doomanalysis.com/societies/politics/?measure=earlyCount) | 2026 | 2026 | 149 | 149 | 149 |
+| [Women in office · count](https://doomanalysis.com/societies/politics/?measure=womenServingCount) | 2021 | 2026 | 190 | 184 | 1,116 |
+| [Minimum age to join parliament](https://doomanalysis.com/societies/politics/?measure=standAge) | 2021 | 2026 | 191 | 185 | 1,126 |
+| [Minimum age to vote](https://doomanalysis.com/societies/politics/?measure=voteAge) | 2021 | 2026 | 187 | 181 | 1,101 |
+| [Age by sex · effective profiles](https://doomanalysis.com/societies/politics/?country=GBR&measure=youngRatio#composition) | 2003 | 2026 | 182 | 27 | 546 |
+| [Speakers and committee chairs](https://doomanalysis.com/societies/politics/?country=FRA&measure=youngRatio#leadership) | 2021 | 2026 | 192 | 186 | 5,953 |
+
+### Representation · upper chamber
+
+One chamber per 1 January. December 2026 is separate. Age profiles count dated IPU records including revisions. The last row counts office reports by year, portfolio, sex and age band, including explicit vacancies and zeros.
+
+| Measure | First | Last | Places | Places in last year | Records |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [MPs aged 45 or under · representation ratio](https://doomanalysis.com/societies/politics/?measure=youngRatio&house=upper) | 2021 | 2026 | 70 | 61 | 317 |
+| [MPs aged 40 or under · representation ratio](https://doomanalysis.com/societies/politics/?measure=earlyRatio&house=upper) | 2026 | 2026 | 61 | 61 | 61 |
+| [Women in parliament · representation ratio](https://doomanalysis.com/societies/politics/?measure=womenRatio&house=upper) | 2021 | 2026 | 81 | 77 | 446 |
+| [MPs aged 45 or under · share](https://doomanalysis.com/societies/politics/?measure=youngShare&house=upper) | 2021 | 2026 | 71 | 62 | 328 |
+| [MPs aged 40 or under · share](https://doomanalysis.com/societies/politics/?measure=earlyShare&house=upper) | 2026 | 2026 | 62 | 62 | 62 |
+| [Women in office · share](https://doomanalysis.com/societies/politics/?measure=womenShare&house=upper) | 2021 | 2026 | 84 | 80 | 473 |
+| [MPs aged 45 or under · count](https://doomanalysis.com/societies/politics/?measure=youngCount&house=upper) | 2021 | 2026 | 71 | 62 | 327 |
+| [MPs aged 40 or under · count](https://doomanalysis.com/societies/politics/?measure=earlyCount&house=upper) | 2026 | 2026 | 62 | 62 | 62 |
+| [Women in office · count](https://doomanalysis.com/societies/politics/?measure=womenServingCount&house=upper) | 2021 | 2026 | 84 | 80 | 473 |
+| [Minimum age to join parliament](https://doomanalysis.com/societies/politics/?measure=standAge&house=upper) | 2021 | 2026 | 81 | 78 | 459 |
+| [Minimum age to vote](https://doomanalysis.com/societies/politics/?measure=voteAge&house=upper) | 2021 | 2026 | 33 | 31 | 185 |
+| [Age by sex · effective profiles](https://doomanalysis.com/societies/politics/?country=GBR&measure=youngRatio&house=upper#composition) | 2006 | 2026 | 76 | 6 | 222 |
+| [Speakers and committee chairs](https://doomanalysis.com/societies/politics/?country=FRA&measure=youngRatio&house=upper#leadership) | 2021 | 2026 | 84 | 80 | 2,218 |
 
 ### Reported confidence and participation
 

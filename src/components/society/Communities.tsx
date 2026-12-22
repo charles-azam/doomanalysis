@@ -15,6 +15,7 @@ import './society.css'
 import './communities.css'
 
 const SwedenVotes = lazy(() => import('./SwedenVotes.tsx'))
+const HouseholdSurvey = lazy(() => import('./HouseholdSurvey.tsx'))
 
 export default function Communities(desk: DeskProps) {
   const query = useQuery()
@@ -22,19 +23,21 @@ export default function Communities(desk: DeskProps) {
   const [first] = useState(
     () =>
       query.get('first') ||
-      (desk.id === 'SWE' && query.has('voteBody')
-        ? 'representation'
-        : query.has('localTopic') || query.has('district') || query.has('division')
-          ? 'local'
-          : query.has('faith') || query.has('faithSource')
-            ? 'affiliation'
-            : query.has('contact')
-              ? 'contacts'
-              : desk.id === 'CHE' || desk.id === 'LBN'
-                ? 'cases'
-                : query.has('topic')
-                  ? 'census'
-                  : 'affiliation'),
+      (desk.id === 'FRA' && ['homeOrigin', 'homeAge', 'homeBand', 'frGroup'].some((key) => query.has(key))
+        ? 'households'
+        : desk.id === 'SWE' && query.has('voteBody')
+          ? 'representation'
+          : query.has('localTopic') || query.has('district') || query.has('division')
+            ? 'local'
+            : query.has('faith') || query.has('faithSource')
+              ? 'affiliation'
+              : query.has('contact')
+                ? 'contacts'
+                : desk.id === 'CHE' || desk.id === 'LBN'
+                  ? 'cases'
+                  : query.has('topic')
+                    ? 'census'
+                    : 'affiliation'),
   )
   const result = useData<CommunitiesIndex>('communities')
   if (!result.data) return <Waiting {...result} label="community surveys" />
@@ -59,11 +62,18 @@ export default function Communities(desk: DeskProps) {
         <SwedenVotes />
       </Suspense>
     ) : null
+  const household =
+    desk.id === 'FRA' ? (
+      <Suspense fallback={<p className="soc-caption">French household surveys…</p>} key="households">
+        <HouseholdSurvey />
+      </Suspense>
+    ) : null
   const sections = [
     <Affiliation key="affiliation" {...desk} />,
     areas,
     cases,
     vote,
+    household,
     hasSurvey ? contacts : null,
     census,
   ]
@@ -72,6 +82,7 @@ export default function Communities(desk: DeskProps) {
     ...(areas ? [['local', localTitle({ id: desk.id })]] : []),
     ...(local ? [local] : []),
     ...(vote ? [['representation', 'Voters & representatives']] : []),
+    ...(household ? [['households', 'Partners & families']] : []),
     ...(hasSurvey ? [['contacts', 'EU contacts']] : []),
     ['census', 'National tables'],
     ['access', 'Executive access'],
@@ -108,6 +119,7 @@ export default function Communities(desk: DeskProps) {
           <a href="?country=LBN">Lebanon · Residents & citizens</a>
           <a href="?country=SWE&voteBody=parliament#representation">Sweden · Voters & representatives</a>
           <a href="?country=FRA#france">France · Religious practice</a>
+          <a href="?country=FRA&homeOrigin=all#households">France · Partners and family origins</a>
           <a href="?country=GBR&division=ew&localTopic=faithHouse&localBase=1#local">
             England & Wales · Religions at home
           </a>

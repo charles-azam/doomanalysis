@@ -28,6 +28,13 @@ import {
 } from '../../src/model/relations/politics.ts'
 import { answer, values, valueKeys, type ValuesBook } from '../../src/model/relations/values.ts'
 import { type SwissBook } from '../../src/model/relations/switzerland.ts'
+import {
+  memberKeys,
+  memberMeasures,
+  memberValue,
+  type Members,
+  type RepresentationData,
+} from '../../src/model/relations/representation.ts'
 
 const load = <T>(name: string) => JSON.parse(archiveText(name)) as T
 const history = load<Record<string, History>>('history')
@@ -140,6 +147,41 @@ function elections() {
     count.publish()
   }
   lines.push('')
+}
+function representation() {
+  const records = load<RepresentationData>('representation')
+  const members = load<Record<string, Members>>('members')
+  for (const house of ['LC', 'UC'] as const) {
+    const suffix = house === 'UC' ? '&house=upper' : ''
+    heading({
+      title: 'Representation · ' + (house === 'UC' ? 'upper chamber' : 'lower or sole chamber'),
+      unit: 'One chamber per 1 January. December 2026 is separate. Age profiles count dated IPU records including revisions. The last row counts office reports by year, portfolio, sex and age band, including explicit vacancies and zeros.',
+    })
+    for (const measure of memberKeys) {
+      const count = counter({ label: memberMeasures[measure], link: 'politics/?measure=' + measure + suffix })
+      for (const [id, body] of Object.entries(records))
+        for (const [month, record] of Object.entries(body[house] ?? {})) {
+          if (month.endsWith('-01') && memberValue({ record, measure }) != null)
+            count.add({ id, year: +month.slice(0, 4) })
+        }
+      count.publish()
+    }
+    const age = counter({
+      label: 'Age by sex · effective profiles',
+      link: 'politics/?country=GBR&measure=youngRatio' + suffix + '#composition',
+    })
+    const office = counter({
+      label: 'Speakers and committee chairs',
+      link: 'politics/?country=FRA&measure=youngRatio' + suffix + '#leadership',
+    })
+    for (const [id, body] of Object.entries(members)) {
+      for (const p of body.profiles) if (p.code.slice(3, 5) === house) age.add({ id, year: +p.from.slice(0, 4) })
+      for (const [year, chamber] of body.roles) if (chamber === house) office.add({ id, year })
+    }
+    age.publish()
+    office.publish()
+    lines.push('')
+  }
 }
 function opinions() {
   heading({
@@ -411,6 +453,7 @@ function switzerland() {
   lines.push('')
 }
 elections()
+representation()
 opinions()
 conflicts()
 pairs()

@@ -107,6 +107,10 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#exposure-comparison',
       '#security',
       '#cooperation',
+      ...(url.pathname === '/societies/politics/' ? ['#representation', '#composition', '#leadership'] : []),
+      ...(id === 'FRA' && url.pathname === '/societies/communities/'
+        ? ['#households', '#home-language', '#home-generations']
+        : []),
       '#age-profile',
       '#regions',
       '#cities',

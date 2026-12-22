@@ -102,8 +102,9 @@ function France() {
         </div>
       </div>
       <p className="soc-credit">
-        <a href={insee + '#figure2'}>TeO2 · Figures 2, 5 and 6</a> · Rounded percentages. The EU survey covers a
-        different age range, period and citizenship base.
+        <a href={insee + '#figure2'}>Source: Insee · TeO2, Figures 2, 5 and 6</a> · 30 Mar 2023 · Rounded percentages.
+        The EU survey covers a different age range, period and citizenship base.{' '}
+        <a href="#households">Partners and family origins →</a>
       </p>
     </section>
   )

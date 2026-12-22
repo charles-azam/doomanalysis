@@ -257,8 +257,8 @@ export default function FranceFamily({ data, timing }: { data: Family; timing: n
         <AroundArrival {...{ data, timing }} />
       </div>
       <p>
-        <a href={frSources.familyFile}>Source tables ↓</a> · Insee Première 1939 · Figures 1–5 and supplementary tables
-        1–2. The timing chart uses the full 1960–74 immigrant cohort for every comparison.
+        <a href={frSources.familyFile}>Source: Insee ↓</a> · 21 Feb 2023 · Insee Première 1939 · Figures 1–5 and
+        supplementary tables 1–2. The timing chart uses the full 1960–74 immigrant cohort for every comparison.
       </p>
     </details>
   )

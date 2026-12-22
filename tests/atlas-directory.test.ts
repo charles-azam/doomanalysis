@@ -6,6 +6,7 @@ import { makeFinder } from '../src/model/atlas-directory.ts'
 import { chapterPath, published } from '../src/model/atlas-sections.ts'
 import { metricIds } from '../src/model/society/population.ts'
 import { indicators } from '../src/model/relations/politics.ts'
+import { isMemberMeasure } from '../src/model/relations/representation.ts'
 import { isOpinion } from '../src/model/relations/opinion.ts'
 import { isValues } from '../src/model/relations/values.ts'
 import { isEurope } from '../src/model/relations/europe.ts'
@@ -27,6 +28,8 @@ function query({ section = 'climate', path = '/planet/?country=FRA' }: { section
 test('Topics opens the specific chart, switches place for a local case and keeps a country pair in order', () => {
   const find = query()
   const examples = [
+    ['France three generations', '/societies/communities/?country=FRA&homeOrigin=all#home-generations'],
+    ['UK age of MPs', '/societies/politics/?country=GBR&measure=youngRatio#representation'],
     ['France uranium', '/planet/minerals/?country=FRA&mineral=uranium&cost=130#mineral-map'],
     ['Egypt water', '/planet/water/?country=EGY#account'],
     ['Egypt high stress months', '/planet/water/?country=EGY&terrain=dryMonths'],
@@ -97,7 +100,10 @@ test('Every published chapter has a working index and its own valid layer codes,
       if (key === 'climate')
         assert.ok(Object.hasOwn(variables, params.get('layer')!) || params.get('layer') === 'humidity')
       if (key === 'politics' && v)
-        assert.ok(indicators.some((x) => x === v) || isValues(v) || isOpinion(v) || isEurope(v), v)
+        assert.ok(
+          indicators.some((x) => x === v) || isValues(v) || isOpinion(v) || isEurope(v) || isMemberMeasure(v),
+          v,
+        )
       if (key === 'conflict' && v) assert.ok(Object.hasOwn(measures, v) || isPeace(v), v)
       if (key === 'population' && params.has('metric')) assert.ok(metricIds.some((x) => x === params.get('metric')))
       if (key === 'energy' && params.has('layer')) assert.ok(Object.hasOwn(energyLayers, params.get('layer')!))

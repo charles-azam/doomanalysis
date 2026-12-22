@@ -426,6 +426,24 @@ export const directory: Directory = {
     ['Lebanon · Residents & citizens', '#lebanon', 'religious groups religion affiliation sects estimates', 'LBN'],
     ['Switzerland · Language regions', '#switzerland', 'linguistic regions multilingual', 'CHE'],
     ['Switzerland · Canton survey', 'localTopic=work#local', 'languages religion census cantons', 'CHE'],
+    [
+      'France · Partners and family origins',
+      'homeOrigin=all#households',
+      'couples marriage mixed households unions parents immigrants INSEE TeO2',
+      'FRA',
+    ],
+    [
+      'France · Languages at home',
+      'homeOrigin=all#home-language',
+      'children family childhood bilingual languages parents partners INSEE TeO2',
+      'FRA',
+    ],
+    [
+      'France · Three generations',
+      'homeOrigin=all#home-generations',
+      'family origins age ancestry descendants immigrant grandchildren parents grandparents INSEE TeO2',
+      'FRA',
+    ],
     ['France · Religious practice', 'first=cases#france', 'affiliation faith religion immigrants TeO2', 'FRA'],
     [
       'Canada · Languages & religion',
@@ -475,6 +493,28 @@ export const directory: Directory = {
       'measure=turnout#ballot',
       'elections parliament seats representation electoral system',
     ],
+    [
+      'Age of MPs',
+      'measure=youngRatio#representation',
+      'youth young MPs age representation population parliament IPU SDG 16',
+    ],
+    [
+      'Age groups in parliament',
+      'measure=youngShare#composition',
+      'members chambers age distribution breakdown legislature IPU',
+    ],
+    [
+      'Women in parliament',
+      'measure=womenRatio#representation',
+      'female women serving MPs representation population parliament IPU SDG 16',
+    ],
+    [
+      'Speakers and committee chairs',
+      'measure=womenRatio#leadership',
+      'leadership parliament seats committees age women IPU',
+    ],
+    ['Minimum voting age', 'measure=voteAge#representation', 'electorate eligibility vote IPU'],
+    ['Minimum age for parliament', 'measure=standAge#representation', 'candidate eligibility parliament IPU'],
     ['Women elected', 'measure=women', 'female representation elections seats parliament'],
     ['Parties in government', 'measure=governing', 'political coalitions cabinets parliament elections'],
     ['Political polarization', 'measure=polarization', 'polarisation opposition division conflict V-Dem'],

@@ -37,6 +37,15 @@ import {
   type Measure,
   type ReturnKey,
 } from '../../model/relations/politics.ts'
+import {
+  isMemberMeasure,
+  memberKeys,
+  memberMeasures,
+  memberYears,
+  hasDecember,
+  type MemberMeasure,
+  type Members,
+} from '../../model/relations/representation.ts'
 import { Ballot } from './Ballot.tsx'
 import { Civic } from './Civic.tsx'
 import {
@@ -149,9 +158,10 @@ function Comparison({
   )
 }
 
-type PoliticalMeasure = Measure | ValueKey | OpinionKey | EuropeKey
+type PoliticalMeasure = Measure | ValueKey | OpinionKey | EuropeKey | MemberMeasure
 function viewYears(key: PoliticalMeasure) {
   if (isValues(key)) return []
+  if (isMemberMeasure(key)) return memberYears(key)
   if (isEurope(key)) return silc[key].years
   return isOpinion(key) ? waveChoices(key) : periods(key)
 }
@@ -176,6 +186,13 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
           ))}
         </optgroup>
       ))}
+      <optgroup label="IPU · Representation and eligibility">
+        {memberKeys.map((k) => (
+          <option key={k} value={k}>
+            {memberMeasures[k]}
+          </option>
+        ))}
+      </optgroup>
       {(
         [
           ['OECD · Trust and political voice', trustNames],
@@ -211,18 +228,20 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
   )
 }
 
+const Representation = lazy(() => import('./Representation.tsx'))
 const Switzerland = lazy(() => import('./Switzerland.tsx'))
 
 export default function Politics({ id, choose, countries }: DeskProps) {
   const [measure, pick] = useState(() =>
     stringChoice<PoliticalMeasure>({
       key: 'measure',
-      allowed: [...indicators, ...valueKeys, ...opinionKeys, ...europeKeys],
+      allowed: [...indicators, ...valueKeys, ...opinionKeys, ...europeKeys, ...memberKeys],
       initial: 'turnout',
     }),
   )
   const [year, setYear] = useState(() => politicalYear(measure, Number(param('year'))))
   const elections = useFile<Elections>('/atlas/relations/parline.json')
+  const members = useFile<Members>('/atlas/relations/members/' + id + '.json')
   const institutions = useFile<Government>('/atlas/relations/governments/' + id + '.json')
   const selectYear = (next: number) => {
     setYear(next)
@@ -236,6 +255,9 @@ export default function Politics({ id, choose, countries }: DeskProps) {
       measure: next,
       year: period || null,
       ballot: null,
+      cohort: null,
+      ...(!isMemberMeasure(next) ? { house: null } : {}),
+      ...(!isMemberMeasure(next) || !hasDecember(next) || period !== 2026 ? { month: null } : {}),
       ...(!isEurope(next) ? { group: null } : {}),
       ...(!isValues(next) ? { study: null, peerStudy: null, region: null } : {}),
     })
@@ -244,12 +266,27 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   const name = countries.find((c) => c.id === id)?.name ?? id
   const list = elections.data?.[id] ?? []
   const current =
-    !isValues(measure) && !isOpinion(measure) && !isEurope(measure) && isElection(measure)
+    !isValues(measure) && !isOpinion(measure) && !isEurope(measure) && !isMemberMeasure(measure) && isElection(measure)
       ? eligible({ list, year })
       : undefined
   return (
     <div className="relations politics">
-      {isValues(measure) ? (
+      {isMemberMeasure(measure) ? (
+        <Suspense fallback={null}>
+          <Representation
+            key={measure}
+            id={id}
+            choose={choose}
+            countries={countries}
+            measure={measure}
+            year={year}
+            selectYear={selectYear}
+            controls={controls}
+            members={members}
+            elections={list}
+          />
+        </Suspense>
+      ) : isValues(measure) ? (
         <Civic id={id} choose={choose} countries={countries} measure={measure} pick={setMeasure} controls={controls} />
       ) : isEurope(measure) ? (
         <Europe
@@ -290,16 +327,29 @@ export default function Politics({ id, choose, countries }: DeskProps) {
       )}
       <nav className="political-switch" aria-label="Compare political measures">
         <span>Map</span>
-        {(['turnout', 'largest', 'women', 'polarization', 'people', 'members', 'government', 'formal'] as const).map(
-          (k) => (
-            <button
-              type="button"
-              key={k}
-              className="rl-link"
-              onClick={() => setMeasure(k)}
-              aria-pressed={k === measure}
-            >
-              {k === 'largest'
+        {(
+          [
+            'turnout',
+            'largest',
+            'women',
+            'youngRatio',
+            'polarization',
+            'people',
+            'members',
+            'government',
+            'formal',
+          ] as const
+        ).map((k) => (
+          <button
+            type="button"
+            key={k}
+            className="rl-link"
+            onClick={() => setMeasure(k)}
+            aria-pressed={k === 'youngRatio' ? isMemberMeasure(measure) : k === measure}
+          >
+            {k === 'youngRatio'
+              ? 'Representation'
+              : k === 'largest'
                 ? 'Largest group'
                 : k === 'people'
                   ? 'Social trust'
@@ -310,15 +360,23 @@ export default function Politics({ id, choose, countries }: DeskProps) {
                       : k === 'formal'
                         ? 'Volunteering in Europe'
                         : title(k)}
-            </button>
-          ),
-        )}
+          </button>
+        ))}
         <a href={id === 'CHE' ? '#swiss' : '/societies/politics/?country=CHE#swiss'}>Swiss federal votes →</a>
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>
         )}
       </nav>
-      {elections.data && <Ballot list={list} name={name} current={current} key={id + '-' + measure + '-' + year} />}
+      {elections.data && (
+        <Ballot
+          id={id}
+          members={members.data}
+          list={list}
+          name={name}
+          current={current}
+          key={id + '-' + measure + '-' + year}
+        />
+      )}
       {id === 'CHE' && (
         <Suspense fallback={null}>
           <Switzerland />

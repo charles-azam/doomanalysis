@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
+import { ballotProfile, profileCounts, profileHref, type Members } from '../../model/relations/representation.ts'
 import { indianElection } from '../../data/atlas/relations/india.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
@@ -333,7 +334,19 @@ function Recent({ rows, current, pick }: { rows: Election[]; current: string; pi
     </details>
   )
 }
-export function Ballot({ list, name, current }: { list: Election[]; name: string; current?: Election }) {
+export function Ballot({
+  id,
+  members,
+  list,
+  name,
+  current,
+}: {
+  id: string
+  members?: Members
+  list: Election[]
+  name: string
+  current?: Election
+}) {
   const [chosen, setChosen] = useState(() => param('ballot'))
   const record = list.find((r) => r.key === chosen) ?? current ?? list[0]
   if (!record)
@@ -342,6 +355,8 @@ export function Ballot({ list, name, current }: { list: Election[]; name: string
         No full lower or single chamber renewal with comparable data for {name} in <a href={links.ipu}>IPU Parline</a>.
       </p>
     )
+  const profile = members && ballotProfile({ profiles: members.profiles, election: record })
+  const age = profile && profileCounts(profile)
   const pick = (key: string) => {
     setChosen(key)
     update({ ballot: key })
@@ -365,6 +380,14 @@ export function Ballot({ list, name, current }: { list: Election[]; name: string
         )}
       </div>
       <Participation row={record} />
+      {profile && age && (
+        <p className="rl-smallsub">
+          <a href={profileHref({ id, profile, ballot: record.key })}>
+            Age and sex at first sitting · {count(age.young)} of {count(age.members)} aged 45 or under →
+          </a>
+          {profile.missing ? <> · {count(profile.missing)} ages missing</> : null}
+        </p>
+      )}
       {record.key === indianElection && (
         <p className="rl-smallsub">
           <a href="#india">36 states and territories · constituency results ↓</a>

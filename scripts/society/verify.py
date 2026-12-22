@@ -22,7 +22,7 @@ IMPORTERS = (
     "population", "cities", "settlement", "regions",
     "migration", "registers", "flows", "outcomes", "france", "france_regions", "nordic",
     "mothers", "protection", "displacement",
-    "census", "census_sources", "affiliation", "eurobarometer", "executive", "sweden_votes",
+    "census", "census_sources", "affiliation", "eurobarometer", "executive", "sweden_votes", "households",
     "community_uk", "community_swiss", "community_brazil", "community_us", "community_india", "community_canada",
 )
 

@@ -1,0 +1,101 @@
+.home-survey .home-bars {
+  margin: 0.7rem 0 0;
+  line-height: 1.14;
+}
+.home-bars > a,
+.home-bars figcaption {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(7.5rem, 42%) minmax(0, 1fr) 2.7rem;
+  gap: 0.5rem;
+  font-size: 0.93rem;
+  text-decoration: none;
+  padding: 0.23rem 0;
+}
+.home-bars > a span {
+  color: var(--ink, #181b19);
+}
+.home-bars > a:hover span {
+  text-decoration: underline;
+}
+.home-bars i {
+  display: block;
+  background: #e7efec;
+  height: 0.64rem;
+}
+.home-bars i i {
+  background: #306c62;
+}
+.home-bars b {
+  text-align: right;
+}
+.home-bars figcaption {
+  font-size: 0.74rem;
+  color: var(--soft);
+}
+.home-bars figcaption span {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+.home-bars figcaption span:first-of-type {
+  justify-self: start;
+}
+.home-bars figcaption span:last-of-type {
+  justify-self: end;
+}
+.home-survey .home-grid .home-col-groups th {
+  text-align: center;
+  font-style: italic;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.home-survey .home-grid {
+  color: var(--ink, #181b19);
+}
+.soc-data .home-main > div:nth-child(2) .home-grid {
+  max-height: 22.5rem;
+}
+.home-survey .home-grid .census-term {
+  text-align: left;
+}
+.soc-data .home-grid .census-pct {
+  min-width: 2.7rem;
+}
+.soc-data .home-grid tbody th {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.15;
+}
+.home-survey .soc-notes select {
+  max-width: 100%;
+}
+.home-survey .soc-notes .soc-row {
+  margin-bottom: 0.4rem;
+}
+.home-survey .soc-notes h3 {
+  color: var(--ink, #181b19);
+}
+.home-survey > .soc-notes p {
+  max-width: 95ch;
+}
+@media (max-width: 530px) {
+  .soc-data .home-grid :is(th, td) {
+    font-size: 0.86rem;
+    padding-inline: 0.15rem;
+  }
+  .soc-data .home-filters select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .soc-data .home-grid .census-pct {
+    min-width: 2.15rem;
+  }
+  .home-bars > a,
+  .home-bars figcaption {
+    gap: 0.35rem;
+  }
+  .home-bars > a {
+    font-size: 0.9rem;
+  }
+}
