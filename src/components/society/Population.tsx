@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { lazy, useState, useSyncExternalStore } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import FieldMap from '../earth/FieldMap.tsx'
@@ -30,11 +30,13 @@ import { useData, useQuery, updateQuery } from './useData.ts'
 import Ranking from './Ranking.tsx'
 import { Series, Waiting } from './Series.tsx'
 import Pyramid from './Pyramid.tsx'
-import RegionalAge from './RegionalAge.tsx'
-import Cities from './Cities.tsx'
+import Nearby from './Nearby.tsx'
 import { UrbanMap } from './Urban.tsx'
 import { areaIds, isUrban, urbanAreas, type UrbanArea } from '../../model/society/urban.ts'
 import './society.css'
+
+const RegionalAge = lazy(() => import('./RegionalAge.tsx'))
+const Cities = lazy(() => import('./Cities.tsx'))
 
 const chooseYear = (year: number) => updateQuery({ year, referenceYear: null })
 const sourceFile = (metric: Metric) => (metrics[metric][2].startsWith('PopTotal') ? ageFile : populationFile)
@@ -482,19 +484,21 @@ export default function Population(desk: DeskProps) {
         <a href="#cities">Cities</a>
         <a href="#urban">Settlement types</a>
       </nav>
-      <div id="settlement">
-        {isUrban(requested) ? (
-          <UrbanMap
-            desk={desk}
-            area={requested}
-            indicator={
-              <Indicator grid metric={requested} change={(next) => updateQuery({ metric: next, trend: null })} />
-            }
-          />
-        ) : (
-          <CountryMap desk={desk} metric={metric} year={year} />
-        )}
-      </div>
+      <Nearby ids={['settlement']} title="Settlement & indicators" first>
+        <div id="settlement">
+          {isUrban(requested) ? (
+            <UrbanMap
+              desk={desk}
+              area={requested}
+              indicator={
+                <Indicator grid metric={requested} change={(next) => updateQuery({ metric: next, trend: null })} />
+              }
+            />
+          ) : (
+            <CountryMap desk={desk} metric={metric} year={year} />
+          )}
+        </div>
+      </Nearby>
       <section id="population">
         <div className="chapter">
           <h2>{name} · Population</h2>
@@ -520,8 +524,12 @@ export default function Population(desk: DeskProps) {
         UN DESA, Population Division · <a href="https://population.un.org/wpp/">World Population Prospects 2024</a> ·
         Aggregated age groups and shares · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>
       </p>
-      <RegionalAge key={desk.id} id={desk.id} name={name} />
-      <Cities key={'cities-' + desk.id} {...desk} />
+      <Nearby ids={['regions', 'regional-method']} title={name + ' · Regional age profiles'} key={desk.id}>
+        <RegionalAge id={desk.id} name={name} />
+      </Nearby>
+      <Nearby ids={['cities', 'urban']} title="Cities & settlement types" key={'cities-' + desk.id}>
+        <Cities {...desk} />
+      </Nearby>
     </div>
   )
 }

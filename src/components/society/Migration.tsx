@@ -1,8 +1,9 @@
 import TableScroll from './TableScroll.tsx'
-import { useEffect, useState } from 'react'
+import { lazy, useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { published } from '../../model/atlas-sections.ts'
+import { registerPlaces } from '../../model/society/registers.ts'
 import { annualMigrationLink, societyParams, partnerContext } from '../../model/society/links.ts'
 import { useRanking } from '../useRanking.tsx'
 import { figure, share } from '../../model/society/figures.ts'
@@ -31,14 +32,16 @@ import { yearIn } from '../../model/society/population.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
 import Ranking from './Ranking.tsx'
-import Registers from './Registers.tsx'
-import Births from './Births.tsx'
-import Flows from './Flows.tsx'
-import Outcomes from './Outcomes.tsx'
-import Protection from './Protection.tsx'
-import Displacement from './Displacement.tsx'
+import Nearby from './Nearby.tsx'
 import './society.css'
 import './migration.css'
+
+const Registers = lazy(() => import('./Registers.tsx'))
+const Births = lazy(() => import('./Births.tsx'))
+const Flows = lazy(() => import('./Flows.tsx'))
+const Outcomes = lazy(() => import('./Outcomes.tsx'))
+const Protection = lazy(() => import('./Protection.tsx'))
+const Displacement = lazy(() => import('./Displacement.tsx'))
 
 const chooseYear = (year: number) => updateQuery({ year, referenceYear: null })
 const choosePartner = (partner: string) => updateQuery({ partner })
@@ -295,6 +298,8 @@ function StockMap({ view }: { view: View }) {
             )}
             {' · '}
             <a href="#stock-method">Definitions</a>
+            {' · '}
+            <a href={world ? stockArchives.destinations : stockArchives.pairs}>UN workbook · OWID archive ↓</a>
             {world && (
               <>
                 {' '}
@@ -569,15 +574,13 @@ function Stocks(desk: DeskProps) {
   const query = useQuery()
   const directory = useData<StockAtlas>('migration')
   const comparison = useData<StockProfile>('migration/' + desk.id)
-  useEffect(() => {
-    if (!directory.data || !comparison.data || !location.hash) return
-    const anchor = location.hash.slice(1)
-    if (!['registers', 'partners', 'stock-method'].includes(anchor)) return
-    const frame = requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView())
-    return () => cancelAnimationFrame(frame)
-  }, [directory.data, comparison.data])
-  if (!directory.data) return <Waiting {...directory} label="migration estimates" />
-  if (!comparison.data) return <Waiting {...comparison} label="migration partners" />
+  if (!directory.data || !comparison.data)
+    return (
+      <section id="stocks">
+        <h2>Migrant stock</h2>
+        <Waiting {...(!directory.data ? directory : comparison)} label="migration estimates" />
+      </section>
+    )
   const atlas = directory.data
   const profile = comparison.data
   const names = new Map(desk.countries.map((c) => [c.id, c.name]))
@@ -637,6 +640,9 @@ function focused(desk: DeskProps, anchor: string): DeskProps {
 }
 
 export default function Migration(desk: DeskProps) {
+  const covered = registerPlaces.includes(desk.id)
+  const heading = covered ? 'Birthplace & citizenship' : 'European registers'
+  const france = desk.id === 'FRA' ? ['france', 'france-areas', 'fr-origins', 'fr-family'] : []
   return (
     <div className="soc-data">
       <nav className="migration-skip" aria-label="Migration figures">
@@ -644,17 +650,29 @@ export default function Migration(desk: DeskProps) {
         <a href="#flows">Annual migration</a>
         <a href="#refugees">Refugees & asylum</a>
         <a href="#displacement">Internal displacement</a>
-        <a href="#registers">Birthplace & citizenship</a>
+        <a href="#registers">{heading}</a>
         <a href="#births">Births</a>
         <a href="#outcomes">Work & education</a>
       </nav>
       <Stocks {...desk} />
-      <Flows {...focused(desk, 'flows')} />
-      <Protection {...focused(desk, 'refugees')} />
-      <Displacement {...focused(desk, 'displacement')} />
-      <Registers {...focused(desk, 'registers')} />
-      <Births {...focused(desk, 'births')} />
-      <Outcomes {...focused(desk, 'outcomes')} />
+      <Nearby ids={['flows', 'moves-method']} title="Annual migration">
+        <Flows {...focused(desk, 'flows')} />
+      </Nearby>
+      <Nearby ids={['refugees']} title="Refugees & asylum">
+        <Protection {...focused(desk, 'refugees')} />
+      </Nearby>
+      <Nearby ids={['displacement']} title="Internal displacement">
+        <Displacement {...focused(desk, 'displacement')} />
+      </Nearby>
+      <Nearby ids={['registers', 'nordic-register', 'nordic-fertility', ...france]} title={heading} compact={!covered}>
+        <Registers {...focused(desk, 'registers')} />
+      </Nearby>
+      <Nearby ids={['births', 'birth-method']} title="Births by mother’s birthplace">
+        <Births {...focused(desk, 'births')} />
+      </Nearby>
+      <Nearby ids={['outcomes', 'work-method', 'compare-work', 'journeys']} title="Employment & education">
+        <Outcomes {...focused(desk, 'outcomes')} />
+      </Nearby>
     </div>
   )
 }

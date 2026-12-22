@@ -8,7 +8,7 @@ type Line = {
 
 export function Waiting({ failed, retry, label }: { failed: boolean; retry: () => void; label: string }) {
   return (
-    <p className="sub" role="status">
+    <p className="sub" role="status" aria-busy={!failed}>
       {failed ? (
         <>
           Couldn’t load {label}.{' '}

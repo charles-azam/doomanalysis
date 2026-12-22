@@ -1,5 +1,5 @@
 import TableScroll from './TableScroll.tsx'
-import { useState } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import {
@@ -9,6 +9,8 @@ import {
   comparable,
   denmark,
   nationalLabels,
+  nationalView,
+  registerPlaces,
   sweden,
   type RegistryId,
   type Register,
@@ -19,8 +21,9 @@ import { stockFigure, type Unit } from '../../model/society/migration.ts'
 import { yearIn } from '../../model/society/population.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
-import FranceProfile from './FranceProfile.tsx'
-import Nordic from './Nordic.tsx'
+
+const FranceProfile = lazy(() => import('./FranceProfile.tsx'))
+const Nordic = lazy(() => import('./Nordic.tsx'))
 
 const yearFor = (n: number) => updateQuery({ registerYear: n })
 
@@ -380,13 +383,20 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
   )
 }
 
-function Content({ desk }: { desk: DeskProps }) {
+function Comparison({ initial, children }: { initial: boolean; children: ReactNode }) {
+  const [unfolded, display] = useState(initial)
+  return (
+    <details className="soc-notes" open={unfolded} onToggle={(e) => display(e.currentTarget.open)}>
+      <summary>Denmark & Sweden · Parents’ birthplace and national definitions</summary>
+      {unfolded && children}
+    </details>
+  )
+}
+function Content({ desk, anchor }: { desk: DeskProps; anchor: string }) {
   const result = useData<NationalData>('registers')
   const query = useQuery()
-  const requested = query.get('registry')
-  const active = requested === 'SWE' || requested === 'DNK' ? requested : desk.id === 'SWE' ? 'SWE' : 'DNK'
+  const { active, nordic, expanded } = nationalView({ id: desk.id, query, anchor })
   if (!result.data) return <Waiting {...result} label="registry data" />
-  const nordic = desk.id === 'DNK' || desk.id === 'SWE'
   const register = (
     <>
       <div className="registry-definitions">
@@ -406,19 +416,24 @@ function Content({ desk }: { desk: DeskProps }) {
         </p>
       </div>
       <National key={active} id={active} data={result.data[active]} />
-      <Nordic key={'extra-' + active} id={active} />
+      <Suspense fallback={null}>
+        <Nordic key={'extra-' + active} id={active} />
+      </Suspense>
     </>
   )
   return (
     <>
       {nordic && register}
-      {desk.id === 'FRA' && <FranceProfile {...desk} />}
+      {desk.id === 'FRA' && (
+        <Suspense fallback={<p className="soc-caption">French national statistics…</p>}>
+          <FranceProfile {...desk} />
+        </Suspense>
+      )}
       <EuropeanComparison desk={desk} europe={result.data.europe} />
       {!nordic && (
-        <details className="soc-notes" open={query.has('registry') || query.has('registerYear')}>
-          <summary>Denmark & Sweden · Parents’ birthplace and national definitions</summary>
+        <Comparison initial={expanded} key={desk.id}>
           {register}
-        </details>
+        </Comparison>
       )}
     </>
   )
@@ -427,48 +442,17 @@ function Content({ desk }: { desk: DeskProps }) {
 export default function Registers(desk: DeskProps) {
   const query = useQuery()
   const [opened, open] = useState(false)
-  const europe = [
-    'AUT',
-    'BEL',
-    'BGR',
-    'HRV',
-    'CYP',
-    'CZE',
-    'DNK',
-    'EST',
-    'FIN',
-    'FRA',
-    'DEU',
-    'GRC',
-    'HUN',
-    'ISL',
-    'IRL',
-    'ITA',
-    'LVA',
-    'LIE',
-    'LTU',
-    'LUX',
-    'MLT',
-    'NLD',
-    'NOR',
-    'POL',
-    'PRT',
-    'ROU',
-    'SVK',
-    'SVN',
-    'ESP',
-    'SWE',
-    'CHE',
-    'TUR',
-  ].includes(desk.id)
-  const display = europe || opened || query.has('registry') || query.has('euroYear')
+  const anchor = typeof window === 'undefined' ? '' : location.hash
+  const { display } = nationalView({ id: desk.id, query, anchor })
   return (
     <section id="registers">
       <div className="chapter">
-        <h2 id={desk.id === 'FRA' ? 'france' : undefined}>Birthplace & citizenship</h2>
+        <h2 id={desk.id === 'FRA' ? 'france' : undefined}>
+          {registerPlaces.includes(desk.id) ? 'Birthplace & citizenship' : 'European registers'}
+        </h2>
       </div>
-      {display ? (
-        <Content desk={desk} />
+      {display || opened ? (
+        <Content desk={desk} anchor={anchor} />
       ) : (
         <button className="migration-back" type="button" onClick={() => open(true)}>
           Compare European registers →

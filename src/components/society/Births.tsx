@@ -1,5 +1,4 @@
 import TableScroll from './TableScroll.tsx'
-import { useEffect, useRef, useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -26,6 +25,7 @@ import {
   type Origin,
 } from '../../model/society/mothers.ts'
 import { figure } from '../../model/society/figures.ts'
+import { danishFertilityLink } from '../../model/society/registers.ts'
 import { pairCamera, terms } from '../../model/society/flows.ts'
 import { Series, Waiting } from './Series.tsx'
 import { useData, useQuery, updateQuery } from './useData.ts'
@@ -504,7 +504,8 @@ function Adjusted({ book }: { book: BirthBook }) {
           />
           <p>
             Insee adjusts for lower fertility before migration. Mayotte enters the population in 2014.{' '}
-            <a href={sources.france}>Insee, Figures 1 and 2</a> · <a href={sources.franceData}>Tables ↓</a>
+            <a href={sources.france}>Source: Insee, Figures 1 and 2</a> · 30 Mar 2023 ·{' '}
+            <a href={sources.franceData}>Tables ↓</a>
           </p>
           <p>
             <a href="#fr-family">Completed family size by birth cohort →</a>
@@ -534,7 +535,8 @@ function Adjusted({ book }: { book: BirthBook }) {
 }
 
 function Content({ book, desk }: { book: BirthBook; desk: DeskProps }) {
-  const options = birthOptions({ book, query: useQuery() })
+  const query = useQuery()
+  const options = birthOptions({ book, query })
   const { id, countries, choose } = desk
   const { metric, origin, index, year } = options
   const place = book.places[id]
@@ -590,7 +592,7 @@ function Content({ book, desk }: { book: BirthBook; desk: DeskProps }) {
         {id === 'DNK' && (
           <>
             {' '}
-            <a href="#nordic-fertility">Denmark’s separate measure by family origin →</a>
+            <a href={danishFertilityLink({ query })}>Denmark’s separate measure by family origin →</a>
           </>
         )}
       </p>
@@ -602,36 +604,10 @@ function Content({ book, desk }: { book: BirthBook; desk: DeskProps }) {
 }
 
 export default function Births(desk: DeskProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [ready, load] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (!('IntersectionObserver' in window) || ['#births', '#birth-method'].includes(location.hash)),
-  )
-  useEffect(() => {
-    if (ready || !ref.current) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          load(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '380px 0px' },
-    )
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [ready])
-  const file = useData<BirthBook>(ready ? 'mothers' : undefined)
+  const file = useData<BirthBook>('mothers')
   return (
-    <section id="births" className="soc-births" ref={ref}>
-      {!ready ? (
-        <h2>{title}</h2>
-      ) : file.data ? (
-        <Content book={file.data} desk={desk} />
-      ) : (
-        <Waiting {...file} label="birthplace and births" />
-      )}
+    <section id="births" className="soc-births">
+      {file.data ? <Content book={file.data} desk={desk} /> : <Waiting {...file} label="birthplace and births" />}
     </section>
   )
 }

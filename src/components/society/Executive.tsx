@@ -344,7 +344,13 @@ function Metadata({ book }: { book: ExecutiveBook }) {
 export default function Executive(desk: DeskProps) {
   const query = useQuery()
   const result = useData<ExecutiveBook>('access')
-  if (!result.data) return <Waiting {...result} label="executive access records" />
+  if (!result.data)
+    return (
+      <section id="access" className="community-block">
+        <h2>Executive access</h2>
+        <Waiting {...result} label="executive access records" />
+      </section>
+    )
   const book = result.data
   const view = accessFor({ book, id: desk.id, query })
   const name = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id

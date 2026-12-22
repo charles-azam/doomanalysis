@@ -1,5 +1,4 @@
 import TableScroll from './TableScroll.tsx'
-import { useState, useRef, useEffect } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { figure } from '../../model/society/figures.ts'
@@ -542,37 +541,10 @@ function Loaded({ desk, book }: { desk: DeskProps; book: OutcomeBook }) {
 }
 
 export default function Outcomes(desk: DeskProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [ready, load] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (!('IntersectionObserver' in window) ||
-        ['#outcomes', '#work-method', '#journeys', '#compare-work'].includes(location.hash)),
-  )
-  useEffect(() => {
-    if (!ref.current || ready) return
-    const watch = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          load(true)
-          watch.disconnect()
-        }
-      },
-      { rootMargin: '320px 0px' },
-    )
-    watch.observe(ref.current)
-    return () => watch.disconnect()
-  }, [ready])
-  const record = useData<OutcomeBook>(ready ? 'outcomes' : undefined)
+  const record = useData<OutcomeBook>('outcomes')
   return (
-    <section id="outcomes" className="soc-outcomes" ref={ref}>
-      {!ready ? (
-        <h2>Employment & education</h2>
-      ) : record.data ? (
-        <Loaded desk={desk} book={record.data} />
-      ) : (
-        <Waiting {...record} label="labour survey data" />
-      )}
+    <section id="outcomes" className="soc-outcomes">
+      {record.data ? <Loaded desk={desk} book={record.data} /> : <Waiting {...record} label="labour survey data" />}
     </section>
   )
 }

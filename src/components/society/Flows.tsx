@@ -1,5 +1,5 @@
 import TableScroll from './TableScroll.tsx'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -701,32 +701,10 @@ function Content({ desk, book }: { desk: DeskProps; book: FlowBook }) {
 }
 
 export default function Flows(desk: DeskProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [ready, load] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (!('IntersectionObserver' in window) || ['#flows', '#moves-method'].includes(location.hash)),
-  )
-  useEffect(() => {
-    if (!ref.current || ready) return
-    const watch = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          load(true)
-          watch.disconnect()
-        }
-      },
-      { rootMargin: '320px 0px' },
-    )
-    watch.observe(ref.current)
-    return () => watch.disconnect()
-  }, [ready])
-  const records = useData<FlowBook>(ready ? 'flows' : undefined)
+  const records = useData<FlowBook>('flows')
   return (
-    <section id="flows" ref={ref} className="annual-moves">
-      {!ready ? (
-        <h2>Annual migration</h2>
-      ) : records.data ? (
+    <section id="flows" className="annual-moves">
+      {records.data ? (
         <Content desk={desk} book={records.data} />
       ) : (
         <Waiting {...records} label="annual migration reports" />

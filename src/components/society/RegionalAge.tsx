@@ -1,5 +1,5 @@
 import TableScroll from './TableScroll.tsx'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { areaOrigin, regionalCaveat, regionalSources } from '../../data/atlas/society/regional.ts'
 import { localCountries, localTitle } from '../../data/atlas/society/local.ts'
 import { published } from '../../model/atlas-sections.ts'
@@ -426,27 +426,9 @@ function DeferredArea({ id, name }: Props) {
 }
 
 export default function RegionalAge(props: Props) {
-  const ref = useRef<HTMLElement>(null)
-  const [ready, begin] = useState(
-    () => typeof window !== 'undefined' && (!('IntersectionObserver' in window) || location.hash.startsWith('#region')),
-  )
-  useEffect(() => {
-    if (!ref.current || ready) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          begin(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '350px 0px' },
-    )
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [ready])
   return (
-    <section id="regions" className="regional-profiles" ref={ref}>
-      {ready ? <DeferredArea {...props} /> : <h2>{props.name} · Regional age profiles</h2>}
+    <section id="regions" className="regional-profiles">
+      <DeferredArea {...props} />
     </section>
   )
 }

@@ -15,7 +15,15 @@ import {
   type StockBook,
   type StockProfile,
 } from '../src/model/society/migration.ts'
-import { columns, comparable, type Registers } from '../src/model/society/registers.ts'
+import {
+  columns,
+  comparable,
+  danishFertilityLink,
+  nationalView,
+  registerLink,
+  registerPlaces,
+  type Registers,
+} from '../src/model/society/registers.ts'
 import { GET as dataFor } from '../src/pages/atlas/society/migration/[id].json.ts'
 import { GET as totals } from '../src/pages/atlas/society/migration.json.ts'
 
@@ -185,4 +193,36 @@ test('Eurostat comparisons require compatible denominators and retain suppressio
   assert.equal(places.DNK[2025].foreign, 862_074)
   assert.equal(places.SWE[2025].nonCitizen, 822_876)
   assert.equal(places.SWE[2025].unknownBirth, 1_192)
+})
+
+test('Community links and register visibility follow published geographic coverage', () => {
+  assert.deepEqual(registerPlaces, Object.keys(registers.europe.places).sort())
+  for (const id of ['SWE', 'DNK', 'FRA', 'LBN', 'GBR', 'USA']) {
+    const profile = nationalView({ id, query: new URLSearchParams(), anchor: '' })
+    const link = registerLink({ id })
+    const present = Object.hasOwn(registers.europe.places, id)
+    assert.equal(profile.display, present)
+    assert.equal(profile.expanded, id === 'SWE' || id === 'DNK')
+    assert.ok(link.href.endsWith(present ? '#registers' : '#stocks'))
+    assert.ok(link.href.includes('country=' + id))
+  }
+  assert.equal(nationalView({ id: 'FRA', query: new URLSearchParams('registry=SWE'), anchor: '' }).expanded, true)
+  assert.equal(nationalView({ id: 'USA', query: new URLSearchParams(), anchor: '#nordic-register' }).display, true)
+})
+
+test('Fertility links leave the Swedish comparison for Denmark without losing the selected pair or date', () => {
+  const query = new URLSearchParams(
+    'country=DNK&partner=SYR&birthYear=2024&registry=SWE&registerMetric=two&background=parents&registerYear=2018',
+  )
+  const target = new URL(danishFertilityLink({ query }), 'https://doomanalysis.com/societies/migration/')
+  const profile = nationalView({ id: 'DNK', query: target.searchParams, anchor: target.hash })
+  assert.equal(profile.active, 'DNK')
+  assert.equal(target.hash, '#nordic-fertility')
+  assert.equal(target.searchParams.get('partner'), 'SYR')
+  assert.equal(target.searchParams.get('birthYear'), '2024')
+  assert.equal(target.searchParams.has('registerYear'), false)
+  assert.equal(target.searchParams.has('registerMetric'), false)
+  assert.equal(target.searchParams.has('background'), false)
+  assert.equal(query.get('registry'), 'SWE')
+  assert.equal(danishFertilityLink({ query: target.searchParams }), '#nordic-fertility')
 })

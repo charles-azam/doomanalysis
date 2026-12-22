@@ -112,3 +112,69 @@ export function comparable({ record }: { record?: ComparisonYear }) {
     notes: notes.join(' · '),
   }
 }
+
+// Migrant stock covers both directions worldwide. Only these registries
+// publish the two compatible resident denominators in this Eurostat extract.
+export const registerPlaces = [
+  'AUT',
+  'BEL',
+  'BGR',
+  'CHE',
+  'CYP',
+  'CZE',
+  'DEU',
+  'DNK',
+  'ESP',
+  'EST',
+  'FIN',
+  'FRA',
+  'GRC',
+  'HRV',
+  'HUN',
+  'IRL',
+  'ISL',
+  'ITA',
+  'LIE',
+  'LTU',
+  'LUX',
+  'LVA',
+  'MLT',
+  'NLD',
+  'NOR',
+  'POL',
+  'PRT',
+  'ROU',
+  'SVK',
+  'SVN',
+  'SWE',
+  'TUR',
+]
+
+export function registerLink({ id }: { id: string }) {
+  const local = registerPlaces.includes(id)
+  return {
+    label: local ? 'Birthplace & citizenship' : 'International migrants',
+    href: '/societies/migration/?country=' + id + (local ? '#registers' : '#stocks'),
+  }
+}
+
+export function nationalView({ id, query, anchor }: { id: string; query: URLSearchParams; anchor: string }) {
+  const requested = query.get('registry')
+  const nordic = id === 'DNK' || id === 'SWE'
+  const detail = anchor === '#nordic-register' || anchor === '#nordic-fertility'
+  const active: RegistryId = requested === 'SWE' || requested === 'DNK' ? requested : id === 'SWE' ? 'SWE' : 'DNK'
+  const expanded = nordic || detail || query.has('registry') || query.has('registerYear')
+  const display = registerPlaces.includes(id) || expanded || query.has('euroYear')
+  return { active, nordic, expanded, display }
+}
+
+// The user may be comparing Sweden's national register inside Denmark's
+// migration page. Its fertility link must open the relevant Danish table.
+export function danishFertilityLink({ query }: { query: URLSearchParams }) {
+  if (query.get('registry') !== 'SWE') return '#nordic-fertility'
+  const target = new URLSearchParams(query)
+  target.set('country', 'DNK')
+  target.set('registry', 'DNK')
+  for (const key of ['registerYear', 'registerMetric', 'background']) target.delete(key)
+  return '?' + target.toString() + '#nordic-fertility'
+}

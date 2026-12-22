@@ -1,19 +1,21 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { localCountries, localTitle } from '../../data/atlas/society/local.ts'
+import { registerLink } from '../../model/society/registers.ts'
 import { useData, useQuery } from './useData.ts'
 import { Waiting } from './Series.tsx'
 import Affiliation from './Affiliation.tsx'
-import Census from './Census.tsx'
+import Nearby from './Nearby.tsx'
 import Contacts from './Contacts.tsx'
 import CommunityStudies from './CommunityStudies.tsx'
-import Executive from './Executive.tsx'
-import CommunityLocal from './CommunityLocal.tsx'
 import './society.css'
 import './communities.css'
 
+const Census = lazy(() => import('./Census.tsx'))
+const CommunityLocal = lazy(() => import('./CommunityLocal.tsx'))
+const Executive = lazy(() => import('./Executive.tsx'))
 const SwedenVotes = lazy(() => import('./SwedenVotes.tsx'))
 const HouseholdSurvey = lazy(() => import('./HouseholdSurvey.tsx'))
 
@@ -43,11 +45,32 @@ export default function Communities(desk: DeskProps) {
   if (!result.data) return <Waiting {...result} label="community surveys" />
   const { index, surveys, sources } = result.data
   const country = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
-  const census = <Census key="census" desk={desk} index={index} sources={sources} />
+  const registration = registerLink({ id: desk.id })
+  const census = (
+    <Nearby
+      key="census"
+      ids={['census']}
+      title="National tables"
+      first={first === 'census'}
+      className="community-block"
+    >
+      <Census desk={desk} index={index} sources={sources} />
+    </Nearby>
+  )
   const contacts = <Contacts key="contacts" desk={desk} surveys={surveys} />
   const cases = <CommunityStudies key="cases" id={desk.id} />
   const hasSurvey = !!surveys[desk.id]
-  const areas = localCountries[desk.id] ? <CommunityLocal key="local" id={desk.id} /> : null
+  const areas = localCountries[desk.id] ? (
+    <Nearby
+      key="local"
+      ids={['local']}
+      title={localTitle({ id: desk.id })}
+      first={first === 'local'}
+      className="community-block"
+    >
+      <CommunityLocal id={desk.id} />
+    </Nearby>
+  ) : null
   const local =
     desk.id === 'FRA'
       ? ['france', 'TeO2 survey']
@@ -58,18 +81,38 @@ export default function Communities(desk: DeskProps) {
           : null
   const vote =
     desk.id === 'SWE' ? (
-      <Suspense fallback={<p className="soc-caption">Swedish election registers…</p>} key="representation">
+      <Nearby
+        key="representation"
+        ids={['representation']}
+        title="Sweden · Voters and representatives"
+        first={first === 'representation'}
+        className="community-block"
+      >
         <SwedenVotes />
-      </Suspense>
+      </Nearby>
     ) : null
   const household =
     desk.id === 'FRA' ? (
-      <Suspense fallback={<p className="soc-caption">French household surveys…</p>} key="households">
+      <Nearby
+        key="households"
+        ids={['households', 'home-language', 'home-generations']}
+        title="France · Partners and family origins"
+        first={first === 'households'}
+        className="community-block"
+      >
         <HouseholdSurvey />
-      </Suspense>
+      </Nearby>
     ) : null
   const sections = [
-    <Affiliation key="affiliation" {...desk} />,
+    <Nearby
+      key="affiliation"
+      ids={['affiliation']}
+      title="Religious composition"
+      first={first === 'affiliation'}
+      className="community-block"
+    >
+      <Affiliation {...desk} />
+    </Nearby>,
     areas,
     cases,
     vote,
@@ -99,7 +142,9 @@ export default function Communities(desk: DeskProps) {
       </nav>
       {sections.find((section) => section?.key === first)}
       {sections.filter((section) => section?.key !== first)}
-      <Executive {...desk} />
+      <Nearby ids={['access']} title="Executive access" className="community-block">
+        <Executive {...desk} />
+      </Nearby>
       <section className="community-block">
         <h3>{country} · Further sources</h3>
         <div className="community-links">
@@ -107,9 +152,7 @@ export default function Communities(desk: DeskProps) {
             Pew · Religious composition by country
           </a>
           <a href={'/societies/?country=' + desk.id + '#age-profile'}>Age structure →</a>
-          {published.includes('migration') && (
-            <a href={'/societies/migration/?country=' + desk.id}>Birthplace & citizenship →</a>
-          )}
+          {published.includes('migration') && <a href={registration.href}>{registration.label} →</a>}
           {published.includes('politics') && (
             <a href={'/societies/politics/?country=' + desk.id}>Political representation →</a>
           )}

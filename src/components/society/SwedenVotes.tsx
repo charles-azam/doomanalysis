@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { published } from '../../model/atlas-sections.ts'
 import { figure } from '../../model/society/figures.ts'
@@ -703,29 +703,14 @@ function Content({ options }: { options: VoteOptions }) {
 }
 
 export default function SwedenVotes() {
-  const host = useRef<HTMLElement>(null)
-  const [visible, ready] = useState(
-    () => typeof window !== 'undefined' && (!('IntersectionObserver' in window) || location.hash === '#representation'),
-  )
   const options = voteOptions({ query: useQuery() })
-  useEffect(() => {
-    if (!host.current || visible) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) ready(true)
-      },
-      { rootMargin: '500px' },
-    )
-    observer.observe(host.current)
-    return () => observer.disconnect()
-  }, [visible])
   return (
-    <section id="representation" ref={host} className="community-block elections">
+    <section id="representation" className="community-block elections">
       <div className="chapter">
         <h2>Sweden · Voters and representatives</h2>
       </div>
       <Filters options={options} />
-      {visible && <Content options={options} />}
+      <Content options={options} />
     </section>
   )
 }

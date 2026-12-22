@@ -8,6 +8,27 @@
 .soc-data :is(section, aside, figure, div) {
   min-width: 0;
 }
+/* Reserve space only until a section arrives. Otherwise every map initially
+   shares one viewport and all of their tables download together. */
+.soc-data [data-soc-pending='map'],
+.soc-data :is(section, #settlement):has(> p[aria-busy='true']) {
+  min-block-size: clamp(36rem, 68vw, 52rem);
+}
+.soc-data [data-soc-pending='compact'] {
+  min-block-size: 7rem;
+}
+.soc-data :is(#stocks, #population):has(> p[aria-busy='true']) {
+  min-block-size: 72rem;
+}
+@media (max-width: 720px) {
+  .soc-data [data-soc-pending='map'],
+  .soc-data :is(section, #settlement):has(> p[aria-busy='true']) {
+    min-block-size: 48rem;
+  }
+  .soc-data :is(#stocks, #population):has(> p[aria-busy='true']) {
+    min-block-size: 90rem;
+  }
+}
 .soc-data :is(button, summary, select, input, [role='slider'], a):focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;

@@ -1,5 +1,5 @@
 import TableScroll from './TableScroll.tsx'
-import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, memo, Suspense, useCallback, useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { chapterPath, published, type Place } from '../../model/atlas-sections.ts'
 import { globalView, magnify } from '../../model/earth/field.ts'
@@ -579,30 +579,10 @@ function CityContent({ desk, place }: { desk: DeskProps; place: Place }) {
 }
 
 export default function Cities(desk: DeskProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [ready, begin] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      (!('IntersectionObserver' in window) || ['#cities', '#urban'].includes(location.hash)),
-  )
-  useEffect(() => {
-    if (!ref.current || ready) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          begin(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '320px 0px' },
-    )
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [ready])
   const place = desk.countries.find((c) => c.id === desk.id)
   return (
-    <div ref={ref} className="soc-cities">
-      {ready && place ? (
+    <div className="soc-cities">
+      {place ? (
         <CityContent {...{ desk, place }} />
       ) : (
         <>

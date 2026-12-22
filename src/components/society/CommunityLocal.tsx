@@ -1,5 +1,5 @@
 import TableScroll from './TableScroll.tsx'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { divisions, localSources, localTitle } from '../../data/atlas/society/local.ts'
 import { acsDivisions, acsSources, localGeography, localAgeLink } from '../../data/atlas/society/us-local.ts'
@@ -589,35 +589,16 @@ function Loader({ id, scope, district, options }: { id: string; scope: string; d
 }
 
 export default function CommunityLocal({ id }: { id: string }) {
-  const host = useRef<HTMLElement>(null)
-  const [visible, ready] = useState(
-    () => typeof window !== 'undefined' && (!('IntersectionObserver' in window) || location.hash === '#local'),
-  )
   const query = useQuery()
   const scope = localScope({ id, query })
-  useEffect(() => {
-    if (!host.current || visible) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) ready(true)
-      },
-      { rootMargin: '500px' },
-    )
-    observer.observe(host.current)
-    return () => observer.disconnect()
-  }, [visible])
   return (
-    <section id="local" ref={host} className="community-block local-census">
+    <section id="local" className="community-block local-census">
       <div className="chapter">
         <h2>
           {localTitle({ id })} · {divisions[scope.scope].heading}
         </h2>
       </div>
-      {visible ? (
-        <Loader id={id} {...scope} key={scope.scope} />
-      ) : (
-        <p className="soc-caption">Local geography and census tables</p>
-      )}
+      <Loader id={id} {...scope} key={scope.scope} />
     </section>
   )
 }
