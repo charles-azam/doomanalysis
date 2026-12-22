@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react'
+import { lazy, useMemo, useState, type ReactNode } from 'react'
+import { AtlasPart } from '../AtlasPart.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { Europe } from './Europe.tsx'
 import { europeKeys, isEurope, silc, type EuropeKey } from '../../model/relations/europe.ts'
@@ -275,7 +276,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   return (
     <div className="relations politics">
       {isMemberMeasure(measure) ? (
-        <Suspense fallback={null}>
+        <AtlasPart title="Political representation">
           <Representation
             key={measure}
             id={id}
@@ -288,7 +289,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
             members={members}
             elections={list}
           />
-        </Suspense>
+        </AtlasPart>
       ) : isValues(measure) ? (
         <Civic id={id} choose={choose} countries={countries} measure={measure} pick={setMeasure} controls={controls} />
       ) : isEurope(measure) ? (
@@ -383,16 +384,16 @@ export default function Politics({ id, choose, countries }: DeskProps) {
         />
       )}
       {coalitions.data ? (
-        <Suspense fallback={null}>
+        <AtlasPart title="Elections and cabinets">
           <Coalitions key={id} id={id} name={name} book={coalitions.data} elections={list} />
-        </Suspense>
+        </AtlasPart>
       ) : (
         <Loading what="elections and cabinet starts" request={coalitions} />
       )}
       {id === 'CHE' && (
-        <Suspense fallback={null}>
+        <AtlasPart title="Swiss referendums">
           <Switzerland />
-        </Suspense>
+        </AtlasPart>
       )}
       {institutions.data ? (
         <Institutions data={institutions.data} key={id} />

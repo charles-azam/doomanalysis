@@ -1,31 +1,8 @@
-import { Component, Suspense, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { AtlasPart } from '../AtlasPart.tsx'
 import { useNearbySection } from '../earth/useNearbySection.ts'
 
 type Pending = { title: string; children: ReactNode }
-
-// Keep the rest of the atlas usable if a newly deployed bundle invalidates
-// the URL of an unopened chart.
-class ChartBoundary extends Component<Pending, { failed: boolean }> {
-  state = { failed: false }
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-  render() {
-    return this.state.failed ? (
-      <>
-        <h2>{this.props.title}</h2>
-        <p role="alert" className="sub">
-          Chart unavailable.{' '}
-          <button type="button" className="res-link" onClick={() => location.reload()}>
-            Reload this page
-          </button>
-        </p>
-      </>
-    ) : (
-      this.props.children
-    )
-  }
-}
 
 export function DeferredChart({ active, title, children }: { active: boolean } & Pending) {
   const waiting = (
@@ -38,9 +15,9 @@ export function DeferredChart({ active, title, children }: { active: boolean } &
   )
   if (!active) return waiting
   return (
-    <ChartBoundary title={title}>
-      <Suspense fallback={waiting}>{children}</Suspense>
-    </ChartBoundary>
+    <AtlasPart title={title} fallback={waiting}>
+      {children}
+    </AtlasPart>
   )
 }
 

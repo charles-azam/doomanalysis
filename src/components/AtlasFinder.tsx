@@ -156,10 +156,14 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
           ))}
         </div>
         {loaded === null && (
-          <p>
+          <p role="alert">
             The topic index did not load.{' '}
             <button type="button" onClick={() => library().then(load, () => load(null))}>
               Try again
+            </button>
+            {' · '}
+            <button type="button" onClick={() => location.reload()}>
+              Reload this page
             </button>
           </p>
         )}

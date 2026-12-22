@@ -1,4 +1,5 @@
-import { Suspense, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { AtlasPart } from '../AtlasPart.tsx'
 import { useNearbySection } from '../earth/useNearbySection.ts'
 
 // Keep each fragment navigable before its module and data arrive. A jump to
@@ -32,5 +33,11 @@ export default function Nearby({
       )}
     </section>
   )
-  return active ? <Suspense fallback={pending}>{children}</Suspense> : pending
+  return active ? (
+    <AtlasPart title={title} anchor={ids[0]} fallback={pending}>
+      {children}
+    </AtlasPart>
+  ) : (
+    pending
+  )
 }

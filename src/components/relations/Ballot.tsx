@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, useState } from 'react'
+import { AtlasPart } from '../AtlasPart.tsx'
 import { ballotProfile, profileCounts, profileHref, type Members } from '../../model/relations/representation.ts'
 import { indianElection } from '../../data/atlas/relations/india.ts'
 import { ballotMatches, coalitionHref, type CoalitionBook } from '../../model/relations/coalitions.ts'
@@ -408,9 +409,9 @@ export function Ballot({
         </p>
       )}
       {record.key === indianElection && (
-        <Suspense fallback={null}>
+        <AtlasPart title="Indian election results">
           <IndiaResults />
-        </Suspense>
+        </AtlasPart>
       )}
       <Recent rows={list} current={record.key} pick={pick} />
     </section>

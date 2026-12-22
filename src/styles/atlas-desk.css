@@ -140,3 +140,23 @@
     font-size: 3.25vw;
   }
 }
+
+.today .atlas-desk button.desk-reload {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+}
+@keyframes desk-delayed {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+.atlas-desk .desk-reopen {
+  animation: desk-delayed 10s step-end;
+}

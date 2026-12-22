@@ -1,5 +1,6 @@
 import { AtlasFinder } from './AtlasFinder.tsx'
-import { useEffect, useState, lazy, Suspense, type ComponentType } from 'react'
+import { useEffect, useState, lazy, type ComponentType } from 'react'
+import { AtlasLoading, AtlasPart } from './AtlasPart.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import { journeyLinks } from '../model/society/links.ts'
 import {
@@ -191,16 +192,16 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
           ),
         )}
       </nav>
-      <Suspense fallback={<p className="sub">Loading {title.toLowerCase()}…</p>}>
+      <AtlasPart key={chapter} title={title}>
         {country && Component ? (
           <>
             <Component key={turn} id={id} choose={choose} countries={countries} />
             <FollowChapterLink key={'link' + turn} />
           </>
         ) : (
-          <p className="sub">Loading {title.toLowerCase()}…</p>
+          <AtlasLoading title={title} />
         )}
-      </Suspense>
+      </AtlasPart>
       <div className="chapter desk-return">
         <a href={'/world/?country=' + id}>{country?.name} · Statistics →</a>
         <a href={'/economy/dependencies/?country=' + id}>Dependencies →</a>
