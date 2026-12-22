@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
@@ -97,7 +98,11 @@ function Distribution({
           onChange={(e) => search(e.target.value)}
         />
       )}
-      <div className="scroll community-list census-list" key={rank.key + filter + label}>
+      <TableScroll
+        label="census categories"
+        className="scroll community-list census-list"
+        key={rank.key + filter + label}
+      >
         <table aria-label={report.place + ', ' + topicNames[topic] + ', ' + report.year}>
           <thead>
             <tr>
@@ -153,7 +158,7 @@ function Distribution({
         {!matches.length && (
           <p className="soc-caption">{filter ? 'No matching labels.' : 'No categories in this slice.'}</p>
         )}
-      </div>
+      </TableScroll>
       <p className="soc-credit">
         {report.place} · <a href={href}>UNdata</a> · Source {mixed ? 'years' : 'year'} {report.editions.join(' & ')}
         {group.rows.some(([, n]) => !Number.isInteger(n)) && ' · Fractional estimates rounded for display'}
@@ -325,7 +330,11 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
             <summary>
               {label ? 'Places reporting “' + label + '”' : 'Browse by place and year'} · {list.length}
             </summary>
-            <div className="scroll census-places" onPointerLeave={() => show(undefined)}>
+            <TableScroll
+              label="countries with census records"
+              className="scroll census-places"
+              onPointerLeave={() => show(undefined)}
+            >
               {list.map((m) => (
                 <button
                   type="button"
@@ -340,7 +349,7 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
                   <small>{m.label}</small>
                 </button>
               ))}
-            </div>
+            </TableScroll>
           </details>
           <p className="soc-credit">
             Survey populations and questions vary.{' '}

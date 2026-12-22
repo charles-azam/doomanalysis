@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { chapterPath, published, type Place } from '../../model/atlas-sections.ts'
@@ -124,7 +125,7 @@ function CityPage({
 }) {
   const [size, extend] = useState(60)
   return (
-    <div className="scroll regional-scroll" onPointerLeave={() => show()}>
+    <TableScroll label="city list" className="scroll regional-scroll" onPointerLeave={() => show()}>
       <table>
         <thead>
           <tr>
@@ -189,7 +190,7 @@ function CityPage({
           Show {Math.min(80, rows.length - size)} more · {figure({ value: rows.length - size })} remaining
         </button>
       )}
-    </div>
+    </TableScroll>
   )
 }
 

@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -281,7 +282,7 @@ function CountryRanks({ view }: { view: View }) {
       <summary>
         {rows.length} reporting countries · {origins[origin]} · {year}
       </summary>
-      <div className="scroll community-list birth-all" key={rank.key}>
+      <TableScroll label="births by country" className="scroll community-list birth-all" key={rank.key}>
         <table>
           <thead>
             <tr>
@@ -317,7 +318,7 @@ function CountryRanks({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         Rate · Calculated births per woman, ages 15–49 · e estimated · p provisional · b series break · † small group. A
         dash means no compatible value.

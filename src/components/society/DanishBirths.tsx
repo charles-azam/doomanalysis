@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { figure, share } from '../../model/society/figures.ts'
 import {
@@ -56,7 +57,7 @@ function RateTable({ view }: { view: View }) {
   const pick = (key: string) => updateQuery({ [activeParam]: key, ...(book.reports[key] ? { dkAgeGroup: key } : {}) })
   return (
     <div>
-      <div className="scroll nordic-list">
+      <TableScroll label="origins in annual birth statistics" className="scroll nordic-list">
         <table>
           <thead>
             <tr>
@@ -91,7 +92,7 @@ function RateTable({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         <a href={href}>{rates ? 'FERT1' : 'FODIE'}</a> · {year} ·{' '}
         {rates
@@ -115,7 +116,7 @@ function AgeTable({ view }: { view: View }) {
   )
   return (
     <div>
-      <div className="scroll nordic-list">
+      <TableScroll label="origins in the fertility report" className="scroll nordic-list">
         <table>
           <thead>
             <tr>
@@ -144,7 +145,7 @@ function AgeTable({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         <a href={links.age}>Statistics Denmark · Table 1.8</a> · Selected origins and overlapping totals. The Lebanon
         row includes some stateless Palestinians.
@@ -191,6 +192,7 @@ function AgeCurve({ view }: { view: View }) {
         select={(dkBirthAge) => updateQuery({ dkBirthAge })}
         unit=""
         title="Births by age of mother"
+        axisLabel="age group"
         dateLabel={ageLabel}
         tickLabel={ageLabel}
         ticks={[15, 25, 35, 45]}

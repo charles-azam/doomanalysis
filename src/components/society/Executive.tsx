@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState, type PointerEvent } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -208,7 +209,7 @@ function Timeline({ view, book }: { view: AccessView; book: ExecutiveBook }) {
   const categories = (Object.keys(roles) as Role[]).filter((r) => observed.has(r))
   return (
     <>
-      <div className="scroll community-list executive-list">
+      <TableScroll label="executive access records" className="scroll community-list executive-list">
         <table aria-label={'National executive access in ' + view.state.name + ' according to EPR'}>
           <thead>
             <tr>
@@ -280,7 +281,7 @@ function Timeline({ view, book }: { view: AccessView; book: ExecutiveBook }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <div className="access-legend">
         {categories.map((role) => (
           <span key={role} title={roles[role][1]}>

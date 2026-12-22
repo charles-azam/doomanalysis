@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -85,7 +86,11 @@ function RegistryTable({
             : '“Both parents” counts people born in Sweden whose parents were both born in the named country.'}{' '}
         Columns overlap. A dash means no separate category.
       </p>
-      <div className="scroll migration-table registry-table" key={rank.key + search}>
+      <TableScroll
+        label="national register table"
+        className="scroll migration-table registry-table"
+        key={rank.key + search}
+      >
         <table>
           <thead>
             <tr>
@@ -128,7 +133,7 @@ function RegistryTable({
           </tbody>
         </table>
         {!rows.length && <p className="sub">No matches.</p>}
-      </div>
+      </TableScroll>
     </>
   )
 }
@@ -315,7 +320,11 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
           {figure({ value: observation?.unknownCitizen })} · Stateless {figure({ value: observation?.stateless })}
         </p>
       )}
-      <div className="scroll migration-table euro-table" key={rank.key + year}>
+      <TableScroll
+        label="European population comparison"
+        className="scroll migration-table euro-table"
+        key={rank.key + year}
+      >
         <table>
           <thead>
             <tr>
@@ -360,7 +369,7 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-credit">
         Eurostat · <a href={birthSeries}>migr_pop3ctb</a> & <a href={citizenshipSeries}>migr_pop1ctz</a> ·{' '}
         {europe.releases[0].slice(0, 10)} · Accessed 21 Dec 2026 · EU, EFTA & Türkiye. Each share divides the reported

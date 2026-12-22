@@ -14,8 +14,9 @@ export default function Pyramid({ profile, year }: { profile: PopulationProfile;
   const rows = ageRows({ table: profile.local, year })
   const reference = ageRows({ table, year: previous })
   const max = Math.ceil(Math.max(...[...rows, ...reference].flatMap((r) => [r.maleShare, r.femaleShare])))
-  const focus = Math.max(0, Math.min(20, hover ?? (params.has('age') ? Number(params.get('age')) : 14)))
-  const active = Number.isInteger(focus) ? focus : 14
+  const requested = params.has('age') ? Number(params.get('age')) : 14
+  const fixed = Number.isInteger(requested) && requested >= 0 && requested < rows.length ? requested : 14
+  const active = hover ?? fixed
   const selected = rows[active]
   const percent = (value: number) => figure({ value, decimals: 2, suffix: '%' })
   const percentOf = (value: number) => (value / max) * 100 + '%'
@@ -53,19 +54,22 @@ export default function Pyramid({ profile, year }: { profile: PopulationProfile;
       <div className="soc-pyramid" onPointerLeave={() => inspect(undefined)}>
         {rows.map((row, i) => {
           const other = reference[i]
-          const summary =
-            row.label +
-            ' years · ' +
-            figure({ value: row.male }) +
-            ' male · ' +
-            figure({ value: row.female }) +
-            ' female'
+          const summary = [
+            row.label + ' years',
+            year,
+            figure({ value: row.male }) + ' male (' + percent(row.maleShare) + ')',
+            figure({ value: row.female }) + ' female (' + percent(row.femaleShare) + ')',
+            label,
+            percent(other.maleShare) + ' male',
+            percent(other.femaleShare) + ' female',
+          ].join(' · ')
           return (
             <button
               type="button"
               className={i === active ? 'soc-active' : ''}
               key={row.label}
               aria-label={summary}
+              aria-pressed={i === fixed}
               onPointerEnter={() => inspect(i)}
               onClick={() => updateQuery({ age: i })}
               onFocus={() => inspect(i)}

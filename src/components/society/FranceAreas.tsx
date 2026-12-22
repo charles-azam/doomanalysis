@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState, useCallback, useMemo } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
@@ -182,7 +183,12 @@ function FrRanking({ view, show }: { view: View; show: (key?: string) => void })
           </a>
         )}
       </p>
-      <div className="scroll fr-list fr-places" key={rank.key} onPointerLeave={() => show()}>
+      <TableScroll
+        label="French departments"
+        className="scroll fr-list fr-places"
+        key={rank.key}
+        onPointerLeave={() => show()}
+      >
         <table>
           <thead>
             <tr>
@@ -219,7 +225,7 @@ function FrRanking({ view, show }: { view: View; show: (key?: string) => void })
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         ¹ France excluding Mayotte. {list.filter((r) => r.value != null).length} of 100 departments shown.
       </p>
@@ -274,7 +280,7 @@ function FormerResidence({ view }: { view: View }) {
         Each census wave asks residents about that date. People of any citizenship can move from abroad. Employment and
         education describe ages 25–54 at interview. Counts round to hundreds.
       </p>
-      <div className="scroll fr-list fr-prior">
+      <TableScroll label="previous places of residence" className="scroll fr-list fr-prior">
         <table>
           <thead>
             <tr>
@@ -318,7 +324,7 @@ function FormerResidence({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         These figures describe recent moves. They exclude people who stayed in France longer, unless they lived abroad
         on the reference date. The domestic comparison includes mainland and overseas France.

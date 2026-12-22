@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import { geoAzimuthalEqualArea, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
@@ -251,7 +252,12 @@ function ContactRows({
   )
   return (
     <div className="contact-totals">
-      <div className="scroll community-list contact-list" key={rank.key} onPointerLeave={() => hover(undefined)}>
+      <TableScroll
+        label="contact survey countries"
+        className="scroll community-list contact-list"
+        key={rank.key}
+        onPointerLeave={() => hover(undefined)}
+      >
         <table aria-label={surveyLabels[question] + ' · EU member states'}>
           <thead>
             <tr>
@@ -293,7 +299,7 @@ function ContactRows({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         Δ pp · Change in “yes” from May 2019 to spring 2023. DK · Don’t know. Percentages are weighted and rounded.
       </p>
@@ -337,7 +343,7 @@ function SampleTable({
       <p className="soc-caption">
         <a href={surveyFile(rows[0].answer)}>{legend}</a>
       </p>
-      <div className="scroll community-list">
+      <TableScroll label="survey estimates" className="scroll community-list">
         <table aria-label={title + ' in ' + country + ' and EU 27'}>
           <thead>
             <tr>
@@ -361,7 +367,7 @@ function SampleTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       {repeated.length > 0 && (
         <button type="button" className="census-term sample-zeros" aria-expanded={all} onClick={() => display(!all)}>
           {all ? 'Hide' : 'Show'} {repeated.length} labels rounded to 0% in both columns

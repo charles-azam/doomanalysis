@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useEffect, useRef, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
@@ -553,7 +554,12 @@ function FlowTable({ view, show }: { view: View; show: (id?: string) => void }) 
         value={term}
         onChange={(e) => search(e.target.value)}
       />
-      <div className="scroll annual-scroll" key={term + rank.key} onPointerLeave={() => show()}>
+      <TableScroll
+        label="annual migration records"
+        className="scroll annual-scroll"
+        key={term + rank.key}
+        onPointerLeave={() => show()}
+      >
         <table>
           <thead>
             <tr>
@@ -589,7 +595,7 @@ function FlowTable({ view, show }: { view: View; show: (id?: string) => void }) 
           </tbody>
         </table>
         {!sorted.length && <p className="sub">{term ? 'No matches.' : 'No partners reported individually.'}</p>}
-      </div>
+      </TableScroll>
     </div>
   )
 }

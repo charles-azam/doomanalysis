@@ -8,9 +8,28 @@
 .soc-data :is(section, aside, figure, div) {
   min-width: 0;
 }
-.soc-data :is(button, summary, select, [role='slider'], a):focus-visible {
+.soc-data :is(button, summary, select, input, [role='slider'], a):focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+}
+.soc-data .scroll .soc-bypass:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.soc-data .scroll .soc-bypass:focus {
+  display: block;
+  position: sticky;
+  inset: 0;
+  z-index: 8;
+  color: var(--link);
+  background-color: white;
+  padding: 0.4rem 0.65rem;
+  outline-offset: -2px;
+  max-width: 100%;
 }
 .soc-row,
 .soc-readout,

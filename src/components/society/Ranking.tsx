@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { MagnitudeScale } from '../../model/map-scale.ts'
 import type { Mark } from '../AtlasMap.tsx'
 import { useRanking } from '../useRanking.tsx'
+import TableScroll from './TableScroll.tsx'
 
 export default function Ranking({
   rows,
@@ -35,7 +36,7 @@ export default function Ranking({
       <div className="soc-rank-current">
         <h3>{selected ? selected.name : heading}</h3>
         {selected && (
-          <a href={href} title={selected.detail}>
+          <a href={href} title={selected.detail} aria-label={selected.name + ' · ' + selected.label + ' · Source'}>
             {selected.label}
           </a>
         )}
@@ -50,7 +51,7 @@ export default function Ranking({
       <p className="soc-caption">{caption}</p>
       <input
         type="search"
-        aria-label="Filter ranking"
+        aria-label={'Filter countries · ' + caption}
         placeholder="Find a country"
         value={filter}
         onChange={(e) => search(e.target.value)}
@@ -59,30 +60,38 @@ export default function Ranking({
         {rank.heading('name', 'Country', true)}
         {rank.heading('value', heading)}
       </div>
-      <div className="scroll soc-rank-scroll" key={term + rank.key} onPointerLeave={() => onPreview?.()}>
+      <TableScroll
+        label="country ranking"
+        className="scroll soc-rank-scroll"
+        key={term + rank.key}
+        onPointerLeave={() => onPreview?.()}
+      >
         {sorted.map((row) => (
           <div
             key={row.id}
             className={'soc-rank-row' + (row.id === chosen ? ' selected' : '')}
-            onPointerEnter={() => onPreview?.(row.id)}
+            onPointerEnter={(event) => {
+              if (event.pointerType !== 'touch') onPreview?.(row.id)
+            }}
           >
             <button
               type="button"
               onClick={() => onPick(row.id)}
               aria-pressed={row.id === chosen}
+              aria-label={row.rank + ' · ' + row.name + ' · ' + row.label}
               onFocus={() => onPreview?.(row.id)}
               onBlur={() => onPreview?.()}
             >
               <small>{row.rank}</small> {row.name}
             </button>
             {scale && <i aria-hidden="true" style={{ backgroundColor: scale.shade(row.value) }} />}
-            <a href={href} title={row.detail}>
+            <a href={href} title={row.detail} aria-label={row.name + ' · ' + row.label + ' · Source'}>
               {row.label}
             </a>
           </div>
         ))}
         {!matches.length && <p className="sub">No matches.</p>}
-      </div>
+      </TableScroll>
     </div>
   )
 }

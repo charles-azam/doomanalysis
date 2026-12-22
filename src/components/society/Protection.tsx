@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -84,7 +85,12 @@ function GlobalList({
     { name: (r) => r.name, value: (r) => r.count, part: (r) => r.part, local: (r) => r.local },
   )
   return (
-    <div className="scroll displacement-table" onPointerLeave={() => preview()} key={side + rank.key}>
+    <TableScroll
+      label="refugee and asylum records"
+      className="scroll displacement-table"
+      onPointerLeave={() => preview()}
+      key={side + rank.key}
+    >
       <table aria-label={title}>
         <thead>
           <tr>
@@ -137,7 +143,7 @@ function GlobalList({
         </tbody>
       </table>
       {!sorted.length && <p className="soc-caption">No positive count in this selection.</p>}
-    </div>
+    </TableScroll>
   )
 }
 

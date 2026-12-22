@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState, useRef, useEffect } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -288,7 +289,7 @@ function Nations({ view }: { view: View }) {
       <p>
         {enrollment[sex]} · Ages 25–54 · All education levels. Low-reliability estimates stay outside numeric rankings.
       </p>
-      <div className="scroll work-scroll">
+      <TableScroll label="national comparisons" className="scroll work-scroll">
         <table>
           <thead>
             <tr>
@@ -327,7 +328,7 @@ function Nations({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </details>
   )
 }

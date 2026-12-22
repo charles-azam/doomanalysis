@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState, type ReactNode } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { figure } from '../../model/society/figures.ts'
@@ -195,7 +196,7 @@ function OrderedOrigins({ view }: { view: Selection }) {
           ))}
         </select>
       </div>
-      <div className="scroll nordic-list" key={rank.key}>
+      <TableScroll label="employment and income records" className="scroll nordic-list" key={rank.key}>
         <table>
           <thead>
             <tr>
@@ -244,7 +245,7 @@ function OrderedOrigins({ view }: { view: Selection }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">Rows overlap. A dash means no estimate or fewer than 100 people.</p>
     </div>
   )

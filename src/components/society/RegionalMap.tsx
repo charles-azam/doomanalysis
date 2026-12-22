@@ -80,17 +80,17 @@ export default function RegionalMap({
   onInspect?: (row?: LocalReading) => void
 }) {
   const [view, move] = useState(initial)
-  const [highlight, inspect] = useState<LocalReading>()
+  const [highlight, inspect] = useState<string>()
   const show = useCallback(
     (row?: LocalReading) => {
-      inspect(row)
+      inspect(row?.area.id)
       onInspect?.(row)
     },
     [onInspect],
   )
   const drag = useRef<{ x: number; y: number; moving: boolean; view: View } | undefined>(undefined)
   const suppress = useRef(false)
-  const focus = highlight ?? preview ?? selected
+  const focus = (highlight ? rows.find((row) => row.area.id === highlight) : undefined) ?? preview ?? selected
   const { unit } = settings
   const { x, y, k } = view
   const w = 1800 / k,
@@ -134,7 +134,12 @@ export default function RegionalMap({
           >
             −
           </button>
-          <button type="button" disabled={k === initial.k} onClick={() => move(initial)}>
+          <button
+            type="button"
+            aria-label="Reset regional map zoom"
+            disabled={k === initial.k}
+            onClick={() => move(initial)}
+          >
             Reset
           </button>
           <button type="button" aria-label="Zoom into selected area" disabled={k >= 24} onClick={() => zoom(2)}>
@@ -144,7 +149,14 @@ export default function RegionalMap({
       </figcaption>
       <svg
         role="img"
-        aria-label={title + '. Use the area table to choose by name.'}
+        aria-label={
+          title +
+          ' · ' +
+          selected.area.name +
+          ' · ' +
+          areaText({ value: selected.value, unit }) +
+          '. Use the area table to choose by name.'
+        }
         viewBox={[x - w / 2, y - h / 2, w, h].join(' ')}
         onPointerLeave={() => show(undefined)}
         onPointerDown={(e) => {

@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
@@ -189,7 +190,12 @@ function Positions({
   return (
     <details className="soc-notes">
       <summary>Countries & dates · {mapped.length} mapped</summary>
-      <div className="scroll community-list faith-list" onPointerLeave={() => hover()} key={rank.key}>
+      <TableScroll
+        label="religion map observations"
+        className="scroll community-list faith-list"
+        onPointerLeave={() => hover()}
+        key={rank.key}
+      >
         <table aria-label="Mapped places, dates and values">
           <thead>
             <tr>
@@ -229,7 +235,7 @@ function Positions({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </details>
   )
 }

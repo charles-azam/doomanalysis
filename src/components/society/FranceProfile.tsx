@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -198,7 +199,7 @@ function Entries({ view }: { view: View }) {
         Immigrants by birthplace · Foreign citizens by nationality
         {shares ? ' · 2025 residents by immigrant birthplace' : ''}
       </p>
-      <div className="scroll fr-list" key={peer + rank.key + shares}>
+      <TableScroll label="entries to France" className="scroll fr-list" key={peer + rank.key + shares}>
         <table>
           <thead>
             <tr>
@@ -214,7 +215,7 @@ function Entries({ view }: { view: View }) {
             {rows.filter((r) => r.code !== peer && !frParts.includes(r.code)).map(render)}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         Selected countries published by <a href={frSources.entries}>Insee</a>. The two entry columns overlap. Neither
         records the previous address.
@@ -252,7 +253,7 @@ function Origins({ view }: { view: View }) {
         any age. Their origin follows the immigrant parent, or the father when both parents immigrated. Rows and columns
         overlap.
       </p>
-      <div className="scroll fr-list fr-origin-list">
+      <TableScroll label="origins and parents" className="scroll fr-list fr-origin-list">
         <table>
           <thead>
             <tr>
@@ -291,7 +292,7 @@ function Origins({ view }: { view: View }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p>
         <a href={frSources.stock}>Birthplace</a> and <a href={frSources.nationality}>nationality</a> are provisional
         population estimates for France. The <a href={frSources.parents}>parent survey</a> covers ordinary housing

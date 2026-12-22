@@ -35,6 +35,7 @@ export function Series({
   ticks,
   dateLabel = String,
   tickLabel = String,
+  axisLabel = 'year',
   zero = false,
 }: {
   years: number[]
@@ -48,10 +49,11 @@ export function Series({
   ticks?: number[]
   dateLabel?: (date: number) => string
   tickLabel?: (date: number) => string
+  axisLabel?: string
   zero?: boolean
 }) {
   const [hover, inspect] = useState<number>()
-  const active = hover ?? year
+  const active = hover != null && years.includes(hover) ? hover : year
   const selected = years.indexOf(year)
   const index = years.indexOf(active)
   const values = lines.flatMap((line) => line.values.filter((n): n is number => n != null))
@@ -78,7 +80,8 @@ export function Series({
   const valueText = (date: number) =>
     dateLabel(date) +
     ' · ' +
-    lines.map((line) => line.label + ' ' + format(line.values[years.indexOf(date)], true)).join(' · ')
+    lines.map((line) => line.label + ' ' + format(line.values[years.indexOf(date)], true)).join(' · ') +
+    (unit ? ' · ' + unit : '')
   return (
     <section className="soc-series" aria-label={title}>
       <div className="soc-readout">
@@ -98,7 +101,7 @@ export function Series({
         className="soc-chart"
         role="slider"
         tabIndex={0}
-        aria-label={title + ', change year'}
+        aria-label={title + ', change ' + axisLabel}
         aria-valuemin={years[0]}
         aria-valuemax={years[years.length - 1]}
         aria-valuenow={year}

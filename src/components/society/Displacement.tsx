@@ -1,3 +1,4 @@
+import TableScroll from './TableScroll.tsx'
 import { useState } from 'react'
 import { LebanonDisplacement } from './LebanonDisplacement.tsx'
 import { AtlasMap } from '../AtlasMap.tsx'
@@ -83,7 +84,11 @@ function Hazards({ view }: { view: View }) {
       )}
       {!!events.length && (
         <>
-          <div className="scroll displacement-table hazard-detail" key={rank.key + year + hazard}>
+          <TableScroll
+            label="disaster records"
+            className="scroll displacement-table hazard-detail"
+            key={rank.key + year + hazard}
+          >
             <table aria-label={name + ' disaster movements in ' + year}>
               <thead>
                 <tr>
@@ -111,7 +116,7 @@ function Hazards({ view }: { view: View }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
           <p className="soc-caption">
             Reporting year and event start can differ. Several rows can describe one disaster. The table counts moves,
             including evacuations.
@@ -282,7 +287,8 @@ function AnnualMap({ view }: { view: View }) {
             </details>
           )}
         </div>
-        <div
+        <TableScroll
+          label="internal displacement by country"
           className="scroll displacement-table"
           onPointerLeave={() => hover(undefined)}
           key={rank.key + year + cause + measure + rate + hazard}
@@ -339,7 +345,7 @@ function AnnualMap({ view }: { view: View }) {
             </tbody>
           </table>
           {!mapped.length && <p className="soc-caption">No matching reports for {year}.</p>}
-        </div>
+        </TableScroll>
       </div>
     </>
   )
