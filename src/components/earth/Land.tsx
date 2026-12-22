@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useMemo, useState } from 'react'
 import { useNearbySection } from './useNearbySection.ts'
 import { useRanking } from '../useRanking.tsx'
@@ -387,6 +388,7 @@ function GapTable({ countries, id, choose, atlas, crop }: DeskProps & { atlas?: 
 function LandAccount(props: DeskProps) {
   const { id, countries } = props
   const [year, date] = useState(() => Number(param({ key: 'year', values: years.map(String), fallback: '2024' })))
+  const related = localMaps({ id, year, query: new URLSearchParams(location.search) })
   const [current, focus] = useState(() =>
     param({ key: 'measure', values: Object.keys(landIndicators), fallback: 'cropland' }),
   )
@@ -441,8 +443,8 @@ function LandAccount(props: DeskProps) {
           <a href={faoterms.href}>{faoterms.label}</a>
         </div>
         <div className="earth-ties">
-          <a href={'/planet/forests/?country=' + id}>Forests →</a>
-          <a href={'/planet/water/?country=' + id + '&measure=4250#account'}>Agricultural withdrawals →</a>
+          <a href={related('forests')}>Forests →</a>
+          <a href={related('water') + '&measure=4250#account'}>Agricultural withdrawals →</a>
           {id === 'EGY' && <a href="/planet/water/?country=EGY&irrCrop=winter-wheat#irrigation">Water per crop →</a>}
         </div>
       </section>

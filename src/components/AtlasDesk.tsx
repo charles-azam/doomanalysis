@@ -2,6 +2,7 @@ import { AtlasFinder } from './AtlasFinder.tsx'
 import { useEffect, useState, lazy, type ComponentType } from 'react'
 import { AtlasLoading, AtlasPart } from './AtlasPart.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
+import { positionSuffix, selectedYear, sharedMap, yearSuffix } from '../model/atlas-period.ts'
 import { journeyLinks } from '../model/society/links.ts'
 import {
   published,
@@ -75,16 +76,13 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
   const [id, select] = useState('')
   const [turn, reset] = useState(0)
   const [where, setWhere] = useState('')
+  const [date, setDate] = useState(0)
   const [links, setLinks] = useState({ population: '', migration: '', relations: '' })
   useEffect(() => {
     function record() {
       const q = new URL(location.href).searchParams
-      const result = new URLSearchParams()
-      for (const k of ['lat', 'lon', 'view']) {
-        const v = q.get(k)
-        if (v) result.set(k, v)
-      }
-      setWhere(result.size ? '&' + result.toString() : '')
+      setWhere(positionSuffix({ query: q }))
+      setDate(selectedYear({ from: chapter, query: q, hash: location.hash }))
       const next = journeyLinks({ from: chapter, id, query: q, countries })
       setLinks((previous) =>
         previous.population === next.population &&
@@ -95,7 +93,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
       )
     }
     record()
-    const events = ['atlas-position', 'society:location', 'popstate']
+    const events = ['atlas-position', 'society:location', 'popstate', 'hashchange']
     for (const name of events) window.addEventListener(name, record)
     return () => {
       for (const name of events) window.removeEventListener(name, record)
@@ -122,9 +120,9 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
       (chapter === 'lebanon' ? 'Lebanon · Societies' : country?.name + ' · ' + title) + ' · Doom Analysis'
     for (const key of ['world', 'economy', 'industries']) {
       for (const a of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/' + key + '/"]'))
-        a.href = '/' + key + '/?country=' + id
+        a.href = '/' + key + '/?country=' + id + (key === 'world' ? yearSuffix({ to: key, year: date }) : '')
     }
-  }, [country, id, chapter, title])
+  }, [country, id, chapter, title, date])
   function choose(next: string) {
     if (next === id || chapter === 'lebanon' || !countries.some((p) => p.id === next)) return
     const url = changePlace({ url: new URL(location.href), id: next })
@@ -133,6 +131,21 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
   }
   const Component = subjects[chapter]
   const topicList = published.filter((key) => chapters[key][0] === book)
+  function chapterLink(to: Chapter) {
+    const start = chapterPath({ key: to, id })
+    if (!id) return start
+    const location = sharedMap.includes(to) ? where : ''
+    // These pages already carry the pair, product and the separate
+    // dates of migrant stocks and population estimates.
+    if (
+      (to === 'migration' || to === 'relations' || to === 'population') &&
+      ['migration', 'relations', 'population'].includes(chapter)
+    ) {
+      return start + location + links[to] + (links[to].includes('&year=') ? '' : yearSuffix({ to, year: date }))
+    }
+    const year = to === 'lebanon' && id !== 'LBN' ? 0 : date
+    return start + location + yearSuffix({ to, year })
+  }
   return (
     <div className="present atlas-desk">
       <div className="country-title desk-heading">
@@ -154,7 +167,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
         </h1>
         <AtlasFinder section={chapter} id={id} countries={countries} />
         <div>
-          <AtlasMenu active={book} id={id} where={where} />
+          <AtlasMenu active={book} id={id} where={where} year={date} />
           <a href={'/economy/profile/?country=' + id}>Economy →</a>
         </div>
       </div>
@@ -165,28 +178,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
               {chapters[key][1]}
             </strong>
           ) : (
-            <a
-              key={key}
-              className={key === 'lebanon' ? 'desk-study' : undefined}
-              href={
-                chapterPath({ key, id }) +
-                ([
-                  'climate',
-                  'population',
-                  'emissions',
-                  'exposure',
-                  'water',
-                  'storage',
-                  'land',
-                  'forests',
-                  'energy',
-                ].includes(key)
-                  ? where + (key === 'population' ? links.population : '')
-                  : key === 'relations' || key === 'migration'
-                    ? links[key]
-                    : '')
-              }
-            >
+            <a key={key} className={key === 'lebanon' ? 'desk-study' : undefined} href={chapterLink(key)}>
               {key === 'lebanon' ? 'Lebanon study' : chapters[key][1]}
             </a>
           ),
@@ -203,7 +195,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
         )}
       </AtlasPart>
       <div className="chapter desk-return">
-        <a href={'/world/?country=' + id}>{country?.name} · Statistics →</a>
+        <a href={'/world/?country=' + id + yearSuffix({ to: 'world', year: date })}>{country?.name} · Statistics →</a>
         <a href={'/economy/dependencies/?country=' + id}>Dependencies →</a>
         <a href={'/industries/?country=' + id}>Industries →</a>
       </div>

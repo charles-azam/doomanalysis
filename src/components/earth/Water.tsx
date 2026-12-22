@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useState } from 'react'
 import {
   annualSource,
@@ -218,6 +219,7 @@ export default function Water(props: DeskProps) {
     param({ key: 'measure', values: Object.keys(waterIndicators), fallback: '4550' }),
   )
   const name = countries.find((p) => p.id === id)!.name
+  const related = localMaps({ id, year, query: new URLSearchParams(location.search) })
   const data = useJSON<SeriesBook>(fileNames[id] ? datasetFile('water', id) : undefined)
   const records = data?.value
   const select = (key: string, when: number) => {
@@ -231,9 +233,9 @@ export default function Water(props: DeskProps) {
       <div className="earth-ties">
         <a href="#account">{name} · Water account ↓</a>
         <a href="#water-comparison">Country comparison ↓</a>
-        <a href={'/planet/storage/?country=' + id}>Reservoirs & aquifers →</a>
-        <a href={'/planet/exposure/?country=' + id + '&risk=spei12'}>Drought →</a>
-        <a href={'/planet/exposure/?country=' + id + '#flood'}>Flood exposure →</a>
+        <a href={related('storage')}>Reservoirs & aquifers →</a>
+        <a href={related('exposure') + '&risk=spei12'}>Drought →</a>
+        <a href={related('exposure', 0) + '#flood'}>Flood exposure →</a>
         <a href={id === 'EGY' ? '#irrigation' : '/planet/water/?country=EGY#irrigation'}>
           Egypt · Irrigation {id === 'EGY' ? '↓' : '→'}
         </a>
@@ -274,7 +276,7 @@ export default function Water(props: DeskProps) {
         )}
         <div className="earth-ties">
           <a href={'/industries/water/?country=' + id}>Water industry →</a>
-          {published.includes('land') && <a href={'/planet/land/?country=' + id}>Crop yields →</a>}
+          {published.includes('land') && <a href={related('land')}>Crop yields →</a>}
           <a href={'/industries/agriculture/?country=' + id}>Agriculture →</a>
           <a href={'/industries/electricity/?country=' + id}>Electricity →</a>
         </div>

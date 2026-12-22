@@ -116,6 +116,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   if (
     ![
       '#humidity-history',
+      '#climate-history',
       '#emissions-comparison',
       '#by-source',
       '#consumption',
@@ -181,6 +182,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#market',
       '#potential',
       '#registers',
+      '#euro-register',
       '#refugees',
       '#flows',
       '#outcomes',

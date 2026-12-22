@@ -1,4 +1,6 @@
 import { directory, type Section } from '../data/atlas/directory.ts'
+import { selectedYear, sharedMap, positionSuffix } from './atlas-period.ts'
+import { topicDate } from './atlas-search-dates.ts'
 import { chapterPath, chapters, type Chapter } from './atlas-sections.ts'
 
 export type NamedPlace = { id: string; name: string }
@@ -88,36 +90,31 @@ function mentions({ input, labels, names }: { input: string; labels: CountryTerm
     ),
   }
 }
-const maps: Section[] = [
-  'climate',
-  'emissions',
-  'exposure',
-  'water',
-  'storage',
-  'land',
-  'forests',
-  'energy',
-  'population',
-]
 const paired: Section[] = ['relations', 'migration', 'trade', 'dependencies', 'politics', 'world']
 const corridors: Section[] = ['relations', 'migration', 'trade']
 function destination({
   entry,
   home,
   other,
+  third,
+  asked,
+  continuing,
   url,
   current,
 }: {
   entry: Entry
   home: string
   other?: string
+  third?: string
+  asked: number
+  continuing: number
   url: URL
   current: SearchContext
 }) {
   const { key, target, place } = entry
   const country = place || home
   const page = isChapter(key) ? chapterPath({ key }) : routes[key][0]
-  if (key === 'industry' && target === 'robotics') return '/technologies/robotics/'
+  if (key === 'industry' && target === 'robotics') return asked ? undefined : '/technologies/robotics/'
   const result = new URL(key === 'industry' ? page + target + '/' : page, url.origin)
   const q = result.searchParams,
     old = url.searchParams
@@ -132,14 +129,16 @@ function destination({
       if (v && !q.has(k)) q.set(k, v)
     }
   }
-  if (same && maps.includes(current.section) && maps.includes(key)) {
-    const lat = old.get('lat'),
-      lon = old.get('lon')
-    if (lat && lon && Math.abs(Number(lat)) <= 90 && Math.abs(Number(lon)) <= 180) retain(['lat', 'lon'])
-    if (/^[-\d.,]+$/.test(old.get('view') ?? '')) retain(['view'])
+  if (
+    same &&
+    (sharedMap.includes(current.section) || current.section === 'oceans' || current.section === 'fuels') &&
+    (sharedMap.includes(key) || hash === 'aquaculture' || hash === 'basins')
+  ) {
+    new URLSearchParams(positionSuffix({ query: old })).forEach((value, k) => q.set(k, value))
   }
   if (other && other !== country && paired.includes(key) && !place)
     q.set(key === 'politics' ? 'peer' : key === 'world' ? 'compare' : 'partner', other)
+  if (third && key === 'relations' && (hash === 'resolution-register' || hash === 'votes')) q.set('rollPeer', third)
   if (same && corridors.includes(key) && corridors.includes(current.section)) {
     if (/^\d{4}$/.test(old.get('product') ?? '')) retain(['product'])
     if (current.section === 'trade' && key === 'relations') q.set('year', q.has('product') ? '2024' : '2025')
@@ -150,10 +149,18 @@ function destination({
     )
       retain(['year'])
   }
-  if (same && key === current.section && ['world', 'relations', 'migration', 'population'].includes(key))
-    retain(['year'])
-  if (same && key === 'land' && key === current.section) retain(['crop', 'inputs', 'supply'])
+  if (same && key === 'land' && key === current.section) retain(['crop', 'inputs', 'supply', 'rice', 'surface'])
   if (same && key === 'world' && key === current.section && old.get('view') === 'map') retain(['view'])
+  const date = asked || (same ? continuing : 0)
+  if (date) {
+    const field = topicDate({ key, link: result, year: date })
+    if (asked && !field) return
+    if (field && (asked || (!q.has(field) && !q.has('period')))) {
+      q.set(field, String(date))
+      if (asked && key === 'climate' && field === 'year') result.hash = 'climate-history'
+      if (asked && key === 'land' && field === 'harvest' && q.has('crop')) result.hash = 'harvest'
+    }
+  }
   return result.pathname + result.search + result.hash
 }
 function match({ term, text }: { term: string; text: string }) {
@@ -165,19 +172,39 @@ export function makeFinder(current: SearchContext) {
   const names = new Map(current.countries.map((p) => [p.id, p.name]))
   const labels = countryMatcher(current.countries)
   return ({ input, url }: { input: string; url: URL }) => {
-    const { ids, terms } = mentions({ input, labels, names })
+    const { ids, terms: parts } = mentions({ input, labels, names })
+    const dates = parts.filter((s) => /^\d{4}$/.test(s) && Number(s) >= 1750 && Number(s) <= 2026)
+    const asked = dates.length === 1 ? Number(dates[0]) : 0
+    const terms = asked ? parts.filter((t) => t !== dates[0]) : parts
+    const continuing =
+      isChapter(current.section) || current.section === 'world'
+        ? selectedYear({ from: current.section, query: url.searchParams, hash: url.hash })
+        : 0
     const home = ids[0] ?? current.id
     const prev = ['partner', 'peer', 'compare']
       .map((k) => url.searchParams.get(k))
       .find((k) => k && names.has(k) && k !== home)
     const other = ids[1] ?? (home === current.id && !ids.length ? (prev ?? undefined) : undefined)
+    const previousPeer = current.section === 'relations' && !ids.length ? url.searchParams.get('rollPeer') : ''
+    const savedPeer =
+      previousPeer && names.has(previousPeer) && previousPeer !== home && previousPeer !== other
+        ? previousPeer
+        : undefined
+    const third = ids[2] ?? savedPeer
+    const otherLabel = other ? names.get(other) + (third ? ' · ' + names.get(third) : '') : undefined
+    const triple = ids.length === 3 && terms.some((term) => /^(vot|un$|agreement|resolution)/.test(term))
     const label = names.get(home) ?? 'World'
     const phrase = terms.join(' ')
-    const browsing = !terms.length && ids.length < 2
+    const browsing = !terms.length && ids.length < 2 && !asked
     const results: Topic[] = []
     for (const entry of entries) {
       const { key, title, place, heading, corpus, category } = entry
       if (place && ids.length && home !== place) continue
+      // Broad queries on national water use shouldn't resolve to peace treaty provisions
+      // or historical irrigation surveys to a different crop's harvest.
+      if (phrase === 'water' && entry.target.endsWith('#peacemaking')) continue
+      if (asked && entry.target.startsWith('crop=') && terms.some((t) => /^(irrig|yield|potential|rain)/.test(t)))
+        continue
       if (ids.length > 1 && (!paired.includes(key) || place)) continue
       let score = 0
       let valid = true
@@ -201,7 +228,10 @@ export function makeFinder(current: SearchContext) {
       if (place === home) score += ids.length ? (terms.length ? 25 : 12) : terms.length ? 4 : 2
       if (ids.length && key === 'water' && entry.target === '#account' && phrase === 'water') score += 28
       if (!phrase && ids[0] === 'LBN' && key === 'lebanon') score += 5
-      if (ids.length > 2) continue
+      if (ids.length > 2 && !(triple && key === 'relations' && entry.target === '#resolution-register')) continue
+      if (asked && phrase === 'heat' && entry.target === 'risk=tmax35') score += 32
+      if (phrase === 'drought' && entry.target === 'risk=spei03') score += 18
+      if (asked && entry.target === '#history' && home === 'LBN' && !phrase) score += 16
       if (ids.length > 1) score += key === 'relations' ? 8 : key === 'trade' ? 6 : key === 'migration' ? 3 : 0
       if (key === current.section) score += terms.length ? 1 : ids.length ? 0 : 8
       if (
@@ -212,10 +242,28 @@ export function makeFinder(current: SearchContext) {
         chapters[key][0] === chapters[current.section][0]
       )
         score += 1
-      const href = destination({ entry, home, other, url, current })
+      const href = destination({ entry, home, other, third, asked, continuing, url, current })
+      if (!href) continue
       const name = place ? (names.get(place) ?? place) : label
-      const pair = other && paired.includes(key) && !place ? ' ↔ ' + names.get(other) : ''
-      results.push({ title, category: titleFor(key), href, key, label: key === 'industry' ? '' : name + pair, score })
+      const pair =
+        other && paired.includes(key) && !place
+          ? ' ↔ ' + (href.includes('rollPeer=') ? otherLabel : names.get(other))
+          : ''
+      const datedTitle = !asked
+        ? title
+        : key === 'land' && href.endsWith('#harvest')
+          ? title.replace('yields & irrigation', 'harvest')
+          : key === 'fuels'
+            ? title.replace(' & reserves', '')
+            : title
+      results.push({
+        title: asked ? datedTitle + ' · ' + asked : title,
+        category: titleFor(key),
+        href,
+        key,
+        label: key === 'industry' ? '' : name + pair,
+        score,
+      })
     }
     const sorted = results.sort((a, b) => b.score - a.score)
     // Keep an empty search useful as a table of contents. The compact view
@@ -229,6 +277,6 @@ export function makeFinder(current: SearchContext) {
           return n <= 1 || item.score >= 10
         })
       : sorted
-    return { items, count: sorted.length, browsing, place: label, other: other ? names.get(other) : undefined }
+    return { items, count: sorted.length, browsing, place: label, other: otherLabel, asked }
   }
 }

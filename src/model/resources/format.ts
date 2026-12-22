@@ -1,3 +1,4 @@
+import { changesDate } from '../atlas-period.ts'
 const short = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 })
 const regular = new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
 
@@ -48,7 +49,10 @@ export function resourceLink({ from, values, section }: Changes & { from: URL })
 }
 export function share(changes: Changes) {
   const url = resourceLink({ from: new URL(location.href), ...changes })
-  if (url.href !== location.href) history.replaceState(history.state, '', url)
+  if (url.href !== location.href) {
+    history.replaceState(history.state, '', url)
+    if (changesDate(changes.values)) window.dispatchEvent(new Event('atlas-position'))
+  }
 }
 export function replace(values: Changes['values']) {
   share({ values })

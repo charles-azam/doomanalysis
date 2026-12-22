@@ -1,3 +1,4 @@
+import { forestYears as years } from '../atlas-period.ts'
 import type { Indicators, Indicator } from './national.ts'
 import type { SeriesBook } from './observations.ts'
 import { changeDates } from './observations.ts'
@@ -8,7 +9,7 @@ export const assessmentFiles =
 export const forestTerms = 'https://www.fao.org/4/cc4691en/cc4691en.pdf'
 export const woodArchive = 'https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip'
 export const forestry = 'https://www.fao.org/faostat/en/#data/FO'
-export const years = [2025, 2020, 2015, 2010, 2000, 1990]
+export { years }
 const stocks = [0, 0.5, 2, 10, 50, 100, 300, 800]
 const shares = [0, 5, 10, 20, 40, 60, 80, 100]
 const logs = [0, 0.1, 1, 5, 20, 50, 100, 250, 500]

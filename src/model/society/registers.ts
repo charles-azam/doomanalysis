@@ -113,6 +113,40 @@ export function comparable({ record }: { record?: ComparisonYear }) {
   }
 }
 
+export function nationalSource({ id, year, field }: { id: RegistryId; year: number; field: string }) {
+  const column = columns({ id, year, aggregate: true, parents: false }).find((c) => c.field === field)
+  if (!column) throw new Error('Unknown national register field ' + field)
+  return column.href
+}
+
+// Use Eurostat's own unknown rows. A national country-detail category called
+// “unknown” can differ from Eurostat's even when both resident totals agree.
+export function registerComparison({ id, year, data }: { id: string; year: number; data: Registers }) {
+  if (id !== 'DNK' && id !== 'SWE') return
+  const nationalYear = id === 'SWE' ? year - 1 : year
+  const { years, summary } = data[id]
+  const index = years.indexOf(nationalYear)
+  const record = data.europe.places[id]?.[year]
+  const eu = comparable({ record })
+  if (index < 0 || !record || !eu || eu.total !== summary.residents[index]) return
+  const check = ({ field, reported, unknown }: { field: 'citizens' | 'born'; reported: number; unknown?: number }) => {
+    const national = summary[field]?.[index]
+    if (unknown == null || national !== reported + unknown) return
+    return { national, reported, unknown, href: nationalSource({ id, year: nationalYear, field }) }
+  }
+  const citizenship = check({ field: 'citizens', reported: eu.nonCitizen, unknown: record.unknownCitizen })
+  if (!citizenship) return
+  const birthplace =
+    id === 'SWE' ? check({ field: 'born', reported: eu.foreign, unknown: record.unknownBirth }) : undefined
+  return {
+    date: (id === 'SWE' ? '31 Dec ' : '1 Jan ') + nationalYear,
+    residents: eu.total,
+    href: nationalSource({ id, year: nationalYear, field: 'residents' }),
+    citizenship,
+    birthplace,
+  }
+}
+
 // Migrant stock covers both directions worldwide. Only these registries
 // publish the two compatible resident denominators in this Eurostat extract.
 export const registerPlaces = [
@@ -164,7 +198,7 @@ export function nationalView({ id, query, anchor }: { id: string; query: URLSear
   const detail = anchor === '#nordic-register' || anchor === '#nordic-fertility'
   const active: RegistryId = requested === 'SWE' || requested === 'DNK' ? requested : id === 'SWE' ? 'SWE' : 'DNK'
   const expanded = nordic || detail || query.has('registry') || query.has('registerYear')
-  const display = registerPlaces.includes(id) || expanded || query.has('euroYear')
+  const display = registerPlaces.includes(id) || expanded || anchor === '#euro-register' || query.has('euroYear')
   return { active, nordic, expanded, display }
 }
 

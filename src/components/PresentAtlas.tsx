@@ -261,7 +261,7 @@ export function PresentAtlas() {
             <h1 ref={map ? heading : null} tabIndex={-1}>
               World atlas
             </h1>
-            <AtlasMenu active="world" id={id} short />
+            <AtlasMenu active="world" id={id} year={year} short />
             {map && <AtlasFinder section="world" id={id} countries={rows} />}
             {pinned && !query.trim() && (
               <button className="pinned-country" type="button" onClick={() => pick(id)}>
@@ -429,7 +429,7 @@ export function PresentAtlas() {
             {!map && <AtlasFinder section="world" id={id} countries={rows} />}
             <div className="country-alternatives">
               <a href="#profile">Statistics ↓</a>
-              <AtlasMenu active="world" id={id} short />
+              <AtlasMenu active="world" id={id} year={year} short />
               <a href={'/economy/profile/?country=' + id}>Economy →</a>
               <a href={'/economy/?country=' + id}>Trade →</a>
             </div>

@@ -16,7 +16,8 @@ import {
   type WeatherPoint,
 } from '../../model/earth/weather.ts'
 import { cellAt, clamp, compass, param, pointFor, updateSearch } from '../../model/earth/field.ts'
-import { published, chapterPath } from '../../model/atlas-sections.ts'
+import { localMaps } from '../../model/atlas-period.ts'
+import { published } from '../../model/atlas-sections.ts'
 import { useRanking } from '../useRanking.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import Series, { type Line } from './Series.tsx'
@@ -331,6 +332,7 @@ export default function Climate(props: DeskProps) {
   const locality = new URLSearchParams({ country: id, lat: String(point[1]), lon: String(point[0]) })
   const zoom = new URL(location.href).searchParams.get('view')
   if (zoom) locality.set('view', zoom)
+  const related = localMaps({ id, query: locality, year })
   const heading = (
     <select
       className="earth-choose"
@@ -424,7 +426,7 @@ export default function Climate(props: DeskProps) {
         {(['water', 'land', 'forests', 'population'] as const).map(
           (key) =>
             published.includes(key) && (
-              <a key={key} href={chapterPath({ key }) + '?' + locality.toString()}>
+              <a key={key} href={related(key)}>
                 {
                   {
                     water: 'Water supply',
@@ -449,7 +451,7 @@ export default function Climate(props: DeskProps) {
           Disaster displacement →
         </a>
       </div>
-      <section className="earth-block">
+      <section className="earth-block" id="climate-history">
         <header>
           <h2>{nation} and the selected cell</h2>
           <select aria-label="Comparison year" value={year} onChange={(e) => selectYear(Number(e.target.value))}>

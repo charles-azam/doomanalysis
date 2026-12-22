@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -285,7 +286,10 @@ export default function StoredWater(props: DeskProps) {
       updateSearch({ observed: next })
     }
   }
-  const latestUrl = new URLSearchParams({ country: id, lat: String(start[1]), lon: String(start[0]) })
+  const pinnedQuery = new URLSearchParams(url.search)
+  pinnedQuery.set('lat', String(start[1]))
+  pinnedQuery.set('lon', String(start[0]))
+  const related = localMaps({ id, query: pinnedQuery, year: Number(selected.slice(0, 4)) })
   return (
     <div id="basin-storage">
       <FieldMap
@@ -431,8 +435,8 @@ export default function StoredWater(props: DeskProps) {
         </details>
       </div>
       <div className="store-nav">
-        <a href={'/planet/water/?' + latestUrl.toString()}>River basins →</a>
-        <a href={'/planet/exposure/?' + latestUrl.toString() + '&risk=spei12'}>Drought →</a>
+        <a href={related('water')}>River basins →</a>
+        <a href={related('exposure') + '&risk=spei12'}>Drought →</a>
       </div>
     </div>
   )

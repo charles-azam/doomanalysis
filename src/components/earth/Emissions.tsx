@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -39,6 +40,7 @@ type CountryProps = {
   map: (k: string, y: number) => void
 }
 function Comparison({ data, selection: { family, current, year, metric, years }, name, id, pick, map }: CountryProps) {
+  const related = localMaps({ id, year, query: new URLSearchParams(location.search) })
   const order = useRanking('value')
   const rows = contributions({ data, year, family })
   const sorted = order.sort(rows, { name: (r) => r.name, value: (r) => r.value, share: (r) => r.share })
@@ -217,22 +219,22 @@ function Comparison({ data, selection: { family, current, year, metric, years },
               </p>
               <div className="earth-credit">
                 <a href={'/industries/energy/?country=' + id + '#balance'}>Energy balance →</a>
-                <a href={'/planet/fuels/?country=' + id}>Fossil resources →</a>
+                <a href={related('fuels')}>Fossil resources →</a>
                 <a href={'/economy/?country=' + id}>Trade →</a>
               </div>
             </>
           )}
           {land && (
             <div className="earth-credit">
-              <a href={'/planet/forests/?country=' + id + '#inventory'}>Forest stock →</a>
-              <a href={'/planet/land/?country=' + id + '#land-account'}>Land use →</a>
+              <a href={related('forests') + '#inventory'}>Forest stock →</a>
+              <a href={related('land') + '#land-account'}>Land use →</a>
             </div>
           )}
           {edgar && (
             <div className="earth-credit">
               <a href={'/industries/agriculture/?country=' + id}>Agriculture →</a>
               <a href={'/industries/fertilizers/?country=' + id}>Fertilizers →</a>
-              <a href={'/planet/fuels/?country=' + id}>Oil & gas →</a>
+              <a href={related('fuels')}>Oil & gas →</a>
             </div>
           )}
         </div>

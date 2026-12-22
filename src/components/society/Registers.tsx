@@ -9,7 +9,9 @@ import {
   comparable,
   denmark,
   nationalLabels,
+  nationalSource,
   nationalView,
+  registerComparison,
   registerPlaces,
   sweden,
   type RegistryId,
@@ -196,7 +198,9 @@ function National({ id, data }: { id: RegistryId; data: Register }) {
         </div>
       </div>
       <p className="soc-caption">
-        The rows use different definitions and can overlap. Select a row to trace it over time.
+        Rows can overlap. “Foreign citizens” includes stateless people and people with unknown citizenship.{' '}
+        {id === 'SWE' && '“Foreign-born” includes unknown birthplaces. '}
+        <a href="#euro-register">Eurostat lists unknowns separately.</a>
       </p>
       <div className="soc-columns">
         <table className="registry-totals">
@@ -235,7 +239,10 @@ function National({ id, data }: { id: RegistryId; data: Register }) {
           years={data.years}
           select={yearFor}
           unit={unit === 'share' ? '% of residents' : 'people'}
-          lines={[{ label: metric.label, values, href: metric.href }]}
+          lines={[
+            { label: metric.label, values, href: (date) => nationalSource({ id, year: date, field: metric.field }) },
+          ]}
+          dateLabel={(y) => date + y}
           format={(v, full) => stockFigure(v, unit, full)}
         />
       </div>
@@ -276,9 +283,10 @@ function National({ id, data }: { id: RegistryId; data: Register }) {
   )
 }
 
-function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: NationalData['europe'] }) {
+function EuropeanComparison({ desk, data }: { desk: DeskProps; data: NationalData }) {
   const params = useQuery()
   const rank = useRanking('foreignShare')
+  const { europe } = data
   const year = yearIn({ requested: params.get('euroYear'), available: europe.years })
   const options = desk.countries.flatMap(({ id, name }) => {
     const record = comparable({ record: europe.places[id]?.[year] })
@@ -294,8 +302,9 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
   })
   const local = options.find((r) => r.id === desk.id)
   const observation = europe.places[desk.id]?.[year]
+  const check = registerComparison({ id: desk.id, year, data })
   return (
-    <section className="euro-register">
+    <section id="euro-register" className="euro-register">
       <div className="soc-row">
         <h3>Europe · Same date, two definitions</h3>
         <select
@@ -317,11 +326,39 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
         <a href={birthSeries}>Born abroad</a> · <a href={citizenshipSeries}>Foreign citizens and stateless people</a> ·{' '}
         {rows.length} places with matching resident totals
       </p>
-      {local && (
+      {local && check ? (
         <p className="soc-caption">
-          {local.name} · Unknown birthplace {figure({ value: observation?.unknownBirth })} · Unknown citizenship{' '}
-          {figure({ value: observation?.unknownCitizen })} · Stateless {figure({ value: observation?.stateless })}
+          <b>{local.name}</b> · <a href={check.href}>Register {check.date}</a> and{' '}
+          <a href={citizenshipSeries}>Eurostat 1 Jan {year}</a> ·{' '}
+          <a href={check.href}>{figure({ value: check.residents })} residents</a> in both
+          <br />
+          <a href={check.citizenship.href}>{figure({ value: check.citizenship.national })} “foreign citizens”</a> ={' '}
+          <a href={citizenshipSeries}>
+            {figure({ value: check.citizenship.reported })} foreign or stateless
+            {observation?.stateless != null && ' (' + figure({ value: observation.stateless }) + ' stateless)'}
+          </a>{' '}
+          + <a href={citizenshipSeries}>{figure({ value: check.citizenship.unknown })} unknown citizenship</a>
+          {check.birthplace ? (
+            <>
+              <br />
+              <a href={check.birthplace.href}>{figure({ value: check.birthplace.national })} “foreign-born”</a> ={' '}
+              <a href={birthSeries}>{figure({ value: check.birthplace.reported })} born abroad</a> +{' '}
+              <a href={birthSeries}>{figure({ value: check.birthplace.unknown })} unknown birthplace</a>
+            </>
+          ) : (
+            <>
+              {' '}
+              · <a href={birthSeries}>{figure({ value: observation?.unknownBirth })} unknown birthplace</a>
+            </>
+          )}
         </p>
+      ) : (
+        local && (
+          <p className="soc-caption">
+            {local.name} · Unknown birthplace {figure({ value: observation?.unknownBirth })} · Unknown citizenship{' '}
+            {figure({ value: observation?.unknownCitizen })} · Stateless {figure({ value: observation?.stateless })}
+          </p>
+        )
       )}
       <TableScroll
         label="European population comparison"
@@ -429,7 +466,7 @@ function Content({ desk, anchor }: { desk: DeskProps; anchor: string }) {
           <FranceProfile {...desk} />
         </Suspense>
       )}
-      <EuropeanComparison desk={desk} europe={result.data.europe} />
+      <EuropeanComparison desk={desk} data={result.data} />
       {!nordic && (
         <Comparison initial={expanded} key={desk.id}>
           {register}

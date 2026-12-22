@@ -19,7 +19,9 @@ import {
   columns,
   comparable,
   danishFertilityLink,
+  nationalSource,
   nationalView,
+  registerComparison,
   registerLink,
   registerPlaces,
   type Registers,
@@ -195,6 +197,65 @@ test('Eurostat comparisons require compatible denominators and retain suppressio
   assert.equal(places.SWE[2025].unknownBirth, 1_192)
 })
 
+test('National registers reconcile with the separate Eurostat unknown cells on every paired date', () => {
+  for (const id of ['SWE', 'DNK'] as const) {
+    const national = registers[id]
+    for (const year of registers.europe.years) {
+      const current = registerComparison({ id, year, data: registers })
+      assert.ok(current)
+      const index = national.years.indexOf(id === 'SWE' ? year - 1 : year)
+      const eu = registers.europe.places[id][year]
+      assert.equal(current.residents, national.summary.residents[index])
+      assert.equal(current.residents, eu.citizenTotal)
+      assert.equal(current.citizenship.national, eu.nonCitizen! + eu.unknownCitizen!)
+      assert.equal(current.citizenship.reported, eu.nonCitizen)
+      assert.equal(current.citizenship.unknown, eu.unknownCitizen)
+      assert.equal(eu.stateless, national.rows[id === 'SWE' ? 'ÖSL' : '5103'].citizens[index])
+      if (id === 'SWE') assert.equal(current.birthplace?.national, eu.foreign! + eu.unknownBirth!)
+      else assert.equal(current.birthplace, undefined)
+    }
+    // Neither 31 Dec 2025 nor 1 Jan 2026 has a paired Eurostat observation yet.
+    assert.equal(registerComparison({ id, year: 2026, data: registers }), undefined)
+  }
+  const swe = registerComparison({ id: 'SWE', year: 2025, data: registers })!
+  assert.equal(swe.date, '31 Dec 2024')
+  assert.equal(swe.residents, 10_587_710)
+  assert.equal(swe.citizenship.national, 831_813)
+  assert.equal(swe.citizenship.unknown, 8_937)
+  assert.equal(swe.birthplace?.national, 2_200_238)
+  assert.match(swe.citizenship.href, /4012/)
+  assert.match(swe.birthplace!.href, /4824/)
+  assert.match(nationalSource({ id: 'SWE', year: 2025, field: 'citizens' }), /6647/)
+  assert.match(nationalSource({ id: 'SWE', year: 2025, field: 'born' }), /6648/)
+  const dk = registerComparison({ id: 'DNK', year: 2025, data: registers })!
+  assert.equal(dk.date, '1 Jan 2025')
+  assert.equal(dk.residents, 5_992_734)
+  assert.equal(dk.citizenship.national, 677_547)
+  assert.equal(dk.citizenship.unknown, 38)
+  assert.match(dk.citizenship.href, /FOLK1D/)
+  // The detailed national label "Not stated" and Eurostat's "Unknown" can differ.
+  assert.equal(registers.DNK.rows['5999'].citizens[5], 47)
+  assert.equal(registerComparison({ id: 'DNK', year: 2024, data: registers })?.citizenship.unknown, 50)
+})
+
+test('No reconciliation if bases differ, the total fails or an unknown category is absent', () => {
+  const data = structuredClone(registers)
+  const check = () => registerComparison({ id: 'SWE', year: 2025, data })
+  const row = data.europe.places.SWE[2025]
+  assert.equal(registerComparison({ id: 'CHE', year: 2025, data }), undefined)
+  row.citizenTotal = row.birthTotal = 10_000_000
+  assert.equal(check(), undefined)
+  row.citizenTotal = row.birthTotal = 10_587_710
+  row.unknownCitizen = 0
+  assert.equal(check(), undefined)
+  row.nonCitizen = 831_813
+  assert.equal(check()?.citizenship.unknown, 0)
+  delete row.unknownBirth
+  assert.equal(check()?.birthplace, undefined)
+  delete row.unknownCitizen
+  assert.equal(check(), undefined)
+})
+
 test('Community links and register visibility follow published geographic coverage', () => {
   assert.deepEqual(registerPlaces, Object.keys(registers.europe.places).sort())
   for (const id of ['SWE', 'DNK', 'FRA', 'LBN', 'GBR', 'USA']) {
@@ -208,6 +269,7 @@ test('Community links and register visibility follow published geographic covera
   }
   assert.equal(nationalView({ id: 'FRA', query: new URLSearchParams('registry=SWE'), anchor: '' }).expanded, true)
   assert.equal(nationalView({ id: 'USA', query: new URLSearchParams(), anchor: '#nordic-register' }).display, true)
+  assert.equal(nationalView({ id: 'USA', query: new URLSearchParams(), anchor: '#euro-register' }).display, true)
 })
 
 test('Fertility links leave the Swedish comparison for Denmark without losing the selected pair or date', () => {

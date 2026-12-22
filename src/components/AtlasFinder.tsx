@@ -76,7 +76,7 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
             ref={input}
             role="combobox"
             aria-label="Find a topic or country"
-            placeholder="Try “Egypt water” or “GDP”"
+            placeholder="Try “Egypt water 2020”"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -169,16 +169,20 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
         )}
         {result && !items.length && (
           <p>
-            No matching topic. Try a country and one term, such as{' '}
+            {result.asked
+              ? 'No matching chart for ' + result.asked + '. '
+              : 'No matching topic. Try a country and one term, such as '}
             <button
               type="button"
               onClick={() => {
-                search('Egypt water')
+                search(
+                  result.asked ? query.replace(new RegExp('\\b' + result.asked + '\\b'), '').trim() : 'Egypt water',
+                )
                 mark(0)
                 input.current?.focus()
               }}
             >
-              Egypt water
+              {result.asked ? 'Remove the year' : 'Egypt water'}
             </button>
             .
           </p>

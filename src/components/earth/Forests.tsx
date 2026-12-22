@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import {
@@ -261,6 +262,7 @@ export default function Forests(props: DeskProps) {
     resolve({ key: current, date: Number(new URL(location.href).searchParams.get('year')) }),
   )
   const choice = inventory(current)
+  const related = localMaps({ id, year, query: new URLSearchParams(location.search) })
   const [inventoryYear, selectInventoryYear] = useState(() =>
     Number(param({ key: 'inventory', values: years.map(String), fallback: '2025' })),
   )
@@ -312,9 +314,11 @@ export default function Forests(props: DeskProps) {
         <a href="#forest-comparison">Country comparison ↓</a>
         <a href="#timber">Growth & removals ↓</a>
         <a href="#removals">Wood production ↓</a>
-        <a href={'/planet/exposure/?country=' + id + '&risk=forestFire&unit=absolute'}>Forest fires →</a>
-        {published.includes('land') && <a href={'/planet/land/?country=' + id}>Cropland →</a>}
-        <a href={'/planet/emissions/?country=' + id + '&measure=landUse&year=' + year + '#by-source'}>Land-use CO₂ →</a>
+        <a href={related('exposure', year >= 2001 && year <= 2020 ? year : 0) + '&risk=forestFire&unit=absolute'}>
+          Forest fires →
+        </a>
+        {published.includes('land') && <a href={related('land')}>Cropland →</a>}
+        <a href={related('emissions') + '&measure=landUse#by-source'}>Land-use CO₂ →</a>
         <a href={'/industries/forestry/?country=' + id}>Forestry & pulp →</a>
       </div>
       <section className="earth-block" id="inventory">

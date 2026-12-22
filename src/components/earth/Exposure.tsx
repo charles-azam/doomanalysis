@@ -1,3 +1,4 @@
+import { localMaps } from '../../model/atlas-period.ts'
 import { useMemo, useState, type ReactNode } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap } from '../AtlasMap.tsx'
@@ -861,7 +862,10 @@ export default function Exposure(props: DeskProps) {
     })
   }
   const point = pointFor({ ...scope, url: new URL(location.href) })
-  const locationQuery = '?country=' + id + '&lon=' + point[0] + '&lat=' + point[1]
+  const pin = new URLSearchParams(location.search)
+  pin.set('lon', String(point[0]))
+  pin.set('lat', String(point[1]))
+  const related = localMaps({ id, year, query: pin })
   const nav = { view, update }
   return (
     <div className="x-exposure">
@@ -905,19 +909,11 @@ export default function Exposure(props: DeskProps) {
         <a href="#footprint">{fire ? 'Burned surface' : 'Population & crops'} ↓</a>
         <a href="#exposure-comparison">Country comparison ↓</a>
         <a href="#flood">Flood exposure ↓</a>
-        <a href={'/planet/' + locationQuery + '&year=' + year + (drought ? '&layer=pre' : '&layer=tmp')}>
-          Local climate →
-        </a>
-        <a
-          href={
-            '/planet/' + locationQuery + '&layer=humidity&air=wet29&airYear=' + Math.max(1973, Math.min(year, 2024))
-          }
-        >
+        <a href={related('climate') + (drought ? '&layer=pre' : '&layer=tmp')}>Local climate →</a>
+        <a href={related('climate', 0) + '&layer=humidity&air=wet29&airYear=' + Math.max(1973, Math.min(year, 2024))}>
           Humid heat →
         </a>
-        <a href={(fire ? '/planet/forests/' : '/planet/land/') + locationQuery}>
-          {fire ? 'Forest inventory' : 'Crop yields'} →
-        </a>
+        <a href={related(fire ? 'forests' : 'land')}>{fire ? 'Forest inventory' : 'Crop yields'} →</a>
         {displacement({ id, year, hazard: fire ? 'wildfire' : drought ? 'drought' : 'extreme' })}
       </div>
       {fire ? <Fire {...nav} scope={scope} /> : <ClimateExposure {...nav} scope={scope} />}

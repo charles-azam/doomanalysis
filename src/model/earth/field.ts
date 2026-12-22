@@ -1,3 +1,4 @@
+import { changesDate, datedAnchor } from '../atlas-period.ts'
 export type Coordinate = [number, number] // longitude, latitude
 export type FieldLayer = {
   title: string
@@ -168,7 +169,12 @@ export function updateSearch(changes: Record<string, string | number | undefined
     if (value === undefined) url.searchParams.delete(key)
     else url.searchParams.set(key, String(value))
   }
-  if (url.href !== location.href) history.replaceState(null, '', url)
+  if (url.href !== location.href) {
+    const updateDate = changesDate(changes)
+    if (updateDate) url.hash = datedAnchor({ url, changes })
+    history.replaceState(null, '', url)
+    if (updateDate) window.dispatchEvent(new Event('atlas-position'))
+  }
 }
 export function param<T extends string>({
   key,

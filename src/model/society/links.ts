@@ -1,6 +1,6 @@
 import type { Chapter } from '../atlas-sections.ts'
 
-const snapshots = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024]
+import { stockYears as snapshots } from '../atlas-period.ts'
 const relevant: Chapter[] = ['population', 'migration', 'relations']
 export type SocialChapter = 'population' | 'migration' | 'relations'
 

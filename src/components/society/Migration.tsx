@@ -668,7 +668,11 @@ export default function Migration(desk: DeskProps) {
       <Nearby ids={['displacement']} title="Internal displacement">
         <Displacement {...focused(desk, 'displacement')} />
       </Nearby>
-      <Nearby ids={['registers', 'nordic-register', 'nordic-fertility', ...france]} title={heading} compact={!covered}>
+      <Nearby
+        ids={['registers', 'euro-register', 'nordic-register', 'nordic-fertility', ...france]}
+        title={heading}
+        compact={!covered}
+      >
         <Registers {...focused(desk, 'registers')} />
       </Nearby>
       <Nearby ids={['births', 'birth-method']} title="Births by mother’s birthplace">

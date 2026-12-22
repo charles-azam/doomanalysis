@@ -2,6 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { directory, type Section } from '../src/data/atlas/directory.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
+import { topicDate } from '../src/model/atlas-search-dates.ts'
+import { firstYear, lastYear } from '../src/data/atlas/metrics.ts'
+import { datedAnchor, localMaps, positionSuffix, selectedYear, yearSuffix } from '../src/model/atlas-period.ts'
 import { makeFinder } from '../src/model/atlas-directory.ts'
 import { changePlace, chapterPath, published } from '../src/model/atlas-sections.ts'
 import { metricIds } from '../src/model/society/population.ts'
@@ -138,4 +141,129 @@ test('Changing the country keeps the chapter and resets election-specific identi
   const refined = move('/planet/minerals/?country=COD&mineral=cobalt#refining')
   assert.equal(refined.hash, '#refining')
   assert.equal(refined.search, '?country=FRA&mineral=cobalt')
+})
+
+test('Search opens the panel with a matching year, including a common UN vote register for three countries', () => {
+  const find = query()
+  for (const [input, path] of [
+    [
+      'France Germany Algeria votes 2024',
+      '/societies/relations/?country=FRA&partner=DEU&rollPeer=DZA&year=2024#resolution-register',
+    ],
+    [
+      'DZA France Germany UN resolutions 2023',
+      '/societies/relations/?country=DZA&partner=FRA&rollPeer=DEU&year=2023#resolution-register',
+    ],
+    ['Lebanon elections 2018', '/societies/lebanon/?year=2018#districts'],
+    ['Lebanon 1989', '/societies/lebanon/?year=1989#history'],
+    ['Egypt water 2020', '/planet/water/?country=EGY&year=2020#account'],
+    ['Egypt irrigation 2018', '/planet/water/?country=EGY&irrYear=2018#irrigation'],
+    ['Egypt wheat 2010', '/planet/land/?country=EGY&crop=WHE&field=difference&harvest=2010#harvest'],
+    ['Egypt rainfall 2020', '/planet/?country=EGY&layer=pre&year=2020#climate-history'],
+    ['India heat 2024', '/planet/exposure/?country=IND&risk=tmax35&year=2024'],
+    ['India methane rice 2024', '/planet/emissions/?country=IND&measure=ch4.3.C.7&year=2024'],
+    ['Sweden citizenship 2025', '/societies/migration/?country=SWE&euroYear=2025#euro-register'],
+    ['Sweden immigration 2016', '/societies/migration/?country=SWE&movesYear=2016#flows'],
+    ['France Germany GDP 2020', '/world/?country=FRA&metric=NY.GDP.MKTP.CD&compare=DEU&year=2020'],
+  ])
+    assert.equal(find(input).items[0]?.href, path, input)
+  for (const input of [
+    'France Germany Algeria 2025',
+    'Germany Spain Algeria France votes',
+    'France Germany Algeria trade 2020',
+    'France GDP 1999',
+    'SPEI 1901',
+    '2024 2023 heat',
+    '1972 wet bulb',
+    '2025 China consumption footprint',
+  ])
+    assert.equal(find(input).items.length, 0, input)
+  const compare = query({
+    section: 'relations',
+    path: '/societies/relations/?country=FRA&partner=DEU&year=2024&rollPeer=DZA',
+  })
+  assert.match(compare('votes').items[0].href, /partner=DEU&rollPeer=DZA&year=2024#votes$/)
+  assert.doesNotMatch(compare('defence').items[0].href, /rollPeer/)
+  assert.doesNotMatch(compare('France Spain votes').items[0].href, /rollPeer/)
+  assert.match(compare('votes 1961').items[0].href, /year=1961#votes$/)
+})
+test('World and emissions date filters match every published year picker', () => {
+  for (const [, target] of directory.world) {
+    const link = new URL('https://doomanalysis.com/world/?' + target)
+    const code = link.searchParams.get('metric')!
+    for (let year = firstYear - 1; year <= lastYear + 1; year++) {
+      const expected = countries.some(
+        (row) => (row.series as Record<string, (number | null)[]>)[code]?.[year - firstYear] != null,
+      )
+      assert.equal(!!topicDate({ key: 'world', year, link }), expected, code + ' ' + year)
+    }
+  }
+  for (const [, target] of directory.emissions) {
+    const link = new URL('https://doomanalysis.com/planet/emissions/?' + target)
+    const metric = link.searchParams.get('measure')
+    if (!metric) continue
+    const { years } = chooseEmission({ key: metric })
+    for (let year = 1749; year <= 2026; year++)
+      assert.equal(!!topicDate({ key: 'emissions', year, link }), years.includes(year), metric + ' ' + year)
+  }
+})
+test('A dated pin carries longitude, zoom and exact year only where comparable', () => {
+  const q = new URLSearchParams('country=EGY&year=2020&lat=30.71&lon=31.01&view=5,-2000,-610')
+  const year = selectedYear({ from: 'exposure', query: q })
+  const local = localMaps({ id: 'EGY', query: q, year })
+  assert.equal(local('land'), '/planet/land/?country=EGY&lat=30.71&lon=31.01&view=5%2C-2000%2C-610&year=2020')
+  assert.equal(
+    local('forests'),
+    '/planet/forests/?country=EGY&lat=30.71&lon=31.01&view=5%2C-2000%2C-610&year=2020&inventory=2020',
+  )
+  assert.equal(local('fuels'), '/planet/fuels/?country=EGY&year=2020')
+  assert.ok(local('storage').endsWith(positionSuffix({ query: q })))
+  assert.ok(!local('water', 2024).includes('year='))
+  assert.equal(positionSuffix({ query: new URLSearchParams('lat=91&lon=28&view=5,1') }), '')
+  assert.equal(yearSuffix({ to: 'lebanon', year: 1990 }), '?year=1990')
+  assert.equal(yearSuffix({ to: 'migration', year: 2001 }), '')
+  assert.equal(
+    selectedYear({ from: 'climate', query: new URLSearchParams('layer=humidity&year=1999&airYear=2019') }),
+    2019,
+  )
+  assert.equal(selectedYear({ from: 'water', query: new URLSearchParams('year=2020-05') }), 0)
+  const pin = query({ section: 'exposure', path: '/planet/exposure/?' + q.toString() })
+  assert.match(pin('rainfall').items[0].href, /year=2020$/)
+  assert.match(pin('Egypt rainfall 2021').items[0].href, /year=2021#climate-history$/)
+  assert.doesNotMatch(pin('India rainfall').items[0].href, /year|lat|lon|view/)
+})
+
+test('Each secondary chart carries its own date through the topic search and exact links', () => {
+  const wheat = query({
+    section: 'land',
+    path: '/planet/land/?country=EGY&crop=WHE&field=difference&year=2023&harvest=2010#harvest',
+  })
+  assert.match(wheat('water').items.find((t) => t.href.endsWith('#account'))!.href, /year=2010#account/)
+  assert.match(wheat('agricultural land use').items[0].href, /year=2010#land-account/)
+  assert.doesNotMatch(wheat('France water').items[0].href, /year=2010/)
+  const period = (query: string, hash: string) =>
+    selectedYear({ from: 'population', query: new URLSearchParams(query), hash })
+  const q = 'gridYear=change&cityYear=2015&urbanYear=2008'
+  assert.equal(period(q, '#cities'), 2015)
+  assert.equal(period(q, '#urban'), 2008)
+  assert.equal(period(q, ''), 0)
+  assert.equal(period(q + '&year=2000', '#settlement'), 2000)
+  assert.equal(period('gridYear=2005', '#settlement'), 0)
+  assert.equal(period('cityYear=2023', '#cities'), 0)
+  assert.equal(selectedYear({ from: 'land', query: new URLSearchParams('harvest=2010') }), 2010)
+  assert.equal(selectedYear({ from: 'forests', query: new URLSearchParams('inventory=2021') }), 0)
+})
+
+test('The last comparison changed determines which forest or crop chart a saved link opens', () => {
+  const url = new URL('https://doomanalysis.com/planet/forests/?country=DEU&year=2010&inventory=2015')
+  url.hash = datedAnchor({ url, changes: { inventory: 2015 } })
+  assert.equal(url.hash, '#inventory')
+  assert.equal(selectedYear({ from: 'forests', query: url.searchParams, hash: url.hash }), 2015)
+  url.hash = datedAnchor({ url, changes: { year: 2010 } })
+  assert.equal(url.hash, '#forest-comparison')
+  assert.equal(selectedYear({ from: 'forests', query: url.searchParams, hash: url.hash }), 2010)
+  assert.equal(datedAnchor({ url, changes: { wood: 1980 } }), '#removals')
+  const crop = new URL('https://doomanalysis.com/planet/land/?country=EGY&crop=WHE#plot')
+  assert.equal(datedAnchor({ url: crop, changes: { harvest: 2020 } }), '#harvest')
+  assert.equal(datedAnchor({ url: crop, changes: { inputs: 'H' } }), '#plot')
 })

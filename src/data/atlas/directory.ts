@@ -417,6 +417,11 @@ export const directory: Directory = {
       'immigrant origin foreign born parents migration register nationality',
     ],
     [
+      'Birthplace & citizenship in Europe',
+      '#euro-register',
+      'Eurostat unknown origin foreign born register foreign citizens stateless nationality',
+    ],
+    [
       'Births by mother’s birthplace',
       '#births',
       'Europe Eurostat fertility maternal age native foreign born motherhood immigrant origins EU births',
