@@ -1,3 +1,4 @@
+import { AtlasContents } from '../AtlasContents.tsx'
 import TableScroll from './TableScroll.tsx'
 import { lazy, useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
@@ -649,7 +650,7 @@ export default function Migration(desk: DeskProps) {
   const france = desk.id === 'FRA' ? ['france', 'france-areas', 'fr-origins', 'fr-family'] : []
   return (
     <div className="soc-data">
-      <nav className="migration-skip" aria-label="Migration figures">
+      <AtlasContents label="Migration figures">
         <a href="#stocks">Migrant stock</a>
         <a href="#flows">Annual migration</a>
         <a href="#refugees">Refugees & asylum</a>
@@ -657,7 +658,7 @@ export default function Migration(desk: DeskProps) {
         <a href="#registers">{heading}</a>
         <a href="#births">Births</a>
         <a href="#outcomes">Work & education</a>
-      </nav>
+      </AtlasContents>
       <Stocks {...desk} />
       <Nearby ids={['flows', 'moves-method']} title="Annual migration">
         <Flows {...focused(desk, 'flows')} />

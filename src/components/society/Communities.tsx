@@ -1,3 +1,4 @@
+import { AtlasContents } from '../AtlasContents.tsx'
 import { lazy, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
@@ -133,13 +134,13 @@ export default function Communities(desk: DeskProps) {
   ]
   return (
     <div className="soc-data community">
-      <nav className="community-skip" aria-label="Community figures">
+      <AtlasContents label="Community figures">
         {links.map(([id, text]) => (
           <a href={'#' + id} key={id}>
             {text}
           </a>
         ))}
-      </nav>
+      </AtlasContents>
       {sections.find((section) => section?.key === first)}
       {sections.filter((section) => section?.key !== first)}
       <Nearby ids={['access']} title="Executive access" className="community-block">

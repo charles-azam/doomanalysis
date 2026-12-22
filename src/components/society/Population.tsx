@@ -1,3 +1,4 @@
+import { AtlasContents } from '../AtlasContents.tsx'
 import { lazy, useState, useSyncExternalStore } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
@@ -500,13 +501,13 @@ export default function Population(desk: DeskProps) {
   const name = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
   return (
     <div className="soc-data">
-      <nav className="population-skip" aria-label="Population figures">
+      <AtlasContents label="Population figures">
         <a href="#settlement">Settlement & indicators</a>
         <a href="#population">National trends</a>
         <a href="#regions">Regional age profiles</a>
         <a href="#cities">Cities</a>
         <a href="#urban">Settlement types</a>
-      </nav>
+      </AtlasContents>
       <Nearby ids={['settlement']} title="Settlement & indicators" first>
         <div id="settlement">
           {isUrban(requested) ? (

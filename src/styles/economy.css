@@ -9,9 +9,6 @@
 .economics .trade-view {
   align-items: start;
 }
-.economics .country-title div {
-  flex-wrap: wrap;
-}
 .economics .route {
   border-bottom: 0;
 }
@@ -65,9 +62,6 @@
   .economics .route {
     gap: 0.45rem 0.7rem;
   }
-  .economics .country-title div {
-    font-size: 0.92rem;
-  }
   .economics .route b {
     font-size: 1.06rem;
   }
@@ -79,15 +73,7 @@
 .economics .magnitude-key[hidden] {
   display: none;
 }
-.economics .country-title div {
-  column-gap: 0.8rem;
-}
-
 @media (max-width: 760px) {
-  .economics .country-title div {
-    gap: 0.65rem;
-    font-size: 0.86rem;
-  }
   .economics .route {
     scroll-margin-top: 11.5rem;
   }
@@ -304,24 +290,6 @@
   }
 }
 
-.economics .country-title h1 {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-width: 0;
-}
-.economics .country-title label {
-  min-width: 0;
-}
-.economics .country-title label span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pair-arrow {
-  font-size: 0.77em;
-  color: var(--soft);
-}
 .pair-direction {
   display: inline-flex;
   gap: 1rem;
@@ -387,15 +355,6 @@
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
-  .economics .country-title h1 {
-    gap: 0.15rem;
-  }
-  .economics .country-title label:after {
-    margin-left: 0.5rem;
-    margin-right: 0.4rem;
-    width: 0.44rem;
-    height: 0.44rem;
-  }
   .pair-product,
   .pair-leaders {
     margin-top: 0.7rem;

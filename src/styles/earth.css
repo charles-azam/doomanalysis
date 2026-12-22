@@ -414,15 +414,16 @@
   gap: 0.9rem 2rem;
 }
 .today .earth-choose {
-  font: inherit;
-  line-height: 1;
-  border: none;
-  border-bottom: 1px dotted #858780;
-  border-radius: 0;
-  color: #123833;
-  padding: 0.1rem 0.24rem 0.12rem 0;
-  max-width: 100%;
+  font-size: 1.12rem;
+  font-weight: bold;
   display: block;
+  line-height: 1.25;
+  min-height: 2.4rem;
+  max-width: 100%;
+}
+.earth-field-title:has(.earth-choose) > div {
+  min-width: 0;
+  max-width: 100%;
 }
 @media (max-width: 770px) {
   .earth-pair {

@@ -10,16 +10,18 @@ type Props = {
 }
 
 const { title, description, active } = Astro.props
+const atlas = /^\/(?:world|economy|planet|societies)(?:\/|$)/.test(Astro.url.pathname)
 const nav = [
-  { href: '/', label: 'Futures', key: 'home' },
-  { href: '/events/', label: 'Events', key: 'events' },
   { href: '/world/', label: 'World', key: 'world' },
   { href: '/economy/', label: 'Economy', key: 'economy' },
   { href: '/industries/', label: 'Industries', key: 'industries' },
-  { href: '/domains/', label: 'Domains', key: 'domains' },
   { href: '/technologies/robotics/', label: 'Robotics', key: 'robotics' },
+  { href: '/', label: 'Futures', key: 'home' },
+  { href: '/events/', label: 'Events', key: 'events' },
+  { href: '/domains/', label: 'Domains', key: 'domains' },
   { href: '/method/', label: 'Method', key: 'method' },
-]
+].filter(item => !atlas || item.key !== 'economy')
+const current = atlas ? 'world' : active
 const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
 ---
 
@@ -36,33 +38,36 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body class="min-h-screen">
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur">
-      <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-3">
-        <a href="/" class="inline-flex items-center gap-2 rounded-full bg-black px-3.5 py-1.5 text-white" aria-current={active === 'home' ? 'page' : undefined}>
-          <img src="/favicon.svg" alt="" width="18" height="18" />
-          <span class="serif whitespace-nowrap text-[1.05rem] leading-none">Doom Analysis</span>
+    <header class:list={['site-head', { 'atlas-head': atlas }]}>
+      <div class="head-inner">
+        <a href="/" class="wordmark">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          <span>Doom Analysis</span>
         </a>
-        <nav class="pill-group hidden md:inline-flex">
-          {
-            nav.map((item) => (
-              <a href={item.href} class="pill" aria-current={item.key === active ? 'page' : undefined}>
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-      </div>
-      <nav class="flex gap-1 overflow-x-auto px-5 pb-2 max-[530px]:justify-between max-[530px]:gap-0 max-[530px]:px-2 md:hidden">
-        {
-          nav.filter(item => item.key !== 'robotics').map((item) => (
-            <a href={item.href} class="pill pill-solo max-[530px]:px-1 max-[530px]:text-xs max-[390px]:px-0.5 max-[390px]:text-[11px]" aria-current={item.key === (active === 'robotics' ? 'industries' : active) ? 'page' : undefined}>
+        <nav class="site-links" aria-label="Main">
+          {nav.map(item => (
+            <a href={item.href} data-section={item.key} aria-current={item.key === current ? 'page' : undefined}>
               {item.label}
             </a>
-          ))
-        }
-      </nav>
+          ))}
+        </nav>
+        {atlas && <div id="atlas-search" />}
+        <button class="site-more" type="button" popovertarget="site-menu" aria-label="Site menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <nav id="site-menu" aria-label="More pages" popover="auto">
+          {nav.filter(item => item.key !== 'world').map(item => (
+            <a href={item.href} data-section={item.key} aria-current={item.key === current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
-    <main class="mx-auto max-w-[1320px] px-5 pb-16 pt-6">
+    <main class:list={["mx-auto max-w-[1320px] px-5 pb-16", atlas ? "atlas-main" : "pt-6"]}>
       <slot />
     </main>
     <footer class="border-t py-8 text-sm" style="border-color: var(--line)">
@@ -75,3 +80,117 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
     <SortableTables />
   </body>
 </html>
+
+<style>
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    line-height: 1.15;
+  }
+  .head-inner {
+    display: flex;
+    align-items: center;
+    max-width: 1320px;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    margin: auto;
+    gap: clamp(1.6rem, 3.5vw, 3.5rem);
+  }
+  .atlas-head .head-inner, body:has(:global(.today)) .head-inner, body:has(:global(.today)) footer > div {
+    max-width: 71.5rem;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: .52rem;
+    font-weight: bold;
+    font-size: 1.23rem;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+  }
+  .site-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2vw, 1.85rem);
+    font-size: 1rem;
+    flex: 1;
+  }
+  .site-links a, .site-more, #site-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #41443f;
+  }
+  .site-links [data-section="home"] {
+    margin-left: auto;
+  }
+  .site-links [aria-current], #site-menu [aria-current] {
+    color: #111;
+    font-weight: bold;
+  }
+  .site-links a:hover, .wordmark:hover, .site-more:hover {
+    color: #025f56;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+  .site-more { display: none; }
+  #site-menu {
+    margin: 0;
+    inset: 3rem 1rem auto auto;
+    width: 13rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    background: white;
+    border-radius: .25rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 .45rem 1.4rem #1019171a;
+    padding: .3rem;
+    color: inherit;
+    font: inherit;
+  }
+  #site-menu a {
+    padding: 0 .85rem;
+    font-size: 1.08rem;
+  }
+  #site-menu a:hover, #site-menu a:focus-visible { background: #edf6f3; }
+  #atlas-search { width: 9.3rem; text-align: right; }
+  @media (min-width: 961px) and (max-width: 1050px) {
+    .head-inner { gap: 1.4rem; }
+    .site-links { gap: 1rem; }
+  }
+  @media (max-width: 960px) {
+    .head-inner { min-height: 3.05rem; gap: 1.35rem; }
+    .site-links { justify-content: flex-end; gap: 1.35rem; }
+    .site-links a:not([data-section="world"], [data-section="industries"]) { display: none; }
+    #site-menu a[data-section="industries"] { display: none; }
+    .site-more { display: flex; gap: .4rem; cursor: pointer; justify-content: center; }
+    #atlas-search { width: 7.6rem; }
+  }
+  @media (max-width: 680px) {
+    .head-inner { padding: 0 1rem; gap: .86rem; }
+    #atlas-search { width: 2rem; }
+    .wordmark { font-size: 1.1rem; gap: .42rem; }
+    .wordmark img { width: 21px; height: 21px; }
+    .site-links { gap: .86rem; }
+    .site-more { width: 2.65rem; margin-inline: -.35rem -.6rem; }
+    .site-more span { display: none; }
+    .atlas-main, .atlas-main + footer > div { padding-inline: 1rem; }
+  }
+  @media (max-width: 465px) {
+    .site-links a[data-section="industries"] { display: none; }
+    #site-menu a[data-section="industries"] { display: flex; }
+  }
+  @media (max-width: 374px) {
+    .head-inner { padding-inline: .75rem; gap: .62rem; }
+    .atlas-main, .atlas-main + footer > div { padding-inline: .75rem; }
+    .wordmark { font-size: 1.02rem; }
+  }
+  @media (min-width: 961px) {
+    #site-menu { display: none; }
+  }
+</style>

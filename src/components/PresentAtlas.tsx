@@ -1,5 +1,4 @@
 import { statisticLink } from '../model/atlas-connections.ts'
-import { AtlasFinder } from './AtlasFinder.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
@@ -161,10 +160,7 @@ export function PresentAtlas() {
   const country = map ? undefined : byId.get(id)
   useEffect(() => {
     document.title = (country?.name ?? 'World atlas') + ' · Doom Analysis'
-    // The global Economy link should continue from the same country as the profile link.
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/economy/"]'))
-      link.href = '/economy/' + (id ? '?country=' + id : '')
-  }, [country, id])
+  }, [country])
   function toTop() {
     window.scrollTo(0, 0)
     heading.current?.focus({ preventScroll: true })
@@ -257,56 +253,59 @@ export function PresentAtlas() {
   )
   return (
     <div id="atlas" className="present">
-      <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
-        <div className="atlas-heading">
-          <div className="atlas-place">
-            <h1 ref={map ? heading : null} tabIndex={-1}>
-              World atlas
-            </h1>
-            <AtlasMenu active="world" id={id} year={year} short />
-            {map && <AtlasFinder section="world" id={id} countries={rows} />}
+      <h1 className="sr-only" id={country ? 'country' : undefined} ref={heading} tabIndex={-1}>
+        {country ? country.name + ' · Statistics' : 'World atlas'}
+      </h1>
+      <AtlasMenu
+        active="world"
+        section="world"
+        countries={rows}
+        id={id}
+        year={year}
+        compare={compare}
+        choose={country ? pick : undefined}
+      >
+        {country ? (
+          <button type="button" className="to-world" onClick={() => change({ map: true, id: '' })}>
+            ← World map
+          </button>
+        ) : (
+          <>
             {pinned && !query.trim() && (
               <button className="pinned-country" type="button" onClick={() => pick(id)}>
                 {pinned.name} →
               </button>
             )}
-          </div>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value)
-              setPeek('')
-            }}
-            aria-label="Find a country"
-            aria-controls="world-ranking"
-            placeholder="Find a country or territory"
-            enterKeyHint="go"
-            onKeyDown={(e) => {
-              const first = results.current?.querySelector('button')
-              if (e.key === 'ArrowDown' && first) {
-                e.preventDefault()
-                first.focus()
-              }
-              if (e.key === 'Enter' && query.trim() && !e.nativeEvent.isComposing) {
-                const exact = matches.find((r) =>
-                  [r.name, r.id, r.iso2].some((v) => v.toLowerCase() === query.trim().toLowerCase()),
-                )
-                if (exact) pick(exact.id)
-                else first?.click()
-              }
-            }}
-          />
-        </div>
-        <div className="atlas-meta sub">
-          <span>
-            {rows.length} countries & territories · {metrics.length} indicators · {firstYear}–{lastYear}
-          </span>
-          <span>
-            <a href={'/economy/' + (id ? '?country=' + id : '')}>Economy & trade →</a> &emsp;{' '}
-            <a href="/country-futures/">Country futures →</a>
-          </span>
-        </div>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setPeek('')
+              }}
+              aria-label="Find a country"
+              aria-controls="world-ranking"
+              placeholder="Find a country or territory"
+              enterKeyHint="go"
+              onKeyDown={(e) => {
+                const first = results.current?.querySelector('button')
+                if (e.key === 'ArrowDown' && first) {
+                  e.preventDefault()
+                  first.focus()
+                }
+                if (e.key === 'Enter' && query.trim() && !e.nativeEvent.isComposing) {
+                  const exact = matches.find((r) =>
+                    [r.name, r.id, r.iso2].some((v) => v.toLowerCase() === query.trim().toLowerCase()),
+                  )
+                  if (exact) pick(exact.id)
+                  else first?.click()
+                }
+              }}
+            />
+          </>
+        )}
+      </AtlasMenu>
+      <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
         <div className="toolbar">
           <select aria-label="Map indicator" value={selectedOption} onChange={(e) => selectMetric(e.target.value)}>
             {Object.entries(indicators).map(([group, list]) => (
@@ -409,33 +408,15 @@ export function PresentAtlas() {
             </div>
           </div>
         </div>
+        <div className="atlas-meta sub">
+          <span>
+            {rows.length} countries & territories · {metrics.length} indicators · {firstYear}–{lastYear}
+          </span>
+          <a href="/country-futures/">Country futures →</a>
+        </div>
       </div>
       {country && (
         <>
-          <div className="country-title" id="country">
-            <button type="button" className="to-world" onClick={() => change({ map: true })}>
-              ← World atlas
-            </button>
-            <h1 ref={heading} aria-label={country.name} tabIndex={-1}>
-              <label>
-                <span>{country.name}</span>
-                <select aria-label="Selected country" value={id} onChange={(e) => pick(e.target.value)}>
-                  {rows.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </h1>
-            {!map && <AtlasFinder section="world" id={id} countries={rows} />}
-            <div className="country-alternatives">
-              <a href="#profile">Statistics ↓</a>
-              <AtlasMenu active="world" id={id} year={year} compare={compare} short />
-              <a href={'/economy/profile/?country=' + id}>Economy →</a>
-              <a href={'/economy/?country=' + id + (compare ? '&partner=' + compare : '')}>Trade →</a>
-            </div>
-          </div>
           <div className="country-stat">
             <select
               aria-label="Country indicator"
@@ -461,6 +442,7 @@ export function PresentAtlas() {
               omit={country.id}
               optional
             />
+            <a href="#profile">All statistics ↓</a>
           </div>
           {method}
           <IndicatorHistory
@@ -497,6 +479,8 @@ export function PresentAtlas() {
             for its history.
           </p>
           <div className="industry-links">
+            <a href={'/economy/profile/?country=' + id}>Economic profile →</a>
+            <a href={'/economy/?country=' + id + (compare ? '&partner=' + compare : '')}>Trade →</a>
             <a href={'/industries/?country=' + id + '#connections'}>Supply chains →</a>
             <a href={'/industries/energy/?country=' + id + '#balance'}>Energy →</a>
             {[

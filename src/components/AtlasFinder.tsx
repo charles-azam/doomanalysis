@@ -194,7 +194,9 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
 export function AtlasFinder(context: SearchContext) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
   useEffect(() => {
+    setSlot(document.getElementById('atlas-search'))
     const shortcut = (event: KeyboardEvent) => {
       if (
         event.key !== '/' ||
@@ -219,22 +221,26 @@ export function AtlasFinder(context: SearchContext) {
     return () => window.removeEventListener('keydown', shortcut)
   }, [])
   return (
-    <>
-      <button
-        ref={trigger}
-        type="button"
-        className="atlas-find"
-        aria-label="Find a topic"
-        aria-keyshortcuts="/"
-        aria-haspopup="dialog"
-        title="Find a topic or country (/)"
-        onClick={() => setOpen(true)}
-      >
-        <Lens />
-        <span>Topics</span>
-        <kbd>/</kbd>
-      </button>
-      {open && createPortal(<Finder context={context} close={() => setOpen(false)} />, document.body)}
-    </>
+    slot &&
+    createPortal(
+      <>
+        <button
+          ref={trigger}
+          type="button"
+          className="atlas-find"
+          aria-label="Find a topic"
+          aria-keyshortcuts="/"
+          aria-haspopup="dialog"
+          title="Find a topic or country (/)"
+          onClick={() => setOpen(true)}
+        >
+          <Lens />
+          <span>Search topics</span>
+          <kbd>/</kbd>
+        </button>
+        {open && createPortal(<Finder context={context} close={() => setOpen(false)} />, document.body)}
+      </>,
+      slot,
+    )
   )
 }

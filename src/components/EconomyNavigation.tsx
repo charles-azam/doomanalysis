@@ -1,29 +1,42 @@
-import { useEffect } from 'react'
+import type { ReactNode } from 'react'
+import { AtlasMenu } from './AtlasMenu.tsx'
 export type Country = { id: string; name: string; numeric: string; point?: [number, number] }
 const titles = { trade: 'Trade', profile: 'Profile', dependencies: 'Dependencies' }
 export type Section = keyof typeof titles
-export function EconomyNavigation({ id, active }: { id: string; active: Section }) {
-  const suffix = '?country=' + id
-  useEffect(() => {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/economy/"]'))
-      link.href = '/economy/' + suffix
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/world/"]'))
-      link.href = '/world/' + suffix
-  }, [suffix])
+export function EconomyNavigation({
+  id,
+  active,
+  countries,
+  choose,
+  partner,
+  actions,
+  children,
+}: {
+  id: string
+  active: Section
+  countries: Country[]
+  choose: (id: string) => void
+  partner?: string
+  actions?: ReactNode
+  children?: ReactNode
+}) {
+  const chapters = (['trade', 'profile', 'dependencies'] as const).map((key) => ({
+    key,
+    title: titles[key],
+    href: '/economy/' + (key === 'trade' ? '' : key + '/') + (id ? '?country=' + id : ''),
+  }))
   return (
-    <>
-      {(['trade', 'profile', 'dependencies'] as const).map((key) =>
-        active === key ? (
-          <strong key={key} aria-current="page">
-            {titles[key]}
-          </strong>
-        ) : (
-          <a key={key} href={'/economy/' + (key === 'trade' ? '' : key + '/') + suffix}>
-            {titles[key]}
-          </a>
-        ),
-      )}
-      <a href={'/world/' + suffix}>Atlas →</a>
-    </>
+    <AtlasMenu
+      active="economy"
+      section={active}
+      id={id}
+      countries={countries}
+      choose={choose}
+      compare={partner}
+      chapters={chapters}
+      actions={actions}
+    >
+      {children}
+    </AtlasMenu>
   )
 }

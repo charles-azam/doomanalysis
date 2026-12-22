@@ -1,3 +1,4 @@
+import { AtlasContents } from '../AtlasContents.tsx'
 import { localMaps } from '../../model/atlas-period.ts'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -419,13 +420,13 @@ export default function Emissions(props: DeskProps) {
   const local = { selection, pick, map, name, id, data: data ?? {} }
   return (
     <div className="carbon">
-      <nav className="carbon-nav" aria-label="Greenhouse gas accounts">
+      <AtlasContents label="Greenhouse gas accounts">
         <a href="#by-source">Sources</a>
         {family === 'co2' && Object.hasOwn(edition.original, id) && <a href="#consumption">Consumption</a>}
         <a href="#budget">World budget</a>
         <a href="#uptake">Land & ocean</a>
         <a href="#atmosphere">Atmosphere</a>
-      </nav>
+      </AtlasContents>
       <NationalMap
         {...props}
         title="Emissions"

@@ -103,9 +103,11 @@ body:has(.today) {
 }
 .toolbar {
   justify-content: flex-start;
-  border-top: 1px solid;
-  padding: 0.75rem 0;
+  padding: 1rem 0 .75rem;
   align-items: center;
+}
+.toolbar select, .country-stat select {
+  min-height: 2.4rem;
 }
 .toolbar select:first-child {
   width: min(20rem, 70%);
@@ -209,9 +211,9 @@ body:has(.today) {
   margin-bottom: 0.6rem;
 }
 .country-stat > select {
-  font-size: 1.27rem;
+  font-size: 1.12rem;
   font-weight: bold;
-  width: min(22rem, 100%);
+  width: min(20rem, 100%);
 }
 @media (max-width: 650px) {
   .history-plot {
@@ -231,9 +233,6 @@ body:has(.today) {
   }
   .series-line span {
     font-size: 0.74rem;
-  }
-  .country-title div {
-    flex-wrap: wrap;
   }
 }
 .today .scroll {
@@ -688,11 +687,6 @@ body:has(.today) {
     grid-template-columns: auto 1fr 3.5rem;
   }
 }
-@media (min-width: 768px) and (max-width: 860px) {
-  body:has(.today) header .pill {
-    padding-inline: 0.5rem;
-  }
-}
 
 .map-frame {
   position: relative;
@@ -750,18 +744,6 @@ body:has(.today) {
 .zoom button:enabled:hover {
   background: var(--wash);
 }
-.atlas-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-}
-.atlas-place {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-}
 .atlas-overview.searching .atlas-meta,
 .atlas-overview.searching .toolbar {
   display: none;
@@ -777,14 +759,6 @@ body:has(.today) {
   color: var(--soft);
   font-size: 0.92rem;
 }
-.today .atlas-heading input {
-  margin: 0;
-  padding: 0.5rem 0.7rem;
-}
-.atlas-heading h1:focus,
-.country-title h1:focus {
-  outline: none;
-}
 .atlas-meta {
   display: flex;
   flex-wrap: wrap;
@@ -799,13 +773,12 @@ body:has(.today) {
   text-underline-offset: 0.18em;
 }
 .global-grid .leaders {
-  max-height: 19rem;
+  max-height: 20rem;
 }
 .global-grid {
   align-items: center;
   margin-bottom: 1rem;
 }
-.country-title,
 .country-stat,
 .route,
 .product-title,
@@ -816,71 +789,12 @@ body:has(.today) {
   gap: 0.45rem 1rem;
   flex-wrap: wrap;
 }
-.country-title {
-  position: sticky;
-  top: 3.85rem;
-  z-index: 15;
-  border-top: 1.5px solid #222;
-  border-bottom: 1px solid #bbc9c6;
-  padding: 0.65rem 0;
-  background: white;
-  box-shadow: 0 5px 6px -7px #18352e55;
-}
-.country-title h1 {
-  margin-right: auto;
-  font-size: 2.35rem;
-  max-width: 100%;
-  letter-spacing: -0.02em;
-}
-.country-title label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  color: var(--link);
-  cursor: pointer;
-}
-.country-title label:after {
-  content: '';
-  border: solid var(--link);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  width: 0.65rem;
-  height: 0.65rem;
-  margin: -0.35rem 0.55rem 0 0.85rem;
-  flex-shrink: 0;
-}
-.country-title label:focus-within {
-  outline: 2px solid #2e7066;
-  outline-offset: 3px;
-}
-.today .country-title label select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  opacity: 0;
-}
-.country-title label:hover {
-  background: #edf6f3;
-}
-.country-title div {
-  display: flex;
-  column-gap: 1.3rem;
-}
-
 .country-stat {
   justify-content: flex-start;
   padding: 0.75rem 0 0.45rem;
   font-size: 1.02rem;
 }
-.country-stat a {
-  font-weight: bold;
-  font-size: 1.13rem;
-}
-.country-stat span:nth-last-child(-n + 2) {
-  color: var(--soft);
-}
+.country-stat a { font-size: .96rem; }
 .present #profile,
 .present #trade,
 .present #products {
@@ -999,33 +913,6 @@ body:has(.today) {
   }
 }
 @media (max-width: 767px) {
-  .country-title {
-    top: 5.45rem;
-    padding: 0.52rem 0;
-    gap: 0.35rem 0.6rem;
-  }
-  .country-title h1 {
-    font-size: 1.58rem;
-    flex: 1;
-    min-width: 0;
-  }
-  .country-title div {
-    gap: 1rem;
-    font-size: 0.9rem;
-    width: 100%;
-  }
-  .country-title label span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .country-title .to-world {
-    font-size: 0.92rem;
-  }
-  .atlas-heading {
-    grid-template-columns: 1fr;
-    gap: 0.55rem;
-  }
   .atlas-meta.sub {
     margin: 0.55rem 0;
   }
@@ -1240,33 +1127,11 @@ body:has(.today) {
   .present .toolbar select:first-child {width:calc(100% - 5.35rem)}
   .present .toolbar select:nth-child(2) {width:4.7rem}
   .present .country-stat {row-gap:.55rem}
+  .present .country-stat > select {width:100%}
+  .present .country-stat label {display:flex;align-items:center;gap:.45rem;min-width:0;flex:1;white-space:nowrap}
+  .present .country-stat label select {min-width:0;width:100%}
+  .present .country-stat a {display:flex;align-items:center;min-height:2.4rem;font-size:.9rem}
+  .present .country-stat .atlas-units {order:1}
+  .atlas-meta.sub {text-wrap:balance}
   .present .atlas-units button {min-height:2.1rem;padding:.28rem .6rem}
-}
-
-.atlas-books {display:inline-flex;gap:.85rem;align-items:baseline;font-variant-numeric:tabular-nums}
-.atlas-place .atlas-books{font-size:1.05rem}
-@media(max-width:767px){.atlas-books{gap:.65rem}.atlas-place .atlas-books{font-size:.94rem}}
-@media(max-width:767px){
- .country-title .country-alternatives,.country-alternatives .atlas-books{
-   column-gap:clamp(.22rem,1.35vw,.8rem);
-   font-size:clamp(.7rem,3.48vw,.93rem);
- }
- .country-title .country-alternatives{justify-content:space-between;row-gap:.3rem}
-}
-@media (min-width: 530px) and (max-width: 660px) {
-  body:has(.today) > header > nav {
-    padding-inline: 0.62rem;
-    justify-content: space-between;
-    gap: 0;
-  }
-  body:has(.today) .pill-solo {
-    padding-inline: 0.48rem;
-    font-size: 0.81rem;
-  }
-}
-@media (min-width: 768px) and (max-width: 914px) {
-  body:has(.today) > header .pill-group .pill {
-    padding-inline: clamp(0.315rem, calc(5.5vw - 37px), 0.83rem);
-    font-size: 0.8rem;
-  }
 }

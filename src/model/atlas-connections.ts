@@ -123,7 +123,7 @@ export function worldSelection({
   countries: readonly { id: string }[]
 }) {
   const annual = chapter === 'population'
-  const other = query.get(annual ? 'partner' : 'compare')
+  const other = query.get(annual || chapter === 'migration' || chapter === 'relations' ? 'partner' : 'compare')
   const pair = other && other !== id && countries.some((c) => c.id === other) ? '&compare=' + other : ''
   const key = annual ? (query.get('metric') ?? query.get('trend')) : query.get('measure')
   if (!key) return pair

@@ -4,56 +4,6 @@
 .today .atlas-desk [id] {
   scroll-margin-top: 9rem;
 }
-.atlas-desk .desk-heading div {
-  align-items: baseline;
-}
-.desk-index {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem 1.18rem;
-  flex-wrap: wrap;
-  font-size: 1.04rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--fine);
-  margin-bottom: 1.2rem;
-}
-.desk-index[aria-label='Planet'] {
-  column-gap: clamp(0.65rem, 1.15vw, 0.96rem);
-  font-size: clamp(0.92rem, 1.4vw, 1rem);
-}
-@media (min-width: 1040px) {
-  .desk-index[aria-label='Planet'] {
-    justify-content: space-between;
-  }
-}
-@media (max-width: 1039px) {
-  .desk-index[aria-label='Planet']:not([hidden]) {
-    display: block;
-    text-wrap: balance;
-    line-height: 1.65;
-  }
-  .desk-index[aria-label='Planet'] > * {
-    display: inline-block;
-    margin-right: 1rem;
-    white-space: nowrap;
-  }
-  .desk-index[aria-label='Planet'] > :last-child {
-    margin-right: 0;
-  }
-}
-@media (max-width: 440px) {
-  .desk-index[aria-label='Planet'] > * {
-    margin-right: 0.63rem;
-  }
-}
-.desk-index a,
-.atlas-desk .desk-heading a {
-  text-decoration: none;
-}
-.desk-index a:hover,
-.atlas-desk .desk-heading a:hover {
-  text-decoration: underline;
-}
 .desk-return {
   margin: 2rem 0;
   font-size: 0.95rem;
@@ -62,46 +12,14 @@
   .today .atlas-desk [id] {
     scroll-margin-top: 11rem;
   }
-  .desk-index {
-    gap: 0.3rem 1rem;
-    margin-bottom: 0.85rem;
-    font-size: 0.92rem;
-    padding: 0.54rem 0;
-  }
-  .atlas-desk .desk-heading div {
-    justify-content: space-between;
-    font-size: clamp(0.8rem, 3.8vw, 0.94rem);
-  }
   .desk-return {
     font-size: 0.87rem;
-  }
-}
-.desk-index[hidden] {
-  display: none;
-}
-.desk-index[hidden] + * {
-  margin-top: 1.05rem;
-}
-@media (min-width: 768px) {
-  .today .desk-heading {
-    padding-top: 0.28rem;
-    padding-bottom: 0.32rem;
-  }
-  .desk-index {
-    padding: 0.51rem 0;
-    margin-bottom: 0.84rem;
   }
 }
 .today .atlas-desk .chapter h2 {
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
-}
-
-.desk-index .desk-study {
-  font-style: italic;
-  white-space: nowrap;
-  margin-left: auto;
 }
 
 .atlas-desk .lb-difference {
@@ -131,16 +49,6 @@
   line-height: 1.28;
   margin: 0.5rem 0;
 }
-@media (max-width: 350px) {
-  body:has(.atlas-desk) > header > nav {
-    padding-inline: 0.25rem;
-  }
-  body:has(.atlas-desk) > header > nav .pill-solo {
-    padding-inline: 0.07rem;
-    font-size: 3.25vw;
-  }
-}
-
 .today .atlas-desk button.desk-reload {
   padding: 0;
   background: none;

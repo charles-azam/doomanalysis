@@ -1,4 +1,3 @@
-import { AtlasFinder } from './AtlasFinder.tsx'
 import { EconomyNavigation } from './EconomyNavigation.tsx'
 import { useRanking } from './useRanking.tsx'
 import { sortRows } from '../model/rank-order.ts'
@@ -257,79 +256,64 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
   const productPeak = pair?.rows.reduce((peak, row) => Math.max(peak, row.sold, row.bought), 1) ?? 1
   return (
     <div className="present economics">
-      <div className="country-title" id="trade">
-        <h1>
-          <label>
-            <span>{country.name}</span>
-            <select
-              aria-label="Trading country"
-              value={country.id}
-              onChange={(e) => {
-                showMap(e.target.value)
-              }}
-            >
-              {rows.map((r) => (
+      <h1 id="trade" className="sr-only">
+        Trade in goods{ready && ' · ' + title}
+      </h1>
+      <EconomyNavigation
+        active="trade"
+        id={ready ? id : ''}
+        countries={rows}
+        choose={(key) => showMap(key)}
+        partner={target}
+        actions={
+          <>
+            {(!destination || !product) && <a href="#products">Products ↓</a>}
+            {destination && (
+              <>
+                <button className="to-world reset-partner" type="button" onClick={() => showMap(id)}>
+                  All partners
+                </button>
+                <a
+                  href={
+                    '/societies/relations/?country=' +
+                    id +
+                    '&partner=' +
+                    target +
+                    '&year=' +
+                    period +
+                    (product ? '&product=' + product : '') +
+                    (sort !== 'total' ? '&flow=' + sort : '')
+                  }
+                >
+                  Relations →
+                </a>
+                <button type="button" className="to-world" onClick={() => showMap(target)}>
+                  Explore {destination.name} →
+                </button>
+              </>
+            )}
+          </>
+        }
+      >
+        <label>
+          <span>Partner</span>
+          <select
+            disabled={!ready}
+            aria-label="Trading partner"
+            value={target}
+            onChange={(e) => showMap(id, e.target.value)}
+          >
+            <option value="">All partners</option>
+            {rows
+              .filter((r) => r.id !== id)
+              .map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.name}
                 </option>
               ))}
-            </select>
-          </label>
-          {destination && (
-            <>
-              <span className="pair-arrow">↔</span>
-              <label>
-                <span>{destination.name}</span>
-                <select aria-label="Trading partner" value={target} onChange={(e) => showMap(id, e.target.value)}>
-                  <option value="">All partners</option>
-                  {rows
-                    .filter((r) => r.id !== id)
-                    .map((r) => (
-                      <option key={r.id} value={r.id}>
-                        {r.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            </>
-          )}
-        </h1>
-        <AtlasFinder section="trade" id={country.id} countries={rows} />
-        <div>
-          {destination && (
-            <button className="to-world" type="button" onClick={() => showMap(id)}>
-              All partners
-            </button>
-          )}
-          {destination ? (
-            <>
-              {!product && <a href="#products">Products ↓</a>}
-              <a
-                href={
-                  '/societies/relations/?country=' +
-                  id +
-                  '&partner=' +
-                  target +
-                  '&year=' +
-                  period +
-                  (product ? '&product=' + product : '') +
-                  (sort !== 'total' ? '&flow=' + sort : '')
-                }
-              >
-                Relations →
-              </a>
-              <button type="button" className="to-world" onClick={() => showMap(target)}>
-                Explore {destination.name} →
-              </button>
-            </>
-          ) : (
-            <>
-              <EconomyNavigation id={id} active="trade" />
-              <a href="#products">Products ↓</a>
-            </>
-          )}
-        </div>
-      </div>
+          </select>
+        </label>
+      </EconomyNavigation>
       <div className="trade-heading">
         <h2>Trade in goods</h2>
         <MapProduct

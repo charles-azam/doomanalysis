@@ -1,5 +1,4 @@
 import { worldSelection } from '../model/atlas-connections.ts'
-import { AtlasFinder } from './AtlasFinder.tsx'
 import { useEffect, useState, lazy, type ComponentType } from 'react'
 import { AtlasLoading, AtlasPart } from './AtlasPart.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
@@ -121,12 +120,9 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
     if (!id) return
     document.title =
       (chapter === 'lebanon' ? 'Lebanon · Societies' : country?.name + ' · ' + title) + ' · Doom Analysis'
-    for (const key of ['world', 'economy', 'industries']) {
-      for (const a of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/' + key + '/"]'))
-        a.href =
-          '/' + key + '/?country=' + id + (key === 'world' ? statistics + yearSuffix({ to: key, year: date }) : '')
-    }
-  }, [country, id, chapter, title, date, statistics])
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/industries/"]'))
+      a.href = '/industries/?country=' + id
+  }, [country, id, chapter, title])
   function choose(next: string) {
     if (next === id || chapter === 'lebanon' || !countries.some((p) => p.id === next)) return
     const url = changePlace({ url: new URL(location.href), id: next })
@@ -152,42 +148,25 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
   }
   return (
     <div className="present atlas-desk">
-      <div className="country-title desk-heading">
-        <h1>
-          {chapter === 'lebanon' ? (
-            'Lebanon'
-          ) : (
-            <label>
-              <span>{country?.name ?? title}</span>
-              <select aria-label="Country" value={id} onChange={(e) => choose(e.target.value)}>
-                {countries.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-        </h1>
-        <AtlasFinder section={chapter} id={id} countries={countries} />
-        <div>
-          <AtlasMenu active={book} id={id} where={where} year={date} statistics={statistics} />
-          <a href={'/economy/profile/?country=' + id}>Economy →</a>
-        </div>
-      </div>
-      <nav hidden={topicList.length < 2} className="desk-index" aria-label={book === 'planet' ? 'Planet' : 'Societies'}>
-        {topicList.map((key) =>
-          key === chapter ? (
-            <strong key={key} aria-current="page">
-              {chapters[key][1]}
-            </strong>
-          ) : (
-            <a key={key} className={key === 'lebanon' ? 'desk-study' : undefined} href={chapterLink(key)}>
-              {key === 'lebanon' ? 'Lebanon study' : chapters[key][1]}
-            </a>
-          ),
-        )}
-      </nav>
+      <h1 className="sr-only">
+        {title}
+        {country && chapter !== 'lebanon' ? ' · ' + country.name : ''}
+      </h1>
+      <AtlasMenu
+        active={book}
+        id={id}
+        section={chapter}
+        countries={countries}
+        choose={chapter === 'lebanon' ? undefined : choose}
+        where={where}
+        year={date}
+        statistics={statistics}
+        chapters={topicList.map((key) => ({
+          key,
+          title: key === 'lebanon' ? 'Lebanon study' : chapters[key][1],
+          href: chapterLink(key),
+        }))}
+      />
       <AtlasPart key={chapter} title={title}>
         {country && Component ? (
           <>

@@ -1,4 +1,3 @@
-import { AtlasFinder } from './AtlasFinder.tsx'
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { EconomyNavigation, type Country } from './EconomyNavigation.tsx'
 import './country-economy.css'
@@ -40,34 +39,24 @@ export function CountryEconomy({
     select(next)
     window.scrollTo(0, 0)
   }
-  if (!country) return <p className="sub">Loading {view === 'profile' ? 'country profile' : 'dependencies'}…</p>
   return (
     <div className="present economics country-economy">
-      <div className="country-title">
-        <h1>
-          <label>
-            <span>{country.name}</span>
-            <select aria-label="Country" value={id} onChange={(e) => change(e.target.value)}>
-              {countries.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </h1>
-        <AtlasFinder section={view} id={id} countries={countries} />
-        <div>
-          <EconomyNavigation id={id} active={view} />
-        </div>
-      </div>
-      <Suspense fallback={<p className="sub">Loading {country.name}…</p>}>
-        {view === 'profile' ? (
-          <Profile key={id} id={id} name={country.name} />
-        ) : (
-          <Dependencies key={id} country={country} countries={countries} extra={extra} />
-        )}
-      </Suspense>
+      <h1 className="sr-only">
+        {view === 'profile' ? 'Economic profile' : 'Dependencies'}
+        {country && ' · ' + country.name}
+      </h1>
+      <EconomyNavigation id={id} active={view} countries={countries} choose={change} />
+      {country ? (
+        <Suspense fallback={<p className="sub">Loading {country.name}…</p>}>
+          {view === 'profile' ? (
+            <Profile key={id} id={id} name={country.name} />
+          ) : (
+            <Dependencies key={id} country={country} countries={countries} extra={extra} />
+          )}
+        </Suspense>
+      ) : (
+        <p className="sub">Loading {view === 'profile' ? 'country profile' : 'dependencies'}…</p>
+      )}
     </div>
   )
 }
