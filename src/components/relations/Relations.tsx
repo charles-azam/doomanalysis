@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import GovernancePanel from './Governance.tsx'
+import { bankFilter, type Governance } from '../../model/relations/governance.ts'
 import { pairMissions, type Operations } from '../../model/relations/peacekeeping.ts'
 import Peacekeeping from './Peacekeeping.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -25,6 +27,48 @@ import Missions from './Missions.tsx'
 import Security from './Security.tsx'
 import './pair.css'
 
+function subscribe(refresh: () => void) {
+  window.addEventListener('atlas-position', refresh)
+  return () => window.removeEventListener('atlas-position', refresh)
+}
+function ReversePair({
+  id,
+  partner,
+  year,
+  operations,
+}: {
+  id: string
+  partner: string
+  year: number
+  operations?: Operations
+}) {
+  const params = new URLSearchParams(
+    useSyncExternalStore(
+      subscribe,
+      () => location.search,
+      () => '',
+    ),
+  )
+  const query = (field: string) => params.get(field) ?? ''
+  return (
+    <a
+      href={
+        '/societies/relations/?country=' +
+        partner +
+        '&partner=' +
+        id +
+        '&year=' +
+        year +
+        tradeFilters({ product: query('product'), flow: query('flow') }) +
+        bankFilter({ requested: query('bank'), year: query('bankYear'), unit: query('rights') }) +
+        (operations && Object.hasOwn(operations, query('mission')) ? '&mission=' + query('mission') : '')
+      }
+    >
+      Reverse pair
+    </a>
+  )
+}
+
 export default function Relations({ id, countries }: DeskProps) {
   const [year, selectYear] = useState(() => asYear({ min: 1946, max: 2026, initial: 2024 }))
   const [pair, select] = useState(() => ({ id, partner: param('partner') }))
@@ -35,6 +79,7 @@ export default function Relations({ id, countries }: DeskProps) {
   const treaties = useFile<Treaties>('/atlas/relations/treaties.json')
   const missions = useFile<Directory>('/atlas/relations/missions/' + id + '.json')
   const alliances = useFile<Alliances>('/atlas/relations/alliances.json')
+  const governance = useFile<Governance>('/atlas/relations/governance.json')
   const operations = useFile<Operations>('/atlas/relations/peacekeeping.json')
   const available = countries.map((p) => p.id)
   const partner = goods.data
@@ -94,22 +139,7 @@ export default function Relations({ id, countries }: DeskProps) {
               {names[other]}
             </button>
           )}
-          <a
-            href={
-              '/societies/relations/?country=' +
-              partner +
-              '&partner=' +
-              id +
-              '&year=' +
-              year +
-              tradeFilters({ product: param('product'), flow: param('flow') }) +
-              (operations.data && Object.hasOwn(operations.data, param('mission'))
-                ? '&mission=' + param('mission')
-                : '')
-            }
-          >
-            Reverse pair
-          </a>
+          <ReversePair id={id} partner={partner} year={year} operations={operations.data} />
           <YearPicker year={year} years={calendar} pick={setYear} label="Year of comparison" />
         </div>
       </div>
@@ -167,6 +197,19 @@ export default function Relations({ id, countries }: DeskProps) {
       ) : (
         <div id="peacekeeping">
           <Loading what="UN peacekeeping records" request={operations} />
+        </div>
+      )}
+      {governance.data ? (
+        <GovernancePanel
+          id={id}
+          book={governance.data}
+          partner={partner}
+          countries={countries}
+          choosePartner={choosePartner}
+        />
+      ) : (
+        <div id="institutions">
+          <Loading what="institutional voting rights" request={governance} />
         </div>
       )}
       <PairArchive

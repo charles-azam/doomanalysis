@@ -1,0 +1,161 @@
+.funds .rl-table {
+  font-variant-numeric: tabular-nums;
+}
+.funds-list .rl-num {
+  width: 11rem;
+}
+.funds-list tbody th button {
+  letter-spacing: normal;
+  text-align: left;
+  line-height: 1.28;
+}
+.funds-list tbody th b {
+  display: inline-block;
+  width: 3.5rem;
+}
+.funds-list tbody th button span {
+  color: var(--rl-ink);
+}
+.funds-list tbody .selected button {
+  text-decoration: none;
+}
+.funds-list tbody .selected,
+.funds-seat tbody .selected {
+  background: var(--rl-pale);
+}
+.funds-list tbody th small {
+  display: none;
+}
+.funds-list .funds-date {
+  width: 7.45rem;
+  white-space: nowrap;
+}
+.funds-list .rl-num b {
+  display: inline-block;
+  min-width: 4.15rem;
+}
+.funds-list .rl-num span {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.funds-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.93rem;
+  line-height: 1.28;
+}
+.funds-pair b {
+  margin-right: 0.25rem;
+}
+.funds-pair small {
+  display: block;
+  color: var(--soft);
+  margin-top: 0.12rem;
+  font-size: 0.87rem;
+}
+#vote-rights {
+  margin-top: 0.9rem;
+}
+.funds-board > .rl-heading span {
+  font-style: italic;
+  color: var(--rl-ink);
+}
+.funds-seat {
+  max-height: 18rem;
+  overflow: auto;
+  border-top: 1px solid var(--rl-rule);
+}
+.funds-seat h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+  font-size: 1rem;
+  margin: 0.4rem 0.1rem;
+}
+.funds-seat h4 span {
+  font-size: 0.88rem;
+  color: var(--soft);
+  font-weight: 400;
+}
+.funds-seat .rl-table {
+  font-size: 0.9rem;
+}
+.funds-seat .rl-table :is(td, th) {
+  padding: 0.25rem 0.22rem;
+}
+.funds-seat .rl-link {
+  text-align: left;
+}
+.funds-slice {
+  width: 5.25rem;
+}
+.funds-slice i,
+.funds-slice span {
+  display: block;
+  height: 0.16rem;
+  margin-top: 0.1rem;
+  background: #dce1dc;
+}
+.funds-slice span {
+  background: var(--rl-mark);
+}
+@media (max-width: 950px) {
+  .funds-list .rl-num {
+    width: 9.55rem;
+  }
+  .funds-list tbody th span {
+    display: none;
+  }
+  .funds-list tbody th b {
+    width: auto;
+  }
+  .funds-pair {
+    gap: 0.42rem;
+  }
+}
+@media (max-width: 640px) {
+  .funds-list .funds-date {
+    display: none;
+  }
+  .funds-list tbody th small {
+    display: block;
+  }
+  .funds-list .rl-num {
+    width: 31%;
+  }
+  .funds-list .rl-num span,
+  .funds-list .rl-num b {
+    display: block;
+    line-height: 1.21;
+  }
+  .funds-list .rl-num span {
+    font-size: 0.8rem;
+  }
+  .funds-list .rl-num b {
+    min-width: 0;
+  }
+  .funds-list tbody th small {
+    font-size: 0.79rem;
+  }
+  .funds-pair {
+    font-size: 0.88rem;
+  }
+  .funds-pair small {
+    font-size: 0.81rem;
+  }
+  #vote-rights .rl-options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  }
+  .funds .rl-table {
+    font-size: 0.89rem;
+  }
+  .funds-seat .rl-table {
+    font-size: 0.85rem;
+  }
+}

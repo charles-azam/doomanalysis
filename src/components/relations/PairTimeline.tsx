@@ -421,6 +421,7 @@ export default function PairTimeline({
           by origin → residence on 1 July · Blanks mark gaps
         </span>
         <span>
+          <a href="#institutions">Voting rights →</a>
           <a href={tradeHref}>Trade →</a>
           {migrationActive && <a href={migrationHref}>Migration →</a>}
         </span>
