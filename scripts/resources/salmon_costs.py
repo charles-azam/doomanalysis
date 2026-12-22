@@ -49,6 +49,12 @@ def costs() -> None:
     assert "C.4.2." in band_page and "andel av total slaktet mengde" in band_page
     assert "E.1.6." in annual_page and "pr. kg produsert fisk (rund vekt)" in annual_page
     assert "E.6.1." in companies
+    survey: dict[str, list[float]] = {}
+    for field, label in (("factor", "Fôrfaktor (økonomisk)"), ("unit", "Fôrpris pr. kg kr")):
+        found = re.search(re.escape(label) + r" ((?:\d+,\d\d ){2}\d+,\d\d)", annual_page.split("E.1.6.")[0])
+        assert found
+        survey[field] = list(map(value, found[1].split()))
+    assert survey["factor"] == [1.32, 1.30, 1.31] and survey["unit"] == [19.56, 19.73, 19.33]
     annual = {}
     for k, en in NAMES.items():
         values = re.search(
@@ -86,6 +92,7 @@ def costs() -> None:
         path=DEST / "salmon-costs.json",
         data={
             "report": SURVEY,
+            "survey": survey,
             "annual": annual,
             "bands": [dict(label=k, **v) for k, v in entries.items()],
             "firms": ordered,

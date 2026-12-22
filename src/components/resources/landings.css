@@ -1,0 +1,116 @@
+.resources.quay,
+.resources .quay {
+  min-width: 0;
+}
+.quay .quay-rows button {
+  color: var(--link);
+  padding: 0.2rem 0.24rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+  text-decoration-color: #8cb5b0;
+}
+.quay .quay-rows button[aria-pressed='true'] {
+  background: #e6f1ed;
+  outline: 1px solid #27675e;
+  font-weight: bold;
+  text-decoration: none;
+}
+.quay .quay-rows button[aria-pressed='true']:focus-visible {
+  outline: 2px solid #123b32;
+}
+.quay .res-table-wrap.quay-list {
+  margin-top: 0.38rem;
+  max-height: 16.5rem;
+}
+.quay .quay-list .res-table tbody th button {
+  text-align: left;
+  line-height: 1.13;
+}
+.quay .quay-list .res-table td a {
+  color: inherit;
+}
+.quay-focus {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin: 0.28rem 0;
+  font-size: 0.94rem;
+}
+.quay-uses {
+  margin: 0.48rem 0 0;
+  font-size: 0.94rem;
+}
+.quay-uses > div {
+  display: grid;
+  grid-template-columns: 8.1rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid #e8ebe7;
+}
+.quay-uses dd {
+  margin: 0;
+  display: grid;
+  align-items: center;
+  gap: 0.4rem;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 3.8rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.quay-uses i {
+  background: #f0f3f1;
+  height: 0.54rem;
+}
+.quay-uses i span {
+  display: block;
+  height: 100%;
+  background: #327d70;
+}
+.quay-uses dd span {
+  color: var(--soft);
+}
+.resources #feed h3 {
+  text-wrap: balance;
+}
+.resources #feed .res-split > .res-line {
+  flex-wrap: wrap;
+}
+@media (max-width: 980px) {
+  .resources .quay .res-table tr > *,
+  .resources #feed .res-table tr > * {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.23rem;
+  }
+}
+@media (max-width: 830px) {
+  .quay-uses > div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+  .quay-uses dd {
+    grid-template-columns: minmax(0, 1fr) 4.8rem 3.38rem;
+  }
+  .quay-uses {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 425px) {
+  .resources .quay .res-table tr > *,
+  .resources #feed .res-table tr > * {
+    padding: 0.32rem 0.15rem;
+    font-size: 0.84rem;
+  }
+  .quay .quay-rows button {
+    padding: 0.2rem 0.1rem;
+  }
+  .quay .quay-list .res-table tbody th button {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 365px) {
+  .resources .quay .res-table tr > *,
+  .resources #feed .res-table tr > * {
+    font-size: 0.76rem;
+  }
+}
