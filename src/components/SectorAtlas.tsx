@@ -396,6 +396,7 @@ export function SectorAtlas({
   const mineral = (
     {
       copper: 'copper',
+      nuclear: 'uranium',
       steel: 'iron',
       aluminium: 'bauxite',
       batteries: 'lithium',
@@ -451,8 +452,15 @@ export function SectorAtlas({
             </a>
           )}
           {mineral && (
-            <a href={'/planet/minerals/?mineral=' + mineral + (target === 'WLD' ? '' : '&country=' + target)}>
-              Mineral reserves →
+            <a
+              href={
+                '/planet/minerals/?mineral=' +
+                mineral +
+                (target === 'WLD' ? (mineral === 'uranium' ? '&country=AUS' : '') : '&country=' + target) +
+                (mineral === 'uranium' ? '&cost=130#mineral-map' : '')
+              }
+            >
+              {mineral === 'uranium' ? 'Uranium by recovery cost' : 'Mineral reserves'} →
             </a>
           )}
           {(slug === 'natural-gas' || slug === 'coal') && (

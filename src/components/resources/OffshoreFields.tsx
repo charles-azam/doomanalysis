@@ -142,9 +142,7 @@ function FieldChart({
               }}
               style={{ cursor: 'pointer' }}
             >
-              <title>
-                {f.name} · {total(stock)} {petroleumUnits[fuel]} remaining
-              </title>
+              <title>{`${f.name} · ${total(stock)} ${petroleumUnits[fuel]} remaining`}</title>
               <circle
                 r={stock ? Math.max(2.6, Math.sqrt(stock / maximum) * 12) : 2.2}
                 fill={stock ? '#1a7167' : 'white'}

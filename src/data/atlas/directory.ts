@@ -221,6 +221,21 @@ export const directory: Directory = {
     ['Norway · Feed ingredients', '#feed', 'salmon fish feed aquaculture soy fishmeal', 'NOR'],
   ],
   minerals: [
+    [
+      'Uranium by recovery cost',
+      'mineral=uranium&cost=130#mineral-map',
+      'nuclear fuel resources ore price in ground NEA IAEA Red Book',
+    ],
+    [
+      'Uranium near processing centres',
+      'mineral=uranium&measure=near&cost=130#uranium',
+      'nuclear fuel proximity mine costs extraction recovery',
+    ],
+    [
+      'Uranium mines & reactor needs',
+      'mineral=uranium&measure=need#uranium-flow',
+      'nuclear fuel supply power demand production requirements',
+    ],
     ['Mineral reserves & extraction', '#mineral-map', 'mine mining production resources refinery deposits'],
     ['Metal & ore trade', '#mineral-trade', 'exports imports concentrate refined customers'],
     ['Chile · Copper operations', '#chile', 'mine cost water production copper regions', 'CHL'],

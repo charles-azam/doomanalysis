@@ -63,10 +63,7 @@ function SiteMap({
                   if (canSelect) select({ state: code === location ? undefined : code })
                 }}
               >
-                <title>
-                  {states[code]}
-                  {canSelect ? (code === location ? ' · All states' : ' · Zoom in') : ''}
-                </title>
+                <title>{states[code] + (canSelect ? (code === location ? ' · All states' : ' · Zoom in') : '')}</title>
               </path>
             )
           })}

@@ -5,6 +5,7 @@ import { ResourceMap } from './Shared.tsx'
 import { LosPelambres } from './LosPelambres.tsx'
 import { AustralianAccess } from './AustralianAccess.tsx'
 import { CopperMines } from './CopperMines.tsx'
+import { Uranium } from './Uranium.tsx'
 import { MineralTrade } from './MineralTrade.tsx'
 import { published } from '../../model/atlas-sections.ts'
 import { mapScale } from '../../model/map-scale.ts'
@@ -31,7 +32,7 @@ import {
   type MineralData,
   type Observation,
 } from '../../model/resources/minerals.ts'
-import { mass, param, replace, total, valid } from '../../model/resources/format.ts'
+import { mass, param, share as updateSection, total, valid } from '../../model/resources/format.ts'
 import './minerals.css'
 
 const data: MineralData = book
@@ -266,6 +267,7 @@ function OtherMinerals({ id, name, mineral, year, view }: Props) {
 
 export default function Minerals(props: DeskProps) {
   const { countries, id } = props
+  const [uranium, setUranium] = useState(() => param('mineral') === 'uranium')
   const [selection, set] = useState<Selection>(() => {
     const mineral = valid({ key: 'mineral', labels: commodityNames, fallback: 'copper' })
     const measure = measures(mineral).find((item) => item === param('measure')) ?? 'reserve'
@@ -296,18 +298,59 @@ export default function Minerals(props: DeskProps) {
     if (typeof value === 'string') return mineralLabel(value)
     if (value != null) return basis(selection)
   }
-  function view(next: Mineral, metric: Measure, scroll = false) {
-    const nextMeasure = measures(next).includes(metric) ? metric : 'reserve'
+  function view(next: Mineral | 'uranium', metric: Measure, scroll = false) {
+    const changed = next !== (uranium ? 'uranium' : mineral)
+    const reset: Record<string, null> = changed
+      ? { goods: null, direction: null, auMineral: null, auState: null, auSurvey: null, auSite: null }
+      : {}
+    setUranium(next === 'uranium')
+    if (next === 'uranium') {
+      updateSection({
+        section: 'mineral-map',
+        values: { ...reset, mineral: next, cost: 130, measure: null, period: null },
+      })
+      return
+    }
+    const nextMeasure = !uranium && measures(next).includes(metric) ? metric : 'reserve'
     set({ mineral: next, measure: nextMeasure, year })
-    replace({
-      mineral: next,
-      measure: nextMeasure,
-      ...(next !== mineral
-        ? { goods: null, direction: null, auMineral: null, auState: null, auSurvey: null, auSite: null }
-        : {}),
+    updateSection({
+      section: 'mineral-map',
+      values: { mineral: next, measure: nextMeasure, ...reset, cost: null, ...(uranium ? { period: year } : {}) },
     })
     if (scroll) document.getElementById('mineral-map')?.scrollIntoView({ block: 'start' })
   }
+  const selector = (
+    <select
+      aria-label="Mineral"
+      value={uranium ? 'uranium' : mineral}
+      onChange={(e) => view(e.target.value as Mineral | 'uranium', measure)}
+    >
+      {Object.entries(chapterGroups).map(([label, group]) => (
+        <optgroup key={label} label={label}>
+          {group.map((k) => (
+            <option key={k} value={k}>
+              {commodityNames[k]}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      <optgroup label="Nuclear fuel">
+        <option value="uranium">Uranium</option>
+      </optgroup>
+    </select>
+  )
+  if (uranium)
+    return (
+      <div className="resources mineral-book">
+        <Uranium {...props} selector={selector} />
+        <AustralianAccess mineral="uranium" key="au-uranium" />
+        <p className="res-rule ore-links">
+          <a href={'/industries/nuclear/?country=' + id}>Nuclear industry →</a>
+          <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>
+          <a href={'/planet/energy/?country=' + id}>Energy potential →</a>
+        </p>
+      </div>
+    )
   const profile = { ...selection, id, name: country, view }
   return (
     <div className="resources mineral-book">
@@ -315,17 +358,7 @@ export default function Minerals(props: DeskProps) {
         <div className="res-head">
           <div>
             <h2>Minerals</h2>
-            <select aria-label="Mineral" value={mineral} onChange={(e) => view(e.target.value as Mineral, measure)}>
-              {Object.entries(chapterGroups).map(([label, group]) => (
-                <optgroup key={label} label={label}>
-                  {group.map((k) => (
-                    <option key={k} value={k}>
-                      {commodityNames[k]}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            {selector}
           </div>
           <div>
             <select
@@ -346,7 +379,7 @@ export default function Minerals(props: DeskProps) {
                 onChange={(e) => {
                   const period = +e.target.value
                   set({ ...selection, year: period })
-                  replace({ period })
+                  updateSection({ section: 'mineral-map', values: { period } })
                 }}
               >
                 <option value="2024">2024</option>
@@ -391,6 +424,7 @@ export default function Minerals(props: DeskProps) {
               Chile · copper mines {mineral === 'copper' ? '↓' : '→'}
             </a>
             <a href="#australia">Australia · resource access ↓</a>
+            <a href={'/planet/minerals/?country=' + id + '&mineral=uranium#mineral-map'}>Uranium costs →</a>
             {mineral === 'copper' && <a href="#pelambres">Los Pelambres · mill costs ↓</a>}
           </nav>
         </ResourceMap>

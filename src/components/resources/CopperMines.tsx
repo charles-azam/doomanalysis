@@ -66,7 +66,7 @@ function MiningBelt({ site, year, area, local, pick, over, zoom }: Study) {
                   onClick={() => zoom(area == null ? j : undefined)}
                 >
                   <title>
-                    {r.name} · {amount(r.output[offset])} kt · {area == null ? 'Zoom in' : 'All regions'}
+                    {`${r.name} · ${amount(r.output[offset])} kt · ${area == null ? 'Zoom in' : 'All regions'}`}
                   </title>
                 </path>
               ),
@@ -81,9 +81,7 @@ function MiningBelt({ site, year, area, local, pick, over, zoom }: Study) {
               onClick={() => pick(m)}
               className={'cu-dot' + (site.id === m.id ? ' chosen' : '')}
             >
-              <title>
-                {m.name} · {amount(m.output[offset])} kt
-              </title>
+              <title>{`${m.name} · ${amount(m.output[offset])} kt`}</title>
               <circle cx={m.x} cy={m.y} r={Math.max(marker(m), 4 * unit)} fill="transparent" />
               {m.output[offset] > 0 && <circle cx={m.x} cy={m.y} r={marker(m)} className="cu-output" />}
               <circle cx={m.x} cy={m.y} r={1.5 * unit} className={m.output[offset] > 0 ? 'cu-centre' : 'cu-empty'} />

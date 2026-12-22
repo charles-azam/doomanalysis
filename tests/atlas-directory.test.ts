@@ -27,6 +27,7 @@ function query({ section = 'climate', path = '/planet/?country=FRA' }: { section
 test('Topics opens the specific chart, switches place for a local case and keeps a country pair in order', () => {
   const find = query()
   const examples = [
+    ['France uranium', '/planet/minerals/?country=FRA&mineral=uranium&cost=130#mineral-map'],
     ['Egypt water', '/planet/water/?country=EGY#account'],
     ['Egypt high stress months', '/planet/water/?country=EGY&terrain=dryMonths'],
     ['France water consumption', '/planet/water/?country=FRA&terrain=depletion&waterMonth=1'],
@@ -103,7 +104,8 @@ test('Every published chapter has a working index and its own valid layer codes,
       if (key === 'land' && params.has('field'))
         assert.ok(params.get('field') === 'screen' || Object.hasOwn(cropLayers, params.get('field')!))
       if (key === 'exposure' && params.has('risk')) assert.ok(Object.hasOwn(hazards, params.get('risk')!))
-      if (key === 'minerals' && params.has('mineral')) assert.ok(Object.hasOwn(commodityNames, params.get('mineral')!))
+      if (key === 'minerals' && params.has('mineral'))
+        assert.ok(params.get('mineral') === 'uranium' || Object.hasOwn(commodityNames, params.get('mineral')!))
     }
   }
 })

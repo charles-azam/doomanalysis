@@ -118,9 +118,7 @@ function OffshoreMap({
               aria-label={row.name + ' · ' + percent(row)}
               style={{ cursor: 'pointer' }}
             >
-              <title>
-                {row.name} · {percent(row)} economic
-              </title>
+              <title>{`${row.name} · ${percent(row)} economic`}</title>
             </path>
           )
         })}

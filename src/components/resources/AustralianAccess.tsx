@@ -78,6 +78,12 @@ function AccessProfile({ item }: { item: Access }) {
             </a>
           </>
         )}
+        {item.id === 'uranium' && (
+          <>
+            {' '}
+            · <a href="/planet/minerals/?country=AUS&mineral=uranium#uranium">Recovery costs →</a>
+          </>
+        )}
         {world && (
           <>
             {' '}
@@ -335,7 +341,7 @@ function CostCases({ show }: { show: (metal: string, site: number) => void }) {
   )
 }
 
-export function AustralianAccess({ mineral }: { mineral: Mineral }) {
+export function AustralianAccess({ mineral }: { mineral: Mineral | 'uranium' }) {
   const [view, set] = useState(() =>
     readAustralia({
       data: source,

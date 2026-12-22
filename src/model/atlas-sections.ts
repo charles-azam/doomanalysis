@@ -137,6 +137,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#aquifers',
       '#basin-storage',
       '#mineral-map',
+      '#uranium',
+      '#uranium-flow',
       '#mineral-trade',
       '#drilling',
       '#energy-country',
