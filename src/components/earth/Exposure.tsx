@@ -26,6 +26,9 @@ import {
   frequency,
   gfed,
   hazards,
+  heatAtPin,
+  heatBands,
+  heatDetailUrl,
   isDrought,
   isFire,
   localHistory,
@@ -238,6 +241,60 @@ function CountryComparison({
   )
 }
 
+function HeatCalendar({
+  info,
+  year,
+  download,
+  csv,
+}: {
+  info: NonNullable<ReturnType<typeof heatAtPin>>
+  year: number
+  download: string
+  csv: string
+}) {
+  if (info.reason)
+    return (
+      <p className="sub x-qc">
+        <a href={csv} download={download}>
+          {year} excluded
+        </a>{' '}
+        · {info.reason}
+      </p>
+    )
+  if (info.months) {
+    return (
+      <a
+        className="x-months x-hot"
+        href={csv}
+        download={download}
+        aria-label={year + ' · Days by month · ' + info.months.map((v, i) => monthNames[i] + ' ' + v).join(', ')}
+      >
+        {info.months.map((n, i) => (
+          <span
+            key={i}
+            title={monthNames[i] + ' ' + year + ' · ' + n + (n === 1 ? ' day' : ' days')}
+            style={{ background: 'linear-gradient(to top, #f3d9b8 ' + (100 * n) / 31 + '%,#f7f6f1 0)' }}
+          >
+            {monthNames[i][0]}
+            <b>{n}</b>
+          </span>
+        ))}
+      </a>
+    )
+  }
+  const short = (date: string) => Number(date.slice(8)) + ' ' + monthNames[Number(date.slice(5, 7)) - 1].slice(0, 3)
+  return (
+    <div className="x-entry">
+      <span>Longest run · {year}</span>
+      <a href={csv} download={download}>
+        {info.first && info.last
+          ? short(info.first) + (info.last !== info.first ? ' – ' + short(info.last) : '')
+          : 'None'}
+      </a>
+    </div>
+  )
+}
+
 function Pin({ scope, view, update }: { scope: Scope } & Controls) {
   const { risk, year } = view,
     { start, unit } = dataPeriod(risk)
@@ -247,9 +304,17 @@ function Pin({ scope, view, update }: { scope: Scope } & Controls) {
   const calendar = useBinary(isDrought(risk) ? calendarUrl : undefined, tile.bytes)
   const months = monthsAtPin({ tile, buffer: calendar?.result, index: year - start })
   const points = localHistory({ buffer: local?.result, tile, risk })
+  const heat = useBinary(!isDrought(risk) && !isFire(risk) ? heatDetailUrl(tile) : undefined, tile.bytes * heatBands)
+  const info = heatAtPin({ tile, buffer: heat?.result, index: year - start, risk, value: points?.[year - start] })
   if (!points) return <p className="sub">{local?.error ? 'Cell history unavailable.' : 'Loading local history…'}</p>
   const valid = points.flatMap((v, i) => (v == null ? [] : [{ year: start + i, v }]))
-  if (!valid.length) return <p className="sub">No series at {compass(tile.center, 3)}. Choose another cell.</p>
+  if (!valid.length)
+    return (
+      <p className="sub">
+        No series at {compass(tile.center, 3)}. {info?.reason ? year + ' · ' + info.reason + '. ' : ''}Choose another
+        cell.
+      </p>
+    )
   const { first, years } = frequency(risk)
   const pair = occurrencePair({ risk, cut: view.cut, points })
   const worst = valid.reduce((a, b) => (a.v >= b.v ? a : b))
@@ -257,7 +322,8 @@ function Pin({ scope, view, update }: { scope: Scope } & Controls) {
   const source = isFire(risk) ? gfed : isDrought(risk) ? spei : cpc
   const download = risk + '_' + tile.center.join('_') + '.csv'
   const csv =
-    'data:text/csv;charset=utf-8,' + encodeURIComponent(pinTable({ points, risk, tile, calendar: calendar?.result }))
+    'data:text/csv;charset=utf-8,' +
+    encodeURIComponent(pinTable({ points, risk, tile, calendar: calendar?.result, heat: heat?.result }))
   return (
     <div className="x-pin">
       <Series
@@ -278,6 +344,8 @@ function Pin({ scope, view, update }: { scope: Scope } & Controls) {
           },
         ]}
       />
+      {info && <HeatCalendar {...{ info, year, download, csv }} />}
+      {heat?.error && <p className="sub">Daily breakdown unavailable.</p>}
       {months && (
         <a
           href={csv}
@@ -501,13 +569,24 @@ function ClimateExposure({ scope, view, update }: { scope: Scope } & Controls) {
               counts derived from SPEIbase are available under ODbL 1.0 and <a href={droughtContents}>DbCL 1.0</a>.
             </p>
           ) : (
-            <p>
-              Daily maximum or minimum over 06–06 UTC from{' '}
-              <a href={cpc}>CPC Global Unified Temperature, NOAA PSL, Boulder, Colorado</a>. Only complete years enter.
-              Missing days leave gaps in 1981, 1983–86 and 1992. We drop cell-years with an implausible observation
-              under the <a href="/atlas/earth/readme.txt">data screen</a>. A daily minimum can occur outside nighttime.
-              Gridded air temperatures cannot measure humidity, indoor conditions or individual heat stress.
-            </p>
+            <>
+              <p>
+                <a href={cpc}>CPC Global Unified Temperature, NOAA PSL, Boulder, Colorado</a> estimates highs and lows
+                for the same 06–06 UTC day. The low can occur during daylight. Gridded temperatures omit humidity and
+                indoor conditions.{' '}
+                {risk === 'tmrun35'
+                  ? 'Runs stop at the calendar year boundary. Ties show the first run.'
+                  : risk === 'tm35low25'
+                    ? 'Both thresholds must be met in the same 24 hours.'
+                    : 'The highlighted months show the number of qualifying days.'}
+              </p>
+              <p>
+                Each required series must be complete and within the{' '}
+                <a href="/atlas/earth/readme.txt">file’s range of −90 to 50 °C</a>. This excludes whole years in some
+                very hot places, even where an extreme reading could be genuine. We also exclude a cell-year when a
+                daily low exceeds the high. Missing days leave gaps across the map in 1981, 1983–86 and 1992.
+              </p>
+            </>
           )}
         </details>
       </section>

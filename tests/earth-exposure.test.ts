@@ -16,6 +16,9 @@ import {
   isDrought,
   isFire,
   localHistory,
+  heatAtPin,
+  heatDetailUrl,
+  heatBands,
   monthsAtPin,
   normalizeExposure,
   occurrencePair,
@@ -248,4 +251,138 @@ test('Cell export records January and February as separate observations and leav
   assert.equal(lines[121].split(',').slice(0, 18).join(','), '2022,-3.75,40.25,spei03,months,5,1,1,0,0,0,1,1,1,0,0,0,0')
   const empty = pinTable({ risk, points: [undefined], tile })
   assert.equal(empty.split('\r\n')[1].split(',')[5], '')
+})
+
+test('The 40 °C map is nested within 35 °C for every cell and year, with identical gaps', () => {
+  const warm = json<Footprint>('tmax35/counts'),
+    hot = json<Footprint>('tmax40/counts')
+  assert.deepEqual(warm.bases, hot.bases)
+  assert.deepEqual(hot.thresholds, [1, 7, 30, 90])
+  assert.deepEqual([hot.start, hot.end], [1979, 2025])
+  for (let year = 1979; year <= 2025; year++) {
+    const buf = (risk: Hazard) => new Uint16Array(raw(exposureLayer({ ...view, risk, year, change: false }).url))
+    const lower = buf('tmax35'),
+      upper = buf('tmax40')
+    let valid = 0
+    for (let i = 0; i < lower.length; i++) {
+      if (lower[i] === missing && upper[i] === missing) continue
+      if (upper[i] > lower[i] || lower[i] > (year % 4 === 0 ? 366 : 365))
+        assert.fail('Temperature nesting failure ' + year + ' cell ' + i)
+      valid++
+    }
+    if ([1981, 1983, 1984, 1985, 1986, 1992].includes(year)) assert.equal(valid, 0)
+    else assert.ok(valid > 52000)
+    const n = year - 1979
+    for (const [id, rows] of Object.entries(hot.series)) {
+      for (const [m, row] of rows[n].entries()) {
+        const match = warm.series[id][n][m]
+        assert.equal(row[0], match[0])
+        assert.ok(row.every((v, i) => v <= match[i] && v >= 0 && (!i || v <= row[i - 1])))
+      }
+    }
+  }
+})
+test('Hot days at the Delhi pin and matched Indian exposure reproduce the fixed-weight calculations', () => {
+  const point: Coordinate = [77.21, 28.61]
+  for (const [risk, days, residents] of [
+    ['tmax35', 100, 1230364132],
+    ['tmax40', 28, 329806451],
+  ] as const) {
+    const tile = exposureTile({ point, risk })
+    const points = localHistory({ tile, risk, buffer: raw(tile.url) })!
+    assert.equal(points.at(-1), days)
+    const book = json<Footprint>(risk + '/counts')
+    const current = normalizeExposure({ ...view, risk, year: 2025, cut: 30, metric: 'people' })
+    assert.equal(exposed({ book, id: 'IND', view: current })?.value, residents)
+    for (const cut of book.thresholds) {
+      const pair = occurrencePair({ risk, points, cut })!
+      const layer = exposureLayer({ ...view, risk, change: true, cut })
+      assert.equal(reading({ layer, point, data: new Uint16Array(raw(layer.url)) }), pair.delta)
+    }
+  }
+})
+
+function pinTemperatures({ risk, point, year }: { risk: Hazard; point: Coordinate; year: number }) {
+  const tile = exposureTile({ point, risk }),
+    buffer = raw(heatDetailUrl(tile))
+  assert.equal(buffer.byteLength, tile.bytes * heatBands)
+  const points = localHistory({ tile, risk, buffer: raw(tile.url) })!
+  const index = year - dataPeriod(risk).start
+  return {
+    info: heatAtPin({ tile, buffer, index, risk, value: points[index] }),
+    value: points[index],
+    csv: pinTable({ risk, tile, points, heat: buffer }),
+  }
+}
+test('NOAA Delhi monthly counts match the daily series, including simultaneous highs and lows', () => {
+  const point: Coordinate = [77.21, 28.61]
+  for (const [risk, months] of [
+    ['tmax35', [0, 0, 5, 28, 24, 22, 10, 4, 7, 0, 0, 0]],
+    ['tmax40', [0, 0, 0, 11, 9, 8, 0, 0, 0, 0, 0, 0]],
+    ['tmin25', [0, 0, 0, 8, 19, 25, 22, 16, 15, 0, 0, 0]],
+    ['tm35low25', [0, 0, 0, 8, 18, 20, 10, 4, 6, 0, 0, 0]],
+  ] as const) {
+    const { info, csv, value } = pinTemperatures({ risk, point, year: 2025 })
+    assert.deepEqual(info, { flags: 0, reason: '', months })
+    assert.equal(
+      value,
+      months.reduce<number>((a, b) => a + b, 0),
+    )
+    const rows = csv.trim().split('\r\n')
+    assert.equal(rows.length, 48)
+    assert.ok(rows.every((row) => row.split(',').length === 22))
+    assert.equal(rows.at(-1)?.split(',').slice(6, 18).join(','), months.join(','))
+    assert.equal(rows[3].split(',').slice(5, 18).join(','), ','.repeat(12))
+  }
+})
+test('Longest uninterrupted high temperature runs retain dates over month boundaries and leap years', () => {
+  const risk = 'tmrun35',
+    point: Coordinate = [77.21, 28.61]
+  for (const [year, n, first, last] of [
+    [2024, 56, '2024-05-02', '2024-06-26'],
+    [2025, 19, '2025-04-13', '2025-05-01'],
+  ] as const) {
+    const row = pinTemperatures({ point, year, risk })
+    assert.equal(row.value, n)
+    assert.deepEqual(row.info, { flags: 0, reason: '', first, last })
+    assert.ok(row.csv.includes([year, 77.25, 28.75, risk, 'days', n, first, last, 0].join(',')))
+  }
+  const oslo = pinTemperatures({ risk, point: [10.75, 59.91], year: 2025 })
+  assert.equal(oslo.value, 0)
+  assert.deepEqual(oslo.info, { flags: 0, reason: '' })
+})
+test('A range error applies to the relevant series, a high-low inversion invalidates both and a gap is never zero', () => {
+  const point: Coordinate = [-157.25, 66.25],
+    year = 1998
+  for (const risk of ['tmax35', 'tmax40', 'tm35low25', 'tmrun35'] as const) {
+    const row = pinTemperatures({ risk, point, year })
+    assert.equal(row.value, undefined)
+    assert.equal(row.info?.flags, 4)
+    assert.match(row.csv, /1998,-157.25,66.25,.*4,High outside/)
+  }
+  assert.equal(pinTemperatures({ risk: 'tmin25', point, year }).info?.flags, 0)
+  for (const risk of ['tmax40', 'tmin25', 'tm35low25'] as const) {
+    const row = pinTemperatures({ risk, point: [-14.25, 28.25], year })
+    assert.equal(row.value, undefined)
+    assert.equal(row.info?.flags, 16)
+    assert.ok(row.csv.includes('Daily low above high'))
+  }
+})
+test('Every heat detail field reconstructs the annual map at sample points, including ocean and missing days', () => {
+  for (const risk of ['tmax35', 'tmax40', 'tmin25', 'tm35low25', 'tmrun35'] as const) {
+    for (const { tile, points } of histories(risk)) {
+      const buffer = raw(heatDetailUrl(tile))
+      for (const [index, value] of points.entries()) {
+        const info = heatAtPin({ tile, buffer, index, risk, value })
+        assert.ok(info)
+        if (value === undefined) assert.ok(info.reason)
+        else if (risk === 'tmrun35') assert.equal(Boolean(info.first && info.last), value > 0)
+        else
+          assert.equal(
+            info.months?.reduce((a, b) => a + b, 0),
+            value,
+          )
+      }
+    }
+  }
 })

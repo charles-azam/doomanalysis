@@ -43,7 +43,17 @@ def count(*, key: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "layers", nargs="+", choices=["spei03", "spei12", "tmax35", "tmax40", "tmin25"]
+        "layers",
+        nargs="+",
+        choices=[
+            "spei03",
+            "spei12",
+            "tmax35",
+            "tmax40",
+            "tmin25",
+            "tm35low25",
+            "tmrun35",
+        ],
     )
     for name in parser.parse_args().layers:
         count(key=name)

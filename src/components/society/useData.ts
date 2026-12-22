@@ -11,9 +11,10 @@ function subscribe(notify: () => void) {
 
 export function updateQuery(values: Record<string, string | number | undefined | null>) {
   const url = new URL(location.href)
-  // A new partner also changes which origin to highlight in the French tables.
+  // A new partner also changes which origin to highlight in national tables.
   if ('partner' in values && (values.partner || '') !== (url.searchParams.get('partner') ?? '')) {
-    for (const key of ['frGroup', 'frBirth', 'frResidence']) url.searchParams.delete(key)
+    for (const key of ['frGroup', 'frBirth', 'frResidence', 'dkOrigin', 'dkAgeGroup', 'dkBirthGroup'])
+      url.searchParams.delete(key)
   }
   for (const [field, value] of Object.entries(values)) {
     if (value == null || value === '') url.searchParams.delete(field)

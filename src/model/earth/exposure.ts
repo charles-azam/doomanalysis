@@ -15,7 +15,11 @@ export const fileGuide = '/atlas/earth/readme.txt'
 export const hazards = {
   spei03: 'Seasonal drought',
   spei12: 'Long-term drought',
+  tmax35: 'Daily high ≥ 35 °C',
+  tmax40: 'Daily high ≥ 40 °C',
   tmin25: 'Daily low ≥ 25 °C',
+  tm35low25: 'High ≥ 35 °C · Low ≥ 25 °C',
+  tmrun35: 'High ≥ 35 °C · Longest run',
   burn: 'Burned area',
   cropFire: 'Cropland fires',
   forestFire: 'Forest fires',
@@ -170,7 +174,7 @@ export const deltaYears = (n: number) => (n % 256) - Math.floor(n / 256)
 export const plainSigned = (n: number) => (n > 0 ? '+' + n : String(n).replace('-', '−'))
 export function threshold({ risk, cut }: ExposureView) {
   const { unit } = dataPeriod(risk)
-  return '≥ ' + cut + ' ' + (cut === 1 ? unit.slice(0, -1) : unit)
+  return '≥ ' + cut + ' ' + (cut === 1 ? unit.slice(0, -1) : risk === 'tmrun35' ? 'consecutive days' : unit)
 }
 export function areaFormat(n: number) {
   return n > 0 && n < 0.01 ? '<0.01' : quantity(n, 3)
@@ -202,7 +206,11 @@ export function exposureLayer(view: ExposureView): FieldLayer {
       ? 'Annual burned surface per 0.25° cell · km²'
       : drought
         ? 'Months of severe drought · ' + period + '-month SPEI ≤ −1.5 · 0.5°'
-        : 'Days at or above the threshold · 0.5°'
+        : risk === 'tmrun35'
+          ? 'Longest unbroken run in a calendar year · 0.5°'
+          : risk === 'tm35low25'
+            ? 'Days meeting both thresholds · 0.5°'
+            : 'Days at or above the threshold · 0.5°'
   const startLabel = first + '–' + (first + years - 1),
     endLabel = first + years + '–' + (first + 2 * years - 1)
   const extent = years === 30 ? 15 : 8
@@ -211,7 +219,11 @@ export function exposureLayer(view: ExposureView): FieldLayer {
     detail: change
       ? 'Years with ' +
         threshold(view) +
-        (period ? ' at SPEI-' + period + ' ≤ −1.5' : ' at or above the threshold') +
+        (period
+          ? ' at SPEI-' + period + ' ≤ −1.5'
+          : risk === 'tm35low25'
+            ? ' meeting both thresholds'
+            : ' at or above the threshold') +
         ' · ' +
         endLabel +
         ' minus ' +
@@ -253,27 +265,102 @@ export function monthsAtPin({
   return Array.from({ length: 12 }, (_, i) => Boolean(mask & (1 << i)))
 }
 
+export function heatDetailUrl(tile: ReturnType<typeof exposureTile>) {
+  return tile.url.replace(/\/tm\w+\/pin/, '/heat/detail')
+}
+export const heatBands = 18
+const heatFields = ['tmax35', 'tmax40', 'tmin25', 'tm35low25', 'tmrun35']
+const heatFlags = [
+  'Daily high missing',
+  'Daily low missing',
+  'High outside −90 to 50 °C',
+  'Low outside −90 to 50 °C',
+  'Daily low above high',
+]
+export function heatAtPin({
+  tile,
+  buffer,
+  index,
+  risk,
+  value,
+}: {
+  tile: ReturnType<typeof exposureTile>
+  buffer?: ArrayBuffer
+  index: number
+  risk: Hazard
+  value?: number
+}): { flags: number; reason: string; months?: number[]; first?: string; last?: string } | undefined {
+  const which = heatFields.indexOf(risk)
+  if (
+    which < 0 ||
+    !buffer ||
+    buffer.byteLength !== tile.bytes * heatBands ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= tile.length
+  )
+    return
+  const packed = new Uint16Array(buffer)
+  const at = (band: number) => packed[(index * heatBands + band) * tile.stride + tile.offset]
+  const flags = at(0) & [21, 21, 26, 31, 21][which]
+  const reason = heatFlags.filter((_, k) => flags & (1 << k)).join(' · ')
+  if (flags) return { flags, reason }
+  const year = dataPeriod(risk).start + index
+  if (risk === 'tmrun35') {
+    const end = at(1)
+    if (value == null || end < value || end > (new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1 ? 366 : 365)) return
+    if (!value) return end === 0 ? { flags, reason } : undefined
+    const iso = (day: number) => new Date(Date.UTC(year, 0, day)).toISOString().slice(0, 10)
+    return { flags, reason, first: iso(end - value + 1), last: iso(end) }
+  }
+  const months = Array.from({ length: 12 }, (_, i) => (at(2 + which * 4 + Math.floor(i / 3)) >> ((i % 3) * 5)) & 31)
+  if (
+    months.some((days, i) => days > new Date(Date.UTC(year, i + 1, 0)).getUTCDate()) ||
+    months.reduce((a, b) => a + b, 0) !== value
+  )
+    return
+  return { flags, reason, months }
+}
+
 export function pinTable({
   points,
   risk,
   tile,
   calendar,
+  heat,
 }: {
   points: (number | undefined)[]
   risk: Hazard
   tile: ReturnType<typeof exposureTile>
   calendar?: ArrayBuffer
+  heat?: ArrayBuffer
 }) {
   const { start, unit } = dataPeriod(risk)
   const source = isFire(risk) ? gfed : isDrought(risk) ? spei : cpc
   const license = isFire(risk) ? 'CC BY 4.0' : isDrought(risk) ? 'ODbL 1.0 / DbCL 1.0' : 'NOAA PSL'
   const extra = isDrought(risk) && calendar
-  const months = extra ? 'jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec,' : ''
-  const header = 'year,longitude,latitude,layer,unit,value,' + months + 'source,terms'
+  const heatReady = heatFields.includes(risk) && heat?.byteLength === tile.bytes * heatBands
+  const run = risk === 'tmrun35'
+  const columns =
+    heatReady && run
+      ? 'first_day,last_day,'
+      : extra || heatReady
+        ? 'jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec,'
+        : ''
+  const header =
+    'year,longitude,latitude,layer,unit,value,' +
+    columns +
+    (heatReady ? 'quality_flags,exclusion,' : '') +
+    'source,terms'
   const values = points.map((n, index) => {
-    const hits = extra
-      ? (monthsAtPin({ tile, buffer: calendar, index })?.map((v) => Number(v)) ?? new Array(12).fill(''))
-      : []
+    const details = heatReady ? heatAtPin({ tile, index, risk, value: n, buffer: heat }) : undefined
+    const hits = heatReady
+      ? run
+        ? [details?.first ?? '', details?.last ?? '']
+        : (details?.months ?? new Array(12).fill(''))
+      : extra
+        ? (monthsAtPin({ tile, buffer: calendar, index })?.map((v) => Number(v)) ?? new Array(12).fill(''))
+        : []
     return [
       index + start,
       ...tile.center,
@@ -281,6 +368,7 @@ export function pinTable({
       unit,
       n == null ? '' : isFire(risk) ? n.toFixed(6) : n,
       ...hits,
+      ...(heatReady ? [details?.flags ?? '', details?.reason ?? ''] : []),
       source,
       license,
     ].join(',')

@@ -1,0 +1,118 @@
+.nordic-content {
+  color: #242a25;
+  margin-top: 0.8rem;
+}
+.nordic-content .soc-columns {
+  align-items: start;
+  gap: clamp(1rem, 3.8vw, 2.4rem);
+  margin: 0.9rem 0;
+}
+.nordic-content .nordic-one {
+  grid-template-columns: 1fr;
+}
+.nordic-content .nordic-picker {
+  margin: 0 0 0.45rem;
+}
+.nordic-content .nordic-picker select {
+  width: 100%;
+}
+.nordic-content .nordic-list {
+  max-height: 16.5rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.nordic-content .nordic-list thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 1px #929d95;
+}
+.nordic-content :is(th, button) {
+  line-height: 1.2;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.nordic-content table th button {
+  text-align: inherit;
+}
+.nordic-content .nordic-group th {
+  font-weight: bold;
+  padding-top: 0.7rem;
+}
+.nordic-content .nordic-duration th:first-child {
+  width: 27%;
+}
+.nordic-content .nordic-duration th:last-child {
+  width: 24%;
+}
+.nordic-content .nordic-bar {
+  display: block;
+  background: linear-gradient(var(--link), var(--link)) right bottom no-repeat;
+  padding-bottom: 0.14rem;
+}
+.nordic-content .soc-chart {
+  height: 9rem;
+  margin-inline: 3.1rem 1rem;
+}
+.nordic-content .soc-chart .soc-date {
+  display: block;
+}
+.nordic-content .soc-readout {
+  font-size: 0.92rem;
+}
+.nordic-content .nordic-list .selected {
+  background: var(--wash);
+}
+.nordic-content .soc-row {
+  margin-bottom: 0.5rem;
+}
+.nordic-content .soc-row select {
+  max-width: 100%;
+}
+.nordic-content .nordic-duration {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 860px) {
+  .nordic-content .nordic-list {
+    max-height: 13rem;
+  }
+  .nordic-content .nordic-list tbody th {
+    width: 40%;
+  }
+  .nordic-content .nordic-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .soc-data .nordic-content .nordic-controls select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 570px) {
+  .soc-data .nordic-notes .nordic-content table :is(td, th, button) {
+    font-size: clamp(0.77rem, 3.6vw, 0.91rem);
+    padding-inline: 0.18rem;
+  }
+  .soc-data .nordic-notes .nordic-content td {
+    white-space: nowrap;
+  }
+  .soc-data .nordic-content .nordic-se select:nth-child(3),
+  .soc-data .nordic-content .nordic-se select:nth-child(4) {
+    grid-column: 1/-1;
+  }
+  .nordic-births .migration-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .soc-data .nordic-births .migration-tools select {
+    min-width: 0;
+    width: 100%;
+  }
+  .nordic-births .migration-tools select:last-child {
+    grid-column: 1/-1;
+  }
+  .nordic-content .soc-chart .soc-date {
+    font-size: 0.72rem;
+  }
+}

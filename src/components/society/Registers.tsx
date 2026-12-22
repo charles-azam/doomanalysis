@@ -19,6 +19,7 @@ import { yearIn } from '../../model/society/population.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
 import FranceProfile from './FranceProfile.tsx'
+import Nordic from './Nordic.tsx'
 
 const yearFor = (n: number) => updateQuery({ registerYear: n })
 
@@ -396,6 +397,7 @@ function Content({ desk }: { desk: DeskProps }) {
         </p>
       </div>
       <National key={active} id={active} data={result.data[active]} />
+      <Nordic key={'extra-' + active} id={active} />
     </>
   )
   return (

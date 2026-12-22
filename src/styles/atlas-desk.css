@@ -102,3 +102,12 @@
   line-height: 1.28;
   margin: 0.5rem 0;
 }
+@media (max-width: 350px) {
+  body:has(.atlas-desk) > header > nav {
+    padding-inline: 0.25rem;
+  }
+  body:has(.atlas-desk) > header > nav .pill-solo {
+    padding-inline: 0.07rem;
+    font-size: 3.25vw;
+  }
+}

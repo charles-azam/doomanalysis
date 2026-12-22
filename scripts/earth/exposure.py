@@ -150,76 +150,130 @@ def drought(*, months: int) -> None:
     time_tiles(block=block, key=key, side=SIDE)
 
 
-def cpc(*, year: int, metric: str, levels: tuple[int, ...]) -> Field:
-    name = f"{metric}.{year}.nc"
-    path = fetch(name=name, url=PSL + name)
+def inputs(*, src: nc.Dataset, metric: str, year: int, days: int) -> nc.Variable:
+    lat, lon, t, v = (src.variables[x] for x in ("lat", "lon", "time", metric))
+    assert np.allclose(lat[:], np.arange(89.75, -90, -0.5)) and np.allclose(
+        lon[:], np.arange(0.25, 360, 0.5)
+    )
+    assert v.units == "degC" and v.shape == (days, H, W)
+    assert np.all(np.diff(t[:]) == 24)
+    assert list(v.valid_range) == [-90, 50]
+    first = nc.num2date(times=t[0], units=t.units)
+    assert dt.date(year=first.year, month=first.month, day=first.day) == dt.date(
+        year=year, month=1, day=1
+    )
+    # Some files have stale actual_range metadata. Inspect the daily series.
+    v.set_auto_mask(False)
+    return v
+
+
+HEAT_MAPS = ("tmax35", "tmax40", "tmin25", "tm35low25", "tmrun35")
+
+
+def cpc(*, year: int) -> tuple[Field, Field]:
+    names = [f"{metric}.{year}.nc" for metric in ("tmax", "tmin")]
+    max_file, min_file = [fetch(name=name, url=PSL + name) for name in names]
     days = 366 if calendar.isleap(year) else 365
-    out = np.full((len(levels), H, W), MISSING, dtype="<u2")
-    with nc.Dataset(filename=str(path)) as src:
-        lat, lon, t, v = (src.variables[x] for x in ("lat", "lon", "time", metric))
-        assert np.allclose(lat[:], np.arange(89.75, -90, -0.5)) and np.allclose(
-            lon[:], np.arange(0.25, 360, 0.5)
-        )
-        assert v.units == "degC" and v.shape == (days, H, W)
-        assert np.all(np.diff(t[:]) == 24)
-        first = nc.num2date(times=t[0], units=t.units)
-        assert dt.date(year=first.year, month=first.month, day=first.day) == dt.date(
-            year=year, month=1, day=1
-        )
-        # High observations can exceed the nominal valid_range. The stored
-        # actual_range is also stale for some older files. Count actual array
-        # values, excluding the flagged fill value, after checking extremes.
-        v.set_auto_mask(False)
-        valid = np.ones((H, W), dtype=bool)
-        counts = np.zeros_like(out)
-        outside = 0
-        for i in range(0, days, 40):
-            vals = np.asarray(v[i : i + 40])
-            reported = np.isfinite(vals) & (vals != v.missing_value)
-            # The input includes a daily minimum of 77.44 °C in January 1982.
-            # Exclude a cell-year on any implausible reading, never clip or
-            # replace a suspect day. The screen does not validate all records.
-            keep = (vals >= -100) & (vals <= (50 if metric == "tmin" else 60))
-            outside += int(np.sum((~keep) & reported))
-            reported &= keep
-            valid &= np.all(reported, axis=0)
-            for n, level in enumerate(levels):
-                counts[n] += np.sum(vals >= level, axis=0, dtype=np.uint16)
-        # NOAA lists complete days missing in these years. A zero across
-        # the whole validity mask produces no annual readings or ranking.
-        if year in (1981, 1983, 1984, 1985, 1986, 1992):
-            assert not valid.any(), name
+    out = np.zeros((5, H, W), dtype="<u2")
+    # Four uint16 fields each containing three calendar months as 5-bit integers.
+    months = np.zeros((4, 4, H, W), dtype="<u2")
+    reasons = np.zeros((H, W), dtype="<u2")
+    ends = np.zeros_like(reasons)
+    run = np.zeros_like(reasons)
+    conflicts = 0
+    outside = np.zeros(2, dtype=np.int64)
+    with (
+        nc.Dataset(filename=str(max_file)) as high_file,
+        nc.Dataset(filename=str(min_file)) as low_file,
+    ):
+        high = inputs(src=high_file, metric="tmax", year=year, days=days)
+        low = inputs(src=low_file, metric="tmin", year=year, days=days)
+        first = 0
+        for month in range(12):
+            size = calendar.monthrange(year=year, month=month + 1)[1]
+            last = first + size
+            ha, la = np.asarray(high[first:last]), np.asarray(low[first:last])
+            missing = []
+            for j, (values, var) in enumerate(((ha, high), (la, low))):
+                bad = (values == var.missing_value) | ~np.isfinite(values)
+                invalid = (
+                    (values < var.valid_range[0]) | (values > var.valid_range[1])
+                ) & ~bad
+                reasons[bad.any(axis=0)] |= 1 << j
+                reasons[invalid.any(axis=0)] |= 4 << j
+                outside[j] += int(invalid.sum())
+                missing.append(bad)
+            disagree = (ha < la) & ~missing[0] & ~missing[1]
+            reasons[disagree.any(axis=0)] |= 16
+            conflicts += int(disagree.sum())
+            for j, day in enumerate(
+                (ha >= 35, ha >= 40, la >= 25, (ha >= 35) & (la >= 25))
+            ):
+                counts = day.sum(axis=0, dtype=np.uint16)
+                out[j] += counts
+                months[j, month // 3] += counts << (5 * (month % 3))
+            for i, hot in enumerate(ha >= 35):
+                run = (run + 1) * hot
+                longer = run > out[4]
+                ends[longer] = first + i + 1
+                np.maximum(out[4], run, out=out[4])
+            first = last
+        assert first == days
+    for j in range(len(HEAT_MAPS)):
+        # Calendar year with no missing / out-of-range value in the required
+        # input(s). A daily minimum above the maximum excludes both variables.
+        bits = (21, 21, 26, 31, 21)[j]
+        empty = (reasons & bits) != 0
+        out[j, empty] = MISSING
+        if j < 4:
+            months[j, :, empty] = MISSING
         else:
-            assert valid.sum() > 52000, (name, int(valid.sum()))
-        out[:, valid] = counts[:, valid]
-        print(name, int(valid.sum()), "complete, screened observations:", outside, flush=True)
-    return np.roll(out, 360, axis=2)
+            ends[empty] = MISSING
+        if year in (1981, 1983, 1984, 1985, 1986, 1992):
+            assert empty.all()
+        else:
+            assert (~empty).sum() > 52000
+    assert (out[1, out[0] != MISSING] <= out[0, out[0] != MISSING]).all()
+    assert (out[4, out[0] != MISSING] <= out[0, out[0] != MISSING]).all()
+    counts = np.sum(out != MISSING, axis=(1, 2))
+    print(
+        year, "valid", counts, "range", outside, "contradictions", conflicts, flush=True
+    )
+    metadata = np.concatenate((reasons[None], ends[None], months.reshape(16, H, W)))
+    return np.roll(out, 360, axis=2), np.roll(metadata, 360, axis=2)
 
 
-def heat(*, metric: str) -> None:
-    levels = (35, 40) if metric == "tmax" else (25,)
+def heat() -> None:
     start = 1979
-    blocks = np.empty((len(levels), 2026 - start, H, W), dtype="<u2")
+    blocks = np.empty((len(HEAT_MAPS), 2026 - start, H, W), dtype="<u2")
+    details = np.empty((2026 - start, 18, H, W), dtype="<u2")
     for idx, year in enumerate(range(start, 2026)):
-        blocks[:, idx] = cpc(year=year, metric=metric, levels=levels)
-    for level, block in zip(levels, blocks, strict=True):
-        key = metric + str(level)
+        blocks[:, idx], details[idx] = cpc(year=year)
+    for key, block in zip(HEAT_MAPS, blocks, strict=True):
         wrank(block=block, thresholds=THRESHOLDS, first=start, key=key)
         time_tiles(block=block, key=key, side=SIDE)
+    for row in range(6):
+        for col in range(12):
+            data = details[
+                :, :, row * SIDE : (row + 1) * SIDE, col * SIDE : (col + 1) * SIDE
+            ]
+            encoded(path=f"heat/detail{row * 12 + col}.bin", data=data)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "task", choices=["drought", "tmax", "tmin", "all"], nargs="?", default="all"
+        "task",
+        choices=["drought", "tmax", "tmin", "heat", "all"],
+        nargs="?",
+        default="all",
     )
     task = parser.parse_args().task
     if task in ("drought", "all"):
         for months in (3, 12):
             drought(months=months)
-    for part in ("tmax", "tmin"):
-        if task in (part, "all"):
-            heat(metric=part)
+    if task in ("tmax", "tmin", "heat", "all"):
+        heat()
 
 
 if __name__ == "__main__":
