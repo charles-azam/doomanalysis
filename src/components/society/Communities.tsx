@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
 import { published } from '../../model/atlas-sections.ts'
-import { localCountries } from '../../data/atlas/society/local.ts'
+import { localCountries, localTitle } from '../../data/atlas/society/local.ts'
 import { useData, useQuery } from './useData.ts'
 import { Waiting } from './Series.tsx'
 import Affiliation from './Affiliation.tsx'
@@ -52,7 +52,7 @@ export default function Communities(desk: DeskProps) {
   const sections = [<Affiliation key="affiliation" {...desk} />, areas, cases, hasSurvey ? contacts : null, census]
   const links = [
     ['affiliation', 'Religion'],
-    ...(areas ? [['local', 'Regional census']] : []),
+    ...(areas ? [['local', localTitle({ id: desk.id })]] : []),
     ...(local ? [local] : []),
     ...(hasSurvey ? [['contacts', 'EU contacts']] : []),
     ['census', 'National tables'],

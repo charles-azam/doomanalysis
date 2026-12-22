@@ -14,9 +14,20 @@ export const localSources = {
   nrsDisclosure:
     'https://www.scotlandscensus.gov.uk/about/2022-census/statistical-methodology/statistical-disclosure-control/',
   canada: 'https://www.statcan.gc.ca/en/terms-conditions/open-licence',
+  swissReuse: 'https://www.bfs.admin.ch/fr/utilisation-commerciale',
+  swissConfidence: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/2422827/master#page=89',
+  swissMigration: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/11607855/master#page=2',
 }
 
-type Measure = { name: string; source: string; url: string; main: number; detail: string; file?: string }
+type Measure = {
+  name: string
+  source: string
+  url: string
+  main: number
+  detail: string
+  file?: string
+  national?: string
+}
 export type LocalSource = {
   heading: string
   region: string
@@ -53,6 +64,16 @@ const statcan = (code: string, name: string, main: number, detail: string): Meas
   name,
   source: 'Statistics Canada · 98-10-' + code + '-01',
   url: canada + code + '01',
+  main,
+  detail,
+})
+
+const swissBook = (id: number) => 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/' + id + '/master'
+const swiss = (id: number, name: string, main: number, detail: string, national?: number): Measure => ({
+  name,
+  source: 'FSO · Structural Survey',
+  url: swissBook(id),
+  national: national ? swissBook(national) : undefined,
   main,
   detail,
 })
@@ -221,5 +242,65 @@ export const divisions: Record<string, LocalSource> = {
       ),
     },
   },
+  che: {
+    heading: 'Switzerland',
+    region: 'Canton',
+    reference: 'Switzerland',
+    date: 2024,
+    count: 26,
+    topics: {
+      religion: swiss(
+        36347560,
+        'Religion over time',
+        7,
+        'One affiliation per person. Other Christian includes Old Catholic. The Muslim category includes related communities.',
+      ),
+      language: swiss(
+        36399483,
+        'Main languages over time',
+        2,
+        'Up to three languages a person knows best. German includes Swiss German.',
+      ),
+      affiliation: swiss(
+        36347567,
+        'Religion by group',
+        8,
+        'One affiliation per person. The Muslim category includes related communities.',
+        36347562,
+      ),
+      main: swiss(
+        36399500,
+        'Main languages by group',
+        2,
+        'Up to three languages a person knows best. German includes Swiss German.',
+        36399498,
+      ),
+      multiple: swiss(
+        36399598,
+        'Number of main languages',
+        2,
+        'People reporting one, two or three main languages.',
+        36399604,
+      ),
+      home: swiss(
+        36399541,
+        'Languages at home',
+        1,
+        'Multiple answers possible. The survey separates Swiss German and German.',
+        36399538,
+      ),
+      work: swiss(36399568, 'Languages at work', 7, 'Employed residents only. Multiple answers possible.', 36399555),
+      study: swiss(
+        36399584,
+        'Languages in education',
+        7,
+        'Residents in education or training only. Multiple answers possible.',
+        36399574,
+      ),
+    },
+  },
 }
-export const localCountries: Record<string, string[]> = { GBR: ['ew', 'ni', 'sc'], CAN: ['can'] }
+export const localCountries: Record<string, string[]> = { GBR: ['ew', 'ni', 'sc'], CAN: ['can'], CHE: ['che'] }
+export function localTitle({ id }: { id: string }) {
+  return id === 'CHE' ? 'Canton survey' : 'Regional census'
+}

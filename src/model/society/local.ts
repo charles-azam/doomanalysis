@@ -7,6 +7,12 @@ export type LocalSheet = {
   strata: string[]
   rows: Record<string, (number | null)[][]>
   quality?: Record<string, [number, boolean]>
+  annual?: boolean
+  precision?: {
+    relative: boolean
+    margins: Record<string, (number | null)[][]>
+    caution: Record<string, number[][]>
+  }
 }
 export type LocalBook = Record<string, LocalSheet>
 export function localScope({ id, query }: { id: string; query: URLSearchParams }) {
@@ -44,7 +50,17 @@ export function localValue({
   const n = cells?.[group] ?? undefined
   const total = cells?.[0] ?? undefined
   const pct = share({ count: n, total })
-  return { n, total, pct, value: count ? n : pct }
+  const margin = sheet.precision?.margins[area]?.[base]?.[group] ?? undefined
+  const caution = sheet.precision?.caution[area]?.[base] ?? []
+  return {
+    n,
+    total,
+    pct,
+    value: count ? n : pct,
+    margin,
+    caution: caution.includes(group) || caution.includes(0),
+    national: area === 'total',
+  }
 }
 
 export function localScale({
@@ -121,7 +137,9 @@ export function localView({
   const groupOptions = sheet.labels.map((label, i) => ({ label, short: localLabel({ label }), i })).slice(1)
   const base = Math.max(
     0,
-    sheet.strata.findIndex((_, i) => String(i) === query.get('localBase')),
+    sheet.strata.findIndex((v, i) =>
+      sheet.annual ? v === query.get('localYear') : String(i) === query.get('localBase'),
+    ),
   )
   const groups = groupOptions.filter(({ i }) => sheet.rows.total[base][i] != null)
   const selected =
@@ -129,7 +147,7 @@ export function localView({
   const group = selected.i
   const households = topic.endsWith('House')
   const count = query.get('localUnit') === 'count'
-  const value = (area: string, k = group) => localValue({ sheet, area, base, group: k, count })
+  const value = (area: string, k = group, at = base) => localValue({ sheet, area, base: at, group: k, count })
   const rows = regions.areas.filter((a) => sheet.rows[a.id]).map((area) => ({ area, ...value(area.id) }))
   const place =
     rows.find((r) => r.area.id === district) ??
@@ -143,6 +161,7 @@ export function localView({
     topic,
     measure,
     base,
+    year: sheet.annual ? Number(sheet.strata[base]) : config.date,
     sheet,
     groups,
     group,

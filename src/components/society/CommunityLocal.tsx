@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
-import { divisions, localSources } from '../../data/atlas/society/local.ts'
+import { divisions, localSources, localTitle } from '../../data/atlas/society/local.ts'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
 import { figure } from '../../model/society/figures.ts'
 import { localScope, localView, type LocalBook } from '../../model/society/local.ts'
 import type { LocalReading, RegionalSheet } from '../../model/society/regions.ts'
-import { Waiting } from './Series.tsx'
+import { Waiting, Series } from './Series.tsx'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import RegionalMap from './RegionalMap.tsx'
 import './regions.css'
@@ -17,7 +17,14 @@ const chooseGroup = (localGroup: number) => updateQuery({ localGroup })
 const scrollUp = () => document.querySelector('#local')?.scrollIntoView({ block: 'start' })
 const number = (value?: number | null, brief = false) => figure({ value, abbreviated: brief })
 const percent = (value?: number | null) => figure({ value, decimals: 2, suffix: '%' })
-const approximate = (view: View) => (view.scope === 'sc' ? '≈' : '')
+const approximate = (view: View) => (view.scope === 'sc' || view.sheet.precision ? '≈' : '')
+const surveyPercent = (value?: number | null) => figure({ value, decimals: 1, suffix: '%' })
+const comparison = (view: View, datum: ReturnType<View['value']>) =>
+  (view.sheet.precision ? surveyPercent : percent)(datum.pct)
+const marginText = (view: View, datum: ReturnType<View['value']>) =>
+  datum.margin == null
+    ? ''
+    : '±' + (view.sheet.precision?.relative ? surveyPercent(datum.margin) : number(datum.margin))
 function Options({ view, options }: { view: View; options: string[] }) {
   const { scope, config, topic, topics, sheet, groups, group, count, base, households } = view
   return (
@@ -48,9 +55,13 @@ function Options({ view, options }: { view: View; options: string[] }) {
       </select>
       {sheet.strata.length > 1 && (
         <select
-          aria-label="Local census base"
+          aria-label={sheet.annual ? 'Regional survey year' : 'Local census base'}
           value={base}
-          onChange={(e) => updateQuery({ localBase: e.target.value })}
+          onChange={(e) =>
+            updateQuery(
+              sheet.annual ? { localYear: sheet.strata[Number(e.target.value)] } : { localBase: e.target.value },
+            )
+          }
         >
           {sheet.strata.map((s, i) => (
             <option value={i} key={s}>
@@ -98,11 +109,20 @@ function Observation({
   const prefix = approximate(view)
   return (
     <a
-      href={view.measure.url}
-      title={prefix + number(datum.n) + ' ÷ ' + number(datum.total) + ' = ' + percent(datum.pct)}
+      href={datum.national && view.measure.national ? view.measure.national : view.measure.url}
+      title={
+        prefix +
+        number(datum.n) +
+        ' ÷ ' +
+        number(datum.total) +
+        ' = ' +
+        comparison(view, datum) +
+        (datum.margin != null ? ' · Count ' + marginText(view, datum) : '')
+      }
     >
       {prefix}
-      {asCount ? number(datum.n, small) : percent(datum.pct)}
+      {asCount ? number(datum.n, small) : comparison(view, datum)}
+      {datum.caution && !asCount && '†'}
     </a>
   )
 }
@@ -172,7 +192,8 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
   const rank = useRanking('default')
   const { config, rows, group, place, sheet, count, value, groups, measure, households } = view
   const current = rows.find((r) => r.area.id === code) ?? place
-  const base = value(code).total
+  const selected = value(code)
+  const base = selected.total
   const quality = sheet.quality?.[code]
   const filtered = groups.filter((r) => r.label.toLocaleLowerCase('en').includes(term.toLocaleLowerCase('en').trim()))
   const data = rank.sort(
@@ -200,11 +221,23 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
       <h3>
         {current.area.name} ·{' '}
         <a href={measure.url}>
-          {approximate(view)}
+          {base != null && approximate(view)}
           {number(base)}
         </a>{' '}
         {households ? 'households' : 'people'}
       </h3>
+      {sheet.precision && (
+        <p className="soc-caption local-confidence">
+          {view.selected.short} ·{' '}
+          {selected.n == null ? (
+            'Suppressed'
+          ) : (
+            <a href={measure.url}>
+              {number(selected.n)} {marginText(view, selected)} {selected.caution ? '†' : ''}
+            </a>
+          )}
+        </p>
+      )}
       {quality && (
         <p className="soc-caption">
           <a href={measure.url}>Non-response {percent(quality[0])}</a>
@@ -248,7 +281,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
                   </button>
                 </th>
                 <td>
-                  <Observation view={view} datum={r.local} asCount small={!count} />
+                  <Observation view={view} datum={r.local} asCount small={!count || !!sheet.precision} />
                 </td>
                 <td>
                   <Observation view={view} datum={r.local} asCount={false} />
@@ -271,7 +304,20 @@ function Credit({ view }: { view: View }) {
   const refs = localSources
   return (
     <>
-      {scope === 'can' ? (
+      {scope === 'che' ? (
+        <p className="soc-credit">
+          <a href={measure.url}>Swiss Federal Statistical Office · Structural Survey</a>
+          {measure.national && (
+            <>
+              {' '}
+              · <a href={measure.national}>Swiss reference table</a> ·{' '}
+              <a href={refs.swissMigration}>Migration background</a>
+            </>
+          )}
+          . Permanent residents aged 15+ in private households, excluding diplomats, international officials and their
+          families. Counts rounded to people. <a href={refs.swissReuse}>© FSO 2026</a>.
+        </p>
+      ) : scope === 'can' ? (
         <p className="soc-credit">
           Adapted from Statistics Canada, 2021 Census of Population,{' '}
           <a href={measure.url}>{measure.source.split(' · ').at(-1)}</a>. This does not constitute an endorsement by
@@ -309,6 +355,34 @@ function Credit({ view }: { view: View }) {
     </>
   )
 }
+function History({ view }: { view: View }) {
+  const { place, count, value, group, sheet, measure, year, selected } = view
+  const years = sheet.strata.map(Number).reverse()
+  const series = (area: string) => sheet.strata.map((_, i) => value(area, group, i).value).reverse()
+  const lines = [{ label: place.area.name, values: series(place.area.id), href: measure.url }]
+  if (!count)
+    lines.push({ label: view.config.reference, values: series('total'), href: measure.national ?? measure.url })
+  const caution = sheet.strata.some((_, i) => value(place.area.id, group, i).caution)
+  return (
+    <div className="local-history">
+      <Series
+        year={year}
+        years={years}
+        lines={lines}
+        select={(localYear) => updateQuery({ localYear })}
+        title={selected.short}
+        unit={count ? 'people' : 'share'}
+        format={(v, exact) => (count ? number(v, !exact) : surveyPercent(v))}
+        ticks={years.filter((y, i) => !i || i === years.length - 1 || y % 5 === 0)}
+      />
+      {caution && (
+        <p className="soc-caption">
+          Some annual estimates use fewer than 50 responses. Select a year to check its count interval.
+        </p>
+      )}
+    </div>
+  )
+}
 
 function Content({
   book,
@@ -338,12 +412,19 @@ function Content({
     <>
       <Options {...{ view, options }} />
       <p className="soc-caption">
-        <a href={measure.url}>{measure.source}</a> · {config.date} · {measure.detail}
+        <a href={measure.url}>{measure.source}</a> · {view.year} · {scope === 'che' ? 'Ages 15+ · ' : ''}
+        {measure.detail}
       </p>
       {scope === 'sc' && (
         <p className="soc-caption">
           Approximate sums across <a href={localSources.nrs}>7,392 protected data zones</a>, rounded to hundreds. Sums
           below 500 are hidden.
+        </p>
+      )}
+      {scope === 'che' && (
+        <p className="soc-caption">
+          <a href={localSources.swissConfidence}>± relative confidence interval for the count</a> · † 5–49 observations
+          · 4 or fewer withheld
         </p>
       )}
       <div className="soc-row local-current">
@@ -354,18 +435,21 @@ function Content({
         </span>
       </div>
       <div className="regional-panels local-panels">
-        <RegionalMap
-          key={[view.topic, view.base, view.group, count].join('-')}
-          {...{ rows, scale }}
-          labels={regions.labels}
-          initial={config.initial}
-          source={measure.url}
-          title={measure.name}
-          settings={{ unit: count ? 'people' : 'share' }}
-          selected={place}
-          pick={chooseDistrict}
-          onInspect={inspect}
-        />
+        <div className="local-chart">
+          <RegionalMap
+            key={[view.topic, view.base, view.group, count].join('-')}
+            {...{ rows, scale }}
+            labels={regions.labels}
+            initial={config.initial}
+            source={measure.url}
+            title={measure.name}
+            settings={{ unit: count ? 'people' : 'share' }}
+            selected={place}
+            pick={chooseDistrict}
+            onInspect={inspect}
+          />
+          {view.sheet.annual && <History view={view} />}
+        </div>
         <Profile {...{ view, code, id }} key={view.topic} />
       </div>
       <AreasList view={view} code={place.area.id} key={String(count)} />
@@ -403,7 +487,9 @@ export default function CommunityLocal({ id }: { id: string }) {
   return (
     <section id="local" ref={host} className="community-block local-census">
       <div className="chapter">
-        <h2>Regional census · {divisions[scope.scope].heading}</h2>
+        <h2>
+          {localTitle({ id })} · {divisions[scope.scope].heading}
+        </h2>
       </div>
       {visible ? (
         <Loader id={id} {...scope} key={scope.scope} />

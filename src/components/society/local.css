@@ -72,6 +72,17 @@
 .local-census .local-ranks summary {
   overflow-wrap: anywhere;
 }
+.local-history {
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.local-history .soc-chart {
+  height: 7.5rem;
+}
+.local-profile .local-confidence {
+  margin: 0.3rem 0;
+  font-variant-numeric: tabular-nums;
+}
 .local-census .local-all tbody th {
   width: 46%;
 }
@@ -86,6 +97,12 @@
     max-width: 38rem;
     width: 100%;
     margin-inline: auto;
+  }
+  .local-chart {
+    display: contents;
+  }
+  .local-history {
+    order: 2;
   }
   .local-census .local-grid :is(td, th) {
     font-size: clamp(0.81rem, 3.8vw, 0.94rem);

@@ -84,6 +84,11 @@ test('Independent regional downloads match the age map geography once per countr
           for (const row of series) {
             assert.equal(row.length, sheet.labels.length)
             const total = row[0]
+            if (total == null) {
+              assert.ok(sheet.precision)
+              assert(row.every((n) => n == null))
+              continue
+            }
             assert.ok(total != null && total >= 0)
             assert(row.every((n) => n == null || (Number.isInteger(n) && n >= 0 && n <= total)))
           }
@@ -168,4 +173,67 @@ test('Canadian age cuts, sample coverage, home language and multiple-response an
   assert.equal(origin.groups.length, 529)
   assert.equal(origin.place.total, 1934120)
   assert.equal(Object.values(origin.sheet.quality ?? {}).filter(([, flag]) => flag).length, 34)
+})
+
+test('Swiss surveys retain dates, reported relative count intervals and the FSO caution and disclosure marks', () => {
+  const search = 'district=CH013'
+  const result = view('CHE', search)
+  assert.equal(result.place.area.name, 'Genève')
+  assert.equal(result.year, 2024)
+  assert.equal(result.place.total, 405611)
+  assert.equal(result.place.n, 197932)
+  assert.equal(result.place.margin, 1.4)
+  assert.equal(result.national.total, 7507509)
+  const earlier = view('CHE', search + '&localYear=2010')
+  assert.equal(earlier.year, 2010)
+  assert.equal(earlier.place.n, 126462)
+  assert.deepEqual(result.scale.ticks, earlier.scale.ticks)
+  const romansh = view('CHE', search + '&localTopic=language&localGroup=4')
+  assert.equal(romansh.place.n, 231)
+  assert.equal(romansh.place.margin, 55.9)
+  assert.equal(romansh.place.caution, true)
+  const grouped = view('CHE', search + '&localTopic=main&localBase=3&localGroup=4')
+  assert.equal(grouped.place.total, 54008)
+  assert.equal(grouped.place.n, undefined)
+  assert.equal(grouped.place.margin, undefined)
+  for (const sheet of Object.values(sheets.che)) {
+    assert(sheet.precision?.relative)
+    for (const [code, series] of Object.entries(sheet.rows)) {
+      for (const [i, row] of series.entries()) {
+        const margins: (number | null)[] = sheet.precision.margins[code][i]
+        const flags = sheet.precision.caution[code][i]
+        assert.equal(margins.length, row.length)
+        for (const [k, n] of row.entries()) {
+          if (n == null || (sheet.annual && k === 0)) assert.equal(margins[k], null)
+          else assert(margins[k] != null && margins[k] >= 0)
+          if (flags.includes(k)) assert(n != null)
+        }
+      }
+    }
+  }
+})
+
+test('Swiss population, employment and education bases use their own national and cantonal estimates', () => {
+  const work = view('CHE', 'district=CH013&localTopic=work')
+  assert.equal(work.selected.label, 'English')
+  assert.equal(work.place.n, 69568)
+  assert.equal(work.place.total, 216159)
+  assert.equal(work.national.total, 4583666)
+  assert.equal(work.national.n, 1083887)
+  const study = view('CHE', 'district=CH013&localTopic=study')
+  assert.equal(study.place.n, 14313)
+  assert.equal(study.place.total, 52996)
+  assert.equal(study.national.total, 787029)
+  assert.equal(study.national.n, 203013)
+  assert.equal(view('CHE', 'district=CH013&localTopic=home').place.total, 405611)
+  assert.equal(view('CHE', 'district=CH013&localTopic=multiple').place.n, 77864)
+  for (const [area, rows] of Object.entries(sheets.che.religion.rows)) {
+    assert.equal(rows.length, 15)
+    assert.deepEqual(
+      rows.map((row) => row[0]),
+      sheets.che.language.rows[area].map((row) => row[0]),
+    )
+    assert.deepEqual(rows[0].slice(4), sheets.che.affiliation.rows[area][0].slice(5))
+    assert.deepEqual(sheets.che.language.rows[area][0].slice(0, 6), sheets.che.main.rows[area][0].slice(0, 6))
+  }
 })
