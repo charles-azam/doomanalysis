@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
 import { published } from '../../model/atlas-sections.ts'
@@ -14,23 +14,27 @@ import CommunityLocal from './CommunityLocal.tsx'
 import './society.css'
 import './communities.css'
 
+const SwedenVotes = lazy(() => import('./SwedenVotes.tsx'))
+
 export default function Communities(desk: DeskProps) {
   const query = useQuery()
   // Keep the map a reader is using in place when they pick another country.
   const [first] = useState(
     () =>
       query.get('first') ||
-      (query.has('localTopic') || query.has('district') || query.has('division')
-        ? 'local'
-        : query.has('faith') || query.has('faithSource')
-          ? 'affiliation'
-          : query.has('contact')
-            ? 'contacts'
-            : desk.id === 'CHE' || desk.id === 'LBN'
-              ? 'cases'
-              : query.has('topic')
-                ? 'census'
-                : 'affiliation'),
+      (desk.id === 'SWE' && query.has('voteBody')
+        ? 'representation'
+        : query.has('localTopic') || query.has('district') || query.has('division')
+          ? 'local'
+          : query.has('faith') || query.has('faithSource')
+            ? 'affiliation'
+            : query.has('contact')
+              ? 'contacts'
+              : desk.id === 'CHE' || desk.id === 'LBN'
+                ? 'cases'
+                : query.has('topic')
+                  ? 'census'
+                  : 'affiliation'),
   )
   const result = useData<CommunitiesIndex>('communities')
   if (!result.data) return <Waiting {...result} label="community surveys" />
@@ -49,11 +53,25 @@ export default function Communities(desk: DeskProps) {
         : desk.id === 'CHE'
           ? ['switzerland', 'Language regions']
           : null
-  const sections = [<Affiliation key="affiliation" {...desk} />, areas, cases, hasSurvey ? contacts : null, census]
+  const vote =
+    desk.id === 'SWE' ? (
+      <Suspense fallback={<p className="soc-caption">Swedish election registers…</p>} key="representation">
+        <SwedenVotes />
+      </Suspense>
+    ) : null
+  const sections = [
+    <Affiliation key="affiliation" {...desk} />,
+    areas,
+    cases,
+    vote,
+    hasSurvey ? contacts : null,
+    census,
+  ]
   const links = [
     ['affiliation', 'Religion'],
     ...(areas ? [['local', localTitle({ id: desk.id })]] : []),
     ...(local ? [local] : []),
+    ...(vote ? [['representation', 'Voters & representatives']] : []),
     ...(hasSurvey ? [['contacts', 'EU contacts']] : []),
     ['census', 'National tables'],
     ['access', 'Executive access'],
@@ -77,7 +95,7 @@ export default function Communities(desk: DeskProps) {
           <a href="https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/">
             Pew · Religious composition by country
           </a>
-          <a href={'/societies/?country=' + desk.id}>Age structure →</a>
+          <a href={'/societies/?country=' + desk.id + '#age-profile'}>Age structure →</a>
           {published.includes('migration') && (
             <a href={'/societies/migration/?country=' + desk.id}>Birthplace & citizenship →</a>
           )}
@@ -88,6 +106,7 @@ export default function Communities(desk: DeskProps) {
         <div className="community-links">
           <a href="?country=CHE&topic=language">Switzerland · Language use</a>
           <a href="?country=LBN">Lebanon · Residents & citizens</a>
+          <a href="?country=SWE&voteBody=parliament#representation">Sweden · Voters & representatives</a>
           <a href="?country=FRA#france">France · Religious practice</a>
           <a href="?country=GBR&division=ew&localTopic=faithHouse&localBase=1#local">
             England & Wales · Religions at home

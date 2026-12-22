@@ -410,6 +410,13 @@ export default function Nordic({ id }: { id: RegistryId }) {
       >
         <RegisterPanel id={id} />
       </LazyDetails>
+      {!dk && (
+        <p className="soc-caption">
+          <a href="/societies/communities/?country=SWE&voteBody=municipality#representation">
+            Swedish municipal elections · Turnout and elected representatives by birthplace →
+          </a>
+        </p>
+      )}
       {dk && (
         <LazyDetails anchor="nordic-fertility" title="Denmark · Births & fertility by mother’s origin · 1986–2025">
           <DanishBirths />

@@ -393,6 +393,18 @@ export const directory: Directory = {
   ],
   communities: [
     [
+      'Sweden · Parliamentary elections & voters',
+      'voteBody=parliament#representation',
+      'representation representatives nominations elections turnout candidates elected parliament SCB age birthplace gender citizens',
+      'SWE',
+    ],
+    [
+      'Sweden · Local elections',
+      'voteBody=municipality#representation',
+      'local region turnout candidates municipal Swedish eligible citizenship elections council Stockholm SCB',
+      'SWE',
+    ],
+    [
       'Religion · affiliation',
       'first=affiliation#affiliation',
       'religions Islam Muslims Christians Christianity faith Hindu Buddhist Jewish beliefs factbook',
