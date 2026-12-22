@@ -196,7 +196,7 @@ function OrderedOrigins({ view }: { view: Selection }) {
           ))}
         </select>
       </div>
-      <TableScroll label="employment and income records" className="scroll nordic-list" key={rank.key}>
+      <TableScroll label="employment and income records" className="scroll nordic-list" resetOn={rank.key}>
         <table>
           <thead>
             <tr>

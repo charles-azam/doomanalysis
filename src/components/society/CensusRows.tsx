@@ -74,7 +74,7 @@ export function MatchCountries({ rows, topic, id, select, show, unit, label }: S
       <TableScroll
         label="places reporting the selected label"
         className="scroll community-list census-matches"
-        key={label + rank.key}
+        resetOn={label + rank.key}
         onPointerLeave={() => show()}
       >
         <table aria-label={'Latest returns using the label ' + label}>

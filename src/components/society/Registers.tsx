@@ -92,7 +92,7 @@ function RegistryTable({
       <TableScroll
         label="national register table"
         className="scroll migration-table registry-table"
-        key={rank.key + search}
+        resetOn={rank.key + search}
       >
         <table>
           <thead>
@@ -326,12 +326,12 @@ function EuropeanComparison({ desk, europe }: { desk: DeskProps; europe: Nationa
       <TableScroll
         label="European population comparison"
         className="scroll migration-table euro-table"
-        key={rank.key + year}
+        resetOn={rank.key + year}
       >
         <table>
           <thead>
             <tr>
-              <th colSpan={2}></th>
+              <td colSpan={2} />
               <th colSpan={2}>Born abroad</th>
               <th colSpan={2}>Foreign or stateless</th>
             </tr>

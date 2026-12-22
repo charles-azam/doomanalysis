@@ -90,6 +90,10 @@ export function flowFlags(flags?: string) {
   return Array.from(flags, (k) => meanings[k]).join(', ')
 }
 
+export function flowBreaks({ years, values }: { years: number[]; values?: FlowSeries }) {
+  return years.filter((_, i) => values?.[i]?.[1]?.includes('b'))
+}
+
 export function localSide({
   data,
   id,

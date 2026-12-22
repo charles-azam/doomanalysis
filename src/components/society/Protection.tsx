@@ -11,6 +11,7 @@ import {
   recordLink,
   recordValue,
   sourcePlaces,
+  refugeeScopeChange,
   protectionChoice,
   protectionScale,
   protectionMeasure,
@@ -90,7 +91,7 @@ function GlobalList({
       label="refugee and asylum records"
       className="scroll displacement-table"
       onPointerLeave={() => preview()}
-      key={side + rank.key}
+      resetOn={side + rank.key}
     >
       <table aria-label={title}>
         <thead>
@@ -394,8 +395,18 @@ function ProtectionHistory({ view }: { view: View }) {
     const loc = { ...view, side: s }
     const series = selectedRecords(loc)
     const positions = sourcePlaces({ id, side: s, partner: selected || undefined })
+    const change = refugeeScopeChange({
+      id,
+      side: s,
+      partner: selected || undefined,
+      kind,
+      countryShare: localShare,
+      worldShare,
+    })
     const inbound = (s === 'hosts') !== returns
     return {
+      change,
+      breaks: change ? [transform(2026)] : [],
       label: selected ? (inbound ? other + ' → ' + name : name + ' → ' + other) : locationNames(loc).local[s],
       href: (date: number) => recordLink({ year: calendar(date), ...positions }),
       values: years.map((date) =>
@@ -407,11 +418,8 @@ function ProtectionHistory({ view }: { view: View }) {
       ),
     }
   })
-  const note =
-    year === 2026 &&
-    kind === 'refugees' &&
-    coordinates.host === 'LBN' &&
-    (!coordinates.origin || coordinates.origin === 'SYR')
+  const note = lines.some((line) => line.change)
+  const denominator = !lines.some((line) => line.change === 'count')
   return (
     <div className="migration-history">
       <div className="soc-row">
@@ -427,10 +435,12 @@ function ProtectionHistory({ view }: { view: View }) {
       {note && (
         <p className="soc-caption">
           <a href={data.credit.data}>
-            <b>Coverage changed in 2026.</b>
+            <b>Syrians in Lebanon · 2026 coverage change.</b>
           </a>{' '}
-          The count now includes Syrians who UNHCR recorded for protection or assistance after May 2015. This wider
-          definition explains the jump.
+          UNHCR added people recorded for protection or assistance after May 2015.
+          {denominator
+            ? ' This changes the ' + (worldShare ? 'world' : 'country') + ' total used for shares.'
+            : ' The increase in the reported count includes people already living in Lebanon.'}
         </p>
       )}
       {selected && (
@@ -466,6 +476,7 @@ function ProtectionHistory({ view }: { view: View }) {
         years={years.map(transform)}
         lines={lines}
         year={transform(selectedYear)}
+        breaks={kind === 'refugees' ? [2007] : undefined}
         title={country + ' · ' + categories[kind].label}
         unit={
           worldShare

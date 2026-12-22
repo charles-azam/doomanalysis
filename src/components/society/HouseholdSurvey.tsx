@@ -59,7 +59,7 @@ function Survey({
         <thead>
           {groupNames && (
             <tr className="home-col-groups">
-              <th />
+              <td />
               {groupNames.map((s) => (
                 <th colSpan={2} scope="colgroup" key={s}>
                   {s}

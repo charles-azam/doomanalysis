@@ -161,7 +161,7 @@ function AreasList({ view, code }: { view: View; code: string }) {
       <summary>
         {config.count} areas · {view.selected.short}
       </summary>
-      <TableScroll label="local areas" className="scroll community-list local-all" key={rank.key}>
+      <TableScroll label="local areas" className="scroll community-list local-all" resetOn={rank.key}>
         <table>
           <thead>
             <tr>
@@ -284,7 +284,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
           onChange={(e) => set(e.target.value)}
         />
       )}
-      <TableScroll label="local census categories" className="scroll community-list local-grid" key={rank.key}>
+      <TableScroll label="local census categories" className="scroll community-list local-grid" resetOn={rank.key}>
         <table>
           <thead>
             <tr>

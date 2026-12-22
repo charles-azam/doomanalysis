@@ -186,7 +186,7 @@ function FrRanking({ view, show }: { view: View; show: (key?: string) => void })
       <TableScroll
         label="French departments"
         className="scroll fr-list fr-places"
-        key={rank.key}
+        resetOn={rank.key}
         onPointerLeave={() => show()}
       >
         <table>
@@ -284,7 +284,7 @@ function FormerResidence({ view }: { view: View }) {
         <table>
           <thead>
             <tr>
-              <th />
+              <td />
               <th colSpan={3}>Eligible residents</th>
               <th colSpan={3}>Ages 25–54</th>
             </tr>
@@ -363,7 +363,7 @@ function Activity({ view }: { view: View }) {
         <table className="fr-activity">
           <thead>
             <tr>
-              <th />
+              <td />
               {[selected.area.name, 'France¹'].map((n) => (
                 <th key={n} colSpan={2}>
                   {n}

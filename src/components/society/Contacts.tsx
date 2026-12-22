@@ -255,7 +255,7 @@ function ContactRows({
       <TableScroll
         label="contact survey countries"
         className="scroll community-list contact-list"
-        key={rank.key}
+        resetOn={rank.key}
         onPointerLeave={() => hover(undefined)}
       >
         <table aria-label={surveyLabels[question] + ' · EU member states'}>

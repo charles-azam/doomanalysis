@@ -3,6 +3,7 @@ import test from 'node:test'
 import { book, profiles } from '../src/data/atlas/society/books.ts'
 import {
   annualSettings,
+  flowBreaks,
   flowFile,
   flowPair,
   movementScale,
@@ -52,6 +53,19 @@ test('direction is fixed while the reporting side changes, including shares and 
 const archive = book<FlowBook>({ name: 'flows' })
 const names = new Map(Object.entries(archive.names))
 const view = (id: string, q = '') => annualSettings({ book: archive, query: new URLSearchParams(q), names, id })
+
+test('a change in one reporter’s series leaves the counterpart’s history intact', () => {
+  const years = [2021, 2022, 2023]
+  assert.deepEqual(flowBreaks({ years, values: [[23], [32, 'bp'], [39, 'e']] }), [2022])
+  assert.deepEqual(flowBreaks({ years, values: [null, [27], [38, 'p']] }), [])
+  const data = archive.eurostat
+  const series = Object.values(data.places).flatMap((report) => [
+    ...Object.values(report.arrivals),
+    ...Object.values(report.departures),
+  ])
+  assert.equal(series.flatMap((values) => flowBreaks({ years: data.years, values })).length, 5007)
+  assert.deepEqual(flowBreaks({ years: data.years, values: data.places.BEL.arrivals.total }).slice(0, 2), [2010, 2011])
+})
 
 test('France and Germany report different movements, the missing reverse report stays blank', async () => {
   const publicFile = (await GET().json()) as FlowBook

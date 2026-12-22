@@ -158,6 +158,31 @@ export function recordLink({ year, origin, host }: Search) {
 export function sourcePlaces({ id, side, partner }: { id: string; side: ProtectionSide; partner?: string }) {
   return side === 'hosts' ? { host: id, origin: partner } : { origin: id, host: partner }
 }
+
+// UNHCR revised the Lebanon–Syria count in June 2026. Either the numerator
+// or the denominator of a share can contain that count, in either direction.
+export function refugeeScopeChange({
+  id,
+  side,
+  partner,
+  countryShare,
+  worldShare,
+  kind,
+}: {
+  id: string
+  side: ProtectionSide
+  partner?: string
+  countryShare?: boolean
+  worldShare?: boolean
+  kind: ProtectionKind
+}) {
+  if (kind !== 'refugees') return
+  const { host, origin } = sourcePlaces({ id, side, partner })
+  if ((!host || host === 'LBN') && (!origin || origin === 'SYR')) return 'count'
+  if (countryShare && (side === 'hosts' ? id === 'LBN' : id === 'SYR')) return 'country'
+  if (worldShare) return 'world'
+}
+
 export function relevantNotes({
   notes,
   origin,

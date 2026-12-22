@@ -168,9 +168,7 @@ function Participation({ view }: Props) {
             )}
           </p>
           <details className="soc-notes">
-            <summary>
-              Full roll · 2026 turnout <a href={voteTable(2707)}>{pct(data.official['2026'][1])}</a>
-            </summary>
+            <summary>Full roll · 2026 turnout {pct(data.official['2026'][1])}</summary>
             <table aria-label="Official election results across all eligible voters">
               <thead>
                 <tr>

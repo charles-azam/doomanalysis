@@ -89,7 +89,7 @@ function AreaList({
       <TableScroll
         label="regional age table"
         className="scroll regional-scroll"
-        key={term + sort.key}
+        resetOn={term + sort.key}
         onPointerLeave={() => show()}
       >
         <table aria-label="Areas by selected measure">

@@ -200,7 +200,7 @@ function Entries({ view }: { view: View }) {
         Immigrants by birthplace · Foreign citizens by nationality
         {shares ? ' · 2025 residents by immigrant birthplace' : ''}
       </p>
-      <TableScroll label="entries to France" className="scroll fr-list" key={peer + rank.key + shares}>
+      <TableScroll label="entries to France" className="scroll fr-list" resetOn={peer + rank.key + shares}>
         <table>
           <thead>
             <tr>

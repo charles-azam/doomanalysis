@@ -28,6 +28,41 @@ export function share({ count, total }: { count?: number | null; total?: number 
   return count == null || total == null || total <= 0 ? undefined : (100 * count) / total
 }
 
+// Keep the first and last labels. Intermediate dates can be very unevenly
+// spaced, as with UK regional figures in 1981, 1985, …, 2020 and 2021.
+export function dateTicks({
+  dates,
+  position,
+  text,
+}: {
+  dates: number[]
+  position: (date: number) => number
+  text: (date: number) => string
+}) {
+  const labels = dates.map((date) => ({ date, at: position(date), text: text(date) })).filter((t) => t.text)
+  const fits = (width: number) => {
+    let previous = labels[0]
+    const end = labels.at(-1)!
+    // At 0.83 rem type, allow 0.46 rem per character and half a rem of space.
+    const clear = (a: typeof end, b: typeof end) =>
+      (width * (b.at - a.at)) / 100 >= 0.5 + 0.23 * (a.text.length + b.text.length)
+    return new Set(
+      labels.filter((tick) => {
+        if (tick === end || tick === labels[0]) return true
+        if (!clear(previous, tick) || !clear(tick, end)) return false
+        previous = tick
+        return true
+      }),
+    )
+  }
+  const small = fits(11),
+    medium = fits(18),
+    large = fits(30)
+  return labels
+    .filter((tick) => small.has(tick) || medium.has(tick) || large.has(tick))
+    .map((tick) => ({ ...tick, small: small.has(tick), medium: medium.has(tick), large: large.has(tick) }))
+}
+
 // Exact numeric breaks occupy equal parts of the key, linearly within each part.
 // Retain the atlas palette and fixed breaks across all available dates.
 export function keyedScale({ breaks, unit }: { breaks: number[]; unit: string }): MagnitudeScale {

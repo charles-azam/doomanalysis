@@ -63,7 +63,7 @@ export default function Ranking({
       <TableScroll
         label="country ranking"
         className="scroll soc-rank-scroll"
-        key={term + rank.key}
+        resetOn={term + rank.key}
         onPointerLeave={() => onPreview?.()}
       >
         {sorted.map((row) => (

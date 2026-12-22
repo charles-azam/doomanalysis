@@ -192,6 +192,7 @@
   margin-left: auto;
 }
 .soc-chart {
+  container-type: inline-size;
   height: clamp(8.5rem, 15vw, 10rem);
   margin: 1.2rem 1.2rem 2.8rem 4.5rem;
   position: relative;
@@ -213,6 +214,22 @@
   top: calc(100% + 0.28rem);
   font-size: 0.83rem;
   color: var(--soft);
+  white-space: nowrap;
+}
+@container (width < 18rem) {
+  .soc-chart .soc-date:not([data-small]) {
+    display: none;
+  }
+}
+@container (18rem <= width < 30rem) {
+  .soc-chart .soc-date:not([data-medium]) {
+    display: none;
+  }
+}
+@container (width >= 30rem) {
+  .soc-chart .soc-date:not([data-large]) {
+    display: none;
+  }
 }
 .soc-pyramid-legend {
   display: grid;

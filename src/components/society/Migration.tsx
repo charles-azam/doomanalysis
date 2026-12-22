@@ -448,11 +448,15 @@ function AllPartners({ view }: { view: View }) {
         Shares use the population where people live · {shown.length} of {rows.length} entries ·{' '}
         <a href={stockSources.pairs}>UN pairs ↓</a> · <a href={stockSources.destinations}>Population ↓</a>
       </p>
-      <TableScroll label="migration partner table" className="scroll migration-table" key={term + region + ranking.key}>
+      <TableScroll
+        label="migration partner table"
+        className="scroll migration-table"
+        resetOn={term + region + ranking.key}
+      >
         <table>
           <thead>
             <tr>
-              <th></th>
+              <td />
               <th colSpan={2}>In {name}</th>
               <th colSpan={2}>From {name} abroad</th>
             </tr>

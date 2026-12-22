@@ -49,7 +49,11 @@ export function LebanonDisplacement() {
       </p>
       <small>
         <a href={internalData.terms}>IDMC · GIDD</a> · <a href={internalData.license}>CC BY 3.0 IGO</a> ·{' '}
-        <a href={source}>UNHCR · LBN</a>
+        <a href={source}>UNHCR Refugee Population Statistics Database</a> ·{' '}
+        <a href="https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets">
+          Terms
+        </a>{' '}
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
       </small>
     </details>
   )

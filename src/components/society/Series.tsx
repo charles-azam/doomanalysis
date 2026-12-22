@@ -1,9 +1,11 @@
 import { useState, type PointerEvent } from 'react'
+import { dateTicks } from '../../model/society/figures.ts'
 
 type Line = {
   label: string
   values: (number | null | undefined)[]
   href: string | ((date: number) => string)
+  breaks?: number[]
 }
 
 export function Waiting({ failed, retry, label }: { failed: boolean; retry: () => void; label: string }) {
@@ -147,9 +149,11 @@ export function Series({
                 const v = line.values[i],
                   prev = line.values[i - 1]
                 if (v == null) return null
+                const starts = breaks?.includes(date) || line.breaks?.includes(date)
+                const ends = breaks?.includes(years[i + 1]) || line.breaks?.includes(years[i + 1])
                 return (
                   <g key={date}>
-                    {prev != null && !breaks?.includes(date) && (
+                    {prev != null && !starts && (
                       <line
                         x1={x(years[i - 1]) + '%'}
                         x2={x(date) + '%'}
@@ -162,8 +166,8 @@ export function Series({
                     )}
                     {(i === index ||
                       years.length <= 10 ||
-                      breaks?.includes(date) ||
-                      breaks?.includes(years[i + 1]) ||
+                      starts ||
+                      ends ||
                       (prev == null && line.values[i + 1] == null)) && (
                       <circle
                         cx={x(date) + '%'}
@@ -179,9 +183,16 @@ export function Series({
             </g>
           ))}
         </svg>
-        {labels.map((date) => (
-          <span key={date} className="soc-date" style={{ left: x(date) + '%' }}>
-            {tickLabel(date)}
+        {dateTicks({ dates: labels, position: x, text: tickLabel }).map((tick) => (
+          <span
+            key={tick.date}
+            className="soc-date"
+            style={{ left: tick.at + '%' }}
+            data-small={tick.small || undefined}
+            data-medium={tick.medium || undefined}
+            data-large={tick.large || undefined}
+          >
+            {tick.text}
           </span>
         ))}
       </div>

@@ -10,6 +10,7 @@ import {
   protectionScale,
   protectionMeasure,
   protectionText,
+  refugeeScopeChange,
   relevantNotes,
   reportDate,
   type ProtectionBook,
@@ -138,4 +139,18 @@ test('Lebanon’s expanded 2026 scope appears with Syrian records and never with
   const notes = relevantNotes({ notes: lebanon.notes, origin: 'SYR', host: 'LBN', year: 2026, kind: 'refugees' })
   assert.ok(notes.some((n) => n.body.includes('methodological change')))
   assert.ok(!(await read('FRA')).notes.some((n) => n.host === 'LBN' && !n.origin))
+})
+
+test('the 2026 revision affects both chart directions and changes the base used for shares', () => {
+  const host = { id: 'LBN', side: 'hosts', kind: 'refugees' } as const
+  const origin = { id: 'SYR', side: 'origins', kind: 'refugees' } as const
+  assert.equal(refugeeScopeChange(host), 'count')
+  assert.equal(refugeeScopeChange(origin), 'count')
+  assert.equal(refugeeScopeChange({ ...host, partner: 'SYR' }), 'count')
+  assert.equal(refugeeScopeChange({ ...origin, partner: 'LBN' }), 'count')
+  assert.equal(refugeeScopeChange({ ...origin, partner: 'DEU' }), undefined)
+  assert.equal(refugeeScopeChange({ ...origin, partner: 'DEU', countryShare: true }), 'country')
+  assert.equal(refugeeScopeChange({ ...host, id: 'DEU', worldShare: true }), 'world')
+  assert.equal(refugeeScopeChange({ ...host, side: 'origins' }), undefined)
+  assert.equal(refugeeScopeChange({ ...host, kind: 'returns' }), undefined)
 })

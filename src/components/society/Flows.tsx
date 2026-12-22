@@ -8,6 +8,7 @@ import {
   annualSettings,
   columns,
   danishPopulation,
+  flowBreaks,
   flowFile,
   flowFlags,
   flowText,
@@ -478,6 +479,7 @@ function History({ view, title, sides }: { view: View; title: string; sides: Sid
     .map((side) => ({
       label: reportNames[side.direction],
       values: data.years.map((_, i) => side.values?.[i]?.[0]),
+      breaks: flowBreaks({ years: data.years, values: side.values }),
       href: (date: number) =>
         flowFile({ source, side, year: date, flags: side.values?.[data.years.indexOf(date)]?.[1] }),
     }))
@@ -558,7 +560,7 @@ function FlowTable({ view, show }: { view: View; show: (id?: string) => void }) 
       <TableScroll
         label="annual migration records"
         className="scroll annual-scroll"
-        key={term + rank.key}
+        resetOn={term + rank.key}
         onPointerLeave={() => show()}
       >
         <table>
@@ -623,7 +625,7 @@ function Notes({ view }: { view: View }) {
           <p>
             t · Additional country totals from <a href={side('arrivals', view.id, view.year, 't')}>migr_imm8</a> and{' '}
             <a href={side('departures', view.id, view.year, 't')}>migr_emi2</a>. A dash covers missing or withheld
-            figures. Published zeroes stay zero.
+            figures. Published zeroes stay zero. A line stops before a year flagged b for a break in series.
           </p>
           <p>
             © European Union · <a href={terms}>Eurostat reuse terms</a> · Released 28 Nov 2026, accessed 22 Dec 2026.

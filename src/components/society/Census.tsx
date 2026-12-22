@@ -103,7 +103,7 @@ function Distribution({
       <TableScroll
         label="census categories"
         className="scroll community-list census-list"
-        key={rank.key + filter + label}
+        resetOn={rank.key + filter + label}
       >
         <table aria-label={report.place + ', ' + topicNames[topic] + ', ' + report.year}>
           <thead>

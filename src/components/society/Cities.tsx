@@ -118,14 +118,16 @@ function CityPage({
   from,
   show,
   query,
+  order,
   heading,
 }: Omit<TableProps, 'names'> & {
   query: string
+  order: string
   heading: ReturnType<typeof useRanking>['heading']
 }) {
   const [size, extend] = useState(60)
   return (
-    <TableScroll label="city list" className="scroll regional-scroll" onPointerLeave={() => show()}>
+    <TableScroll label="city list" className="scroll regional-scroll" resetOn={order} onPointerLeave={() => show()}>
       <table>
         <thead>
           <tr>
@@ -233,7 +235,7 @@ const CityTable = memo(function CityTable({ names, ...props }: TableProps) {
         placeholder={props.world ? 'Find a city or country' : 'Find a city'}
         onChange={(e) => search(e.target.value)}
       />
-      <CityPage key={query + rank.key} {...props} rows={sorted} query={term} heading={rank.heading} />
+      <CityPage key={query} {...props} rows={sorted} query={term} order={rank.key} heading={rank.heading} />
     </div>
   )
 })

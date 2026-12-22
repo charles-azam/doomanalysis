@@ -35,7 +35,7 @@ function ProfileRows({ place, filter }: { place: Place; filter: FaithFilter }) {
   const { base, href } = profile
   const sorted = rank.sort(profile.rows, { name: (r) => r.name, value: (r) => r.count ?? r.pct, count: (r) => r.count })
   return (
-    <div className="scroll community-list faith-rows" key={rank.key}>
+    <TableScroll label="reported categories" className="scroll community-list faith-rows" resetOn={rank.key}>
       <table aria-label={place.name + ' · reported categories'}>
         <thead>
           <tr>
@@ -88,7 +88,7 @@ function ProfileRows({ place, filter }: { place: Place; filter: FaithFilter }) {
           })}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   )
 }
 
@@ -194,7 +194,7 @@ function Positions({
         label="religion map observations"
         className="scroll community-list faith-list"
         onPointerLeave={() => hover()}
-        key={rank.key}
+        resetOn={rank.key}
       >
         <table aria-label="Mapped places, dates and values">
           <thead>

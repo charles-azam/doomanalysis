@@ -89,7 +89,7 @@ function Hazards({ view }: { view: View }) {
           <TableScroll
             label="disaster records"
             className="scroll displacement-table hazard-detail"
-            key={rank.key + year + hazard}
+            resetOn={rank.key + year + hazard}
           >
             <table aria-label={name + ' disaster movements in ' + year}>
               <thead>
@@ -293,7 +293,7 @@ function AnnualMap({ view }: { view: View }) {
           label="internal displacement by country"
           className="scroll displacement-table"
           onPointerLeave={() => hover(undefined)}
-          key={rank.key + year + cause + measure + rate + hazard}
+          resetOn={rank.key + year + cause + measure + rate + hazard}
         >
           <table aria-label={title + ' · internal displacement'}>
             <thead>
@@ -430,7 +430,7 @@ export default function Displacement(desk: DeskProps) {
         regrouped here.{' '}
         {filter.hazard ? (
           <>
-            <a href={internalData.events}>HDX archive</a> · <a href={archiveUrl}>Disaster workbook ↓</a>
+            <a href={internalData.events}>HDX archive · CC BY</a> · <a href={archiveUrl}>Disaster workbook ↓</a>
           </>
         ) : (
           <>

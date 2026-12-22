@@ -282,7 +282,7 @@ function CountryRanks({ view }: { view: View }) {
       <summary>
         {rows.length} reporting countries · {origins[origin]} · {year}
       </summary>
-      <TableScroll label="births by country" className="scroll community-list birth-all" key={rank.key}>
+      <TableScroll label="births by country" className="scroll community-list birth-all" resetOn={rank.key}>
         <table>
           <thead>
             <tr>
