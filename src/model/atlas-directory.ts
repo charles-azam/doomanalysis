@@ -9,8 +9,9 @@ const routes = {
   world: ['/world/', 'Statistics'],
   profile: ['/economy/profile/', 'Economic profile'],
   dependencies: ['/economy/dependencies/', 'Dependencies'],
-  trade: ['/economy/', 'Trade'],
+  trade: ['/economy/', 'Economy'],
   industry: ['/industries/', 'Industries'],
+  futures: ['/', 'Futures'],
 }
 function isChapter(key: Section): key is Chapter {
   return Object.hasOwn(chapters, key)
@@ -127,6 +128,7 @@ function destination({
   const { key, target, place } = entry
   const country = place || home
   const page = isChapter(key) ? chapterPath({ key }) : routes[key][0]
+  if (key === 'futures') return asked ? undefined : target
   if (key === 'industry' && target === 'robotics') return asked ? undefined : '/technologies/robotics/'
   const result = new URL(key === 'industry' ? page + target + '/' : page, url.origin)
   const q = result.searchParams,
@@ -216,6 +218,7 @@ export function makeFinder(current: SearchContext) {
     for (const entry of entries) {
       const { key, title, place, heading, corpus, category } = entry
       if (place && ids.length && home !== place) continue
+      if (key === 'futures' && ids.length) continue
       // Broad queries on national water use shouldn't resolve to peace treaty provisions
       // or historical irrigation surveys to a different crop's harvest.
       if (phrase === 'water' && entry.target.endsWith('#peacemaking')) continue
@@ -238,7 +241,7 @@ export function makeFinder(current: SearchContext) {
       if (phrase) {
         if (heading === phrase) score += key === 'industry' && ids.length ? 5 : 42
         else if (heading.startsWith(phrase + ' ')) score += 16
-        if (phrase === category) score += 5
+        if (phrase === category || (key === 'trade' && phrase === 'trade')) score += 5
       }
       if (!phrase && place && home !== place) score -= 6
       if (place === home) score += ids.length ? (terms.length ? 25 : 12) : terms.length ? 4 : 2
@@ -275,7 +278,7 @@ export function makeFinder(current: SearchContext) {
         category: titleFor(key),
         href,
         key,
-        label: key === 'industry' ? '' : name + pair,
+        label: key === 'industry' || key === 'futures' ? '' : name + pair,
         score,
       })
     }

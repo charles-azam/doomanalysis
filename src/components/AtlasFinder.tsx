@@ -30,7 +30,9 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
   const [loaded, load] = useState<SearchLibrary | null>()
   const awaiting = useRef(false)
   const [url] = useState(() => new URL(location.href))
-  const { id, section, countries } = context
+  const { section, countries } = context
+  const requested = section === 'industry' ? url.searchParams.get('country') : null
+  const id = requested && countries.some((c) => c.id === requested) ? requested : context.id
   const find = useMemo(() => loaded?.makeFinder({ id, section, countries }), [loaded, section, countries, id])
   const result = useMemo(() => find?.({ input: query, url }), [find, query, url])
   const items = result?.items ?? []

@@ -13,7 +13,7 @@ import {readFileSync} from 'node:fs'
 const additional=Object.keys(JSON.parse(gunzipSync(readFileSync('src/data/atlas/other-buyers.json.gz')).toString()))
 const extra=Object.fromEntries(additional.map(id=>[id,id==='S19'?'Other Asia, nes':iso.getName(id,'en',{select:'alias'})??id]))
 ---
-<Base active="economy" title="Economy & trade" description="Explore trading partners, bilateral flows and product balances by country.">
+<Base active="world" title="Economy & trade" description="Explore trading partners, bilateral flows and product balances by country.">
 <article class="today">
 <EconomyAtlas extra={extra} client:load/>
 <details class="notes"><summary>Trade data, coverage & downloads</summary>

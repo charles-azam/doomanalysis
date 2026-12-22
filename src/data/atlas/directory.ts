@@ -1,4 +1,6 @@
 import type { Chapter } from '../../model/atlas-sections.ts'
+import { futurePages } from '../../model/site-navigation.ts'
+import { industryGroups } from './industry-index.ts'
 import { indicators } from './metrics.ts'
 import { landIndicators } from '../../model/earth/land.ts'
 import { waterIndicators } from '../../model/earth/water.ts'
@@ -12,7 +14,7 @@ import { facets } from '../../model/relations/peacemaking.ts'
 // A chapter entry uses its real query string. A country in the fourth field
 // means that *only* that country has the named study. Nothing here loads a map.
 type Row = [name: string, link: string, aliases?: string, place?: string]
-export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry'
+export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry' | 'futures'
 export type Directory = Record<Section, Row[]>
 const extras: Record<string, string> = {
   WHR: 'happiness wellbeing',
@@ -700,32 +702,9 @@ export const directory: Directory = {
     ['Energy dependencies', '#supply', 'fuel imports exports oil gas electricity reliance'],
     ['Maritime passages', '#passages', 'shipping chokepoints sea straits canal routes trade'],
   ],
-  industry: [
-    ['Agriculture & food', 'agriculture', 'wheat crops farms production'],
-    ['Forestry', 'forestry', 'wood timber paper'],
-    ['Water', 'water', 'freshwater irrigation'],
-    ['Energy', 'energy', 'primary energy balance'],
-    ['Electricity', 'electricity', 'energy grid power mix'],
-    ['Nuclear', 'nuclear', 'uranium reactors electricity'],
-    ['Solar', 'solar', 'pv panels photovoltaics electricity'],
-    ['Wind', 'wind', 'turbines electricity'],
-    ['Batteries', 'batteries', 'electricity storage lithium ion'],
-    ['Oil', 'oil', 'petroleum crude'],
-    ['Natural gas', 'natural-gas', 'LNG methane'],
-    ['Coal', 'coal', 'coal mining'],
-    ['Steel', 'steel', 'iron coke'],
-    ['Copper', 'copper', 'metal'],
-    ['Aluminium', 'aluminium', 'aluminum bauxite'],
-    ['Critical minerals', 'critical-minerals', 'rare earths cobalt lithium nickel'],
-    ['Cement', 'cement', 'concrete'],
-    ['Plastics', 'plastics', 'chemical polymers'],
-    ['Fertilizers', 'fertilizers', 'fertilisers ammonia nitrogen agriculture'],
-    ['Semiconductors', 'semiconductors', 'chips lithography processors'],
-    ['Transport', 'transport', 'transportation'],
-    ['Shipping', 'shipping', 'maritime cargo ports'],
-    ['Railways', 'railways', 'train rail'],
-    ['Aviation', 'aviation', 'air aircraft'],
-    ['Automotive', 'automotive', 'cars vehicles electric'],
-    ['Robotics', 'robotics', 'robots humanoid supply companies'],
+    industry: [
+    ...Object.values(industryGroups).flat(),
+    ['Compare steel & copper', 'steel-copper', 'metals'],
   ],
+  futures: futurePages.map(({ title, href, terms }) => [title, href, terms]),
 }

@@ -70,7 +70,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
     preview(undefined)
   }
   useEffect(() => {
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.directory [data-sector]')) {
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.directory [data-sector], .industry-index [data-sector]')) {
       a.href = supplyPath({ slug: a.dataset.sector!, id })
     }
   }, [id])

@@ -120,8 +120,6 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
     if (!id) return
     document.title =
       (chapter === 'lebanon' ? 'Lebanon · Societies' : country?.name + ' · ' + title) + ' · Doom Analysis'
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="/industries/"]'))
-      a.href = '/industries/?country=' + id
   }, [country, id, chapter, title])
   function choose(next: string) {
     if (next === id || chapter === 'lebanon' || !countries.some((p) => p.id === next)) return

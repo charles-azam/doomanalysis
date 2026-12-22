@@ -3,25 +3,21 @@ import '../styles/pdoom.css'
 import SortableTables from '../components/SortableTables.astro'
 import WhyHer from '../components/WhyHer.astro'
 
+import 'computer-modern/cmu-serif.css'
+import { AtlasFinder } from '../components/AtlasFinder.tsx'
+import { sections, futurePages, mainSection, type SitePage } from '../model/site-navigation.ts'
+import observations from '../data/atlas/observations.json'
+
 type Props = {
   title: string
   description: string
-  active?: 'home' | 'events' | 'world' | 'economy' | 'domains' | 'industries' | 'robotics' | 'method'
+  active?: SitePage
 }
 
 const { title, description, active } = Astro.props
-const atlas = /^\/(?:world|economy|planet|societies)(?:\/|$)/.test(Astro.url.pathname)
-const nav = [
-  { href: '/world/', label: 'World', key: 'world' },
-  { href: '/economy/', label: 'Economy', key: 'economy' },
-  { href: '/industries/', label: 'Industries', key: 'industries' },
-  { href: '/technologies/robotics/', label: 'Robotics', key: 'robotics' },
-  { href: '/', label: 'Futures', key: 'home' },
-  { href: '/events/', label: 'Events', key: 'events' },
-  { href: '/domains/', label: 'Domains', key: 'domains' },
-  { href: '/method/', label: 'Method', key: 'method' },
-].filter(item => !atlas || item.key !== 'economy')
-const current = atlas ? 'world' : active
+const current = mainSection({ page: active })
+const atlas = current === 'world'
+const countries = atlas ? [] : observations.rows.map(({ id, name }) => ({ id, name }))
 const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
 ---
 
@@ -38,40 +34,37 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body class="min-h-screen">
-    <header class:list={['site-head', { 'atlas-head': atlas }]}>
+    <header class="site-head">
       <div class="head-inner">
-        <a href="/" class="wordmark">
+        <a href="/" class="wordmark" aria-label="Doom Analysis">
           <img src="/favicon.svg" alt="" width="24" height="24" />
           <span>Doom Analysis</span>
         </a>
         <nav class="site-links" aria-label="Main">
-          {nav.map(item => (
-            <a href={item.href} data-section={item.key} aria-current={item.key === current ? 'page' : undefined}>
-              {item.label}
+          {sections.map(item => (
+            <a href={item.href} data-label={item.title}
+              aria-current={item.key === current ? (item.href === Astro.url.pathname ? 'page' : 'location') : undefined}>
+              <span>{item.title}</span>
             </a>
           ))}
         </nav>
-        {atlas && <div id="atlas-search" />}
-        <button class="site-more" type="button" popovertarget="site-menu" aria-label="Site menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M2 5h16M2 10h16M2 15h16"/>
-          </svg>
-          <span>Menu</span>
-        </button>
-        <nav id="site-menu" aria-label="More pages" popover="auto">
-          {nav.filter(item => item.key !== 'world').map(item => (
-            <a href={item.href} data-section={item.key} aria-current={item.key === current ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <div id="atlas-search">
+          {!atlas && <AtlasFinder section={current === 'industries' ? 'industry' : 'futures'} id="" countries={countries} client:load/>}
+        </div>
       </div>
     </header>
-    <main class:list={["mx-auto max-w-[1320px] px-5 pb-16", atlas ? "atlas-main" : "pt-6"]}>
+    {current === 'futures' && (
+      <nav class="future-links" aria-label="Futures">
+        {futurePages.map(page => (
+          <a href={page.href} aria-current={page.key === active ? (page.href === Astro.url.pathname ? 'page' : 'location') : undefined}>{page.title}</a>
+        ))}
+      </nav>
+    )}
+    <main class:list={['mx-auto max-w-[71.5rem] px-5 pb-16', !atlas && 'pt-6', current === 'futures' && 'future-main']}>
       <slot />
     </main>
     <footer class="border-t py-8 text-sm" style="border-color: var(--line)">
-      <div class="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-2 px-5 muted">
+      <div class="mx-auto flex max-w-[71.5rem] flex-wrap justify-between gap-2 px-5 muted">
         <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/method/">Method</a></span>
         <span>Doom Analysis, by <a class="underline" href="https://charlesazam.com">Charles Azam</a></span>
       </div>
@@ -82,31 +75,34 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
 </html>
 
 <style>
+  .site-head, .future-links {
+    font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
+    font-size-adjust: .475;
+    line-height: 1.15;
+  }
   .site-head {
     position: sticky;
     top: 0;
     z-index: 30;
     background: white;
     border-bottom: 1px solid var(--line);
-    font-family: var(--serif);
-    line-height: 1.15;
   }
-  .head-inner {
+  .head-inner, .future-links {
     display: flex;
     align-items: center;
-    max-width: 1320px;
-    min-height: 3.5rem;
+    max-width: 71.5rem;
     padding: 0 1.25rem;
     margin: auto;
-    gap: clamp(1.6rem, 3.5vw, 3.5rem);
   }
-  .atlas-head .head-inner, body:has(:global(.today)) .head-inner, body:has(:global(.today)) footer > div {
-    max-width: 71.5rem;
+  .head-inner {
+    min-height: 3.5rem;
+    gap: clamp(1.6rem, 3.5vw, 3.5rem);
   }
   .wordmark {
     display: inline-flex;
     align-items: center;
     flex: none;
+    min-height: 2.75rem;
     gap: .52rem;
     font-weight: bold;
     font-size: 1.23rem;
@@ -116,81 +112,93 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
   .site-links {
     display: flex;
     align-items: center;
-    gap: clamp(1.1rem, 2vw, 1.85rem);
-    font-size: 1rem;
-    flex: 1;
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    font-size: 1.08rem;
   }
-  .site-links a, .site-more, #site-menu a {
-    display: flex;
+  .site-links a, .future-links a {
+    display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     color: #41443f;
   }
-  .site-links [data-section="home"] {
-    margin-left: auto;
+  /* Reserve the bold width so changing sections never shifts a neighbouring link. */
+  .site-links a {
+    display: grid;
+    justify-items: center;
   }
-  .site-links [aria-current], #site-menu [aria-current] {
+  .site-links a::after, .site-links span { grid-area: 1 / 1; }
+  .site-links a::after {
+    content: attr(data-label);
+    visibility: hidden;
+    font-weight: bold;
+  }
+  .site-links [aria-current], .future-links [aria-current] {
     color: #111;
     font-weight: bold;
   }
-  .site-links a:hover, .wordmark:hover, .site-more:hover {
+  .site-links a:hover, .wordmark:hover {
     color: #025f56;
     text-decoration: underline;
     text-underline-offset: .25em;
   }
-  .site-more { display: none; }
-  #site-menu {
-    margin: 0;
-    inset: 3rem 1rem auto auto;
-    width: 13rem;
-    max-height: calc(100dvh - 4rem);
-    overflow-y: auto;
-    background: white;
-    border-radius: .25rem;
-    border: 1px solid var(--line);
-    box-shadow: 0 .45rem 1.4rem #1019171a;
-    padding: .3rem;
-    color: inherit;
-    font: inherit;
+  #atlas-search {
+    width: 9.3rem;
+    margin-left: auto;
+    text-align: right;
   }
-  #site-menu a {
-    padding: 0 .85rem;
-    font-size: 1.08rem;
+  .future-links {
+    justify-content: flex-start;
+    gap: clamp(1.25rem, 3vw, 2.45rem);
+    font-size: clamp(1.12rem, 2.1vw, 1.32rem);
+    letter-spacing: -.015em;
+    position: relative;
   }
-  #site-menu a:hover, #site-menu a:focus-visible { background: #edf6f3; }
-  #atlas-search { width: 9.3rem; text-align: right; }
-  @media (min-width: 961px) and (max-width: 1050px) {
-    .head-inner { gap: 1.4rem; }
-    .site-links { gap: 1rem; }
+  .future-links::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: 1.25rem;
+    border-bottom: 1px solid #bec9c5;
+  }
+  .future-links a {
+    min-height: 3.7rem;
+    position: relative;
+    color: #025f56;
+    box-shadow: inset 0 -3px transparent;
+  }
+  .future-links a:hover { box-shadow: inset 0 -3px #9bbcb4; }
+  .future-links a[aria-current] { box-shadow: inset 0 -3px #025f56; }
+  .future-main { padding-top: 1rem; }
+  .future-main :global(h1) {
+    font-size: clamp(1.75rem, 3.8vw, 2.45rem);
+    text-wrap: balance;
   }
   @media (max-width: 960px) {
     .head-inner { min-height: 3.05rem; gap: 1.35rem; }
-    .site-links { justify-content: flex-end; gap: 1.35rem; }
-    .site-links a:not([data-section="world"], [data-section="industries"]) { display: none; }
-    #site-menu a[data-section="industries"] { display: none; }
-    .site-more { display: flex; gap: .4rem; cursor: pointer; justify-content: center; }
+    .site-links { gap: 1.35rem; }
     #atlas-search { width: 7.6rem; }
   }
   @media (max-width: 680px) {
-    .head-inner { padding: 0 1rem; gap: .86rem; }
+    .head-inner { padding: 0 1rem; gap: 1.2rem; }
     #atlas-search { width: 2rem; }
     .wordmark { font-size: 1.1rem; gap: .42rem; }
     .wordmark img { width: 21px; height: 21px; }
-    .site-links { gap: .86rem; }
-    .site-more { width: 2.65rem; margin-inline: -.35rem -.6rem; }
-    .site-more span { display: none; }
-    .atlas-main, .atlas-main + footer > div { padding-inline: 1rem; }
+    .site-links { gap: 1rem; font-size: 1rem; }
+    main, footer > div, .future-links { padding-inline: 1rem; }
+    .future-links { justify-content: space-between; gap: 0; font-size: clamp(.88rem, 3.8vw, 1.1rem); }
+    .future-links::before { inset-inline: 1rem; }
+    .future-links a { min-height: 3rem; }
   }
-  @media (max-width: 465px) {
-    .site-links a[data-section="industries"] { display: none; }
-    #site-menu a[data-section="industries"] { display: flex; }
+  @media (max-width: 535px) {
+    .wordmark span { display: none; }
+    .wordmark img { width: 24px; height: 24px; }
+    .site-links { flex: 1; justify-content: space-evenly; gap: .65rem; }
+    .head-inner { gap: .65rem; }
   }
   @media (max-width: 374px) {
-    .head-inner { padding-inline: .75rem; gap: .62rem; }
-    .atlas-main, .atlas-main + footer > div { padding-inline: .75rem; }
-    .wordmark { font-size: 1.02rem; }
-  }
-  @media (min-width: 961px) {
-    #site-menu { display: none; }
+    .head-inner, main, footer > div, .future-links { padding-inline: .75rem; }
+    .future-links::before { inset-inline: .75rem; }
+    .site-links { font-size: .94rem; }
+    .future-links { font-size: .82rem; }
   }
 </style>

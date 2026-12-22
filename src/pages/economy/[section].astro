@@ -14,7 +14,7 @@ const {section}=Astro.props
 const profile=section==='profile'
 const countries=places.map(({id,name,point,numeric})=>({id,name,point,numeric}))
 ---
-<Base active="economy" title={profile?'Economic profile':'Economic dependencies'} description={profile?'Economic activity, jobs, physical production, companies, government budgets and external accounts by country.':'Compare domestic supply with imports and exports. Explore leading suppliers, customers and maritime chokepoints.'}>
+<Base active="world" title={profile?'Economic profile':'Economic dependencies'} description={profile?'Economic activity, jobs, physical production, companies, government budgets and external accounts by country.':'Compare domestic supply with imports and exports. Explore leading suppliers, customers and maritime chokepoints.'}>
   <article class="today">
     <CountryEconomy view={section} countries={countries} extra={other} client:load/>
   </article>
