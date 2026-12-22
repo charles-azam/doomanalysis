@@ -1,0 +1,183 @@
+.office .rl-heading .rl-options select {
+  max-width: min(16rem, 100%);
+}
+.office .rl-heading .office-select {
+  gap: 0.35rem 1rem;
+}
+.office .office-select label,
+.office-chart figcaption label {
+  color: var(--soft);
+  font-size: 0.89rem;
+}
+.office .office-chart {
+  margin-top: 0.8rem;
+}
+.office .office-chart figcaption label select {
+  max-width: 19rem;
+}
+.office .rl-plot {
+  margin: 0.92rem 1rem 2rem 3.1rem;
+  height: 6rem;
+}
+.office-mid {
+  top: calc(50% - 0.45rem);
+}
+.office .rl-plot:before {
+  z-index: 1;
+  pointer-events: none;
+  border-top: 1px dotted #9daea7;
+}
+.office-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.18rem 1.4rem;
+  padding: 0.36rem 0;
+  border-block: 1px solid var(--rl-rule);
+  font-size: 0.96rem;
+}
+.office-total a,
+.office .office-table td a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.office-total b {
+  font-size: 1.04rem;
+}
+.office .office-table .office-role.support a {
+  color: #745324;
+}
+.office .office-table .office-role.head a {
+  font-weight: 600;
+}
+.office .office-note {
+  margin: 0.54rem 0;
+  font-size: 0.93rem;
+  line-height: 1.42;
+}
+.office .office-table th button {
+  text-align: inherit;
+}
+.office .office-table .office-role {
+  width: 16%;
+}
+.office .office-table .office-pair {
+  width: 23%;
+}
+.office .office-table thead .office-pair {
+  font-size: 0.8rem;
+}
+.office .office-table .rl-num {
+  width: 1%;
+  padding-inline: 0.65rem;
+}
+.office .office-table .office-mobile {
+  display: none;
+}
+.office .office-table small {
+  color: var(--soft);
+  font-size: 0.79rem;
+  line-height: 1.3;
+}
+.office .office-table .office-code {
+  color: var(--rl-ink);
+}
+.office .office-table .political-bars {
+  height: 0.94rem;
+}
+.office .office-table .rl-link[aria-pressed='true'] {
+  color: var(--rl-ink);
+  font-weight: 600;
+}
+.office .office-table .rl-link {
+  white-space: normal;
+}
+.office .rl-disclosure .office-table {
+  font-size: 0.91rem;
+}
+@media (max-width: 980px) {
+  .office .office-table .office-pair {
+    width: 18%;
+  }
+  .office .office-table .rl-num {
+    padding-inline: 0.4rem;
+  }
+}
+@media (max-width: 760px) {
+  .office .rl-heading .office-select {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 0.45rem;
+  }
+  .office .office-select label {
+    display: block;
+  }
+  .office .rl-heading .office-select label select {
+    display: block;
+    width: 100%;
+    margin-top: 0.19rem;
+    max-width: 100%;
+  }
+  .office .office-chart figcaption label {
+    width: 100%;
+    white-space: nowrap;
+  }
+  .office .office-chart figcaption label select {
+    flex: 1;
+    max-width: 100%;
+  }
+  .office .office-chart figcaption {
+    gap: 0.28rem;
+  }
+  .office .office-chart figcaption a {
+    font-size: 0.91rem;
+  }
+  .office .office-chart figcaption b {
+    font-size: 0.97rem;
+  }
+  .office .rl-plot {
+    height: 5.2rem;
+  }
+  .office-total {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.2rem 0.5rem;
+    font-size: 0.89rem;
+  }
+  .office-total a:first-child {
+    grid-column: 1/-1;
+  }
+  .office-total a:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .office-total b {
+    font-size: 0.95rem;
+  }
+  .office .office-note {
+    font-size: 0.87rem;
+  }
+  .office .office-key,
+  .office .office-table .office-pair,
+  .office .office-table .office-count {
+    display: none;
+  }
+  .office .office-table .office-mobile {
+    display: block;
+  }
+  .office .office-table:not(.office-government) .office-role {
+    display: none;
+  }
+  .office .office-table.office-government th .office-mobile {
+    display: none;
+  }
+  .office .office-table .rl-num {
+    padding-inline: 0.24rem;
+  }
+  .office .office-table .rl-table td,
+  .office .office-table .rl-table tbody th {
+    font-size: 0.85rem;
+  }
+  .office .office-table .rl-table small {
+    font-size: 0.76rem;
+  }
+}

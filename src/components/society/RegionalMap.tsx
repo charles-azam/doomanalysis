@@ -1,6 +1,8 @@
 import { memo, useCallback, useRef, useState, type PointerEvent } from 'react'
 import { missingColor, type MagnitudeScale } from '../../model/map-scale.ts'
+import { ghslMethod, outlineCredits, type MapOrigin } from '../../data/atlas/society/regional-rights.ts'
 import { areaText, type LocalReading, type RegionalSheet, type RegionSelection } from '../../model/society/regions.ts'
+import CreditLinks from './CreditLinks.tsx'
 
 type View = { x: number; y: number; k: number }
 const entireMap: View = { x: 900, y: 600, k: 1 }
@@ -66,6 +68,7 @@ export default function RegionalMap({
   settings,
   labels,
   title,
+  origin,
   source = '#regional-method',
   initial = entireMap,
   onInspect,
@@ -75,6 +78,7 @@ export default function RegionalMap({
   settings: Pick<RegionSelection, 'unit'>
   labels: RegionalSheet['labels']
   title: string
+  origin?: MapOrigin
   source?: string
   initial?: View
   onInspect?: (row?: LocalReading) => void
@@ -227,6 +231,11 @@ export default function RegionalMap({
           {[dots ? 'Dots mark small areas' : '', labels.length ? 'Insets use separate scales' : '']
             .filter(Boolean)
             .join(' · ')}
+        </p>
+      )}
+      {origin && (
+        <p className="soc-credit">
+          <CreditLinks items={[...outlineCredits(origin), ghslMethod]} />
         </p>
       )}
     </figure>

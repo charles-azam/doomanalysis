@@ -33,11 +33,17 @@ const agency: Record<string, string> = {
   TWN: 'Taiwan · DGBAS · Population and Housing Census',
 }
 export const regionalCaveat: Record<string, string> = {
+  ARG: 'The source omits the Falklands and the South Atlantic islands named in its coverage notes.',
   BHS: 'Age shares exclude people without a reported age.',
   DMA: 'Age shares exclude people without a reported age.',
   EGY: 'The household survey omitted two frontier governorates.',
   GUM: 'Some block groups have suppressed counts.',
+  KOR: 'The source counts suppressed male cells below five at age 100+ as zero.',
+  KWT: '4,578 people without a reported area are excluded.',
+  MCO: 'GPW modelled single-year ages from the census. Eight districts are shown.',
   NRU: 'The survey file covers only part of the survey weight across the mapped districts.',
+  OMN: 'The governorate totals differ slightly from the separately compiled district totals.',
+  RUS: '83 federal subjects. The source excludes Crimea and Sevastopol.',
 }
 
 export function areaOrigin({ id, source }: { id: string; source: string }) {

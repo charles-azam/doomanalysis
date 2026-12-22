@@ -21,6 +21,16 @@ export type RegionalSheet = {
   sources: string[]
 }
 export type RegionalBook = Record<string, RegionalSheet>
+export type RegionalOutlines = {
+  areas: Pick<RegionalArea, 'id' | 'point' | 'd' | 'tiny'>[]
+  labels: RegionalSheet['labels']
+}
+
+export function withOutlines({ data, outlines }: { data: RegionalSheet; outlines: RegionalOutlines }): RegionalSheet {
+  const lookup = new Map(outlines.areas.map((area) => [area.id, area]))
+  const areas = data.areas.map((area) => ({ ...area, ...lookup.get(area.id) }))
+  return { ...data, areas, labels: outlines.labels }
+}
 export const regionalMeasures = {
   children: 'Under 15',
   preschool: 'Under 5',

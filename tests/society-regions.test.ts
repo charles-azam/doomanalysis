@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 import { book } from '../src/data/atlas/society/books.ts'
 import { areaOrigin } from '../src/data/atlas/society/regional.ts'
 import {
+  mapOrigin,
+  outlineCredits,
+  separateOutlines,
+  sourceCredits,
+} from '../src/data/atlas/society/regional-rights.ts'
+import { GET as shapeFile, getStaticPaths as shapePaths } from '../src/pages/atlas/society/boundaries/[id].json.ts'
+import { GET as regionalFile } from '../src/pages/atlas/society/regions/[id].json.ts'
+import {
   ageScale,
   areaAt,
   areaText,
@@ -12,6 +20,7 @@ import {
   localReading,
   regionChoice,
   usBalance,
+  withOutlines,
   type RegionalBook,
   type RegionalSheet,
 } from '../src/model/society/regions.ts'
@@ -208,4 +217,68 @@ test('JRC release cross-checks include Eurostat counts, Asian provinces, and sur
   assert.equal(areaText({ value: profile?.percent, unit: 'share' }), '40.52%')
   assert.deepEqual(records.DZA.years, [2012, 2018])
   assert.equal(records.IND.years.length, 1)
+})
+
+test('Regional source credits stay with the population tables and distinguish third-party geometry', async () => {
+  const nuts = Object.entries(records).filter(([, data]) => data.sources.at(-1)?.includes('_EUROSTAT_'))
+  assert.equal(nuts.length, 30)
+  let jrc = 0
+  for (const [id, data] of Object.entries(records)) {
+    const source = data.sources.at(-1)!
+    const origin = mapOrigin({ id, source })
+    if (!source.endsWith('.gpkg')) {
+      assert.equal(origin, undefined, id)
+      continue
+    }
+    jrc++
+    assert.ok(origin)
+    if (source.includes('_EUROSTAT_')) {
+      assert.equal(origin, 'nuts', id)
+      assert.match(outlineCredits(origin)[0].label, /© EuroGeographics for the administrative boundaries/)
+    }
+    const credits = sourceCredits({ id, source })
+    assert.ok(credits.length, id)
+    for (const item of [...credits, ...outlineCredits(origin)]) {
+      assert.ok(item.label, id)
+      if (item.href) assert.match(item.href, /^(https:\/\/|\/atlas\/society\/boundaries\/)/, id)
+    }
+  }
+  assert.equal(jrc, 170)
+  const get = async (id: string) => (await regionalFile({ params: { id } }).json()).credit
+  assert.match(JSON.stringify(await get('AND')), /Departament d’Estadistica/)
+  assert.match(JSON.stringify(await get('BRN')), /Nadi\.BN/)
+  assert.match(JSON.stringify(await get('CAN')), /does not constitute an endorsement by Statistics Canada/)
+  assert.match(JSON.stringify(await get('GBR')), /Contains OS data © Crown copyright/)
+  assert.match(JSON.stringify(await get('PYF')), /INSEE, ISPF/)
+  assert.match(JSON.stringify(await get('CHE')), /EuroGeographics/)
+})
+
+test('OpenStreetMap outlines have independent downloadable terms and rejoin demographics by area identifier', async () => {
+  assert.deepEqual(
+    shapePaths().map(({ params }) => params.id),
+    separateOutlines,
+  )
+  assert.equal(shapeFile({ params: { id: 'CHE' } }).status, 404)
+  for (const id of separateOutlines) {
+    const params = { id }
+    const data = await regionalFile({ params }).json()
+    const outlines = await shapeFile({ params }).json()
+    assert.match(outlines.credit.license, /Open Database License 1.0/)
+    assert.match(JSON.stringify(outlines.credit), /© OpenStreetMap contributors/)
+    assert.equal(data.credit.outlines, '/atlas/society/boundaries/' + id + '.json')
+    assert.ok(data.areas.length > 0)
+    for (const area of data.areas) {
+      assert.equal(area.d, undefined)
+      assert.equal(area.point, undefined)
+      assert.ok(area.values)
+    }
+    for (const area of outlines.areas) {
+      assert.ok(area.point)
+      assert.equal(area.values, undefined)
+    }
+    outlines.areas.reverse()
+    const joined = withOutlines({ data, outlines })
+    assert.deepEqual(joined.areas, records[id].areas)
+    assert.deepEqual(joined.labels, records[id].labels)
+  }
 })

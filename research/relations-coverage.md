@@ -14,7 +14,7 @@ Snapshot of 22 December 2026. The map selector contains 221 countries and territ
 Run from the root of the repository. Scripts cache the source files under `$ATLAS_CACHE/relations`, by default `$TMPDIR/doom-atlas/relations`. Use a fresh cache or `--refresh` to recheck original sources. Current providers sometimes revise old values. Inspect every changed checksum, reconciliation and date before replacing a release. The published compressed extracts have deterministic gzip timestamps. The app reads them through static JSON routes in `src/pages/atlas/relations`.
 
 ```sh
-for source in conflict incidents pairs treaties parline politics lebanon missions switzerland representation
+for source in conflict incidents pairs treaties parline politics lebanon missions switzerland representation coalitions
 do
   uv run "scripts/relations/$source.py" || exit 1
 done
@@ -41,6 +41,15 @@ The OECD importer consumes the SDMX extract produced by `politics.py`. The trade
 - [EVS and WVS Joint Dataset](https://doi.org/10.4232/1.14320) provided 2,953 published weighted distributions from 102 samples, 66 WVS and 36 EVS. We used the [June 2024 table report](https://access.gesis.org/dbk/69549?download_purpose=-99) and [documentation](https://access.gesis.org/dbk/69548?download_purpose=-99). The 2017–22 release includes fieldwork finishing in 2023. No microdata are published. Response shares keep nonresponse in the denominator. The app offers both studies where available and defaults to the later study. It omits unasked or entirely missing questions. [Study attribution and conditions](https://www.worldvaluessurvey.org/WVSEVSjoint2017.jsp) apply to noncommercial research.
 - [OECD Survey on Drivers of Trust](https://doi.org/10.1787/9eb63fec-en) and [SDMX tables](https://sdmx.oecd.org/public/rest/data/OECD.GOV.GIP,DSD_GOV_INT@DF_GOV_TDG_2025,1.0/?format=csvfilewithlabels) cover 90 waves in 39 places. Reported samples sum to 184,389 interviews across waves. We keep 3,138 published estimates and the original StatLink sheet references. Some 2021 fieldwork occurred in 2020 or 2022. Each subgroup gap requires the two published percentages for that comparison. France lacks the group discrimination split. We withheld two 2021 national government proxies, a 2021 political alignment comparison with an inconsistent note, a nonstandard Irish age group and a 2025 government-by-age chart with an inconsistent note. The latter is distinct from the 2025 parliament comparison. Four extra workbook samples lacked survey metadata. [OECD terms](https://www.oecd.org/en/about/terms-conditions.html) apply to statistics. The 2026 report is CC BY 4.0.
 - Eurostat EU-SILC provides 17,628 published estimates in 37 places. The six metrics use table pairs ilc_pw03/04, ilc_pw06/07, ilc_pw10/11 and ilc_scp19/20. Age and sex totals differ from the household table in 79 overlapping cases. Each view retains its own reference population. All French general trust observations have a low-reliability flag. We preserve breaks, provisional and reliability flags on the chart and in the table. [Eurostat conditions](https://ec.europa.eu/eurostat/help/copyright-notice) limit reuse for the UK and Kosovo to noncommercial purposes. The atlas selected and reformatted the data. Eurostat bears no responsibility for the analysis.
+
+### Elections and cabinet appointments
+
+[Krause, Döring, Stoppe and WZB Berlin, Political Parties, Presidents, Elections and Governments](https://doi.org/10.7910/DVN/5OAH7P) · PPEG 2025v1, Harvard Dataverse V1, CC0 1.0. The importer pins the three [publisher](https://ppeg.wzb.eu/) ZIP checksums and checks their R files and manuals against the repository. This archive ends in 2025. It does not show who is in office today.
+
+- The [parliamentary return](https://ppeg.wzb.eu/www/ppeg_parl_2025v1.zip) has 12,577 rows across 1,100 elections in 73 countries. PPEG’s first-round votes and final seats, list votes or tier-weighted returns follow the [electoral system](https://ppeg.wzb.eu/www/codebook_ppeg_parl_2025v1.pdf#page=6). Party or pact IDs are local to the source. Its Manifesto Project party family codes apply to the observation. They say nothing about individual voters. We flag estimated votes for 134 elections. In 755 single-tier elections unestimated integer counts exhaust the valid total and yield the reported shares. The combined view displays a count only if party ID, seat count and vote share all match. Exactly 221 IPU renewals share a first or last polling date with a PPEG election. Links join these dates without combining the two files’ party groups.
+- The [government register](https://ppeg.wzb.eu/www/ppeg_gov_2025v1.zip) defines 2,044 cabinet starts, all with [combined rows](https://ppeg.wzb.eu/www/ppeg_comb_2025v1.zip). A further combined record for Peru on 11 November 2020 lacks a register entry and is excluded. Five elections have no cabinet match. Every poll and each of the 2,044 combined records reconciles to the full seat count. The 25,089 combined rows keep alliances separate from individual parties, including 176 support rows across 106 cabinets. The register is shown separately where the matching changed labels, constituent parties or counts. Ministerial allocations reconcile to their totals for all 1,565 documented cabinets. The [manual](https://ppeg.wzb.eu/www/codebook_ppeg_comb_2025v1.pdf#page=11) warns that reshuffles and support agreements have uneven coverage.
+- For 19 cabinets the [government seat note](https://ppeg.wzb.eu/www/codebook_ppeg_comb_2025v1.pdf#page=13) identifies an adjustment or qualification. Government seat totals can reflect independent members or party changes since election day. For [Japan in April 2000](https://doomanalysis.com/societies/politics/?country=JPN&cabinet=2000-04-05#coalitions) the register reports 260 governing seats and the combined file 281. For [Georgia in November 2024](https://doomanalysis.com/societies/politics/?country=GEO&cabinet=2024-11-28#coalitions) the combined file labels Georgian Dream as support while the register places it at the head of government. Both disagreements appear at the figures.
+- [Sweden in 2022](https://doomanalysis.com/societies/politics/?country=SWE&cabinet=2022-10-18&caucus=SE25#coalitions) separates [103 cabinet-party seats](https://www.val.se/english/election-results/elections-to-the-riksdag-and-regional-and-municipal-councils/election-results-2022) from the [73 seats held by the support party](https://www.government.se/speeches/2022/10/statement-of-government-policy/). The [Riksdag’s division on 17 October](https://www.riksdagen.se/en/news/articles/2022/oct/17/ulf-kristersson-approved-as-prime-minister_cms40110c18-74aa-4e0b-a28e-19df166633dben/) independently records 176 for, 173 against. PPEG dates inauguration to 18 October. [France in 2024](https://www.archives-resultats-elections.interieur.gouv.fr/resultats/legislatives2024/ensemble_geographique/) uses candidate labels in official results. PPEG’s grouping of the same seats into electoral blocs differs. [Germany in 2025](https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse/bund-99.html) reports CDU 164 and CSU 44. PPEG combines them under DE36. In [India in 2024](https://www.presidentofindia.gov.in/press_releases/press-communique-13) the cabinet is coded to the NDA alliance, an additional reason to retain the separate election rows.
 
 ### Parliamentary representation
 
@@ -122,7 +131,7 @@ The [Election Commission of India’s 2024 Lok Sabha reports](https://data.gov.i
 
 ## Most useful missing sources
 
-A current, reusable, directional treaty archive with ratification and termination dates would extend the 2003 ATOP ceiling and reduce manual case selection. For representation, the largest gap is a global, reusable lower-house vote-share series by electoral round with stable party and coalition IDs. Neither gap can be filled from country demographics. A confirmed release of recent UN peacekeeping mission-month data with clear derivative rights would materially extend the contribution timeline.
+A current, reusable, directional treaty archive with ratification and termination dates would extend the 2003 ATOP ceiling and reduce manual case selection. For representation, comparable party and coalition returns are still missing for many places outside the 73-country PPEG archive. A confirmed release of recent UN peacekeeping mission-month data with clear derivative rights would materially extend the contribution timeline.
 
 ## Coverage computed from the released files
 
@@ -155,9 +164,16 @@ One election or cabinet start per date and source identifier. A change to the ca
 
 | Measure | First | Last | Places | Places in last year | Records |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [ParlGov · cabinets](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2023 | 37 | 8 | 1,198 |
-| [ParlGov · elections](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2023 | 37 | 5 | 637 |
-| [V-Party · elections](https://doomanalysis.com/societies/politics/?country=CHE#history) | 1946 | 2019 | 172 | 44 | 2,442 |
+| [ParlGov · cabinets](https://doomanalysis.com/societies/politics/?country=CHE#cabinets) | 1946 | 2023 | 37 | 8 | 1,198 |
+| [ParlGov · elections](https://doomanalysis.com/societies/politics/?country=CHE#earlier) | 1946 | 2023 | 37 | 5 | 637 |
+| [V-Party · elections](https://doomanalysis.com/societies/politics/?country=CHE#earlier) | 1946 | 2019 | 172 | 44 | 2,442 |
+| [PPEG · elections](https://doomanalysis.com/societies/politics/?country=IND#coalitions) | 1942 | 2025 | 73 | 12 | 1,100 |
+| [PPEG · verified absolute vote returns](https://doomanalysis.com/societies/politics/?country=DEU#coalitions) | 1942 | 2025 | 69 | 8 | 755 |
+| [PPEG · elections matched by date to IPU](https://doomanalysis.com/societies/politics/?country=CHE#coalitions) | 2013 | 2025 | 73 | 11 | 221 |
+| [PPEG · cabinet starts](https://doomanalysis.com/societies/politics/?country=FRA#coalitions) | 1943 | 2025 | 73 | 27 | 2,044 |
+| [PPEG · minister allocations](https://doomanalysis.com/societies/politics/?country=IND#coalitions) | 1943 | 2025 | 55 | 21 | 1,565 |
+| [PPEG · government seat total](https://doomanalysis.com/societies/politics/?country=DNK#coalitions) | 1943 | 2025 | 55 | 21 | 1,581 |
+| [PPEG · cabinets with recorded outside support](https://doomanalysis.com/societies/politics/?country=SWE&cabinet=2022-10-18&caucus=SE25#coalitions) | 1945 | 2025 | 42 | 2 | 106 |
 
 ### Representation · lower or sole chamber
 

@@ -1,6 +1,7 @@
 import TableScroll from './TableScroll.tsx'
 import { useCallback, useMemo, useState } from 'react'
 import { areaOrigin, regionalCaveat, regionalSources } from '../../data/atlas/society/regional.ts'
+import { mapOrigin, separateOutline, sourceCredits } from '../../data/atlas/society/regional-rights.ts'
 import { localCountries, localTitle } from '../../data/atlas/society/local.ts'
 import { published } from '../../model/atlas-sections.ts'
 import { cantonVoteLink, regionalLink } from '../../model/society/regionalLinks.ts'
@@ -15,7 +16,9 @@ import {
   regionChoice,
   regionalMeasures,
   regionalUnits,
+  withOutlines,
   type LocalReading,
+  type RegionalOutlines,
   type RegionalSheet,
   type RegionSelection,
 } from '../../model/society/regions.ts'
@@ -23,6 +26,7 @@ import type { MagnitudeScale } from '../../model/map-scale.ts'
 import { Waiting } from './Series.tsx'
 import RegionalDetail from './RegionalDetail.tsx'
 import RegionalMap from './RegionalMap.tsx'
+import CreditLinks from './CreditLinks.tsx'
 import { useQuery, updateQuery, useData } from './useData.ts'
 import './regions.css'
 
@@ -162,6 +166,7 @@ function Notes({ data, profile, id, selected }: View & { selected: LocalReading 
   const origin = areaOrigin({ id, source: data.sources.at(-1)! })
   const source = regionalSources
   const domestic = ['FRA', 'USA', 'PRI'].includes(id)
+  const credits = domestic ? [] : sourceCredits({ id, source: data.sources.at(-1)! })
   return (
     <>
       <details className="soc-notes" id="regional-method">
@@ -229,13 +234,12 @@ function Notes({ data, profile, id, selected }: View & { selected: LocalReading 
           <>
             <a href={source.jrc}>Montgomery et al. · EC Joint Research Centre · GHS-SPAS R2026</a> · © European Union
             1995–2026 · <a href={source.license}>CC BY 4.0</a> · Regrouped ages and simplified boundaries
-            {data.sources[0].includes('_USCB_') &&
-              ' · US Census Bureau, Population Division, International Programs Center'}
-            {id === 'GBR' &&
-              ' · Contains public sector information licensed under the Open Government Licence v3.0 · ONS Crown copyright'}
-            {id === 'CAN' &&
-              ' · Adapted from Statistics Canada census division estimates. This does not constitute endorsement by Statistics Canada.'}
-            {id === 'HKG' && ' · Government of the Hong Kong SAR, Census and Statistics Department and DATA.GOV.HK'}
+            {credits.length > 0 && (
+              <>
+                {' '}
+                · <CreditLinks items={credits} />
+              </>
+            )}
           </>
         )}
       </p>
@@ -362,7 +366,11 @@ function Content(view: View) {
         </p>
       )}
       <div className="regional-panels" key={title + unit}>
-        <RegionalMap {...{ rows, pick, selected, preview, scale, settings, title }} labels={data.labels} />
+        <RegionalMap
+          {...{ rows, pick, selected, preview, scale, settings, title }}
+          labels={data.labels}
+          origin={mapOrigin({ id, source: data.sources.at(-1)! })}
+        />
         <AreaList {...{ rows, pick, selected, show, scale, settings }} survey={data.kind === 'survey'} />
       </div>
       <RegionalDetail {...{ data, id, selected, settings }} />
@@ -401,11 +409,19 @@ function Content(view: View) {
 function DeferredArea({ id, name }: Props) {
   const query = useQuery()
   const nation = useData<RegionalSheet>('regions/' + id)
+  const outline = separateOutline(id)
+  const boundaries = useData<RegionalOutlines>(outline ? 'boundaries/' + id : undefined)
   const state = countyProfile({ id, data: nation.data, state: query.get('state') })
   const counties = useData<RegionalSheet>(state && 'regions/' + state.path)
   const current = state ? counties : nation
-  if (!current.data) return <Waiting {...current} label="regional observations" />
-  if (!current.data.areas)
+  const data = useMemo(
+    () =>
+      current.data && boundaries.data ? withOutlines({ data: current.data, outlines: boundaries.data }) : current.data,
+    [current.data, boundaries.data],
+  )
+  if (outline && !boundaries.data) return <Waiting {...boundaries} label="regional boundaries" />
+  if (!data) return <Waiting {...current} label="regional observations" />
+  if (!data.areas)
     return (
       <>
         <h2>{name} · Regional age profiles</h2>
@@ -414,15 +430,7 @@ function DeferredArea({ id, name }: Props) {
         </p>
       </>
     )
-  return (
-    <Content
-      id={id}
-      profile={state?.path ?? id}
-      key={state?.path ?? id}
-      name={state?.name ?? name}
-      data={current.data}
-    />
-  )
+  return <Content id={id} profile={state?.path ?? id} key={state?.path ?? id} name={state?.name ?? name} data={data} />
 }
 
 export default function RegionalAge(props: Props) {

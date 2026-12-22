@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { archiveText } from '../../src/model/relations/files.ts'
 import type { Alliances } from '../../src/model/relations/alliances.ts'
+import { ballotMatches, type CoalitionBook } from '../../src/model/relations/coalitions.ts'
 import { measures, deathValue, type Totals, type DeathKey, type History } from '../../src/model/relations/conflict.ts'
 import { europeKeys, silc, type SilcData, allPeople } from '../../src/model/relations/europe.ts'
 import { banks, type Governance } from '../../src/model/relations/governance.ts'
@@ -142,10 +143,42 @@ function elections() {
   const governments = load<Record<string, Government>>('governments')
   const names = { cabinets: 'ParlGov · cabinets', parlgov: 'ParlGov · elections', vparty: 'V-Party · elections' }
   for (const key of Object.keys(names) as (keyof typeof names)[]) {
-    const count = counter({ label: names[key], link: 'politics/?country=CHE#history' })
+    const count = counter({
+      label: names[key],
+      link: 'politics/?country=CHE#' + (key === 'cabinets' ? 'cabinets' : 'earlier'),
+    })
     for (const id of ids) for (const entry of governments[id][key]) count.add({ id, year: +entry.date.slice(0, 4) })
     count.publish()
   }
+  const books = load<Record<string, CoalitionBook>>('coalitions')
+  const rows = {
+    polls: counter({ label: 'PPEG · elections', link: 'politics/?country=IND#coalitions' }),
+    valid: counter({ label: 'PPEG · verified absolute vote returns', link: 'politics/?country=DEU#coalitions' }),
+    matched: counter({ label: 'PPEG · elections matched by date to IPU', link: 'politics/?country=CHE#coalitions' }),
+    formed: counter({ label: 'PPEG · cabinet starts', link: 'politics/?country=FRA#coalitions' }),
+    ministers: counter({ label: 'PPEG · minister allocations', link: 'politics/?country=IND#coalitions' }),
+    government: counter({ label: 'PPEG · government seat total', link: 'politics/?country=DNK#coalitions' }),
+    support: counter({
+      label: 'PPEG · cabinets with recorded outside support',
+      link: 'politics/?country=SWE&cabinet=2022-10-18&caucus=SE25#coalitions',
+    }),
+  }
+  for (const [id, book] of Object.entries(books)) {
+    for (const poll of book.polls) {
+      const event = { id, year: +poll.date.slice(0, 4) }
+      rows.polls.add(event)
+      if (poll.valid != null) rows.valid.add(event)
+      if (base[id]?.some((election) => ballotMatches({ election, poll }))) rows.matched.add(event)
+      for (const cabinet of poll.cabinets) {
+        const start = { id, year: +cabinet.date.slice(0, 4) }
+        rows.formed.add(start)
+        if (cabinet.posts != null) rows.ministers.add(start)
+        if (cabinet.seats != null) rows.government.add(start)
+        if (cabinet.parties.some((p) => p.role === 'support')) rows.support.add(start)
+      }
+    }
+  }
+  for (const row of Object.values(rows)) row.publish()
   lines.push('')
 }
 function representation() {

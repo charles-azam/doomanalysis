@@ -1,13 +1,11 @@
-import { book, profiles } from '../../../../data/atlas/society/books.ts'
-import type { RegionalBook } from '../../../../model/society/regions.ts'
-
-const data = book<RegionalBook>({ name: 'regions' })
+import { profiles } from '../../../../data/atlas/society/books.ts'
+import { regionFile, sheets } from '../../../../data/atlas/society/region-files.ts'
 
 export function getStaticPaths() {
-  const states = Object.keys(data).filter((key) => /^US\d{2}$/.test(key))
+  const states = Object.keys(sheets).filter((key) => /^US\d{2}$/.test(key))
   return [...profiles(), ...states.map((id) => ({ params: { id } }))]
 }
 
 export function GET({ params: { id } }: { params: { id: string } }) {
-  return Response.json(data[id] ?? {})
+  return Response.json(regionFile({ id }))
 }

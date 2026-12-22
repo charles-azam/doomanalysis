@@ -374,6 +374,7 @@ function CantonVotes({
   return (
     <div className="sw-canton">
       <RegionalMap
+        origin="nuts"
         rows={rows}
         pick={(id) => choose(cantonsByRegion[id])}
         selected={pick}

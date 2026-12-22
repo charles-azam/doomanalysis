@@ -47,6 +47,7 @@ import {
   type Members,
 } from '../../model/relations/representation.ts'
 import { Ballot } from './Ballot.tsx'
+import type { CoalitionBook } from '../../model/relations/coalitions.ts'
 import { Civic } from './Civic.tsx'
 import {
   groups,
@@ -230,6 +231,7 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
 
 const Representation = lazy(() => import('./Representation.tsx'))
 const Switzerland = lazy(() => import('./Switzerland.tsx'))
+const Coalitions = lazy(() => import('./Coalitions.tsx'))
 
 export default function Politics({ id, choose, countries }: DeskProps) {
   const [measure, pick] = useState(() =>
@@ -242,6 +244,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
   const [year, setYear] = useState(() => politicalYear(measure, Number(param('year'))))
   const elections = useFile<Elections>('/atlas/relations/parline.json')
   const members = useFile<Members>('/atlas/relations/members/' + id + '.json')
+  const coalitions = useFile<CoalitionBook>('/atlas/relations/coalitions/' + id + '.json')
   const institutions = useFile<Government>('/atlas/relations/governments/' + id + '.json')
   const selectYear = (next: number) => {
     setYear(next)
@@ -362,6 +365,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
                         : title(k)}
           </button>
         ))}
+        {Boolean(coalitions.data?.polls.length) && <a href="#coalitions">Votes to office ↓</a>}
         <a href={id === 'CHE' ? '#swiss' : '/societies/politics/?country=CHE#swiss'}>Swiss federal votes →</a>
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>
@@ -371,11 +375,19 @@ export default function Politics({ id, choose, countries }: DeskProps) {
         <Ballot
           id={id}
           members={members.data}
+          coalitions={coalitions.data}
           list={list}
           name={name}
           current={current}
           key={id + '-' + measure + '-' + year}
         />
+      )}
+      {coalitions.data ? (
+        <Suspense fallback={null}>
+          <Coalitions key={id} id={id} name={name} book={coalitions.data} elections={list} />
+        </Suspense>
+      ) : (
+        <Loading what="elections and cabinet starts" request={coalitions} />
       )}
       {id === 'CHE' && (
         <Suspense fallback={null}>

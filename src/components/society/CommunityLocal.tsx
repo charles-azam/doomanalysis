@@ -558,6 +558,7 @@ function Content({
         <div className="local-chart">
           <RegionalMap
             key={[view.topic, view.base, view.group, count].join('-')}
+            origin={id === 'CHE' ? 'nuts' : id === 'GBR' ? 'GBR' : id === 'BRA' || id === 'CAN' ? 'spas' : undefined}
             {...{ rows, scale }}
             labels={regions.labels}
             initial={config.initial}

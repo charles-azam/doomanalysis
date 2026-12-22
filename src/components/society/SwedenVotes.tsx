@@ -440,6 +440,7 @@ function LocalView({ view }: Props) {
       </p>
       <div className="regional-panels election-panels">
         <RegionalMap
+          origin="nuts"
           rows={rows}
           pick={pick}
           selected={mapFocus}

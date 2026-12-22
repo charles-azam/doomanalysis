@@ -34,6 +34,7 @@ import Nearby from './Nearby.tsx'
 import { UrbanMap } from './Urban.tsx'
 import { areaIds, isUrban, urbanAreas, type UrbanArea } from '../../model/society/urban.ts'
 import './society.css'
+import './regions.css'
 
 const RegionalAge = lazy(() => import('./RegionalAge.tsx'))
 const Cities = lazy(() => import('./Cities.tsx'))

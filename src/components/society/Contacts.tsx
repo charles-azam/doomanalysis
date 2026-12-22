@@ -463,10 +463,10 @@ export default function Contacts({ desk, surveys }: Props) {
       )}
       <p className="soc-credit">
         European Commission ·{' '}
-        <a href="https://europa.eu/eurobarometer/surveys/detail/2972">Special Eurobarometer 535</a> ·{' '}
-        <a href="https://europa.eu/eurobarometer/surveys/detail/2979">Special Eurobarometer 540</a>.{' '}
-        <a href={eligibility(540)}>Both samples</a> cover EU citizens living in the survey country. Cyprus covers the
-        government-controlled area.
+        <a href="https://europa.eu/eurobarometer/surveys/detail/2972">Special Eurobarometer 535</a> © European Union,
+        2023 · <a href="https://europa.eu/eurobarometer/surveys/detail/2979">Special Eurobarometer 540</a> © European
+        Union, 2024. <a href={eligibility(540)}>Both samples</a> cover EU citizens living in the survey country. Cyprus
+        covers the government-controlled area.
       </p>
     </section>
   )

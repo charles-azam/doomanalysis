@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { ballotProfile, profileCounts, profileHref, type Members } from '../../model/relations/representation.ts'
 import { indianElection } from '../../data/atlas/relations/india.ts'
+import { ballotMatches, coalitionHref, type CoalitionBook } from '../../model/relations/coalitions.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   asReturn,
@@ -337,12 +338,14 @@ function Recent({ rows, current, pick }: { rows: Election[]; current: string; pi
 export function Ballot({
   id,
   members,
+  coalitions,
   list,
   name,
   current,
 }: {
   id: string
   members?: Members
+  coalitions?: CoalitionBook
   list: Election[]
   name: string
   current?: Election
@@ -356,6 +359,7 @@ export function Ballot({
       </p>
     )
   const profile = members && ballotProfile({ profiles: members.profiles, election: record })
+  const match = coalitions?.polls.find((poll) => ballotMatches({ election: record, poll }))
   const age = profile && profileCounts(profile)
   const pick = (key: string) => {
     setChosen(key)
@@ -395,6 +399,14 @@ export function Ballot({
       )}
       <Breakdown row={record} />
       <Aftermath row={record} />
+      {match && match.cabinets.length > 0 && (
+        <p className="rl-smallsub">
+          <a href={coalitionHref({ id, poll: match.date })}>
+            {match.cabinets.length} {match.cabinets.length === 1 ? 'cabinet' : 'cabinets'} after this election ·{' '}
+            {match.cabinets.some((r) => r.posts != null) ? 'Ministerial posts and support' : 'Parties and alliances'} ↓
+          </a>
+        </p>
+      )}
       {record.key === indianElection && (
         <Suspense fallback={null}>
           <IndiaResults />
