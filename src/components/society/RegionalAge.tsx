@@ -1,6 +1,9 @@
+import TableScroll from './TableScroll.tsx'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { areaOrigin, regionalCaveat, regionalSources } from '../../data/atlas/society/regional.ts'
 import { localCountries, localTitle } from '../../data/atlas/society/local.ts'
+import { published } from '../../model/atlas-sections.ts'
+import { cantonVoteLink, regionalLink } from '../../model/society/regionalLinks.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   ageScale,
@@ -79,7 +82,12 @@ function AreaList({
           }}
         />
       )}
-      <div className="scroll regional-scroll" key={term + sort.key} onPointerLeave={() => show()}>
+      <TableScroll
+        label="regional age table"
+        className="scroll regional-scroll"
+        key={term + sort.key}
+        onPointerLeave={() => show()}
+      >
         <table aria-label="Areas by selected measure">
           <thead>
             <tr>
@@ -145,7 +153,7 @@ function AreaList({
             More areas · {limit.toLocaleString('en-US')} of {max.toLocaleString('en-US')}
           </button>
         )}
-      </div>
+      </TableScroll>
     </div>
   )
 }
@@ -251,6 +259,7 @@ function Content(view: View) {
     rows.find((r) => active === anchors(profile, r.area.id)) ??
     rows.reduce((first, next) => (size(next) > size(first) ? next : first))
   const source = data.sources[data.years.indexOf(year)]
+  const ballot = cantonVoteLink({ id, district: selected.area.id, query })
   const origin = areaOrigin({ id, source })
   const change = unit === 'change' || unit === 'growth'
   const title = regionalMeasures[measure] + ' · ' + (change ? prior + '–' : '') + year
@@ -366,9 +375,21 @@ function Content(view: View) {
       ) : (
         localCountries[id] && (
           <p className="soc-caption">
-            <a href={'/societies/communities/?country=' + id + '&district=' + selected.area.id + '#local'}>
+            <a
+              href={regionalLink({
+                id,
+                query,
+                href: '/societies/communities/?country=' + id + '&district=' + selected.area.id + '#local',
+              })}
+            >
               {selected.area.name} · {localTitle({ id })} →
             </a>
+            {ballot && published.includes('politics') && (
+              <>
+                {' '}
+                · <a href={ballot}>Federal votes →</a>
+              </>
+            )}
           </p>
         )
       )}

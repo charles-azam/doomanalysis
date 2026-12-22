@@ -1,9 +1,12 @@
+import TableScroll from './TableScroll.tsx'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { divisions, localSources, localTitle } from '../../data/atlas/society/local.ts'
 import { acsDivisions, acsSources, localGeography, localAgeLink } from '../../data/atlas/society/us-local.ts'
 import { indiaDivisions, indiaSources } from '../../data/atlas/society/india-local.ts'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
+import { published } from '../../model/atlas-sections.ts'
+import { cantonVoteLink, regionalLink } from '../../model/society/regionalLinks.ts'
 import { figure } from '../../model/society/figures.ts'
 import {
   divisionQuery,
@@ -158,7 +161,7 @@ function AreasList({ view, code }: { view: View; code: string }) {
       <summary>
         {config.count} areas · {view.selected.short}
       </summary>
-      <div className="scroll community-list local-all" key={rank.key}>
+      <TableScroll label="local areas" className="scroll community-list local-all" key={rank.key}>
         <table>
           <thead>
             <tr>
@@ -175,6 +178,7 @@ function AreasList({ view, code }: { view: View; code: string }) {
                   <button
                     type="button"
                     className="census-term"
+                    aria-pressed={r.area.id === code}
                     onClick={() => {
                       chooseDistrict(r.area.id)
                       scrollUp()
@@ -199,22 +203,24 @@ function AreasList({ view, code }: { view: View; code: string }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </details>
   )
 }
 
 function Profile({ id, view, code }: { id: string; view: View; code: string }) {
   const [term, set] = useState('')
+  const query = useQuery()
   const rank = useRanking('default')
   const { config, rows, group, place, sheet, count, value, groups, measure, households } = view
   const current = rows.find((r) => r.area.id === code) ?? place
-  const selected = value(code)
+  const ballot = cantonVoteLink({ id, district: place.area.id, query })
+  const selected = value(current.area.id)
   const base = selected.total
-  const quality = sheet.quality?.[code]
+  const quality = sheet.quality?.[current.area.id]
   const filtered = groups.filter((r) => r.label.toLocaleLowerCase('en').includes(term.toLocaleLowerCase('en').trim()))
   const data = rank.sort(
-    filtered.map((r) => ({ ...r, local: value(code, r.i), nation: value('total', r.i) })),
+    filtered.map((r) => ({ ...r, local: value(current.area.id, r.i), nation: value('total', r.i) })),
     {
       label: (r) => r.short,
       count: (r) => r.local.n,
@@ -236,8 +242,11 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
         {id === 'IND' ? (
           <a href="/societies/?country=IND#regions">2019 age map →</a>
         ) : (
-          <a href={localAgeLink({ scope: view.scope, id, district: place.area.id })}>Age profile →</a>
+          <a href={regionalLink({ id, query, href: localAgeLink({ scope: view.scope, id, district: place.area.id }) })}>
+            Age profile →
+          </a>
         )}
+        {ballot && published.includes('politics') && <a href={ballot}>Federal votes →</a>}
       </div>
       <h3>
         {current.area.name} ·{' '}
@@ -275,7 +284,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
           onChange={(e) => set(e.target.value)}
         />
       )}
-      <div className="scroll community-list local-grid" key={rank.key}>
+      <TableScroll label="local census categories" className="scroll community-list local-grid" key={rank.key}>
         <table>
           <thead>
             <tr>
@@ -318,7 +327,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
           </tbody>
         </table>
         {!data.length && <p className="soc-caption">No matching category.</p>}
-      </div>
+      </TableScroll>
     </div>
   )
 }

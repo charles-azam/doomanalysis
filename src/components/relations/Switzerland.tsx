@@ -2,6 +2,7 @@ import { useMemo, useState, type PointerEvent } from 'react'
 import { published } from '../../model/atlas-sections.ts'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
 import { type LocalReading, type RegionalSheet } from '../../model/society/regions.ts'
+import { cantonSurveyLink } from '../../model/society/regionalLinks.ts'
 import { dateLabel } from '../../model/relations/alliances.ts'
 import {
   agreement,
@@ -846,17 +847,8 @@ function SwissStudy({ book, regions }: { book: SwissBook; regions: RegionalSheet
     set((s) => ({ ...s, year }))
     update({ council: year })
   }
-  const local =
-    '/societies/communities/?' +
-    new URLSearchParams({
-      country: 'CHE',
-      district: cantons[canton],
-      proposal: String(number),
-      council: String(year),
-      align: group,
-      localYear: '2024',
-    }) +
-    '&localTopic='
+  const query = new URLSearchParams(typeof window === 'undefined' ? '' : location.search)
+  const local = (link: 'language' | 'religion') => cantonSurveyLink({ canton, number, year, group, query, link })
   return (
     <>
       <Picker key={revision} {...{ all, selected, pick }} />
@@ -876,8 +868,7 @@ function SwissStudy({ book, regions }: { book: SwissBook; regions: RegionalSheet
         </div>
         {published.includes('communities') && (
           <span>
-            <a href={local + 'language#local'}>Language survey ↗</a> ·{' '}
-            <a href={local + 'religion#local'}>Religious affiliation ↗</a>
+            <a href={local('language')}>Language survey ↗</a> · <a href={local('religion')}>Religious affiliation ↗</a>
           </span>
         )}
         {published.includes('lebanon') && <a href="/societies/lebanon/#districts">Lebanon · 15 districts →</a>}

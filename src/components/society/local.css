@@ -24,13 +24,14 @@
 }
 .local-census .local-title {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem 0.7rem;
   align-items: baseline;
   margin-bottom: 0.4rem;
 }
 .local-title select {
   min-width: 0;
-  flex: 1;
+  flex: 1 1 8rem;
   text-overflow: ellipsis;
 }
 .local-title a {

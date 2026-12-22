@@ -6,6 +6,7 @@ import { reading, type Coordinate } from '../../model/earth/field.ts'
 import { useBinary } from '../earth/useGrid.ts'
 import { gridChoice, gridDates, settlementLayer, type GridDate } from '../../model/society/settlement.ts'
 import { published } from '../../model/atlas-sections.ts'
+import { stockReturn } from '../../model/society/links.ts'
 import {
   ageFile,
   censusSeries,
@@ -35,7 +36,7 @@ import { UrbanMap } from './Urban.tsx'
 import { areaIds, isUrban, urbanAreas, type UrbanArea } from '../../model/society/urban.ts'
 import './society.css'
 
-const chooseYear = (year: number) => updateQuery({ year })
+const chooseYear = (year: number) => updateQuery({ year, referenceYear: null })
 const sourceFile = (metric: Metric) => (metrics[metric][2].startsWith('PopTotal') ? ageFile : populationFile)
 
 function Year({ year, map = false }: { year: number; map?: boolean }) {
@@ -137,8 +138,8 @@ function PinnedHistory({ point }: { point: Coordinate }) {
             </tbody>
           </table>
           <p>
-            Same cell including water · GHSL estimates. Grid values and changes are rounded separately. UN country figures below
-            use land area.
+            Same cell including water · GHSL estimates. Grid values and changes are rounded separately. UN country
+            figures below use land area.
           </p>
         </>
       )}
@@ -266,6 +267,7 @@ function Account({
   change: (metric: Metric) => void
 }) {
   const { local } = profile
+  const stock = stockReturn({ id, query: useQuery() })
   const account = populationAccount({ local, year })
   const rows: [Metric, number, string, Metric][] = [
     ['births', account.births, 'Births', 'birthRate'],
@@ -317,7 +319,7 @@ function Account({
       </details>
       {published.includes('migration') && (
         <p className="soc-caption">
-          <a href={'/societies/migration/?country=' + id}>Residents by country of origin →</a>
+          <a href={stock.href}>Migrant stock · {stock.year} →</a>
         </p>
       )}
     </section>

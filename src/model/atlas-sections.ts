@@ -89,7 +89,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
     const other = url.searchParams.get(key),
       original = url.searchParams.get('country')
     if (!other) continue
-    if (!/^\/societies\/(migration|relations|politics)\/$/.test(url.pathname)) {
+    const annualComparison = key === 'partner' && url.pathname === '/societies/'
+    if (!annualComparison && !/^\/societies\/(migration|relations|politics)\/$/.test(url.pathname)) {
       next.searchParams.delete(key)
       continue
     }

@@ -1,6 +1,7 @@
 import { AtlasFinder } from './AtlasFinder.tsx'
 import { useEffect, useState, lazy, Suspense, type ComponentType } from 'react'
 import { AtlasMenu } from './AtlasMenu.tsx'
+import { journeyLinks } from '../model/society/links.ts'
 import {
   published,
   chapterPath,
@@ -72,7 +73,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
   const [id, select] = useState('')
   const [turn, reset] = useState(0)
   const [where, setWhere] = useState('')
-  const [pair, setPair] = useState('')
+  const [links, setLinks] = useState({ population: '', migration: '', relations: '' })
   useEffect(() => {
     function record() {
       const q = new URL(location.href).searchParams
@@ -82,19 +83,14 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
         if (v) result.set(k, v)
       }
       setWhere(result.size ? '&' + result.toString() : '')
-      const linked = new URLSearchParams()
-      if (chapter === 'relations' || chapter === 'migration') {
-        const peer = q.get('partner')
-        if (peer && peer !== id && countries.some((c) => c.id === peer)) linked.set('partner', peer)
-        const year = q.get('year')
-        if (year && ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2024'].includes(year))
-          linked.set('year', year)
-        const product = q.get('product'),
-          flow = q.get('flow')
-        if (product && /^\d{4}$/.test(product)) linked.set('product', product)
-        if (flow === 'exports' || flow === 'imports') linked.set('flow', flow)
-      }
-      setPair(linked.size ? '&' + linked.toString() : '')
+      const next = journeyLinks({ from: chapter, id, query: q, countries })
+      setLinks((previous) =>
+        previous.population === next.population &&
+        previous.migration === next.migration &&
+        previous.relations === next.relations
+          ? previous
+          : next,
+      )
     }
     record()
     const events = ['atlas-position', 'society:location', 'popstate']
@@ -173,9 +169,9 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
               href={
                 chapterPath({ key, id }) +
                 (['climate', 'population', 'exposure', 'water', 'storage', 'land', 'forests', 'energy'].includes(key)
-                  ? where
+                  ? where + (key === 'population' ? links.population : '')
                   : key === 'relations' || key === 'migration'
-                    ? pair
+                    ? links[key]
                     : '')
               }
             >

@@ -1,7 +1,9 @@
+import TableScroll from './TableScroll.tsx'
 import { useEffect, useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { published } from '../../model/atlas-sections.ts'
+import { annualMigrationLink, societyParams, partnerContext } from '../../model/society/links.ts'
 import { useRanking } from '../useRanking.tsx'
 import { figure, share } from '../../model/society/figures.ts'
 import {
@@ -38,7 +40,7 @@ import Displacement from './Displacement.tsx'
 import './society.css'
 import './migration.css'
 
-const chooseYear = (year: number) => updateQuery({ year })
+const chooseYear = (year: number) => updateQuery({ year, referenceYear: null })
 const choosePartner = (partner: string) => updateQuery({ partner })
 
 type View = DeskProps & {
@@ -125,6 +127,8 @@ function Direction({
 
 function Pair({ view }: { view: View }) {
   const { id, partner, names, name, peer, year, scope } = view
+  const linked = societyParams({ from: 'migration', to: 'relations', id, countries: view.countries, query: useQuery() })
+  if (!linked.has('year')) linked.set('year', String(year))
   const pair = pairStock(view)
   const local = <Direction origin={peer} destination={name} cell={pair.origins} year={year} />
   const abroad = <Direction origin={name} destination={peer} cell={pair.destinations} year={year} />
@@ -152,7 +156,7 @@ function Pair({ view }: { view: View }) {
         <p className="migration-links">
           <a href={'/economy/' + pairUrl}>Trade →</a>
           {published.includes('relations') && (
-            <a href={'/societies/relations/' + pairUrl + '&year=' + year}>Relations →</a>
+            <a href={'/societies/relations/?country=' + id + '&' + linked.toString()}>Relations →</a>
           )}
           <button
             type="button"
@@ -350,6 +354,7 @@ function StockMap({ view }: { view: View }) {
 
 function StockHistory({ view }: { view: View }) {
   const { atlas, name, peer, partner, year } = view
+  const annual = annualMigrationLink({ id: view.id, countries: view.countries, year, query: useQuery() })
   const records = atlas.years.map((_, index) =>
     partner ? pairStock({ ...view, index }) : countryStock({ ...view, index }),
   )
@@ -372,9 +377,7 @@ function StockHistory({ view }: { view: View }) {
     <section className="migration-history">
       <div className="soc-row">
         <h3>{partner ? name + ' & ' + peer : name} · 1990–2024</h3>
-        <a href={'/societies/?country=' + view.id + '&metric=migration&year=' + Math.min(year, 2023) + '#population'}>
-          Annual net migration · {Math.min(year, 2023)} →
-        </a>
+        <a href={annual}>Annual net migration · {Math.min(year, 2023)} →</a>
       </div>
       <Series
         years={atlas.years}
@@ -398,6 +401,7 @@ function AllPartners({ view }: { view: View }) {
   const { name, year, partner, rows, scope, unit } = view
   const [term, find] = useState('')
   const params = useQuery()
+  const context = partnerContext({ id: view.id, countries: view.countries, query: params })
   const regions = [...new Set(rows.map((r) => r.region).filter(Boolean))].sort()
   const region = regions.find((r) => r === params.get('region')) ?? ''
   const search = term.trim().toLowerCase()
@@ -439,7 +443,7 @@ function AllPartners({ view }: { view: View }) {
         Shares use the population where people live · {shown.length} of {rows.length} entries ·{' '}
         <a href={stockSources.pairs}>UN pairs ↓</a> · <a href={stockSources.destinations}>Population ↓</a>
       </p>
-      <div className="scroll migration-table" key={term + region + ranking.key}>
+      <TableScroll label="migration partner table" className="scroll migration-table" key={term + region + ranking.key}>
         <table>
           <thead>
             <tr>
@@ -471,7 +475,7 @@ function AllPartners({ view }: { view: View }) {
                       (scope === 'destinations' ? 'destinations' : 'origins') +
                       '&unit=' +
                       unit +
-                      view.trade
+                      context
                     }
                   >
                     {r.name}
@@ -494,7 +498,7 @@ function AllPartners({ view }: { view: View }) {
           </tbody>
         </table>
         {!shown.length && <p className="sub">No matches.</p>}
-      </div>
+      </TableScroll>
       <p className="soc-caption">
         Sum of listed counts · {figure({ value: totals[0].total })} in {name}
         {totals[0].total != null && (
