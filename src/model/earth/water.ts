@@ -1,6 +1,6 @@
 import type { Coordinate } from './field.ts'
 import type { Indicators } from './national.ts'
-import type { SeriesBook } from './observations.ts'
+import { quantity, type SeriesBook } from './observations.ts'
 export const waterSubjects = {
   pre: 'Annual precipitation',
   balance: 'Climatic water balance',
@@ -75,6 +75,26 @@ export function waterStress({ records, year }: { records: SeriesBook; year: numb
   if (freshwater == null || eco == null || renewable == null || renewable <= eco) return
   return { freshwater, eco, renewable, stress: (100 * freshwater) / (renewable - eco) }
 }
+// The last row is production at a plant. The five entries can be
+// compared to withdrawals but do not constitute a closed water balance.
+export function withdrawalRows({ records, year }: { records: SeriesBook; year: number }) {
+  const sources = ['4261', '4262', '4451', '4535', '4264']
+  const total = records['4253']?.[year]?.[0]
+  if (total == null || !sources.every((code) => records[code]?.[year])) return
+  const amounts = sources.map((code) => records[code][year][0])
+  const sum = amounts.reduce((a, b) => a + b, 0)
+  return { sum, total, amounts }
+}
+
+export function productionRate(million: number) {
+  return million < 0.1 ? quantity(Math.round(million * 1_000_000), 4) + ' m³/day' : quantity(million, 4) + 'm m³/day'
+}
+export function annualEnergy(min: number, max = min) {
+  const factor = max > 0 && max < 0.1 ? 1000 : 1
+  const unit = factor === 1 ? ' TWh' : ' GWh'
+  const first = quantity(min * factor, 4)
+  return first + (max === min ? '' : '–' + quantity(max * factor, 4)) + unit
+}
 export type SupplyInputs = { volume: number; power: number; head: number; efficiency: number; uptime: number }
 export const plantDefaults: SupplyInputs = { volume: 1, power: 50, head: 500, efficiency: 80, uptime: 90 }
 export function supply({ volume, power, head, efficiency, uptime }: SupplyInputs) {
@@ -92,15 +112,22 @@ export function supply({ volume, power, head, efficiency, uptime }: SupplyInputs
   const lift = (1000 * 9.80665 * head) / ((efficiency / 100) * 3_600_000)
   const plant = (volume * 1000) / ((365 * uptime) / 100) // million cubic metres per day
   const liftCost = (lift * power) / 1000
+  const electricityPerM3 = [(3.5 * power) / 1000, (4 * power) / 1000]
+  // If electricity alone rules out either endpoint of the old cost range,
+  // show the power bill at the chosen tariff and withhold the mixed estimate.
+  const powerOnly = electricityPerM3[0] > 0.8
+  const priceAtGate = (powerOnly ? electricityPerM3 : [0.8, 1.2]).map((v) => v + liftCost)
   return {
     lift,
     plant,
     liftCost,
+    electricityPerM3,
+    powerOnly,
     ratio: plant / 0.917,
     low: 3.5 * volume,
     high: 4 * volume,
     annualPump: lift * volume,
-    priceAtGate: [0.8 + liftCost, 1.2 + liftCost],
-    totalCost: [(0.8 + liftCost) * volume, (1.2 + liftCost) * volume],
+    priceAtGate,
+    totalCost: priceAtGate.map((v) => v * volume),
   }
 }

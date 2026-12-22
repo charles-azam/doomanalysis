@@ -1,5 +1,14 @@
 import { useState } from 'react'
-import { benchmark, plantDefaults, reuse, supply, type SupplyInputs } from '../../model/earth/water.ts'
+import { quantity } from '../../model/earth/observations.ts'
+import {
+  annualEnergy,
+  benchmark,
+  plantDefaults,
+  productionRate,
+  reuse,
+  supply,
+  type SupplyInputs,
+} from '../../model/earth/water.ts'
 import { updateSearch } from '../../model/earth/field.ts'
 const assumptions: [keyof SupplyInputs, string, string, number, number][] = [
   ['volume', 'Delivered volume', 'km³/yr', 0.001, 100],
@@ -8,8 +17,10 @@ const assumptions: [keyof SupplyInputs, string, string, number, number][] = [
   ['efficiency', 'Pump efficiency', '%', 1, 100],
   ['uptime', 'Plant utilisation', '%', 1, 100],
 ]
-const money = (n: number, d = 2) => '$' + n.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d })
-const num = (n: number, d = 2) => n.toLocaleString('en', { maximumFractionDigits: d })
+const small = (n: number, d: number) => n > 0 && n < 10 ** (1 - d)
+const money = (n: number, d = 2) =>
+  '$' + (small(n, d) ? quantity(n, 3) : n.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d }))
+const num = (n: number, d = 2) => (small(n, d) ? quantity(n, 3) : n.toLocaleString('en', { maximumFractionDigits: d }))
 const plantSource = benchmark + '#page=28'
 function initial() {
   const q = new URL(location.href).searchParams
@@ -28,6 +39,7 @@ export function WaterDelivery({ base }: { base?: number }) {
     values[k] = inputs[k] !== '' && n >= min && n <= max ? n : NaN
   }
   const result = supply(values)
+  const basis = result?.powerOnly ? 'Plant + lift power only' : '2016 plant cost + lift'
   function edit(k: keyof SupplyInputs, v: string) {
     set({ ...inputs, [k]: v })
     const [, , , min, max] = assumptions.find(([name]) => name === k)!
@@ -78,8 +90,12 @@ export function WaterDelivery({ base }: { base?: number }) {
               <b>Per m³</b>
             </div>
             <div className="delivery-line">
-              <span>Fresh water at plant outlet</span>
-              <a href={plantSource}>$0.80–1.20</a>
+              <span>{result.powerOnly ? 'Desalination power' : 'Plant outlet · 2016'}</span>
+              <a href={plantSource}>
+                {result.powerOnly
+                  ? money(result.electricityPerM3[0], 3) + '–' + money(result.electricityPerM3[1], 3)
+                  : '$0.80–1.20'}
+              </a>
             </div>
             <div className="delivery-line">
               <span>Power for lift alone</span>
@@ -94,12 +110,19 @@ export function WaterDelivery({ base }: { base?: number }) {
               </a>
             </div>
             <div className="delivery-line">
-              <strong>Partial delivery cost</strong>
+              <strong>{basis}</strong>
               <strong>
                 {money(result.priceAtGate[0])}–{money(result.priceAtGate[1])}
               </strong>
             </div>
-            <svg viewBox="0 0 462 67" aria-label="Plant cost range with pumping electricity added" role="img">
+            {result.powerOnly && (
+              <p role="status" className="sub">
+                At {money(values.power)}/MWh, electricity alone exceeds{' '}
+                {result.electricityPerM3[0] > 1.2 ? 'the entire ' : 'the low end of the '}
+                <a href={plantSource}>2016 plant range of $0.80–1.20/m³</a>. Only power costs are shown.
+              </p>
+            )}
+            <svg viewBox="0 0 462 67" aria-label={basis + ' · cost per cubic metre'} role="img">
               {result.priceAtGate.map((price, i) => {
                 const scale = 325 / result.priceAtGate[1]
                 return (
@@ -122,8 +145,8 @@ export function WaterDelivery({ base }: { base?: number }) {
               })}
             </svg>
             <small>
-              Blue · plant cost · Brown · extra lift power. Pipe construction, friction, losses and distribution are
-              excluded.
+              Blue · {result.powerOnly ? 'desalination power' : 'plant cost'} · Brown · extra lift power. Pipe
+              construction, friction, losses and distribution are excluded.
             </small>
           </div>
         ) : (
@@ -137,9 +160,7 @@ export function WaterDelivery({ base }: { base?: number }) {
               <h3>Annual electricity</h3>
               <div className="delivery-line">
                 <a href={plantSource}>Desalination · 3.5–4 kWh/m³</a>
-                <b>
-                  {num(result.low)}–{num(result.high)} TWh
-                </b>
+                <b>{annualEnergy(result.low, result.high)}</b>
               </div>
               <div className="delivery-line">
                 <a
@@ -151,7 +172,7 @@ export function WaterDelivery({ base }: { base?: number }) {
                 >
                   Lift · {num(result.lift)} kWh/m³
                 </a>
-                <b>{num(result.annualPump)} TWh</b>
+                <b>{annualEnergy(result.annualPump)}</b>
               </div>
               <div className="delivery-line">
                 <strong>Electricity alone</strong>
@@ -165,7 +186,7 @@ export function WaterDelivery({ base }: { base?: number }) {
               <h3>Plant capacity</h3>
               <div className="delivery-line">
                 <span>Required nameplate</span>
-                <b>{num(result.plant)}m m³/day</b>
+                <b>{productionRate(result.plant)}</b>
               </div>
               <div className="delivery-line">
                 <a href={benchmark + '#page=26'}>Egypt · installed in 2022</a>
@@ -187,7 +208,7 @@ export function WaterDelivery({ base }: { base?: number }) {
           </div>
           <details className="earth-method" id="pump">
             <summary>
-              Arithmetic and exclusions · {money(result.totalCost[0], 3)}–{money(result.totalCost[1], 3)}bn per year
+              {basis} · {money(result.totalCost[0], 3)}–{money(result.totalCost[1], 3)}bn per year
             </summary>
             <p>
               {num(values.volume, 3)} km³ = {num(values.volume, 3)} billion m³. Divide by 365 and {values.uptime}%
@@ -195,8 +216,8 @@ export function WaterDelivery({ base }: { base?: number }) {
               They describe no particular route.
             </p>
             <p>
-              Lift electricity = 1,000 kg/m³ × 9.80665 m/s² × {values.head} m ÷ {values.efficiency}% ÷ 3.6 million
-              joules per kWh = {num(result.lift, 4)} kWh/m³. At {money(values.power)}/MWh, the lift costs{' '}
+              Lift electricity = 1,000 kg/m³ × 9.80665 m/s² × {num(values.head, 4)} m ÷ {num(values.efficiency, 3)}% ÷
+              3.6 million joules per kWh = {num(result.lift, 4)} kWh/m³. At {money(values.power)}/MWh, the lift costs{' '}
               {money(result.annualPump * values.power, 2)} million per year.
             </p>
             <p>

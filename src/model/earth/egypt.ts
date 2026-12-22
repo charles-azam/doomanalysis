@@ -50,13 +50,28 @@ export function irrigationName(key: string) {
   const part = outerSeason(key)
   if (part === key) return seasonNames[part]
   const crop = key.slice(part.length + 1).replaceAll('-', ' ')
-  return crop[0].toUpperCase() + crop.slice(1) + ' · ' + seasonNames[part].toLowerCase()
+  return (
+    crop[0].toUpperCase() +
+    crop.slice(1) +
+    ' · ' +
+    (part === 'nile' ? seasonNames[part] : seasonNames[part].toLowerCase())
+  )
 }
 
 export function knownFlow(amounts: WaterAmounts) {
   const [aswan, canal, field] = amounts
   if (!(aswan > 0 && aswan >= canal && canal >= field && field >= 0)) return undefined
   return { reach: (100 * field) / aswan, spread: aswan - field, first: aswan - canal, last: canal - field }
+}
+
+// CAPMAS 2020, pp. 27, 40 and 46. Table 23 swaps the Arabic and English
+// crop labels. Its upstream assignments disagree with the separate table 17.
+export function irrigationFlow({ data, year, crop }: { data: EgyptData; year: string; crop: string }) {
+  // In 2018, pp. 41 and 45 agree on the combined volume but differ by 79,000 m³ on each crop.
+  if (year === '2018' && (crop === 'nile-soybean' || crop === 'nile-sesame')) return { disputed: true }
+  if (year === '2020' && (crop === 'winter-lupine' || crop === 'winter-chickpeas')) return { disputed: true }
+  const amounts = data.irrigation[year]?.flows[crop]
+  return { disputed: false, ratio: amounts && knownFlow(amounts) }
 }
 
 // Model scope differs by crop. Never extrapolate to the omitted crop rows, or apply
@@ -113,6 +128,13 @@ export function plant({ data, area, source }: { data: EgyptData; area?: string; 
   }
 }
 
+// The 2023/24 CAPMAS return runs from July through June, including 29 February.
+// Allow for half a reported unit on both the annual and daily readings.
+export function capacityConflict({ amount, rate, capacity, stations }: NonNullable<ReturnType<typeof plant>>) {
+  if (stations === 0) return
+  const byDay = (amount * 1_000_000) / 366
+  if (rate > capacity || ((amount - 0.05) * 1000) / 366 > capacity + 0.5) return Math.round(byDay)
+}
 export function waterMap({
   data,
   year,

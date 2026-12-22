@@ -11,6 +11,7 @@ import {
   cropValue,
   cropField,
   cropHref,
+  harvestCrop,
   cropRaster,
   originalRaster,
   measuredGap,
@@ -179,4 +180,25 @@ test('input cases keep existing cropland fixed and pair cropland water with crop
         assert.ok(Number(year) >= 2015 && Number(year) <= 2024 && entry[0] > 0 && /^[ABEXI]$/.test(entry[1]))
       }
     }
+})
+
+test('Egyptian rice uses two distinct crop-cycle grids but one combined harvest and paddy price', () => {
+  const { index } = cellAt({ point: areaBook.RCW.EGY.point!, width: 4320 })
+  assert.deepEqual(areaBook.RCW.EGY.point, [31.625, 31.29167])
+  for (const [crop, yieldKg, mm] of [
+    ['RCD', 0, 0],
+    ['RCW', 8572, 686],
+  ] as const) {
+    assert.equal(harvestCrop(crop), 'RCW')
+    for (const key of ['area', 'gap', 'production', 'actual'] as const) {
+      assert.equal(cropRaster({ key, crop }), cropRaster({ key, crop: 'RCW' }))
+      assert.equal(originalRaster({ key, crop }), originalRaster({ key, crop: 'RCW' }))
+    }
+    const change = cropField({ key: 'difference', crop, inputs: 'H' })
+    assert.ok(change.url.includes(crop))
+    assert.ok(change.minus!.url.includes(crop))
+    assert.equal(read(change.url)[index], yieldKg)
+    assert.equal(read(cropRaster({ key: 'water', crop }))[index], mm)
+    assert.ok(originalRaster({ key: 'water', crop }).includes('.' + crop + '.'))
+  }
 })

@@ -6,7 +6,16 @@ import { cellAt, reading } from '../src/model/earth/field.ts'
 import { coverLayer } from '../src/model/earth/cover.ts'
 import { assetRows, loadBook } from '../src/model/earth/archive.ts'
 import { measure, annual, countryScale } from '../src/model/earth/national.ts'
-import { plantDefaults, supply, waterIndicators, waterStress, type Basins } from '../src/model/earth/water.ts'
+import {
+  annualEnergy,
+  plantDefaults,
+  productionRate,
+  supply,
+  waterIndicators,
+  waterStress,
+  withdrawalRows,
+  type Basins,
+} from '../src/model/earth/water.ts'
 import type { Snapshot, Edition } from '../src/model/earth/observations.ts'
 
 test('delivery separates plant electricity from the extra pump charge, volume and utilization', () => {
@@ -109,4 +118,40 @@ test('AQUASTAT country and yearly extracts reconcile with metadata and SDG 6.4.2
   assert.deepEqual(snapshots[2023].EGY['4164'], [55.5, 'I'])
   assert.equal(snapshots[2023].EGY['4263'][0], 62)
   assert.ok(Math.abs(waterStress({ records: book.EGY, year: 2023 })!.stress - 112.9326) < 0.0001)
+})
+
+test('a small desalination plant still needs measurable energy and daily capacity', () => {
+  const value = supply({ ...plantDefaults, volume: 0.001 })!
+  assert.equal(annualEnergy(value.low, value.high), '3.5–4 GWh')
+  assert.equal(annualEnergy(value.annualPump), '1.703 GWh')
+  assert.equal(annualEnergy(0), '0 TWh')
+  assert.equal(annualEnergy(3.5, 4), '3.5–4 TWh')
+  assert.equal(productionRate(value.plant), '3,044 m³/day')
+  assert.deepEqual(supply({ ...plantDefaults, power: 400 })!.electricityPerM3, [1.4, 1.6])
+  assert.deepEqual(supply({ ...plantDefaults, power: 0 })!.electricityPerM3, [0, 0])
+})
+test('the five source amounts are distinct from the AQUASTAT withdrawal total', () => {
+  const records = loadBook('water').EGY
+  const rows = withdrawalRows({ records, year: 2023 })!
+  assert.deepEqual(rows.amounts, [55.5, 6.5, 11.9, 1.2, 0.1])
+  assert.ok(Math.abs(rows.sum - 75.2) < 1e-8)
+  assert.equal(rows.total, 77.5)
+  assert.deepEqual(records['4264'][2023], [0.1, 'I'])
+  assert.deepEqual(records['4264'][2015], [0.1, 'X'])
+  assert.equal(withdrawalRows({ records: { ...records, '4451': {} }, year: 2023 }), undefined)
+  assert.equal(withdrawalRows({ records: { ...records, '4253': {} }, year: 2023 }), undefined)
+  assert.ok(withdrawalRows({ records: { ...records, '4264': { 2023: [0, 'A'] } }, year: 2023 }))
+})
+
+test('unattainable 2016 plant costs switch to a labelled power-only comparison', () => {
+  for (const power of [0, 50, 228, 229, 300, 400, 1000]) {
+    const x = supply({ ...plantDefaults, volume: 0.001, power })!
+    assert.equal(x.powerOnly, power > 228)
+    for (const i of [0, 1]) {
+      const cost = x.priceAtGate[i]
+      assert.ok(cost >= x.electricityPerM3[i] + x.liftCost)
+      if (x.powerOnly) assert.equal(cost, x.electricityPerM3[i] + x.liftCost)
+      assert.equal(x.totalCost[i], cost * 0.001)
+    }
+  }
 })

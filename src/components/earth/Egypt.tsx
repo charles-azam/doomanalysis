@@ -3,10 +3,11 @@ import { param, updateSearch } from '../../model/earth/field.ts'
 import {
   application,
   bulletin,
+  capacityConflict,
   egyptFile,
   egyptBoundaries,
   irrigationName,
-  knownFlow,
+  irrigationFlow,
   outerSeason,
   riverPlan,
   seasonNames,
@@ -47,7 +48,7 @@ function Irrigation({
   const book = data.irrigation[year]
   const src = link({ data, edition: year, page: book.page })
   const [aswan, canal, field] = book.flows[crop]
-  const through = knownFlow(book.flows[crop])
+  const { ratio: through, disputed } = irrigationFlow({ data, year, crop })
   const category = outerSeason(crop)
   const model = application({ data, year, key: crop })
   const rank = useRanking('field')
@@ -123,7 +124,18 @@ function Irrigation({
             })}
           </div>
           <p className="eg-note">
-            {through ? (
+            {disputed && year === '2018' ? (
+              <>
+                <a href={link({ data, edition: year, page: 41 })}>Table 19</a> and <a href={src}>table 23</a> allocate
+                the same Aswan total differently between Nile-season soybean and sesame. Both ratios are withheld.
+              </>
+            ) : disputed ? (
+              <>
+                <a href={src}>Table 23</a> reverses the chickpea and lupine labels between languages. Its English labels
+                match the <a href={link({ data, page: 27 })}>field amounts</a> but disagree with{' '}
+                <a href={link({ data, page: 40 })}>upstream amounts</a>. Both ratios are withheld.
+              </>
+            ) : through ? (
               <>
                 Field requirement ·{' '}
                 <a href={src} title={exact(field) + ' ÷ ' + exact(aswan)}>
@@ -152,7 +164,7 @@ function Irrigation({
               <tbody>
                 {Object.entries(data.irrigation).map(([yr, d]) => {
                   const v = d.flows[crop]
-                  const ratio = v && knownFlow(v)
+                  const { ratio } = irrigationFlow({ data, year: yr, crop })
                   const source = link({ data, edition: yr, page: d.page })
                   return (
                     <tr key={yr} className={yr === year ? 'picked' : ''}>
@@ -335,8 +347,12 @@ function Irrigation({
               {yr} · Table 23 ↗
             </a>
           ))}{' '}
-          Two upstream comparisons run in reverse, summer soybean in 2019 and winter chickpeas in 2020. A missing
-          crop-year has no row in that table.
+          In 2018, Aswan amounts for Nile-season soybean and sesame differ between{' '}
+          <a href={link({ data, edition: '2018', page: 41 })}>table 19</a> and{' '}
+          <a href={link({ data, edition: '2018', page: 45 })}>table 23</a>. In 2019, field demand exceeds the upstream
+          figure for summer soybean. In 2020, English crop names for chickpeas and lupine in{' '}
+          <a href={link({ data, page: 46 })}>table 23</a> disagree with <a href={link({ data, page: 40 })}>table 17</a>.
+          The table shows the English rows as printed and omits those ratios.
         </p>
         <p>
           <a href={link({ data, page: 64 })}>Winter</a> · <a href={link({ data, page: 65 })}>Summer</a> ·{' '}
@@ -346,8 +362,9 @@ function Irrigation({
         </p>
         <p>
           For six named crops, <a href={link({ data, page: 69 })}>tables 42–44</a> give the same production under all
-          three methods. kg/m³ uses that output and the more precise field volumes from tables 38–41. Actual adoption,
-          cost and soil suitability are unknown. The comparisons and the separate drainage account overlap.
+          three methods. Water productivity divides that output by field volumes from tables 38–41. CAPMAS uses its own
+          crop totals here. <a href="/planet/land/?country=EGY&crop=WHE#harvest">FAOSTAT harvests</a> can differ. Actual
+          adoption, cost and soil suitability are unknown. The comparisons and the separate drainage account overlap.
         </p>
         <a href={egyptFile}>Source rows and volumes ↓</a>
       </details>
@@ -394,6 +411,7 @@ function Governorates({
     table.rows.find((r) => r.id === region) ?? table.rows.slice().sort((a, b) => (b.amount ?? -1) - (a.amount ?? -1))[0]
   const current = table.rows.find((r) => r.id === hover) ?? picked
   const plants = current.plants
+  const overDesign = plants && capacityConflict(plants)
   const desal = source === 'sea' || source === 'brackish'
   const extra = link({ data, edition: '2023/24', page: 37 })
   const scope =
@@ -561,8 +579,18 @@ function Governorates({
               </p>
               {plants.stations > 0 && (
                 <p>
-                  HCWW daily rate · <a href={table.href}>{n(plants.rate * 1000)} m³</a> reported /{' '}
+                  <a href={link({ data, edition: '2023/24', page: 12 })}>HCWW daily capacity</a> ·{' '}
+                  <a href={table.href}>{n(plants.rate * 1000)} m³</a> actual /{' '}
                   <a href={table.href}>{n(plants.capacity * 1000)} m³</a> design
+                </p>
+              )}
+              {overDesign != null && (
+                <p>
+                  Annual output implies{' '}
+                  <a href={table.href} title={n(plants.amount * 1000000) + ' m³ ÷ 366 days'}>
+                    {n(overDesign)} m³/day
+                  </a>
+                  , above design. {plants.rate === 0 && 'The same table reports zero actual capacity.'}
                 </p>
               )}
             </div>
@@ -737,6 +765,13 @@ function Municipal({ data, select }: { data: EgyptData; select: (source: Volume)
             </table>
           </div>
           <p className="eg-note">
+            Desalination ·{' '}
+            <a href={a}>
+              {n(current[2])} million m³ seawater + {n(current[4])} million m³ well water
+            </a>{' '}
+            = <a href={egyptFile}>{n((current[2] + current[4]) / 1000, 4)} km³</a> of purified water in 2023/24.
+          </p>
+          <p className="eg-note">
             The 2022/23 total exceeds the sum of the four rows by <a href={b}>0.4 million m³</a>.
           </p>
         </div>
@@ -752,8 +787,8 @@ function Municipal({ data, select }: { data: EgyptData; select: (source: Volume)
           </p>
           <p className="eg-note">
             <a href={link({ data, edition: '2023/24', page: 30 })}>{sea.stations} HCWW plants</a> produced{' '}
-            {n(sea.amount)} million m³. They reported {n(sea.rate * 1000)} m³/day against {n(sea.capacity * 1000)}{' '}
-            m³/day of design capacity.{' '}
+            {n(sea.amount)} million m³. They reported actual capacity of {n(sea.rate * 1000)} m³/day against{' '}
+            {n(sea.capacity * 1000)} m³/day of design capacity.{' '}
             <a href={link({ data, edition: '2023/24', page: 37 })}>The other {sea.otherCount} plants</a> in new cities
             produced {n(sea.extra)} million m³.
           </p>

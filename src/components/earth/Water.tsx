@@ -6,6 +6,7 @@ import {
   waterIndicators,
   waterStress,
   withdrawalDefinitions,
+  withdrawalRows,
   stressDefinition,
   egyptAccounts,
 } from '../../model/earth/water.ts'
@@ -77,6 +78,8 @@ function Accounts({ records, year, id, name }: { records: SeriesBook; year: numb
   const status = at('4550')?.[0]
   const shared = ratio && status != null && Math.abs(status - ratio.stress) < 0.1
   const ratioYear = at('4192')
+  const rows = withdrawalRows({ records, year })
+  const differs = rows && Math.abs(rows.sum - rows.total) > Math.max(0.0001, Math.abs(rows.total) * 0.001)
   return (
     <>
       <div className="earth-water-ratios">
@@ -167,8 +170,28 @@ function Accounts({ records, year, id, name }: { records: SeriesBook; year: numb
           </p>
         </div>
       )}
+      {id === 'EGY' && year === 2023 && at('4264')?.[1] === 'I' && (
+        <p className="sub">
+          Desalination · <a href={annualSource('4264', 2023)}>{quantity(at('4264')?.[0])} km³</a> is imputed for 2023.
+          See <a href="#plants">Egypt’s 2023/24 plant returns ↓</a> for seawater and wells.
+        </p>
+      )}
       <details className="earth-method">
-        <summary>Supply, withdrawals and stress</summary>
+        <summary>
+          Supply, withdrawals and stress
+          {differs && ' · Source rows ' + quantity(rows.sum, 5) + ' vs ' + quantity(rows.total, 5) + ' km³'}
+        </summary>
+        {differs && (
+          <p>
+            The five entries under sources add to{' '}
+            <a href={datasetFile('water', id)} title={rows.amounts.map((v) => quantity(v, 5)).join(' + ')}>
+              {quantity(rows.sum, 5)} km³
+            </a>
+            . The reported <a href={annualSource('4253', year)}>withdrawal total is {quantity(rows.total, 5)} km³</a>.
+            They measure different stages, including plant production and direct reuse. The difference does not measure
+            losses.
+          </p>
+        )}
         <p>
           <a href={waterDefinitions}>Renewable resources</a> are long-term flows. External supply adjusts natural
           inflows for treaty commitments and border rivers. Some countries have negative net external supply. Water can

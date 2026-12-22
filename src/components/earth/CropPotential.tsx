@@ -10,6 +10,7 @@ import {
   cropValue,
   caseCrops,
   earthCrops,
+  harvestCrop,
   priceArchive,
   priceSource,
   yieldMethod,
@@ -22,7 +23,7 @@ import {
   type Rates,
 } from '../../model/earth/land.ts'
 import { useRanking } from '../useRanking.tsx'
-type Experiment = { crop: CropCode; inputs: Inputs; point: Coordinate; id: string; name: string }
+type Experiment = { crop: CaseCrop; inputs: Inputs; point: Coordinate; id: string; name: string }
 const label = (n?: number, scale = 1) => (n == null ? '—' : quantity(n / scale, 4))
 function useQuantity({
   key,
@@ -120,11 +121,11 @@ function PotentialTable({
   inputs,
   change,
 }: {
-  crop: CropCode
+  crop: CaseCrop
   id: string
   name: string
   inputs: Inputs
-  change: (k: CropCode) => void
+  change: (k: CaseCrop, inputs: Inputs) => void
 }) {
   const cases = useJSON<Cases>(cropArchive + 'scenarios.json')
   const [sort, set] = useState<Inputs>(inputs)
@@ -177,13 +178,9 @@ function PotentialTable({
                 {ordered.map((row) => (
                   <tr key={row.code} className={row.code === crop ? 'picked' : ''}>
                     <td>
-                      {row.code === 'RCD' ? (
-                        <a href={cropSource('yield')}>{row.name}</a>
-                      ) : (
-                        <a href="#crop-map" onClick={() => change(row.code as CropCode)}>
-                          {row.name}
-                        </a>
-                      )}
+                      <a href="#crop-map" onClick={() => change(row.code, sort)}>
+                        {row.name}
+                      </a>
                     </td>
                     <td className="earth-split-bar">
                       <em style={{ width: (row.r / cap) * 100 + '%' }} />
@@ -283,7 +280,7 @@ function YieldLedger({
   values,
   pin,
 }: {
-  crop: CropCode
+  crop: CaseCrop
   inputs: Inputs
   values: ReturnType<typeof useYields>
   pin?: boolean
@@ -349,11 +346,12 @@ export function CropPotential({
   name,
   change,
   chooseInputs,
-}: { change: (k: CropCode) => void; chooseInputs: (i: Inputs) => void } & Experiment) {
+}: { change: (k: CaseCrop, inputs: Inputs) => void; chooseInputs: (i: Inputs) => void } & Experiment) {
   const values = useYields({ crop, inputs, point })
   const { rain, watered, changeKg } = values
   const prices = useJSON<Rates>(cropArchive + 'prices.json')
-  const amounts = prices?.value?.[crop]?.[id]
+  const product = harvestCrop(crop)
+  const amounts = prices?.value?.[product]?.[id]
   const initial = new URL(location.href).searchParams.get('caseInputs')
   const coords = compass(cellAt({ point, width: 4320 }).center)
   return (
@@ -374,7 +372,7 @@ export function CropPotential({
           <YieldLedger crop={crop} inputs={inputs} values={values} />
           {prices?.value ? (
             <ResponseValue
-              crop={crop}
+              crop={product}
               name={name}
               priceAt={amounts}
               difference={changeKg}
@@ -387,9 +385,9 @@ export function CropPotential({
         <details className="earth-method" id="value">
           <summary>Moisture, prices and water volume</summary>
           <p>
-            Dry yield difference ÷ (1 − <a href={yieldMethod}>{earthCrops[crop][2]}% moisture</a>) gives the
-            harvest-weight equivalent. Multiply by <a href={priceSource}>the national producer price</a>. Rice uses the
-            wetland yield grid and the reported price of paddy rice.
+            Dry yield difference ÷ (1 − <a href={yieldMethod}>{earthCrops[product][2]}% moisture</a>) gives the
+            harvest-weight equivalent. Multiply by <a href={priceSource}>the national producer price</a>.{' '}
+            {product === 'RCW' && 'Wetland and dryland rice use distinct yield grids and the same paddy price.'}
           </p>
           <p>
             The <a href={gridMethod}>current cropland</a> grids use the more suitable parts of each cell. The{' '}

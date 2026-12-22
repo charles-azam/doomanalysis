@@ -4,10 +4,12 @@ import { readFileSync } from 'node:fs'
 import {
   application,
   bulletin,
+  capacityConflict,
   egyptFile,
   egyptBoundaries,
   irrigationName,
   knownFlow,
+  irrigationFlow,
   outerSeason,
   plant,
   seasons,
@@ -179,4 +181,45 @@ test('City and HCWW desalination together reconcile by technology, volume, plant
   const [before] = data.municipal.totals['2022/23']
   assert.equal((before[0] - before[2] - before[4] - before[6] - before[8]).toFixed(1), '0.4')
   assert.equal(data.municipal.totals['2023/24'][0][0], 11571.6)
+})
+
+test('CAPMAS daily capacity retains the three inconsistent location and technology pairs', () => {
+  const flags = Object.entries(data.municipal.holding).flatMap(([area]) =>
+    sources.flatMap((source) => {
+      const station = plant({ data, area, source })!
+      const rate = capacityConflict(station)
+      return rate == null ? [] : [area + ' ' + source + ' ' + rate]
+    }),
+  )
+  assert.deepEqual(flags.sort(), ['DK surface 1603005', 'FYM surface 927869', 'SIN artesian 10929'])
+  const north = plant({ data, area: 'SIN', source: 'artesian' })!
+  assert.deepEqual([north.amount, north.rate, north.capacity], [4, 0, 5])
+  const total = data.municipal.totals['2023/24'][0]
+  assert.equal((total[2] + total[4]) / 1000, 0.2506)
+})
+
+test('conflicting CAPMAS assignments prevent 2018 soybean and sesame and 2020 chickpea and lupine ratios', () => {
+  const excluded: string[] = []
+  for (const [year, book] of Object.entries(data.irrigation)) {
+    for (const crop of Object.keys(book.flows)) {
+      const { ratio, disputed } = irrigationFlow({ data, year, crop })
+      if (!ratio) excluded.push(year + ' ' + crop)
+      assert.equal(
+        disputed,
+        (year === '2020' && ['winter-lupine', 'winter-chickpeas'].includes(crop)) ||
+          (year === '2018' && ['nile-soybean', 'nile-sesame'].includes(crop)),
+      )
+    }
+  }
+  assert.deepEqual(data.irrigation['2018'].flows['nile-soybean'], [400, 366, 321])
+  assert.deepEqual(data.irrigation['2018'].flows['nile-sesame'], [6552, 6086, 5361])
+  assert.deepEqual(excluded.sort(), [
+    '2018 nile-sesame',
+    '2018 nile-soybean',
+    '2019 summer-soybean',
+    '2020 winter-chickpeas',
+    '2020 winter-lupine',
+  ])
+  assert.deepEqual(data.irrigation['2020'].flows['winter-lupine'], [3838, 3489, 197])
+  assert.deepEqual(data.irrigation['2020'].flows['winter-chickpeas'], [227, 207, 2980])
 })

@@ -29,6 +29,9 @@ export const caseCrops = {
   BRL: 'Barley',
 }
 export type CaseCrop = keyof typeof caseCrops
+// GAEZ models two rice systems but allocates one combined paddy harvest.
+// FAOSTAT supplies a single paddy price for the two comparisons.
+export const harvestCrop = (crop: CaseCrop): CropCode => (crop === 'RCD' ? 'RCW' : crop)
 export function cropHref({ id, product }: { id: string; product: string }) {
   const crop = cropCodes.find((c) => earthCrops[c][1] === product)
   return '/planet/land/?country=' + id + (crop ? '&crop=' + crop : '')
@@ -74,7 +77,7 @@ export function cropRaster({ key, crop, inputs = 'H' }: { key: CropLayer; crop: 
   if (key === 'cover') return '/atlas/earth/land/LC02.bin'
   const stem = key === 'water' ? 'water' : ''
   const regime = inputs + (key === 'rain' ? 'R' : 'I') + 'LM'
-  return cropArchive + (isOption(key) ? stem + crop + regime : key + crop) + '.bin'
+  return cropArchive + (isOption(key) ? stem + crop + regime : key + harvestCrop(crop)) + '.bin'
 }
 export function originalRaster({ key, crop, inputs = 'H' }: { key: CropLayer; crop: CaseCrop; inputs?: Inputs }) {
   if (key === 'cover') return coverLayer('LC02').credit[1].href
@@ -88,7 +91,7 @@ export function originalRaster({ key, crop, inputs = 'H' }: { key: CropLayer; cr
     '.' +
     (isOption(key)
       ? 'HP0120.AGERA5.HIST.' + crop + '.' + inputs + (key === 'rain' ? 'R' : 'I') + 'LM'
-      : crop + '.WST') +
+      : harvestCrop(crop) + '.WST') +
     '.tif'
   )
 }

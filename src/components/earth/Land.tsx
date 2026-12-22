@@ -14,6 +14,7 @@ import {
   cropArchive,
   cropLayers,
   earthCrops,
+  harvestCrop,
   cropSource,
   measuredGap,
   isOption,
@@ -370,10 +371,12 @@ function GapTable({ countries, id, choose, atlas, crop }: DeskProps & { atlas?: 
         <p>
           The <a href={yieldMethod}>apparent gap</a> uses existing crop areas and their rain-fed or irrigated status. It
           compares modelled potential with allocated output. The gap grid codes zero as missing. Matched hectares and
-          production count only cells with a numeric gap. Gap per hectare divides by those hectares.
+          production count only cells with a numeric gap. Gap per hectare divides by those hectares. Large tonnage gaps
+          can reflect a concentration of production. This map cannot rank farm efficiency.
         </p>
         <p>
-          The producer price example uses a different experiment on one hectare. The gap table gives no estimate of
+          The irrigation experiment compares two attainable yields on existing cropland. Subtracting the allocated
+          harvest from either yield would mix different units and land areas. The gap table gives no estimate of
           feasible, affordable or additional production. A region can face binding limits on labour, water and
           nutrients.
         </p>
@@ -478,13 +481,14 @@ export default function Land(props: DeskProps) {
   const [rice, setRice] = useState(() => param({ key: 'rice', values: ['dry', 'wet'] as const, fallback: 'wet' }))
   const [surface, setSurface] = useState(() => param<Surface>({ key: 'surface', values: surfaceList, fallback: 'all' }))
   const variety = crop === 'RCW' && rice === 'dry' ? 'RCD' : crop
+  const experiment = key === 'screen' || isOption(key)
   const screen: Screen = useMemo(() => ({ crop: variety, surface, supply, inputs }), [variety, surface, supply, inputs])
   const [, pin] = useState(0)
   const atlas = useJSON<Harvested>(mappedFile)
   const row = atlas?.value?.[crop]?.[id]
   const layer = useMemo(
-    () => (key === 'screen' ? screeningLayer(screen) : cropField({ key, crop, inputs })),
-    [key, crop, inputs, screen],
+    () => (key === 'screen' ? screeningLayer(screen) : cropField({ key, crop: variety, inputs })),
+    [key, variety, inputs, screen],
   )
   const url = new URL(location.href)
   const explicit = positionInUrl(url)
@@ -502,7 +506,7 @@ export default function Land(props: DeskProps) {
       setRice(c === 'RCD' ? 'dry' : 'wet')
       updateSearch({ rice: c === 'RCD' ? 'dry' : undefined })
     }
-    change(c === 'RCD' ? 'RCW' : c)
+    change(harvestCrop(c))
   }
   function show(k: FieldKey) {
     set(k)
@@ -523,10 +527,10 @@ export default function Land(props: DeskProps) {
     <select
       className="earth-choose"
       aria-label="Crop"
-      value={key === 'screen' ? variety : crop}
-      onChange={(e) => (key === 'screen' ? changeCrop(e.target.value as CaseCrop) : change(e.target.value as CropCode))}
+      value={experiment ? variety : crop}
+      onChange={(e) => changeCrop(e.target.value as CaseCrop)}
     >
-      {key === 'screen'
+      {experiment
         ? caseList.map((c) => (
             <option key={c} value={c}>
               {caseCrops[c]}
@@ -534,7 +538,7 @@ export default function Land(props: DeskProps) {
           ))
         : cropCodes.map((c) => (
             <option key={c} value={c}>
-              {earthCrops[c][0]}
+              {c === 'RCW' ? 'Rice · all systems' : earthCrops[c][0]}
             </option>
           ))}
     </select>
@@ -558,7 +562,7 @@ export default function Land(props: DeskProps) {
           <option value="I">Irrigated</option>
         </select>
       )}
-      {(key === 'screen' || isOption(key)) && (
+      {experiment && (
         <select aria-label="Map inputs" value={inputs} onChange={(e) => chooseInputs(e.target.value as Inputs)}>
           <option value="H">High inputs</option>
           <option value="L">Low inputs</option>
@@ -596,7 +600,7 @@ export default function Land(props: DeskProps) {
                 }}
               />
             ) : isOption(key) ? (
-              <AtPin crop={crop} inputs={inputs} point={point} />
+              <AtPin crop={variety} inputs={inputs} point={point} />
             ) : (
               <Mapped name={name} plate={row} busy={!atlas} unavailable={atlas?.failed} show={show} />
             )}
@@ -625,12 +629,16 @@ export default function Land(props: DeskProps) {
       <div ref={anchor}>
         {draw ? (
           <CropPotential
-            crop={crop}
+            crop={variety}
             inputs={inputs}
             point={point}
             id={id}
             name={name}
-            change={change}
+            change={(selected, level) => {
+              changeCrop(selected)
+              chooseInputs(level)
+              show('difference')
+            }}
             chooseInputs={chooseInputs}
           />
         ) : (
