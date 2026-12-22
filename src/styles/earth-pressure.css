@@ -1,0 +1,133 @@
+.aqueduct-legend {
+  display: flex;
+  gap: 0.25rem 0.8rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: #4b4e49;
+  line-height: 1.2;
+  margin: 0.6rem 0 0.4rem;
+  font-size: 0.86rem;
+}
+.aqueduct-legend i {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-right: 0.26rem;
+  height: 0.76em;
+  width: 0.85em;
+}
+.aqueduct-legend small {
+  font-size: 0.82rem;
+}
+.aqueduct-legend small.isolated {
+  margin-left: auto;
+}
+.aqueduct-profile {
+  font-variant-numeric: tabular-nums;
+  min-height: 20rem;
+}
+.aqueduct-download {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.93rem;
+}
+.aqueduct-profile table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.92rem;
+  border-collapse: collapse;
+  line-height: 1.24;
+}
+.aqueduct-profile tr {
+  border-bottom: 1px solid var(--fine);
+}
+.aqueduct-profile tr:first-child {
+  border-bottom-color: #b1b8b2;
+}
+.aqueduct-profile :is(td, th) {
+  padding: 0.23rem 0.12rem;
+  text-align: right;
+  font-weight: 400;
+}
+.aqueduct-profile th:first-child {
+  text-align: left;
+  width: 16%;
+}
+.aqueduct-profile button {
+  color: var(--ink);
+  font: inherit;
+  background: transparent;
+  border: 0;
+  text-align: inherit;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.aqueduct-profile thead th {
+  padding-top: 0.42rem;
+}
+.aqueduct-profile tr[aria-current='true'],
+.aqueduct-profile tr:hover {
+  background: #edf5f2;
+}
+.aqueduct-profile thead th[aria-current='true'],
+.aqueduct-profile tr[aria-current='true'] th,
+.aqueduct-profile button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.aqueduct-profile td {
+  position: relative;
+}
+.aqueduct-profile td i {
+  position: absolute;
+  height: 55%;
+  left: 6%;
+  top: 21%;
+  pointer-events: none;
+  opacity: 0.29;
+}
+.aqueduct-profile td button {
+  position: relative;
+}
+.aqueduct-profile small {
+  display: block;
+  color: #525854;
+  font-size: 0.81rem;
+  line-height: 1.25;
+  margin-top: 0.48rem;
+}
+@media (max-width: 850px) {
+  .aqueduct-profile table {
+    font-size: 1rem;
+  }
+  .aqueduct-profile :is(td, th) {
+    padding: 0 0.2rem;
+  }
+  .aqueduct-profile button {
+    padding: 0.32rem 0;
+  }
+  .aqueduct-legend small.isolated {
+    margin-left: 0;
+  }
+}
+.pressure-link button {
+  color: var(--link, #205954);
+  background: transparent;
+  padding: 0;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-color: #bccac7;
+  cursor: pointer;
+  font: inherit;
+}
+.pressure-link button:hover {
+  text-decoration-color: currentColor;
+}
+.aqueduct-profile th:not(:first-child) button {
+  font-size: 0.9rem;
+}
+.earth-field-tools {
+  max-width: 100%;
+}

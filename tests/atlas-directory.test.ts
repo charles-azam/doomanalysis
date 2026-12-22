@@ -28,6 +28,8 @@ test('Topics opens the specific chart, switches place for a local case and keeps
   const find = query()
   const examples = [
     ['Egypt water', '/planet/water/?country=EGY#account'],
+    ['Egypt high stress months', '/planet/water/?country=EGY&terrain=dryMonths'],
+    ['France water consumption', '/planet/water/?country=FRA&terrain=depletion&waterMonth=1'],
     ['Egypt irrigation', '/planet/water/?country=EGY#irrigation'],
     ['Egypt desalination plants', '/planet/water/?country=EGY&egSource=sea#egypt-water'],
     ['Egypt water price', '/planet/water/?country=EGY#delivery'],

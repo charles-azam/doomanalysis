@@ -73,6 +73,26 @@ export const directory: Directory = {
   water: [
     ['River basins', '', 'drainage catchments Nile upstream borders'],
     [
+      'High-stress months',
+      'terrain=dryMonths',
+      'water seasonal pressure demand water stress months Aqueduct WRI risk sub basin',
+    ],
+    [
+      'Water stress by month',
+      'terrain=stress&waterMonth=1',
+      'annual seasonal scarcity demand pressure withdrawals sub basin WRI',
+    ],
+    [
+      'Water consumption by month',
+      'terrain=depletion&waterMonth=1',
+      'annual seasonal depletion supply irrigation Aqueduct WRI',
+    ],
+    [
+      'Supply variability by month',
+      'terrain=variability&waterMonth=1',
+      'annual water reliability pressure WRI risk fluctuation Aqueduct seasonal water supply',
+    ],
+    [
       'National water account',
       '#account',
       'freshwater withdrawals irrigation inflow resources dependency groundwater supply',

@@ -210,3 +210,15 @@ Purified water. Table 3 on PDF page 21 of each edition lists the total, HCWW, Su
 
 egypt/boundaries.json is a separate adapted database under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 © OpenStreetMap contributors via Wambacher, distributed by geoBoundaries. 2017 ADM1 polygons simplified by geoBoundaries, projected on a rectangular grid at 27° N and rounded for display. Source and licence in the file. https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/
+
+Aqueduct 4.0 · Seasonal pressure
+Kuzma, S., M. F. P. Bierkens, S. Lakshman, T. Luo, L. Saccoccia, E. H. Sutanudjaja and R. van Beek (2023). Aqueduct 4.0. World Resources Institute, https://doi.org/10.46830/writn.23.00061
+Adaptation under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Baseline, 1979–2019. https://www.wri.org/data/aqueduct-global-maps-40-data
+Labels and codes at https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md and https://github.com/wri/Aqueduct40/blob/master/data_FAQ.md#water-stress
+Run uv run scripts/earth/pressure.py. The input archive is pinned by SHA-256. It contains the 5 July 2023 tables and geodatabase.
+
+aqueduct.bin holds gzip-compressed little-endian uint16 indexes at 4320 × 2160 with the first centre at 179°57′30″ W, 89°57′30″ N. Each cell takes its basin at the centre. 65535 is unassigned. Row indexes start at 0. Of 15,833 distinct profiles in the monthly file, 15,828 have a grid cell. Basin 353020 occurs twice in the monthly table with identical values and has no polygon in the monthly layer. Basins 132681, 232140, 283661 and 422981 have no cell centre. All five profiles remain available.
+pressure.bin holds 15,833 rows of 40 little-endian float32 values, gzip-compressed. Field 0 is pfaf_id, then three blocks of 13 ratios for gross water stress (bws), depletion (bwd) and interannual variability (iav). Each block starts with the published annual indicator, followed by January to December. Annual ratios and categories are identical across aquifer and administrative divisions of each basin. The 564 additional IDs without annual stress data are excluded. Ratios preserve source categories after rounding to float32. Values in the CSV at a pin have eight significant digits or fewer.
+
+The -1 value marks the category arid and low water use. Its raw placeholder of 1 in the tables is restored in the CSV with a separate status column. -9999 means missing, 9999 means severe scarcity. The high-stress count includes months in categories 3 or 4, including severe scarcity. It is undefined in 2,868 arid low-use basins. The published annual stress is weighted by demand. It is never reconstructed as a mean of the monthly ratios. The monthly files contain 5,144 severe-scarcity flags for each demand ratio. Among other rows, 4,630 stress and 1,889 consumption ratios exceed one even though the technical note describes a cap. These are grouped above 100% in the display and retained in the downloads. Coefficients of variation above one are shown numerically. These estimates cannot determine service interruptions, the cost of water or the volume reaching a particular farm.
