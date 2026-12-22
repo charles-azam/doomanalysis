@@ -106,6 +106,10 @@ export function Feed() {
             label={names[fish] + ' feed used in Norwegian seawater farms'}
             format={mass}
           />
+          <p className="res-foot">
+            <a href="#anchoveta">Peru · Fishmeal and oil exports ↑</a> · The feed register gives total feed use.
+            Ingredient origins are unreported.
+          </p>
           <Areas />
         </div>
         <div>

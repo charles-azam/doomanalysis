@@ -8,9 +8,10 @@ import { SeaSupply } from './SeaSupply.tsx'
 import { Aquaculture } from './Aquaculture.tsx'
 import { Feed } from './Feed.tsx'
 import { Landings } from './Landings.tsx'
+import { Peru } from './Peru.tsx'
 import raw from '../../data/atlas/resources/oceans.json'
 import assessed from '../../data/atlas/resources/stock-status.json'
-import { amount, total, mass, fraction, valid, param, replace } from '../../model/resources/format.ts'
+import { amount, total, mass, fraction, valid, param, replace, share } from '../../model/resources/format.ts'
 import {
   groupNames,
   seaAreas,
@@ -77,6 +78,9 @@ const measure: Record<NationalMetric, string> = {
   available: 'Aquatic animals available for food, including inland production and trade',
   nonfood: 'Fishmeal, oil, feed, bait and other non-food uses',
   perCapita: 'Aquatic animals available for food per resident',
+}
+function followSection(id: 'fleet' | 'grounds') {
+  document.getElementById(id)?.scrollIntoView({ block: 'start' })
 }
 function startYear() {
   const year = Number(param('year'))
@@ -526,7 +530,7 @@ export default function Oceans(props: DeskProps) {
       ? row.sample + ' stocks · ' + row.unknown + '% unknown' + (row.caution ? ' · Low reliability' : '')
       : undefined
   }
-  const area = (pinned.country === id && pinned.area) || main || '87'
+  const area = (pinned.country === id && pinned.area === param('area') && pinned.area) || main || '87'
   const profile = useFile<SeaProfile>(profileUrl(id))
   const value = (code: string) => nationalValue({ data, status, id: code, mode: national })
   const label = (n: number, code?: string) =>
@@ -535,31 +539,31 @@ export default function Oceans(props: DeskProps) {
   const source = sourceByMode(national)
   function setArea(next: string) {
     pin({ country: id, area: next })
-    replace({ area: next })
+    share({ section: 'grounds', values: { area: next } })
   }
   function setCountry(next: string) {
     choose(next)
     pin({ country: next, area })
-    replace({ area, fish: mode, sample: year })
+    share({ section: 'fleet', values: { area, fish: mode, sample: year } })
     setNational(mode)
     sampleYear(year)
-    document.getElementById('fleet')?.scrollIntoView({ block: 'start' })
+    followSection('fleet')
   }
   function changeYear(n: number) {
     setYear(n)
-    replace({ year: n })
+    share({ section: 'grounds', values: { year: n } })
   }
   function changeNational(next: NationalMetric) {
     setNational(next)
     sampleYear(last)
-    replace({ fish: next, sample: null })
+    share({ section: 'fleet', values: { fish: next, sample: null } })
   }
-  function openGround(next: string, metric: SeaMetric) {
+  function openGround(next: string, metric: SeaMetric, period = sample) {
     setMode(metric)
-    setArea(next)
-    changeYear(sample)
-    replace({ sea: metric })
-    document.getElementById('grounds')?.scrollIntoView({ block: 'start' })
+    pin({ country: id, area: next })
+    setYear(period)
+    share({ section: 'grounds', values: { area: next, sea: metric, year: period } })
+    followSection('grounds')
   }
   useEffect(() => {
     if (pinned.country !== id && param('area')) replace({ area: null })
@@ -575,7 +579,7 @@ export default function Oceans(props: DeskProps) {
               value={mode}
               onChange={(e) => {
                 setMode(e.target.value as SeaMetric)
-                replace({ sea: e.target.value })
+                share({ section: 'grounds', values: { sea: e.target.value } })
               }}
             >
               {Object.entries(seaLabels).map(([k, label]) => (
@@ -593,8 +597,9 @@ export default function Oceans(props: DeskProps) {
           <a href="#aquaculture">Coastal aquaculture</a> · <a href="#supply">Global supply curves</a>
         </p>
         <p className="sub">
-          Norway · <a href="#landings">Landings</a> · <a href="#salmon">Salmon sites</a> ·{' '}
-          <a href="#rights">Permit auctions</a> · <a href="#farm-costs">Costs</a> · <a href="#feed">Feed</a>
+          <a href="#anchoveta">Peru · Anchoveta & exports</a> &ensp; Norway · <a href="#landings">Landings</a> ·{' '}
+          <a href="#salmon">Salmon sites</a> · <a href="#rights">Permit auctions</a> · <a href="#farm-costs">Costs</a> ·{' '}
+          <a href="#feed">Feed</a>
         </p>
         <RegionalAccount
           {...props}
@@ -668,7 +673,7 @@ export default function Oceans(props: DeskProps) {
             {...{ mode: national, id, profile, name, pickArea: openGround, year: sample }}
             setYear={(n) => {
               sampleYear(n)
-              replace({ sample: n })
+              share({ section: 'fleet', values: { sample: n } })
             }}
           />
           <FoodAccount id={id} name={name} />
@@ -680,17 +685,8 @@ export default function Oceans(props: DeskProps) {
           note="· HS 2301 also covers non-aquatic animal meals."
         />
       </section>
-      <Landings
-        ocean={data}
-        mapGround={(next, plants) => {
-          const metric = plants ? 'plants' : 'catch'
-          setMode(metric)
-          setArea(next)
-          changeYear(last)
-          replace({ sea: metric })
-          document.getElementById('grounds')?.scrollIntoView({ block: 'start' })
-        }}
-      />
+      <Peru countries={countries} />
+      <Landings ocean={data} mapGround={(next, plants) => openGround(next, plants ? 'plants' : 'catch', last)} />
       <Aquaculture {...props} />
       <Feed />
       <SeaSupply />

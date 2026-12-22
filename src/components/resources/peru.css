@@ -1,0 +1,205 @@
+.peru .peru-grid {
+  min-width: 0;
+}
+.peru .peru-key,
+.peru .peru-strip,
+.peru .peru-tip {
+  font-size: 0.86rem;
+}
+.peru .peru-strip {
+  display: grid;
+  grid-template-columns: 2.55rem repeat(12, minmax(0, 1fr)) 2.85rem;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  line-height: 1;
+  margin: 1px 0;
+  position: relative;
+}
+.peru .peru-strip span:first-child {
+  text-align: left;
+}
+.peru .peru-strip a,
+.peru .peru-strip span:last-child {
+  text-align: right;
+}
+.peru .peru-strip button {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 1.16rem;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  scroll-margin-block: 9rem 3rem;
+}
+.peru .peru-strip button:is(:hover, [aria-pressed='true']) {
+  box-shadow:
+    inset 0 0 0 1px #153d3b,
+    inset 0 0 0 2px #fff;
+}
+.peru .peru-strip button:focus-visible {
+  outline: 2px solid #142e2b;
+  outline-offset: 0;
+}
+.peru .peru-strip.current {
+  font-weight: bold;
+  color: #11463e;
+}
+.peru .peru-strip[aria-hidden] {
+  color: var(--soft);
+  margin: 0.42rem 0;
+}
+.peru .peru-key,
+.peru .peru-tip {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: space-between;
+}
+.peru .peru-key {
+  margin: 0.35rem 0;
+  color: var(--soft);
+  line-height: 1;
+}
+.peru .peru-key span {
+  flex: 1;
+  text-align: center;
+}
+.peru .peru-key i {
+  display: block;
+  height: 0.5rem;
+  margin-bottom: 0.24rem;
+}
+.peru .peru-tip {
+  align-items: baseline;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 0.38rem 0;
+  margin-top: 0.4rem;
+  border-block: 1px solid var(--fine);
+  font-size: 0.95rem;
+  z-index: 1;
+  white-space: nowrap;
+}
+.peru .peru-pair {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  justify-content: space-between;
+  margin: 0.6rem 0 0.85rem;
+}
+.peru .peru-pair dt {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.peru .peru-pair dd {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.peru .peru-quota {
+  border-block: 1px solid var(--fine);
+  padding: 0.72rem 0;
+  margin: 0.65rem 0;
+}
+.peru .peru-account .res-line {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+.peru .peru-account .res-table tr > * {
+  padding: 0.32rem 0.2rem;
+}
+.peru .peru-account .res-table th:first-child {
+  white-space: nowrap;
+}
+.peru .peru-share {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  max-width: 100%;
+  padding: 0.3rem 0;
+}
+.peru .peru-share a {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.24rem;
+  color: inherit;
+  text-decoration: none;
+}
+.peru .peru-share a:hover {
+  text-decoration: underline;
+}
+.peru .peru-share b {
+  text-align: right;
+}
+.peru .peru-share small {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.peru .peru-share :is(i, small) {
+  grid-column: span 2;
+}
+.peru .peru-share i {
+  background: #edf1ef;
+  height: 0.56rem;
+}
+.peru .peru-share i span {
+  display: block;
+  height: 100%;
+  background: #286d5f;
+}
+.peru .peru-buyers .res-table th:first-child {
+  min-width: 7rem;
+}
+.peru .peru-buyers .res-table-wrap {
+  margin: 0.5rem 0;
+}
+@media (max-width: 840px) and (min-width: 721px), (max-width: 430px) {
+  .peru .peru-strip,
+  .peru .peru-key {
+    font-size: 0.78rem;
+  }
+  .peru .peru-strip {
+    grid-template-columns: 2rem repeat(12, minmax(0, 1fr)) 2.2rem;
+    gap: 1px;
+  }
+  .peru .peru-tip,
+  .peru .peru-pair dt,
+  .peru .peru-account .res-table {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 620px) {
+  .peru .peru-strip button {
+    height: 1.43rem;
+    scroll-margin-block: 12rem 3rem;
+  }
+  .peru .peru-share {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .peru .peru-share a {
+    grid-template-columns: 2.5rem 3.25rem 1fr 8.3rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .peru .peru-share a :is(i, small) {
+    grid-column: auto;
+  }
+  .peru .peru-share a small {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .peru .peru-share a {
+    grid-template-columns: 2.25rem 2.65rem 1fr 7rem;
+    gap: 0.38rem;
+  }
+  .peru .peru-share a small,
+  .peru .peru-tip {
+    font-size: 0.76rem;
+  }
+}

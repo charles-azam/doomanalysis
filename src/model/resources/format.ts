@@ -36,13 +36,22 @@ export function param(key: string) {
   return typeof window === 'undefined' ? null : new URLSearchParams(location.search).get(key)
 }
 
-export function replace(values: Record<string, string | number | null>) {
-  const url = new URL(location.href)
+type Changes = { values: Record<string, string | number | null>; section?: string }
+export function resourceLink({ from, values, section }: Changes & { from: URL }) {
+  const url = new URL(from)
+  if (section) url.hash = section
   for (const [key, value] of Object.entries(values)) {
     if (value == null) url.searchParams.delete(key)
     else url.searchParams.set(key, String(value))
   }
+  return url
+}
+export function share(changes: Changes) {
+  const url = resourceLink({ from: new URL(location.href), ...changes })
   if (url.href !== location.href) history.replaceState(history.state, '', url)
+}
+export function replace(values: Changes['values']) {
+  share({ values })
 }
 
 export function valid<T extends string>({
