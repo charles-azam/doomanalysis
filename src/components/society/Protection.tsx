@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { published } from '../../model/atlas-sections.ts'
+import { lebanonLink } from '../../model/society/links.ts'
 import { useRanking } from '../useRanking.tsx'
 import { share } from '../../model/society/figures.ts'
 import {
@@ -498,8 +499,13 @@ function ProtectionHistory({ view }: { view: View }) {
       )}
       {(id === 'LBN' || selected === 'LBN') && published.includes('lebanon') && (
         <p className="soc-caption">
-          <a href="/societies/lebanon/?period=border&year=2025#residents">
-            Lebanon · UNRWA register & verified residents →
+          {year >= 1975 && year !== 2025 && (
+            <>
+              <a href={lebanonLink({ year, section: 'residents' })}>Lebanon · Residents · {year} →</a> ·{' '}
+            </>
+          )}
+          <a href={lebanonLink({ year: 2025, section: 'residents' })}>
+            Lebanon · UNRWA register & verified residents · 2025 →
           </a>
         </p>
       )}

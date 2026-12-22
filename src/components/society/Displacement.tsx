@@ -4,6 +4,7 @@ import { LebanonDisplacement } from './LebanonDisplacement.tsx'
 import { AtlasMap } from '../AtlasMap.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { published, chapterPath } from '../../model/atlas-sections.ts'
+import { lebanonLink } from '../../model/society/links.ts'
 import { useRanking } from '../useRanking.tsx'
 import { figure } from '../../model/society/figures.ts'
 import {
@@ -11,6 +12,7 @@ import {
   disasterScale,
   displacementFilter,
   hazardMatches,
+  hazardLink,
   hazards,
   internalData,
   internalText,
@@ -368,6 +370,7 @@ function LocalHistory({ view }: { view: View }) {
         href: internalData.csv,
       }))
   const kind = measure === 'moves' ? 'Moves during year' : 'People at year-end'
+  const exposure = hazardLink({ id, filter })
   return (
     <div className="migration-history">
       <div className="soc-row">
@@ -375,8 +378,16 @@ function LocalHistory({ view }: { view: View }) {
           {name} · {kind}
         </h3>
         <div className="migration-links">
-          {published.includes('conflict') && <a href={chapterPath({ key: 'conflict', id })}>Conflict →</a>}
-          {published.includes('climate') && <a href={chapterPath({ key: 'climate', id })}>Climate →</a>}
+          {published.includes('conflict') && (
+            <a href={chapterPath({ key: 'conflict', id }) + '&year=' + year}>Conflict · {year} →</a>
+          )}
+          {published.includes('climate') && (
+            <a href={chapterPath({ key: 'climate', id }) + '&year=' + year}>Climate · {year} →</a>
+          )}
+          {exposure && published.includes('exposure') && <a href={exposure.href}>{exposure.label} →</a>}
+          {id === 'LBN' && published.includes('lebanon') && (
+            <a href={lebanonLink({ year, section: 'residents' })}>Lebanon · Residents →</a>
+          )}
         </div>
       </div>
       <Series

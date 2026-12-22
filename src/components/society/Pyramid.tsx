@@ -21,7 +21,7 @@ export default function Pyramid({ profile, year }: { profile: PopulationProfile;
   const percent = (value: number) => figure({ value, decimals: 2, suffix: '%' })
   const percentOf = (value: number) => (value / max) * 100 + '%'
   return (
-    <figure className="soc-age">
+    <figure className="soc-age" id="age-profile">
       <figcaption className="soc-row">
         <h3>Age & sex</h3>
         <label>

@@ -379,13 +379,19 @@ function CityDetail({
             {published.includes('climate') && (
               <>
                 {' '}
-                · <a href={chapterPath({ key: 'climate', id: owner.id }) + map}>Local climate →</a>
+                ·{' '}
+                <a href={chapterPath({ key: 'climate', id: owner.id }) + map + '&year=' + year}>
+                  Local climate · {year} →
+                </a>
               </>
             )}
             {published.includes('exposure') && (
               <>
                 {' '}
-                · <a href={chapterPath({ key: 'exposure', id: owner.id }) + map}>Exposure →</a>
+                ·{' '}
+                <a href={chapterPath({ key: 'exposure', id: owner.id }) + map + '&year=' + Math.min(year, 2024)}>
+                  Exposure · {Math.min(year, 2024)} →
+                </a>
               </>
             )}
           </p>

@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import FieldMap from '../earth/FieldMap.tsx'
 import { reading, type Coordinate } from '../../model/earth/field.ts'
 import { useBinary } from '../earth/useGrid.ts'
-import { gridChoice, gridDates, settlementLayer, type GridDate } from '../../model/society/settlement.ts'
+import { gridChoice, gridDates, settlementLayer, pinLinks, type GridDate } from '../../model/society/settlement.ts'
 import { published } from '../../model/atlas-sections.ts'
-import { stockReturn } from '../../model/society/links.ts'
+import { stockReturn, lebanonLink, referenceYear } from '../../model/society/links.ts'
 import {
   ageFile,
   censusSeries,
@@ -117,6 +117,43 @@ function PinnedValue({ point, year }: { point: Coordinate; year: GridDate }) {
   )
 }
 
+function watchPosition(notify: () => void) {
+  window.addEventListener('atlas-position', notify)
+  return () => window.removeEventListener('atlas-position', notify)
+}
+
+function PinnedLinks({ id, point, year }: { id: string; point: Coordinate; year: GridDate }) {
+  const view = useSyncExternalStore(
+    watchPosition,
+    () => new URLSearchParams(location.search).get('view') ?? '',
+    () => '',
+  )
+  const links = pinLinks({ id, point, year, view })
+  return (
+    <p className="soc-caption">
+      At the pin
+      {published.includes('water') && (
+        <>
+          {' '}
+          · <a href={links.water}>River basin{year !== 2020 && ' · 2020'} →</a>
+        </>
+      )}
+      {published.includes('land') && (
+        <>
+          {' '}
+          · <a href={links.land}>Cropland{year !== 2020 && ' · c. 2020'} →</a>
+        </>
+      )}
+      {published.includes('climate') && (
+        <>
+          {' '}
+          · <a href={links.climate}>Climate →</a>
+        </>
+      )}
+    </p>
+  )
+}
+
 function PinnedHistory({ point }: { point: Coordinate }) {
   const [open, read] = useState(false)
   return (
@@ -210,6 +247,7 @@ function CountryMap({ desk, metric, year }: { desk: DeskProps; metric?: Metric; 
       <FieldMap {...desk} layer={settlementLayer(grid)} tools={tools} streams>
         {({ point }) => (
           <>
+            <PinnedLinks id={desk.id} point={point} year={grid === 'change' ? 2020 : grid} />
             <PinnedHistory point={point} />
             {ranking}
           </>
@@ -267,7 +305,9 @@ function Account({
   change: (metric: Metric) => void
 }) {
   const { local } = profile
-  const stock = stockReturn({ id, query: useQuery() })
+  const query = useQuery()
+  const stock = stockReturn({ id, query })
+  const residentsYear = referenceYear({ from: 'population', year, query })
   const account = populationAccount({ local, year })
   const rows: [Metric, number, string, Metric][] = [
     ['births', account.births, 'Births', 'birthRate'],
@@ -320,6 +360,15 @@ function Account({
       {published.includes('migration') && (
         <p className="soc-caption">
           <a href={stock.href}>Migrant stock · {stock.year} →</a>
+          {id === 'LBN' && residentsYear >= 1975 && published.includes('lebanon') && (
+            <>
+              {' '}
+              ·{' '}
+              <a href={lebanonLink({ year: residentsYear, section: 'residents' })}>
+                Lebanon · Residents & voters · {residentsYear} →
+              </a>
+            </>
+          )}
         </p>
       )}
     </section>

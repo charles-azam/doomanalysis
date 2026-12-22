@@ -4,7 +4,7 @@ export function tradeSelection({ query }: { query: URLSearchParams }) {
   const product = query.get('product'),
     flow = query.get('flow')
   const hs = product && /^\d{4}$/.test(product) ? '&product=' + product : ''
-  return hs + (flow === 'imports' || flow === 'exports' ? '&flow=' + flow : '')
+  return hs + (flow === 'imports' || flow === 'exports' || flow === 'total' ? '&flow=' + flow : '')
 }
 
 export type StockSeries = (number | null)[]

@@ -1,4 +1,5 @@
 import TableScroll from './TableScroll.tsx'
+import { lebanonLink } from '../../model/society/links.ts'
 import { useState, type PointerEvent } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -407,7 +408,9 @@ export default function Executive(desk: DeskProps) {
       {focus && <Detailed key={focus.id} book={book} view={view} desk={desk} />}
       <Metadata book={book} />
       {desk.id === 'LBN' && published.includes('lebanon') && (
-        <a href="/societies/lebanon/">Lebanon · Institutions & coalitions →</a>
+        <a href={lebanonLink({ year, section: 'history' })}>
+          Lebanon · Institutions & coalitions{year >= 1975 ? ' · ' + year : ''} →
+        </a>
       )}
     </section>
   )

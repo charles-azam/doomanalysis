@@ -29,6 +29,7 @@ import {
   type Side,
 } from '../../model/society/flows.ts'
 import { tradeSelection } from '../../model/society/migration.ts'
+import { flowRelationLink } from '../../model/society/links.ts'
 import { frSources, frText, type FranceBook } from '../../model/society/france.ts'
 import { figure } from '../../model/society/figures.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
@@ -265,7 +266,7 @@ function Comparison({ view, pair }: { view: View; pair: FlowPair }) {
   const query = useQuery()
   const inAtlas = countries.some((c) => c.id === partner)
   const annual = columns.some((k) => pair[k].values?.[index] != null)
-  const url = '?country=' + id + '&partner=' + partner + tradeSelection({ query })
+  const url = flowRelationLink({ id, query, year, countries })
   return (
     <>
       <div className="soc-row">
@@ -320,7 +321,7 @@ function Comparison({ view, pair }: { view: View; pair: FlowPair }) {
       {inAtlas && (
         <p className="migration-links">
           <a href="#stocks">Migrant stock ↑</a>
-          {published.includes('relations') && <a href={'/societies/relations/' + url}>Relations →</a>}
+          {published.includes('relations') && <a href={url}>Relations · {year} →</a>}
           <button
             type="button"
             className="migration-back"

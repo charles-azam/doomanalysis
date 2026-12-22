@@ -107,6 +107,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#exposure-comparison',
       '#security',
       '#cooperation',
+      '#age-profile',
       '#regions',
       '#cities',
       '#settlement',

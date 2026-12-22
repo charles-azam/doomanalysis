@@ -1,4 +1,6 @@
 import { figure, keyedScale } from './figures.ts'
+import { chapterPath } from '../atlas-sections.ts'
+import { dataPeriod } from '../earth/exposure.ts'
 
 export const internalData = {
   producer: 'https://www.internal-displacement.org/database/displacement-data/',
@@ -99,6 +101,20 @@ export function displacementFilter(query: URLSearchParams): InternalFilters {
       ? Number(requested)
       : latest
   return { cause, measure, year, hazard, rate: query.get('displacedUnit') === 'rate' }
+}
+
+// These links lead to separate exposure measures. The flood study is a
+// single population overlay and the burned-area time series ends in 2020.
+export function hazardLink({ id, filter }: { id: string; filter: InternalFilters }) {
+  const { hazard, year } = filter
+  const base = chapterPath({ id, key: 'exposure' })
+  if (hazard === 'flood') return { href: base + '#flood', label: 'Flood exposure · 2020' }
+  const risk =
+    hazard === 'drought' ? 'spei03' : hazard === 'wildfire' ? 'burn' : hazard === 'extreme' ? 'tmax35' : undefined
+  if (!risk) return
+  const date = Math.min(year, dataPeriod(risk).end)
+  const topic = risk === 'burn' ? 'Burned area' : risk === 'tmax35' ? 'Days ≥ 35 °C' : 'Seasonal drought'
+  return { href: base + '&risk=' + risk + '&year=' + date, label: topic + ' · ' + date }
 }
 
 type Observation = { data: InternalIndex; id: string; filter: InternalFilters }
