@@ -439,6 +439,7 @@ function LandAccount(props: DeskProps) {
         <div className="earth-ties">
           <a href={'/planet/forests/?country=' + id}>Forests →</a>
           <a href={'/planet/water/?country=' + id + '&measure=4250#account'}>Agricultural withdrawals →</a>
+          {id === 'EGY' && <a href="/planet/water/?country=EGY&irrCrop=winter-wheat#irrigation">Water per crop →</a>}
         </div>
       </section>
       <NationalMap

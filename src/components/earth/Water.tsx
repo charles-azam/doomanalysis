@@ -19,7 +19,7 @@ import { useJSON } from './useGrid.ts'
 import Watershed from './Watershed.tsx'
 import { NationalMap } from './NationalMap.tsx'
 import TexasWater from './TexasWater.tsx'
-import { WaterDelivery } from './WaterDelivery.tsx'
+import Egypt from './Egypt.tsx'
 import '../../styles/water.css'
 const years = changeDates({ from: 1961, to: 2023 })
 const flags = edition.flags as Record<string, string>
@@ -211,6 +211,10 @@ export default function Water(props: DeskProps) {
         <a href={'/planet/storage/?country=' + id}>Reservoirs & aquifers →</a>
         <a href={'/planet/exposure/?country=' + id + '&risk=spei12'}>Drought →</a>
         <a href={'/planet/exposure/?country=' + id + '#flood'}>Flood exposure →</a>
+        <a href={id === 'EGY' ? '#irrigation' : '/planet/water/?country=EGY#irrigation'}>
+          Egypt · Irrigation {id === 'EGY' ? '↓' : '→'}
+        </a>
+        {id === 'EGY' && <a href="#plants">Drinking water ↓</a>}
         <a href={id === 'EGY' ? '#delivery' : '/planet/water/?country=EGY#delivery'}>
           Egypt · Cost of delivery {id === 'EGY' ? '↓' : '→'}
         </a>
@@ -252,7 +256,7 @@ export default function Water(props: DeskProps) {
           <a href={'/industries/electricity/?country=' + id}>Electricity →</a>
         </div>
       </section>
-      {id === 'EGY' && <WaterDelivery />}
+      {id === 'EGY' && <Egypt />}
       {id === 'USA' && <TexasWater />}
       <NationalMap
         {...props}

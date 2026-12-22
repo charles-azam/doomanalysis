@@ -157,7 +157,7 @@ function PlantLinks({ idx }: { idx: number }) {
   return (
     <>
       {linked.map(([iso, id, name]) => (
-        <a key={id} href={'/planet/energy/?country=' + iso + '&plant=' + id + '#hydro'}>
+        <a key={id} href={'/planet/energy/?country=' + iso + '&plant=' + id + '#plants'}>
           {name} · power →
         </a>
       ))}
@@ -311,6 +311,7 @@ export default function Reservoirs({ id, choose, countries }: DeskProps) {
               <HistoryPanel site={active} index={index} pick={selectDate} keyBelow={!ratio} />
               <div className="store-nav">
                 <PlantLinks idx={active.idx} />
+                {active.idx === 4478 && <a href="/planet/water/?country=EGY#irrigation">Aswan · Irrigation →</a>}
                 <a
                   href={
                     '/planet/water/?country=' +

@@ -20,7 +20,7 @@ function initial() {
   }
   return Object.fromEntries(assumptions.map(([k]) => [k, String(x[k])])) as Record<keyof SupplyInputs, string>
 }
-export function WaterDelivery() {
+export function WaterDelivery({ base }: { base?: number }) {
   const [inputs, set] = useState(initial)
   const values = { ...plantDefaults }
   for (const [k, , , min, max] of assumptions) {
@@ -175,6 +175,14 @@ export function WaterDelivery() {
                 <strong>Multiple of that capacity</strong>
                 <strong>{num(result.ratio)}×</strong>
               </div>
+              {base != null && (
+                <div className="delivery-line">
+                  <a href="#plants">Volume ÷ seawater output in 2023/24 ↑</a>
+                  <b title={num(values.volume * 1000, 3) + ' ÷ ' + num(base) + ' million m³'}>
+                    {num((values.volume * 1000) / base, 3)}×
+                  </b>
+                </div>
+              )}
             </div>
           </div>
           <details className="earth-method" id="pump">

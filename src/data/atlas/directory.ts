@@ -84,6 +84,31 @@ export const directory: Directory = {
       'EGY',
     ],
     [
+      'Egypt · Irrigation from Aswan to fields',
+      '#irrigation',
+      'Nile crops farming wheat maize rice water per crop canals technology sprinkler drip demand field losses',
+      'EGY',
+    ],
+    [
+      'Egypt · Governorate map',
+      '#egypt-water',
+      'freshwater resources farming Nile delta governorates irrigation desalination plant locations Egypt',
+      'EGY',
+    ],
+    [
+      'Egypt · Agricultural drainage reuse',
+      'egSource=drain#egypt-water',
+      'water recovered recycling reused Nile water return flows',
+      'EGY',
+    ],
+    [
+      'Egypt · Seawater desalination plants',
+      'egSource=sea#egypt-water',
+      'desalination map stations wells production plant supply Sinai Matrouh capacity',
+      'EGY',
+    ],
+    ['Egypt · Drinking supply by source', '#plants', 'drinking water production purified artesian wells cities', 'EGY'],
+    [
       'Texas · Cost of water',
       '#texas',
       'supply costs delivered projects prices reuse desalination conservation capacity Austin El Paso',
