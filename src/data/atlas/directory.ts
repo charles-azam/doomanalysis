@@ -227,6 +227,12 @@ export const directory: Directory = {
       '#matching',
       'storage batteries cost price hourly wind solar electricity renewable contracts matching hydrogen firm supply',
     ],
+    [
+      'Switzerland · Pumped storage & winter reserve',
+      '#storage-plants',
+      'electricity power grid demand Nant de Drance operating costs time output water storage hydropower',
+      'CHE',
+    ],
     ['Hydropower sites', '#hydro', 'power dams potential hydroelectric reservoirs'],
     ['Norway · Small hydropower', '#small-hydro', 'projects electricity cost grid connection', 'NOR'],
     [

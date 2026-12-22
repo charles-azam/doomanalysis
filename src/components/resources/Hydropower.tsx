@@ -11,6 +11,8 @@ import {
   type RiverBook,
   headExamples,
   stationTypes,
+  stationLabel,
+  stationKey,
   hydroFile,
   hydroSources as sources,
   plantAt,
@@ -18,6 +20,8 @@ import {
 } from '../../model/resources/hydropower.ts'
 import { HydroMap, type Rivers } from './HydroMap.tsx'
 import { SmallHydro } from './SmallHydro.tsx'
+import { CatalogueNote } from './StoragePlants.tsx'
+import { unchallengedHead } from '../../model/resources/storage-plants.ts'
 import './hydropower.css'
 
 function RiverTable({
@@ -123,11 +127,14 @@ function RiverTable({
 
 function StationDetails({ plant, id }: { plant: HydroPlant; id: string }) {
   const url = hydroFile(id)
-  const ideal = plantEnergy({ head: plant.head })
+  const label = stationLabel(plant)
+  const ideal = plantEnergy({ head: unchallengedHead(plant) })
   return (
     <div className="hydro-station">
       <h3>
-        <a href={url}>{plant.name}</a>
+        <a href={url} title={plant.name}>
+          {label}
+        </a>
       </h3>
       <p className="res-foot">
         <a href={url}>{plant.id}</a> · {stationTypes[plant.type]}
@@ -141,7 +148,7 @@ function StationDetails({ plant, id }: { plant: HydroPlant; id: string }) {
           </dd>
         </div>
         <div>
-          <dt>Hydraulic head</dt>
+          <dt>Reported head</dt>
           <dd>{plant.head ? <a href={url}>{total(plant.head)} m</a> : '—'}</dd>
         </div>
         {plant.river && (
@@ -176,6 +183,7 @@ function StationDetails({ plant, id }: { plant: HydroPlant; id: string }) {
           </a>
         </p>
       )}
+      <CatalogueNote id={plant.id} />
       {ideal != null && (
         <details>
           <summary>Ideal energy from 1 million m³ · {total(Math.round(ideal))} MWh</summary>
@@ -185,6 +193,14 @@ function StationDetails({ plant, id }: { plant: HydroPlant; id: string }) {
             all this water passing through a lossless turbine.
           </p>
           <p>Actual energy depends on usable flow and efficiency. Pumped storage also consumes power to lift water.</p>
+        </details>
+      )}
+      {label !== plant.name && (
+        <details>
+          <summary>Original catalogue label</summary>
+          <p>
+            <a href={url}>{plant.name}</a>
+          </p>
         </details>
       )}
       {plant.duplicate && (
@@ -210,16 +226,18 @@ function StationTable({
   const [phrase, filter] = useState('')
   const [open, expand] = useState(false)
   const rank = useRanking('mw')
+  const query = stationKey(phrase)
   const list = open
     ? rank.sort(
-        rows.filter((r) =>
-          [r.id, r.name, stationTypes[r.type], r.river, r.dam, r.reservoir, r.grand]
-            .join(' ')
-            .toLowerCase()
-            .includes(phrase.toLowerCase().trim()),
+        rows.filter(
+          (r) =>
+            !query ||
+            [r.id, r.name, stationLabel(r), stationTypes[r.type], r.river, r.dam, r.reservoir, r.grand].some(
+              (value) => value != null && stationKey(String(value)).includes(query),
+            ),
         ),
         {
-          name: (r) => r.name,
+          name: stationLabel,
           mw: (r) => r.mw,
           type: (r) => stationTypes[r.type],
           head: (r) => r.head,
@@ -262,12 +280,13 @@ function StationTable({
                   <button
                     type="button"
                     aria-pressed={r.id === active.id}
+                    title={r.name}
                     onClick={() => {
                       pick(r)
                       document.getElementById('plants')?.scrollIntoView()
                     }}
                   >
-                    {r.name} ↑
+                    {stationLabel(r)} ↑
                   </button>
                 </th>
                 <td>

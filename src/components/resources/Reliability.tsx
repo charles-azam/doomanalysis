@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useFile } from './useFile.ts'
+import { StoragePlants } from './StoragePlants.tsx'
 import { useRanking } from '../useRanking.tsx'
 import weeks from '../../data/atlas/resources/low-weeks.json'
 import { energySources as source } from '../../model/resources/energy.ts'
@@ -534,6 +535,7 @@ export function Reliability() {
           {week && profile && <IdealStorage profile={profile} week={week} year={year} multiplier={base.multiplier} />}
         </div>
       </div>
+      <StoragePlants weeklyTwh={week?.storage} peakGw={week?.rows[week.peak].gap} />
       <details id="storage-method">
         <summary>Annual matching, storage and actual grid reliability</summary>
         <p>

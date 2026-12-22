@@ -4,7 +4,7 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-50m.json'
 import type { Coordinate, View } from '../../model/earth/field.ts'
-import type { SmallProject, HydroPlant } from '../../model/resources/hydropower.ts'
+import { type SmallProject, type HydroPlant, stationLabel } from '../../model/resources/hydropower.ts'
 import { amount } from '../../model/resources/format.ts'
 import { hydroCamera, nearbyDot, stationProjection } from '../../model/resources/hydro-view.ts'
 
@@ -62,7 +62,7 @@ type Props<T> = {
 }
 function dotText(site: Located) {
   return 'mw' in site
-    ? site.name + ' · ' + amount(site.mw) + ' MW'
+    ? stationLabel(site) + ' · ' + amount(site.mw) + ' MW'
     : site.name + ' · ' + site.id + ' · ' + site.price.toFixed(2) + ' NOK/kWh'
 }
 export function HydroMap<T extends Located>({ rows, active, pick, eligible, label, numeric, rivers }: Props<T>) {

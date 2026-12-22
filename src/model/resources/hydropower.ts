@@ -65,6 +65,34 @@ export type HydroPlant = {
   grand?: number
   duplicate?: boolean
 }
+// GloHydroRes combines identifiers, aliases and power-station descriptions.
+// Preserve unit or scheme names when the last alias alone would be ambiguous.
+const stationNames: Record<string, string> = {
+  GHR06043: 'Nant de Drance',
+  GHR02923: 'Grand’Maison',
+  GHR05661: 'Salime 1',
+  GHR05662: 'Salime 3',
+  GHR05186: 'Salamonde II · G3',
+  GHR05447: 'Bajina Basta · RHE',
+  GHR05438: 'Bajina Basta · HE',
+}
+export function stationLabel({ id, name }: Pick<HydroPlant, 'id' | 'name'>) {
+  if (Object.hasOwn(stationNames, id)) return stationNames[id]
+  if (!name.includes(' - ') && !/hydroelectric/i.test(name)) return name
+  const last = (name.split(' - ').at(-1) || name).replace(/([a-z])Hydroelectric/g, '$1 Hydroelectric')
+  const qualifier =
+    /(?:\s+(?:pump(?:ed)?[- ]?storage|hydro[- ]?(?:electric(?:ity)?|electic|power)?|power|poqwer|generating))+\s+(?:plant|station|project)(?:\s.*)?$/i
+  const label = last.replace(qualifier, '').trim()
+  return label.length > 1 && label !== last ? label : name
+}
+export function stationKey(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/['’\s-]/g, '')
+}
+
 export type SmallProject = {
   id: string
   object: number

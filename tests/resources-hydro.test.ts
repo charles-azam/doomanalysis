@@ -20,6 +20,8 @@ import {
   plantEnergy,
   projectLink,
   screenProjects,
+  stationLabel,
+  stationKey,
 } from '../src/model/resources/hydropower.ts'
 import { hydroCamera, nearbyDot, stationProjection } from '../src/model/resources/hydro-view.ts'
 import type { Coordinate } from '../src/model/earth/field.ts'
@@ -28,6 +30,26 @@ const sites = JSON.parse(readFileSync('public' + hydroSources.projectFile, 'utf-
 const paths = getStaticPaths()
 const plants = Object.fromEntries(paths.map((row) => [row.params.place, row.props.data]))
 const all: HydroPlant[] = Object.values(plants).flat()
+
+test('short hydro labels retain local unit distinctions and keep source names searchable', () => {
+  const drance = all.find((s) => s.id === 'GHR06043')!
+  const maison = all.find((s) => s.id === 'GHR02923')!
+  assert.equal(stationLabel(drance), 'Nant de Drance')
+  assert.match(drance.name, /NANT DE DRANCE/)
+  assert.equal(stationLabel(maison), 'Grand’Maison')
+  assert.equal(stationKey(stationLabel(maison)), stationKey('Grand maison'))
+  assert.equal(stationKey('Höljes'), 'holjes')
+  assert.ok(all.filter((s) => stationLabel(s) !== s.name).length >= 500)
+  for (const rows of Object.values(plants)) {
+    const labels = new Map<string, string>()
+    for (const plant of rows as HydroPlant[]) {
+      const label = stationLabel(plant).toLowerCase()
+      assert.ok(label.length > 0)
+      if (labels.has(label)) assert.equal(labels.get(label), plant.name.toLowerCase())
+      labels.set(label, plant.name.toLowerCase())
+    }
+  }
+})
 
 test('power from a unit volume has the correct dimensions and no value for unknown head', () => {
   assert.equal(plantEnergy({}), undefined)

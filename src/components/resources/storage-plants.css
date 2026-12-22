@@ -1,0 +1,43 @@
+.storage-plants .res-line {
+  gap: 0.22rem 0.58rem;
+}
+.storage-plants .res-table tr > * {
+  padding-inline: 0.34rem;
+}
+.storage-plants .res-table td a {
+  color: inherit;
+}
+.storage-plants .res-table-wrap {
+  margin-top: 0.5rem;
+  max-height: 16rem;
+}
+.storage-plants .res-table-wrap .res-table tbody th {
+  min-width: 7rem;
+}
+.storage-plants .res-table-wrap .res-table tbody th a {
+  color: inherit;
+}
+.storage-plants .res-table-wrap + p {
+  margin-top: 0.6rem;
+}
+.storage-plants > p.res-foot {
+  padding-top: 0.56rem;
+  border-top: 1px solid var(--fine);
+}
+@media (max-width: 930px) {
+  .resources .storage-plants .res-split {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 460px) {
+  .resources .storage-plants .res-table {
+    font-size: 0.875rem;
+  }
+  .resources .storage-plants .res-table tr > * {
+    padding-inline: 0.16rem;
+  }
+  .resources .storage-plants .res-line h3 {
+    font-size: 1.04rem;
+  }
+}
