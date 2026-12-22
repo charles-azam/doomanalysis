@@ -15,6 +15,7 @@ export type FieldLayer = {
   oceans?: boolean
   label?: (raw: number) => string
   clipToLand?: boolean
+  frames?: { count: number; index: number } // Multiple grids in chronological order
 }
 export const missing = 65535
 export const populationLayer: FieldLayer = {

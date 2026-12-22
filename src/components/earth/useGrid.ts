@@ -38,7 +38,15 @@ export function useBinary(url?: string, expected?: number) {
 
 export function combine({ layer, main, extra }: { layer: FieldLayer; main?: ArrayBuffer; extra?: ArrayBuffer }) {
   if (!main || (layer.minus && !extra)) return
-  const values = new Uint16Array(main)
+  const cells = (layer.width * layer.width) / 2
+  if (
+    layer.frames &&
+    (layer.frames.index < 0 ||
+      layer.frames.index >= layer.frames.count ||
+      main.byteLength !== cells * layer.frames.count * 2)
+  )
+    return
+  const values = layer.frames ? new Uint16Array(main, layer.frames.index * cells * 2, cells) : new Uint16Array(main)
   if (!layer.minus || !extra) return values
   const base = new Uint16Array(extra),
     out = new Uint16Array(values.length)

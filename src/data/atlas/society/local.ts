@@ -17,6 +17,12 @@ export const localSources = {
   swissReuse: 'https://www.bfs.admin.ch/fr/utilisation-commerciale',
   swissConfidence: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/2422827/master#page=89',
   swissMigration: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/11607855/master#page=2',
+  brazilEthnic: 'https://www.ibge.gov.br/brasil-indigena/',
+  brazilRace: 'https://anuario.ibge.gov.br/images/aeb/2024/s2/2_pdf/s2t1401.pdf#page=1',
+  brazilQuestions: 'https://educa.ibge.gov.br/professores/educa-atividades/22062-populacao-e-culturas-indigenas.html',
+  brazilSample:
+    'https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=43582&t=resultados',
+  brazilReuse: 'https://www.gov.br/governodigital/pt-br/dados-abertos/dados-abertos',
 }
 
 type Measure = {
@@ -27,6 +33,8 @@ type Measure = {
   detail: string
   file?: string
   national?: string
+  denominator?: string
+  estimate?: boolean
 }
 export type LocalSource = {
   heading: string
@@ -76,6 +84,17 @@ const swiss = (id: number, name: string, main: number, detail: string, national?
   national: national ? swissBook(national) : undefined,
   main,
   detail,
+})
+
+const sidra = (id: number) => 'https://sidra.ibge.gov.br/tabela/' + id
+const brazil = (id: number, name: string, main: number, detail: string, denominator?: number): Measure => ({
+  name,
+  source: 'IBGE · SIDRA ' + id,
+  url: sidra(id),
+  main,
+  detail,
+  denominator: denominator ? sidra(denominator) : undefined,
+  estimate: id === 9537 || id === 10204,
 })
 
 export const divisions: Record<string, LocalSource> = {
@@ -299,8 +318,73 @@ export const divisions: Record<string, LocalSource> = {
       ),
     },
   },
+  bra: {
+    heading: 'Brazil',
+    region: 'State or DF',
+    reference: 'Brazil',
+    date: 2022,
+    count: 27,
+    topics: {
+      religion: brazil(
+        9537,
+        'Religion',
+        2,
+        'Residents aged 10+. Preliminary census sample estimates, rounded independently.',
+      ),
+      colour: brazil(
+        9606,
+        'Colour or race',
+        4,
+        'All residents. IBGE’s five response categories retain their Portuguese labels. No answer equals the total less these five groups.',
+      ),
+      indigenous: brazil(
+        9845,
+        'Indigenous population',
+        1,
+        'All residents. IBGE combines the colour or race response and a separate question in designated localities.',
+        9606,
+      ),
+      declarations: brazil(
+        10426,
+        'Indigenous group responses',
+        1,
+        'All Indigenous residents. Number of groups reported by each person.',
+      ),
+      peoples: brazil(
+        10395,
+        'Indigenous peoples',
+        330,
+        'All Indigenous residents. Up to two groups per person. Broad categories include the numbered subgroups.',
+        10426,
+      ),
+      spoken: brazil(
+        10392,
+        'Indigenous language use',
+        1,
+        'Indigenous residents aged 2+. Number of Indigenous languages used at home.',
+      ),
+      languages: brazil(
+        10423,
+        'Indigenous languages',
+        292,
+        'Indigenous residents aged 2+. Up to three languages used at home. Families include the numbered subgroups.',
+        10392,
+      ),
+      indigFaith: brazil(
+        10204,
+        'Religion of Indigenous residents',
+        2,
+        'Indigenous residents aged 10+. Preliminary census sample estimates, rounded independently.',
+      ),
+    },
+  },
 }
-export const localCountries: Record<string, string[]> = { GBR: ['ew', 'ni', 'sc'], CAN: ['can'], CHE: ['che'] }
+export const localCountries: Record<string, string[]> = {
+  GBR: ['ew', 'ni', 'sc'],
+  CAN: ['can'],
+  CHE: ['che'],
+  BRA: ['bra'],
+}
 export function localTitle({ id }: { id: string }) {
   return id === 'CHE' ? 'Canton survey' : 'Regional census'
 }

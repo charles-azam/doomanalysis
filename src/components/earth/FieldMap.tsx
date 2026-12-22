@@ -138,7 +138,7 @@ export default function FieldMap({
   const point = startPoint && !positionInUrl(url) ? startPoint : pointFor({ countries, id, url })
   const here = countries.find((c) => c.id === id)
   const pins = useMemo(() => new Map(countries.map((p) => [p.numeric, p])), [countries])
-  const first = useBinary(layer.url, layer.width * layer.width)
+  const first = useBinary(layer.url, layer.width * layer.width * (layer.frames?.count ?? 1))
   const base = useBinary(layer.minus?.url, layer.width * layer.width)
   const hill = useBinary(layer.terrain ? '/atlas/earth/light.bin' : undefined, 2160 * 1080)
   const shade = useMemo(() => (hill?.result ? new Int8Array(hill.result) : undefined), [hill])

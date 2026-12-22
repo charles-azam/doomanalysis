@@ -17,7 +17,7 @@ const chooseGroup = (localGroup: number) => updateQuery({ localGroup })
 const scrollUp = () => document.querySelector('#local')?.scrollIntoView({ block: 'start' })
 const number = (value?: number | null, brief = false) => figure({ value, abbreviated: brief })
 const percent = (value?: number | null) => figure({ value, decimals: 2, suffix: '%' })
-const approximate = (view: View) => (view.scope === 'sc' || view.sheet.precision ? '≈' : '')
+const approximate = (view: View) => (view.scope === 'sc' || view.sheet.precision || view.measure.estimate ? '≈' : '')
 const surveyPercent = (value?: number | null) => figure({ value, decimals: 1, suffix: '%' })
 const comparison = (view: View, datum: ReturnType<View['value']>) =>
   (view.sheet.precision ? surveyPercent : percent)(datum.pct)
@@ -105,19 +105,21 @@ function Observation({
   asCount: boolean
   small?: boolean
 }) {
-  if (datum.n == null || datum.pct == null) return <>—</>
+  if (datum.n == null || (!asCount && datum.pct == null)) return <>—</>
   const prefix = approximate(view)
   return (
     <a
       href={datum.national && view.measure.national ? view.measure.national : view.measure.url}
       title={
-        prefix +
-        number(datum.n) +
-        ' ÷ ' +
-        number(datum.total) +
-        ' = ' +
-        comparison(view, datum) +
-        (datum.margin != null ? ' · Count ' + marginText(view, datum) : '')
+        datum.pct == null
+          ? 'No people in the selected base'
+          : prefix +
+            number(datum.n) +
+            ' ÷ ' +
+            number(datum.total) +
+            ' = ' +
+            comparison(view, datum) +
+            (datum.margin != null ? ' · Count ' + marginText(view, datum) : '')
       }
     >
       {prefix}
@@ -170,7 +172,7 @@ function AreasList({ view, code }: { view: View; code: string }) {
                   <Observation view={view} datum={r} asCount small />
                 </td>
                 <td>
-                  <a href={measure.url} title={number(r.total)}>
+                  <a href={measure.denominator ?? measure.url} title={number(r.total)}>
                     {approximate(view)}
                     {number(r.total, true)}
                   </a>
@@ -220,7 +222,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
       </div>
       <h3>
         {current.area.name} ·{' '}
-        <a href={measure.url}>
+        <a href={measure.denominator ?? measure.url}>
           {base != null && approximate(view)}
           {number(base)}
         </a>{' '}
@@ -304,7 +306,22 @@ function Credit({ view }: { view: View }) {
   const refs = localSources
   return (
     <>
-      {scope === 'che' ? (
+      {scope === 'bra' ? (
+        <p className="soc-credit">
+          IBGE · Censo Demográfico 2022 · <a href={refs.brazilReuse}>Federal open data policy</a> · 26 states and the
+          Federal District.{' '}
+          {measure.estimate ? (
+            <a href={refs.brazilSample}>Religion sample</a>
+          ) : view.topic === 'colour' ? (
+            <a href={refs.brazilRace}>Five groups and non-response</a>
+          ) : view.topic === 'indigenous' ? (
+            <a href={refs.brazilQuestions}>Two census questions</a>
+          ) : (
+            <a href={refs.brazilEthnic}>Peoples and languages</a>
+          )}
+          .
+        </p>
+      ) : scope === 'che' ? (
         <p className="soc-credit">
           <a href={measure.url}>Swiss Federal Statistical Office · Structural Survey</a>
           {measure.national && (
@@ -414,6 +431,12 @@ function Content({
       <p className="soc-caption">
         <a href={measure.url}>{measure.source}</a> · {view.year} · {scope === 'che' ? 'Ages 15+ · ' : ''}
         {measure.detail}
+        {measure.denominator && (
+          <>
+            {' '}
+            <a href={measure.denominator}>Population base</a>
+          </>
+        )}
       </p>
       {scope === 'sc' && (
         <p className="soc-caption">

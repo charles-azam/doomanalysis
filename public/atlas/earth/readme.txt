@@ -176,3 +176,24 @@ Each 4320 × 2160 grid gives the area of the selected subset of good-or-better c
 
 WHE-matched.json and other paired files
 Keep cells graded 1–8 for the same crop in every published system. Each row gives hectares of all matched area, area outside exclusions, unflagged cropland and unflagged grass plus shrub cover for one combination of qualifications. The row number is a bit mask. Bits 1, 2, 4 and 8 mark index >55 under HRLM, HILM, LRLM and LILM, respectively. Maize uses only bits 1 and 2. Row 0 is graded in every system and above the threshold in none. Row 3 passes both high-input systems and neither low-input system. To calculate high-input irrigated-only area after exclusions, sum the second column wherever bit 2 is set and bit 1 is clear. Never add land totals across crops or systems.
+
+Humidity and wet-bulb observations · humidity/
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Met Office Hadley Centre. HadISDH.land 4.6.1.2024f and HadISDH.extremes 1.2.0.2024f. Observations from January 1973 to December 2024. Source files retrieved 22 December 2026. Data filtered and repacked by Doom Analysis.
+Willett et al. (2014) https://doi.org/10.5194/cp-10-1983-2014
+Willett (2023) https://doi.org/10.1007/s00376-023-2347-8 and https://doi.org/10.1007/s00376-023-2348-7
+https://www.metoffice.gov.uk/hadobs/hadisdh/downloadLAND.html
+https://www.metoffice.gov.uk/hadobs/hadisdh/downloadEXTREMES.html
+https://www.metoffice.gov.uk/hadobs/hadisdh/
+
+The Met Office flags 2025 editions as provisional following a change of observing network and reduced coverage. To keep one edition per record we use the 2024 editions for the full period. Station indices use 2 m land observations averaged within 5° cells. A single cell can span coastlines or borders. A coloured cell is the geographic container for its stations, including any water. Station counts vary by measurement, location and month. No national value is inferred.
+
+The index.json file identifies each measure's variable, edition, input file, cell-month counts and number of 5° cells ever shown. Land variables comprise monthly mean relative humidity in % (rh), specific humidity in g/kg (q), dry-bulb air temperature in °C (temp) and wet-bulb temperature in °C (tw). Peak is a grid mean of station maxima (peak), in °C. For hot and wet25 through wet35, average the station percentages of days reaching at least 35°C dry-bulb or the specified wet-bulb threshold, respectively. These measures give neither the duration of a peak nor its effect on health or output. The reference column uses the published monthly climatology for 1991–2020. A difference of grid means can differ from a mean of station anomalies. Each station has its own climatology and reporting history.
+
+Files follow the Grids convention above. Each file has 1,884 consecutive grids at 72 columns by 36 rows, northwest first. For month t = 12 × (year − 1973) + month − 1 (January = 1), read the following zero-based grid numbers.
+  t          Monthly value from *_abs. Subtract 10,000 then divide by 100.
+  624 + t    Number of reporting stations, an integer.
+  1248 + t   Land means use *_combinederr, divide by 100 for two-sigma uncertainty in original units (percentage points for rh). Extreme indices use HQscore as an integer.
+  1872–1883  January–December reference values from *_clims. Subtract 10,000 then divide by 100.
+Code 65535 is missing. In percentages, 60001 denotes a positive value smaller than 0.005%. For extremes, the Met Office quality scale is 0 excellent, 1–4 good, 5–6 moderate, 7–9 poor and ≥10 very poor. We withhold actual values scored 7 or higher and retain their score and station count. The published climatology uses the source's full reference network. A count of stations without a value indicates a flagged month. Pin downloads contain all 624 months and the source address.

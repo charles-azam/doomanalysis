@@ -237,3 +237,66 @@ test('Swiss population, employment and education bases use their own national an
     assert.deepEqual(sheets.che.language.rows[area][0].slice(0, 6), sheets.che.main.rows[area][0].slice(0, 6))
   }
 })
+
+test('IBGE full census, sample religion and the two Indigenous identification questions retain distinct bases', () => {
+  const sheetsBR = sheets.bra
+  assert.deepEqual(sheetsBR.colour.rows.total[0], [203080756, 88252121, 20656458, 850130, 92083286, 1227642, 11119])
+  assert.deepEqual(sheetsBR.indigenous.rows.total[0], [203080756, 1694836, 1227642, 467194])
+  for (const [area, series] of Object.entries(sheetsBR.colour.rows)) {
+    for (const row of series)
+      assert.equal(
+        row[0],
+        row.slice(1).reduce<number>((a, n) => a + (n ?? 0), 0),
+      )
+    const [pop, all, direct, extra] = sheetsBR.indigenous.rows[area][0]
+    assert.equal(pop, series[0][0])
+    assert.equal(direct, series[0][5])
+    assert.equal(all, direct! + extra!)
+    assert.equal(all, sheetsBR.declarations.rows[area][0][0])
+  }
+  const sample = view('BRA', 'district=BRA_03')
+  assert.equal(sample.place.area.name, 'Amazonas')
+  assert.equal(sample.place.total, 3220961)
+  assert.equal(sample.place.n, 1267989)
+  assert.equal(sample.national.total, 176600150)
+  assert.equal(sample.measure.estimate, true)
+  const indigenous = view('BRA', 'district=BRA_03&localTopic=indigFaith')
+  assert.equal(indigenous.national.total, 1369917)
+  assert.equal(indigenous.place.total, 379008)
+  assert.equal(indigenous.place.n, 157776)
+  assert.equal(view('BRA', 'district=BRA_03&localTopic=indigenous').place.n, 490935)
+  assert.equal(view('BRA', 'localBase=3').national.total, 13667117)
+})
+
+test('All numbered IBGE subgroups reconcile to declared mentions, with up to two groups and three languages', () => {
+  const table = sheets.bra
+  for (const topic of ['peoples', 'languages']) {
+    const sheet = table[topic]
+    const corresponding = topic === 'languages' ? table.spoken : table.declarations
+    const keys = sheet.labels.map((l) => l.split(' ')[0])
+    const leaves = keys.map((k, i) => i > 0 && !keys.some((other) => other !== k && other.startsWith(k)))
+    assert.equal(leaves.filter(Boolean).length, topic === 'languages' ? 310 : 396)
+    for (const [area, series] of Object.entries(sheet.rows)) {
+      for (const [j, row] of series.entries()) {
+        const base = corresponding.rows[area][j] as number[]
+        assert.equal(row[0], base[0])
+        const mentions =
+          topic === 'languages' ? base[1] + base[2] * 2 + base[3] * 3 + base[4] + base[5] + base[6] : base[0] + base[2]
+        assert.equal(
+          row.reduce<number>((s, n, i) => s + (leaves[i] ? n! : 0), 0),
+          mentions,
+        )
+      }
+    }
+  }
+  const people = view('BRA', 'district=BRA_03&localTopic=peoples')
+  const languages = view('BRA', 'district=BRA_03&localTopic=languages')
+  assert.equal(people.selected.label, '277. Tikúna')
+  assert.equal(languages.selected.label, '4.1.9. Tikúna')
+  assert.equal(people.national.n, 74061)
+  assert.equal(people.national.total, 1694836)
+  assert.equal(languages.national.n, 51978)
+  assert.equal(languages.national.total, 1626851)
+  assert.equal(languages.place.n, 51830)
+  assert.equal(view('BRA', 'district=BRA_03&localTopic=languages&localBase=1').place.n, 45559)
+})

@@ -908,6 +908,13 @@ export default function Exposure(props: DeskProps) {
         <a href={'/planet/' + locationQuery + '&year=' + year + (drought ? '&layer=pre' : '&layer=tmp')}>
           Local climate →
         </a>
+        <a
+          href={
+            '/planet/' + locationQuery + '&layer=humidity&air=wet29&airYear=' + Math.max(1973, Math.min(year, 2024))
+          }
+        >
+          Humid heat →
+        </a>
         <a href={(fire ? '/planet/forests/' : '/planet/land/') + locationQuery}>
           {fire ? 'Forest inventory' : 'Crop yields'} →
         </a>

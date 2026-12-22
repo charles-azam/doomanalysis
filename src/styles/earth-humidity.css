@@ -1,0 +1,88 @@
+.humidity-notes {
+  min-width: 0;
+}
+.humidity-notes > div:not(.humidity-months) {
+  display: flex;
+  gap: 0.25rem 0.4rem;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--fine);
+  padding: 0.29rem 0;
+}
+.humidity-notes h3 {
+  line-height: 1.13;
+}
+.humidity-notes > div:first-child span {
+  color: var(--soft);
+  font-size: 0.87rem;
+}
+.humidity-notes .sub {
+  font-size: 0.86rem;
+  margin: 0.5rem 0 0;
+}
+.humidity-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: 0.7rem;
+}
+.humidity-months button {
+  font-size: 0.86rem;
+  text-align: center;
+  padding: 0 0 0.1rem;
+  color: var(--link);
+}
+.humidity-months svg {
+  width: 100%;
+  height: 5.7rem;
+  display: block;
+  fill: #6c9891;
+}
+.humidity-months :is(.picked, :hover) svg {
+  fill: #144e48;
+}
+.humidity-months button.picked {
+  font-weight: bold;
+  background: #e8f2ed;
+}
+.humidity-history table {
+  border-collapse: collapse;
+  line-height: 1.25;
+  font-size: 0.95rem;
+  width: 100%;
+  text-align: right;
+}
+.humidity-history :is(th, td) {
+  border-bottom: 1px solid var(--fine);
+  padding: 0.14rem 0.26rem;
+  font-weight: normal;
+}
+.humidity-history th:first-child {
+  text-align: left;
+}
+.humidity-history table :is(.picked, tr:hover) {
+  background: var(--wash);
+}
+.humidity-history tbody button {
+  color: var(--link);
+}
+.humidity-history tbody button:hover {
+  text-decoration: underline;
+}
+.humidity-history .earth-pair > div {
+  min-width: 0;
+}
+.humidity-history .earth-pair > div .sub {
+  margin-top: 0.68rem;
+}
+@media (max-width: 520px) {
+  .humidity-history table {
+    font-size: 0.86rem;
+  }
+  .humidity-history :is(th, td) {
+    padding: 0.23rem 0.1rem;
+  }
+  .humidity-months svg {
+    height: 4.7rem;
+  }
+}

@@ -23,6 +23,10 @@ import Series, { type Line } from './Series.tsx'
 import FieldMap from './FieldMap.tsx'
 import { useBinary, useJSON } from './useGrid.ts'
 import '../../styles/climate.css'
+import { HumidityMap } from './Humidity.tsx'
+import { fromAirQuery, type AirView } from '../../model/earth/humidity.ts'
+const allLayers = { ...variables, humidity: 'Humidity & wet bulb' }
+type MapName = keyof typeof allLayers
 
 const monthNames = 'January February March April May June July August September October November December'.split(' ')
 const years: Era[] = ['91', '61', '25', 'd91', 'd25']
@@ -267,16 +271,31 @@ function ClimateTable({ id, choose, countries, rows, year }: { rows: Nations; ye
 export default function Climate(props: DeskProps) {
   const { id, countries } = props
   const [variable, setVariable] = useState(() =>
-    param<ClimateKey>({ key: 'layer', values: Object.keys(variables) as ClimateKey[], fallback: 'pre' }),
+    param<MapName>({ key: 'layer', values: Object.keys(allLayers) as MapName[], fallback: 'pre' }),
   )
+  const [air, setAir] = useState(() => fromAirQuery(new URL(location.href).searchParams))
+  function updateAir(patch: Partial<AirView>) {
+    const v = { ...air, ...patch }
+    setAir(v)
+    if (patch.year !== undefined) selectYear(v.year)
+    updateSearch({ air: v.measure, airYear: v.year, month: v.month })
+  }
   const [period, setPeriod] = useState(() => param<Era>({ key: 'period', values: years, fallback: '91' }))
   const [year, setYear] = useState(() =>
-    clamp(Math.trunc(Number(new URL(location.href).searchParams.get('year'))) || 2025, 1901, 2025),
+    clamp(
+      Math.trunc(Number(new URL(location.href).searchParams.get('year'))) ||
+        (variable === 'humidity' ? air.year : 2025),
+      1901,
+      2025,
+    ),
   )
   const [, moved] = useState(0)
   const available = years.filter((era) => !era.startsWith('d') || variable === 'tmp' || variable === 'pre')
   const era = available.includes(period) ? period : '91'
-  const layer = useMemo(() => weatherLayer({ key: variable, era }), [variable, era])
+  const layer = useMemo(
+    () => (variable === 'humidity' ? undefined : weatherLayer({ key: variable, era })),
+    [variable, era],
+  )
   const point = pointFor({ ...props, url: new URL(location.href) })
   const tile = climateTile(point)
   const region = useBinary(tile.url, tileBytes)
@@ -288,6 +307,10 @@ export default function Climate(props: DeskProps) {
   function selectYear(v: number) {
     setYear(v)
     updateSearch({ year: v })
+    if (variable === 'humidity' && v >= 1973 && v <= 2024) {
+      setAir((current) => ({ ...current, year: v }))
+      updateSearch({ airYear: v })
+    }
   }
   function lines(key: 'tmp' | 'pre') {
     const sets: Line[] = []
@@ -308,62 +331,91 @@ export default function Climate(props: DeskProps) {
   const locality = new URLSearchParams({ country: id, lat: String(point[1]), lon: String(point[0]) })
   const zoom = new URL(location.href).searchParams.get('view')
   if (zoom) locality.set('view', zoom)
+  const heading = (
+    <select
+      className="earth-choose"
+      aria-label="Map layer"
+      value={variable}
+      onChange={(e) => {
+        const v = e.target.value as MapName
+        setVariable(v)
+        if (v === 'humidity') updateAir({ year: Math.min(2024, Math.max(1973, year)) })
+        const p = v === 'pre' || v === 'tmp' || !period.startsWith('d') ? period : '91'
+        setPeriod(p)
+        updateSearch({ layer: v, period: p })
+      }}
+    >
+      {Object.entries(allLayers).map(([v, label]) => (
+        <option key={v} value={v}>
+          {label}
+        </option>
+      ))}
+    </select>
+  )
   return (
     <>
-      <FieldMap
-        {...props}
-        layer={layer}
-        onPin={() => moved((v) => v + 1)}
-        heading={
-          <select
-            className="earth-choose"
-            aria-label="Map layer"
-            value={variable}
-            onChange={(e) => {
-              const v = e.target.value as ClimateKey
-              setVariable(v)
-              const p = v === 'pre' || v === 'tmp' || !period.startsWith('d') ? period : '91'
-              setPeriod(p)
-              updateSearch({ layer: v, period: p })
-            }}
-          >
-            {Object.entries(variables).map(([v, label]) => (
-              <option key={v} value={v}>
-                {label}
-              </option>
-            ))}
-          </select>
-        }
-        tools={
-          variable !== 'elevation' && (
-            <select
-              aria-label="Map period"
-              value={era}
-              onChange={(e) => {
-                const v = e.target.value as Era
-                setPeriod(v)
-                updateSearch({ period: v })
-              }}
-            >
-              {available.map((v) => (
-                <option key={v} value={v}>
-                  {periods[v]}
-                </option>
-              ))}
-            </select>
-          )
-        }
-      >
-        {grid ? (
-          <Season variable={variable} era={era} link={tile.url} series={grid} />
-        ) : (
-          <p className="sub">{region?.error ? 'Local data unavailable.' : 'Loading local climate…'}</p>
-        )}
-      </FieldMap>
+      {variable === 'humidity' ? (
+        <HumidityMap
+          desk={props}
+          heading={heading}
+          view={air}
+          update={updateAir}
+          point={point}
+          moved={() => moved((v) => v + 1)}
+        />
+      ) : (
+        <FieldMap
+          {...props}
+          layer={layer!}
+          onPin={() => moved((v) => v + 1)}
+          heading={heading}
+          tools={
+            variable !== 'elevation' && (
+              <select
+                aria-label="Map period"
+                value={era}
+                onChange={(e) => {
+                  const v = e.target.value as Era
+                  setPeriod(v)
+                  updateSearch({ period: v })
+                }}
+              >
+                {available.map((v) => (
+                  <option key={v} value={v}>
+                    {periods[v]}
+                  </option>
+                ))}
+              </select>
+            )
+          }
+        >
+          {grid ? (
+            <Season variable={variable} era={era} link={tile.url} series={grid} />
+          ) : (
+            <p className="sub">{region?.error ? 'Local data unavailable.' : 'Loading local climate…'}</p>
+          )}
+        </FieldMap>
+      )}
       <div className="earth-ties">
+        {variable !== 'humidity' && (
+          <a
+            href={
+              '/planet/?' +
+              locality.toString() +
+              '&layer=humidity&air=rh&airYear=' +
+              Math.max(1973, Math.min(year, 2024))
+            }
+          >
+            Humidity &amp; wet bulb →
+          </a>
+        )}
         <a
           href={
-            '/planet/exposure/?' + locality.toString() + '&risk=spei03&year=' + Math.max(1902, Math.min(year, 2024))
+            '/planet/exposure/?' +
+            locality.toString() +
+            (variable === 'humidity'
+              ? '&risk=tmax35&year=' + air.year
+              : '&risk=spei03&year=' + Math.max(1902, Math.min(year, 2024)))
           }
         >
           Heat, drought & fires →
@@ -408,8 +460,8 @@ export default function Climate(props: DeskProps) {
           </select>
         </header>
         <p className="sub">
-          {row ? 'National series from 1901' : 'No national series'} · Cell centred on {compass(center)} from 1961 ·
-          Annual values
+          {row ? 'National series from 1901' : 'No national series'} · 0.5° CRU cell centred on {compass(center)} from
+          1961 · Annual values
         </p>
         <div className="earth-pair">
           <Series
