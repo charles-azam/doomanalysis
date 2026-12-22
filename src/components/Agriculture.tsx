@@ -350,9 +350,20 @@ export function Agriculture({ goods, places, initial }: { goods: Product[]; plac
         lens: role === 'imports' || role === 'exports' ? role : item.producer ? 'tonnes' : 'exports',
       })
     }
+    function followRoute(event: Event) {
+      const code = (event as CustomEvent<string>).detail
+      if (!goods.some((g) => g.code === code)) return
+      search('')
+      fail('')
+      setView((current) => ({ ...current, code }))
+    }
     read()
+    window.addEventListener('process-crop', followRoute)
     window.addEventListener('popstate', read)
-    return () => window.removeEventListener('popstate', read)
+    return () => {
+      window.removeEventListener('process-crop', followRoute)
+      window.removeEventListener('popstate', read)
+    }
   }, [goods, places])
   useEffect(() => {
     if (data) return
@@ -372,6 +383,7 @@ export function Agriculture({ goods, places, initial }: { goods: Product[]; plac
   }, [code, data])
   function select(next: Selection) {
     setView(next)
+    window.dispatchEvent(new CustomEvent('market-crop', { detail: next.code }))
     fail('')
     const url = new URL(location.href)
     url.searchParams.set('product', next.code)

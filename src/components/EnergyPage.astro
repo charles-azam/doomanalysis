@@ -1,4 +1,5 @@
 ---
+import ProductionMap from './ProductionMap.astro'
 import Base from '../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../styles/atlas.css'
@@ -17,6 +18,7 @@ const name=isOil?'Oil':'Energy'
 <Base active="industries" title={name} description={isOil?'Crude extraction, refinery intake, oil use, import dependence, suppliers and transit bottlenecks.':'Energy supply and losses, final consumption, import dependence and electricity generation by country.'}>
 <article class="today energy-page">
  <div class="mast"><h1>{name}</h1><a href="/industries/">All industries →</a></div>
+ <ProductionMap slug={isOil?"oil":"energy"}/>
  {!isOil&&<EnergyFlow world={world} client:load/>}
  <EnergyAtlas places={places} extra={isOil?extra:{}} world={data.WLD} isOil={isOil} client:load/>
  {isOil?<OilStudy/>:<PowerStudy/>}

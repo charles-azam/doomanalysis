@@ -1,0 +1,232 @@
+---
+import ProductionText from './ProductionText.astro'
+import { detailRoutes, routes } from '../data/production/index.ts'
+import { evidence } from '../data/production/evidence.ts'
+import { illustrations } from '../data/production/figures.ts'
+import { productionGraph } from '../data/production/recipe.ts'
+import { industryGroups } from '../data/atlas/industry-index.ts'
+import { sectorPath } from '../model/sector.ts'
+import '../styles/production.css'
+interface Props { slug: string }
+const {slug} = Astro.props
+const book = routes[slug]
+const cropCodes: Record<string,string> = {wheat:'1001',rice:'1006',soy:'1201'}
+const industries = Object.values(industryGroups).flat()
+const pages = book.map(route => ({route, nodes:productionGraph({route})}))
+---
+<section class="production" aria-label="Production process" id="production">
+  <div class="production-summary">
+    <button class="open-chain" type="button" aria-haspopup="dialog">
+      <strong>Supply chain</strong>
+      {pages.map(({route},ri)=><em hidden={ri!==0} data-caption={ri}><span class="long-caption">{route.title}</span><span class="brief-caption">{route.name}</span></em>)}
+      <span class="chain-count">{pages.length} processes<span class="long-caption"> · {pages.reduce((n,p)=>n+p.nodes.length,0)} steps</span> <b aria-hidden="true">↗</b></span>
+    </button>
+    {pages.map(({route,nodes},ri)=><div class="chain-strip" role="group" data-strip={ri} hidden={ri>0} aria-label={route.title}>
+      {nodes.slice(0,route.steps.length).map(({step:[name,who],figure},i)=>{
+        const art = illustrations[figure!]
+        return <button type="button" class="chain-stop" data-open={i} aria-haspopup="dialog" style={'--delay:'+i*.48+'s'}>
+          <svg viewBox="0 0 76 42" width="65" height="36" aria-hidden="true">
+            <path d={art[0]} />
+            {art[1] && <path class="ink" d={art[1]} />}
+          </svg>
+          <span>{name}</span><small>{who}</small>
+          {i!==route.steps.length-1 && <i aria-hidden="true"><em/></i>}
+        </button>
+      })}
+    </div>)}
+  </div>
+  <dialog class="production-window" aria-label={slug+' supply chain'}>
+  <div class="production-heading">
+    <strong>Supply chain</strong>
+    {pages.length > 1 && <div role="group" aria-label="Production routes">
+      {pages.map(({route},i) => <button type="button" aria-controls={'route-'+route.id} aria-pressed={i===0?'true':'false'} data-route={route.id}>{route.name}</button>)}
+    </div>}
+    <button class="close-chain" type="button" aria-label="Close supply chain" autofocus>Close <span aria-hidden="true">×</span></button>
+  </div>
+  {pages.map(({route,nodes},i) => (
+    <div id={'route-'+route.id} class="process-route" data-crop={slug==='agriculture'?cropCodes[route.id]:undefined} hidden={i!==0}>
+      <div class="process-subhead">
+        <h2>{route.title}</h2>
+        <span>Choose a step · Companies are examples</span>
+      </div>
+      <div class="process-graph" role="group" aria-label={route.title} style={'--cols:'+route.steps.length}
+        data-top={nodes.some(n=>n.row===1)?'yes':undefined} data-bottom={nodes.some(n=>n.row===3)?'yes':undefined}>
+        {nodes.map(({step:[name,actor],row,column,from,figure},index) => {
+          const key = 'make-'+route.id+'-'+(index+1)
+          const art = figure ? illustrations[figure] : undefined
+          return <button type="button" class:list={['process-step',row===2?'process-trunk':'process-side']}
+            style={'--col:'+column+';--row:'+row}
+            aria-pressed={index===route.focus-1?'true':'false'}
+            aria-controls={key}
+            data-step={index}>
+            {from.map(k => <i aria-hidden="true" data-from={k} class={nodes[k].row===row?'across':nodes[k].row===3?'up':'down'}></i>)}
+            {art && <svg viewBox="0 0 76 42" width="76" height="42" aria-hidden="true">
+              <path d={art[0]} />
+              {art[1] && <path class="ink" d={art[1]} />}
+            </svg>}
+            <span>{name}</span>
+            <small>{actor}</small>
+          </button>
+        })}
+      </div>
+      <div class="process-inspector" aria-live="polite" aria-atomic="true">
+        {nodes.map(({step:[label,actor,change,how,limit,refs,see]},index) => {
+          const related = industries.find(([,id])=>id===see && id!==slug)
+          const target = book.find(r=>r.id===(detailRoutes[route.id]?.[label] ?? see))
+          const links = refs.split(' ').filter(k=>!(how+limit).includes('|'+k+']')).map(k => evidence[k])
+          const key = 'make-'+route.id+'-'+(index+1)
+          return <div id={key} class="process-detail" hidden={index!==route.focus-1}>
+            <div class="process-product"><span>{label} · {actor}</span><strong>{change}</strong>
+              {target&&<a href={'#make-'+target.id+'-'+target.focus}>Explore {target.name} →</a>}
+              {see&&related&&<a href={sectorPath(see,'WLD')} data-industry={see}>{related[0]} →</a>}
+            </div>
+            <div><p><ProductionText text={how}/></p>
+              {links.length>0&&<div class="process-refs">{links.map(([publisher,href])=><a href={href}>{publisher} ↗</a>)}</div>}
+            </div>
+            <p class="process-limit"><ProductionText text={limit}/></p>
+          </div>
+        })}
+      </div>
+    </div>
+  ))}
+  </dialog>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.production')) {
+    const dialog=root.querySelector<HTMLDialogElement>('dialog')!
+    const close=root.querySelector<HTMLButtonElement>('.close-chain')!
+    const switches=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-route]'))
+    const sheets=Array.from(root.querySelectorAll<HTMLElement>('.process-route'))
+    function reveal(sheet:HTMLElement){
+      for(const s of sheets) s.hidden=s!==sheet
+      for(const part of root.querySelectorAll<HTMLElement>('[data-strip],[data-caption]')){
+        part.hidden=sheets[Number(part.dataset.strip ?? part.dataset.caption)]!==sheet
+      }
+      for(const b of switches) b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===sheet.id))
+    }
+    function select(sheet:HTMLElement,target:HTMLButtonElement){
+      const id=target.getAttribute('aria-controls')
+      for(const node of sheet.querySelectorAll<HTMLButtonElement>('[data-step]')){
+        node.setAttribute('aria-pressed',String(node===target))
+      }
+      for(const line of sheet.querySelectorAll<HTMLElement>('[data-from]')){
+        line.classList.toggle('joined',target.contains(line)||line.dataset.from===target.dataset.step)
+      }
+      for(const detail of sheet.querySelectorAll<HTMLElement>('.process-detail'))detail.hidden=detail.id!==id
+    }
+    const header=dialog.querySelector<HTMLElement>('.production-heading')!
+    function fit(sheet:HTMLElement){
+      const detail=sheet.querySelector<HTMLElement>('.process-inspector')!
+      const selected=sheet.querySelector<HTMLElement>('[data-step][aria-pressed=true]')!
+      const visible=dialog.getBoundingClientRect()
+      const room=selected.getBoundingClientRect().top-visible.top-header.offsetHeight-8
+      const delta=room < 0 ? room : Math.min(room,Math.max(0,detail.getBoundingClientRect().bottom-visible.bottom+18))
+      if(Math.abs(delta)>1)dialog.scrollBy({top:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    }
+    function open(sheet:HTMLElement, index?:number) {
+      reveal(sheet)
+      if(index!==undefined)select(sheet,sheet.querySelector<HTMLButtonElement>('[data-step="'+index+'"]')!)
+      const active=document.activeElement
+      if(!dialog.open)dialog.showModal()
+      else if(active instanceof HTMLElement && active.closest('[hidden]')){
+        sheet.querySelector<HTMLButtonElement>('[data-step][aria-pressed=true]')?.focus({preventScroll:true})
+      }
+      dialog.scrollTop=0
+      fit(sheet)
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button=>button.addEventListener('click',()=>{
+      const sheet=sheets.find(s=>!s.hidden)!
+      open(sheet,Number(button.dataset.open))
+      save(sheet)
+    }))
+    root.querySelector('.open-chain')!.addEventListener('click',()=>{
+      const sheet=sheets.find(s=>!s.hidden)!
+      open(sheet)
+      save(sheet)
+    })
+    close.addEventListener('click',()=>dialog.close())
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return
+      const r=dialog.getBoundingClientRect()
+      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()
+    })
+    dialog.addEventListener('close',()=>{
+      if(location.hash.startsWith('#make-'))history.replaceState(history.state,'',location.pathname+location.search)
+    })
+    function save(sheet:HTMLElement, syncCrop=false){
+      const target=sheet.querySelector('[data-step][aria-pressed=true]')!
+      const url=new URL(location.href)
+      const crop=sheet.dataset.crop
+      if(syncCrop && crop && url.searchParams.get('product')!==crop){
+        url.searchParams.set('product',crop)
+        window.dispatchEvent(new CustomEvent('process-crop',{detail:crop}))
+      }
+      url.hash=target.getAttribute('aria-controls')!
+      history.replaceState(history.state,'',url)
+    }
+    for (const sheet of sheets){
+      const nodes=Array.from(sheet.querySelectorAll<HTMLButtonElement>('[data-step]'))
+      const choose=(button:HTMLButtonElement)=>{
+        select(sheet,button)
+        save(sheet)
+        fit(sheet)
+      }
+      for (const [index,node] of nodes.entries()){
+        node.addEventListener('click',()=>choose(node))
+        node.addEventListener('keydown',event=>{
+          if (!['ArrowLeft','ArrowUp','ArrowDown','ArrowRight','Home','End'].includes(event.key)) return
+          event.preventDefault()
+          const next=event.key==='Home'?0:event.key==='End'?nodes.length-1:
+            (index+nodes.length+(['ArrowLeft','ArrowUp'].includes(event.key)?-1:1))%nodes.length
+          nodes[next].focus({preventScroll:true})
+          choose(nodes[next])
+        })
+      }
+      select(sheet,nodes.find(node=>node.getAttribute('aria-pressed')==='true')!)
+    }
+    switches.forEach((b,i)=>b.addEventListener('click',()=>{open(sheets[i]);save(sheets[i],true)}))
+    function restore(){
+      const target=document.getElementById(location.hash.slice(1))
+      if(!target||!root.contains(target)||!target.classList.contains('process-detail')){
+        if(dialog.open)dialog.close()
+        return
+      }
+      const sheet=target.closest<HTMLElement>('.process-route')!
+      const button=sheet.querySelector<HTMLButtonElement>('[aria-controls="'+target.id+'"]')!
+      open(sheet,Number(button.dataset.step))
+      const product=new URL(location.href).searchParams.get('product')
+      if(sheet.dataset.crop && (!product||sheets.some(s=>s.dataset.crop===product)))save(sheet,true)
+    }
+    function followCrop(code:string|null) {
+      const match=sheets.find(sheet=>sheet.dataset.crop===code)
+      if(match)reveal(match)
+      else if(sheets[0].dataset.crop)reveal(sheets[0])
+    }
+    followCrop(new URL(location.href).searchParams.get('product'))
+    window.addEventListener('market-crop',e=>followCrop((e as CustomEvent<string>).detail))
+    restore()
+
+    window.addEventListener('hashchange',restore)
+    window.addEventListener('popstate',()=>{
+      followCrop(new URL(location.href).searchParams.get('product'))
+      restore()
+    })
+    root.addEventListener('click',event=>{
+      if(!(event.target instanceof Element))return
+      const jump=event.target.closest<HTMLAnchorElement>('a[href^="#make-"]')
+      if(jump&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){
+        event.preventDefault()
+        history.replaceState(history.state,'',jump.hash)
+        restore()
+        return
+      }
+      const link=event.target.closest<HTMLAnchorElement>('[data-industry]')
+      if(!link||link.dataset.industry==='robotics')return
+      const url=new URL(link.href)
+      const country=new URLSearchParams(location.search).get('country')
+      if(country&&/^[A-Z]{3}$/.test(country))url.searchParams.set('country',country)
+      else url.searchParams.delete('country')
+      link.href=url.href
+    })
+  }
+</script>

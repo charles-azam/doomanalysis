@@ -1,0 +1,7 @@
+---
+import { evidence } from '../data/production/evidence.ts'
+import { citedText } from '../data/production/recipe.ts'
+interface Props { text: string }
+const parts = citedText({text: Astro.props.text})
+---
+{parts.map(({text,source})=>source?<a href={evidence[source][1]} title={evidence[source][0]}>{text}</a>:text)}

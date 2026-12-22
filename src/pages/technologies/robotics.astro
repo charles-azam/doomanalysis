@@ -1,4 +1,5 @@
 ---
+import ProductionMap from '../../components/ProductionMap.astro'
 import Base from '../../layouts/Base.astro'
 import { factoryEvidence, siMechanisms } from '../../data/robot-research.ts'
 import { engineeringTests, offers, lineExample } from '../../model/robot-atlas.ts'
@@ -28,6 +29,7 @@ const numbers = new Intl.NumberFormat('en-US')
       <a class="industry-home" href="/industries/">All industries →</a>
       <p>{reviewDate} &ensp; <a href="#supply">Supply map</a> · <a href={notes} download="robotics.md">Markdown</a> · <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></p>
     </header>
+    <ProductionMap slug="robotics"/>
     <RobotMarket/>
     <RobotSupply/>
     <RobotDemand/>

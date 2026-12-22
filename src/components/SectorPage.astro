@@ -6,6 +6,7 @@ import AviationStudy from './AviationStudy.astro'
 import AutomotiveStudy from './AutomotiveStudy.astro'
 import RailwaysStudy from './RailwaysStudy.astro'
 import ShippingStudy from './ShippingStudy.astro'
+import ProductionMap from './ProductionMap.astro'
 import Base from '../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../styles/atlas.css'
@@ -38,6 +39,7 @@ const legacy=slug==='aluminium'?undefined:industries.find(s=>s.slug===slug)?.mea
      document.currentScript.parentElement.setAttribute('data-sector-selection','')
  </script>
  <div class="mast"><h1>{name}</h1><a href="/industries/">All industries →</a></div>
+ <ProductionMap slug={slug}/>
  <SectorAtlas slug={slug} ocean={ocean} places={snapshot(slug)} world={{history:history.WLD,trade:Object.fromEntries(sectors[slug].goods.map(k=>[k,trade.WLD[k]]))}} extra={other} client:load/>
  {slug==='shipping'?<ShippingStudy/>:slug==='aviation'?<AviationStudy/>:slug==='automotive'?<AutomotiveStudy/>:slug==='railways'?<RailwaysStudy/>:slug==='solar'||slug==='wind'||slug==='batteries'?<GenerationStudy slug={slug}/>:isProcess(slug)?<ProcessStudy slug={slug}/>:slug==='steel'||slug==='fertilizers'?<ProductionStudy slug={slug}/>:minerals||chips?<MaterialsStudy chips={chips}/>:<FuelStudy slug={slug}/>}
  {legacy&&<details class="notes"><summary>{slug==='batteries'?'Additional rankings · Lithium, nickel and copper mining':chips?'Company rankings · Foundries, DRAM & high-bandwidth memory':'Additional rankings · Generation, wind capacity & use per person'}</summary>

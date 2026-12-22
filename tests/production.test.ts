@@ -1,0 +1,133 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { detailRoutes, routes } from '../src/data/production/index.ts'
+import { evidence } from '../src/data/production/evidence.ts'
+import { illustrations } from '../src/data/production/figures.ts'
+import { industryGroups } from '../src/data/atlas/industry-index.ts'
+import { citedText, productionGraph } from '../src/data/production/recipe.ts'
+
+const slugs = Object.values(industryGroups)
+  .flat()
+  .map(([, slug]) => slug)
+test('Every industry and the metals comparison offer multiple detailed production routes', () => {
+  assert.deepEqual(Object.keys(routes).sort(), [...slugs, 'steel-copper'].sort())
+  for (const [page, list] of Object.entries(routes)) {
+    assert.ok(list.length >= 3, page)
+    assert.ok(list.reduce((total, route) => total + productionGraph({ route }).length, 0) >= 18, page)
+    assert.equal(new Set(list.map((r) => r.name)).size, list.length)
+    assert.equal(new Set(list.map((r) => r.id)).size, list.length)
+    for (const route of list) {
+      const nodes = productionGraph({ route })
+      assert.ok(route.steps.length >= 5 && route.focus >= 1 && route.focus <= route.steps.length, route.id)
+      assert.equal(nodes.length, new Set(nodes.map((n) => [n.column, n.row].join('/'))).size, route.id)
+      assert.equal(route.figures.split(' ').length, route.steps.length)
+      for (const [i, { column, row, from, figure }] of nodes.entries()) {
+        assert.ok(column > 0 && column <= route.steps.length, route.id)
+        if (row === 2) assert.ok(figure && illustrations[figure]?.[0].startsWith('M'), figure)
+        for (const prev of from) {
+          const before = nodes[prev]
+          // Every arrow spans one gutter in landscape and portrait.
+          if (before.row === row) assert.equal(before.column, column - 1)
+          else {
+            assert.equal(before.column, column)
+            assert.equal(Math.abs(before.row - row), 1)
+          }
+        }
+        if (row !== 2 && !from.length)
+          assert.ok(
+            nodes.some((n) => n.from.includes(i)),
+            route.id,
+          )
+      }
+      const seen = new Set<number>([0])
+      for (const _ of nodes)
+        nodes.forEach((node, i) => {
+          for (const f of node.from)
+            if (seen.has(f) || seen.has(i)) {
+              seen.add(i)
+              seen.add(f)
+            }
+        })
+      assert.equal(seen.size, nodes.length, route.id)
+    }
+  }
+})
+test('Each stage has a mechanism, limit, cited evidence and valid destinations', () => {
+  const used = new Set<string>()
+  for (const list of Object.values(routes))
+    for (const route of list) {
+      for (const {
+        step: [name, who, output, how, limit, refs, next],
+      } of productionGraph({ route })) {
+        assert.ok(name && who && output.includes('→') && how.length > 45 && limit.length > 30, route.id + ' / ' + name)
+        if (next) assert.ok(slugs.includes(next) || list.some((r) => r.id === next), next)
+        const keys = refs.split(' ')
+        for (const key of keys) {
+          used.add(key)
+          assert.ok(evidence[key]?.[0], name + ' / ' + key)
+          assert.equal(new URL(evidence[key][1]).protocol, 'https:')
+        }
+        for (const text of [how, limit]) {
+          const spans = citedText({ text })
+          for (const { text: part, source } of spans) {
+            assert.doesNotMatch(part, /[\[\]|]/)
+            if (source) assert.ok(keys.includes(source), source)
+          }
+        }
+      }
+    }
+  assert.deepEqual([...used].sort(), Object.keys(evidence).sort())
+})
+test('Logic fabrication and packaging require separate suppliers. Soy meal branches at crushing.', () => {
+  const nodes = productionGraph({ route: routes.semiconductors[0] })
+  const inputs = (stage: string) => nodes.find((n) => n.step[0] === stage)?.from.map((i) => nodes[i].step[0])
+  assert.deepEqual(inputs('Wafer fab'), ['Wafers', 'Photomasks', 'Lithography'])
+  assert.deepEqual(inputs('Packaging'), ['Wafer fab', 'Stacked memory', 'Substrate'])
+  assert.deepEqual(
+    routes.semiconductors.map((r) => r.id),
+    ['accelerator', 'wafer', 'hbm'],
+  )
+  assert.deepEqual(
+    routes.agriculture.map((r) => r.id),
+    ['wheat', 'rice', 'soy'],
+  )
+  const beans = productionGraph({ route: routes.agriculture[2] })
+  const crusher = beans.findIndex((n) => n.step[0] === 'Crushing')
+  assert.deepEqual(
+    beans.filter((n) => n.from.includes(crusher)).map((n) => n.step[0]),
+    ['Refining', 'Soy meal'],
+  )
+})
+
+test('Every cross-reference can open another process from that exact step', () => {
+  for (const [source, targets] of Object.entries(detailRoutes)) {
+    const books = Object.values(routes).filter((book) => book.some((r) => r.id === source))
+    assert.ok(books.length, source)
+    for (const [label, target] of Object.entries(targets)) {
+      const route = books[0].find((r) => r.id === source)!
+      assert.equal(productionGraph({ route }).filter((n) => n.step[0] === label).length, 1, source + ' / ' + label)
+      assert.ok(
+        books.some((book) => book.some((r) => r.id === target)),
+        source + ' → ' + target,
+      )
+    }
+  }
+})
+test('Important plant inputs and separately recovered outputs keep their direction', () => {
+  for (const [industry, id, from, to] of [
+    ['forestry', 'kraft', 'Washing', 'Black liquor'],
+    ['copper', 'secondary', 'Clean scrap', 'Anode casting'],
+    ['oil', 'cracking', 'Fractionator', 'Gas separation'],
+    ['batteries', 'electrodes', 'Active powder', 'Coating'],
+    ['water', 'osmosis', 'Membranes', 'Pressure recovery'],
+    ['steel', 'flat-steel', 'Blast furnace', 'Blast furnace slag'],
+    ['electricity', 'hvdc', 'Platform', 'Rectifier'],
+  ]) {
+    const nodes = productionGraph({ route: routes[industry].find((r) => r.id === id)! })
+    const dest = nodes.find((n) => n.step[0] === to)
+    assert.ok(
+      dest?.from.some((index) => nodes[index].step[0] === from),
+      industry + ' / ' + from + ' → ' + to,
+    )
+  }
+})
