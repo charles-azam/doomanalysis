@@ -29,7 +29,23 @@ export type CensusRecord = {
 }
 export type CountryCensus = Partial<Record<Topic, CensusRecord[]>>
 export type CensusBook = Record<string, CountryCensus>
-export type CensusIndex = Record<string, Partial<Record<Topic, { dates: number[]; labels: string[] }>>>
+export type CensusPanel = {
+  dates: number[]
+  labels: string[]
+  latest?: {
+    counts: number[]
+    base?: number
+    scope: string
+    caution?: string
+    household?: boolean
+  }
+}
+export type CensusIndex = Record<string, Partial<Record<Topic, CensusPanel>>>
+type ArchiveField = { url: string; date?: string; question: string; territory?: string }
+export type CensusSources = {
+  version: string
+  countries: Record<string, Record<'language' | 'ethnicity', ArchiveField[]>>
+}
 export const areas = ['All areas', 'Urban', 'Rural']
 export const sexes = ['Both sexes', 'Male', 'Female']
 
@@ -45,7 +61,21 @@ export function catalogue({ book }: { book: CensusBook }): CensusIndex {
       const dates = [...new Set(reports.map((report) => report.year))].sort((a, b) => b - a)
       const latest = reports.filter((report) => report.year === dates[0])
       const labels = new Set(latest.flatMap((report) => report.groups['00'].rows.map(([label]) => label)))
-      index[id][topic] = { dates, labels: Array.from(labels) }
+      const panel: CensusPanel = { dates, labels: Array.from(labels) }
+      if (latest.length === 1) {
+        const report = latest[0]
+        const group = report.groups['00']
+        if (labels.size !== group.rows.length) throw Error('Ambiguous census label in ' + id + ' / ' + topic)
+        const facts = tableFacts({ group, id, topic, year: report.year })
+        panel.latest = {
+          counts: group.rows.map(([, value]) => value),
+          base: facts.total,
+          scope: censusScope({ report, topic }),
+          caution: facts.caution,
+          household: facts.household || undefined,
+        }
+      }
+      index[id][topic] = panel
     }
   }
   return index
@@ -104,24 +134,105 @@ export function countLabel(value?: number | null) {
 export function tableFacts({ group, id, topic, year }: { group: CensusGroup; id: string; topic: Topic; year: number }) {
   const total = group.basis?.[1]
   const sum = group.rows.reduce((value, row) => value + row[1], 0)
+  const codes = [...group.notes, ...(group.basis?.[3] ?? [])]
+  const has = (...keys: number[]) => keys.some((n) => codes.includes(n))
   // The 2020 Singapore language total differs from the sum and the 15+ base
   // in the religion table. Keep the published counts without inferring a base.
   const disputed = id === 'SGP' && year === 2020 && topic === 'language'
-  const household = id === 'PHL' && topic === 'language' && group.notes.includes(69)
-  const denominator = disputed ? undefined : total
+  const household = id === 'PHL' && topic === 'language' && has(69)
+  // A published total may count responses even when the displayed rows sum
+  // to exactly 100%. These note numbers belong to the pinned UN tables 26–28.
+  const mismatched = (topic === 'language' && has(13, 95)) || (topic === 'ethnicity' && has(9, 23, 96))
+  const multiple =
+    topic === 'language'
+      ? has(13, 14, 32, 40, 42, 43, 95, 116, 118)
+      : topic === 'ethnicity'
+        ? has(9, 14, 23, 41, 42, 65, 96)
+        : has(51)
+  const denominator = disputed || mismatched ? undefined : total
   const coverage = share({ count: sum, total: denominator })
   const note = disputed
     ? 'The published language base conflicts with the separate resident total for ages 15+. Shares withheld.'
-    : total == null
-      ? 'No total supplied. Counts only.'
-      : coverage == null
-        ? 'No positive denominator.'
-        : coverage > 100.5
-          ? 'Categories overlap or allow multiple answers.'
-          : coverage < 99.5
-            ? 'Listed categories cover only part of the total.'
-            : ''
-  return { total, denominator, sum, coverage, note, household }
+    : mismatched
+      ? 'Multiple responses. The published total cannot be used for a population share.'
+      : total == null
+        ? 'No total supplied. Counts only.'
+        : coverage == null
+          ? 'No positive denominator.'
+          : multiple
+            ? 'Categories can overlap. The source allows multiple answers.'
+            : coverage > 100.5
+              ? 'The sum exceeds the base. Some rows may overlap.'
+              : coverage < 99.5
+                ? 'Listed categories cover only part of the total.'
+                : ''
+  const caution = disputed
+    ? 'Conflicting total'
+    : household
+      ? 'Households'
+      : mismatched || multiple
+        ? 'Multiple answers'
+        : coverage == null
+          ? 'No usable base'
+          : coverage > 100.5
+            ? 'Sum above base'
+            : coverage < 99.5
+              ? 'Sum below base'
+              : undefined
+  return { total, denominator, sum, coverage, note, household, caution }
+}
+
+// Short labels index the national footnotes. Where no question is documented
+// the only claim is the survey or census population specified in the record.
+const questionNotes: Record<Topic, [number[], string][]> = {
+  language: [
+    [[5], 'Indigenous speakers'],
+    [[6, 42, 48, 124], 'Mother tongue'],
+    [[16], 'Usual language'],
+    [[44], 'Scheduled languages'],
+    [[58], 'Indigenous languages'],
+    [[69, 95], 'Language at home'],
+    [[101], 'Literacy'],
+    [[40, 43, 103, 116], 'Spoken languages'],
+    [[118], 'Main languages'],
+    [[39], 'Ghanaians by birth or dual citizenship'],
+    [[41], 'Nationals'],
+    [[108], 'Citizens and permanent residents'],
+    [[3, 24, 54, 127], 'Ages 5+'],
+    [[19, 67, 68, 102], 'Ages 3+'],
+    [[55], 'Ages 10+'],
+    [[37, 107, 110, 117, 120], 'Ages 15+'],
+  ],
+  ethnicity: [
+    [[9, 22, 127], 'Ancestry'],
+    [[11], 'Minority population'],
+    [[30], 'Nationality'],
+    [[38], 'Ghanaians by birth or dual citizenship'],
+    [[46, 61], 'Nationals'],
+    [[66], 'Niger population'],
+    [[123], 'Ugandan population'],
+    [[62], 'Nationality or ethnic group'],
+    [[96], 'Self-identification'],
+    [[103], 'Citizens and permanent residents'],
+    [[72], 'Ages 12+'],
+  ],
+  religion: [
+    [[24], 'Register'],
+    [[28, 49], 'Nationals'],
+    [[69], 'Korean population'],
+    [[89], 'Palestinian population'],
+    [[83], 'Citizens and permanent residents'],
+    [[55], 'Ages 5+'],
+    [[98], 'Ages 6+'],
+    [[12], 'Ages 12+'],
+    [[18, 82, 94, 95], 'Ages 15+'],
+  ],
+}
+export function censusScope({ report, topic }: { report: CensusRecord; topic: Topic }) {
+  const group = report.groups['00']
+  const codes = [...group.notes, ...(group.basis?.[3] ?? [])]
+  const notes = questionNotes[topic].filter(([ids]) => ids.some((n) => codes.includes(n))).map(([, label]) => label)
+  return notes.length ? notes.join(' · ') : kindOfReport({ report })
 }
 
 export function latestScale() {
@@ -136,7 +247,7 @@ export type Survey = {
   answers: Record<Topic | TopicOfContact | 'second', Answer[]>
 }
 export type Eurobarometer = Record<string, Survey>
-export type CommunitiesIndex = { index: CensusIndex; surveys: Eurobarometer }
+export type CommunitiesIndex = { index: CensusIndex; surveys: Eurobarometer; sources: CensusSources }
 export const surveyFile = (answer: Answer) =>
   'https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=' +
   (answer.page < 100 ? 92141 : 88635) +

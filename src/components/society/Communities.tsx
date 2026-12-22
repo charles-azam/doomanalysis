@@ -34,9 +34,9 @@ export default function Communities(desk: DeskProps) {
   )
   const result = useData<CommunitiesIndex>('communities')
   if (!result.data) return <Waiting {...result} label="community surveys" />
-  const { index, surveys } = result.data
+  const { index, surveys, sources } = result.data
   const country = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
-  const census = <Census key="census" desk={desk} index={index} />
+  const census = <Census key="census" desk={desk} index={index} sources={sources} />
   const contacts = <Contacts key="contacts" desk={desk} surveys={surveys} />
   const cases = <CommunityStudies key="cases" id={desk.id} />
   const hasSurvey = !!surveys[desk.id]

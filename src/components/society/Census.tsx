@@ -1,15 +1,16 @@
 import TableScroll from './TableScroll.tsx'
+import { ArchivedField, CensusUnits, MatchCountries, MatchDates } from './CensusRows.tsx'
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { figure, share } from '../../model/society/figures.ts'
+import { censusMatch, censusScale, censusUnit, censusValue, type CensusMatch } from '../../model/society/censusRows.ts'
 import {
   areas,
   availableTopics,
   countLabel,
   kindOfReport,
-  latestScale,
   reportFor,
   reportLabel,
   sexes,
@@ -20,6 +21,7 @@ import {
   unTable,
   type CensusIndex,
   type CensusRecord,
+  type CensusSources,
   type CountryCensus,
   type Topic,
 } from '../../model/society/communities.ts'
@@ -188,6 +190,9 @@ function Report({
   const dates = reports.length > 1
   return (
     <>
+      {label && (
+        <MatchDates key={label} {...{ id, topic, label, reports }} selected={slice === '00' ? report.code : ''} />
+      )}
       {(dates || options.length > 1) && (
         <div className="community-options">
           {dates && (
@@ -234,31 +239,66 @@ function Report({
   )
 }
 
-function TermFilter({ labels, label, topic }: { labels: Map<string, number>; label: string; topic: Topic }) {
+function TermFilter({
+  labels,
+  label,
+  topic,
+  local,
+}: {
+  labels: Map<string, number>
+  label: string
+  topic: Topic
+  local?: string[]
+}) {
   const repeated = [...labels.entries()]
     .filter(([name, n]) => n > 1 || name === label)
     .sort((a, b) => a[0].localeCompare(b[0], 'en'))
+  const distinct = local
+    ?.filter((name) => name !== label && labels.get(name) === 1)
+    .sort((a, b) => a.localeCompare(b, 'en'))
   return (
     <select
       className="census-filter"
       aria-label="Find an exact label in the latest national tables"
       value={label}
-      onChange={(e) => updateQuery({ topic, label: e.target.value, first: 'census' })}
+      onChange={(e) => updateQuery({ ...clearScope, topic, label: e.target.value, first: 'census' })}
     >
-      <option value="">All labels</option>
+      <option value="">Map an exact label</option>
       {repeated.map(([name, n]) => (
         <option key={name} value={name}>
           {name} · {n}
         </option>
       ))}
+      {!!distinct?.length && (
+        <optgroup label="This place only">
+          {distinct.map((name) => (
+            <option key={name} value={name}>
+              {name} · 1
+            </option>
+          ))}
+        </optgroup>
+      )}
     </select>
   )
 }
 
-export default function Census({ desk, index }: { desk: DeskProps; index: CensusIndex }) {
+export default function Census({
+  desk,
+  index,
+  sources,
+}: {
+  desk: DeskProps
+  index: CensusIndex
+  sources: CensusSources
+}) {
   const query = useQuery()
   const { id, countries } = desk
   const { topic, label, labels } = availableTopics({ index, id, query })
+  const example = [...labels]
+    .filter(([name]) => name !== 'Other' && name !== 'Unknown' && name !== 'Not stated')
+    .sort((a, b) => b[1] - a[1])[0]
+  const unit = censusUnit({ label, query })
+  const scale = censusScale({ unit })
   const country = countries.find((c) => c.id === id)?.name ?? id
   const local = index[id]
   const file = useData<CountryCensus>(local ? 'census/' + id : undefined)
@@ -266,21 +306,31 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
   const year = local?.[topic]?.dates[0]
   const [preview, show] = useState<string>()
   const select = (next: string) => {
-    if (next === id) return
-    desk.choose(next)
+    if (next !== id) desk.choose(next)
     updateQuery({ ...clearScope, topic, first: 'census' })
   }
-  const marks: Mark[] = countries.map((country) => {
+  const marks: (Mark & { reading: CensusMatch })[] = countries.map((country) => {
     const data = index[country.id]?.[topic]
-    const match = data && (!label || data.labels.includes(label))
+    const reading = censusMatch({ panel: data, label })
+    const value = reading[unit]
     return {
       ...country,
-      value: match ? data.dates[0] : undefined,
-      label: match ? String(data.dates[0]) : data ? 'No matching label' : 'No return',
-      detail: data ? data.labels.length + ' labels · ' + data.dates.join(' · ') : undefined,
+      reading,
+      value,
+      label:
+        value != null ? censusValue({ value, unit }) : (reading.caution ?? (data ? 'No matching label' : 'No return')),
+      detail:
+        label && reading.match
+          ? [unit === 'year' ? null : reading.year, reading.scope, value == null ? null : reading.caution]
+              .filter(Boolean)
+              .join(' · ')
+          : data
+            ? data.labels.length + ' labels · ' + data.dates.join(' · ')
+            : undefined,
     }
   })
-  const list = marks.filter((m) => m.value != null)
+  const list = marks.filter((m) => m.reading.match)
+  const mapped = list.filter((row) => row.value != null).length
   const changeTopic = (topic: string) => updateQuery({ ...clearScope, topic, label: null, first: 'census' })
   return (
     <section id="census" className="community-block">
@@ -294,16 +344,17 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
               </option>
             ))}
           </select>
-          <TermFilter label={label} labels={labels} topic={topic} />
+          <TermFilter label={label} labels={labels} topic={topic} local={local?.[topic]?.labels} />
+          {label && <CensusUnits unit={unit} />}
         </div>
       </div>
       <p className="sub">
-        <a href={unTable(topic)}>UN Statistics Division</a> · Latest census or survey year · {list.length} of{' '}
-        {countries.length} places
+        <a href={unTable(topic)}>UN Statistics Division</a> · Latest return by place · {mapped} of{' '}
+        {label ? list.length + ' matches mapped' : countries.length + ' places'}
         {label && (
           <>
             {' '}
-            with “{label}”{' '}
+            · “{label}”{' '}
             <button type="button" className="census-term" onClick={() => updateQuery({ label: null })}>
               Clear
             </button>
@@ -314,43 +365,60 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
         <div>
           <AtlasMap
             marks={marks}
-            title={topicNames[topic] + ' · latest year in UNdata'}
-            scale={latestScale()}
+            title={label ? label + ' · ' + scale.unit : topicNames[topic] + ' · latest year in UNdata'}
+            scale={scale}
             interactive
             chosen={id}
             onPick={select}
             preview={preview}
           />
           <p className="soc-caption">
-            {label
-              ? 'Grey includes places without this exact wording. A missing label cannot establish a zero count.'
-              : 'Superscripts count places using that exact label in their latest return. Select a label to find them.'}
+            {label ? (
+              'Same wording, different questions and dates. Grey includes unmatched labels and withheld values.'
+            ) : (
+              <>
+                Choose a label to map its count and share.{' '}
+                {example && (
+                  <button
+                    type="button"
+                    className="census-term"
+                    onClick={() =>
+                      updateQuery({ ...clearScope, label: example[0], topic, censusUnit: 'count', first: 'census' })
+                    }
+                  >
+                    {example[0]} · {example[1]} places →
+                  </button>
+                )}
+              </>
+            )}
           </p>
-          <details className="soc-notes" open={Boolean(label)}>
-            <summary>
-              {label ? 'Places reporting “' + label + '”' : 'Browse by place and year'} · {list.length}
-            </summary>
-            <TableScroll
-              label="countries with census records"
-              className="scroll census-places"
-              onPointerLeave={() => show(undefined)}
-            >
-              {list.map((m) => (
-                <button
-                  type="button"
-                  key={m.id}
-                  onClick={() => select(m.id)}
-                  aria-pressed={id === m.id}
-                  onPointerEnter={() => show(m.id)}
-                  onFocus={() => show(m.id)}
-                  onBlur={() => show(undefined)}
-                >
-                  <span>{m.name}</span>
-                  <small>{m.label}</small>
-                </button>
-              ))}
-            </TableScroll>
-          </details>
+          {label ? (
+            <MatchCountries key={unit + topic} rows={list} {...{ id, topic, select, show, unit, label }} />
+          ) : (
+            <details className="soc-notes">
+              <summary>Browse by place and year · {list.length}</summary>
+              <TableScroll
+                label="countries with census records"
+                className="scroll census-places"
+                onPointerLeave={() => show(undefined)}
+              >
+                {list.map((m) => (
+                  <button
+                    type="button"
+                    key={m.id}
+                    onClick={() => select(m.id)}
+                    aria-pressed={id === m.id}
+                    onPointerEnter={() => show(m.id)}
+                    onFocus={() => show(m.id)}
+                    onBlur={() => show(undefined)}
+                  >
+                    <span>{m.name}</span>
+                    <small>{m.label}</small>
+                  </button>
+                ))}
+              </TableScroll>
+            </details>
+          )}
           <p className="soc-credit">
             Survey populations and questions vary.{' '}
             {topic === 'ethnicity'
@@ -368,6 +436,11 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
           <h3>
             {country} · {topicNames[topic]}
           </h3>
+          {label && year && !local?.[topic]?.labels.includes(label) && (
+            <p className="soc-caption">
+              No exact “{label}” row in {year}.
+            </p>
+          )}
           {year && !file.data ? (
             <Waiting {...file} label={country + ' census tables'} />
           ) : reports ? (
@@ -377,6 +450,7 @@ export default function Census({ desk, index }: { desk: DeskProps; index: Census
               No {topicNames[topic].toLowerCase()} table for {country} in this UN release.
             </p>
           )}
+          <ArchivedField {...{ id, topic, sources }} />
           {local && topics.some((t) => t !== topic && local[t]) && (
             <div className="census-also">
               {topics

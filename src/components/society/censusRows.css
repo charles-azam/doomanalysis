@@ -1,0 +1,49 @@
+.soc-data .scroll.census-matches {
+  max-height: 15.5rem;
+  margin-top: 0.55rem;
+}
+.soc-data .census-matches th small {
+  display: block;
+  font-weight: normal;
+  line-height: 1.15;
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+.soc-data .census-matches thead th:first-child {
+  width: 35%;
+}
+.soc-data .census-matches tbody td {
+  vertical-align: top;
+}
+.soc-data .census-history {
+  margin: 0.5rem 0 0.8rem;
+  border-bottom: 1px solid var(--fine);
+}
+.soc-data .census-history .scroll.census-matches {
+  max-height: 11rem;
+}
+.soc-data .census-history .census-matches thead th:first-child {
+  width: 40%;
+}
+.soc-data .census-sources {
+  margin-top: 0.55rem;
+}
+@media (max-width: 625px) {
+  .soc-data .census-matches table :is(th, td) {
+    font-size: clamp(0.75rem, 3.6vw, 0.94rem);
+  }
+  .soc-data .census-matches th small {
+    font-size: 0.76rem;
+  }
+  .soc-data .census-matches .order-heading {
+    white-space: normal;
+  }
+  .soc-data .census-matches thead th:first-child {
+    width: 30%;
+    min-width: 4.2rem;
+  }
+  .soc-data .community-options select[aria-label='National table map measure'] {
+    grid-column: 1/-1;
+    max-width: 100%;
+  }
+}
