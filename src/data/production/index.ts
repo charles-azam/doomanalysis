@@ -12,47 +12,105 @@ import { phosphate, clinkering, placing, pet, cartons } from './products.ts'
 import { walking, grasp, drive, electrodes, recycling, blade, moduleLine, solarPower } from './machines.ts'
 import { jetFuel, terminal, bulk, chilled, propulsion, turbofan, wingLine } from './logistics.ts'
 
-export const routes: Record<string, Route[]> = {
-  semiconductors: chips,
-  robotics: [robotics, grasp, walking],
-  agriculture: farm,
-  energy: [energy, geothermal, pumped],
-  oil: [oil, cracking, jetFuel],
-  nuclear: [nuclear, pwr, cooling],
-  'natural-gas': [gasRoute, combined, reforming],
-  coal: [coalRoute, ovens, steel],
-  'oil-gas-coal': [oil, gasRoute, coalRoute],
-  solar: [solar, moduleLine, solarPower],
-  wind: [wind, blade, hvdc],
-  electricity: [electricity, hvdc, pumped],
-  steel: [steel, ovens, arc],
-  copper: [copper, leaching, secondary],
-  'steel-copper': [steel, copper, arc, secondary],
-  plastics: [plastics, pet, cartons],
-  cement: [cement, clinkering, placing],
-  aluminium: [aluminium, bayer, remelt],
-  'critical-minerals': [minerals, separation, drive],
-  fertilizers: [fertilizers, reforming, phosphate],
-  batteries: [batteries, electrodes, recycling],
-  transport: [transport, bulk, chilled],
-  automotive: [automotive, drive, batteries],
-  aviation: [aviation, turbofan, wingLine],
-  railways: [rail, bulk, terminal],
-  shipping: [shipping, terminal, propulsion],
-  forestry: [forestry, kraft, recovery],
-  water: [water, osmosis, wastewater],
-}
+import { airlift, shipyard, satcom, depot } from './defense.ts'
+import { hydro, bwr, landwind, solarHeat, heatPump, gridCell } from './generation.ts'
+import { milkLine, aquifer, potash, pellets, washCoal, directIron, extrusion, blend } from './primary.ts'
+import {
+  siliconCarbide,
+  proteus,
+  moulding,
+  lithiumBrine,
+  hybrid,
+  electricRail,
+  conversionFreight,
+  gasShip,
+  autoRobot,
+  renewDiesel,
+  furnaceHeat,
+  electrolysis,
+} from './alternatives.ts'
 
+// Group methods by what the reader is trying to understand. Details of one
+// process live alongside alternatives without implying they make the same product.
+export const routeGroups: Record<string, Record<string, Route[]>> = {
+  semiconductors: { Products: [chips[0], chips[2], siliconCarbide], Fabrication: [chips[1]] },
+  robotics: { Machines: [robotics, autoRobot, proteus], Capabilities: [grasp, walking] },
+  defense: { Programmes: [airlift, shipyard, satcom], Sustainment: [depot] },
+  agriculture: {
+    Products: [...farm, milkLine],
+    Inputs: [fertilizers, phosphate, potash],
+    Distribution: [bulk, chilled],
+  },
+  energy: {
+    Electricity: [energy, coalRoute, nuclear, hydro, landwind, wind, solar, solarHeat, geothermal],
+    Heat: [heatPump, furnaceHeat, pellets],
+    Fuels: [oil, gasRoute, renewDiesel, electrolysis],
+    Storage: [pumped, gridCell],
+  },
+  electricity: {
+    Networks: [electricity, hvdc],
+    Generation: [combined, coalRoute, nuclear, hydro, landwind, wind, solar, solarHeat, geothermal],
+    Storage: [pumped, gridCell],
+  },
+  oil: { Products: [oil, jetFuel, renewDiesel], Refining: [cracking] },
+  nuclear: { 'Fuel supply': [nuclear], 'Reactor designs': [pwr, bwr], 'Heat rejection': [cooling] },
+  'natural-gas': { Distribution: [gasRoute, gasShip], Uses: [combined, furnaceHeat, reforming, plastics] },
+  coal: { Uses: [coalRoute, ovens], Preparation: [washCoal], Downstream: [steel] },
+  'oil-gas-coal': { Fuels: [oil, gasRoute, coalRoute], 'Industrial uses': [plastics, reforming, ovens] },
+  solar: { Generation: [solar, solarHeat], Components: [moduleLine, solarPower], Storage: [gridCell] },
+  wind: { Sites: [wind, landwind], Components: [blade, hvdc, minerals] },
+  steel: { Steelmaking: [steel, arc, directIron], Inputs: [ovens] },
+  copper: { Production: [copper, leaching, secondary], Uses: [drive, hvdc] },
+  'steel-copper': { Steel: [steel, arc, directIron], Copper: [copper, secondary, leaching] },
+  plastics: { Products: [plastics, moulding], Recycling: [pet, cartons] },
+  cement: { Binders: [cement, blend], Production: [clinkering, placing] },
+  aluminium: { Products: [aluminium, extrusion], Inputs: [bayer, remelt] },
+  'critical-minerals': {
+    Materials: [minerals, lithiumBrine, copper],
+    Refining: [separation],
+    Demand: [drive, batteries],
+  },
+  fertilizers: { Nutrients: [fertilizers, phosphate, potash], 'Hydrogen supply': [reforming, electrolysis] },
+  batteries: { Applications: [batteries, gridCell, electricRail], Production: [lithiumBrine, electrodes, recycling] },
+  transport: {
+    Freight: [transport, bulk, chilled, gasShip, conversionFreight],
+    Passengers: [electricRail, automotive, aviation],
+  },
+  automotive: { Vehicles: [automotive, hybrid], Subsystems: [drive, batteries], Factory: [autoRobot] },
+  aviation: {
+    Aircraft: [aviation, conversionFreight, airlift],
+    Components: [turbofan, wingLine],
+    Service: [jetFuel, depot],
+  },
+  railways: { Services: [rail, bulk, electricRail], Interchange: [terminal] },
+  shipping: { Cargo: [shipping, gasShip], Operations: [terminal, propulsion], Shipbuilding: [shipyard] },
+  forestry: { Products: [forestry, kraft, pellets], 'Chemical recovery': [recovery] },
+  water: { Supply: [water, aquifer, osmosis], Treatment: [wastewater] },
+}
+export const routes: Record<string, Route[]> = Object.fromEntries(
+  Object.entries(routeGroups).map(([slug, groups]) => [slug, Object.values(groups).flat()]),
+)
 // A stage can be opened up as another diagram on the same page.
 // An industry link is independent of this, e.g. a battery in the car has both.
 export const detailRoutes: Record<string, Record<string, string>> = {
+  wheat: { Nitrogen: fertilizers.id, 'Grain elevator': bulk.id },
+  milkLine: { 'Cold chain': chilled.id },
+  landwind: { Rotor: blade.id },
+  bwr: { Condenser: cooling.id },
+  hybrid: { 'Electric drive': drive.id },
+  directIron: { Melting: arc.id },
+  solarPower: { 'Storage option': gridCell.id },
+  electricRail: { 'Battery section': batteries.id },
+  reforming: { 'Alternative feed': electrolysis.id, Synthesis: fertilizers.id },
+  electrolysis: { Ammonia: fertilizers.id },
+  conversionFreight: { 'Used aircraft': aviation.id },
   joint: { 'Touch sensing': grasp.id, 'Servo motor': grasp.id, Simulation: walking.id, Validation: walking.id },
   refinery: { Conversion: cracking.id, 'Other cuts': jetFuel.id },
   reactor: { Reactor: pwr.id, 'Turbine hall': pwr.id },
   pwr: { Condenser: cooling.id, 'Cooling loop': cooling.id },
   cooling: { 'Heat exchange': pwr.id },
-  lng: { 'Gas turbine': combined.id, Processing: reforming.id },
-  steam: { 'Coking coal': ovens.id },
+  lng: { 'LNG carrier': gasShip.id, 'Gas turbine': combined.id, Processing: reforming.id },
+  steam: { 'Coking coal': ovens.id, 'Coal mine': washCoal.id },
   ovens: { Ironmaking: steel.id },
   pv: { Module: moduleLine.id, Inverter: solarPower.id, Transmission: solarPower.id },
   offshore: { Rotor: blade.id, Transmission: hvdc.id, Substation: hvdc.id },

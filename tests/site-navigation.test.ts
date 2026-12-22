@@ -20,7 +20,7 @@ test('Main navigation is stable, with the full atlas and the forecasts one level
 })
 
 test('Every industry sheet has a single place in the index, including the original Robotics address', () => {
-  const sheets = new Set([...Object.keys(sectors), ...markets.map((m) => m.slug), 'energy', 'oil', 'robotics'])
+  const sheets = new Set([...Object.keys(sectors), ...markets.map((m) => m.slug), 'energy', 'oil', 'robotics', 'defense'])
   sheets.delete('steel-copper') // A comparison beside the market leaders table.
   const entries = Object.values(industryGroups).flat()
   assert.deepEqual(entries.map(([, slug]) => slug).sort(), [...sheets].sort())
@@ -37,6 +37,7 @@ test('Search crosses sections without attaching selected countries to global pag
     const first = (input: string) => find({ input, url }).items[0]?.href
     assert.equal(first('Economy'), '/economy/' + url.search)
     assert.equal(first('Robotics'), '/technologies/robotics/')
+    assert.equal(first('France defense'), '/industries/defense/?country=FRA')
     assert.equal(first('France steel'), '/industries/steel/?country=FRA')
     for (const { title, href } of futurePages) assert.equal(first(title), href, title)
     assert.equal(first('Futures'), '/')

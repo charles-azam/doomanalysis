@@ -1,5 +1,155 @@
 // Each stage links to the relevant technical sources and producer examples.
 export const evidence: Record<string, [string, string]> = {
+  apeng: [
+    'Europrop International',
+    'https://www.europrop-int.com/press-release/europrop-delivers-engines-for-first-production-a400m/',
+  ],
+  occ1: ['OCCAR', 'https://occar.int/news/a400m-engine-support-step-2-contract-signed'],
+  apm: [
+    'Airbus · Belgium',
+    'https://www.airbus.com/sites/g/files/jlcbta136/files/7da9f37edd83e598ddd4c4e5277f0431_EN-Delivery-ferry-flight-A400M-MSN106-Belgium.pdf#page=1',
+  ],
+  apm1: [
+    'Airbus · Spain',
+    'https://www.airbus.com/sites/g/files/jlcbta136/files/e4c541c01c3c5a08a9005cfa1e4961e1_msn44ff-eng.pdf#page=1',
+  ],
+  yard: ['Royal Navy · coatings', 'https://www.royalnavy.mod.uk/news/2026/september/30/20260930-t26-paint-hall'],
+  yard1: [
+    'Royal Navy · hall',
+    'https://www.royalnavy.mod.uk/news/2025/june/26/20250626-hall-of-duty-frigate-construction-will-speed-up-thanks-to-assembly-facility',
+  ],
+  yard3: [
+    'UK MOD · Sheffield',
+    'https://www.gov.uk/government/news/warship-production-milestone-supports-thousands-of-british-jobs',
+  ],
+  repair: ['US GAO', 'https://www.gao.gov/products/gao-26-107890'],
+  repair2: [
+    'US Air Force · Robins',
+    'https://www.robins.af.mil/News/Article-Display/Article/839920/taking-flight-c-130h-undergoes-final-flight-tests-to-ensure-airworthiness/',
+  ],
+  repair3: [
+    'Lockheed Martin',
+    'https://www.lockheedmartin.com/en-us/products/hologram-products/approved-repair-centers.html',
+  ],
+  rad1: ['UK MOD · SKYNET', 'https://www.gov.uk/guidance/skynet-6'],
+  rad2: [
+    'Airbus · design review',
+    'https://www.airbus.com/en/newsroom/news/2022-07-skynet-6a-satellite-passes-critical-design-review',
+  ],
+  hyd: ['US DOE · hydropower', 'https://www.energy.gov/cmei/water/how-hydropower-works'],
+  hyd1: ['US DOE · plant types', 'https://www.energy.gov/cmei/water/types-hydropower-plants'],
+  pump2: ['IEA · heat pumps', 'https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works'],
+  heat1: ['US DOE · solar towers', 'https://www1.eere.energy.gov/ba/pba/pdfs/solar_tower.pdf#page=1'],
+  heat: [
+    'US DOE · thermal storage',
+    'https://www.energy.gov/cmei/systems/concentrating-solar-thermal-technology-basics',
+  ],
+  cycleB: ['US NRC · boiling water', 'https://www.nrc.gov/reactors/power/bwrs'],
+  pvlarge: [
+    'US DOE · storage',
+    'https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf#page=28',
+  ],
+  station: [
+    'Fluence',
+    'https://info.fluenceenergy.com/hubfs/Collateral/Fluence%20Tech%20Spec%20-%20Siestorage_TS-003-01-EN.pdf#page=2',
+  ],
+  airgas: [
+    'US DOE · furnaces',
+    'https://www.energy.gov/sites/prod/files/2014/05/f15/fupwg_may2014_new_gas_technologies.pdf#page=4',
+  ],
+  ground2: [
+    'Water Corporation',
+    'https://pw-cdn.watercorporation.com.au/-/media/watercorp/documents/about-us/our-performance/drinking-water-quality/drinking-water-quality-annual-report-2024-25.pdf?hash=FA15A7856A1BECD1E80093A33B4BD284&rev=c5315df8ccc143f6afb5e91643356852#page=29',
+  ],
+  milk: [
+    'Tetra Pak · drinking milk',
+    'https://dairyprocessinghandbook.tetrapak.com/chapter/pasteurized-and-esl-dairy-products',
+  ],
+  milksep: [
+    'Tetra Pak · separation',
+    'https://dairyprocessinghandbook.tetrapak.com/chapter/centrifugal-separators-and-milk-standardization',
+  ],
+  ks: [
+    'Mosaic · Belle Plaine',
+    'https://mosaicco.com/fileLibrary/publicFiles/0-2014-sustainability-report.pdf#page=40',
+  ],
+  fiber: ['Stora Enso · pellets', 'https://www.storaenso.com/en/products/pellets'],
+  lumber1: ['Stora Enso · heating', 'https://www.storaenso.com/en/products/pellets/pellets-for-industrial-heating'],
+  coalwash2: [
+    'Multotec',
+    'https://www.multotec.com/public/uploads/files/media_files/file_ff668253ff6fd17049cdb80b02722481.pdf#page=2',
+  ],
+  coalwash: [
+    'Coaltech',
+    'https://coaltech.co.za/wp-content/uploads/2019/10/Project-4.11.1-a-De-Sliming-of-Fine-Coal-2005.pdf#page=11',
+  ],
+  mill: ['worldsteel', 'https://worldsteel.org/about-steel/raw-materials/'],
+  ironb: ['Midrex', 'https://www.midrex.com/technology/midrex-process/'],
+  dri: ['Midrex · hot iron', 'https://www.midrex.com/brochure/technical-brochure/#page=3'],
+  ash: ['American Cement Association', 'https://www.cement.org/cement-concrete/blended-cements/'],
+  alum: [
+    'Hydro',
+    'https://www.hydro.com/Document/Doc/Hydro%20Extrusion%20-%20Site%20visit%20Hungary%2C%2014%20September%202023.pdf?docId=592660#page=12',
+  ],
+  cast: [
+    'Aluminium Council',
+    'https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf#page=10',
+  ],
+  mol2: [
+    'Protolabs',
+    'https://www.protolabs.com/en-gb/services/injection-moulding/plastic-injection-moulding-services/',
+  ],
+  cobalt: [
+    'IRMA · Atacama',
+    'https://www.albemarle.com/sites/default/files/gc_pdf/albemarle-planta-salar-de-atacama-final_english.pdf#page=8',
+  ],
+  oilfuel: ['US DOE · renewable diesel', 'https://afdc.energy.gov/fuels/renewable-diesel'],
+  bioref: [
+    'Neste',
+    'https://www.neste.com/sites/neste.com/files/attachments/neste_renewable_diesel_handbook.pdf#page=6',
+  ],
+  chipb: ['Wolfspeed', 'https://assets.wolfspeed.com/uploads/2022/11/Wolfspeed-Investor-Day-2022-Slides.pdf#page=21'],
+  chipfab: ['STMicroelectronics', 'https://newsroom.st.com/media-center/press-item.html/c3262.html'],
+  pchip2: [
+    'Infineon',
+    'https://www.infineon.com/product-information/what-is-a-sic-mosfet-definition-working-and-applications',
+  ],
+  mobile: [
+    'Amazon · Proteus',
+    'https://www.aboutamazon.com/stories/amazon-robotics-autonomous-robot-proteus-warehouse-packages',
+  ],
+  mobile1: [
+    'Amazon · dock operations',
+    'https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support',
+  ],
+  botw1: [
+    'ABB · body shops',
+    'https://www.abb.com/global/en/news/140328/prsrl-abb-robotics-is-supplying-more-than-1-700-robots-for-the-production-of-a-new-generation-of-vehicles',
+  ],
+  rr: ['Network Rail', 'https://www.networkrail.co.uk/our-work/living-by-the-railway/electrification/'],
+  rrt: [
+    'Siemens Mobility',
+    'https://www.mobility.siemens.com/global/en/company/newsroom/specialist-articles/mireo-plus-decarbonises-europes-railways.html',
+  ],
+  freighter: [
+    'ST Engineering · certification',
+    'https://www.stengg.com/en/newsroom/news-releases/a321-converted-freighter-receives-easa-supplemental-type-certification/',
+  ],
+  cargo: [
+    'EASA · conversion design',
+    'https://www.easa.europa.eu/sites/default/files/dfu/A320_A321P2F_STCDS_Issue_09.pdf#page=14',
+  ],
+  ev: ['US DOE · hybrids', 'https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work.html'],
+  liq: [
+    'Shell · LNG',
+    'https://www.shell.com/what-we-do/oil-and-natural-gas/liquefied-natural-gas-lng/lng-supply-projects-and-regasification-plants.html',
+  ],
+  tanker: ['GIIGNL', 'https://www.giignl.org/about-lng'],
+  furnace: [
+    'US DOE · heating',
+    'https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=19',
+  ],
+  wellfield: ['USGS', 'https://www.usgs.gov/water-science-school/science/groundwater-wells'],
   admgrain: [
     'ADM',
     'https://www.adm.com/en-us/products-services/human-nutrition/products/flours-grains/regeneratively-sourced-flours/',

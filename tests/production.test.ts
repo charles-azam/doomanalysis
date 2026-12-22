@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { detailRoutes, routes } from '../src/data/production/index.ts'
+import { detailRoutes, routes, routeGroups } from '../src/data/production/index.ts'
+import { comparison } from '../src/data/production/compare.ts'
+import { productionPrompt } from '../src/model/production-prompt.ts'
 import { evidence } from '../src/data/production/evidence.ts'
 import { illustrations } from '../src/data/production/figures.ts'
 import { industryGroups } from '../src/data/atlas/industry-index.ts'
@@ -12,7 +14,7 @@ const slugs = Object.values(industryGroups)
 test('Every industry and the metals comparison offer multiple detailed production routes', () => {
   assert.deepEqual(Object.keys(routes).sort(), [...slugs, 'steel-copper'].sort())
   for (const [page, list] of Object.entries(routes)) {
-    assert.ok(list.length >= 3, page)
+    assert.ok(list.length >= 4, page)
     assert.ok(list.reduce((total, route) => total + productionGraph({ route }).length, 0) >= 18, page)
     assert.equal(new Set(list.map((r) => r.name)).size, list.length)
     assert.equal(new Set(list.map((r) => r.id)).size, list.length)
@@ -40,7 +42,7 @@ test('Every industry and the metals comparison offer multiple detailed productio
           )
       }
       const seen = new Set<number>([0])
-      for (const _ of nodes)
+      for (let pass = 0; pass < nodes.length; pass++)
         nodes.forEach((node, i) => {
           for (const f of node.from)
             if (seen.has(f) || seen.has(i)) {
@@ -70,7 +72,7 @@ test('Each stage has a mechanism, limit, cited evidence and valid destinations',
         for (const text of [how, limit]) {
           const spans = citedText({ text })
           for (const { text: part, source } of spans) {
-            assert.doesNotMatch(part, /[\[\]|]/)
+            assert.doesNotMatch(part, /[[\]|]/)
             if (source) assert.ok(keys.includes(source), source)
           }
         }
@@ -85,11 +87,11 @@ test('Logic fabrication and packaging require separate suppliers. Soy meal branc
   assert.deepEqual(inputs('Packaging'), ['Wafer fab', 'Stacked memory', 'Substrate'])
   assert.deepEqual(
     routes.semiconductors.map((r) => r.id),
-    ['accelerator', 'wafer', 'hbm'],
+    ['accelerator', 'hbm', 'siliconCarbide', 'wafer'],
   )
   assert.deepEqual(
     routes.agriculture.map((r) => r.id),
-    ['wheat', 'rice', 'soy'],
+    ['wheat', 'rice', 'soy', 'milkLine', 'urea', 'phosphate', 'potash', 'bulk', 'chilled'],
   )
   const beans = productionGraph({ route: routes.agriculture[2] })
   const crusher = beans.findIndex((n) => n.step[0] === 'Crushing')
@@ -130,4 +132,38 @@ test('Important plant inputs and separately recovered outputs keep their directi
       industry + ' / ' + from + ' → ' + to,
     )
   }
+})
+
+test('Each comparison has one named input and constraint per route including the shared diagrams', () => {
+  const ids = new Set(
+    Object.values(routes)
+      .flat()
+      .map((r) => r.id),
+  )
+  assert.deepEqual(new Set(Object.keys(comparison)), ids)
+  for (const [slug, groups] of Object.entries(routeGroups)) {
+    assert.ok(Object.keys(groups).length >= 2, slug)
+    for (const [key, list] of Object.entries(groups)) assert.ok(key && list.length)
+    const lines = routes[slug].map((route) => comparison[route.id])
+    assert.equal(new Set(lines.map(([name]) => name)).size, lines.length)
+    for (const row of lines) assert.ok(row.length === 3 && row.every((s) => s.trim()))
+  }
+})
+test('The question can be copied with references and no location or user query', () => {
+  const ask = productionPrompt({
+    path: '/industries/steel/?country=FRA#other',
+    step: 'make-arc-2',
+    route: 'Electric arc furnace',
+    stage: 'Melting',
+    change: 'Scrap → molten steel',
+    mechanism: 'Electricity',
+    constraint: 'Scrap chemistry',
+    sources: ['https://worldsteel.org/', 'https://worldsteel.org/'],
+    related: ['Blast furnace', 'Direct reduction'],
+  })
+  assert.match(ask, /https:\/\/doomanalysis.com\/industries\/steel\/#make-arc-2/)
+  assert.doesNotMatch(ask, /country|FRA|#other/)
+  assert.match(ask, /Blast furnace, Direct reduction/)
+  assert.match(ask, /Scrap chemistry/)
+  assert.equal(ask.split('worldsteel.org').length, 2)
 })

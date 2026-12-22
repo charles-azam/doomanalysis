@@ -3,6 +3,7 @@ type Industry = [title: string, slug: string, terms: string]
 export const industryGroups: Record<string, Industry[]> = {
   Technology: [
     ['Robotics', 'robotics', 'robots humanoid supply companies'],
+    ['Defence', 'defense', 'defense military arms industry contractors spending SIPRI aerospace ships procurement'],
     ['Semiconductors', 'semiconductors', 'chips lithography processors'],
   ],
   Power: [

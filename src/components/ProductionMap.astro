@@ -1,6 +1,8 @@
 ---
+import RouteComparison from './RouteComparison.astro'
 import ProductionText from './ProductionText.astro'
-import { detailRoutes, routes } from '../data/production/index.ts'
+import { detailRoutes, routeGroups, routes } from '../data/production/index.ts'
+import { comparison } from '../data/production/compare.ts'
 import { evidence } from '../data/production/evidence.ts'
 import { illustrations } from '../data/production/figures.ts'
 import { productionGraph } from '../data/production/recipe.ts'
@@ -10,17 +12,21 @@ import '../styles/production.css'
 interface Props { slug: string }
 const {slug} = Astro.props
 const book = routes[slug]
+const categories = Object.keys(routeGroups[slug]).join(' · ')
 const cropCodes: Record<string,string> = {wheat:'1001',rice:'1006',soy:'1201'}
 const industries = Object.values(industryGroups).flat()
 const pages = book.map(route => ({route, nodes:productionGraph({route})}))
 ---
 <section class="production" aria-label="Production process" id="production">
   <div class="production-summary">
-    <button class="open-chain" type="button" aria-haspopup="dialog">
-      <strong>Supply chain</strong>
-      {pages.map(({route},ri)=><em hidden={ri!==0} data-caption={ri}><span class="long-caption">{route.title}</span><span class="brief-caption">{route.name}</span></em>)}
-      <span class="chain-count">{pages.length} processes<span class="long-caption"> · {pages.reduce((n,p)=>n+p.nodes.length,0)} steps</span> <b aria-hidden="true">↗</b></span>
-    </button>
+    <div class="chain-actions">
+      <button class="open-chain" type="button" aria-haspopup="dialog">
+        <strong>Supply chain</strong>
+        {pages.map(({route},ri)=><em hidden={ri!==0} data-caption={ri}><span class="long-caption">{route.title}</span><span class="brief-caption">{comparison[route.id][0]}</span></em>)}
+      </button>
+      <button type="button" class="compare-toggle" title={categories} aria-controls="overview-routes" aria-expanded="false">Compare {pages.length} routes <i aria-hidden="true"></i></button>
+    </div>
+    <RouteComparison slug={slug} id="overview-routes"/>
     {pages.map(({route,nodes},ri)=><div class="chain-strip" role="group" data-strip={ri} hidden={ri>0} aria-label={route.title}>
       {nodes.slice(0,route.steps.length).map(({step:[name,who],figure},i)=>{
         const art = illustrations[figure!]
@@ -38,11 +44,10 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
   <dialog class="production-window" aria-label={slug+' supply chain'}>
   <div class="production-heading">
     <strong>Supply chain</strong>
-    {pages.length > 1 && <div role="group" aria-label="Production routes">
-      {pages.map(({route},i) => <button type="button" aria-controls={'route-'+route.id} aria-pressed={i===0?'true':'false'} data-route={route.id}>{route.name}</button>)}
-    </div>}
+    <button type="button" class="compare-toggle" title={categories} aria-controls="detail-routes" aria-expanded="false">Compare {pages.length} routes <i aria-hidden="true"></i></button>
     <button class="close-chain" type="button" aria-label="Close supply chain" autofocus>Close <span aria-hidden="true">×</span></button>
   </div>
+  <RouteComparison slug={slug} id="detail-routes"/>
   {pages.map(({route,nodes},i) => (
     <div id={'route-'+route.id} class="process-route" data-crop={slug==='agriculture'?cropCodes[route.id]:undefined} hidden={i!==0}>
       <div class="process-subhead">
@@ -89,14 +94,86 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
       </div>
     </div>
   ))}
+  <div class="ask-more">
+    <details>
+      <summary>Question for ChatGPT</summary>
+      <textarea rows="7" readonly aria-label="Question and primary sources"></textarea>
+    </details>
+    <button type="button" class="copy-question" aria-live="polite">Copy question</button>
+    <a href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">Open ChatGPT ↗</a>
+  </div>
   </dialog>
 </section>
 <script>
+  import { productionPrompt } from '../model/production-prompt.ts'
   for (const root of document.querySelectorAll<HTMLElement>('.production')) {
     const dialog=root.querySelector<HTMLDialogElement>('dialog')!
     const close=root.querySelector<HTMLButtonElement>('.close-chain')!
     const switches=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-route]'))
     const sheets=Array.from(root.querySelectorAll<HTMLElement>('.process-route'))
+    const question=dialog.querySelector<HTMLTextAreaElement>('.ask-more textarea')!
+    const preview=dialog.querySelector<HTMLDetailsElement>('.ask-more details')!
+    const copy=dialog.querySelector<HTMLButtonElement>('.copy-question')!
+    const toggles=Array.from(root.querySelectorAll<HTMLButtonElement>('.compare-toggle'))
+    const controlledElement=(button:HTMLButtonElement)=>document.getElementById(button.getAttribute('aria-controls')!)!
+    function collapse(focus=false){
+      for(const button of toggles){
+        const panel=controlledElement(button)
+        if(panel.hidden)continue
+        panel.hidden=true
+        button.setAttribute('aria-expanded','false')
+        if(focus)button.focus({preventScroll:true})
+      }
+    }
+    for(const button of toggles)button.addEventListener('click',()=>{
+      const panel=controlledElement(button)
+      const show=panel.hidden
+      collapse()
+      if(show){
+        if(dialog.open)dialog.scrollTop=0
+        button.setAttribute('aria-expanded','true')
+        panel.hidden=false
+        const current=panel.querySelector<HTMLElement>('[aria-pressed=true]')!
+        panel.scrollTop=current.offsetTop>panel.clientHeight ? current.offsetTop-panel.clientHeight/2 : 0
+      }
+    })
+    root.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && toggles.some(b=>!controlledElement(b).hidden)){
+        e.preventDefault()
+        collapse(true)
+      }
+    })
+    function prepareQuestion(sheet:HTMLElement){
+      const detail=sheet.querySelector<HTMLElement>('.process-detail:not([hidden])')!
+      const here=sheet.id.slice('route-'.length)
+      const section=dialog.querySelector<HTMLElement>('[data-route="'+here+'"]')!.parentElement!
+      question.value=productionPrompt({
+        path:location.pathname,step:detail.id,route:sheet.querySelector('h2')!.textContent!,
+        stage:detail.querySelector('.process-product span')!.textContent!,
+        change:detail.querySelector('.process-product strong')!.textContent!,
+        mechanism:detail.querySelector('p')!.textContent!,
+        constraint:detail.querySelector('.process-limit')!.textContent!,
+        sources:Array.from(detail.querySelectorAll<HTMLAnchorElement>('a[href^="https:"]'),link=>link.href),
+        related:Array.from(section.querySelectorAll('[data-route][aria-pressed=false] strong'),node=>node.textContent!)
+      })
+      preview.open=false
+      copy.textContent='Copy question'
+    }
+    copy.addEventListener('click',async ()=>{
+      const prompt=question.value
+      try{
+        await navigator.clipboard.writeText(prompt)
+        if(prompt===question.value)copy.textContent='Copied · Paste in ChatGPT'
+      }catch{
+        preview.open=true
+        question.focus()
+        question.select()
+        copy.textContent='Select and copy'
+      }
+    })
+    preview.addEventListener('toggle',()=>{
+      if(preview.open)question.scrollIntoView({block:'nearest'})
+    })
     function reveal(sheet:HTMLElement){
       for(const s of sheets) s.hidden=s!==sheet
       for(const part of root.querySelectorAll<HTMLElement>('[data-strip],[data-caption]')){
@@ -124,8 +201,10 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
       if(Math.abs(delta)>1)dialog.scrollBy({top:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
     }
     function open(sheet:HTMLElement, index?:number) {
+      collapse()
       reveal(sheet)
       if(index!==undefined)select(sheet,sheet.querySelector<HTMLButtonElement>('[data-step="'+index+'"]')!)
+      prepareQuestion(sheet)
       const active=document.activeElement
       if(!dialog.open)dialog.showModal()
       else if(active instanceof HTMLElement && active.closest('[hidden]')){
@@ -151,6 +230,7 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()
     })
     dialog.addEventListener('close',()=>{
+      collapse()
       if(location.hash.startsWith('#make-'))history.replaceState(history.state,'',location.pathname+location.search)
     })
     function save(sheet:HTMLElement, syncCrop=false){
@@ -161,13 +241,14 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
         url.searchParams.set('product',crop)
         window.dispatchEvent(new CustomEvent('process-crop',{detail:crop}))
       }
-      url.hash=target.getAttribute('aria-controls')!
+      if(dialog.open)url.hash=target.getAttribute('aria-controls')!
       history.replaceState(history.state,'',url)
     }
     for (const sheet of sheets){
       const nodes=Array.from(sheet.querySelectorAll<HTMLButtonElement>('[data-step]'))
       const choose=(button:HTMLButtonElement)=>{
         select(sheet,button)
+        prepareQuestion(sheet)
         save(sheet)
         fit(sheet)
       }
@@ -184,7 +265,16 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
       }
       select(sheet,nodes.find(node=>node.getAttribute('aria-pressed')==='true')!)
     }
-    switches.forEach((b,i)=>b.addEventListener('click',()=>{open(sheets[i]);save(sheets[i],true)}))
+    for(const b of switches)b.addEventListener('click',()=>{
+      const sheet=controlledElement(b)
+      collapse(true)
+      if(dialog.open)open(sheet)
+      else {
+        reveal(sheet)
+        root.scrollIntoView({block:'nearest'})
+      }
+      save(sheet,true)
+    })
     function restore(){
       const target=document.getElementById(location.hash.slice(1))
       if(!target||!root.contains(target)||!target.classList.contains('process-detail')){

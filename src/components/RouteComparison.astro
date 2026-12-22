@@ -1,0 +1,23 @@
+---
+import { comparison } from '../data/production/compare.ts'
+import { routeGroups } from '../data/production/index.ts'
+
+interface Props {slug:string; id:string}
+const { slug, id } = Astro.props
+const groups = Object.entries(routeGroups[slug])
+---
+<div class="route-comparison" hidden id={id} role="group" aria-label="Compare supply chains">
+  <div class="route-columns"><span>Route<span class="compact-input"> · Input</span></span><span>Key input</span><span>One constraint</span></div>
+  {groups.map(([group, list],g)=>
+    <div role="group" aria-label={group}>
+      <div class="route-group">{group}</div>
+      {list.map((route,i)=>{
+        const [name,input,limit]=comparison[route.id]
+        return <button type="button" class="route-option" data-route={route.id} aria-controls={'route-'+route.id}
+          aria-pressed={g===0&&i===0?'true':'false'}>
+          <strong>{name}</strong><span>{input}</span><span>{limit}</span>
+        </button>
+      })}
+    </div>
+  )}
+</div>

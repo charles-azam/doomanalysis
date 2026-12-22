@@ -239,6 +239,7 @@ export function makeFinder(current: SearchContext) {
       }
       if (!valid) continue
       if (phrase) {
+        if (key === 'industry' && entry.target === 'defense' && (phrase === 'defense' || phrase === 'defence')) score += 42
         if (heading === phrase) score += key === 'industry' && ids.length ? 5 : 42
         else if (heading.startsWith(phrase + ' ')) score += 16
         if (phrase === category || (key === 'trade' && phrase === 'trade')) score += 5

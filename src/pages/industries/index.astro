@@ -17,6 +17,8 @@ const energyPages=[
  {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
  {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
 ] as const
+import { spending, sources as defenseSources, worldDefense } from '../../model/defense.ts'
+const defenseLeader=places.filter(p=>spending[p.id]?.spend).sort((a,b)=>spending[b.id].spend!-spending[a.id].spend!)[0]
 import { amount } from '../../model/atlas-present.ts'
 ---
 <Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
@@ -47,6 +49,10 @@ import { amount } from '../../model/atlas-present.ts'
           <a href={unSource} class="sample"><small>{title} · 2024 ↗</small><span>{top.name} <b>{formatEnergy(100*top.current[key]!/world[key]!,'%')}</b></span></a>
         </div>
       })}
+      <div class="directory-line">
+        <a class="sheet-link" data-sector="defense" href="/industries/defense/"><h3>Defence →</h3><span>Military spending · Arms companies · International transfers</span></a>
+        <a class="sample" href={defenseSources.spend}><small>Military spending · 2025 ↗</small><span>{defenseLeader.name} <b>{formatEnergy(100*spending[defenseLeader.id].spend!/worldDefense.spend,'%')}</b></span></a>
+      </div>
       {directory.map(({slug,name,summary,title,source,leader,share,year})=><div class="directory-line">
        <a class="sheet-link" data-sector={slug} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
        <a href={source} class="sample"><small>{title} · {year}{slug==='railways'?' reported':''} ↗</small><span>{leader} <b>{formatEnergy(share,'%')}</b></span></a>

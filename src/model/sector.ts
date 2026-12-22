@@ -510,6 +510,7 @@ export function sectorName(slug: string) {
         'steel-copper': 'Steel & copper',
         transport: 'Transport',
         robotics: 'Robotics',
+        defense: 'Defence',
         oil: 'Oil',
       } as Record<string, string>
     )[slug]
