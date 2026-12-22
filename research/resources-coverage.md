@@ -2,6 +2,31 @@
 
 These pages use published observations, source models and labelled arithmetic. They do not provide inputs to the forecasts. Imports target the atlas's existing 221 reporting economies. The raw archives stay outside the repository. Set `RESOURCE_CACHE` to an archive directory to replay a downloaded release. The default is `$TMPDIR/doom-atlas/resources`. Pinned files fail the import when their checksums change. Run the scripts from the repository root.
 
+## Coverage at a glance
+
+The country list contains 221 reporting economies. The counts below refer to individual series, positive quantities or source-defined regions as indicated. Historical coverage varies. Dates for a model, resource assessment or a study identify its vintage or scenario year.
+
+| Series | Period | Scope |
+| --- | --- | --- |
+| [Fishing grounds and producers](/planet/oceans/?country=PER&area=87#grounds) | 1950–2024 | 19 marine areas. In 2024, 219 economies had at least one production measure, 176 had marine catch and 97 had marine farms. |
+| [Food balances](/planet/oceans/?country=PER#fleet) and stocks | 1961–2021 and 2023 | 214 food balance profiles. Stock status for 69 countries, 15 individual fishing areas and a separate Antarctic aggregate. |
+| [Coastal suitability](/planet/oceans/?country=NOR#aquaculture) | 2017 study and 1991–2020 temperature normals | 152 matched national marine zones. The masks cover suitable space under model assumptions. |
+| [Mineral accounts](/planet/minerals/?country=CHL#mineral-map) | 2024 and 2025 estimates, 2026 edition | 28 USGS chapters with at least one named entry for 86 economies. BACI covers 45,703 bilateral 2024 flows over 61 selected products. |
+| [Uranium](/planet/minerals/?country=AUS&mineral=uranium#uranium) | 2020–23 production, 2022 needs, January 2023 resources | 38 production rows across economies, 36 reactor accounts and 59 identified resource estimates. Only eight report proximity below $130/kg. |
+| [Fuel production and reserves](/planet/fuels/?country=CAN#fuel-map) | 1980–2025 | In 2025, 205 economies have oil output, 208 gas and 209 coal, including explicit zeroes. The separate reserve layers have 39 oil, 55 gas and 206 coal rows. |
+| [Conventional resources](/planet/fuels/?country=GUY#basins) and tight oil | 2003–12 and 2013–15 assessments | 313 USGS units in 171 provinces. The EIA tight oil and shale gas studies cover 44 mapped countries. |
+| [Solar and offshore wind](/planet/energy/?country=DNK&layer=wind#energy-field) | 2020 and 2021 studies, solar grids updated through 2025 | 209 solar profiles and 179 offshore workbook zones. Of the latter, 168 have mapped samples. |
+| [Renewable deployment](/planet/energy/?country=FRA#energy-country) | Capacity 2016–25, generation 2016–24 | 212 economies appear in at least one of eight IRENA technologies. |
+| [Hydropower](/planet/energy/?country=CHE#plants) | 2023 potential study and 2024 plant inventory | 84 regional resource screens. Separately, 7,777 plants in 127 economies, including 2,171 links to reservoir records. |
+| [Electricity costs](/planet/energy/?country=USA&state=TX#interconnection) | DLR 2030 cost assumptions, US reV 2035 cost assumptions | 8,037 resource blocks for 216 economies. The separate US model covers 303,487 site and siting-case combinations. Cases overlap. |
+| [Power system operation](/planet/energy/?country=FRA#reliability) | 2012–25 half-hour records, regional histories 2014–25 | France. The 13 regional accounts cover 1,872 months in total. The critical-week calculation covers mainland France excluding Corsica. |
+
+## Replaying a resource release
+
+`uv run scripts/resources/verify.py` runs every importer with Python 3.13 in a temporary workspace. It compares all generated files with the checkout byte for byte, including the compressed map grids and country ledgers. The two inputs from the checkout are the shared country list in `observations.json` and the hand-selected HS6 headings in `mineral-goods.json`. The source archives stay read-only. This check also requires the registry response `reg2025.json` and the port and reservoir files. Keep `ports.csv`, `gdw.zip` and `grs.zip` inside the archive or at their original sibling paths `../ports.csv` and `../earth/{gdw,grs}.zip`.
+
+Pass `--archive /path/to/snapshot` to select an archive explicitly. The check stops on a missing data file. It never substitutes a newer release. To use only previously cached packages and tools as well, run `uv run --offline --python 3.13 scripts/resources/verify.py --offline`. Run `node --experimental-strip-types --test tests/resources-*.test.ts` separately to check coverage, arithmetic, footnotes and URL choices. A fresh upstream download may change or disappear. The offline check requires the original snapshot, which the repository does not redistribute.
+
 ## Oceans
 
 - Run `uv run scripts/resources/fishstat.py` and `uv run scripts/resources/marine.py`. Check with `node --experimental-strip-types --test tests/resources-oceans.test.ts`.

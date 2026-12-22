@@ -17,7 +17,7 @@ import {
   type Mine,
   type Pin,
 } from '../../model/resources/copper.ts'
-import { amount, fraction, replace, total } from '../../model/resources/format.ts'
+import { amount, fraction, share as saveSection, total } from '../../model/resources/format.ts'
 import data from '../../data/atlas/resources/copper.json'
 import minerals from '../../data/atlas/resources/minerals.json'
 import { mineralSource } from '../../model/resources/minerals.ts'
@@ -330,13 +330,17 @@ export function CopperMines() {
   const { year, area } = view
   const local = areaMines({ mines: operations, area })
   const site = local.find((m) => m.id === view.mine)!
-  function show(next: CopperView) {
+  function show(next: CopperView, section = 'chile') {
     over(undefined)
     set(next)
-    replace({ ...copperQuery(next), ...(next.mine === view.mine ? {} : { cuReport: null }) })
+    saveSection({
+      section,
+      values: { ...copperQuery(next), ...(next.mine === view.mine ? {} : { cuReport: null, cuOperator: null }) },
+    })
   }
-  const setYear = (n: number) => show({ ...view, year: n })
-  const pick = (m: Mine) => show({ ...view, mine: m.id, area: area === m.region ? area : undefined })
+  const setYear = (n: number, section?: string) => show({ ...view, year: n }, section)
+  const pick = (m: Mine, section?: string) =>
+    show({ ...view, mine: m.id, area: area === m.region ? area : undefined }, section)
   const zoom = (next?: number) => show(localFocus({ mines: operations, mine: site.id, year, area: next }))
   const active = hover ?? site
   const state = { site: active, local, pick, over, year, area, zoom }
@@ -416,7 +420,12 @@ export function CopperMines() {
         </details>
       </section>
       <MineReports site={site} key={site.id} />
-      <CopperRoutes site={site} year={year} pick={pick} setYear={setYear} />
+      <CopperRoutes
+        site={site}
+        year={year}
+        pick={(m) => pick(m, 'copper-use')}
+        setYear={(n) => setYear(n, 'copper-use')}
+      />
     </>
   )
 }

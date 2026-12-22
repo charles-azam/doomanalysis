@@ -22,7 +22,7 @@ import {
   type Resource,
   type StateFile,
 } from '../../model/resources/interconnection.ts'
-import { amount, total, replace } from '../../model/resources/format.ts'
+import { amount, total, share as saveSection } from '../../model/resources/format.ts'
 import release from '../../data/atlas/resources/interconnection.json'
 import './interconnection.css'
 
@@ -541,7 +541,7 @@ export function Interconnection() {
   function update(next: Partial<ConnectionView>) {
     const revised = { ...view, block: undefined, ...next }
     set(revised)
-    replace({ ...revised, block: revised.block ?? null })
+    saveSection({ section: 'interconnection', values: { ...revised, block: revised.block ?? null } })
   }
   const { resource, access, gate, state } = view
   return (

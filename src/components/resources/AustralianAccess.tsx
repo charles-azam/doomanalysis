@@ -12,7 +12,7 @@ import {
   type AustralianView,
 } from '../../model/resources/australia.ts'
 import { commodityNames, type Mineral } from '../../model/resources/minerals.ts'
-import { replace, total } from '../../model/resources/format.ts'
+import { share as saveSection, total } from '../../model/resources/format.ts'
 import source from '../../data/atlas/resources/australia.json'
 import { AustralianSites } from './AustralianSites.tsx'
 import './australia.css'
@@ -349,15 +349,15 @@ export function AustralianAccess({ mineral }: { mineral: Mineral | 'uranium' }) 
       mineral,
     }),
   )
-  function update(next: AustralianView) {
+  function update(next: AustralianView, section = 'australia') {
     set(next)
-    replace(australiaQuery(next.focus))
+    saveSection({ section, values: australiaQuery(next.focus) })
   }
   function pick(metal: string, site?: number) {
-    update(viewAustralia({ data: source, request: { metal, site } }))
+    update(viewAustralia({ data: source, request: { metal, site } }), site == null ? 'australia' : 'australian-sites')
   }
   function select(change: Partial<AustralianView['focus']>) {
-    update(viewAustralia({ data: source, request: { ...view.focus, ...change } }))
+    update(viewAustralia({ data: source, request: { ...view.focus, ...change } }), 'australian-sites')
   }
   const { item, focus } = view
   return (

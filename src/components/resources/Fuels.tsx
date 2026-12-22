@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { mapScale } from '../../model/map-scale.ts'
-import { fraction, param, replace, total, valid } from '../../model/resources/format.ts'
+import { fraction, param, share as saveSection, total, valid } from '../../model/resources/format.ts'
 import {
   annualUnit,
   coalNames,
@@ -223,9 +223,9 @@ function NationalResources(props: DeskProps) {
   const description = countryTitle(view)
   const labels = metrics(fuel)
   const source = evidence(view)
-  function change(next: ResourceView) {
+  function change(next: ResourceView, section = 'fuel-map') {
     const normalized = normalizeFuel(next)
-    replace(normalized)
+    saveSection({ section, values: normalized })
     setView(normalized)
   }
   function value(code: string) {
@@ -398,8 +398,8 @@ function NationalResources(props: DeskProps) {
           {commodity[fuel]} · {annualUnit[fuel]} · Select a year on either curve to map output
         </p>
         <div className="res-split">
-          <ProductionPlot view={view} change={change} id={id} name={name} />
-          <ProductionPlot view={view} change={change} id="WLD" name="World" />
+          <ProductionPlot view={view} change={(n) => change(n, 'fuel-output')} id={id} name={name} />
+          <ProductionPlot view={view} change={(n) => change(n, 'fuel-output')} id="WLD" name="World" />
         </div>
         <ProductTrade
           id={id}

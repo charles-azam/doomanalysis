@@ -14,7 +14,7 @@ import {
   type SolarProfile,
   type WindZone,
 } from '../../model/resources/energy.ts'
-import { amount, total, replace } from '../../model/resources/format.ts'
+import { amount, total, share as saveSection } from '../../model/resources/format.ts'
 
 type Props = DeskProps & { zones: WindZone[]; country?: SolarProfile; onSwitch: (key: MapKey) => void; initial: MapKey }
 const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -300,14 +300,12 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
   const nationalZone = zones.find((z) => z.id === id)
   function locate(zone: WindZone) {
     if (zone.id && zone.id !== id) choose(zone.id)
-    replace({ lon: zone.pin?.[0] ?? null, lat: zone.pin?.[1] ?? null, view: null })
+    saveSection({
+      section: 'energy-field',
+      values: { lon: zone.pin?.[0] ?? null, lat: zone.pin?.[1] ?? null, view: null },
+    })
     reset((n) => n + 1)
     window.dispatchEvent(new Event('atlas-position'))
-    const url = new URL(location.href)
-    if (url.hash) {
-      url.hash = ''
-      history.replaceState(history.state, '', url)
-    }
     document.getElementById('energy-field')?.scrollIntoView()
   }
   const layer = fields[mode]
@@ -327,11 +325,12 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
     return code == null ? undefined : zones[zoneReading(code).index]
   }
   function pin(point: Coordinate) {
+    saveSection({ section: 'energy-field', values: {} })
     if (!wind) return
     const zone = atZone(point)
     if (!zone?.id || zone.id === id) return
     choose(zone.id)
-    replace({ lon: point[0], lat: point[1] })
+    saveSection({ section: 'energy-field', values: { lon: point[0], lat: point[1] } })
     window.dispatchEvent(new Event('atlas-position'))
   }
   return (
@@ -342,7 +341,7 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
         startPoint={wind ? (nationalZone?.pin as Coordinate | undefined) : undefined}
         layer={layer}
         heading={wind ? 'Offshore wind' : heat ? 'Geothermal energy' : 'Solar power'}
-        onPin={wind ? pin : undefined}
+        onPin={pin}
         onSample={wind ? (p) => atZone(p)?.name : undefined}
         legend={wind ? <WindLegend /> : undefined}
         tools={

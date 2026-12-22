@@ -521,6 +521,36 @@ export function sectorPath(slug: string, id: string) {
     : '/industries/' + slug + '/' + (id === 'WLD' ? '' : '?country=' + id + (slug === 'energy' ? '#balance' : ''))
 }
 
+export function sectorSelection({
+  slug,
+  places,
+  query,
+}: {
+  slug: Sector
+  places: readonly { id: string }[]
+  query: URLSearchParams
+}) {
+  const keys: readonly Metric[] = sectors[slug].metrics,
+    goods: readonly Product[] = sectors[slug].goods
+  const key = query.get('measure'),
+    code = query.get('product'),
+    country = query.get('country')
+  const good = goods.find((p) => p === code) ?? goods.find((p) => p.slice(0, 4) === code)
+  const metric = keys.find((m) => m === key) ?? (good ? marketMetric({ slug, product: good }) : undefined) ?? keys[0]
+  return {
+    id: places.find((p) => p.id === country)?.id ?? 'WLD',
+    metric,
+    product: good ?? linkedProduct({ slug, metric }),
+  }
+}
+export function mineralPath({ id, mineral }: { id: string; mineral: string }) {
+  const params = new URLSearchParams({ mineral })
+  if (id !== 'WLD') params.set('country', id)
+  else if (mineral === 'uranium') params.set('country', 'AUS')
+  if (mineral === 'uranium') params.set('cost', '130')
+  return '/planet/minerals/?' + params + (mineral === 'uranium' ? '#mineral-map' : '')
+}
+
 export function marketMetric({ slug, product }: { slug: Sector; product: Product }): Metric | undefined {
   if (isTransportSector(slug))
     return (

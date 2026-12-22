@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
-import { amount, fraction, mass, param, replace, total } from '../../model/resources/format.ts'
+import { amount, fraction, mass, param, share as saveSection, total } from '../../model/resources/format.ts'
 import { type SalmonSite, marineSources as sources, siteUrl } from '../../model/resources/aquaculture.ts'
 import { type Coordinate } from '../../model/earth/field.ts'
 import {
@@ -34,7 +34,7 @@ function useStep({ rows, parameter }: { rows: Step[]; parameter: string }) {
   const choose = (i: number) => {
     look(undefined)
     pin(i)
-    replace({ [parameter]: i + 1 })
+    saveSection({ section: parameter === 'producer' ? 'farm-costs' : 'rights', values: { [parameter]: i + 1 } })
   }
   return { current, choose, look }
 }
@@ -243,7 +243,7 @@ export function ProducerCosts() {
           value={year}
           onChange={(event) => {
             change(Number(event.currentTarget.value))
-            replace({ survey: event.currentTarget.value, producer: null })
+            saveSection({ section: 'farm-costs', values: { survey: event.currentTarget.value, producer: null } })
           }}
         >
           {[...surveyYears].reverse().map((v) => (
@@ -411,7 +411,7 @@ export function FarmRights(props: Sites) {
   function show(a: Auction) {
     if (a.key === auction.key) return
     change(a)
-    replace({ auction: a.key, lot: null })
+    saveSection({ section: 'rights', values: { auction: a.key, lot: null } })
   }
   return (
     <div id="rights" className="res-rule farm-economics">

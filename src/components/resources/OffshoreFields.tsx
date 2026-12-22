@@ -15,7 +15,7 @@ import {
   type FieldAccount,
   type FieldFuel,
 } from '../../model/resources/fuels.ts'
-import { amount, param, replace, total, valid } from '../../model/resources/format.ts'
+import { amount, param, share as saveSection, total, valid } from '../../model/resources/format.ts'
 import file from '../../data/atlas/resources/norway.json'
 
 const fields: FieldAccount[] = file
@@ -523,22 +523,22 @@ export function OffshoreFields() {
   function pick(next: FieldAccount) {
     setField(next)
     setYear(2025)
-    replace({ field: next.id, fieldYear: null })
+    saveSection({ section: 'norway', values: { field: next.id, fieldYear: null } })
   }
   function choose(y: number) {
     setYear(y)
-    replace({ fieldYear: y })
+    saveSection({ section: 'norway', values: { fieldYear: y } })
   }
   function region(next: Sea) {
     const area = inSea(next)
     setSea(next)
     pick(area.includes(field) ? field : topField({ rows: area, fuel }))
-    replace({ sea: next })
+    saveSection({ section: 'norway', values: { sea: next } })
   }
   function change(kind: FieldFuel) {
     setFuel(kind)
     if (!(fieldBook({ field, fuel: kind }).remaining ?? 0)) pick(topField({ rows, fuel: kind }))
-    replace({ offshore: kind })
+    saveSection({ section: 'norway', values: { offshore: kind } })
   }
   return (
     <section className="res-chapter" id="norway">

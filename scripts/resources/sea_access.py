@@ -16,14 +16,14 @@ from pathlib import Path
 
 import h5py
 import numpy as np
-from sources import PUBLIC, source, write
+from sources import ARCHIVE, PUBLIC, source, write
 
 FILES = {
     "noaa-sea.nc": (
         "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc",
         "5bcb7c974b5e440466d477d209b02fa538a41f173cebe9611ab6e729c130c346",
     ),
-    "../ports.csv": (
+    "ports.csv": (
         "https://portwatch.imf.org/api/download/v1/items/acc668d199d1472abaaf2467133d4ca4/csv?redirect=true&layers=0",
         "cb40a1877990d4f6f045823319420d9d82e670d15d2336813dac06fde4e654a6",
     ),
@@ -36,6 +36,9 @@ FILES = {
 
 def pinned(*, name: str) -> Path:
     url, digest = FILES[name]
+    # The shipping importer also keeps a snapshot one directory above.
+    if name == "ports.csv" and not (ARCHIVE / name).exists() and (ARCHIVE.parent / name).exists():
+        name = "../ports.csv"
     return source(name=name, url=url, digest=digest)
 
 
@@ -70,7 +73,7 @@ def sea_temperature() -> None:
 
 
 def commercial_ports() -> None:
-    with pinned(name="../ports.csv").open(newline="", encoding="utf-8-sig") as file:
+    with pinned(name="ports.csv").open(newline="", encoding="utf-8-sig") as file:
         rows = list(csv.DictReader(file))
     # Retain no vessel counts or cargo estimates. The displayed km are our own
     # spherical distance to the nearest point in the ports layer.

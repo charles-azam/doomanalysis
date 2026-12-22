@@ -14,7 +14,7 @@ import {
   procurement,
   rule,
 } from '../../model/resources/matching.ts'
-import { amount, total, replace } from '../../model/resources/format.ts'
+import { amount, total, share as saveSection } from '../../model/resources/format.ts'
 import release from '../../data/atlas/resources/matching.json'
 import './matching.css'
 
@@ -182,7 +182,7 @@ export function Matching() {
   function update(next: Partial<Query>) {
     const value = { ...view, ...next }
     set(value)
-    replace(value)
+    saveSection({ section: 'matching', values: value })
   }
   const active = { matching, palette }
   const selected = procurement({ sheet, ...active })

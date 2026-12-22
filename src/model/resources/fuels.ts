@@ -28,7 +28,7 @@ export type ReserveFile = {
 }
 export const fuelSources = {
   international: 'https://www.eia.gov/opendata/bulk/INTL.zip',
-  browser: 'https://www.eia.gov/international/data/world',
+  browser: 'https://www.eia.gov/international/data/',
   shale: 'https://www.eia.gov/analysis/studies/worldshalegas/',
   registry: 'https://www.fossilfuelregistry.org/api',
   license: 'https://creativecommons.org/licenses/by-sa/4.0/',

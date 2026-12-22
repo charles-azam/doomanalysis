@@ -12,7 +12,7 @@ import {
   type MineralMarkets,
   type TradeSide,
 } from '../../model/resources/minerals.ts'
-import { dollars, fraction, mass, param, replace, total } from '../../model/resources/format.ts'
+import { dollars, fraction, mass, param, share as saveSection, total } from '../../model/resources/format.ts'
 
 type Props = Pick<DeskProps, 'countries' | 'id'> & { mineral: Mineral }
 type Selection = { code: string; side: TradeSide }
@@ -63,7 +63,7 @@ function FlowDetails({ countries, id, mineral, book }: { book: MineralMarkets } 
   const grand = tradeFigures(buyers)!
   function choose(next: Selection) {
     select(next)
-    replace({ goods: next.code, direction: next.side })
+    saveSection({ section: 'mineral-trade', values: { goods: next.code, direction: next.side } })
   }
   function url(partner?: string) {
     const search = new URLSearchParams({ country: id, flow: side, product: code.slice(0, 4) })

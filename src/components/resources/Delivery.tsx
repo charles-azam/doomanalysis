@@ -15,7 +15,7 @@ import {
   type GridRow,
   type GridView,
 } from '../../model/resources/delivery.ts'
-import { amount, replace, total } from '../../model/resources/format.ts'
+import { amount, share as saveSection, total } from '../../model/resources/format.ts'
 import release from '../../data/atlas/resources/delivery.json'
 import { GridCost } from './GridCost.tsx'
 import './delivery.css'
@@ -448,11 +448,14 @@ export function Delivery() {
   function change(next: GridView) {
     setView(next)
     preview('')
-    replace({
-      grid: next.grid,
-      gridyear: next.year === 2025 ? null : next.year,
-      period: next.period || null,
-      region: next.region,
+    saveSection({
+      section: 'delivery',
+      values: {
+        grid: next.grid,
+        gridyear: next.year === 2025 ? null : next.year,
+        period: next.period || null,
+        region: next.region,
+      },
     })
   }
   const pick = (id: string) => change({ ...view, region: id })

@@ -4,7 +4,7 @@ import FieldMap from '../earth/FieldMap.tsx'
 import { useBinary } from '../earth/useGrid.ts'
 import { globalView, magnify, positionInUrl, type Coordinate, type View } from '../../model/earth/field.ts'
 import { mapToPixel } from '../../model/earth/projection.ts'
-import { amount, total, replace, valid } from '../../model/resources/format.ts'
+import { amount, total, share as saveSection, valid } from '../../model/resources/format.ts'
 import {
   type CoastalZone,
   type FarmLayer,
@@ -248,23 +248,23 @@ export function Aquaculture(props: DeskProps) {
   const start = coastPoint({ zone: zones[id], layer })
   const initial = useMemo(() => (start ? focus({ point: start, zoom: 8 }) : undefined), [start])
   function change(key: FarmLayer) {
-    if (start && !positionInUrl(new URL(location.href))) replace({ lon: start[0], lat: start[1] })
+    const pin = start && !positionInUrl(new URL(location.href)) ? { lon: start[0], lat: start[1] } : undefined
     select(key)
-    replace({ farm: key })
+    saveSection({ section: 'aquaculture', values: { farm: key, ...pin } })
   }
   function locate(country: string, point: Coordinate | undefined, next: FarmLayer, zoom: number) {
     if (country !== id) choose(country)
     const view = point ? focus({ point, zoom }) : globalView
     select(next)
-    replace({
-      lat: point?.[1] ?? null,
-      lon: point?.[0] ?? null,
-      view: [view.k, view.x, view.y].map((n) => n.toFixed(5)).join(','),
-      farm: next,
+    saveSection({
+      section: 'aquaculture',
+      values: {
+        lat: point?.[1] ?? null,
+        lon: point?.[0] ?? null,
+        view: [view.k, view.x, view.y].map((n) => n.toFixed(5)).join(','),
+        farm: next,
+      },
     })
-    const u = new URL(location.href)
-    u.hash = 'aquaculture'
-    history.replaceState(history.state, '', u)
     window.dispatchEvent(new Event('atlas-position'))
     remount((n) => n + 1)
     document.getElementById('aquaculture')?.scrollIntoView()
@@ -285,6 +285,7 @@ export function Aquaculture(props: DeskProps) {
         startPoint={start}
         initial={initial}
         heading="Coastal aquaculture"
+        onPin={() => saveSection({ section: 'aquaculture', values: {} })}
         overlay={(view) => <SiteDots sites={sites ?? noSites} view={view} />}
         onSample={(point) => farmAt({ sites: sites ?? noSites, point })?.site.name}
         tools={

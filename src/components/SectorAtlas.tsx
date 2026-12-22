@@ -1,5 +1,5 @@
 import { useRanking } from './useRanking.tsx'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { coverage, formatEnergy as fmt } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
@@ -17,6 +17,8 @@ import {
   sectorFile,
   sectorName,
   sectorPath,
+  sectorSelection,
+  mineralPath,
   sources,
   type Annual,
   type Row,
@@ -321,28 +323,18 @@ export function SectorAtlas({
     goods: readonly Product[] = section.goods
   const chips = slug === 'semiconductors'
   const initial: View = { id: 'WLD', metric: keys[0], product: goods[0] }
-  const [view, set] = useState(initial)
+  const [selection, set] = useState<View>()
+  const view = selection ?? initial
   const { id, metric, product } = view
   const [loaded, save] = useState<{ id: string; detail: Detail | null }>()
-  useEffect(() => {
+  useLayoutEffect(() => {
     function restore() {
-      const q = new URLSearchParams(location.search)
-      const key = q.get('measure') as Metric,
-        code = q.get('product') as Product,
-        country = q.get('country')
-      const good = goods.find((p) => p === code) ?? goods.find((p) => p.slice(0, 4) === code)
-      const metric =
-        keys.find((m) => m === key) ?? (good ? marketMetric({ slug, product: good }) : undefined) ?? keys[0]
-      set({
-        id: places.find((p) => p.id === country)?.id ?? 'WLD',
-        metric,
-        product: good ?? linkedProduct({ slug, metric }),
-      })
+      set(sectorSelection({ slug, places, query: new URLSearchParams(location.search) }))
     }
     restore()
     addEventListener('popstate', restore)
     return () => removeEventListener('popstate', restore)
-  }, [slug, goods, keys, places])
+  }, [slug, places])
   useEffect(() => {
     if (id === 'WLD') return
     const controller = new AbortController()
@@ -417,7 +409,7 @@ export function SectorAtlas({
   )[slug]
   const related = slug === 'natural-gas' || slug === 'electricity' || slug === 'coal' || slug === 'nuclear'
   return (
-    <section className="energy-atlas" id="balance">
+    <section className="energy-atlas" id="balance" data-restored={selection ? '' : undefined}>
       <div className="en-line en-top">
         <h2>
           <label>
@@ -452,14 +444,7 @@ export function SectorAtlas({
             </a>
           )}
           {mineral && (
-            <a
-              href={
-                '/planet/minerals/?mineral=' +
-                mineral +
-                (target === 'WLD' ? (mineral === 'uranium' ? '&country=AUS' : '') : '&country=' + target) +
-                (mineral === 'uranium' ? '&cost=130#mineral-map' : '')
-              }
-            >
+            <a href={mineralPath({ mineral, id: target })}>
               {mineral === 'uranium' ? 'Uranium by recovery cost' : 'Mineral reserves'} →
             </a>
           )}

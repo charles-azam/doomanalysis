@@ -14,7 +14,7 @@ import {
   type EnergyBalance,
   type PowerTrace,
 } from '../../model/resources/reliability.ts'
-import { amount, param, replace } from '../../model/resources/format.ts'
+import { amount, param, share as saveSection } from '../../model/resources/format.ts'
 
 const reports: Record<string, EnergyBalance> = weeks
 type Sample = { year: number; start: number }
@@ -507,7 +507,10 @@ export function Reliability() {
     : undefined
   function change(next: Sample) {
     select(next)
-    replace({ week: next.year, half: next.start === reports[next.year].start ? null : next.start })
+    saveSection({
+      section: 'reliability',
+      values: { week: next.year, half: next.start === reports[next.year].start ? null : next.start },
+    })
   }
   return (
     <section id="reliability" className="res-chapter reliability">

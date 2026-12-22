@@ -20,7 +20,7 @@ from pathlib import Path
 import pycountry
 import pymupdf
 import shapefile
-from sources import CACHE, DEST, PUBLIC, countries, source, write
+from sources import ARCHIVE, DEST, PUBLIC, countries, source, write
 
 # Cross-check against the original GRanD v1.3 point catalogue. These 56
 # GDW LONG_RIV/LAT_RIV pairs differ by over 5 km. The storage atlas uses
@@ -192,7 +192,7 @@ def small_projects() -> list[dict]:
 
 def earth_source(*, name: str, url: str, digest: str) -> Path:
     # Reuse the exact denominators already pinned by the storage section.
-    candidate = CACHE.parent / "earth" / name
+    candidate = ARCHIVE.parent / "earth" / name
     if candidate.exists() and hashlib.file_digest(candidate.open("rb"), "sha256").hexdigest() == digest:
         return candidate
     return source(name=name, url=url, digest=digest)

@@ -24,7 +24,7 @@ import {
   type Technology,
   type WindZone,
 } from '../../model/resources/energy.ts'
-import { amount, dollars, param, replace, total, valid } from '../../model/resources/format.ts'
+import { amount, dollars, param, share as saveSection, total, valid } from '../../model/resources/format.ts'
 import { energyLayers, type MapKey } from '../../model/resources/energy-fields.ts'
 import energyCosts from '../../data/atlas/resources/energy-costs.json'
 import worldwide from '../../data/atlas/resources/deployment.json'
@@ -410,7 +410,10 @@ export default function Energy(props: DeskProps) {
   const wind = metric === 'fixed' || metric === 'floating'
   function update(next: View, scroll = false, layer?: MapKey) {
     setView(next)
-    replace({ measure: next.metric, tech: next.tech, year: next.year, ...(layer ? { layer } : {}) })
+    saveSection({
+      section: layer ? 'energy-field' : 'energy-country',
+      values: { measure: next.metric, tech: next.tech, year: next.year, ...(layer ? { layer } : {}) },
+    })
     if (scroll) document.getElementById('energy-country')?.scrollIntoView()
   }
   function chooseMetric(next: Metric) {
@@ -425,7 +428,7 @@ export default function Energy(props: DeskProps) {
   }
   function change(next: SupplyChoice) {
     setSupply(next)
-    replace({ path: next.path, limit: next.ceiling })
+    saveSection({ section: 'energy-curves', values: { path: next.path, limit: next.ceiling } })
   }
   return (
     <div className="resources energy-book">

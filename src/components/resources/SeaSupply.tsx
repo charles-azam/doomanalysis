@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { paper, supplement } from '../../model/resources/oceans.ts'
-import { amount, param, replace } from '../../model/resources/format.ts'
+import { amount, param, share as saveSection } from '../../model/resources/format.ts'
 import demand from '../../data/atlas/resources/sea-demand.json'
 import points from '../../data/atlas/resources/sea-supply.json'
 import { useRanking } from '../useRanking.tsx'
@@ -46,7 +46,7 @@ function CurvePlot({ scenario }: { scenario: (typeof cases)[number] }) {
   })
   function pin(next: number) {
     select(next)
-    replace({ [field]: next === original ? null : price[next] })
+    saveSection({ section: 'supply', values: { [field]: next === original ? null : price[next] } })
   }
   const [hover, preview] = useState<number>()
   const ix = hover ?? pinned
@@ -224,7 +224,7 @@ export function SeaSupply() {
               value={pooled ? 'shared' : 'separate'}
               onChange={(e) => {
                 setMarket(e.currentTarget.value === 'shared')
-                replace({ market: e.currentTarget.value })
+                saveSection({ section: 'supply', values: { market: e.currentTarget.value } })
               }}
             >
               <option value="separate">Separate markets</option>
@@ -235,7 +235,7 @@ export function SeaSupply() {
               value={live ? 'live' : 'edible'}
               onChange={(e) => {
                 setWeight(e.currentTarget.value === 'live')
-                replace({ weight: e.currentTarget.value })
+                saveSection({ section: 'supply', values: { weight: e.currentTarget.value } })
               }}
             >
               <option value="edible">Edible meat</option>

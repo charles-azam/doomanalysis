@@ -5,7 +5,7 @@ import FieldMap from '../earth/FieldMap.tsx'
 import { useBinary } from '../earth/useGrid.ts'
 import { cellAt, globalView, magnify, type Coordinate } from '../../model/earth/field.ts'
 import { mapToPixel } from '../../model/earth/projection.ts'
-import { amount, param, replace, total, valid } from '../../model/resources/format.ts'
+import { amount, param, share as saveSection, total, valid } from '../../model/resources/format.ts'
 import {
   atLocation,
   basinNames,
@@ -258,7 +258,7 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
   }
   function inspect(id?: string) {
     select(id)
-    replace({ unit: id ?? null })
+    saveSection({ section: 'basins', values: { unit: id ?? null } })
   }
   function locate(unit: Assessment, mode = measure) {
     const point = unit.pin as Coordinate
@@ -266,18 +266,18 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
     const view = magnify({ view: globalView, ratio, pivot: mapToPixel({ point, view: globalView }), center: true })
     select(unit.id)
     setMeasure(mode)
-    replace({
-      unit: unit.id,
-      lat: point[1],
-      lon: point[0],
-      view: [view.k, view.x, view.y].map((x) => x.toFixed(5)).join(','),
-      basin: mode,
+    saveSection({
+      section: 'basins',
+      values: {
+        unit: unit.id,
+        lat: point[1],
+        lon: point[0],
+        view: [view.k, view.x, view.y].map((x) => x.toFixed(5)).join(','),
+        basin: mode,
+      },
     })
     remount((n) => n + 1)
     window.dispatchEvent(new Event('atlas-position'))
-    const url = new URL(location.href)
-    url.hash = 'basins'
-    history.replaceState(history.state, '', url)
     document.getElementById('basins')?.scrollIntoView()
   }
   return (
@@ -295,7 +295,7 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
             onChange={(event) => {
               const selected = event.target.value as BasinMetric
               setMeasure(selected)
-              replace({ basin: selected })
+              saveSection({ section: 'basins', values: { basin: selected } })
             }}
           >
             {metrics.map((key) => (

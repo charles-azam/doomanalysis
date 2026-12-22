@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { fuelSources as sources, type Hydrocarbons } from '../../model/resources/fuels.ts'
-import { dollars, param, replace } from '../../model/resources/format.ts'
+import { dollars, param, share as saveSection } from '../../model/resources/format.ts'
 
 import { firstSurvey, reportedPrices, releases } from '../../model/resources/wells.ts'
 
@@ -83,7 +83,7 @@ export function OilCosts({ reports }: { reports: Hydrocarbons['dallas'] }) {
           onChange={(event) => {
             const survey = Number(event.target.value)
             setYear(survey)
-            replace({ survey })
+            saveSection({ section: 'drilling', values: { survey } })
           }}
         >
           {years.map((n) => (

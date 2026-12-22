@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
-import { fraction, replace, total } from '../../model/resources/format.ts'
+import { fraction, share as saveSection, total } from '../../model/resources/format.ts'
 import { fleetSource, groupNames, type OceanData } from '../../model/resources/oceans.ts'
 import { marineSources } from '../../model/resources/aquaculture.ts'
 import {
@@ -24,12 +24,15 @@ function Rows({ book, ocean, mapGround }: PageProps & { book: LandingBook }) {
   const { group, route, year, focus, plants } = view
   function change(next: LandingView) {
     setView(next)
-    replace({
-      catchyear: next.year,
-      landing: next.route,
-      by: next.group,
-      catchtype: next.plants ? 'seaweed' : null,
-      focus: next.focus ? next.focus.field + '.' + next.focus.key : null,
+    saveSection({
+      section: 'landings',
+      values: {
+        catchyear: next.year,
+        landing: next.route,
+        by: next.group,
+        catchtype: next.plants ? 'seaweed' : null,
+        focus: next.focus ? next.focus.field + '.' + next.focus.key : null,
+      },
     })
   }
   const { matrix, total: uses, rows, mismatch } = splitLandings({ book, view })

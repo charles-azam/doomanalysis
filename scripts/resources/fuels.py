@@ -20,7 +20,7 @@ from pathlib import Path
 import lxml.html as lh
 import openpyxl
 import pycountry
-from sources import CACHE, DEST, PUBLIC, countries, source, write
+from sources import DEST, PUBLIC, countries, source, source_path, write
 
 EIA = "https://www.eia.gov/opendata/bulk/INTL.zip"
 SHALE = "https://www.eia.gov/analysis/studies/worldshalegas/"
@@ -163,7 +163,7 @@ def survey() -> list:
 
 
 def registry() -> dict:
-    file = CACHE / "reg2025.json"
+    file = source_path(name="reg2025.json")
     if not file.exists():
         req = urllib.request.Request(
             url=REGISTRY,

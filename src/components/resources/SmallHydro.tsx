@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
-import { param, replace, total, valid } from '../../model/resources/format.ts'
+import { param, share as saveSection, total, valid } from '../../model/resources/format.ts'
 import {
   type CapitalFilter,
   type NetworkReach,
@@ -315,13 +315,13 @@ export function SmallHydro({ ready, rivers }: { ready: boolean; rivers?: Rivers 
   const active = sites?.find((r) => r.id === requested) ?? insideLimit?.included[0] ?? sites?.[0]
   function pick(site: SmallProject) {
     select(site.id)
-    replace({ project: site.id })
+    saveSection({ section: 'small-hydro', values: { project: site.id } })
   }
   function change(next: CapitalFilter) {
     const selection = active && inside({ site: active, ...next }) ? active.id : null
     select(selection)
     filter(next)
-    replace({ line: next.reach, kr: next.limit, project: selection })
+    saveSection({ section: 'small-hydro', values: { line: next.reach, kr: next.limit, project: selection } })
   }
   return (
     <div className="res-rule" id="small-hydro">

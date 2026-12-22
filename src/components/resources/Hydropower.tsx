@@ -4,7 +4,7 @@ import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
 import { annualReading, type Deployment } from '../../model/resources/energy.ts'
 import { compass } from '../../model/earth/field.ts'
-import { param, replace, total } from '../../model/resources/format.ts'
+import { param, share as saveSection, total } from '../../model/resources/format.ts'
 import {
   type HydroPlant,
   type RiverMetric,
@@ -351,7 +351,7 @@ export function Hydropower({ id, countries, book, data, showMetric, generation }
   const active = stations && plantAt({ plants: stations, requested })
   function pick(entry: HydroPlant) {
     select(entry.id)
-    replace({ plant: entry.id })
+    saveSection({ section: 'plants', values: { plant: entry.id } })
   }
   return (
     <section className="res-chapter hydro" id="hydro" ref={anchor}>

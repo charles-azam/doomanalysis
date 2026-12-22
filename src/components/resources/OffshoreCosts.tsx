@@ -5,7 +5,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-50m.json'
 import { useRanking } from '../useRanking.tsx'
 import { mapScale } from '../../model/map-scale.ts'
-import { fraction, param, replace, valid } from '../../model/resources/format.ts'
+import { fraction, param, share as saveSection, valid } from '../../model/resources/format.ts'
 import { fieldNames } from '../../model/resources/fuels.ts'
 import {
   areaName,
@@ -294,11 +294,11 @@ export function OffshoreCosts() {
   const [barrel, price] = useState(() => (book.oil.includes(Number(param('barrel'))) ? Number(param('barrel')) : 60))
   function choose(shelf: string) {
     select(shelf)
-    replace({ shelf })
+    saveSection({ section: 'offshore-cost', values: { shelf } })
   }
   function pick(value: number) {
     price(value)
-    replace({ barrel: value })
+    saveSection({ section: 'offshore-cost', values: { barrel: value } })
   }
   const rows = areas.map((key) => offer({ book, code: key, product, barrel })!)
   const current = offer({ book, code, barrel, product })!
@@ -313,7 +313,7 @@ export function OffshoreCosts() {
             onChange={(event) => {
               const next = event.target.value as OffshoreResource
               change(next)
-              replace({ shelfFuel: next })
+              saveSection({ section: 'offshore-cost', values: { shelfFuel: next } })
             }}
           >
             <option value="oil">Oil</option>

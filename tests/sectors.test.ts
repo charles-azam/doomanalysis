@@ -11,6 +11,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
 import {
+  sectorSelection,
+  mineralPath,
   metricYear,
   equipment,
   powerSectors,
@@ -263,4 +265,24 @@ test('generation, capacity and equipment trade use separate physical and financi
     traceSupply('graphite').selected.map((r) => r.slug),
     ['batteries'],
   )
+})
+
+test('a saved industry view restores the country and commodity before linking to resources', () => {
+  const places = snapshot('nuclear')
+  for (const id of ['FRA', 'KAZ', 'AUS', 'CAN']) {
+    const query = new URLSearchParams({ country: id, measure: 'uranium', product: '284410' })
+    const view = sectorSelection({ slug: 'nuclear', places, query })
+    assert.deepEqual(view, { id, metric: 'uranium', product: '284410' })
+    assert.equal(
+      mineralPath({ id: view.id, mineral: 'uranium' }),
+      '/planet/minerals/?mineral=uranium&country=' + id + '&cost=130#mineral-map',
+    )
+  }
+  const fallback = sectorSelection({ slug: 'nuclear', places, query: new URLSearchParams('country=ZZZ&measure=fake') })
+  assert.equal(fallback.id, 'WLD')
+  assert.equal(
+    mineralPath({ id: fallback.id, mineral: 'uranium' }),
+    '/planet/minerals/?mineral=uranium&country=AUS&cost=130#mineral-map',
+  )
+  assert.equal(mineralPath({ id: 'CHL', mineral: 'copper' }), '/planet/minerals/?mineral=copper&country=CHL')
 })

@@ -14,7 +14,7 @@ import {
   type OreReport,
   type Run,
 } from '../../model/resources/copper.ts'
-import { amount, dollars, fraction, param, replace, total } from '../../model/resources/format.ts'
+import { amount, dollars, fraction, param, share as saveSection, total } from '../../model/resources/format.ts'
 import data from '../../data/atlas/resources/copper.json'
 
 const { national, costs, acid, intensity } = data
@@ -69,9 +69,29 @@ function TraceLine({ values, at, inspect }: { values: Values; at: number; inspec
     </div>
   )
 }
-function Traces({ rows, first, title, initial }: { rows: Trace[]; first: number; title: string; initial?: number }) {
+function Traces({
+  rows,
+  first,
+  title,
+  choice,
+}: {
+  rows: Trace[]
+  first: number
+  title: string
+  choice: 'cuGrade' | 'cuOperator' | 'cuPower' | 'cuWater'
+}) {
   const size = rows[0].values.length
-  const [picked, select] = useState(initial ?? size - 1)
+  const [picked, select] = useState(() => {
+    const index = Number(param(choice)) - first
+    return Number.isInteger(index) && index >= 0 && index < size ? index : size - 1
+  })
+  function compare(index: number) {
+    select(index)
+    saveSection({
+      section: choice === 'cuPower' || choice === 'cuWater' ? 'cu-inputs' : 'ore-grades',
+      values: { [choice]: index + first },
+    })
+  }
   const [hot, inspect] = useState<number>()
   const at = hot ?? picked
   return (
@@ -85,7 +105,7 @@ function Traces({ rows, first, title, initial }: { rows: Trace[]; first: number;
               {first}–{first + size - 1}
             </th>
             <th>
-              <select aria-label={title + ' comparison year'} value={at} onChange={(e) => select(+e.target.value)}>
+              <select aria-label={title + ' comparison year'} value={at} onChange={(e) => compare(+e.target.value)}>
                 {Array.from({ length: size }, (_, i) => size - i - 1).map((i) => (
                   <option key={i} value={i}>
                     {i + first}
@@ -149,7 +169,7 @@ function CompanyCosts({ site }: { site: Mine }) {
               value={year}
               onChange={(e) => {
                 set(+e.target.value)
-                replace({ cuCost: +e.target.value })
+                saveSection({ section: 'cu-costs', values: { cuCost: +e.target.value } })
               }}
             >
               {cuYears
@@ -239,7 +259,7 @@ function Operators({ id }: { id: OreReport }) {
         {bhp ? 'Years to June · Concentrator only' : 'Calendar years'} ·{' '}
         <a href={latest.url}>{bhp ? 'BHP' : 'Antofagasta'} ↗</a>
       </p>
-      <Traces rows={rows} first={first} title={bhp ? 'Fiscal year' : 'Operations'} />
+      <Traces choice="cuOperator" rows={rows} first={first} title={bhp ? 'Fiscal year' : 'Operations'} />
       {bhp && (
         <p className="res-foot">
           From FY{first} to FY{latest.year}, ore milled rose{' '}
@@ -290,7 +310,7 @@ export function MineReports({ site }: { site: Mine }) {
           <p className="sub">
             Copper as a share of processed ore · <a href={refs.series}>COCHILCO 2.4 &amp; 6.5 ↗</a>
           </p>
-          <Traces first={2000} title="Process" rows={nationalRows} />
+          <Traces choice="cuGrade" first={2000} title="Process" rows={nationalRows} />
           <p className="res-foot">
             Between 2005 and 2024, electricity per tonne of ore milled rose{' '}
             <a href={refs.series}>
@@ -315,7 +335,7 @@ export function MineReports({ site }: { site: Mine }) {
               onChange={(e) => {
                 const next = e.target.value as OreReport
                 set(next)
-                replace({ cuReport: next })
+                saveSection({ section: 'ore-grades', values: { cuReport: next, cuOperator: null } })
               }}
             >
               {Object.entries(oreReports).map(([id, name]) => (
@@ -329,7 +349,7 @@ export function MineReports({ site }: { site: Mine }) {
         </div>
       </div>
       <CompanyCosts site={site} />
-      <details>
+      <details id="cu-inputs">
         <summary>Ore, water and power per tonne · calculation</summary>
         <div className="res-split">
           <div>
@@ -350,6 +370,7 @@ export function MineReports({ site }: { site: Mine }) {
           </div>
           <div>
             <Traces
+              choice="cuPower"
               title="Mill electricity"
               first={2005}
               rows={[
@@ -364,6 +385,7 @@ export function MineReports({ site }: { site: Mine }) {
               ]}
             />
             <Traces
+              choice="cuWater"
               title="Water · L/t ore"
               first={2009}
               rows={[

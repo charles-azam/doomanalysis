@@ -17,12 +17,21 @@ ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "src/data/atlas/resources"
 PUBLIC = ROOT / "public/atlas/resources"
 CACHE = Path(os.environ.get("RESOURCE_CACHE", Path(tempfile.gettempdir()) / "doom-atlas/resources"))
+# During a replay the raw archive and writable extraction scratch space differ.
+ARCHIVE = Path(os.environ.get("RESOURCE_REPLAY_ARCHIVE", CACHE))
 for folder in (CACHE, DEST, PUBLIC):
     folder.mkdir(parents=True, exist_ok=True)
 
 
+def source_path(*, name: str) -> Path:
+    path = ARCHIVE / name
+    if "RESOURCE_REPLAY_ARCHIVE" in os.environ and not path.is_file():
+        raise FileNotFoundError(f"Missing archived input {name}. Replay never downloads replacement data.")
+    return path
+
+
 def source(*, name: str, url: str, digest: str | None = None) -> Path:
-    path = CACHE / name
+    path = source_path(name=name)
     if not path.exists():
         pending = path.with_suffix(path.suffix + ".part")
         req = urllib.request.Request(url=url, headers={"User-Agent": "DoomAnalysis/1.0 (+https://doomanalysis.com/planet/)"})
