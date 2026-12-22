@@ -28,6 +28,7 @@ import {
   type Side,
 } from '../../model/society/flows.ts'
 import { tradeSelection } from '../../model/society/migration.ts'
+import { frSources, frText, type FranceBook } from '../../model/society/france.ts'
 import { figure } from '../../model/society/figures.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
@@ -224,6 +225,40 @@ function LocalSummary({ view }: { view: View }) {
   )
 }
 
+function FrancePair({ view, pair }: { view: View; pair: FlowPair }) {
+  const data = useData<FranceBook>('france')
+  const query = useQuery()
+  const foreign = view.id === 'FRA' ? pair : { id: view.id, name: view.name }
+  const record = data.data?.arrivals[foreign.id]
+  const url = view.id === 'FRA' ? '' : '?country=FRA&partner=' + foreign.id + tradeSelection({ query })
+  if (!data.data) return null
+  const birth = record?.birth?.[0]
+  const nationality = record?.nationality?.[0]
+  return (
+    <p className="soc-caption">
+      {(birth != null || nationality != null) && (
+        <>
+          Entries to France in 2024 · {foreign.name}
+          {birth != null && (
+            <>
+              {' '}
+              · <a href={frSources.entries}>{frText({ value: birth })}</a> by immigrant birthplace
+            </>
+          )}
+          {nationality != null && (
+            <>
+              {' '}
+              · <a href={frSources.entries}>{frText({ value: nationality })}</a> by nationality
+            </>
+          )}
+          .{' '}
+        </>
+      )}
+      <a href={url + '#france'}>French definitions →</a> <a href={url + '#france-areas'}>Departments →</a>
+    </p>
+  )
+}
+
 function Comparison({ view, pair }: { view: View; pair: FlowPair }) {
   const { name, index, source, year, partner, id, countries, unit } = view
   const query = useQuery()
@@ -280,6 +315,7 @@ function Comparison({ view, pair }: { view: View; pair: FlowPair }) {
             : 'Each row compares arrivals and departures for the same direction.'
           : 'No separate report for this pair in ' + year + '.'}
       </p>
+      {inAtlas && (id === 'FRA' || partner === 'FRA') && <FrancePair view={view} pair={pair} />}
       {inAtlas && (
         <p className="migration-links">
           <a href="#stocks">Migrant stock ↑</a>

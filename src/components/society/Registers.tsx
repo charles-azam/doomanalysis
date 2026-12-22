@@ -18,6 +18,7 @@ import { stockFigure, type Unit } from '../../model/society/migration.ts'
 import { yearIn } from '../../model/society/population.ts'
 import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
+import FranceProfile from './FranceProfile.tsx'
 
 const yearFor = (n: number) => updateQuery({ registerYear: n })
 
@@ -400,6 +401,7 @@ function Content({ desk }: { desk: DeskProps }) {
   return (
     <>
       {nordic && register}
+      {desk.id === 'FRA' && <FranceProfile {...desk} />}
       <EuropeanComparison desk={desk} europe={result.data.europe} />
       {!nordic && (
         <details className="soc-notes" open={query.has('registry') || query.has('registerYear')}>
@@ -452,7 +454,7 @@ export default function Registers(desk: DeskProps) {
   return (
     <section id="registers">
       <div className="chapter">
-        <h2>Birthplace & citizenship</h2>
+        <h2 id={desk.id === 'FRA' ? 'france' : undefined}>Birthplace & citizenship</h2>
       </div>
       {display ? (
         <Content desk={desk} />

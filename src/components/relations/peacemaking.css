@@ -1,0 +1,122 @@
+.relations .rl-options select[aria-label='Conflict measure'] {
+  max-width: min(23rem, 100%);
+  min-width: 0;
+}
+#peacemaking {
+  scroll-margin-top: 1rem;
+}
+.pax .pax-caption,
+.pax .pax-open,
+.pax .pax-open > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.95rem;
+}
+.pax .pax-caption {
+  justify-content: space-between;
+}
+.pax .pax-open {
+  margin: 0.45rem 0 1.3rem;
+  padding: 0.55rem 0.05rem;
+  border-block: 1px solid var(--rl-rule);
+  font-size: 0.93rem;
+}
+.pax .pax-open > div {
+  font-size: 0.86rem;
+  color: var(--soft);
+}
+.pax-open a {
+  white-space: normal;
+}
+.pax .pax-pair .rl-table {
+  font-size: 0.92rem;
+}
+.pax-pair .rl-table :is(td, th) {
+  padding: 0.29rem 0.3rem;
+}
+.pax-pair .rl-table td.rl-num {
+  width: 6.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.pax-pair .rl-table td.rl-num a {
+  display: block;
+  line-height: 1.28;
+  text-decoration: none;
+}
+.pax-pair .rl-table td.rl-num small {
+  display: inline-block;
+  text-align: right;
+  min-width: 3.3rem;
+  font-size: 0.83rem;
+  color: var(--soft);
+}
+.pax-pair .rl-table td.rl-num a:hover :is(b, small) {
+  text-decoration: underline;
+}
+.pax-pair .pax-line {
+  display: block;
+  margin-top: 0.08rem;
+  height: 0.16rem;
+  background: #e9ede9;
+}
+.pax-pair .pax-line i {
+  display: block;
+  height: 100%;
+  background: var(--rl-mark);
+}
+.pax-pair td:last-child .pax-line i {
+  background: #758781;
+}
+.pax-pair .rl-table .rl-link {
+  text-align: left;
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+.pax-pair .rl-table .pax-group th {
+  color: var(--soft);
+  font-size: 0.87rem;
+  background: #f6f7f4;
+  padding: 0.2rem 0.3rem;
+}
+.pax-pair .rl-table .selected th button {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--rl-ink);
+}
+.pax-pair .rl-table tbody .selected {
+  background: var(--rl-pale);
+}
+.pax-ucdp {
+  margin-top: 1.15rem;
+}
+@media (max-width: 760px) {
+  .relations.pax .rl-heading > .pax-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+  }
+  .relations.pax .pax-controls select:first-child {
+    width: 100%;
+    max-width: 100%;
+    grid-column: 1/-1;
+  }
+  .pax .pax-caption,
+  .pax .pax-open > div {
+    gap: 0.4rem 0.8rem;
+  }
+  .pax .pax-pair .rl-table {
+    font-size: 0.87rem;
+  }
+  .pax-pair .rl-table :is(td, th) {
+    padding: 0.3rem 0.17rem;
+  }
+  .pax-pair .rl-table td.rl-num {
+    width: 5.35rem;
+  }
+  .pax-pair .rl-table td.rl-num small {
+    min-width: 2.86rem;
+    font-size: 0.77rem;
+  }
+}

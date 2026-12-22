@@ -60,12 +60,14 @@ export default function RegionalMap({
   settings,
   labels,
   title,
+  source = '#regional-method',
 }: Omit<SurfaceProps, 'show'> & {
   selected: LocalReading
   preview?: LocalReading
-  settings: RegionSelection
+  settings: Pick<RegionSelection, 'unit'>
   labels: RegionalSheet['labels']
   title: string
+  source?: string
 }) {
   const [view, move] = useState(initial)
   const [highlight, show] = useState<LocalReading>()
@@ -101,7 +103,7 @@ export default function RegionalMap({
       <figcaption className="soc-row">
         <span>
           <strong>{area.name}</strong>{' '}
-          <a href="#regional-method" aria-label={area.name + ' · ' + value + ' · Source'}>
+          <a href={source} aria-label={area.name + ' · ' + value + ' · Source'}>
             {value}
           </a>
         </span>

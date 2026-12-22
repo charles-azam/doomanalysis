@@ -31,6 +31,8 @@ export function Series({
   title,
   unit,
   format,
+  breaks,
+  ticks,
   dateLabel = String,
   tickLabel = String,
   zero = false,
@@ -42,6 +44,8 @@ export function Series({
   title: string
   unit: string
   format: (value?: number | null, full?: boolean) => string
+  breaks?: number[]
+  ticks?: number[]
   dateLabel?: (date: number) => string
   tickLabel?: (date: number) => string
   zero?: boolean
@@ -62,9 +66,10 @@ export function Series({
   const x = (yr: number) => ((yr - years[0]) * 100) / (years[years.length - 1] - years[0] || 1)
   const y = (v: number) => (100 * (top - v / step)) / (top - bottom)
   const labels =
-    years.length > 10
+    ticks ??
+    (years.length > 10
       ? years.filter((year, i) => !i || i === years.length - 1 || (year % 20 === 0 && x(year) > 10 && x(year) < 90))
-      : years
+      : years)
   function closest(event: PointerEvent<HTMLDivElement>) {
     const box = event.currentTarget.getBoundingClientRect()
     const at = ((event.clientX - box.left) * 100) / box.width
@@ -141,7 +146,7 @@ export function Series({
                 if (v == null) return null
                 return (
                   <g key={date}>
-                    {prev != null && (
+                    {prev != null && !breaks?.includes(date) && (
                       <line
                         x1={x(years[i - 1]) + '%'}
                         x2={x(date) + '%'}
@@ -152,7 +157,11 @@ export function Series({
                         strokeDasharray={n ? '5 3' : undefined}
                       />
                     )}
-                    {(i === index || years.length <= 10 || (prev == null && line.values[i + 1] == null)) && (
+                    {(i === index ||
+                      years.length <= 10 ||
+                      breaks?.includes(date) ||
+                      breaks?.includes(years[i + 1]) ||
+                      (prev == null && line.values[i + 1] == null)) && (
                       <circle
                         cx={x(date) + '%'}
                         cy={y(v) + '%'}

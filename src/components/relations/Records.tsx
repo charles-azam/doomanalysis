@@ -218,11 +218,11 @@ function AidRecords({ rows }: { rows: Support[] }) {
   )
 }
 
-function Agreements({ rows }: { rows: Agreement[] }) {
+export function Agreements({ rows, heading = 'Peace agreements' }: { rows: Agreement[]; heading?: string }) {
   const rank = useRanking('date')
   return (
     <>
-      <h3>Peace agreements</h3>
+      <h3>{heading}</h3>
       <p className="rl-smallsub">
         <a href={ucdp.agreements}>UCDP Peace Agreements 22.2</a> · 1975–2021 · Signature dates in this release
       </p>

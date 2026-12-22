@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Peacemaking } from './Peacemaking.tsx'
+import { dimensions, facets, isPeace, peaceKeys, type PeaceKey } from '../../model/relations/peacemaking.ts'
 import { published } from '../../model/atlas-sections.ts'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -21,6 +23,7 @@ import { Actor, ConflictSources, Records } from './Records.tsx'
 const calendar = years({ first: 1989, last: 2025 })
 const rates = calendar.filter((y) => y >= 2015)
 const keys = Object.keys(measures) as DeathKey[]
+type Choice = DeathKey | PeaceKey
 const explanation: Record<DeathKey, string> = {
   deaths: 'Deaths at the place of the event, including combatants and civilians',
   rate: 'Direct deaths divided by the World Bank population in the same year',
@@ -205,10 +208,14 @@ function Timeline({
 }
 
 export default function Conflict({ id, choose, countries }: DeskProps) {
-  const [metric, changeMetric] = useState<DeathKey>(() =>
-    stringChoice<DeathKey>({ key: 'measure', allowed: keys, initial: 'deaths' }),
+  const [metric, changeMetric] = useState<Choice>(() =>
+    stringChoice<Choice>({ key: 'measure', allowed: [...keys, ...peaceKeys], initial: 'deaths' }),
   )
-  const [year, changeYear] = useState(() => asYear({ min: metric === 'rate' ? 2015 : 1989, max: 2025 }))
+  const [year, changeYear] = useState(() =>
+    isPeace(metric)
+      ? asYear({ min: 1990, max: 2025, initial: 0 })
+      : asYear({ min: metric === 'rate' ? 2015 : 1989, max: 2025 }),
+  )
   const [date, archiveYear] = useState(() =>
     asYear({
       key: 'records',
@@ -217,8 +224,62 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
       initial: param('records') === 'all' ? 0 : asYear({ min: 1946, max: 1988, initial: 0 }),
     }),
   )
-  const request = useFile<Totals>('/atlas/relations/deaths.json')
+  const request = useFile<Totals>(isPeace(metric) ? '' : '/atlas/relations/deaths.json')
   const country = useFile<Dossier>('/atlas/relations/conflict/' + id + '.json')
+  function setMeasure(next: Choice) {
+    const fromPeace = isPeace(metric)
+    const toPeace = isPeace(next)
+    const period = toPeace ? (fromPeace ? year : 0) : next === 'rate' ? Math.max(2015, year || 2025) : year || 2025
+    changeMetric(next)
+    changeYear(period)
+    if (fromPeace !== toPeace) archiveYear(0)
+    else if (date && period !== year) archiveYear(period)
+    update({
+      measure: next,
+      year: period || 'all',
+      ...(fromPeace !== toPeace ? { records: null, unit: null } : date && period !== year ? { records: period } : {}),
+    })
+  }
+  const controls = (
+    <select value={metric} aria-label="Conflict measure" onChange={(e) => setMeasure(e.target.value as Choice)}>
+      <optgroup label="UCDP · Organized violence">
+        {keys.map((key) => (
+          <option key={key} value={key}>
+            {measures[key]}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="PA-X · Peace agreements">
+        <option value="peace">All peace documents</option>
+      </optgroup>
+      {dimensions.map(([name, group]) => (
+        <optgroup key={name} label={'PA-X · ' + name}>
+          {group.map((key) => (
+            <option key={key} value={key}>
+              {facets[key][0]}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
+  )
+  if (isPeace(metric))
+    return (
+      <Peacemaking
+        id={id}
+        choose={choose}
+        countries={countries}
+        measure={metric}
+        year={year}
+        selectYear={(y) => {
+          changeYear(y)
+          update({ year: y || 'all' })
+        }}
+        setMeasure={setMeasure}
+        controls={controls}
+        dossier={country}
+      />
+    )
   const totals = request.data
   if (!totals) return <Loading what="conflict estimates" request={request} />
   const names = Object.fromEntries(countries.map((p) => [p.id, p.name]))
@@ -266,27 +327,15 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
       <div className="rl-heading">
         <h2>Organized violence</h2>
         <div className="rl-options">
-          <select
-            value={metric}
-            aria-label="Conflict measure"
-            onChange={(e) => {
-              const next = e.target.value as DeathKey
-              changeMetric(next)
-              if (next === 'rate' && year < 2015) selectYear(2015)
-              update({ measure: next })
-            }}
-          >
-            {keys.map((key) => (
-              <option key={key} value={key}>
-                {measures[key]}
-              </option>
-            ))}
-          </select>
+          {controls}
           <YearPicker year={year} years={rate ? rates : calendar} pick={selectYear} />
         </div>
       </div>
       <p className="sub">
-        {explanation[metric]} · <a href={ucdp.source}>UCDP 26.1</a>
+        {explanation[metric]} · <a href={ucdp.source}>UCDP 26.1</a> ·{' '}
+        <button type="button" className="rl-link" onClick={() => setMeasure('peace')}>
+          Peace agreements →
+        </button>
       </p>
       <RankedMap
         id={id}

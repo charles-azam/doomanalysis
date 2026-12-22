@@ -181,6 +181,7 @@ export function YearChart({
   href,
   format = compact,
   peak: fixed,
+  aggregate,
   muted = false,
 }: {
   name: string
@@ -190,6 +191,7 @@ export function YearChart({
   href: string
   format?: (n: number) => string
   peak?: number
+  aggregate?: { label: string; value?: number }
   muted?: boolean
 }) {
   const [over, hover] = useState<number>()
@@ -215,7 +217,15 @@ export function YearChart({
       <figcaption>
         <span>{name}</span>
         <a href={href} target="_blank" rel="noreferrer">
-          {actual?.year ?? year}&ensp;<b>{actual?.value != null ? format(actual.value) : '—'}</b>
+          {!actual && aggregate ? (
+            <>
+              {aggregate.label}&ensp;<b>{aggregate.value != null ? format(aggregate.value) : '—'}</b>
+            </>
+          ) : (
+            <>
+              {actual?.year ?? year}&ensp;<b>{actual?.value != null ? format(actual.value) : '—'}</b>
+            </>
+          )}
         </a>
       </figcaption>
       <div className="rl-plot" role="group" aria-label={name}>
