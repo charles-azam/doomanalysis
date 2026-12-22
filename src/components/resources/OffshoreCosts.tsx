@@ -303,7 +303,7 @@ export function OffshoreCosts() {
   const rows = areas.map((key) => offer({ book, code: key, product, barrel })!)
   const current = offer({ book, code, barrel, product })!
   return (
-    <section className="res-chapter" id="offshore-cost">
+    <>
       <div className="res-head">
         <h2>US offshore resources · price and access</h2>
         <div>
@@ -394,6 +394,6 @@ export function OffshoreCosts() {
           undefined because both volumes round to zero.
         </p>
       </details>
-    </section>
+    </>
   )
 }

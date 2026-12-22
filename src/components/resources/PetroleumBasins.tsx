@@ -1,4 +1,3 @@
-import { useNearbySection } from '../earth/useNearbySection.ts'
 import { useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
@@ -250,8 +249,7 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
   const [requested, select] = useState<string | undefined>(() => byId.get(param('unit') ?? '')?.id)
   const [reset, remount] = useState(0)
   const layer = useMemo(() => provinceLayer({ book, measure }), [measure])
-  const { active, ref } = useNearbySection({ ids: ['basins'] })
-  const raw = useBinary(active ? '/atlas/resources/basins.bin' : undefined, 4320 * 4320)?.result
+  const raw = useBinary('/atlas/resources/basins.bin', 4320 * 4320)?.result
   const grid = useMemo(() => (raw ? new Uint16Array(raw) : undefined), [raw])
   const pin = (byId.get(requested ?? '') ?? guyanaUnit).pin as Coordinate
   function sample(point: Coordinate) {
@@ -283,10 +281,9 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
     document.getElementById('basins')?.scrollIntoView()
   }
   return (
-    <section ref={ref} id="basins" className="res-chapter">
+    <>
       <FieldMap
         {...props}
-        active={active}
         key={reset}
         layer={layer}
         startPoint={pin}
@@ -359,6 +356,6 @@ export function PetroleumBasins({ guyana, ...props }: DeskProps & { guyana?: num
         </div>
       </div>
       <ProvinceList measure={measure} locate={locate} current={requested} />
-    </section>
+    </>
   )
 }

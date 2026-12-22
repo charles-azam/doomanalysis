@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { mapScale } from '../../model/map-scale.ts'
 import { fraction, param, share as saveSection, total, valid } from '../../model/resources/format.ts'
@@ -29,12 +29,13 @@ import {
 import raw from '../../data/atlas/resources/hydrocarbons.json'
 import { ResourceMap, HistoryPlot, ProductTrade } from './Shared.tsx'
 import { useFile } from './useFile.ts'
-import { PetroleumBasins } from './PetroleumBasins.tsx'
-import { OffshoreFields } from './OffshoreFields.tsx'
-import { OffshoreCosts } from './OffshoreCosts.tsx'
+import { DeferredChapter } from './DeferredChart.tsx'
 import { OilCosts } from './OilCosts.tsx'
 import './fuels.css'
 
+const PetroleumBasins = lazy(() => import('./PetroleumBasins.tsx').then((m) => ({ default: m.PetroleumBasins })))
+const OffshoreFields = lazy(() => import('./OffshoreFields.tsx').then((m) => ({ default: m.OffshoreFields })))
+const OffshoreCosts = lazy(() => import('./OffshoreCosts.tsx').then((m) => ({ default: m.OffshoreCosts })))
 const data: Hydrocarbons = raw
 const snapshot = '/atlas/resources/fuels/hydrocarbons.json'
 const fuels = Object.keys(fuelNames) as Fuel[]
@@ -422,9 +423,15 @@ export default function Fuels(props: DeskProps) {
   return (
     <div className="resources fuels">
       <NationalResources {...props} />
-      <PetroleumBasins {...props} guyana={data.eia.oil.GUY.at(-1)} />
-      <OffshoreFields />
-      <OffshoreCosts />
+      <DeferredChapter id="basins" title="Conventional oil & gas">
+        <PetroleumBasins {...props} guyana={data.eia.oil.GUY.at(-1)} />
+      </DeferredChapter>
+      <DeferredChapter id="norway" title="Norway · offshore fields">
+        <OffshoreFields />
+      </DeferredChapter>
+      <DeferredChapter id="offshore-cost" title="US offshore resources · price and access">
+        <OffshoreCosts />
+      </DeferredChapter>
       <OilCosts reports={data.dallas} />
       <div className="res-rule res-line">
         <a href={'/planet/energy/?country=' + props.id}>Renewable energy potential →</a>

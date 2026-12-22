@@ -1,7 +1,7 @@
 import { useNearbySection } from '../earth/useNearbySection.ts'
-import { useMemo, useState } from 'react'
+import { lazy, useMemo, useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
-import FieldMap from '../earth/FieldMap.tsx'
+import { DeferredChart } from './DeferredChart.tsx'
 import { useBinary } from '../earth/useGrid.ts'
 import { globalView, magnify, positionInUrl, type Coordinate, type View } from '../../model/earth/field.ts'
 import { mapToPixel } from '../../model/earth/projection.ts'
@@ -32,6 +32,7 @@ import { capacityRule, auctionSource } from '../../model/resources/auctions.ts'
 import sourceAreas from '../../data/atlas/resources/aquaculture.json'
 import './aquaculture.css'
 
+const FieldMap = lazy(() => import('../earth/FieldMap.tsx'))
 const zones: Record<string, CoastalZone> = sourceAreas
 const options = Object.keys(farmLabels) as FarmLayer[]
 const layers = Object.fromEntries(options.map((k) => [k, farmLayer(k)])) as Record<
@@ -284,43 +285,44 @@ export function Aquaculture(props: DeskProps) {
     locate('NOR', point, 'finfish', 30)
   }
   return (
-    <section ref={ref} id="aquaculture" className="res-chapter aqua">
-      <FieldMap
-        {...props}
-        active={active}
-        key={reset}
-        layer={layers[layer]}
-        startPoint={start}
-        initial={initial}
-        heading="Coastal aquaculture"
-        onPin={() => saveSection({ section: 'aquaculture', values: {} })}
-        overlay={(view) => <SiteDots sites={sites ?? noSites} view={view} />}
-        onSample={(point) => farmAt({ sites: sites ?? noSites, point })?.site.name}
-        tools={
-          <select
-            value={layer}
-            aria-label="Aquaculture layer"
-            onChange={(event) => change(event.currentTarget.value as FarmLayer)}
-          >
-            {options.map((k) => (
-              <option key={k} value={k}>
-                {farmLabels[k]}
-              </option>
-            ))}
-          </select>
-        }
-      >
-        {({ point }) => (
-          <BlockReading
-            point={point}
-            sites={sites ?? noSites}
-            ports={ports}
-            grids={grids}
-            error={error}
-            showPoint={showPoint}
-          />
-        )}
-      </FieldMap>
+    <section ref={ref} id="aquaculture" className="res-chapter aqua" tabIndex={active ? undefined : 0}>
+      <DeferredChart title="Coastal aquaculture" active={active}>
+        <FieldMap
+          {...props}
+          key={reset}
+          layer={layers[layer]}
+          startPoint={start}
+          initial={initial}
+          heading="Coastal aquaculture"
+          onPin={() => saveSection({ section: 'aquaculture', values: {} })}
+          overlay={(view) => <SiteDots sites={sites ?? noSites} view={view} />}
+          onSample={(point) => farmAt({ sites: sites ?? noSites, point })?.site.name}
+          tools={
+            <select
+              value={layer}
+              aria-label="Aquaculture layer"
+              onChange={(event) => change(event.currentTarget.value as FarmLayer)}
+            >
+              {options.map((k) => (
+                <option key={k} value={k}>
+                  {farmLabels[k]}
+                </option>
+              ))}
+            </select>
+          }
+        >
+          {({ point }) => (
+            <BlockReading
+              point={point}
+              sites={sites ?? noSites}
+              ports={ports}
+              grids={grids}
+              error={error}
+              showPoint={showPoint}
+            />
+          )}
+        </FieldMap>
+      </DeferredChart>
       <Filters />
       <ZoneAccount {...props} zones={zones} locate={openZone} />
       <NorwegianFarms sites={sites} locate={showPoint} />

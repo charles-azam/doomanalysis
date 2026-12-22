@@ -541,7 +541,7 @@ export function OffshoreFields() {
     saveSection({ section: 'norway', values: { offshore: kind } })
   }
   return (
-    <section className="res-chapter" id="norway">
+    <>
       <div className="res-head">
         <h2>Norway · offshore fields</h2>
         <div>
@@ -619,6 +619,6 @@ export function OffshoreFields() {
           Investment figures cover the entire field across all products.
         </p>
       </details>
-    </section>
+    </>
   )
 }
