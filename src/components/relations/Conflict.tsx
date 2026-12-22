@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Peacemaking } from './Peacemaking.tsx'
+import Incidents from './Incidents.tsx'
+import { eventHref, noEvent } from '../../model/relations/incidents.ts'
 import { dimensions, facets, isPeace, peaceKeys, type PeaceKey } from '../../model/relations/peacemaking.ts'
 import { published } from '../../model/atlas-sections.ts'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -85,7 +87,7 @@ function Breakdown({ name, row, href, claim }: { name: string; row: Total; href:
   )
 }
 
-function ActorsAndRegions({ data, year }: { data: Dossier; year: number }) {
+function ActorsAndRegions({ data, year, id, measure }: { data: Dossier; year: number; id: string; measure: DeathKey }) {
   const incidentRank = useRanking('best')
   const areas = useRanking()
   const detail = data.events[year]
@@ -124,7 +126,10 @@ function ActorsAndRegions({ data, year }: { data: Dossier; year: number }) {
                     <a href={ucdp.events}>{count(civil)}</a>
                   </td>
                   <td className="rl-num">
-                    <a href={ucdp.events} title={'UCDP GED · pair ' + dyad}>
+                    <a
+                      href={eventHref({ id, year, measure, eventPair: dyad })}
+                      title={'Dated UCDP records · pair ' + dyad}
+                    >
                       {count(best)}
                     </a>
                     {(low !== high || low !== best) && <small>{rangeLabel({ best, low, high })}</small>}
@@ -151,7 +156,12 @@ function ActorsAndRegions({ data, year }: { data: Dossier; year: number }) {
                 <tr key={region}>
                   <td>{region}</td>
                   <td className="rl-num">
-                    <a href={ucdp.events}>{count(v)}</a>
+                    <a
+                      href={eventHref({ id, year, measure, eventArea: region })}
+                      title={'Dated UCDP records · ' + region}
+                    >
+                      {count(v)}
+                    </a>
                   </td>
                 </tr>
               ))}
@@ -237,6 +247,7 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
     update({
       measure: next,
       year: period || 'all',
+      ...(period !== year || fromPeace !== toPeace ? noEvent : {}),
       ...(fromPeace !== toPeace ? { records: null, unit: null } : date && period !== year ? { records: period } : {}),
     })
   }
@@ -306,7 +317,7 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
   const selectYear = (next: number) => {
     changeYear(next)
     if (date) archiveYear(next)
-    update({ year: next, records: date ? next : null })
+    update({ year: next, records: date ? next : null, ...(next !== year ? noEvent : {}) })
   }
   const setDate = (next: number) => {
     archiveYear(next)
@@ -317,6 +328,7 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
     update({
       records: next || 'all',
       year: next >= 1989 ? next : year,
+      ...(next >= 1989 && next !== year ? noEvent : {}),
       measure: next >= 1989 && next < 2015 && rate ? 'deaths' : metric,
     })
   }
@@ -417,7 +429,14 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
       </div>
       {country.data ? (
         <>
-          <ActorsAndRegions year={year} data={country.data} />
+          <ActorsAndRegions id={id} year={year} data={country.data} measure={metric} />
+          <Incidents
+            id={id}
+            name={names[id]}
+            year={year}
+            eventYears={Object.keys(country.data.events).map(Number)}
+            pickYear={(y) => (rate && y < 2015 ? setDate(y) : selectYear(y))}
+          />
           <Records data={country.data} id={id} names={names} date={date} setDate={setDate} />
         </>
       ) : (

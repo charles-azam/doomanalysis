@@ -144,6 +144,7 @@ export function connections({ history, events }: { history: Record<string, Histo
         to: tag(b, second),
         kind: 'Fighting',
         via: 'events',
+        eventPair: dyad,
         note: 'Direct deaths in Lebanon',
         details,
         source: { label: 'UCDP · pair ' + dyad, href: ucdp.events },

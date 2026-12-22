@@ -370,9 +370,9 @@ def main() -> None:
          "returns": {2018: earlier[key], 2022: latest[key]}}
         for key, d in DISTRICTS.items()
     ]
-    displaced_syrians = displaced(name="unhcr-lbn", url=SYRIA, origin="SYR", field="refugees", first=2012)
+    displaced_syrians = displaced(name="unhcr-lbn", url=SYRIA, origin="SYR", field="refugees", first=1975)
     internally = displaced(name="unhcr-idp", url=DISPLACED, origin="LBN", field="idps", first=1975)
-    assert len(displaced_syrians) == 14 and len(internally) == 4
+    assert len(displaced_syrians) == 29 and len(internally) == 4
     data = {"districts": districts, "map": cartography(), "refugees": displaced_syrians, "internal": internally}
     save(name="lebanon", data=data)
 

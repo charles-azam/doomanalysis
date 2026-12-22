@@ -29,6 +29,8 @@ import {
 } from '../../model/relations/lebanon.ts'
 import { Loading, YearChart, YearPicker } from './Common.tsx'
 import { LebanonTimeline } from './LebanonTimeline.tsx'
+import Incidents from './Incidents.tsx'
+import { noEvent } from '../../model/relations/incidents.ts'
 import { BallotMap } from './BallotMap.tsx'
 import { count, param, update, useFile } from './hooks.ts'
 import './lebanon.css'
@@ -37,7 +39,8 @@ type YearProps = { data: LebanonBook; year: number; chooseYear: (value: number) 
 function Residents({ data, year, chooseYear, session }: YearProps & { session: Session }) {
   const at = data.population[year] ? year : 2023
   const elected = totals({ districts: data.districts, session })
-  const syrians = Object.entries(data.refugees).map(([y, value]) => ({ year: Number(y), value }))
+  const syrians = years.filter((y) => y <= 2025).map((y) => ({ year: y, value: data.refugees[y] }))
+  const refugeeYear = Math.min(year, 2025)
   const displaced = Object.entries(data.internal)
   return (
     <section>
@@ -140,15 +143,24 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
           <h3>Refugees and displaced people</h3>
           <YearChart
             name="Syrian refugees · 31 Dec"
-            year={data.refugees[year] ? year : 2025}
+            year={refugeeYear}
             points={syrians}
             href={links.syrian}
             pick={chooseYear}
             format={count}
           />
           <p className="rl-smallsub">
-            <a href={links.registrations}>New registrations stopped in May 2015.</a> People absent from the register can
-            still live in Lebanon.{' '}
+            <a
+              href={
+                '/societies/migration/?country=LBN&partner=SYR&asylumYear=' +
+                refugeeYear +
+                '&asylumUnit=people#refugees'
+              }
+            >
+              Syria and Lebanon · {refugeeYear} →
+            </a>
+            {' · '}
+            <a href={links.registrations}>New registrations stopped in May 2015.</a>{' '}
             <a href="/societies/migration/?country=LBN&partner=SYR&asylumYear=2026&asylumUnit=country#refugees">
               Wider coverage in June 2026 →
             </a>
@@ -214,7 +226,7 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
         <p>
           <a href={links.definitions}>UNHCR Refugee Data Finder</a> · Adapted under{' '}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We show year-end Syrian refugees from
-          2012 and positive internal displacement records.{' '}
+          1975 and positive internal displacement records. Blank years have no reported figure for that pair.{' '}
           <a href={links.palestinian.replace('#page=7', '#page=4')}>UNRWA’s mobile verification</a> ran from mid-2023 to
           mid-2025. It counted verified individuals and may miss unverified residents.
         </p>
@@ -344,7 +356,12 @@ function Study({ data }: { data: LebanonBook }) {
     pickYear(value)
     const ballot = value === 2018 || value === 2022 ? value : session
     pickSession(ballot)
-    update({ year: value, period: next.id, ballot: ballot === 2018 ? ballot : null })
+    update({
+      year: value,
+      period: next.id,
+      ballot: ballot === 2018 ? ballot : null,
+      ...(year !== value ? noEvent : {}),
+    })
   }
   function chooseActor(value: string) {
     const next = nextActive({ actor: value, period, ties: data.ties })
@@ -355,12 +372,24 @@ function Study({ data }: { data: LebanonBook }) {
     })
     if (active !== year) chooseYear(active)
     pickActor(value)
-    update({ actor: value || null, party: linkedActor[value] ?? null })
+    update({ actor: value || null, party: linkedActor[value] ?? null, ...noEvent })
   }
   const context = { data, year, chooseYear }
   return (
     <div className="relations lb-study">
       <LebanonTimeline {...context} actor={actor} period={period} chooseActor={chooseActor} />
+      {(!actor || data.actorIds[actor]) && (
+        <Incidents
+          id="LBN"
+          name="Lebanon"
+          year={year}
+          eventYears={data.eventYears}
+          pickYear={chooseYear}
+          actor={
+            actor ? { name: data.names[actor], id: data.actorIds[actor], clear: () => chooseActor('') } : undefined
+          }
+        />
+      )}
       <BallotMap data={data} actor={actor} session={session} chooseYear={chooseYear} />
       <Residents {...context} session={session} />
       <Switzerland {...context} />

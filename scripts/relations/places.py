@@ -42,3 +42,15 @@ def place(*, code: int, year: int) -> str:
 
 def places(*, field: str, year: int) -> list[str]:
     return [place(code=int(v), year=year) for v in field.split(",") if v.strip()]
+
+
+def event_place(*, code: int, year: int, region: str) -> str:
+    """Apply one GED geographic crosswalk to the annual totals and the ID register."""
+    if code == 666:
+        if region in {"Gaza Strip", "West Bank"}:
+            return "PSE"
+        if not region:
+            return ""  # included only in world and source totals
+        assert region in {"Central district", "Haifa district", "Jerusalem district", "Northern district",
+                          "Southern district", "Tel Aviv district"}, region
+    return place(code=code, year=year)

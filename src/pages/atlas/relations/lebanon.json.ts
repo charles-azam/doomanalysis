@@ -9,9 +9,11 @@ export function GET() {
   const local = JSON.parse(archiveText('lebanon')) as Local
   const deaths = records<Record<number, Total>>('deaths')
   const residentEstimates = population.LBN.stats.population
+  const events = records<Events>('events').LBN
   const result: LebanonBook = {
     ...local,
-    ...connections({ history: records<History>('history'), events: records<Events>('events').LBN }),
+    ...connections({ history: records<History>('history'), events }),
+    eventYears: Object.keys(events).map(Number),
     population: Object.fromEntries(residentEstimates.map((v, i) => [firstYear + i, v])),
     deaths: { LBN: deaths.LBN, CHE: deaths.CHE },
   }

@@ -450,6 +450,11 @@ export const directory: Directory = {
   ],
   conflict: [
     ['Armed conflict & direct deaths', 'measure=deaths', 'wars battle fatalities violence UCDP military'],
+    [
+      'Conflict event records',
+      '#incidents',
+      'UCdp GED incidents location province parties month deaths civilians date ranges',
+    ],
     ['State-based fighting', 'measure=state', 'war interstate civil military conflict'],
     ['Fighting between non-state groups', 'measure=nonstate', 'armed militia violence factions'],
     ['Civilian deaths', 'measure=civil', 'war fatalities violence victims'],
@@ -489,6 +494,12 @@ export const directory: Directory = {
     ],
   ],
   lebanon: [
+    [
+      'Lebanon · Conflict event records',
+      'year=1996#incidents',
+      'incidents events UCDP province location date civilian deaths',
+      'LBN',
+    ],
     [
       'Lebanon · Civil war & political ties',
       '#history',

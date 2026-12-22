@@ -220,6 +220,7 @@ type Kind =
   | 'Mandate'
   | 'Opposition'
 export type RecordEntry = {
+  event?: number
   year: number
   date: string
   from: Actor
@@ -425,6 +426,7 @@ export const entries: RecordEntry[] = [
   {
     year: 1996,
     date: '18 Apr 1996',
+    event: 177503,
     from: 'israel',
     to: 'unifil',
     kind: 'Shelling',

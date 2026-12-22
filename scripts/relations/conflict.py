@@ -11,7 +11,7 @@ from typing import NamedTuple
 from openpyxl import load_workbook
 
 from common import ATLAS, COUNTRIES, download, rows, save
-from places import place, places
+from places import event_place, place, places
 
 SOURCES = {
     "ucdp-cy.zip": "organizedviolencecy/organizedviolencecy-261-csv.zip",
@@ -99,16 +99,8 @@ def read_events(*, countries: list[dict[str, str]]) -> dict[str, set[int]]:
         assert (code, year) in cy, (code, year)
         confirmed[code, year].add(row=row)
         world[year].add(row=row)
-        key = place(code=code, year=year)
         region = row["adm_1"].strip()
-        if code == 666:
-            if region in {"Gaza Strip", "West Bank"}:
-                key = "PSE"
-            elif not region:
-                continue  # included only in world and source totals
-            else:
-                assert region in {"Central district", "Haifa district", "Jerusalem district", "Northern district",
-                                  "Southern district", "Tel Aviv district"}, region
+        key = event_place(code=code, year=year, region=region)
         if key not in COUNTRIES:
             continue
         data = local[key, year]

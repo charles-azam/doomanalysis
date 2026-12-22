@@ -14,6 +14,7 @@ import {
 } from '../../model/relations/lebanon.ts'
 import { ucdp, archiveHref } from '../../model/relations/conflict.ts'
 import { governments } from '../../model/relations/lebanon-links.ts'
+import { eventHref } from '../../model/relations/incidents.ts'
 import { censusSeries } from '../../model/society/population.ts'
 import { useRanking } from '../useRanking.tsx'
 import { YearPicker } from './Common.tsx'
@@ -303,6 +304,31 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
               )}
               <small>
                 <Cite source={r.support ? { href: r.source.href, label: 'UCDP · External Support' } : r.source} />
+                {r.event && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <a href={eventHref({ id: 'LBN', year: r.year, event: r.event, study: true, actor: r.from })}>
+                      GED ID {r.event} →
+                    </a>
+                  </>
+                )}
+                {r.eventPair && (
+                  <>
+                    {' · '}
+                    <a
+                      href={eventHref({
+                        id: 'LBN',
+                        year: impact?.year ?? r.year,
+                        eventPair: r.eventPair,
+                        study: true,
+                        actor,
+                      })}
+                    >
+                      Dated records · {impact?.year ?? r.year} →
+                    </a>
+                  </>
+                )}
                 {r.also && (
                   <>
                     {' '}

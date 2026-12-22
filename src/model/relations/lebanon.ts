@@ -51,12 +51,15 @@ export type Relationship = {
   against?: string
   caution?: string
   details?: { year: number; best: number; low: number; high: number }[]
+  eventPair?: number
+  event?: number
 }
 export type LebanonBook = Local & {
   population: Record<number, number>
   deaths: Record<'LBN' | 'CHE', Record<number, Total>>
   names: Record<string, string>
   actorIds: Record<string, number>
+  eventYears: number[]
   ties: Record<string, Relationship[]>
 }
 export const years = Array.from({ length: periods.at(-1)!.last - periods[0].first + 1 }, (_, i) => i + periods[0].first)
