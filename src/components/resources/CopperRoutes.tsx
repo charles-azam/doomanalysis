@@ -3,6 +3,7 @@ import { productYear } from '../../model/trade-products.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   companyIndex,
+  producerCosts,
   copperSources as refs,
   cuYears,
   equivalents,
@@ -149,14 +150,11 @@ function Traces({
 }
 function CompanyCosts({ site }: { site: Mine }) {
   const [year, set] = useState(() => cuYears.find((y) => y >= 2005 && String(y) === param('cuCost')) ?? 2025)
-  const ranking = useRanking('amount')
+  const ranking = useRanking('name', true)
   const [hover, inspect] = useState<number>()
   const current = hover ?? year - 2005
   const company = companyIndex({ costs, site })
-  const ordered = ranking.sort(
-    Object.entries(costs).map(([name, values]) => ({ name, values })),
-    { name: (r) => r.name, amount: (r) => r.values[year - 2005] },
-  )
+  const ordered = ranking.sort(producerCosts({ costs, year }), { name: (r) => r.name, amount: (r) => r.amount })
   return (
     <details id="cu-costs">
       <summary>Real unit costs by producer · 2005 = 100</summary>
@@ -190,12 +188,12 @@ function CompanyCosts({ site }: { site: Mine }) {
               </thead>
               <tbody>
                 {ordered.map(({ name, values }) => {
-                  const v = values[5 + current]
+                  const v = values[current]
                   return (
                     <tr key={name} className={name === company ? 'selected' : ''}>
                       <th scope="row">{name}</th>
                       <td>
-                        <TraceLine values={values.slice(5)} at={current} inspect={inspect} />
+                        <TraceLine values={values} at={current} inspect={inspect} />
                       </td>
                       <td>{v != null ? <a href={link(22)(5 + current)}>{n1(v)}</a> : '—'}</td>
                     </tr>
@@ -208,17 +206,18 @@ function CompanyCosts({ site }: { site: Mine }) {
         <div>
           <h3>Interpreting the index</h3>
           <p>
-            Each company starts at 100. At 200 its inflation-adjusted unit cost has doubled. The ranking compares
-            changes since 2005. It cannot identify the lowest-cost mine.
+            Each producer starts at 100 in 2005. At 200 its real unit cost has doubled. Sorting the index ranks changes
+            since 2005. It cannot identify the lowest-cost mine.
           </p>
           <p>
             <a href={refs.series}>COCHILCO table 2.5</a> divides operating, administrative, financial and other expenses
-            by refined copper production. It deflates costs with the US all-commodities producer price index. Companies
-            sell different mixes of products.
+            by <a href={refs.pdf + '#page=22'}>tonnes of copper in the company’s output</a>. It deflates costs with the
+            US all-commodities producer price index. Companies sell different mixes of products.
           </p>
           <p>
-            GMP-10 covers ten private producers. Mantos Copper lacks reports in 2019–22. Company accounts can include
-            several sites. The operator’s cash cost excludes some of these expenses.
+            GMP-10 covers ten private producers. In 2019–22, Mantos Copper has no data. The{' '}
+            <a href={refs.pdf + '#page=22'}>printed yearbook</a> marks both group totals unavailable where the{' '}
+            <a href={refs.series}>workbook</a> shows zero. We leave those years blank.
           </p>
         </div>
       </div>

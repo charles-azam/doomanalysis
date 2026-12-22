@@ -63,9 +63,9 @@ function Dispatch() {
         <table className="res-table">
           <thead>
             <tr>
-              <th>{ranking.heading('year', 'GWh')}</th>
-              <th>{ranking.heading('pump', 'Pumped')}</th>
-              <th>{ranking.heading('output', 'Output')}</th>
+              <th>{ranking.heading('year', 'Year')}</th>
+              <th>{ranking.heading('pump', 'Pumped · GWh')}</th>
+              <th>{ranking.heading('output', 'Output · GWh')}</th>
               <th>{ranking.heading('ratio', 'Out / in')}</th>
               <th>{ranking.heading('turns', 'Fills')}</th>
             </tr>

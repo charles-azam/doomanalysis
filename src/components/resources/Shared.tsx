@@ -240,8 +240,8 @@ export function ProductTrade({ id, countries, products, title, note }: TradeProp
     }),
     {
       name: (r) => r.name,
-      sold: (r) => r.sold,
-      bought: (r) => r.bought,
+      sold: (r) => r.sold || undefined,
+      bought: (r) => r.bought || undefined,
       client: (r) => r.client?.value,
       supplier: (r) => r.supplier?.value,
     },

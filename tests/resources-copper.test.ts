@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import {
   areaMines,
   companyIndex,
+  producerCosts,
   copperMap,
   copperQuery,
   cuYears,
@@ -22,6 +23,7 @@ import {
   type Run,
 } from '../src/model/resources/copper.ts'
 
+import { sortRows } from '../src/model/rank-order.ts'
 const copper = JSON.parse(readFileSync('src/data/atlas/resources/copper.json', 'utf8')) as CopperBook
 const { national, costs, acid, reports, intensity } = copper
 const mines: Mine[] = copper.mines
@@ -222,4 +224,29 @@ test('Copper scale comparisons use whole vehicles and megawatts, never kWh of ba
   assert.equal(equivalents({ kt: 53.2, intensity: intensity.auto['Electric car'] }), 1e6)
   close(equivalents({ kt: site('pelambres').output[25], intensity: intensity.power['Offshore wind'] }) / 1000, 38.2375)
   assert.equal(equivalents({ kt: 0, intensity: 53.2 }), 0)
+})
+
+test('cost ranks and readouts use the same year, omitting unavailable group indices', () => {
+  for (const name of ['GMP-10', 'GMP-10 + Codelco'] as const) {
+    assert.deepEqual(costs[name].slice(19, 23), [null, null, null, null])
+  }
+  for (const year of cuYears.filter((y) => y >= 2005)) {
+    const rows = producerCosts({ costs, year })
+    for (const r of rows) {
+      assert.equal(r.amount, costs[r.name as keyof typeof costs][year - 2000])
+      assert.equal(r.values[year - 2005], r.amount)
+      assert.ok(r.amount == null || r.amount > 0)
+    }
+    const ordered = sortRows({ rows, value: (r) => r.amount, ascending: false })
+    if (year === 2025)
+      assert.deepEqual(
+        ordered.slice(0, 3).map((r) => [r.name, r.amount]),
+        [
+          ['Quebrada Blanca', 437.7],
+          ['Los Pelambres', 371.1],
+          ['Zaldívar', 365.9],
+        ],
+      )
+    if (year === 2020) assert.equal(ordered[0].amount, 1228.4)
+  }
 })

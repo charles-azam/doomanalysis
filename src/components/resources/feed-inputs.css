@@ -48,3 +48,11 @@
     gap: 0.22rem;
   }
 }
+
+.feed-inputs .feed-origin-table :is(td, th) {
+  padding-inline: 0.21rem;
+}
+.feed-inputs .feed-origin-table th:first-child {
+  white-space: normal;
+  min-width: 6rem;
+}

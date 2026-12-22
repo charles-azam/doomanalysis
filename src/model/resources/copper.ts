@@ -85,6 +85,14 @@ export type Run = {
 export function mineReport(site: string): OreReport | undefined {
   return Object.hasOwn(oreReports, site) ? (site as OreReport) : undefined
 }
+// Workbook columns start in 2000, five years before the index base.
+// Use the same dated series for the trace, the readout and the sort.
+export function producerCosts({ costs, year }: { costs: CopperBook['costs']; year: number }) {
+  return Object.entries(costs).map(([name, series]) => {
+    const values = series.slice(5)
+    return { name, values, amount: values[year - 2005] }
+  })
+}
 export function companyIndex({ costs, site }: { costs: CopperBook['costs']; site: Mine }) {
   if (site.division) return 'Codelco'
   if (site.id === 'mantoverde' || site.id === 'mantos-blancos') return 'Mantos Copper'

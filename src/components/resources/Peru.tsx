@@ -139,7 +139,7 @@ function Months({ at, select }: { at: number; select: (i: number) => void }) {
 
 function Quotas({ row }: { row: FishingYear }) {
   const source = row.year < 2017 ? sources.log23 : sources.quota
-  const rank = useRanking('season')
+  const rank = useRanking('season', true)
   const rows = rank.sort(
     (row.seasons ?? []).map(([biomass, quota, percent, catchMt], i) => ({
       season: i,
@@ -149,7 +149,7 @@ function Quotas({ row }: { row: FishingYear }) {
       catchMt,
     })),
     {
-      season: (r) => -r.season,
+      season: (r) => r.season,
       biomass: (r) => r.biomass,
       quota: (r) => r.quota,
       percent: (r) => r.percent,
@@ -169,7 +169,7 @@ function Quotas({ row }: { row: FishingYear }) {
           <table className="res-table">
             <thead>
               <tr>
-                <th>{rank.heading('season', 'Season')}</th>
+                <th>{rank.heading('season', 'Season', true)}</th>
                 <th>{rank.heading('biomass', 'Biomass')}</th>
                 <th>{rank.heading('quota', 'Limit')}</th>
                 <th>{rank.heading('catch', 'Catch')}</th>

@@ -19,7 +19,16 @@ import './feed-inputs.css'
 
 function OriginTable() {
   const rank = useRanking()
-  const rows = rank.sort(regions, { name: (r) => r.name, value: (r) => r.value, share: (r) => r.share })
+  const rows = rank.sort(regions, {
+    name: (r) => r.name,
+    meal: (r) => r.meal,
+    oil: (r) => r.oil,
+    value: (r) => r.value,
+    share: (r) => r.share,
+  })
+  const pacific = regions.find((r) => r.id === '87')!
+  const split = (whole?: number, trim?: number) =>
+    'Whole catch · ' + total(whole) + ' t / Trimmings · ' + total(trim) + ' t'
   return (
     <div>
       <div className="res-line">
@@ -27,15 +36,17 @@ function OriginTable() {
         <a href={source.geography}>Fig. 5 · 2020</a>
       </div>
       <p className="sub">
-        Share of <a href={source.list}>{total(marine)} tonnes</a> of meal and oil. Each area opens the catch map for
-        that year.
+        <a href={source.journal}>Meal and oil</a> in tonnes, including trimmings. Share of{' '}
+        <a href={source.list}>{total(marine)} t</a> of marine ingredients.
       </p>
       <div className="scroll">
-        <table className="res-table">
+        <table className="res-table feed-origin-table" aria-label="Norwegian salmon feed by fishing area">
           <thead>
             <tr>
-              <th>{rank.heading('name', 'FAO fishing area', true)}</th>
-              <th>{rank.heading('value', 'Tonnes')}</th>
+              <th>{rank.heading('name', 'FAO area', true)}</th>
+              <th>{rank.heading('meal', 'Meal')}</th>
+              <th>{rank.heading('oil', 'Oil')}</th>
+              <th>{rank.heading('value', 'Total')}</th>
               <th>{rank.heading('share', 'Share')}</th>
             </tr>
           </thead>
@@ -48,6 +59,24 @@ function OriginTable() {
                   </a>
                 </th>
                 <td>
+                  {r.meal != null ? (
+                    <a href={source.journal} title={split(r.wholeMeal, r.mealTrim)}>
+                      {total(r.meal)}
+                    </a>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+                <td>
+                  {r.oil != null ? (
+                    <a href={source.journal} title={split(r.wholeOil, r.oilTrim)}>
+                      {total(r.oil)}
+                    </a>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+                <td>
                   <a href={source.geography}>{total(r.value)}</a>
                 </td>
                 <td>
@@ -58,6 +87,17 @@ function OriginTable() {
           </tbody>
         </table>
       </div>
+      <p className="res-foot">
+        <a href={pacific.url}>Area 87</a> supplied{' '}
+        <a href={source.journal} title={total(pacific.value) + ' ÷ ' + total(ingredientWeight)}>
+          {((100 * pacific.value) / ingredientWeight).toFixed(2)}% of all feed ingredients
+        </a>
+        . Its oil includes{' '}
+        <a href={source.journal}>
+          {total(pacific.wholeOil)} t from whole catches and {total(pacific.oilTrim)} t from trimmings
+        </a>
+        .
+      </p>
       <p className="res-foot">
         Outside the ten areas, <a href={source.list}>{total(farm)} t</a> came from farm trimmings and{' '}
         <a href={source.journal}>{total(unassigned)} t</a> lack an origin. Area 87 covers waters off Peru. A fishing

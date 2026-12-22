@@ -41,6 +41,23 @@ ORIGINS = {
     87: 35742,
 }
 
+# Aas, Ytrestøyl & Åsgård (2022), table 2, p. 4. doi:10.1016/j.aqrep.2022.101316
+# FAO fishing area → reported ingredient masses (tonnes). Unqualified meal and oil come from whole catches.
+# Omitted components remain unreported. The row and column checks below
+# reconcile the journal cells with Nofima figure 5 and ingredient totals.
+COMPONENTS: dict[int, dict[str, int]] = {
+    27: {"meal": 155418, "mealTrim": 65539, "oil": 42707, "oilTrim": 30886},
+    31: {"oil": 45557, "oilTrim": 916},
+    34: {"meal": 43, "oil": 22198, "oilTrim": 923},
+    37: {"oil": 2382},
+    47: {"oil": 1916},
+    48: {"meal": 8155},
+    51: {"oil": 4465},
+    67: {"oilTrim": 1097},
+    77: {"oil": 19061},
+    87: {"meal": 10556, "oil": 24553, "oilTrim": 633},
+}
+
 
 def number(*, raw: str, label: str) -> int:
     match = re.search(re.escape(label) + r" ((?:\d{1,3} )*\d{1,3}) \d+,", raw)
@@ -80,6 +97,10 @@ def load() -> dict[str, object]:
     assert "FFDR Fiskemel 0,5" in text[37] and "FFDR Fiskeolje 1,2" in text[37]
     assert round(meal / 0.24 / output, 1) == 0.5 and round(oil / 0.093 / output, 1) == 1.2
     assert marine - sum(ORIGINS.values()) - 4531 == 1772
+    assert {zone: sum(items.values()) for zone, items in COMPONENTS.items()} == ORIGINS
+    for kind, expected in (("meal", meal), ("oil", oil - 1772),
+                           ("mealTrim", trim_meal), ("oilTrim", trim_oil - 4531)):
+        assert sum(items.get(kind, 0) for items in COMPONENTS.values()) == expected
     assert "294 550 tonn" in text[27]
     assert "FAO" in text[27]
     # Never reconstruct an observed feed origin from trade or turn imported
@@ -92,6 +113,7 @@ def load() -> dict[str, object]:
         "report": REPORT,
         "history": HISTORY,
         "origins": ORIGINS,
+        "components": COMPONENTS,
         "salmon": output,
         "total": ingredients,
         "plant": vegetable,

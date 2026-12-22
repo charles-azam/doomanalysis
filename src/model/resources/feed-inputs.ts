@@ -26,7 +26,20 @@ export const source = {
   production: report + '#page=34',
   checks: report + '#page=37',
 }
+type FeedSources = Partial<Record<'meal' | 'mealTrim' | 'oil' | 'oilTrim', number>>
+function byArea({ id }: { id: string }) {
+  const part: FeedSources = inputs.components[id as keyof typeof inputs.components]
+  return {
+    wholeMeal: part.meal,
+    wholeOil: part.oil,
+    mealTrim: part.mealTrim,
+    oilTrim: part.oilTrim,
+    meal: part.mealTrim == null ? part.meal : (part.meal ?? 0) + part.mealTrim,
+    oil: part.oilTrim == null ? part.oil : (part.oil ?? 0) + part.oilTrim,
+  }
+}
 export const regions = Object.entries(origins).map(([id, value]) => ({
+  ...byArea({ id }),
   id,
   name: groupNames[id],
   value,

@@ -77,3 +77,17 @@ test('oil and meal standards reproduce both rounded FFDR estimates without addin
     ['89.4', '64.6', '41.4', '30.7', '29.2', '24.9', '22.4'],
   )
 })
+
+test('reported meal, oil and trimmings reconcile by fishing ground and ingredient', () => {
+  const area = regions.find((r) => r.id === '87')!
+  assert.deepEqual([area.wholeMeal, area.mealTrim, area.wholeOil, area.oilTrim], [10556, undefined, 24553, 633])
+  assert.equal(area.oil, 25186)
+  assert.equal(((100 * area.value) / ingredientWeight).toFixed(2), '1.81')
+  const sum = (key: 'wholeMeal' | 'mealTrim' | 'wholeOil' | 'oilTrim') => regions.reduce((s, r) => s + (r[key] ?? 0), 0)
+  assert.equal(sum('wholeMeal'), meal.whole)
+  assert.equal(sum('mealTrim'), meal.trim)
+  assert.equal(sum('wholeOil') + unassigned, oil.whole)
+  assert.equal(sum('oilTrim') + farm, oil.trim)
+  for (const r of regions) assert.equal((r.meal ?? 0) + (r.oil ?? 0), r.value)
+  assert.equal(regions.find((r) => r.id === '48')?.oil, undefined)
+})

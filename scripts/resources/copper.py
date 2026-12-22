@@ -26,6 +26,7 @@ from shapely.geometry import Point, Polygon, shape
 from sources import DEST, source, write
 
 FILES = {
+    "cu-annual.pdf": "https://www.cochilco.cl/web/download/1036/2026/16853/anuario-de-estadisticas-del-cobre-y-otros-minerales-2025.pdf",
     "cu-annual.xlsx": "https://www.cochilco.cl/web/download/1036/2026/16850/base-de-datos-anuario-de-estadisticas-cochilco-2000-2025.xlsx",
     "cu-places.csv": "https://www.sciencebase.gov/catalog/file/get/5809354ee4b0f497e78f3f02?f=__disk__11%2F05%2F9a%2F11059a104cefcf72b29555043717214b1bb33cad",
     "cu-regions.geojson": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHL/ADM1/geoBoundaries-CHL-ADM1_simplified.geojson",
@@ -44,6 +45,7 @@ FILES = {
     "iea-auto.html": "https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars",
 }
 DIGESTS = {
+    "cu-annual.pdf": "1f4afae4412d40cd60cb49df783919758503724068be60a19f02003c5a1545b1",
     "cu-annual.xlsx": "80d620da33f59f5913802b9eea924fd895c6e4f4534103afad7107e8c26c1b45",
     "cu-places.csv": "265fae659e9c28fe72edc5f44bb3f0a6e2640d8287dc2bcf3f496b93cfaa757d",
     "cu-regions.geojson": "7ebc5833ecc1542493e9ec73085f95572dc8ab06057eccad4cb3c029967f9e0d",
@@ -301,7 +303,17 @@ class Workbook:
     def costs(self) -> dict[str, Series]:
         for row, name in enumerate(COSTS, 8):
             assert self.label(table="2.5", row=row).startswith(name)
-        return {name: self.series(table="2.5", row=i) for i, name in enumerate(COSTS, 8)}
+        rows = {name: self.series(table="2.5", row=i) for i, name in enumerate(COSTS, 8)}
+        # The 2019–22 cells for the aggregates are numeric 0 in the workbook.
+        # Both published rows on page 22 explicitly mark all four years n.a.
+        text = page_text(name="cu-annual.pdf", page=22)
+        for key, prefix in (("GMP-10", "GMP-10 217,1 227,5 211,9"),
+                            ("GMP-10 + Codelco", "GMP-10 y Codelco 212,5 221,0 219,1")):
+            assert prefix + " n.a. n.a. n.a. n.a." in text
+            assert rows[key][19:23] == [0] * 4
+            rows[key][19:23] = [None] * 4
+        assert all(n is None or n > 0 for row in rows.values() for n in row)
+        return rows
 
     def acid(self) -> dict[str, object]:
         origins = []

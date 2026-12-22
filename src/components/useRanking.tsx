@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { sortRows, type Order } from '../model/rank-order.ts'
 import './ranking.css'
-export function useRanking(field = 'value') {
-  const [order, set] = useState<Order>({ field, ascending: false })
+export function useRanking(field = 'value', initialAscending = false) {
+  const [order, set] = useState<Order>({ field, ascending: initialAscending })
   function heading(column: string, label: string, alphabetical = false) {
     const active = column === order.field
     const ascending = active ? !order.ascending : alphabetical

@@ -116,7 +116,7 @@ export function Feed() {
         <div>
           <div className="res-line">
             <h3>Feed per kg of fish</h3>
-            <a href={report}>Survey · E.1.5</a>
+            <a href={report}>Survey · E.1.5–6</a>
           </div>
           <p className="sub">Salmon and rainbow trout · Whole fish produced</p>
           <table className="res-table">
