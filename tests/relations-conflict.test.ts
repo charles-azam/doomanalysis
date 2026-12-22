@@ -9,6 +9,9 @@ import {
   directAid,
   spans,
   groupYears,
+  aidGroups,
+  archiveHref,
+  supportId,
   aidKinds,
   type Campaign,
   type History,
@@ -77,6 +80,33 @@ test('Campaign display preserves gaps, sorts by the last documented year and avo
 const totals = records<Record<number, Total>>('deaths')
 const events = records<Events>('events')
 const history = records<History>('history')
+
+test('Annual source IDs stay with their own year across gaps, missing steps and reverse pair links', () => {
+  let groups = 0,
+    annual = 0
+  for (const [id, file] of Object.entries(history)) {
+    for (const row of aidGroups(file.support)) {
+      if (row.records.length > 1) groups++
+      let earlier = 0
+      for (const record of row.records) {
+        annual++
+        assert.ok(record.year > earlier)
+        earlier = record.year
+        const url = new URL(archiveHref({ id, year: record.year, support: record.id }), 'https://doomanalysis.com')
+        assert.equal(url.hash, '#records')
+        assert.equal(url.searchParams.get('country'), id)
+        assert.equal(Number(url.searchParams.get('records')), record.year)
+        assert.equal(url.searchParams.get('year'), record.year >= 1989 ? String(record.year) : null)
+        assert.equal(supportId(url.searchParams.get('find')!), record.id)
+      }
+      assert.equal(row.row.year, earlier)
+    }
+  }
+  assert.deepEqual([annual, groups], [15581, 2824])
+  assert.equal(supportId('ESD 1588 aircraft'), undefined)
+  assert.equal(supportId('  esd 1588 '), 1588)
+  assert.equal(supportId('1588'), undefined)
+})
 
 test('UCDP 26.1 — every displayed death total reconciles with the event pairs, regions and categories', () => {
   assert.equal(Object.keys(events).length, 221)

@@ -444,7 +444,14 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
             Relations with other countries →
           </a>
         )}
-        {published.includes('lebanon') && <a href="/societies/lebanon/">Lebanon · 1975 onwards →</a>}
+        {published.includes('lebanon') &&
+          (id === 'LBN' && (date || year) >= 1975 ? (
+            <a href={'/societies/lebanon/?country=LBN&year=' + (date || year) + '#history'}>
+              Lebanon · {date || year} →
+            </a>
+          ) : (
+            <a href="/societies/lebanon/">Lebanon · 1975 onwards →</a>
+          ))}
       </div>
     </div>
   )

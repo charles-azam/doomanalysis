@@ -10,6 +10,7 @@ import {
   topics,
   tradePacts,
   tradeFilters,
+  pairJourney,
   initialPartner,
   type Goods,
   type Votes,
@@ -25,6 +26,47 @@ import { GET as getAgreements } from '../src/pages/atlas/relations/treaties.json
 import { GET as getRoll, getStaticPaths as voteFiles } from '../src/pages/atlas/relations/resolutions/[year].json.ts'
 import { GET as getGoods, getStaticPaths as profiles } from '../src/pages/atlas/relations/goods/[id].json.ts'
 import trade from '../src/data/atlas/trade.json' with { type: 'json' }
+
+test('Direct stock and reverse-pair links keep the trade context and separate their observation dates', () => {
+  const context = {
+    id: 'FRA',
+    partner: 'DZA',
+    year: 2022,
+    query: new URLSearchParams(
+      'country=FRA&partner=DEU&year=2024&product=2709&flow=imports&stockScope=origins&stockUnit=share&popMetric=age&unlisted=bad',
+    ),
+  }
+  const direct = pairJourney(context)
+  assert.equal(direct.year, 2020)
+  const stock = new URL(direct.href, 'https://doomanalysis.com')
+  assert.equal(stock.hash, '#stocks')
+  assert.deepEqual(Object.fromEntries(stock.searchParams), {
+    country: 'FRA',
+    partner: 'DZA',
+    year: '2020',
+    referenceYear: '2022',
+    product: '2709',
+    flow: 'imports',
+    scope: 'origins',
+    unit: 'share',
+    popMetric: 'age',
+  })
+  const reverse = new URL(pairJourney({ ...context, reverse: true }).href, 'https://doomanalysis.com')
+  assert.deepEqual(Object.fromEntries(reverse.searchParams), {
+    country: 'DZA',
+    partner: 'FRA',
+    year: '2022',
+    product: '2709',
+    flow: 'imports',
+    stockScope: 'origins',
+    stockUnit: 'share',
+    popMetric: 'age',
+  })
+  const future = pairJourney({ ...context, year: 2026 })
+  assert.equal(future.year, 2024)
+  assert.match(future.href, /referenceYear=2026/)
+  assert.equal(pairJourney({ ...context, year: 1975 }).year, 1990)
+})
 
 test('Trade links preserve only a complete HS4 product and known flow', () => {
   assert.equal(tradeFilters({ product: '0101', flow: 'imports' }), '&product=0101&flow=imports')

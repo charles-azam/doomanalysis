@@ -4,9 +4,18 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { published } from '../../model/atlas-sections.ts'
 import { sources, topics, type PairSeries } from '../../model/relations/pairs.ts'
 import { missionSource } from '../../model/relations/missions.ts'
-import { aidLabels, govt, groupYears, spans, ucdp, type Actors } from '../../model/relations/conflict.ts'
+import {
+  aidGroups,
+  aidLabels,
+  archiveHref,
+  govt,
+  groupYears,
+  spans,
+  ucdp,
+  type Actors,
+} from '../../model/relations/conflict.ts'
 import { useRanking } from '../useRanking.tsx'
-import { ActorPair, ConflictSources } from './Records.tsx'
+import { ActorPair, AidDates, ConflictSources } from './Records.tsx'
 
 function Diplomacy({ notes, year, pick }: { notes: Entry[]; year: number; pick: (y: number) => void }) {
   const rank = useRanking('year')
@@ -164,19 +173,13 @@ function Military({ series, id, year, actors }: { series: PairSeries; id: string
     party: (g) => g.row.first + g.row.second,
     location: (g) => g.row.location,
   })
-  const groupedAid = groupYears({
-    rows: series.aid,
-    key: (r) => [r.fromId, r.toId, r.againstId, r.kinds, r.location, r.coalition].join('|'),
-  })
+  const groupedAid = aidGroups(series.aid)
   const aid = aidRank.sort(groupedAid, {
     year: (g) => g.row.year,
     actor: (g) => g.row.from,
     activity: (g) => g.row.kinds,
   })
-  const link = (y: number) =>
-    published.includes('conflict')
-      ? '/societies/conflict/?country=' + id + '&records=' + y + (y >= 1989 ? '&year=' + y : '') + '#records'
-      : ucdp.dyad
+  const link = (y: number) => (published.includes('conflict') ? archiveHref({ id, year: y }) : ucdp.dyad)
   return (
     <section id="military">
       <h3>Shared conflict records</h3>
@@ -234,12 +237,10 @@ function Military({ series, id, year, actors }: { series: PairSeries; id: string
               </tr>
             </thead>
             <tbody>
-              {aid.map(({ key, row, years }) => (
+              {aid.map(({ key, row, years, records }) => (
                 <tr key={key} className={years.includes(year) ? 'selected' : ''}>
                   <td>
-                    <a href={ucdp.support} title={'ESD row ' + row.id}>
-                      {spans(years)}
-                    </a>
+                    <AidDates records={records} year={year} id={id} />
                   </td>
                   <td>
                     {govt(row.from)} → {govt(row.to)}
@@ -247,7 +248,10 @@ function Military({ series, id, year, actors }: { series: PairSeries; id: string
                   </td>
                   <td>
                     {aidLabels(row.kinds)}
-                    <small>{row.coalition}</small>
+                    <small>
+                      {row.location}
+                      {row.coalition && ' · ' + row.coalition}
+                    </small>
                   </td>
                 </tr>
               ))}

@@ -86,7 +86,16 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
             {published.includes('population') && (
               <>
                 {' '}
-                <a href={'/societies/?country=LBN&year=' + at}>Age pyramid →</a>
+                <a
+                  href={
+                    '/societies/?country=LBN&year=' +
+                    at +
+                    (year !== at ? '&referenceYear=' + year : '') +
+                    '#age-profile'
+                  }
+                >
+                  Age pyramid →
+                </a>
               </>
             )}
           </p>

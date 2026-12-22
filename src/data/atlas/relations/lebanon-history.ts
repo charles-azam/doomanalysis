@@ -411,7 +411,7 @@ export const entries: RecordEntry[] = [
     to: 'lf',
     kind: 'Political agreement',
     note: 'UCDP records these parties and this date for Taif in its peace series. Deputies had already agreed on the text in 1989.',
-    source: source('UCDP · row 1640', 'https://ucdp.uu.se/downloads/peace/ucdp-peace-agreements-222.xlsx'),
+    source: source('UCDP · ID 1640', 'https://ucdp.uu.se/downloads/peace/ucdp-peace-agreements-222.xlsx'),
   },
   {
     year: 1991,

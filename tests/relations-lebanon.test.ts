@@ -2,6 +2,13 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { periods, entries, references } from '../src/data/atlas/relations/lebanon-history.ts'
 import { GET } from '../src/pages/atlas/relations/lebanon.json.ts'
+import { GET as getIndex } from '../src/pages/atlas/relations/lebanon-index.json.ts'
+import {
+  governments,
+  lebanonParticipant,
+  lebanonEntry,
+  type LebanonIndex,
+} from '../src/model/relations/lebanon-links.ts'
 import { records } from '../src/model/relations/files.ts'
 import { spans, type History, type Events } from '../src/model/relations/conflict.ts'
 import {
@@ -33,6 +40,38 @@ const response = GET()
 const data: LebanonBook = await response.json()
 const { districts, ties } = data
 const all = Object.values(ties).flat()
+
+test('Only identified foreign governments link to the country pair in either direction, on a documented date', async () => {
+  const index: LebanonIndex = await getIndex().json()
+  assert.equal(Object.keys(index).length, 19)
+  assert.equal(Object.values(index).flatMap((r) => Object.keys(r.dates)).length, 99)
+  assert.deepEqual(index.FRA.dates[1984], ['Support'])
+  assert.deepEqual(index.FRA.dates[2024], ['Mediation'])
+  assert.deepEqual(index.QAT.dates, { 2008: ['Mediation'] })
+  assert.equal(index.IRN.dates[2005], undefined)
+  assert.equal(governments.hezbollah, undefined)
+  assert.equal(governments['ucdp-505'], undefined)
+  assert.equal(governments.plo, undefined)
+  assert.equal(lebanonParticipant({ id: 'ISR', partner: 'IRN' }), '')
+  assert.equal(lebanonParticipant({ id: 'SOM', partner: 'LBN' }), '')
+  for (const [id, record] of Object.entries(index)) {
+    const actor = record.actor
+    assert.equal(lebanonParticipant({ id, partner: 'LBN' }), id)
+    assert.equal(lebanonParticipant({ id: 'LBN', partner: id }), id)
+    for (const year of Array.from({ length: 81 }, (_, i) => 1946 + i)) {
+      const { date, exact, labels, href } = lebanonEntry({ record, year })
+      const found = forActor({ actor, rows: all }).filter((r) => activeYears(r).includes(date))
+      assert.ok(found.length)
+      assert.deepEqual([...new Set(found.map((r) => r.kind))], labels)
+      assert.equal(exact, Boolean(record.dates[year]))
+      assert.equal(date, nearestObservation({ actor, rows: all, year }))
+      const target = new URL(href, 'https://doomanalysis.com')
+      assert.equal(target.searchParams.get('actor'), actor)
+      assert.equal(target.hash, '#history')
+      assert.equal(yearFor({ requested: Number(target.searchParams.get('year')), actor, ties }), date)
+    }
+  }
+})
 
 test('Synthetic ballot accounts distinguish ballots, named list votes and a coalition’s seats', () => {
   const sample = {
@@ -294,6 +333,15 @@ test('Lebanon preserves each UCDP actor ID, all three support roles and every ac
         assert.ok(tie.against)
         const entries = numbers.map((id) => help.get(id)!)
         assert.deepEqual(
+          tie.support?.map((r) => r.id),
+          numbers,
+        )
+        for (const entry of tie.support!) {
+          const record = source[entry.country].support.find((r) => r.id === entry.id)!
+          assert.equal(record.year, entry.year)
+          assert.equal(record.fromId, actors[tie.from])
+        }
+        assert.deepEqual(
           entries.map((r) => r.year),
           dates,
         )
@@ -336,7 +384,7 @@ test('Retrospective actor codes and disputed deployments attach to their exact r
   const support = all.filter((r) => r.via === 'support')
   const disputed = support.find((r) => r.views)!
   assert.equal(disputed.year, 2006)
-  assert.equal(disputed.source.label, 'UCDP · row 8638')
+  assert.equal(disputed.source.label, 'UCDP · ID 8638')
   assert.equal(disputed.from, 'ucdp-505')
   assert.equal(disputed.to, 'hezbollah')
   assert.equal(disputed.against, 'israel')
@@ -344,7 +392,7 @@ test('Retrospective actor codes and disputed deployments attach to their exact r
   assert.match(disputed.views![0].source.href, /2006_913-EN.pdf#page=23$/)
   assert.match(disputed.views![1].source.href, /soma213.pdf#page=7$/)
   assert.equal(support.filter((r) => r.views).length, 1)
-  const late = support.find((r) => r.source.label === 'UCDP · row 10249')!
+  const late = support.find((r) => r.source.label === 'UCDP · ID 10249')!
   assert.equal(late.year, 2014)
   assert.equal(late.from, 'ucdp-6815')
   assert.ok(late.caution?.includes('2017'))

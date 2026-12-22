@@ -209,15 +209,37 @@ export function spans(years: number[]) {
 }
 
 export function groupYears<T extends { year: number }>({ rows, key }: { rows: readonly T[]; key: (r: T) => string }) {
-  const grouped = new Map<string, { key: string; row: T; years: number[] }>()
+  const grouped = new Map<string, { key: string; row: T; years: number[]; records: T[] }>()
   for (const row of rows) {
     const group = key(row)
     const previous = grouped.get(group)
-    if (!previous) grouped.set(group, { key: group, row, years: [row.year] })
+    if (!previous) grouped.set(group, { key: group, row, years: [row.year], records: [row] })
     else {
       previous.years.push(row.year)
+      previous.records.push(row)
       if (row.year > previous.row.year) previous.row = row
     }
   }
   return [...grouped.values()].sort((a, b) => b.row.year - a.row.year)
+}
+
+export function aidGroups(rows: Support[]) {
+  const grouped = groupYears({
+    rows,
+    key: (r) => [r.fromId, r.toId, r.againstId, r.kinds, r.location, r.coalition].join('|'),
+  })
+  for (const { records } of grouped) records.sort((a, b) => a.year - b.year)
+  return grouped
+}
+
+export function archiveHref({ id, year, support }: { id: string; year: number; support?: number }) {
+  const query = new URLSearchParams({ country: id, records: String(year) })
+  if (year >= 1989) query.set('year', String(year))
+  if (support != null) query.set('find', 'ESD ' + support)
+  return '/societies/conflict/?' + query.toString() + '#records'
+}
+
+export function supportId(query: string) {
+  const match = /^esd\s+(\d+)$/i.exec(query.trim())
+  return match ? Number(match[1]) : undefined
 }

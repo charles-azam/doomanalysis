@@ -152,8 +152,8 @@ export function connections({ history, events }: { history: Record<string, Histo
     }
     const assistance = support.filter(active)
     const signature = (r: (typeof support)[number]) => [r.fromId, r.toId, r.againstId, r.kinds].join('.')
-    for (const { row, years } of groupYears({ rows: assistance, key: signature })) {
-      const ids = assistance.filter((r) => signature(r) === signature(row)).map((r) => r.id)
+    for (const { row, years, records: annual } of groupYears({ rows: assistance, key: signature })) {
+      const ids = annual.map((r) => r.id)
       const disputed = ids.includes(8638)
       const retrospective = ids.includes(10249)
       records.push({
@@ -166,6 +166,11 @@ export function connections({ history, events }: { history: Record<string, Histo
         against: tag(row.againstId, row.against),
         kind: 'Support',
         via: 'support',
+        support: annual.map((r) => ({
+          year: r.year,
+          id: r.id,
+          country: r.location === 'Israel: Southern Lebanon' ? 'ISR' : 'LBN',
+        })),
         note: aidLabels(row.kinds),
         caution: disputed
           ? 'Disputed deployment'
@@ -174,7 +179,7 @@ export function connections({ history, events }: { history: Record<string, Histo
             : undefined,
         views: disputed ? somaliaAccounts : undefined,
         also: retrospective ? { label: 'UN inquiry · note 3', href: references.groupNames } : undefined,
-        source: { label: 'UCDP · ' + (ids.length > 1 ? 'rows ' : 'row ') + ids.join(', '), href: ucdp.support },
+        source: { label: 'UCDP · ' + (ids.length > 1 ? 'IDs ' : 'ID ') + ids.join(', '), href: ucdp.support },
       })
     }
     ties[period.id] = [...lead, ...records.sort((a, b) => a.year - b.year || a.kind.localeCompare(b.kind))]

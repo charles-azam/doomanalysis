@@ -1,13 +1,21 @@
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { dutyLabel, observedExamples, operationName, type Peacekeeping } from '../../model/relations/peacekeeping.ts'
 import { published } from '../../model/atlas-sections.ts'
+import { lebanonParticipant, lebanonEntry, type LebanonIndex } from '../../model/relations/lebanon-links.ts'
 import { annualObligations, compactDuty, dateLabel, dutyText, type Security } from '../../model/relations/alliances.ts'
-import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
+import {
+  calendar,
+  sources,
+  tradeSource,
+  tradeFilters,
+  pairJourney,
+  type PairSeries,
+} from '../../model/relations/pairs.ts'
 import { references, type Entry } from '../../data/atlas/relations/diplomacy.ts'
 import { boundaries } from '../../data/atlas/relations/chronology.ts'
 import type { TradeMilestones } from '../../model/relations/multilateral.ts'
 import { diplomaticPosts, postColor, rankDetail, rankTitle, type Missions } from '../../model/relations/missions.ts'
-import { compact, count, decimal, param } from './hooks.ts'
+import { compact, count, decimal, param, useFile } from './hooks.ts'
 
 const cash = (n: number) => '$' + compact(n)
 const major = [1946, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026]
@@ -134,6 +142,10 @@ export default function PairTimeline({
   const [preview, hover] = useState<number>()
   const { observations: rows } = series
   const chosen = preview ?? year
+  const participant = published.includes('lebanon') ? lebanonParticipant({ id, partner }) : ''
+  const index = useFile<LebanonIndex>(participant ? '/atlas/relations/lebanon-index.json' : '')
+  const record = index.data?.[participant]
+  const study = record && lebanonEntry({ record, year: chosen })
   const current = rows[chosen - 1946]
   const pick = (value: number) => {
     hover(undefined)
@@ -242,12 +254,12 @@ export default function PairTimeline({
   const decisions = current.decisions
   const tradeHref =
     '/economy/?country=' + id + '&partner=' + partner + tradeFilters({ product: param('product'), flow: param('flow') })
-  const migrationHref =
-    '/societies/migration/?country=' +
-    id +
-    '&partner=' +
-    partner +
-    (current.abroad != null || current.residents != null ? '&year=' + chosen : '')
+  const migration = pairJourney({
+    id,
+    partner,
+    year: chosen,
+    query: new URLSearchParams(typeof window === 'undefined' ? '' : location.search),
+  })
   return (
     <>
       <div className="pair-history">
@@ -419,7 +431,11 @@ export default function PairTimeline({
             style="gold"
             href="#military"
             label={current.aid.length || '—'}
-            title={current.aid.length + ' government-to-government support records'}
+            title={
+              current.aid.length +
+              ' government-to-government support ' +
+              (current.aid.length === 1 ? 'record' : 'records')
+            }
           />
         )}
         {notes.length > 0 && (
@@ -437,6 +453,19 @@ export default function PairTimeline({
             title={currentNotes.map((n) => n.label).join(' · ')}
           />
         )}
+        {record && study && (
+          <Band
+            {...shared}
+            name={'Lebanon study · ' + participant}
+            peak="Selected records · 1975–2026"
+            style="events"
+            values={calendar.map((y) => (record.dates[y] ? 1 : null))}
+            limit={1}
+            href={study.href}
+            label={study.exact ? 'See record' : <small>Nearest · {study.date}</small>}
+            title={(study.exact ? '' : 'Nearest record · ') + study.date + ' · ' + study.labels.join(' · ')}
+          />
+        )}
       </div>
       <div className="pair-note">
         <span>
@@ -446,7 +475,7 @@ export default function PairTimeline({
         <span>
           <a href="#institutions">Voting rights →</a>
           <a href={tradeHref}>Trade →</a>
-          {migrationActive && <a href={migrationHref}>Migration →</a>}
+          {migrationActive && <a href={migration.href}>Migration · {migration.year} →</a>}
         </span>
       </div>
       <div className="pair-year-readout" aria-live="polite">
@@ -485,6 +514,15 @@ export default function PairTimeline({
             <a href={currentNote.url}>{currentNote.label}</a> · {currentNote.text}
           </p>
         ))}
+        {study?.exact && (
+          <p>
+            <a href={study.href}>
+              {participant === id ? home : peer} in the Lebanon study · {study.date}
+            </a>
+            {' · '}
+            {study.labels.join(' · ')}
+          </p>
+        )}
         {sharedOperations && (
           <p>
             <a href="#peacekeeping">Shared UN missions · {chosen}</a> ·{' '}
@@ -535,7 +573,9 @@ export default function PairTimeline({
         )}
         {current.aid.length > 0 && (
           <p>
-            <a href="#military">{current.aid.length} direct assistance records</a>
+            <a href="#military">
+              {current.aid.length} direct assistance {current.aid.length === 1 ? 'record' : 'records'}
+            </a>
           </p>
         )}
         {current.mirror && (

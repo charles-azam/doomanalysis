@@ -47,6 +47,7 @@ export type Relationship = {
   views?: RecordEntry['views']
   via?: 'support' | 'events' | 'dyad'
   observed?: number[]
+  support?: { year: number; id: number; country: 'ISR' | 'LBN' }[]
   against?: string
   caution?: string
   details?: { year: number; best: number; low: number; high: number }[]

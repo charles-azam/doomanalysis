@@ -3,12 +3,15 @@ import { published } from '../../model/atlas-sections.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   actorName,
+  aidGroups,
   aidLabels,
+  archiveHref,
   campaignTypes,
   govt,
   groupYears,
   roleLabel,
   spans,
+  supportId,
   ucdp,
   type Actors,
   type Agreement,
@@ -156,12 +159,36 @@ function CampaignRecords({
   )
 }
 
+export function AidDates({ records, year, id }: { records: Support[]; year?: number; id?: string }) {
+  const active = records.find((r) => r.year === year)
+  const cite = (r: Support) => (
+    <small key={r.id}>
+      {id && published.includes('conflict') ? (
+        <a href={archiveHref({ id, year: r.year, support: r.id })}>{r.year}</a>
+      ) : (
+        r.year
+      )}
+      {' · '}
+      <a href={ucdp.support} title="UCDP External Support · record ID">
+        ESD {r.id}
+      </a>
+    </small>
+  )
+  if (records.length === 1) return cite(records[0])
+  return (
+    <>
+      <details className="rl-record-years">
+        <summary>{spans(records.map((r) => r.year))}</summary>
+        {records.map(cite)}
+      </details>
+      {active && cite(active)}
+    </>
+  )
+}
+
 function AidRecords({ rows }: { rows: Support[] }) {
   const rank = useRanking('year')
-  const groups = groupYears({
-    rows,
-    key: (r) => [r.fromId, r.toId, r.againstId, r.kinds, r.location, r.coalition].join('|'),
-  })
+  const groups = aidGroups(rows)
   const sorted = rank.sort(groups, {
     year: (g) => g.row.year,
     from: (g) => g.row.from,
@@ -187,12 +214,10 @@ function AidRecords({ rows }: { rows: Support[] }) {
               </tr>
             </thead>
             <tbody>
-              {sorted.map(({ key, row, years: dates }) => (
+              {sorted.map(({ key, row, records }) => (
                 <tr key={key}>
                   <td>
-                    <a href={ucdp.support} title={'UCDP ESD · latest row ' + row.id}>
-                      {spans(dates)}
-                    </a>
+                    <AidDates records={records} />
                   </td>
                   <td>
                     {govt(row.from)}
@@ -205,12 +230,12 @@ function AidRecords({ rows }: { rows: Support[] }) {
                   <td>
                     {aidLabels(row.kinds)}
                     <small>{row.location}</small>
-                    {published.includes('lebanon') && row.id === 8638 && (
+                    {published.includes('lebanon') && records.some((r) => r.id === 8638) && (
                       <small>
                         <a href="/societies/lebanon/?year=2006&actor=ucdp-505">Disputed account →</a>
                       </small>
                     )}
-                    {published.includes('lebanon') && row.id === 10249 && (
+                    {published.includes('lebanon') && records.some((r) => r.id === 10249) && (
                       <small>
                         <a href="/societies/lebanon/?year=2014&actor=ucdp-6815">Later group name →</a>
                       </small>
@@ -296,25 +321,32 @@ export function Records({
 }) {
   const [query, search] = useState(() => param('find').slice(0, 100))
   const needle = strip(query)
+  const exact = supportId(query)
   const match = (...words: string[]) => !needle || strip(words.join(' ')).includes(needle)
-  const campaignRows = data.campaigns.filter((row) =>
-    match(
-      row.location,
-      row.subject,
-      row.first,
-      row.second,
-      ...row.aIds.concat(row.bIds).map((k) => data.actors[k]?.[1] ?? ''),
-      ...row.aTroops.concat(row.bTroops).map((key) => names[key] ?? original[key] ?? key),
-    ),
+  const campaignRows = data.campaigns.filter(
+    (row) =>
+      exact === undefined &&
+      match(
+        row.location,
+        row.subject,
+        row.first,
+        row.second,
+        ...row.aIds.concat(row.bIds).map((k) => data.actors[k]?.[1] ?? ''),
+        ...row.aTroops.concat(row.bTroops).map((key) => names[key] ?? original[key] ?? key),
+      ),
   )
   const counts = new Map<number, number>()
   for (const row of campaignRows) counts.set(row.year, 1 + (counts.get(row.year) ?? 0))
   const campaigns = campaignRows.filter((row) => !date || row.year === date)
   const support = data.support.filter(
-    (r) => (!date || r.year === date) && match(r.location, r.from, r.to, r.against, r.coalition, aidLabels(r.kinds)),
+    (r) =>
+      (!date || r.year === date) &&
+      (exact !== undefined
+        ? r.id === exact
+        : match(r.location, r.from, r.to, r.against, r.coalition, aidLabels(r.kinds))),
   )
   const treaties = data.treaties.filter(
-    (r) => (!date || Number(r.date.slice(0, 4)) === date) && match(r.signatories, r.name),
+    (r) => exact === undefined && (!date || Number(r.date.slice(0, 4)) === date) && match(r.signatories, r.name),
   )
   return (
     <section id="records">
@@ -323,7 +355,7 @@ export function Records({
         <div className="rl-options">
           <input
             type="search"
-            aria-label="Filter conflict archive by party or place"
+            aria-label="Filter conflict archive by party, place or ESD record ID"
             placeholder="Party or place"
             value={query}
             maxLength={100}
@@ -348,7 +380,7 @@ export function Records({
       <p className="sub">
         {names[id]} · Primary parties, troop contributions and territory at issue, including conflicts abroad
       </p>
-      {data.campaigns.length > 0 && (
+      {exact === undefined && data.campaigns.length > 0 && (
         <YearChart
           name="Active conflict pairs"
           points={timeline.map((year) => ({ year, value: counts.get(year) ?? 0 }))}
@@ -358,16 +390,32 @@ export function Records({
           pick={setDate}
         />
       )}
-      {date > 0 && (
+      {(date > 0 || exact !== undefined) && (
         <p className="rl-smallsub">
-          <b>{date}</b>&ensp;·&ensp;
-          <button className="rl-link" type="button" onClick={() => setDate(0)}>
-            Show all years
-          </button>
+          {date > 0 && (
+            <>
+              <b>{date}</b>&ensp;·&ensp;
+              <button className="rl-link" type="button" onClick={() => setDate(0)}>
+                Show all years
+              </button>{' '}
+            </>
+          )}
+          {exact !== undefined && (
+            <button
+              className="rl-link"
+              type="button"
+              onClick={() => {
+                search('')
+                update({ find: null })
+              }}
+            >
+              Clear ESD filter
+            </button>
+          )}
         </p>
       )}
-      <CampaignRecords rows={campaigns} id={id} actors={data.actors} names={names} />
-      {!date || (date >= 1975 && date <= 2021) ? (
+      {exact === undefined && <CampaignRecords rows={campaigns} id={id} actors={data.actors} names={names} />}
+      {exact !== undefined ? null : !date || (date >= 1975 && date <= 2021) ? (
         <Agreements rows={treaties} />
       ) : (
         <p className="rl-smallsub">Peace agreements cover 1975–2021.</p>

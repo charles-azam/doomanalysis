@@ -1,4 +1,5 @@
 import type { StockProfile } from '../society/migration.ts'
+import { societyParams } from '../society/links.ts'
 import { directAid, pairRole, type History } from './conflict.ts'
 
 export const sources = {
@@ -151,6 +152,34 @@ export function tradeFilters({ product, flow }: { product: string; flow: string 
   const hs = /^[0-9]{4}$/.test(product) ? '&product=' + product : ''
   const direction = ['exports', 'imports', 'total'].includes(flow) ? '&flow=' + flow : ''
   return hs + direction
+}
+
+// Keep the dated pair even when the migration chapter needs another
+// observation year. Each destination whitelists its own query fields.
+export function pairJourney({
+  id,
+  partner,
+  year,
+  query,
+  reverse = false,
+}: {
+  id: string
+  partner: string
+  year: number
+  query: URLSearchParams
+  reverse?: boolean
+}) {
+  const place = reverse ? partner : id
+  const choices = new URLSearchParams(query)
+  choices.set('partner', reverse ? id : partner)
+  choices.set('year', String(year))
+  const to = reverse ? 'relations' : 'migration'
+  const fields = societyParams({ from: 'relations', to, id: place, query: choices })
+  if (choices.get('flow') === 'total') fields.set('flow', 'total')
+  return {
+    href: '/societies/' + to + '/?country=' + place + '&' + fields.toString() + (reverse ? '' : '#stocks'),
+    year: Number(fields.get('year')),
+  }
 }
 
 export function tradePacts({ book, id, partner }: { book: Treaties; id: string; partner: string }) {

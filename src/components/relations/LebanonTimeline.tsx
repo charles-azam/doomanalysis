@@ -12,7 +12,8 @@ import {
   type LebanonBook,
   type Relationship,
 } from '../../model/relations/lebanon.ts'
-import { ucdp } from '../../model/relations/conflict.ts'
+import { ucdp, archiveHref } from '../../model/relations/conflict.ts'
+import { governments } from '../../model/relations/lebanon-links.ts'
 import { censusSeries } from '../../model/society/population.ts'
 import { useRanking } from '../useRanking.tsx'
 import { YearPicker } from './Common.tsx'
@@ -196,7 +197,21 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
             key={[r.year, r.from, r.to, r.kind, i].join('-')}
           >
             <div className="lb-when">
-              {!r.details ? (
+              {r.via === 'dyad' && r.observed && r.observed.length > 1 ? (
+                <span className="lb-estimates">
+                  {r.observed.map((y) => (
+                    <button
+                      key={y}
+                      type="button"
+                      className="rl-link"
+                      aria-pressed={year === y}
+                      onClick={() => chooseYear(y)}
+                    >
+                      {y}
+                    </button>
+                  ))}
+                </span>
+              ) : !r.details && !r.support ? (
                 <button
                   type="button"
                   className="rl-link"
@@ -257,8 +272,37 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
                   )}
                 </span>
               )}
+              {r.support && (
+                <span className="lb-estimates">
+                  {r.support.map((row) => (
+                    <span key={row.id}>
+                      <button
+                        type="button"
+                        className="rl-link"
+                        aria-pressed={year === row.year}
+                        onClick={() => chooseYear(row.year)}
+                      >
+                        {row.year}
+                      </button>
+                      {' · '}
+                      <small>
+                        <a
+                          href={
+                            published.includes('conflict')
+                              ? archiveHref({ id: row.country, year: row.year, support: row.id })
+                              : r.source.href
+                          }
+                          title={'UCDP record ' + row.id + ' · ' + row.country + ' archive'}
+                        >
+                          ID {row.id}
+                        </a>
+                      </small>
+                    </span>
+                  ))}
+                </span>
+              )}
               <small>
-                <Cite source={r.source} />
+                <Cite source={r.support ? { href: r.source.href, label: 'UCDP · External Support' } : r.source} />
                 {r.also && (
                   <>
                     {' '}
@@ -325,6 +369,7 @@ export function LebanonTimeline(props: Focus) {
   const names = Object.entries(data.names).sort((a, b) => a[1].localeCompare(b[1]))
   const conflictYear = year >= 1989 && year <= 2025
   const actorId = data.actorIds[actor]
+  const government = governments[actor]
   const periodYear = (p: Period) => nearestObservation({ actor, rows: data.ties[p.id], year: p.snapshot })
   return (
     <section id="history">
@@ -391,7 +436,18 @@ export function LebanonTimeline(props: Focus) {
         </h3>
         {actor ? (
           <div className="rl-options">
-            {actorId && <a href={ucdp.actor + actorId}>UCDP actor {actorId}</a>}
+            {actorId === 4185 ? (
+              <a href={ucdp.support}>ESD provider 4185 · ID 10247</a>
+            ) : actorId === 6866 ? (
+              <a href={references.actorNames}>UCDP coalition 6866</a>
+            ) : (
+              actorId && <a href={ucdp.actor + actorId}>UCDP actor {actorId}</a>
+            )}
+            {published.includes('relations') && government && rows.some((r) => activeYears(r).includes(year)) && (
+              <a href={'/societies/relations/?country=LBN&partner=' + government + '&year=' + year}>
+                LBN · {government} in {year} →
+              </a>
+            )}
             <button type="button" className="rl-link" onClick={() => chooseActor('')}>
               All actors
             </button>
@@ -430,14 +486,15 @@ export function LebanonTimeline(props: Focus) {
         <p>
           <a href={ucdp.support}>External Support 18.1</a> covers government conflicts in Lebanon and the
           Israel–Hezbollah conflict over southern Lebanon. Each line gives the provider, recipient and opposing party.
-          UCDP marks each record as confirmed. The 2006 deployment reported in row 8638 is disputed. The actor filter
+          UCDP marks each record as confirmed. The 2006 deployment reported under ID 8638 is disputed. The actor filter
           counts the provider and recipient. A separate list shows support to the selected actor’s opponents.
         </p>
         <p>
           The <a href={references.actorNames}>UCDP register</a> places the Lebanese National Movement and National
           Salvation Front under code 237. The early movement has a separate entry in the chronology.
           <a href={references.groupNames}> Jabhat al-Nusra changed its name in July 2016</a> and joined other factions
-          to form HTS in January 2017. UCDP uses the later HTS name for a 2014 support record.
+          to form HTS in January 2017. UCDP uses the later HTS name for a 2014 support record. Coalition 6866 covers HTS
+          and Saraya Ahl al-Sham together. Code 4185 comes from the support file.
         </p>
         <p>
           <a href={ucdp.source}>UCDP 26.1</a> · Adapted under{' '}

@@ -14,7 +14,7 @@ import {
   calendar,
   initialPartner,
   pairedSeries,
-  tradeFilters,
+  pairJourney,
   type Goods,
   type Treaties,
   type Votes,
@@ -55,13 +55,7 @@ function ReversePair({
   return (
     <a
       href={
-        '/societies/relations/?country=' +
-        partner +
-        '&partner=' +
-        id +
-        '&year=' +
-        year +
-        tradeFilters({ product: query('product'), flow: query('flow') }) +
+        pairJourney({ id, partner, year, query: params, reverse: true }).href +
         bankFilter({ requested: query('bank'), year: query('bankYear'), unit: query('rights') }) +
         (operations && Object.hasOwn(operations, query('mission')) ? '&mission=' + query('mission') : '')
       }

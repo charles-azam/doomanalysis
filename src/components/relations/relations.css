@@ -457,8 +457,12 @@
   font-size: 0.84rem;
   color: var(--soft);
 }
-.rl-troops summary {
+.rl-troops summary,
+.rl-record-years summary {
   color: var(--link);
+}
+.rl-table td .rl-record-years[open] + small {
+  display: none;
 }
 .rl-troops div {
   margin-top: 0.24rem;
