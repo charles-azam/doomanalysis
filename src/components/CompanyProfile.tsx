@@ -24,7 +24,12 @@ export function CompanyProfile({ id, name }: { id: string; name: string }) {
   useEffect(() => {
     if (container.current) container.current.scrollTop = 0
   }, [id, key])
-  if (!firms.length) return null
+  if (!firms.length)
+    return (
+      <p id="companies" className="sub topic-only">
+        No company listed here in the <a href={global500}>Fortune Global 500</a>.
+      </p>
+    )
   const rows = sort(firms, {
     company: (r) => r[1],
     activity: (r) => activities[r[2]],

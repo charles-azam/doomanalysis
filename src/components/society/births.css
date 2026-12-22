@@ -1,0 +1,86 @@
+.soc-data .soc-births {
+  border-top: 1px solid var(--fine);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+.soc-births .chapter {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.soc-births .birth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 1fr);
+  align-items: start;
+  gap: 1.3rem;
+}
+.soc-births .birth-country h3 {
+  margin-bottom: 0.35rem;
+}
+.soc-births .birth-all {
+  max-height: 23rem;
+  overflow: auto;
+}
+.soc-births .birth-all thead {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+.soc-births .birth-all tbody th,
+.soc-births .birth-country tbody th {
+  white-space: normal;
+}
+.soc-births .birth-all button,
+.soc-births .birth-country button {
+  text-align: inherit;
+}
+.soc-births table :is(th, td) {
+  padding: 0.38rem 0.2rem;
+  font-size: 0.92rem;
+}
+.soc-births .birth-timeline {
+  margin-top: 0.9rem;
+}
+.soc-births .birth-timeline .soc-chart,
+.soc-births .births-insee .soc-chart {
+  height: clamp(6.7rem, 12vw, 8.6rem);
+}
+.soc-births .births-insee .soc-columns {
+  align-items: start;
+  margin-top: 0.5rem;
+}
+.soc-births details {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 860px) {
+  .soc-births .birth-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 545px) {
+  .soc-births .birth-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+  }
+  .soc-births .birth-options select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .soc-births .birth-options select:first-child {
+    grid-column: 1/-1;
+  }
+  .soc-births table :is(th, td) {
+    font-size: clamp(0.78rem, 3.55vw, 0.92rem);
+    padding-inline: 0.13rem;
+  }
+  .soc-births .birth-method table :is(th, td) {
+    font-size: clamp(0.73rem, 3.2vw, 0.92rem);
+  }
+  .soc-births .birth-method table th {
+    white-space: normal;
+  }
+}

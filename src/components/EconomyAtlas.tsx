@@ -1,3 +1,4 @@
+import { AtlasFinder } from './AtlasFinder.tsx'
 import { EconomyNavigation } from './EconomyNavigation.tsx'
 import { useRanking } from './useRanking.tsx'
 import { sortRows } from '../model/rank-order.ts'
@@ -293,6 +294,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
             </>
           )}
         </h1>
+        <AtlasFinder section="trade" id={country.id} countries={rows} />
         <div>
           {destination && (
             <button className="to-world" type="button" onClick={() => showMap(id)}>

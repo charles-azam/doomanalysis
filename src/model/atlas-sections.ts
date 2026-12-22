@@ -148,6 +148,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#refugees',
       '#flows',
       '#outcomes',
+      '#births',
+      '#birth-method',
       '#journeys',
       '#displacement',
       '#partners',

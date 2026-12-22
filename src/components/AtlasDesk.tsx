@@ -1,3 +1,4 @@
+import { AtlasFinder } from './AtlasFinder.tsx'
 import { useEffect, useState, lazy, Suspense, type ComponentType } from 'react'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import {
@@ -153,6 +154,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
             </label>
           )}
         </h1>
+        <AtlasFinder section={chapter} id={id} countries={countries} />
         <div>
           <AtlasMenu active={book} id={id} where={where} />
           <a href={'/economy/profile/?country=' + id}>Economy →</a>

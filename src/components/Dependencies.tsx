@@ -258,7 +258,12 @@ function EnergyAndFood({ items, id, food = false }: { items: Summary[]; id: stri
 
 function Passages({ id, rows, side }: { id: string; rows: SeaRoute[]; side: Side }) {
   const rank = useRanking()
-  if (!rows.length) return null
+  if (!rows.length)
+    return (
+      <p id="passages" className="sub topic-only">
+        No maritime passage data for this selection.
+      </p>
+    )
   return (
     <section id="passages">
       <div className="chapter">

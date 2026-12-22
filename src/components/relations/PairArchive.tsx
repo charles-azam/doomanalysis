@@ -21,7 +21,12 @@ function Diplomacy({ notes, year, pick }: { notes: Entry[]; year: number; pick: 
     const heading = box.querySelector('thead')?.getBoundingClientRect().height ?? 0
     if (top < heading || top + chosen.offsetHeight > box.clientHeight) box.scrollTop += top - heading
   }, [year, documentSet])
-  if (!notes.length) return null
+  if (!notes.length)
+    return (
+      <p id="diplomacy" className="rl-smallsub topic-only">
+        This selection of diplomatic records has no entry for the pair.
+      </p>
+    )
   return (
     <section id="diplomacy">
       <h3>Selected diplomatic records</h3>

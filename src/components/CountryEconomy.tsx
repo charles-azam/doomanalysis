@@ -1,3 +1,4 @@
+import { AtlasFinder } from './AtlasFinder.tsx'
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { EconomyNavigation, type Country } from './EconomyNavigation.tsx'
 import './country-economy.css'
@@ -55,6 +56,7 @@ export function CountryEconomy({
             </select>
           </label>
         </h1>
+        <AtlasFinder section={view} id={id} countries={countries} />
         <div>
           <EconomyNavigation id={id} active={view} />
         </div>

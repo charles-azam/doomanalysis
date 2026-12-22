@@ -312,7 +312,7 @@ export function Ballot({ list, name, current }: { list: Election[]; name: string
   const record = list.find((r) => r.key === chosen) ?? current ?? list[0]
   if (!record)
     return (
-      <p className="rl-smallsub">
+      <p className="rl-smallsub" id="ballot">
         No full lower or single chamber renewal with comparable data for {name} in <a href={links.ipu}>IPU Parline</a>.
       </p>
     )

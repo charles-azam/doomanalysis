@@ -30,6 +30,7 @@ import { useData, useQuery, updateQuery } from './useData.ts'
 import { Series, Waiting } from './Series.tsx'
 import Ranking from './Ranking.tsx'
 import Registers from './Registers.tsx'
+import Births from './Births.tsx'
 import Flows from './Flows.tsx'
 import Outcomes from './Outcomes.tsx'
 import Protection from './Protection.tsx'
@@ -640,6 +641,7 @@ export default function Migration(desk: DeskProps) {
         <a href="#refugees">Refugees & asylum</a>
         <a href="#displacement">Internal displacement</a>
         <a href="#registers">Birthplace & citizenship</a>
+        <a href="#births">Births</a>
         <a href="#outcomes">Work & education</a>
       </nav>
       <Stocks {...desk} />
@@ -647,6 +649,7 @@ export default function Migration(desk: DeskProps) {
       <Protection {...focused(desk, 'refugees')} />
       <Displacement {...focused(desk, 'displacement')} />
       <Registers {...focused(desk, 'registers')} />
+      <Births {...focused(desk, 'births')} />
       <Outcomes {...focused(desk, 'outcomes')} />
     </div>
   )

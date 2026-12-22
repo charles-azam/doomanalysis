@@ -1,3 +1,4 @@
+import { AtlasFinder } from './AtlasFinder.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
@@ -261,6 +262,7 @@ export function PresentAtlas() {
               World atlas
             </h1>
             <AtlasMenu active="world" id={id} short />
+            {map && <AtlasFinder section="world" id={id} countries={rows} />}
             {pinned && !query.trim() && (
               <button className="pinned-country" type="button" onClick={() => pick(id)}>
                 {pinned.name} →
@@ -424,6 +426,7 @@ export function PresentAtlas() {
                 </select>
               </label>
             </h1>
+            {!map && <AtlasFinder section="world" id={id} countries={rows} />}
             <div className="country-alternatives">
               <a href="#profile">Statistics ↓</a>
               <AtlasMenu active="world" id={id} short />

@@ -183,7 +183,7 @@ export default function Security({ security, id, partner, year, pick }: Pair) {
   if (!has && !cooperation)
     return (
       <section id="security">
-        <h3>Security agreements</h3>
+        <h3 id="cooperation">Security agreements</h3>
         <p className="rl-smallsub">
           No entry for this pair in <a href={allianceSources.series}>ATOP 3.0 · 1946–2003</a> or the{' '}
           <a href={allianceSources.dca}>DCAD treaty records · 1980–2010</a>.
@@ -230,7 +230,13 @@ export default function Security({ security, id, partner, year, pick }: Pair) {
           )}
         </>
       )}
-      {cooperation && <CooperationLedger {...shared} />}
+      {cooperation ? (
+        <CooperationLedger {...shared} />
+      ) : (
+        <p className="rl-smallsub topic-only" id="cooperation">
+          No entry for this pair in <a href={allianceSources.dca}>DCAD · 1980–2010</a>.
+        </p>
+      )}
       <details className="rl-disclosure">
         <summary>Terms, dates and coverage</summary>
         <dl>
