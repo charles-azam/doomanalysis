@@ -3,6 +3,7 @@ import { useRanking } from '../useRanking.tsx'
 import { count } from './hooks.ts'
 import {
   districtMeasures,
+  districtReading,
   districtScale,
   districtValue,
   totals,
@@ -11,7 +12,9 @@ import {
   type LebanonBook,
   type Session,
 } from '../../model/relations/lebanon.ts'
-import { eu } from '../../data/atlas/relations/lebanon-history.ts'
+import { eu, references } from '../../data/atlas/relations/lebanon-history.ts'
+
+const unassigned = '#b9b9b5'
 
 type Context = {
   data: LebanonBook
@@ -37,7 +40,7 @@ function Map({
 }) {
   const map = data.map
   const scale = districtScale(keyName)
-  const label = (d: DistrictMark) => d.label + ' · ' + d.display
+  const label = (d: DistrictMark) => [d.label, d.display, d.basis].filter(Boolean).join(' · ')
   function keyboard(e: KeyboardEvent<SVGPathElement>, row: DistrictMark) {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault()
@@ -66,7 +69,7 @@ function Map({
     const code = 'b'
     return (
       <>
-        <path d={map.paths.gap} fill="#b9b9b5" stroke="none" fillRule="evenodd" />
+        <path d={map.paths.gap} fill={unassigned} stroke="none" fillRule="evenodd" />
         {rows.map((d) => {
           const primary = inset || !d.id.startsWith(code)
           return (
@@ -141,8 +144,11 @@ function Map({
   return (
     <figure className="lb-cartogram" onPointerLeave={() => look()}>
       <figcaption className="lb-card" aria-live="polite">
-        <strong>{shown.label}</strong> · <a href={eu(session, shown.returns[session].page).href}>{shown.display}</a>
-        <small>{shown.components}</small>
+        <strong>{shown.label}</strong> · <a href={shown.href}>{shown.display}</a>
+        <small>
+          {shown.components}
+          {shown.basis && ' · ' + shown.basis}
+        </small>
       </figcaption>
       <svg
         viewBox={map.view}
@@ -187,6 +193,20 @@ function Map({
             <small key={t.value}>{t.label}</small>
           ))}
         </div>
+        <small className="lb-key-credit">
+          <a href={references.bounds} title="Beirut Central District and Saida Litige">
+            <i aria-hidden="true" style={{ backgroundColor: unassigned }} /> Unassigned areas
+          </a>
+          <span>
+            <a href={shown.href}>{shown.href === references.polling ? 'SAGE · votes' : 'EU observers'}</a>
+            {(keyName === 'noSeats' || keyName === 'noSeatsShare') && (
+              <>
+                {' '}
+                · <a href={eu(session, shown.returns[session].page).href}>EU · seats</a>
+              </>
+            )}
+          </span>
+        </small>
       </div>
     </figure>
   )
@@ -206,8 +226,7 @@ export function DistrictChart(props: Context) {
     registered: (d) => d.registered,
     turnout: (d) => d.turnout,
   })
-  const counts = totals({ districts: data.districts, session })
-  const largest = Math.max(...marks.map((d) => d.value))
+  const national = districtReading({ result: totals({ districts: data.districts, session }), key: keyName, session })
   const previous = session === 2018 ? 2022 : 2018
   const scale = districtScale(keyName)
   const allNumbers = keyName === 'registered' || keyName === 'turnout'
@@ -221,9 +240,10 @@ export function DistrictChart(props: Context) {
         <div className={expanded ? '' : 'lb-narrow-hide'}>
           <div className="lb-comparison">
             <strong>Lebanon · {session}</strong>
-            <a href={eu(session, session === 2018 ? 79 : 70).href}>
-              {districtValue({ key: keyName, value: counts[keyName] })}
-            </a>
+            <span>
+              {national.basis && <small>{national.basis} · </small>}
+              <a href={national.href}>{national.display}</a>
+            </span>
           </div>
           <div className="lb-ranking" role="group" aria-label="District ranking">
             <div className="lb-row lb-ranking-header">
@@ -273,14 +293,15 @@ export function DistrictChart(props: Context) {
                       : districtValue({ key: 'turnout', value: d.turnout })}
                 </small>
                 <i>
-                  <em style={{ width: (100 * d.value) / largest + '%', background: scale.shade(d.value) }} />
+                  <em style={{ width: d.bar + '%', background: scale.shade(d.value) }} />
                 </i>
                 <b>{d.display}</b>
               </button>
             ))}
           </div>
           <p className="lb-rank-note">
-            Map numbers give rank by {districtMeasures[keyName][0].toLowerCase()}. Bar lengths start at zero.
+            Map numbers give rank by {districtMeasures[keyName][0].toLowerCase()}. Bars use 0–
+            {scale.ticks.at(-1)!.label} in both elections.
           </p>
         </div>
       </div>

@@ -62,12 +62,17 @@ export function cityRows({ cities, unit, year, from }: { cities: City[]; unit: S
   return rows
 }
 
+export const cityChanges = {
+  Higher: '#126658',
+  Lower: '#a85520',
+  Unchanged: '#406b9c',
+  'Earlier figure unavailable': '#868e8a',
+}
 export function cityColor({ row, compare }: { row: CityRow; compare: boolean }) {
-  if (!compare) return '#126658'
-  if (row.delta == null) return '#868e8a'
-  if (row.delta < 0) return '#a85520'
-  if (row.delta === 0) return '#8d7e56'
-  return '#126658'
+  if (!compare) return cityChanges.Higher
+  if (row.delta == null) return cityChanges['Earlier figure unavailable']
+  if (row.delta < 0) return cityChanges.Lower
+  return row.delta === 0 ? cityChanges.Unchanged : cityChanges.Higher
 }
 
 export function findCity({ text }: { text: string }) {

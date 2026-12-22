@@ -1,5 +1,5 @@
 import { memo, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { cityColor, type City, type CityRow } from '../../model/society/cities.ts'
+import { cityChanges, cityColor, type City, type CityRow } from '../../model/society/cities.ts'
 import {
   annotations,
   cityBase,
@@ -224,9 +224,13 @@ export default function CityMap({
       </p>
       {compare && (
         <p className="soc-caption city-change-key">
-          <span>Higher</span>
-          <span>Lower</span>
-          <span>Earlier figure unavailable</span>
+          <strong>{surfaces[unit][0]}</strong>
+          {Object.entries(cityChanges).map(([label, color]) => (
+            <span key={label}>
+              <i aria-hidden="true" style={{ backgroundColor: color }} />
+              {label}
+            </span>
+          ))}
         </p>
       )}
     </figure>

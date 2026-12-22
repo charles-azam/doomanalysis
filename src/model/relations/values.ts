@@ -1,3 +1,5 @@
+import { mapScale } from '../map-scale.ts'
+
 export const valuesSources = {
   source: 'https://doi.org/10.4232/1.14320',
   documentation: 'https://access.gesis.org/dbk/69548?download_purpose=-99',
@@ -124,6 +126,15 @@ export function studyAt({ sample, key }: { sample?: Sample; key: ValueKey }) {
 export function sampleFor({ book, id, study }: { book: ValuesBook; id: string; study: Study }) {
   const samples = book.places[id] ?? []
   return study === 'latest' ? samples[0] : samples.find((s) => s.source === study)
+}
+// Study filters alter coverage, including which wave is newest in a place.
+// The same survey response keeps its colour across those views.
+export function civicScale({ book, key }: { book: ValuesBook; key: ValueKey }) {
+  const shares = Object.values(book.places)
+    .flat()
+    .map((sample) => answer({ sample, key })?.value)
+    .filter((v) => v != null)
+  return mapScale({ values: shares, unit: '% of weighted responses' })
 }
 export function answer({ sample, key }: { sample?: Sample; key: ValueKey }) {
   const [, kind, variable] = values[key]

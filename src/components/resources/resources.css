@@ -69,6 +69,17 @@
   line-height: 1.37;
   margin: 0.5rem 0 0;
 }
+.resources .res-empty-key {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+.resources .res-empty-key i {
+  width: 0.78rem;
+  height: 0.78rem;
+  border: 1px solid #0002;
+}
 .resources .res-link {
   color: var(--link);
   text-decoration: underline;

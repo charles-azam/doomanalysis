@@ -7,6 +7,7 @@ import {
   bankState,
   banks,
   joinDate,
+  rightsMap,
   rightsScale,
   sameOffice,
   type Allocation,
@@ -113,6 +114,23 @@ test('Bank and agency totals use each member once. Historical IFC votes and the 
     }
   }
   assert.equal(cells, 5484)
+})
+test('IMF shares keep the same key across the 2021 gap and votes remain separately selectable', () => {
+  const read = (year: number, unit = 'share') => rightsMap({ book, state: bankState({ requested: 'IMF', year, unit }) })
+  const gap = read(2021)
+  assert.equal(gap.scale.unit, '% of votes')
+  assert.equal(gap.reading('FRA').row?.value, 203009)
+  assert.ok(Object.keys(gap.record.votes).every((id) => gap.reading(id).value === undefined))
+  for (const year of [2020, 2022]) {
+    const view = read(year)
+    assert.deepEqual(view.scale.ticks, gap.scale.ticks)
+    assert.equal(view.reading('FRA').value, (100 * view.record.votes.FRA) / view.record.total!)
+  }
+  const votes = read(2021, 'votes')
+  assert.equal(votes.scale.unit, 'Votes')
+  assert.equal(votes.reading('FRA').value, 203009)
+  assert.equal(votes.reading('VEN').value, undefined)
+  assert.deepEqual(votes.scale.ticks, read(2022, 'votes').scale.ticks)
 })
 test('A reverse pair carries only a valid bank, unit and date, independently of the trade year', () => {
   assert.deepEqual(bankState({ requested: 'constructor', year: 1990, unit: 'none' }), {

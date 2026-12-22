@@ -333,12 +333,30 @@
   margin-top: 0.25rem;
   text-align: center;
 }
+.lb-key-credit {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+  line-height: 1.25;
+}
+.lb-key-credit i {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+}
 .lb-comparison {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.55rem;
   border-top: 1px solid var(--rl-rule);
   padding: 0.37rem 0.3rem 0.28rem;
+}
+.lb-comparison small {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
 }
 .lb-row {
   width: 100%;

@@ -8,9 +8,10 @@ import {
   annualSettings,
   columns,
   danishPopulation,
-  flowBreaks,
+  flowDate,
   flowFile,
   flowFlags,
+  flowHistory,
   flowText,
   localSide,
   movementMethod,
@@ -40,7 +41,7 @@ import './flows.css'
 type Settings = ReturnType<typeof annualSettings>
 type View = DeskProps & Settings & { name: string; names: Map<string, string> }
 const number = (value?: number | null) => figure({ value })
-const setYear = (movesYear: number) => updateQuery({ movesYear })
+const setYear = (view: View, year: number) => updateQuery(flowDate({ year, by: view.by, world: view.world }))
 const setPartner = (partner: string) => updateQuery({ partner, scope: null })
 const dense = (value?: number | null) => flowText({ value, unit: 'share' })
 const reportNames: Record<FlowDirection, string> = { arrivals: 'Arrivals', departures: 'Departures' }
@@ -66,7 +67,7 @@ function Cell({
   const value = valueOf({ side, index, unit })
   const title =
     number(count) +
-    (unit === 'share' ? ' ÷ ' + number(side.totals?.[index]?.[0]) : '') +
+    (unit === 'share' ? ' ÷ ' + number(side.totals?.[index]?.[0]) + ' ' + side.direction : '') +
     (flags ? ' · ' + flowFlags(flags) : '')
   return (
     <a href={flowFile({ source, side, year, flags })} title={title}>
@@ -140,7 +141,7 @@ function SettingsBar({ view }: { view: View }) {
           </select>
         </>
       )}
-      <select aria-label="Annual migration year" value={year} onChange={(e) => setYear(Number(e.target.value))}>
+      <select aria-label="Annual migration year" value={year} onChange={(e) => setYear(view, Number(e.target.value))}>
         {data.years
           .slice()
           .reverse()
@@ -474,12 +475,13 @@ function FlowMap({ view, show, preview }: { view: View; show: (id?: string) => v
 
 function History({ view, title, sides }: { view: View; title: string; sides: Side[] }) {
   const { year, index, data, source } = view
+  // All moves are the denominator itself. Only a selected route has a share.
+  const unit = view.selected ? view.unit : 'people'
   const lines = sides
     .filter((side) => side.values?.some((v) => v != null))
     .map((side) => ({
       label: reportNames[side.direction],
-      values: data.years.map((_, i) => side.values?.[i]?.[0]),
-      breaks: flowBreaks({ years: data.years, values: side.values }),
+      ...flowHistory({ side, years: data.years, unit }),
       href: (date: number) =>
         flowFile({ source, side, year: date, flags: side.values?.[data.years.indexOf(date)]?.[1] }),
     }))
@@ -493,17 +495,18 @@ function History({ view, title, sides }: { view: View; title: string; sides: Sid
             years={data.years}
             lines={lines}
             year={year}
-            select={setYear}
+            select={(date) => setYear(view, date)}
             title={title}
-            unit="moves"
-            format={(value, full) => flowText({ value, full })}
+            unit={unit === 'share' ? '% of each reporter’s total' : 'moves'}
+            format={(value, full) => flowText({ value, full, unit })}
             zero
           />
           <p className="soc-caption">
             {sides.map((side, i) => (
               <span key={side.direction}>
                 {i ? ' · ' : ''}
-                {view.names.get(side.reporter) ?? side.reporter} · <Cell {...{ side, source, index, year }} />
+                {view.names.get(side.reporter) ?? side.reporter} {side.direction} ·{' '}
+                <Cell {...{ side, source, index, year, unit }} />
               </span>
             ))}
           </p>

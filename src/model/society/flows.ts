@@ -90,8 +90,14 @@ export function flowFlags(flags?: string) {
   return Array.from(flags, (k) => meanings[k]).join(', ')
 }
 
-export function flowBreaks({ years, values }: { years: number[]; values?: FlowSeries }) {
-  return years.filter((_, i) => values?.[i]?.[1]?.includes('b'))
+export function flowBreaks({ years, values, totals }: { years: number[]; values?: FlowSeries; totals?: FlowSeries }) {
+  return years.filter((_, i) => values?.[i]?.[1]?.includes('b') || totals?.[i]?.[1]?.includes('b'))
+}
+
+// Each reporting side measures a different population. Once the reader has
+// seen a series, keep its reporter when navigating to a year with no report.
+export function flowDate({ year, by, world }: { year: number; by: Reporter; world: boolean }) {
+  return { movesYear: year, reportBy: world ? null : by }
 }
 
 export function localSide({
@@ -174,8 +180,8 @@ export function annualSettings({
   const other = direction === 'arrivals' ? 'inward' : 'outward'
   const requested = query.get('reportBy')
   const counterpart = rows.some((row) => row[other].values?.[index] != null)
-  // Never substitute a partner's count for a missing local value inside a series.
-  // Default to the opposite reporting side only if an entire map is empty.
+  // On first load only, offer the partner series if the local map would be empty.
+  // Both year controls save this choice explicitly via flowDate.
   const by: Reporter = world
     ? 'local'
     : requested === 'partner' || (requested !== 'local' && !local && counterpart)
@@ -205,6 +211,13 @@ export function annualSettings({
 export function valueOf({ side, index, unit = 'people' }: { side?: Side; index: number; unit?: FlowUnit }) {
   const count = side?.values?.[index]?.[0]
   return unit === 'share' ? share({ count, total: side?.totals?.[index]?.[0] }) : count
+}
+
+export function flowHistory({ side, years, unit }: { side: Side; years: number[]; unit: FlowUnit }) {
+  return {
+    values: years.map((_, index) => valueOf({ side, index, unit })),
+    breaks: flowBreaks({ years, values: side.values, totals: unit === 'share' ? side.totals : undefined }),
+  }
 }
 export function flowText({
   value,

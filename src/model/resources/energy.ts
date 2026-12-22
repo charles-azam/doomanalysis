@@ -1,3 +1,4 @@
+import { mapScale } from '../map-scale.ts'
 import { amount, total } from './format.ts'
 export const energySources = {
   study: 'https://datacatalog.worldbank.org/search/dataset/0038379/global-photovoltaic-power-potential-by-country',
@@ -165,6 +166,14 @@ export function withinBudget({ curve, ceiling }: { curve: Step[]; ceiling: numbe
     all: all / 1e6,
     share: mwh / all,
   }
+}
+export function budgetMap({ tech, ceiling }: { tech: Potential; ceiling: number }) {
+  const data = new Map(
+    Object.keys(tech.rows).map((id) => [id, withinBudget({ curve: supplyCurve({ tech, id }), ceiling })]),
+  )
+  // The full technical resource fixes the scale even when no sites pass the price test.
+  const values = [...data.values()].flatMap((row) => (row ? [row.all] : []))
+  return { data, scale: mapScale({ values, unit: 'TWh/year' }) }
 }
 export function price(raw: string | null) {
   const n = Number(raw)

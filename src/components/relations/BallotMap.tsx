@@ -393,11 +393,11 @@ export function BallotMap({ data, actor, session, chooseYear }: Context) {
       </div>
       <p className="sub">
         {districtMeasures[measure][1]} ·{' '}
-        <a href={eu(session, highest.returns[session].page).href}>
+        <a href={highest.href} title={highest.basis}>
           {highest.label} {highest.display}
         </a>{' '}
         ·{' '}
-        <a href={eu(session, lowest.returns[session].page).href}>
+        <a href={lowest.href} title={lowest.basis}>
           {lowest.label} {lowest.display}
         </a>
       </p>

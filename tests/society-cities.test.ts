@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { book, profiles } from '../src/data/atlas/society/books.ts'
-import { cityRows, citySettings, findCity, getSample, type City, type CityBook } from '../src/model/society/cities.ts'
+import {
+  cityChanges,
+  cityColor,
+  cityRows,
+  citySettings,
+  findCity,
+  getSample,
+  type City,
+  type CityBook,
+} from '../src/model/society/cities.ts'
 import { cityBase, citySize, cityThreshold, height, width } from '../src/model/society/city-map.ts'
 import {
   annual,
@@ -67,6 +76,21 @@ test('Map and chart restrict years to each population and surface series', () =>
 const records = book<UrbanBook>({ name: 'urban' })
 const named = book<CityBook>({ name: 'cities' })
 const all = Object.values(named).flat()
+
+test('city map colours compare the selected measure and separate ties from missing baselines', () => {
+  const cities = named.USA.filter((city) => city.id === 1)
+  const row = cityRows({ cities, year: 1985, from: 1980, unit: 'area' })[0]
+  assert.equal(row.city.name, 'Honolulu')
+  assert.equal(row.value, 118)
+  assert.equal(row.delta, 0)
+  assert.equal(cityColor({ row, compare: true }), cityChanges.Unchanged)
+  const population = cityRows({ cities, year: 1985, from: 1980, unit: 'people' })[0]
+  assert.equal(cityColor({ row: population, compare: true }), cityChanges.Higher)
+  const noBase = cityRows({ cities: [demo], year: 2015, from: 2010, unit: 'people' })[0]
+  assert.equal(cityColor({ row: noBase, compare: true }), cityChanges['Earlier figure unavailable'])
+  assert.equal(cityColor({ row: { ...row, delta: -1 }, compare: true }), cityChanges.Lower)
+  assert.equal(new Set(Object.values(cityChanges)).size, 4)
+})
 
 test('UN WUP coverage, geography, time windows and totals hold for every country and year', () => {
   assert.equal(Object.keys(records).length, 238)

@@ -356,6 +356,7 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
         title={title + ' · ' + year}
         scale={scale}
         valueTitle={rate ? 'Rate' : 'Deaths'}
+        logarithmic
         caption={
           <div className="rl-selected" aria-live="polite">
             <span>

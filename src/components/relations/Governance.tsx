@@ -7,7 +7,7 @@ import {
   bankState,
   banks,
   lenders,
-  rightsScale,
+  rightsMap,
   sameOffice,
   joinDate,
   governanceSources as src,
@@ -294,12 +294,10 @@ export default function GovernancePanel(props: Props) {
   const [state, change] = useState(() =>
     bankState({ requested: param('bank'), year: Number(param('bankYear')), unit: param('rights') }),
   )
-  const { year, bank } = state
-  const records = book.annual[bank]
-  const record = records[year]
-  const absolute = state.absolute || !record.total
+  const { year, bank, absolute } = state
+  const { record, scale, reading } = rightsMap({ book, state })
   const view = { ...props, bank, record }
-  const years = Object.keys(records).map(Number)
+  const years = Object.keys(book.annual[bank]).map(Number)
   function choose(next: typeof state) {
     change(next)
     update({ bank: next.bank, bankYear: next.year === 2026 ? null : next.year, rights: next.absolute ? 'votes' : null })
@@ -311,10 +309,8 @@ export default function GovernancePanel(props: Props) {
     choose({ ...state, bank: next, year: next === bank ? year : 2026 })
     document.getElementById('vote-rights')?.scrollIntoView({ block: 'start' })
   }
-  const scale = rightsScale({ book, bank, absolute })
   const marks = countries.map((c) => {
-    const row = allocation({ record, id: c.id })
-    const value = absolute ? row?.value : row?.share
+    const { row, value } = reading(c.id)
     return {
       ...c,
       value,
@@ -351,7 +347,6 @@ export default function GovernancePanel(props: Props) {
           <select
             aria-label="Vote unit"
             value={absolute ? 'votes' : 'share'}
-            disabled={!record.total}
             onChange={(e) => choose({ ...state, absolute: e.target.value === 'votes' })}
           >
             <option value="share">Share (%)</option>
@@ -372,7 +367,17 @@ export default function GovernancePanel(props: Props) {
             · <a href={record.source}>{record.seats.length} seats</a>
           </>
         )}
-        {!record.total && <> · Inconsistent denominator in 2021</>}
+        {!record.total && (
+          <>
+            {' · '}
+            <a href={record.source.split('#')[0] + '#page=39'}>The IMF’s 2021 totals disagree.</a> Shares unavailable.{' '}
+            {!absolute && (
+              <button type="button" className="rl-link" onClick={() => choose({ ...state, absolute: true })}>
+                Show vote counts
+              </button>
+            )}
+          </>
+        )}
       </p>
       <RankedMap
         id={partner}

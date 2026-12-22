@@ -18,6 +18,7 @@ import {
   seaLabels,
   countryLabels,
   mainArea,
+  nationalGround,
   areaAt,
   first,
   last,
@@ -452,7 +453,7 @@ function CountryWater({
   profile: LoadedProfile
   id: string
   name: string
-  pickArea: (area: string, metric: SeaMetric) => void
+  pickArea: (area: string, metric: SeaMetric, year: number) => void
   year: number
   setYear: (next: number) => void
 }) {
@@ -504,7 +505,7 @@ function CountryWater({
             labels={{ ...data.areas, ...groupNames }}
             title="Area"
             canPick={(area) => seaAreas.includes(area) && Object.hasOwn(seaLabels, row.mode)}
-            pick={(area) => pickArea(area, row.mode as SeaMetric)}
+            pick={(area) => pickArea(area, row.mode as SeaMetric, shown)}
           />
           <Composition {...row} part="s" labels={data.species} title="Species" />
         </div>
@@ -533,10 +534,7 @@ export default function Oceans(props: DeskProps) {
     return Number.isInteger(n) && n >= first && n <= last ? n : last
   })
   const main = mainArea({ data, id, mode })
-  const nationalArea =
-    national !== 'stock' && !isFood(national) && Object.hasOwn(seaLabels, national)
-      ? data.main[id]?.[national]
-      : undefined
+  const ground = nationalGround({ data, id, mode: national })
   function report(code: string) {
     const row = status.countries[code]
     return national === 'stock' && row
@@ -571,7 +569,7 @@ export default function Oceans(props: DeskProps) {
     sampleYear(last)
     share({ section: 'fleet', values: { fish: next, sample: null } })
   }
-  function openGround(next: string, metric: SeaMetric, period = sample) {
+  function openGround(next: string, metric: SeaMetric, period: number) {
     setMode(metric)
     pin({ country: id, area: next })
     setYear(period)
@@ -642,13 +640,13 @@ export default function Oceans(props: DeskProps) {
           </div>
         </div>
         <p className="sub">
-          {measure[national]} ·{' '}
+          {measure[national]} · Map for{' '}
           <a href={source}>
             {national === 'stock'
-              ? 'UN SDG reports · 2023'
+              ? '2023 · UN SDG reports'
               : isFood(national)
-                ? 'FAO food balance · ' + foodLast
-                : 'FAO FishStat · ' + last}
+                ? foodLast + ' · FAO food balance'
+                : last + ' · FAO FishStat'}
           </a>
           {national === 'catch' && ' · By vessel flag, across all fishing areas'}
           {national === 'stock' && ' · National lists differ · * Low reliability'}
@@ -666,16 +664,16 @@ export default function Oceans(props: DeskProps) {
           <p className="res-foot">
             {name} · {value(id) == null ? 'No data' : label(value(id)!, id)}
             {report(id) && ' · ' + report(id)}
-            {nationalArea && (
+            {ground && (
               <>
                 {' '}
                 ·{' '}
                 <button
                   type="button"
                   className="res-link"
-                  onClick={() => openGround(nationalArea, national as SeaMetric)}
+                  onClick={() => openGround(ground.area, ground.mode, ground.year)}
                 >
-                  {groupNames[nationalArea]} · Main area in 2024 ↑
+                  {groupNames[ground.area]} · Main area in {ground.year} ↑
                 </button>
               </>
             )}

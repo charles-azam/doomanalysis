@@ -118,7 +118,7 @@ export function farmLayer(key: FarmLayer): FieldLayer {
         [5000, '#e1e9e9'],
       ],
       credit: [{ label: 'IMF PortWatch', href: source.ports }, { label: 'IMF terms', href: source.terms }, study],
-      note: 'Routes may cross land. Local landing sites can be closer.',
+      note: 'Dec 2026 port snapshot · 2017 depth screen · Routes may cross land. Local landing sites can be closer.',
     }
   const raster = key === 'plankton' ? 'bivalves' : key === 'oxygen' ? 'finfish' : key
   const pass = key === 'oxygen' || key === 'plankton'

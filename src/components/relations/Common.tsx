@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type KeyboardEvent } from 'react'
 import { AtlasMap, type Mark } from '../AtlasMap.tsx'
+import { rankingScale } from '../../model/relations/ranking.ts'
 import { useRanking } from '../useRanking.tsx'
 import type { MagnitudeScale } from '../../model/map-scale.ts'
 import { compact, strip } from './hooks.ts'
@@ -56,6 +57,8 @@ export function RankedMap({
   caption,
   valueTitle = 'Value',
   origin,
+  logarithmic,
+  reference,
   secondary,
   regionalMap,
 }: {
@@ -67,6 +70,8 @@ export function RankedMap({
   caption?: ReactNode
   valueTitle?: string
   origin?: Mark
+  reference?: string
+  logarithmic?: boolean
   secondary?: { name: string; values: Record<string, number> }
   regionalMap?: (preview?: string) => ReactNode
 }) {
@@ -82,7 +87,7 @@ export function RankedMap({
     available.filter((r) => strip(r.name + ' ' + r.id).includes(query)),
     { name: (r) => r.name, value: (r) => r.value, extra: (r) => secondary?.values[r.id] },
   )
-  const largest = Math.max(0, ...active.map((r) => Math.abs(r.value!)))
+  const bars = rankingScale({ scale, logarithmic })
   function navigate(e: KeyboardEvent<HTMLButtonElement>, i: number) {
     const index = ({ ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: ordered.length - 1 } as Record<string, number>)[
       e.key
@@ -105,6 +110,7 @@ export function RankedMap({
             scale={scale}
             interactive
             preview={preview}
+            reference={reference}
           />
         )}
         {caption}
@@ -124,7 +130,13 @@ export function RankedMap({
           <div className={'rl-rankline rl-head' + (secondary ? ' rl-extra' : '')}>
             <span>#</span>
             {rank.heading('name', 'Place', true)}
-            {secondary ? rank.heading('extra', secondary.name) : <span />}
+            {secondary ? (
+              rank.heading('extra', secondary.name)
+            ) : (
+              <span title={logarithmic ? 'Bar length follows the logarithmic map key' : undefined}>
+                {logarithmic ? 'Log scale' : ''}
+              </span>
+            )}
             {rank.heading('value', valueTitle)}
           </div>
           <div className="scroll rl-rankbody" key={rank.key + '-' + query}>
@@ -150,10 +162,13 @@ export function RankedMap({
                 {secondary ? (
                   <small>{secondary.values[m.id] ?? '—'}</small>
                 ) : (
-                  <i>
+                  <i aria-hidden="true" className={bars.signed ? 'rl-signed-bar' : undefined}>
                     <em
                       style={{
-                        width: largest ? (100 * Math.abs(m.value!)) / largest + '%' : '0%',
+                        width: 100 * bars.length(m.value!) + '%',
+                        marginLeft: bars.signed
+                          ? (0.5 - (m.value! < 0 ? bars.length(m.value!) : 0)) * 100 + '%'
+                          : undefined,
                         backgroundColor: scale.shade(m.value),
                       }}
                     />

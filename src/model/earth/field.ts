@@ -18,6 +18,9 @@ export type FieldLayer = {
   frames?: { count: number; index: number } // Multiple grids in chronological order
 }
 export const missing = 65535
+// Keep the legend and the surveyed-area backdrop in sync. Unsampled water
+// needs a distinct colour from the first bin (including measured 0%).
+export const noSample = { land: '#e2e1da', sea: '#c9d4d8' }
 export const populationLayer: FieldLayer = {
   title: 'Population density',
   clipToLand: true,

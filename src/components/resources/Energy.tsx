@@ -5,13 +5,12 @@ import { published } from '../../model/atlas-sections.ts'
 import { mapScale } from '../../model/map-scale.ts'
 import {
   annualReading,
+  budgetMap,
   charges,
   energySources as source,
   lastYear,
   price,
   scopeNote,
-  supplyCurve,
-  withinBudget,
   technology,
   technologies,
   potentials,
@@ -116,14 +115,10 @@ function countryMetric({ metric, tech, year, path, ceiling }: View & SupplyChoic
   }
   if (metric === 'river' || metric === 'under100' || metric === 'under500') return hydroMetric({ book: water, metric })
   if (metric === 'eligible') {
-    const data = new Map(
-      Object.keys(sites[path].rows).map((id) => [
-        id,
-        withinBudget({ curve: supplyCurve({ tech: sites[path], id }), ceiling }),
-      ]),
-    )
+    const { data, scale } = budgetMap({ tech: sites[path], ceiling })
     return {
-      unit: 'TWh/year',
+      unit: scale.unit,
+      scale,
       source: source.dlr,
       credit: 'DLR NoRaLock · 2030 cost case',
       title: potentials[path] + ' · Up to €' + amount(ceiling) + '/MWh',
@@ -511,7 +506,7 @@ export default function Energy(props: DeskProps) {
             </p>
           ) : metric === 'eligible' ? (
             <p className="res-foot">
-              Modelled generation before grid constraints · {scopeNote({ id, path })}{' '}
+              Before grid constraints · Fixed scale across cost limits · {scopeNote({ id, path })}{' '}
               <a href="#energy-curves">Cost assumptions ↓</a>
             </p>
           ) : (

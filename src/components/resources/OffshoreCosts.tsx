@@ -69,6 +69,9 @@ const lower = draw(false)
 function percent(r: OffshoreOffer) {
   return fraction({ value: r.economic, sum: r.technical })
 }
+function shareLabel(row: OffshoreOffer) {
+  return row.percent == null ? 'No ratio' : percent(row) + ' economic'
+}
 function OffshoreMap({
   arcticArea,
   rows,
@@ -115,10 +118,10 @@ function OffshoreMap({
               strokeWidth="0.95"
               onMouseEnter={() => preview(id)}
               onClick={() => choose(id)}
-              aria-label={row.name + ' · ' + percent(row)}
+              aria-label={row.name + ' · ' + shareLabel(row)}
               style={{ cursor: 'pointer' }}
             >
-              <title>{`${row.name} · ${percent(row)} economic`}</title>
+              <title>{row.name + ' · ' + shareLabel(row)}</title>
             </path>
           )
         })}
@@ -133,7 +136,7 @@ function OffshoreMap({
         {selected ? (
           <>
             <b>{selected.name}</b>
-            <a href={selected.source}>{percent(selected)} economic</a>
+            <a href={selected.source}>{shareLabel(selected)}</a>
           </>
         ) : (
           <span>{map.paths.length} planning areas</span>
@@ -300,6 +303,7 @@ export function OffshoreCosts() {
     saveSection({ section: 'offshore-cost', values: { barrel: value } })
   }
   const rows = areas.map((key) => offer({ book, code: key, product, barrel })!)
+  const missing = rows.filter((row) => row.percent == null)
   const current = offer({ book, code, barrel, product })!
   return (
     <>
@@ -347,6 +351,12 @@ export function OffshoreCosts() {
           ))}
         </div>
       </div>
+      {missing.length > 0 && (
+        <div className="res-empty-key boem-missing">
+          <i style={{ background: scale.shade() }} />
+          No ratio · {missing.map((r) => r.name).join(', ')}
+        </div>
+      )}
       <div className="res-line res-rule">
         <select aria-label="Planning area or region" value={code} onChange={(event) => choose(event.target.value)}>
           <optgroup label="Regions">

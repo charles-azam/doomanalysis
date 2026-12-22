@@ -144,7 +144,22 @@
   display: inline-block;
   width: 0.8rem;
   height: 0.8rem;
-  background: #e2e1da;
+  border: 1px solid #0001;
+}
+.earth-key .earth-units {
+  flex-direction: column;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.04;
+  color: var(--soft);
+}
+.earth-units span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.earth-units span i + i {
+  margin-left: -0.25rem;
 }
 .earth-band {
   height: 10px;
@@ -310,6 +325,11 @@
   }
   .earth-key small {
     font-size: 0.75rem;
+  }
+  .earth-key .earth-units {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 0.16rem;
   }
   .earth-key small i {
     width: 0.68rem;

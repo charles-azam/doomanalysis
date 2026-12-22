@@ -1,5 +1,12 @@
 import { keyedScale, figure } from '../society/figures.ts'
-import { periods, type Period, type RecordEntry, type Citation } from '../../data/atlas/relations/lebanon-history.ts'
+import {
+  eu,
+  periods,
+  references,
+  type Period,
+  type RecordEntry,
+  type Citation,
+} from '../../data/atlas/relations/lebanon-history.ts'
 import type { Total } from './conflict.ts'
 
 export const sessions = [2018, 2022] as const
@@ -186,12 +193,52 @@ export function districtValue({ key, value }: { key: DistrictKey; value: number 
   return figure({ value, decimals: percentage(key) ? 1 : 0, suffix: percentage(key) ? '%' : '' })
 }
 export function districtScale(key: DistrictKey) {
-  return keyedScale({ breaks: districtMeasures[key][2].slice(), unit: percentage(key) ? '%' : 'people' })
+  const units: Partial<Record<DistrictKey, string>> = {
+    weight: 'Voters per seat',
+    registered: 'Registered voters',
+    ballots: 'Ballots',
+  }
+  return keyedScale({
+    breaks: districtMeasures[key][2].slice(),
+    unit: percentage(key) ? '%' : (units[key] ?? 'List votes'),
+  })
+}
+
+// SAGE counts votes for lists, including those cast abroad. The EU annex
+// identifies seat winners but includes blank ballots in its 2022 denominator.
+export function districtReading({
+  result,
+  key,
+  session,
+  page,
+}: {
+  result: ReturnType<typeof totals>
+  key: DistrictKey
+  session: Session
+  page?: number
+}) {
+  const value = result[key]
+  const listVotes = ['votes', 'abroad', 'abroadShare', 'noSeats', 'noSeatsShare'].includes(key)
+  const nationalPage = session === 2018 ? 79 : key === 'turnout' ? 46 : key === 'ballots' ? 75 : 70
+  const fractions: Partial<Record<DistrictKey, [number, number]>> = {
+    weight: [result.registered, result.seats],
+    turnout: [result.ballots, result.registered],
+    abroadShare: [result.abroad, result.votes],
+    noSeatsShare: [result.noSeats, result.votes],
+  }
+  return {
+    value,
+    display: districtValue({ key, value }),
+    basis: fractions[key]?.map((value) => figure({ value })).join(' ÷ '),
+    href: listVotes ? references.polling : eu(session, page ?? nationalPage).href,
+  }
 }
 export function districtMark({ district, session, key }: { district: District; session: Session; key: DistrictKey }) {
   const result = totals({ districts: [district], session })
-  const value = result[key]
-  return { ...district, ...result, value, display: districtValue({ key, value }) }
+  const reading = districtReading({ result, key, session, page: district.returns[session].page })
+  // Unlike the colour key for turnout and voters per seat, bars start at zero.
+  const bar = (100 * reading.value) / districtMeasures[key][2].at(-1)!
+  return { ...district, ...result, ...reading, bar }
 }
 export type DistrictMark = ReturnType<typeof districtMark>
 

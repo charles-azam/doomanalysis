@@ -42,6 +42,7 @@ export function AtlasMap({
   origin,
   connections,
   endpointsOnly = false,
+  reference,
   direction,
   preview,
   interactive = false,
@@ -56,6 +57,7 @@ export function AtlasMap({
   origin?: Mark
   connections?: Mark[]
   endpointsOnly?: boolean
+  reference?: string
   direction?: 'total' | 'imports' | 'exports'
   preview?: string
   interactive?: boolean
@@ -69,7 +71,13 @@ export function AtlasMap({
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean }>({ x: 0, y: 0, id: -1, moved: false })
   const rows = new Map(marks.map((r) => [r.numeric, r]))
   const shade = (row?: Mark) =>
-    origin && chosen ? (row?.id === chosen ? '#24776f' : missingColor) : scale.shade(row?.value)
+    reference && row?.id === reference
+      ? '#b58a45'
+      : origin && chosen
+        ? row?.id === chosen
+          ? '#24776f'
+          : missingColor
+        : scale.shade(row?.value)
   const hoveredPin = pins?.items.find((p) => p.id === hover)
   const current = marks.find((r) => r.id === (hover || preview || chosen))
   const anchor = origin?.point && projection(origin.point)
@@ -327,7 +335,15 @@ export function AtlasMap({
       </div>
       <div className="magnitude-key" hidden={focused || (!!connections && !marks.some((m) => m.value != null))}>
         <div className="scale-caption">
-          <span>{scale.unit}</span>
+          <span>
+            {scale.unit}
+            {reference && (
+              <>
+                <i style={{ background: '#b58a45', marginLeft: '.55em' }} />
+                {reference}
+              </>
+            )}
+          </span>
           <span>
             {current ? (
               <>

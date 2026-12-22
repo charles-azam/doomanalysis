@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { periods, entries, references } from '../src/data/atlas/relations/lebanon-history.ts'
+import { eu, periods, entries, references } from '../src/data/atlas/relations/lebanon-history.ts'
 import { GET } from '../src/pages/atlas/relations/lebanon.json.ts'
 import { GET as getIndex } from '../src/pages/atlas/relations/lebanon-index.json.ts'
 import {
@@ -17,6 +17,7 @@ import {
   districtKeys,
   districtMark,
   districtMeasures,
+  districtReading,
   districtScale,
   forActor,
   includesYear,
@@ -263,6 +264,30 @@ test('Joint district lists rely on co-listing and are symmetric. Standalone list
     }
   }
 })
+test('Lebanon election bars and vote fractions keep their units across both district maps', () => {
+  const district = districts.find((d) => d.id === 'm3')!
+  const [first, next] = sessions.map((session) => districtMark({ district, session, key: 'noSeatsShare' }))
+  assert.equal(first.basis, '10,760 ÷ 77,929')
+  assert.equal(next.basis, '20,346 ÷ 84,109')
+  assert.equal(first.display, '13.8%')
+  assert.equal(next.display, '24.2%')
+  assert.equal(first.bar.toFixed(1), '27.6')
+  assert.equal(next.bar.toFixed(1), '48.4')
+  for (const session of sessions) {
+    const result = totals({ districts, session })
+    for (const key of ['votes', 'abroad', 'abroadShare', 'noSeats', 'noSeatsShare'] as const) {
+      assert.equal(districtReading({ result, key, session }).href, references.polling)
+      assert.ok(districts.every((district) => districtMark({ district, session, key }).href === references.polling))
+    }
+    const turnout = districtMark({ district, session, key: 'turnout' })
+    assert.equal(turnout.href, eu(session, district.returns[session].page).href)
+  }
+  const national = { result: totals({ districts, session: 2022 }), session: 2022 } as const
+  assert.equal(districtReading({ ...national, key: 'turnout' }).href, eu(2022, 46).href)
+  assert.equal(districtReading({ ...national, key: 'ballots' }).href, eu(2022, 75).href)
+  assert.equal(districtReading({ ...national, key: 'abroadShare' }).basis, '138,832 ÷ 1,874,675')
+  assert.equal(districtReading({ ...national, key: 'noSeatsShare' }).basis, '230,891 ÷ 1,874,675')
+})
 test('Approximate polygons cover exactly 15 known districts plus unmatched cadastral areas', () => {
   const { map } = data
   assert.equal(map.view, '0 0 410 526')
@@ -282,6 +307,7 @@ test('Approximate polygons cover exactly 15 known districts plus unmatched cadas
       for (const district of districts) {
         const mark = districtMark({ key, session, district })
         assert.ok(mark.value >= ticks[0] && mark.value <= ticks.at(-1)!)
+        assert.equal(mark.bar, (100 * mark.value) / ticks.at(-1)!)
         assert.ok(scale.position(mark.value) >= 0 && scale.position(mark.value) <= 1)
         assert.ok(mark.display && mark.display !== '—')
       }

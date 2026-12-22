@@ -1,4 +1,5 @@
 import type { Coordinate } from '../earth/field.ts'
+import { mapScale } from '../map-scale.ts'
 import { total } from './format.ts'
 export type RiverEstimate = { river: number; under500: number; under100: number; page: number }
 export type RiverBook = Record<string, RiverEstimate>
@@ -23,6 +24,8 @@ export const hydroSources = {
   projectFile: '/atlas/resources/norway-hydro.json',
 }
 export function hydroMetric({ book, metric }: { book: RiverBook; metric: RiverMetric }) {
+  const unit = 'TWh/year'
+  const values = Object.values(book).map((row) => (metric === 'river' ? row.river : row.under500))
   return {
     title:
       metric === 'river'
@@ -30,7 +33,8 @@ export function hydroMetric({ book, metric }: { book: RiverBook; metric: RiverMe
         : metric === 'under100'
           ? 'Hydropower · Unused sites below $100/MWh'
           : 'Hydropower · Unused sites below $500/MWh',
-    unit: 'TWh/year',
+    unit,
+    scale: mapScale({ unit, values }),
     at: (id: string) => book[id]?.[metric],
     label: (v: number) => total(v) + ' TWh/yr',
     source: hydroSources.tables + '#page=21',

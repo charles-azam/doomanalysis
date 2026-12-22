@@ -5,6 +5,7 @@ import geography from 'world-atlas/countries-50m.json'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import {
   pointFor,
+  noSample,
   positionInUrl,
   globalView,
   wide,
@@ -291,7 +292,7 @@ export default function FieldMap({
           <div className="earth-map">
             <svg className="field-under" aria-hidden="true" viewBox="0 0 960 480">
               <g transform={transform}>
-                <FieldBackdrop land="#e2e1da" sea={layer.oceans ? '#eaefef' : '#e9f1f3'} />
+                <FieldBackdrop land={noSample.land} sea={layer.oceans ? noSample.sea : '#e9f1f3'} />
               </g>
             </svg>
             <canvas hidden={!data} ref={raster} aria-hidden="true" />
@@ -301,6 +302,7 @@ export default function FieldMap({
               role="group"
               aria-label={
                 layer.title +
+                (layer.unit ? ' · ' + layer.unit : '') +
                 '. Select a location or move the pin with the arrow keys. Press plus or minus to zoom, Home for the whole world.'
               }
               tabIndex={0}
@@ -410,8 +412,13 @@ export default function FieldMap({
                   ))}
                 </div>
               </div>
-              <small>
-                <i /> No data
+              <small className="earth-units">
+                {layer.unit && <span>{layer.unit}</span>}
+                <span>
+                  <i title={layer.oceans ? 'Land without data' : undefined} style={{ background: noSample.land }} />
+                  {layer.oceans && <i title="Sea without data" style={{ background: noSample.sea }} />}
+                  No data
+                </span>
               </small>
             </div>
           )}

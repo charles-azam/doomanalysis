@@ -346,6 +346,7 @@ export default function Voting({
           marks={marks}
           id={partner}
           origin={marks.find((p) => p.id === id)}
+          reference={id}
           choose={choosePartner}
           title={'Agreement with ' + home + ' · ' + year}
           scale={mapScale({ values: [100], unit: '% agreement' })}

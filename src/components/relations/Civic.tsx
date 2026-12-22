@@ -2,9 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { dateLabel } from '../../model/relations/politics.ts'
-import { mapScale } from '../../model/map-scale.ts'
 import {
   answer,
+  civicScale,
   groups,
   groupKeys,
   questionAt,
@@ -298,10 +298,7 @@ export function Civic({
     }
   })
   const [, kind, , , title] = values[measure]
-  const scale = mapScale({
-    values: marks.flatMap((m) => (m.value == null ? [] : [m.value])),
-    unit: '% of weighted responses',
-  })
+  const scale = civicScale({ book, key: measure })
   return (
     <>
       {head}

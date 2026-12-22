@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { GET } from '../src/pages/atlas/relations/values.json.ts'
 import {
   answer,
+  civicScale,
   groupKeys,
   isValues,
   questionAt,
@@ -18,6 +19,24 @@ import { indicators } from '../src/model/relations/politics.ts'
 const book: ValuesBook = await GET().json()
 const all = Object.values(book.places).flat()
 const sample = (id: string) => sampleFor({ book, id, study: 'latest' })
+
+test('each civic question uses one range across all survey years and study filters', () => {
+  for (const key of valueKeys) {
+    const scale = civicScale({ book, key })
+    assert.equal(scale.unit, '% of weighted responses')
+    assert.equal(scale.ticks[0].value, 0)
+    for (const sample of all) {
+      const share = answer({ sample, key })?.value
+      if (share != null) assert.ok(share <= scale.ticks.at(-1)!.value)
+    }
+  }
+  const parties = civicScale({ book, key: 'parties' })
+  const sweden = sampleFor({ book, id: 'SWE', study: 'EVS' })
+  assert.equal(sweden, sample('SWE'))
+  assert.equal(answer({ sample: sweden, key: 'parties' })?.value, 31.5)
+  assert.equal(parties.position(31.5), 0.315)
+  assert.equal(civicScale({ book, key: 'members' }).ticks.at(-1)?.value, 60)
+})
 
 test('Weighted responses keep nonresponse in the denominator and sum the marked categories with decimal precision', () => {
   const ex = sample('LBN')!

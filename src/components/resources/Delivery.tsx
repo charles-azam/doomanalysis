@@ -139,8 +139,8 @@ function RegionMap({ view, rows, shown, pick, preview }: GridProps) {
           })}
         </g>
       </svg>
-      <div className="grid-key" aria-hidden="true">
-        <div style={{ background: scale.gradient }}>
+      <div className="grid-key">
+        <div aria-hidden="true" style={{ background: scale.gradient }}>
           {scale.ticks.map((tick, i) => (
             <span
               key={tick.value}
@@ -155,6 +155,12 @@ function RegionMap({ view, rows, shown, pick, preview }: GridProps) {
           {value != null && <i style={{ left: scale.position(value) * 100 + '%' }} />}
         </div>
         <span>{scale.unit}</span>
+        {rows.some((r) => r.value == null) && (
+          <span className="res-empty-key">
+            <i style={{ background: scale.shade() }} />
+            {physical ? 'No data' : 'Outside study'}
+          </span>
+        )}
       </div>
       <p className="res-foot grid-map-note">
         {physical && balance ? (

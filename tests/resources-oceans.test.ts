@@ -8,6 +8,7 @@ import {
   last,
   foodRate,
   mainArea,
+  nationalGround,
   seaAreas,
   nationalSeries,
   nationalValue,
@@ -72,6 +73,15 @@ test('every positive area total reconciles with the fleets, species and ISSCAAP 
       }
     }
   }
+})
+test('the national map opens the leading area in the snapshot year even when the profile shows older catches', () => {
+  const ranking = (year: number) => splitMode({ profile: details.PAN, mode: 'catch', part: 'p', year })
+  assert.equal(ranking(2023)[0].key, '77')
+  assert.equal(ranking(2024)[0].key, '87')
+  assert.deepEqual(nationalGround({ data, id: 'PAN', mode: 'catch' }), { area: '87', mode: 'catch', year: 2024 })
+  assert.equal(nationalGround({ data, id: 'PER', mode: 'finfish' }), undefined)
+  assert.equal(nationalGround({ data, id: 'PER', mode: 'stock' }), undefined)
+  assert.equal(nationalGround({ data, id: 'PER', mode: 'rivers' }), undefined)
 })
 test('Peru and Norway resolve to different grounds and different units of analysis', () => {
   assert.equal(mainArea({ data, id: 'PER', mode: 'catch' }), '87')

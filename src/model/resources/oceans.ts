@@ -80,6 +80,12 @@ export const groupNames: Record<string, string> = {
   '88': 'Antarctic Pacific',
 }
 export const seaAreas = Object.keys(groupNames)
+// The importer ranks areas only for the final year in the national snapshot.
+export function nationalGround({ data, id, mode }: { data: OceanData; id: string; mode: NationalMetric }) {
+  if (mode === 'stock' || isFood(mode) || mode === 'rivers' || mode === 'ponds') return
+  const area = data.main[id]?.[mode]
+  return area ? { area, mode, year: last } : undefined
+}
 export function mainArea({ data, id, mode }: { data: OceanData; id: string; mode: SeaMetric }) {
   const candidates = data.main[id]
   if (!candidates) return

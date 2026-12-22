@@ -1,4 +1,4 @@
-import type { FieldLayer } from './field.ts'
+import { noSample, type FieldLayer } from './field.ts'
 
 export const pressureSources = {
   source: 'https://www.wri.org/data/aqueduct-global-maps-40-data',
@@ -106,7 +106,7 @@ const thresholds: Record<Pressure, number[]> = {
 }
 const colours = ['#d7eae3', '#a6cdc4', '#f4e3b2', '#e7b065', '#be5e38', '#6b2227']
 export const lowDemandColor = '#a7a4b8',
-  noRatioColor = '#e2e1da'
+  noRatioColor = noSample.land
 export function pressureScale(key: Pressure): FieldLayer['stops'] {
   return thresholds[key].map((n, i) => [n, colours[i]])
 }

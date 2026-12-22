@@ -103,6 +103,14 @@
   height: 0.5rem;
   background: #efefeb;
 }
+.rl-rankline i.rl-signed-bar {
+  background: linear-gradient(
+    to right,
+    #efefeb calc(50% - 0.5px),
+    #86918b calc(50% - 0.5px) calc(50% + 0.5px),
+    #efefeb calc(50% + 0.5px)
+  );
+}
 .rl-rankline em {
   display: block;
   height: 100%;

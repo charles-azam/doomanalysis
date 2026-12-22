@@ -87,6 +87,21 @@ export function rightsScale({ book, bank, absolute }: { book: Governance; bank: 
   return magnitudeScale({ peak: Math.max(...peaks), unit: absolute ? 'Votes' : '% of votes' })
 }
 
+// Changing the allocation year must never change the map unit. A member can
+// have a recorded vote count even when the Fund's total is unavailable.
+export function rightsMap({ book, state }: { book: Governance; state: ReturnType<typeof bankState> }) {
+  const { bank, year, absolute } = state
+  const record = book.annual[bank][year]
+  return {
+    record,
+    scale: rightsScale({ book, bank, absolute }),
+    reading(id: string) {
+      const row = allocation({ record, id })
+      return { row, value: absolute ? row?.value : row?.share }
+    },
+  }
+}
+
 export function joinDate({ book, id, bank, record }: { book: Governance; id: string; bank: Bank; record: Allocation }) {
   if (bank !== 'IMF' && bank !== 'AIIB') return undefined
   const date = book.joined[bank][id]

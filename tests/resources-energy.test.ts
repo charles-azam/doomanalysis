@@ -7,6 +7,7 @@ import { fields, type MapKey } from '../src/model/resources/energy-fields.ts'
 import {
   annualCost,
   annualReading,
+  budgetMap,
   charges,
   landScreen,
   pathways,
@@ -293,6 +294,31 @@ test('IRENA deployment maps retain each source year, quality flag and separate p
   assert.equal(Object.keys(costs.pv).length, 12)
   assert.equal(Object.keys(costs.onshore).length, 11)
   assert.deepEqual(costs.onshore.Europe, [40, 54, 83])
+})
+
+test('a higher price ceiling cannot make an expanding national resource fade on the DLR map', () => {
+  const book = load<PotentialBook>('potential')
+  for (const path of pathways) {
+    const tech = book[path]
+    const zero = budgetMap({ tech, ceiling: 0 })
+    const low = budgetMap({ tech, ceiling: 50 })
+    const high = budgetMap({ tech, ceiling: 80 })
+    const maximum = Math.max(...Object.values(tech.rows).map((rows) => rows.reduce((a, r) => a + r[1], 0) / 1e6))
+    assert.equal(low.scale.unit, 'TWh/year')
+    close(low.scale.ticks.at(-1)!.value, maximum)
+    assert.deepEqual(zero.scale.ticks, low.scale.ticks)
+    assert.deepEqual(high.scale.ticks, low.scale.ticks)
+    for (const [id, row] of low.data) {
+      assert.equal(zero.data.get(id)!.twh, 0)
+      const enlarged = high.data.get(id)!
+      assert.ok(high.scale.position(enlarged.twh) >= low.scale.position(row!.twh))
+    }
+    if (path === 'fixed') {
+      close(low.data.get('FRA')!.twh, 304.39, 0.005)
+      close(high.data.get('FRA')!.twh, 319.98, 0.005)
+      assert.equal(low.data.get('CHE'), undefined)
+    }
+  }
 })
 
 test('DLR 2030 potential by technology re-prices each site block and excludes separately reported areas', () => {

@@ -297,7 +297,11 @@ test('BOEM tables retain published price pairs and distinct provincial and regio
   assert.equal(low.gas, 10.68)
   assert.equal(offer({ ...input, barrel: 160 })!.economic, 14.67)
   assert.equal(offer({ ...input, code: 'GU' })!.gas, 3.2)
-  assert.equal(offer({ ...input, product: 'gas', code: 'FLS' })!.percent, undefined)
+  for (const barrel of offshore.oil) {
+    // Both have zero economic quantity. Only gas has a zero denominator.
+    assert.equal(offer({ ...input, product: 'gas', code: 'FLS', barrel })!.percent, undefined)
+    assert.equal(offer({ ...input, product: 'oil', code: 'FLS', barrel })!.percent, 0)
+  }
   assert.equal(offer({ ...input, barrel: 61 }), undefined)
   assert.equal(offer({ ...input, code: 'toString' }), undefined)
   assert.equal(offer({ ...input, code: 'CHU', product: 'gas', barrel: 160 })!.economic, 39.3)

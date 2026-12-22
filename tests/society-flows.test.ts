@@ -4,7 +4,9 @@ import { book, profiles } from '../src/data/atlas/society/books.ts'
 import {
   annualSettings,
   flowBreaks,
+  flowDate,
   flowFile,
+  flowHistory,
   flowPair,
   movementScale,
   pairCamera,
@@ -13,6 +15,7 @@ import {
   valueOf,
   type FlowBook,
   type FlowPublication,
+  type Side,
 } from '../src/model/society/flows.ts'
 import { GET } from '../src/pages/atlas/society/flows.json.ts'
 
@@ -53,6 +56,49 @@ test('direction is fixed while the reporting side changes, including shares and 
 const archive = book<FlowBook>({ name: 'flows' })
 const names = new Map(Object.entries(archive.names))
 const view = (id: string, q = '') => annualSettings({ book: archive, query: new URLSearchParams(q), names, id })
+
+test('switching year preserves the reporting side even when the next map has no named partners', () => {
+  const request = 'partner=LIE&movesUnit=share'
+  const first = view('CHE', request + '&movesYear=2020')
+  const later = view('CHE', request + '&movesYear=2021')
+  assert.equal(first.by, 'local')
+  assert.equal(later.by, 'partner')
+  assert.equal(valueOf({ side: first.selected?.arrivals, index: first.index, unit: first.unit }), (282 * 100) / 138778)
+  assert.equal(valueOf({ side: later.selected?.inward, index: later.index, unit: later.unit }), (211 * 100) / 516)
+  for (const [current, next] of [[first, later], [later, first]] as const) {
+    const change = flowDate({ year: next.year, by: current.by, world: false })
+    const moved = view('CHE', request + '&movesYear=' + change.movesYear + '&reportBy=' + change.reportBy)
+    assert.equal(moved.year, next.year)
+    assert.equal(moved.key, current.key)
+    assert.equal(valueOf({ side: moved.selected?.[moved.key], index: moved.index, unit: moved.unit }), undefined)
+    assert.equal(moved.by === 'local' ? moved.counterpart : moved.local, true)
+  }
+  assert.equal(flowDate({ year: 2020, by: 'local', world: true }).reportBy, null)
+})
+
+test('route histories divide by the reporter’s own annual totals and respect denominator breaks', () => {
+  const years = [2020, 2021, 2022, 2023]
+  const side: Side = {
+    reporter: 'AAA',
+    direction: 'arrivals',
+    values: [[0], [20], [20, 'b'], [15]],
+    totals: [[100], [200, 'b'], null, [0]],
+  }
+  assert.deepEqual(flowHistory({ side, years, unit: 'share' }), {
+    values: [0, 10, undefined, undefined],
+    breaks: [2021, 2022],
+  })
+  assert.deepEqual(flowHistory({ side, years, unit: 'people' }), { values: [0, 20, 20, 15], breaks: [2022] })
+  const pair = view('FRA', 'partner=DEU&movesUnit=share')
+  const selected = pair.selected!
+  for (const side of [selected.arrivals, selected.inward, selected.departures, selected.outward]) {
+    const trend = flowHistory({ side, years: pair.data.years, unit: pair.unit })
+    for (const [index, cell] of side.values?.entries() ?? []) {
+      const base = pair.data.places[side.reporter][side.direction].total[index]?.[0]
+      assert.equal(trend.values[index], cell && base ? (100 * cell[0]) / base : undefined)
+    }
+  }
+})
 
 test('a change in one reporter’s series leaves the counterpart’s history intact', () => {
   const years = [2021, 2022, 2023]

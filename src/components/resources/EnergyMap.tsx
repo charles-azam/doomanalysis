@@ -4,7 +4,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import FieldMap from '../earth/FieldMap.tsx'
 import { useBinary } from '../earth/useGrid.ts'
-import { cellAt, missing, type Coordinate } from '../../model/earth/field.ts'
+import { cellAt, missing, noSample, type Coordinate } from '../../model/earth/field.ts'
 import { energyLayers, fields, windColors, type MapKey } from '../../model/resources/energy-fields.ts'
 import {
   energySources as source,
@@ -82,7 +82,7 @@ function WindLegend() {
         </span>
       ))}
       <span>
-        <i style={{ background: '#eaefef' }} />
+        <i style={{ background: noSample.sea }} />
         No zone
       </span>
     </div>
