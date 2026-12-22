@@ -7,6 +7,7 @@ import { AustralianAccess } from './AustralianAccess.tsx'
 import { CopperMines } from './CopperMines.tsx'
 import { Uranium } from './Uranium.tsx'
 import { MineralTrade } from './MineralTrade.tsx'
+import { Refining } from './Refining.tsx'
 import { published } from '../../model/atlas-sections.ts'
 import { mapScale } from '../../model/map-scale.ts'
 import book from '../../data/atlas/resources/minerals.json'
@@ -298,7 +299,7 @@ export default function Minerals(props: DeskProps) {
     if (typeof value === 'string') return mineralLabel(value)
     if (value != null) return basis(selection)
   }
-  function view(next: Mineral | 'uranium', metric: Measure, scroll = false) {
+  function view(next: Mineral | 'uranium', metric: Measure, scroll: boolean | 'refining' = false) {
     const changed = next !== (uranium ? 'uranium' : mineral)
     const reset: Record<string, null> = changed
       ? { goods: null, direction: null, auMineral: null, auState: null, auSurvey: null, auSite: null }
@@ -312,12 +313,14 @@ export default function Minerals(props: DeskProps) {
       return
     }
     const nextMeasure = !uranium && measures(next).includes(metric) ? metric : 'reserve'
-    set({ mineral: next, measure: nextMeasure, year })
+    const focus = scroll === 'refining'
+    const period = focus ? 2025 : year
+    set({ mineral: next, measure: nextMeasure, year: period })
     updateSection({
-      section: 'mineral-map',
-      values: { mineral: next, measure: nextMeasure, ...reset, cost: null, ...(uranium ? { period: year } : {}) },
+      section: focus ? 'refining' : 'mineral-map',
+      values: { mineral: next, measure: nextMeasure, ...reset, cost: null, ...(uranium || focus ? { period } : {}) },
     })
-    if (scroll) document.getElementById('mineral-map')?.scrollIntoView({ block: 'start' })
+    if (scroll === true) document.getElementById('mineral-map')?.scrollIntoView({ block: 'start' })
   }
   const selector = (
     <select
@@ -420,6 +423,7 @@ export default function Minerals(props: DeskProps) {
           </p>
           <nav className="mineral-nav" aria-label="Mineral sections">
             <a href="#mineral-trade">{commodityNames[mineral]} trade ↓</a>
+            <a href="#refining">Mining and refining ↓</a>
             <a href={mineral === 'copper' ? '#chile' : '/planet/minerals/?country=CHL&mineral=copper#chile'}>
               Chile · copper mines {mineral === 'copper' ? '↓' : '→'}
             </a>
@@ -434,6 +438,7 @@ export default function Minerals(props: DeskProps) {
         <OtherMinerals {...profile} />
       </section>
       <MineralTrade {...props} mineral={mineral} key={mineral} />
+      <Refining countries={countries} mineral={mineral} pick={(key) => view(key, 'mine', 'refining')} />
       {mineral === 'copper' && (
         <>
           <CopperMines />

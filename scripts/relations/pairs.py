@@ -125,7 +125,9 @@ def read_trade() -> None:
     # Same convention as the Economy page. Mirror only a whole missing
     # reporter-year. Never use a counterpart to fill gaps in a reporter's file.
     for year, keys in reporting.items():
-        for key in keys:
+        # A first mirrored series appends a partner to the reporter's file.
+        # Keep that insertion order stable across Python hash seeds.
+        for key in sorted(keys):
             for peer, line in accounts[key].items():
                 if peer in keys:
                     continue

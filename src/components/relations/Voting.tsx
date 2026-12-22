@@ -166,7 +166,7 @@ export default function Voting({
       p.id === id
         ? 'Selected member'
         : t.comparable
-          ? t.same + ' of ' + t.comparable + ' decisions'
+          ? t.same + ' of ' + t.comparable + (t.comparable === 1 ? ' decision' : ' decisions')
           : 'No shared yes/no vote'
     return {
       ...p,
@@ -188,7 +188,8 @@ export default function Voting({
         <>
           <p>
             <a href="#resolution-register">{value.same} same</a> +{' '}
-            <a href="#resolution-register">{value.opposed} opposite</a> = {value.comparable} common yes/no votes
+            <a href="#resolution-register">{value.opposed} opposite</a> = {value.comparable} common yes/no{' '}
+            {value.comparable === 1 ? 'vote' : 'votes'}
           </p>
           <p>
             {value.abstention} with an abstention · {value.nonvote} with a non-vote

@@ -308,7 +308,7 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
           : row && metric === 'deaths' && row[1] !== row[2]
             ? 'Low ' + count(row[1]) + ' · high ' + count(row[2])
             : row && rate
-              ? count(row[0]) + ' deaths'
+              ? count(row[0]) + (row[0] === 1 ? ' death' : ' deaths')
               : ''
     return { ...p, value, label: value != null ? format(value) : '—', detail }
   })
@@ -371,14 +371,15 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
                     {' '}
                     per 100,000&ensp;
                     <span className="rl-subtle">
-                      <a href={ucdp.deaths}>{count(selected[0])}</a> deaths /{' '}
+                      <a href={district ? ucdp.events : ucdp.deaths}>{count(selected[0])}</a>{' '}
+                      {selected[0] === 1 ? 'death' : 'deaths'} /{' '}
                       <a href={ucdp.population + '?locations=' + id}>{count(selected[8]!)}</a> people
                     </span>
                   </>
                 ) : (
                   <>
                     {' '}
-                    deaths
+                    {deathValue({ row: selected, key: metric }) === 1 ? 'death' : 'deaths'}
                     {metric === 'deaths' && selected[1] !== selected[2] && (
                       <span className="rl-subtle">
                         &ensp;·&ensp;{rangeLabel({ best: selected[0], low: selected[1], high: selected[2] })}
@@ -395,7 +396,8 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
             {district && (
               <p className="rl-smallsub">
                 {id === 'PSE' ? 'Gaza Strip and West Bank' : 'Six named districts including Jerusalem'} ·{' '}
-                <a href={ucdp.events}>UCDP area 666</a> · {count(unassigned)} unassigned deaths excluded
+                <a href={ucdp.events}>UCDP area 666</a> · {count(unassigned)} unassigned{' '}
+                {unassigned === 1 ? 'death' : 'deaths'} excluded
               </p>
             )}
           </div>

@@ -24,6 +24,8 @@ type Selection = { book: PeaceData; id: string; measure: PeaceKey; year: number;
 type Data = NonNullable<ReturnType<typeof documentCount>>
 const pct = (v: number) => decimal(v) + '%'
 const period = (year: number) => year || '1990–2025'
+const ratioLabel = (row: Data) =>
+  count(row.value) + ' of ' + count(row.total) + (row.total === 1 ? ' document' : ' documents')
 function Tabulation({ view, subjects, pick }: { view: Selection; subjects: boolean; pick: (k: PeaceKey) => void }) {
   const rank = useRanking(subjects ? 'country' : 'none')
   const { book, id, measure, year } = view
@@ -31,10 +33,7 @@ function Tabulation({ view, subjects, pick }: { view: Selection; subjects: boole
     if (!row) return <td className="rl-num">—</td>
     return (
       <td className="rl-num">
-        <a
-          href={peaceQuery({ book, id: place, key: k, year })}
-          title={count(row.value) + ' of ' + count(row.total) + ' documents'}
-        >
+        <a href={peaceQuery({ book, id: place, key: k, year })} title={ratioLabel(row)}>
           <b>{count(row.value)}</b>
           <small>{pct(row.share)}</small>
           <span className="pax-line">
@@ -113,7 +112,7 @@ function ByYear({ view, name, select }: { view: Selection; name: string; select:
     const value = (row?: Data) => (share ? row?.share : row?.value)
     const points = peaceYears.map((y) => {
       const row = documentCount({ book, id: place, key, year: y })
-      return { year: y, value: value(row), note: row ? row.value + ' of ' + row.total + ' documents' : undefined }
+      return { year: y, value: value(row), note: row ? ratioLabel(row) : undefined }
     })
     return (
       <YearChart
@@ -251,7 +250,7 @@ export function Peacemaking({
       ...c,
       value: share ? row?.share : row?.value,
       label: row ? (share ? pct(row.share) : count(row.value)) : '—',
-      detail: row ? row.value + ' of ' + row.total + ' documents · ' + period(year) : 'No PA-X entry in this period',
+      detail: row ? ratioLabel(row) + ' · ' + period(year) : 'No PA-X entry in this period',
     }
   })
   const chosen = documentCount({ book, id, year, key: measure })

@@ -289,6 +289,15 @@ test('Approximate polygons cover exactly 15 known districts plus unmatched cadas
   }
 })
 test('Resident and displacement series retain their own windows and allow real zero violence observations', () => {
+  const credit = data.displacementSource
+  assert.equal(credit.source, 'UNHCR Refugee Population Statistics Database')
+  assert.equal(
+    credit.terms,
+    'https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets',
+  )
+  assert.equal(credit.license, 'https://creativecommons.org/licenses/by/4.0/')
+  assert.equal(credit.refugees, references.syrian)
+  assert.equal(credit.internal, references.displacement)
   assert.equal(data.population[1975], 2693191)
   assert.equal(data.population[2022], 5744489)
   assert.equal(data.population[2023], 5773492)
@@ -298,6 +307,7 @@ test('Resident and displacement series retain their own windows and allow real z
   assert.equal(data.refugees[2026], undefined)
   assert.equal(data.internal[2006], 200000)
   assert.equal(data.internal[2023], undefined)
+  assert.deepEqual(data.internalZeroFields, [2005, 2019, 2020, 2021, 2022, 2023])
   assert.equal(data.internal[2024], 123774)
   assert.equal(data.deaths.LBN[1988], undefined)
   assert.equal(data.deaths.LBN[2022][0], 0)

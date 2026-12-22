@@ -348,16 +348,24 @@ def cartography() -> dict[str, object]:
     }
 
 
-def displaced(*, name: str, url: str, origin: str, field: str, first: int) -> dict[int, int]:
+def displaced(*, name: str, url: str, origin: str, field: str, first: int) -> tuple[dict[int, int], list[int]]:
     table = json.loads(download(name=name, url=url).read_text(encoding="utf-8"))
     assert table["maxPages"] == 1
     annual: dict[int, int] = {}
+    zeros: list[int] = []
     for row in table["items"]:
         assert row["coo_iso"] == origin and row["coa_iso"] == "LBN"
-        if first <= row["year"] <= 2025 and int(row[field]) > 0:
-            assert row["year"] not in annual
-            annual[row["year"]] = int(row[field])
-    return annual
+        if first <= row["year"] <= 2025:
+            year, value = int(row["year"]), int(row[field])
+            assert year not in annual and year not in zeros and value >= 0
+            if value > 0:
+                annual[year] = value
+            else:
+                # The API combines many populations. These zero fields
+                # occur on rows with a separate nonzero population.
+                assert int(row["ooc"]) > 0
+                zeros.append(year)
+    return annual, sorted(zeros)
 
 
 def main() -> None:
@@ -370,10 +378,25 @@ def main() -> None:
          "returns": {2018: earlier[key], 2022: latest[key]}}
         for key, d in DISTRICTS.items()
     ]
-    displaced_syrians = displaced(name="unhcr-lbn", url=SYRIA, origin="SYR", field="refugees", first=1975)
-    internally = displaced(name="unhcr-idp", url=DISPLACED, origin="LBN", field="idps", first=1975)
+    displaced_syrians, refugee_zeros = displaced(name="unhcr-lbn", url=SYRIA, origin="SYR", field="refugees", first=1975)
+    internally, zeros = displaced(name="unhcr-idp", url=DISPLACED, origin="LBN", field="idps", first=1975)
     assert len(displaced_syrians) == 29 and len(internally) == 4
-    data = {"districts": districts, "map": cartography(), "refugees": displaced_syrians, "internal": internally}
+    assert not refugee_zeros and zeros == [2005, 2019, 2020, 2021, 2022, 2023]
+    data = {
+        "districts": districts,
+        "map": cartography(),
+        "refugees": displaced_syrians,
+        "internal": internally,
+        "internalZeroFields": zeros,
+        "displacementSource": {
+            "source": "UNHCR Refugee Population Statistics Database",
+            "terms": "https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "refugees": SYRIA,
+            "internal": DISPLACED,
+            "adaptation": "Selected year-end records for Lebanon, 1975–2025. Positive counts and zero fields separate.",
+        },
+    }
     save(name="lebanon", data=data)
 
 

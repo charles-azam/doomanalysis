@@ -42,7 +42,12 @@ function Months({ selection, pick }: { selection: Selection; pick: (month?: numb
   const peak = Math.max(1, ...list.map((r) => r.total))
   const value = months[preview ?? month]
   const label = (r: typeof value) =>
-    r.name + ' · ' + count(r.total) + ' deaths · ' + count(r.records) + (r.records === 1 ? ' record' : ' records')
+    r.name +
+    ' · ' +
+    count(r.total) +
+    (r.total === 1 ? ' death · ' : ' deaths · ') +
+    count(r.records) +
+    (r.records === 1 ? ' record' : ' records')
   return (
     <figure className="ged-months">
       <figcaption>
@@ -321,7 +326,7 @@ function Ledger({ file, year, actor }: { file: YearFile; year: number; actor?: A
         <p className="rl-smallsub">
           <b>{actor.name}</b> ·{' '}
           {eligible.length
-            ? count(eligible.length) + ' of ' + count(rows.length) + ' records'
+            ? count(eligible.length) + ' of ' + count(rows.length) + (rows.length === 1 ? ' record' : ' records')
             : 'No UCDP event here names this actor in ' + year + '.'}{' '}
           <button
             type="button"

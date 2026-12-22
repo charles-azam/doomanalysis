@@ -191,7 +191,7 @@ export default function PairTimeline({
         ? 'No observation'
         : trade
           ? 'US$' + count(v) + (current.mirror ? ' · counterpart record' : '')
-          : count(v) + ' people'
+          : count(v) + (v === 1 ? ' person' : ' people')
     const src =
       trade && v != null
         ? tradeSource({ id, partner, year: chosen, mirror: current.mirror })
@@ -307,7 +307,10 @@ export default function PairTimeline({
           title={
             decisions.agreement == null
               ? 'No shared yes/no votes'
-              : decisions.same + ' identical votes on ' + decisions.comparable + ' decisions'
+              : decisions.same +
+                ' of ' +
+                decisions.comparable +
+                (decisions.comparable === 1 ? ' vote matched' : ' votes matched')
           }
         />
         {peacekeeping && peacekeeping.rows.length > 0 && (

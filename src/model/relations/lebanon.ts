@@ -33,6 +33,15 @@ export type Local = {
   map: { view: string; beirut: string; paths: Record<string, string>; labels: Record<string, [number, number, number]> }
   refugees: Record<number, number>
   internal: Record<number, number>
+  internalZeroFields: number[]
+  displacementSource: {
+    source: string
+    terms: string
+    license: string
+    refugees: string
+    internal: string
+    adaptation: string
+  }
 }
 export type Relationship = {
   from: string

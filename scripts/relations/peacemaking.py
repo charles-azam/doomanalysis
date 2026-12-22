@@ -97,7 +97,7 @@ def build() -> None:
             if not labels:
                 skipped[record["Con"]] += 1
             targets = {"WLD"}
-            for label in labels:
+            for label in sorted(labels):
                 place = TAGS[label]
                 assert place in COUNTRIES
                 targets.add(place)

@@ -224,9 +224,15 @@ function Residents({ data, year, chooseYear, session }: YearProps & { session: S
           <a href={lebanonCitizens}>US Department of State · Lebanon § I</a> reports the citizen estimates.
         </p>
         <p>
-          <a href={links.definitions}>UNHCR Refugee Data Finder</a> · Adapted under{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We show year-end Syrian refugees from
-          1975 and positive internal displacement records. Blank years have no reported figure for that pair.{' '}
+          <a href={links.definitions}>{data.displacementSource.source}</a> · Adapted under{' '}
+          <a href={data.displacementSource.license}>CC BY 4.0</a> ·{' '}
+          <a href={data.displacementSource.terms}>Terms of use</a>. We show year-end Syrian refugees from 1975 and
+          positive internal displacement records. For{' '}
+          <a href={data.displacementSource.internal}>
+            {data.internalZeroFields[0]} and {data.internalZeroFields[1]}–{data.internalZeroFields.at(-1)}
+          </a>
+          , the internal displacement field reads zero on records for other populations. Those entries cannot establish
+          that nobody was displaced. Remaining years have no row.{' '}
           <a href={links.palestinian.replace('#page=7', '#page=4')}>UNRWA’s mobile verification</a> ran from mid-2023 to
           mid-2025. It counted verified individuals and may miss unverified residents.
         </p>
