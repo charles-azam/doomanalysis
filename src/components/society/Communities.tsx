@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import type { CommunitiesIndex } from '../../model/society/communities.ts'
 import { published } from '../../model/atlas-sections.ts'
+import { localCountries } from '../../data/atlas/society/local.ts'
 import { useData, useQuery } from './useData.ts'
 import { Waiting } from './Series.tsx'
 import Affiliation from './Affiliation.tsx'
@@ -9,6 +10,7 @@ import Census from './Census.tsx'
 import Contacts from './Contacts.tsx'
 import CommunityStudies from './CommunityStudies.tsx'
 import Executive from './Executive.tsx'
+import CommunityLocal from './CommunityLocal.tsx'
 import './society.css'
 import './communities.css'
 
@@ -18,15 +20,17 @@ export default function Communities(desk: DeskProps) {
   const [first] = useState(
     () =>
       query.get('first') ||
-      (query.has('faith') || query.has('faithSource')
-        ? 'affiliation'
-        : query.has('contact')
-          ? 'contacts'
-          : desk.id === 'CHE' || desk.id === 'LBN'
-            ? 'cases'
-            : query.has('topic')
-              ? 'census'
-              : 'affiliation'),
+      (query.has('localTopic') || query.has('district') || query.has('division')
+        ? 'local'
+        : query.has('faith') || query.has('faithSource')
+          ? 'affiliation'
+          : query.has('contact')
+            ? 'contacts'
+            : desk.id === 'CHE' || desk.id === 'LBN'
+              ? 'cases'
+              : query.has('topic')
+                ? 'census'
+                : 'affiliation'),
   )
   const result = useData<CommunitiesIndex>('communities')
   if (!result.data) return <Waiting {...result} label="community surveys" />
@@ -36,6 +40,7 @@ export default function Communities(desk: DeskProps) {
   const contacts = <Contacts key="contacts" desk={desk} surveys={surveys} />
   const cases = <CommunityStudies key="cases" id={desk.id} />
   const hasSurvey = !!surveys[desk.id]
+  const areas = localCountries[desk.id] ? <CommunityLocal key="local" id={desk.id} /> : null
   const local =
     desk.id === 'FRA'
       ? ['france', 'TeO2 survey']
@@ -44,9 +49,10 @@ export default function Communities(desk: DeskProps) {
         : desk.id === 'CHE'
           ? ['switzerland', 'Language regions']
           : null
-  const sections = [<Affiliation key="affiliation" {...desk} />, cases, hasSurvey ? contacts : null, census]
+  const sections = [<Affiliation key="affiliation" {...desk} />, areas, cases, hasSurvey ? contacts : null, census]
   const links = [
     ['affiliation', 'Religion'],
+    ...(areas ? [['local', 'Regional census']] : []),
     ...(local ? [local] : []),
     ...(hasSurvey ? [['contacts', 'EU contacts']] : []),
     ['census', 'National tables'],
@@ -83,6 +89,10 @@ export default function Communities(desk: DeskProps) {
           <a href="?country=CHE&topic=language">Switzerland · Language use</a>
           <a href="?country=LBN">Lebanon · Residents & citizens</a>
           <a href="?country=FRA#france">France · Religious practice</a>
+          <a href="?country=GBR&division=ew&localTopic=faithHouse&localBase=1#local">
+            England & Wales · Religions at home
+          </a>
+          <a href="?country=CAN&localTopic=language#local">Canada · Home languages</a>
         </div>
       </section>
       {!hasSurvey && (

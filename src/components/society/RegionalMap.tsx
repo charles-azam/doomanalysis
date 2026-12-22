@@ -1,9 +1,9 @@
-import { memo, useRef, useState, type PointerEvent } from 'react'
+import { memo, useCallback, useRef, useState, type PointerEvent } from 'react'
 import { missingColor, type MagnitudeScale } from '../../model/map-scale.ts'
 import { areaText, type LocalReading, type RegionalSheet, type RegionSelection } from '../../model/society/regions.ts'
 
 type View = { x: number; y: number; k: number }
-const initial: View = { x: 900, y: 600, k: 1 }
+const entireMap: View = { x: 900, y: 600, k: 1 }
 const limit = (v: number, min: number, max: number) => Math.min(Math.max(min, v), max)
 function constrain({ x, y, k }: View): View {
   const w = 900 / k,
@@ -16,9 +16,10 @@ type SurfaceProps = {
   scale: MagnitudeScale
   pick: (id: string) => void
   show: (row?: LocalReading) => void
+  resolution?: number
 }
 
-const Areas = memo(function Areas({ rows, scale, pick, show }: SurfaceProps) {
+const Areas = memo(function Areas({ rows, scale, pick, show, resolution = 1 }: SurfaceProps) {
   const small = rows.filter((r) => r.area.tiny && r.area.point)
   const events = (row: LocalReading) => ({
     onPointerEnter: (e: PointerEvent<SVGElement>) => {
@@ -29,7 +30,12 @@ const Areas = memo(function Areas({ rows, scale, pick, show }: SurfaceProps) {
   })
   return (
     <>
-      <g fillRule="evenodd" stroke="#fff" strokeWidth={rows.length > 200 ? 0.9 : 1.65} strokeLinejoin="round">
+      <g
+        fillRule="evenodd"
+        stroke="#fff"
+        strokeWidth={(rows.length > 200 ? 0.9 : 1.65) / resolution}
+        strokeLinejoin="round"
+      >
         {rows.map(
           (row) =>
             row.area.d && <path key={row.area.id} d={row.area.d} fill={scale.shade(row.value)} {...events(row)} />,
@@ -40,9 +46,9 @@ const Areas = memo(function Areas({ rows, scale, pick, show }: SurfaceProps) {
           key={row.area.id}
           cx={row.area.point![0]}
           cy={row.area.point![1]}
-          r={rows.length < 45 ? 15 : rows.length < 300 ? 8 : 3.5}
+          r={(rows.length < 45 ? 15 : rows.length < 300 ? 8 : 3.5) / resolution}
           stroke="#fff"
-          strokeWidth={1}
+          strokeWidth={1 / resolution}
           fill={scale.shade(row.value)}
           {...events(row)}
         />
@@ -61,16 +67,27 @@ export default function RegionalMap({
   labels,
   title,
   source = '#regional-method',
-}: Omit<SurfaceProps, 'show'> & {
+  initial = entireMap,
+  onInspect,
+}: Omit<SurfaceProps, 'show' | 'resolution'> & {
   selected: LocalReading
   preview?: LocalReading
   settings: Pick<RegionSelection, 'unit'>
   labels: RegionalSheet['labels']
   title: string
   source?: string
+  initial?: View
+  onInspect?: (row?: LocalReading) => void
 }) {
   const [view, move] = useState(initial)
-  const [highlight, show] = useState<LocalReading>()
+  const [highlight, inspect] = useState<LocalReading>()
+  const show = useCallback(
+    (row?: LocalReading) => {
+      inspect(row)
+      onInspect?.(row)
+    },
+    [onInspect],
+  )
   const drag = useRef<{ x: number; y: number; moving: boolean; view: View } | undefined>(undefined)
   const suppress = useRef(false)
   const focus = highlight ?? preview ?? selected
@@ -82,11 +99,12 @@ export default function RegionalMap({
   const value = areaText({ value: focus.value, unit })
   const zoom = (factor: number) => {
     const [cx, cy] = area.point ?? [x, y]
-    move(constrain({ x: factor > 1 ? cx : x, y: factor > 1 ? cy : y, k: limit(k * factor, 1, 24) }))
+    const level = limit(k * factor, initial.k, 24)
+    move(level === initial.k ? initial : constrain({ x: factor > 1 ? cx : x, y: factor > 1 ? cy : y, k: level }))
   }
   const over = (e: PointerEvent<SVGSVGElement>) => {
     const ref = drag.current
-    if (!ref || k === 1) return
+    if (!ref || k === initial.k) return
     const dx = e.clientX - ref.x,
       dy = e.clientY - ref.y
     if (!ref.moving && Math.hypot(dx, dy) < 5) return
@@ -108,10 +126,15 @@ export default function RegionalMap({
           </a>
         </span>
         <span className="regional-tools">
-          <button type="button" aria-label="Zoom out on regional map" disabled={k === 1} onClick={() => zoom(0.5)}>
+          <button
+            type="button"
+            aria-label="Zoom out on regional map"
+            disabled={k === initial.k}
+            onClick={() => zoom(0.5)}
+          >
             −
           </button>
-          <button type="button" disabled={k === 1} onClick={() => move(initial)}>
+          <button type="button" disabled={k === initial.k} onClick={() => move(initial)}>
             Reset
           </button>
           <button type="button" aria-label="Zoom into selected area" disabled={k >= 24} onClick={() => zoom(2)}>
@@ -140,16 +163,16 @@ export default function RegionalMap({
           suppress.current = !!drag.current?.moving
           drag.current = undefined
         }}
-        style={{ touchAction: k > 1 ? 'none' : 'pan-y' }}
+        style={{ touchAction: k > initial.k ? 'none' : 'pan-y' }}
       >
-        <Areas rows={rows} pick={pick} show={show} scale={scale} />
+        <Areas rows={rows} pick={pick} show={show} scale={scale} resolution={initial.k} />
         <g pointerEvents="none">
           {labels.map(([left, top, label]) => (
             <text x={left} y={top} fontSize={42} textAnchor="middle" fill="#4d5550" key={label}>
               {label}
             </text>
           ))}
-          {(focus === selected ? [selected] : [selected, focus]).map((row, i) => (
+          {(focus.area.id === selected.area.id ? [selected] : [selected, focus]).map((row, i) => (
             <g key={row.area.id} fill="none" stroke={i === 0 ? '#3d3024' : '#1f2623'} opacity={focus === row ? 1 : 0.6}>
               {row.area.d && <path d={row.area.d} strokeWidth={4.6 / k} strokeLinejoin="round" />}
               {row.area.point && (

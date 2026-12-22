@@ -156,6 +156,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#treaties',
       '#vote-rights',
       '#contingents',
+      '#records',
       '#peacekeeping',
       '#peacemaking',
     ].includes(next.hash)

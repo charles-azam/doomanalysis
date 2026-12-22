@@ -17,6 +17,7 @@ import { censusSeries, populationMethod } from '../../model/society/population.t
 import { ucdp } from '../../model/relations/conflict.ts'
 import {
   linkedActor,
+  nearestObservation,
   nextActive,
   periodOf,
   reportedYears,
@@ -335,7 +336,12 @@ function Study({ data }: { data: LebanonBook }) {
   }
   function chooseActor(value: string) {
     const next = nextActive({ actor: value, period, ties: data.ties })
-    if (next !== period) chooseYear(next.snapshot)
+    const active = nearestObservation({
+      actor: value,
+      rows: data.ties[next.id],
+      year: next === period ? year : next.snapshot,
+    })
+    if (active !== year) chooseYear(active)
     pickActor(value)
     update({ actor: value || null, party: linkedActor[value] ?? null })
   }

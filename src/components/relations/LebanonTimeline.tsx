@@ -1,10 +1,13 @@
 import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { published } from '../../model/atlas-sections.ts'
-import { periods, type Period, type Citation } from '../../data/atlas/relations/lebanon-history.ts'
+import { periods, references, type Period, type Citation } from '../../data/atlas/relations/lebanon-history.ts'
 import {
+  activeYears,
   forActor,
   includesYear,
+  nearestObservation,
   nextActive,
+  opponentSupport,
   years,
   type LebanonBook,
   type Relationship,
@@ -186,14 +189,14 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
         const detail = r.details
         const impact = detail?.find((d) => d.year === year)
         const cabinetAll = vote && cabinet.length > 1
-        const present = impact || r.year === year
+        const present = activeYears(r).includes(year)
         return (
           <div
             className={'lb-grid lb-relation' + (present ? ' lb-current' : '')}
             key={[r.year, r.from, r.to, r.kind, i].join('-')}
           >
             <div className="lb-when">
-              {!r.via ? (
+              {!r.details ? (
                 <button
                   type="button"
                   className="rl-link"
@@ -222,8 +225,10 @@ function Ties({ rows, actor, chooseActor, data, year, chooseYear, period }: Focu
             </div>
             <div className="lb-notes">
               <strong>{r.kind}</strong>
+              {r.caution && <strong className="lb-caution"> · {r.caution}</strong>}
               {' · '}
               {cabinetAll ? 'These parties joined the same unity cabinet.' : r.note}{' '}
+              {r.against && <>· against {linking(r.against)} </>}
               {detail && (
                 <span className="lb-estimates">
                   {detail.map((d) => (
@@ -286,6 +291,7 @@ function Evidence({ rows, ...props }: Focus & { rows: Relationship[] }) {
   const archive = rows.filter((r) => r.via)
   const events = rows.filter((r) => !r.via)
   const show = props.actor || !events.length
+  const against = opponentSupport({ actor: props.actor, rows: props.data.ties[props.period.id] })
   return (
     <>
       {events.length > 0 && <Ties {...props} rows={events} />}
@@ -303,6 +309,12 @@ function Evidence({ rows, ...props }: Focus & { rows: Relationship[] }) {
           </p>
         </details>
       )}
+      {against.length > 0 && (
+        <details className="rl-disclosure lb-archive" key={'against-' + props.period.id + '-' + props.actor}>
+          <summary>Support to this actor’s opponents ({against.length})</summary>
+          <Ties {...props} rows={against} />
+        </details>
+      )}
     </>
   )
 }
@@ -312,6 +324,8 @@ export function LebanonTimeline(props: Focus) {
   const nearest = nextActive({ actor, period, ties: data.ties })
   const names = Object.entries(data.names).sort((a, b) => a[1].localeCompare(b[1]))
   const conflictYear = year >= 1989 && year <= 2025
+  const actorId = data.actorIds[actor]
+  const periodYear = (p: Period) => nearestObservation({ actor, rows: data.ties[p.id], year: p.snapshot })
   return (
     <section id="history">
       <div className="rl-heading">
@@ -345,7 +359,7 @@ export function LebanonTimeline(props: Focus) {
               key={p.id}
               aria-pressed={period.id === p.id}
               className={matches ? '' : 'lb-quiet'}
-              onClick={() => chooseYear(p.snapshot)}
+              onClick={() => chooseYear(periodYear(p))}
             >
               <small>{span(p)}</small>
               <b>{p.short}</b>
@@ -376,9 +390,12 @@ export function LebanonTimeline(props: Focus) {
           {actor ? data.names[actor] : 'Organizations and governments'} · {span(period)}
         </h3>
         {actor ? (
-          <button type="button" className="rl-link" onClick={() => chooseActor('')}>
-            All actors
-          </button>
+          <div className="rl-options">
+            {actorId && <a href={ucdp.actor + actorId}>UCDP actor {actorId}</a>}
+            <button type="button" className="rl-link" onClick={() => chooseActor('')}>
+              All actors
+            </button>
+          </div>
         ) : (
           <small>Choose a name to follow its ties</small>
         )}
@@ -388,7 +405,7 @@ export function LebanonTimeline(props: Focus) {
       ) : (
         <p className="sub">
           No entry for this actor in {span(period)}.{' '}
-          <button className="rl-link" type="button" onClick={() => chooseYear(nearest.snapshot)}>
+          <button className="rl-link" type="button" onClick={() => chooseYear(periodYear(nearest))}>
             Nearest records · {span(nearest)} →
           </button>
         </p>
@@ -413,8 +430,14 @@ export function LebanonTimeline(props: Focus) {
         <p>
           <a href={ucdp.support}>External Support 18.1</a> covers government conflicts in Lebanon and the
           Israel–Hezbollah conflict over southern Lebanon. Each line gives the provider, recipient and opposing party.
-          Only recorded forms of confirmed support appear. Codes such as <a href={ucdp.actor + '237'}>NSF</a> and{' '}
-          <a href={ucdp.actor + '6815'}>HTS</a> can span changes of name.
+          UCDP marks each record as confirmed. The 2006 deployment reported in row 8638 is disputed. The actor filter
+          counts the provider and recipient. A separate list shows support to the selected actor’s opponents.
+        </p>
+        <p>
+          The <a href={references.actorNames}>UCDP register</a> places the Lebanese National Movement and National
+          Salvation Front under code 237. The early movement has a separate entry in the chronology.
+          <a href={references.groupNames}> Jabhat al-Nusra changed its name in July 2016</a> and joined other factions
+          to form HTS in January 2017. UCDP uses the later HTS name for a 2014 support record.
         </p>
         <p>
           <a href={ucdp.source}>UCDP 26.1</a> · Adapted under{' '}

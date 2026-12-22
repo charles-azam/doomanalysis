@@ -1,4 +1,12 @@
-import { actors, entries, eu, periods, unityMembers } from '../../data/atlas/relations/lebanon-history.ts'
+import {
+  actors,
+  entries,
+  eu,
+  periods,
+  references,
+  somaliaAccounts,
+  unityMembers,
+} from '../../data/atlas/relations/lebanon-history.ts'
 import {
   actorName,
   aidLabels,
@@ -32,12 +40,16 @@ const known: Partial<Record<number, keyof typeof actors>> = {
   879: 'psp',
 }
 const labels: Record<number, string> = {
+  209: 'Hamas',
   234: 'Islamic State',
-  237: 'NSF · UCDP 237',
+  237: 'LNM / NSF · UCDP 237',
   240: 'National Union Front',
   241: 'Lebanese Forces · Hobeika faction',
+  505: 'Somalia · ARS/UIC',
   827: 'South Lebanon Army',
+  1170: 'Jabhat al-Nusra / Fatah al-Sham',
   6815: 'HTS · UCDP 6815',
+  6866: 'HTS and Saraya Ahl al-Sham',
 }
 function actorKey({
   id,
@@ -57,8 +69,14 @@ function actorKey({
 
 export function connections({ history, events }: { history: Record<string, History>; events: Events }) {
   const names: Record<string, string> = { ...actors }
+  const actorIds: Record<string, number> = {}
   const dictionary = { ...history.ISR.actors, ...history.LBN.actors }
-  const tag = (id: number, label: string) => actorKey({ id, label, names, dictionary })
+  const tag = (id: number, label: string) => {
+    const key = actorKey({ id, label, names, dictionary })
+    if (actorIds[key] !== undefined && actorIds[key] !== id) throw Error('Ambiguous actor ' + key)
+    actorIds[key] = id
+    return key
+  }
   const ties: Record<string, Relationship[]> = {}
   const cabinet: Relationship[] = unityMembers.map((from) => ({
     from,
@@ -98,6 +116,7 @@ export function connections({ history, events }: { history: Record<string, Histo
     for (const { row, years } of groupYears({ rows: campaigns.filter(active), key: (r) => String(r.id) })) {
       records.push({
         year: years[0],
+        observed: years,
         date: spans(years),
         from: tag(row.aIds[0], row.first),
         to: tag(row.bIds[0], row.second),
@@ -119,6 +138,7 @@ export function connections({ history, events }: { history: Record<string, Histo
         .map(({ year, row: r }) => ({ year, best: r[6], low: r[7], high: r[8] }))
       records.push({
         year: years[0],
+        observed: years,
         date: spans(years),
         from: tag(a, first),
         to: tag(b, second),
@@ -127,25 +147,37 @@ export function connections({ history, events }: { history: Record<string, Histo
         note: 'Direct deaths in Lebanon',
         details,
         source: { label: 'UCDP · pair ' + dyad, href: ucdp.events },
+        also: b === 1170 ? { label: '2016 name change · note 3', href: references.groupNames } : undefined,
       })
     }
     const assistance = support.filter(active)
     const signature = (r: (typeof support)[number]) => [r.fromId, r.toId, r.againstId, r.kinds].join('.')
     for (const { row, years } of groupYears({ rows: assistance, key: signature })) {
       const ids = assistance.filter((r) => signature(r) === signature(row)).map((r) => r.id)
+      const disputed = ids.includes(8638)
+      const retrospective = ids.includes(10249)
       records.push({
         year: years[0],
+        observed: years,
         date: spans(years),
         directed: true,
         from: tag(row.fromId, row.from),
         to: tag(row.toId, row.to),
+        against: tag(row.againstId, row.against),
         kind: 'Support',
         via: 'support',
-        note: aidLabels(row.kinds) + ' · against ' + (labels[row.againstId] ?? govt(row.against)),
+        note: aidLabels(row.kinds),
+        caution: disputed
+          ? 'Disputed deployment'
+          : retrospective
+            ? 'UCDP uses a later name. The HTS coalition formed in January 2017.'
+            : undefined,
+        views: disputed ? somaliaAccounts : undefined,
+        also: retrospective ? { label: 'UN inquiry · note 3', href: references.groupNames } : undefined,
         source: { label: 'UCDP · ' + (ids.length > 1 ? 'rows ' : 'row ') + ids.join(', '), href: ucdp.support },
       })
     }
     ties[period.id] = [...lead, ...records.sort((a, b) => a.year - b.year || a.kind.localeCompare(b.kind))]
   }
-  return { ties, names }
+  return { ties, names, actorIds }
 }

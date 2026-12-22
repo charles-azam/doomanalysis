@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { areaOrigin, regionalCaveat, regionalSources } from '../../data/atlas/society/regional.ts'
+import { localCountries } from '../../data/atlas/society/local.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   ageScale,
@@ -356,6 +357,13 @@ function Content(view: View) {
         <AreaList {...{ rows, pick, selected, show, scale, settings }} survey={data.kind === 'survey'} />
       </div>
       <RegionalDetail {...{ data, id, selected, settings }} />
+      {localCountries[id] && (
+        <p className="soc-caption">
+          <a href={'/societies/communities/?country=' + id + '&district=' + selected.area.id + '#local'}>
+            {selected.area.name} · Regional census →
+          </a>
+        </p>
+      )}
       <Notes {...view} selected={selected} />
     </>
   )

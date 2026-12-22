@@ -229,6 +229,9 @@
 .lb-notes strong {
   font-weight: 600;
 }
+.lb-notes .lb-caution {
+  color: var(--rl-alt);
+}
 .lb-study .lb-notes small a {
   font-size: 0.82rem;
   color: var(--soft);
@@ -278,9 +281,6 @@
   position: sticky;
   top: 0;
   background: #fff;
-}
-.lb-archive .lb-current {
-  box-shadow: none;
 }
 .lb-study .lb-geography {
   display: grid;

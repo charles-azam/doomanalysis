@@ -172,8 +172,8 @@ function AidRecords({ rows }: { rows: Support[] }) {
     <>
       <h3>External support</h3>
       <p className="rl-smallsub">
-        <a href={ucdp.support}>UCDP ESD 18.1</a> · 1975–2017 · Confirmed support in active conflict years. Coalition
-        missions are named separately.
+        <a href={ucdp.support}>UCDP ESD 18.1</a> · 1975–2017 · Support UCDP codes as confirmed in active conflict years.
+        Coalition missions are named separately.
       </p>
       {rows.length ? (
         <div className="scroll rl-scroller">
@@ -205,6 +205,16 @@ function AidRecords({ rows }: { rows: Support[] }) {
                   <td>
                     {aidLabels(row.kinds)}
                     <small>{row.location}</small>
+                    {published.includes('lebanon') && row.id === 8638 && (
+                      <small>
+                        <a href="/societies/lebanon/?year=2006&actor=ucdp-505">Disputed account →</a>
+                      </small>
+                    )}
+                    {published.includes('lebanon') && row.id === 10249 && (
+                      <small>
+                        <a href="/societies/lebanon/?year=2014&actor=ucdp-6815">Later group name →</a>
+                      </small>
+                    )}
                   </td>
                 </tr>
               ))}

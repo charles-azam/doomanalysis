@@ -52,6 +52,8 @@ export const references = {
     'https://www.unrwa.org/sites/default/files/content/resources/palestinian_population_in_lebanon_div_snapshot_report_2025.pdf#page=7',
   swissLanguage: 'https://www.admin.ch/en/cantons-and-languages-in-the-federal-council',
   swissExecutive: 'https://www.admin.ch/en/federal-councillors-and-their-parties',
+  groupNames: 'https://documents.un.org/api/symbol/access?l=en&s=A%2FHRC%2F39%2F65&t=pdf#page=3',
+  actorNames: 'https://ucdp.uu.se/downloads/actor/ucdp-actor-261-csv.zip',
 }
 
 export type Period = {
@@ -120,7 +122,7 @@ export const periods: Period[] = [
     last: 2018,
     snapshot: 2018,
     headline:
-      'In 2018, Hezbollah and the Free Patriotic Movement stood together in two districts and competed in four.',
+      'In 2018, Hezbollah and the Free Patriotic Movement shared lists in two districts. Hezbollah ran against FPM allies in four.',
     source: eu(2018, 11),
   },
   {
@@ -229,6 +231,20 @@ export type RecordEntry = {
   also?: Citation
   views?: [{ name: string; text: string; source: Citation }, { name: string; text: string; source: Citation }]
 }
+// ESD 18.1 marks 8638 as confirmed. Retain the source code, and make the
+// disagreement about the reported deployment visible with that exact row.
+export const somaliaAccounts: NonNullable<RecordEntry['views']> = [
+  {
+    name: 'UN Monitoring Group',
+    text: 'It reported that Somalia’s Islamic Courts Union sent fighters to Lebanon in July 2006.',
+    source: un(587373, 'S/2006/913', 23),
+  },
+  {
+    name: 'International Crisis Group',
+    text: 'Its January 2007 assessment questioned the credibility of that deployment claim.',
+    source: source('Africa Briefing 45 · note 24', 'https://fln.dk/media/0k3nq141/soma213.pdf#page=7'),
+  },
+]
 export const entries: RecordEntry[] = [
   {
     year: 1975,
@@ -553,7 +569,7 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2017,
-    date: 'Feb 2017',
+    date: '11–14 Feb 2017',
     from: 'michel',
     to: 'saad',
     kind: 'Disagreement',
@@ -578,7 +594,7 @@ export const entries: RecordEntry[] = [
     from: 'fpm',
     to: 'future',
     kind: 'Electoral alliance',
-    note: 'The parties crossed their national alliance lines to cooperate in South 3 and Bekaa 1.',
+    note: 'The parties crossed national alliance lines in several districts, including South 3 and Bekaa 1.',
     source: eu(2018, 11),
   },
   {
@@ -587,7 +603,7 @@ export const entries: RecordEntry[] = [
     from: 'fpm',
     to: 'hezbollah',
     kind: 'Electoral alliance',
-    note: 'They fielded allies in two districts and competed in four.',
+    note: 'They shared lists in two districts. Hezbollah ran against FPM allies in four.',
     source: eu(2018, 11),
   },
   {
@@ -741,7 +757,7 @@ export const entries: RecordEntry[] = [
   },
   {
     year: 2026,
-    date: 'Jun 2026',
+    date: '21–22 Jun 2026',
     from: 'israel',
     to: 'hezbollah',
     kind: 'Disagreement',
@@ -749,13 +765,13 @@ export const entries: RecordEntry[] = [
     source: report(3),
     views: [
       {
-        name: 'Israeli government',
-        text: 'Benjamin Netanyahu said Israeli forces retained freedom to act in southern Lebanon.',
+        name: 'Hezbollah · 21 June',
+        text: 'Naim Qassem said the ceasefire gave Israel no freedom to act and violations would face a response.',
         source: report(3),
       },
       {
-        name: 'Hezbollah',
-        text: 'Naim Qassem rejected that interpretation and said violations would face a response.',
+        name: 'Israeli government · 22 June',
+        text: 'Benjamin Netanyahu said Israeli forces retained freedom to act in southern Lebanon.',
         source: report(3),
       },
     ],

@@ -46,12 +46,16 @@ export type Relationship = {
   also?: Citation
   views?: RecordEntry['views']
   via?: 'support' | 'events' | 'dyad'
+  observed?: number[]
+  against?: string
+  caution?: string
   details?: { year: number; best: number; low: number; high: number }[]
 }
 export type LebanonBook = Local & {
   population: Record<number, number>
   deaths: Record<'LBN' | 'CHE', Record<number, Total>>
   names: Record<string, string>
+  actorIds: Record<string, number>
   ties: Record<string, Relationship[]>
 }
 export const years = Array.from({ length: periods.at(-1)!.last - periods[0].first + 1 }, (_, i) => i + periods[0].first)
@@ -59,6 +63,17 @@ export const includesYear = (period: Period, year: number) => year >= period.fir
 export const periodOf = (year: number) => periods.find((p) => includesYear(p, year))
 export function forActor({ actor, rows }: { actor: string; rows: Relationship[] }) {
   return actor ? rows.filter((r) => r.from === actor || r.to === actor) : rows
+}
+export function opponentSupport({ actor, rows }: { actor: string; rows: Relationship[] }) {
+  return actor ? rows.filter((r) => r.against === actor) : []
+}
+export function activeYears(row: Relationship) {
+  return row.observed ?? [row.year]
+}
+export function nearestObservation({ actor, rows, year }: { actor: string; rows: Relationship[]; year: number }) {
+  if (!actor) return year
+  const observed = forActor({ actor, rows }).flatMap(activeYears)
+  return observed.sort((a, b) => Math.abs(a - year) - Math.abs(b - year) || a - b)[0] ?? year
 }
 export function yearFor({
   requested,
@@ -75,7 +90,7 @@ export function yearFor({
   const first =
     chosen ?? (actor ? periods.find((p) => forActor({ actor, rows: ties[p.id] }).length) : undefined) ?? periods[0]
   if (includesYear(first, requested) && Number.isInteger(requested)) return requested
-  return first.snapshot
+  return nearestObservation({ actor, rows: ties[first.id], year: first.snapshot })
 }
 export function nextActive({ period, actor, ties }: { period: Period; actor: string; ties: LebanonBook['ties'] }) {
   const nearest = periods

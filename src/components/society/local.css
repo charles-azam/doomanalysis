@@ -1,0 +1,121 @@
+.local-census .local-options {
+  margin-top: 0.4rem;
+}
+.soc-data .local-census .local-choice {
+  flex: auto;
+  max-width: 22rem;
+  min-width: 8rem;
+}
+.soc-data .local-census .local-current {
+  margin: 0.85rem 0 0.55rem;
+}
+.local-current h3 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.local-current span {
+  color: var(--soft);
+  font-size: 0.94rem;
+}
+.local-census .local-panels {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.local-census .local-title {
+  display: flex;
+  gap: 0.25rem 0.7rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+.local-title select {
+  min-width: 0;
+  flex: 1;
+  text-overflow: ellipsis;
+}
+.local-title a {
+  flex: none;
+  font-size: 0.9rem;
+}
+.local-profile input {
+  width: 100%;
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+.local-profile h3 {
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+.local-census .local-grid table {
+  table-layout: fixed;
+}
+.local-census .local-grid th:first-child {
+  width: 42%;
+}
+.local-census th button {
+  line-height: 1.2;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.local-census .local-grid th:nth-child(2) {
+  width: 20%;
+}
+.local-census .local-grid :is(td, th) {
+  font-size: clamp(0.78rem, 1.4vw, 0.93rem);
+}
+.local-census .local-grid tbody td {
+  white-space: normal;
+}
+.local-census .local-ranks {
+  padding: 0.25rem 0;
+}
+.local-census .local-ranks summary {
+  overflow-wrap: anywhere;
+}
+.local-census .local-all tbody th {
+  width: 46%;
+}
+.local-census .soc-credit + .soc-credit {
+  margin-top: 0.3rem;
+}
+@media (max-width: 900px) {
+  .local-census .local-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .local-census .regional-map {
+    max-width: 38rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .local-census .local-grid :is(td, th) {
+    font-size: clamp(0.81rem, 3.8vw, 0.94rem);
+  }
+}
+@media (max-width: 620px) {
+  .local-census .local-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .soc-data .local-census .local-options select {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    grid-column: 1/-1;
+  }
+  .soc-data .local-census .local-options select:nth-last-child(2) {
+    grid-column: 1;
+  }
+  .soc-data .local-census .local-options select:last-child {
+    grid-column: 2;
+  }
+  .soc-data .local-census .local-grid :is(td, th) {
+    padding-inline: 0.18rem;
+    font-size: clamp(0.76rem, 3.55vw, 0.93rem);
+  }
+  .local-census .local-grid th:first-child {
+    width: 35%;
+  }
+  .local-census .local-grid th:nth-child(2) {
+    width: 25%;
+  }
+}

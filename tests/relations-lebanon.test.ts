@@ -2,7 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { periods, entries, references } from '../src/data/atlas/relations/lebanon-history.ts'
 import { GET } from '../src/pages/atlas/relations/lebanon.json.ts'
+import { records } from '../src/model/relations/files.ts'
+import { spans, type History, type Events } from '../src/model/relations/conflict.ts'
 import {
+  activeYears,
   allocationGroups,
   districtKeys,
   districtMark,
@@ -10,7 +13,9 @@ import {
   districtScale,
   forActor,
   includesYear,
+  nearestObservation,
   nextActive,
+  opponentSupport,
   partyCodes,
   periodOf,
   reportedYears,
@@ -107,7 +112,7 @@ test('Only named counterparties appear, with dates, provenance and disputed acco
   assert.ok(
     entries.every((e) => all.some((t) => t.year === e.year && t.note === e.note && t.from === e.from && t.to === e.to)),
   )
-  assert.equal(all.filter((r) => r.views).length, 3)
+  assert.equal(all.filter((r) => r.views).length, 4)
   for (const r of all.filter((r) => r.views)) {
     assert.equal(r.views!.length, 2)
     assert.notEqual(r.views![0].name, r.views![1].name)
@@ -133,7 +138,7 @@ test('Armed contacts and joint lists are separate records even for the same orga
   assert.ok(ties.coalitions.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Electoral alliance'))
   assert.ok(ties.election.some((r) => r.from === 'amal' && r.to === 'hezbollah' && r.kind === 'Cabinet boycott'))
   const rows = all.filter((r) => r.via === 'support')
-  assert.ok(rows.every((r) => r.directed && r.note.includes('against')))
+  assert.ok(rows.every((r) => r.directed && r.against && data.names[r.against]))
   assert.ok(rows.some((r) => r.from === 'iran' && r.to === 'hezbollah' && r.note.includes('Funding')))
   assert.ok(
     rows.some((r) => r.from === 'usa' && r.to === 'lebanon' && r.note.includes('Troops') && r.note.includes('Funding')),
@@ -259,4 +264,94 @@ test('Resident and displacement series retain their own windows and allow real z
   assert.equal(data.deaths.LBN[2022][0], 0)
   assert.deepEqual(reportedYears({ deaths: data.deaths.CHE }), { observed: 37, positive: 0, best: 0 })
   assert.deepEqual(reportedYears({ deaths: data.deaths.LBN }), { observed: 37, positive: 29, best: 11268 })
+})
+test('Lebanon preserves each UCDP actor ID, all three support roles and every active year without filling gaps', () => {
+  const actors = data.actorIds
+  const source = records<History>('history')
+  const events = records<Events>('events').LBN
+  const help = new Map([...source.LBN.support, ...source.ISR.support].map((r) => [r.id, r]))
+  assert.equal(Object.keys(actors).length, 43)
+  assert.equal(new Set(Object.values(actors)).size, Object.keys(actors).length)
+  assert.equal(actors.loyalists, 242)
+  assert.equal(actors.lf, 243)
+  assert.equal(actors['ucdp-241'], 241)
+  assert.equal(actors['ucdp-237'], 237)
+  for (const name of ['michel', 'president', 'modernLF', 'lnm']) assert.equal(actors[name], undefined)
+  for (const p of periods) {
+    const rows = ties[p.id]
+    for (const tie of rows) {
+      if (!tie.via) continue
+      const dates = activeYears(tie)
+      assert.equal(tie.date, spans(dates))
+      assert.deepEqual(
+        dates,
+        [...new Set(dates)].sort((a, b) => a - b),
+      )
+      assert.equal(dates[0], tie.year)
+      assert.ok(dates.every((y) => includesYear(p, y)))
+      const numbers = (tie.source.label.match(/\d+/g) ?? []).map(Number)
+      if (tie.via === 'support') {
+        assert.ok(tie.against)
+        const entries = numbers.map((id) => help.get(id)!)
+        assert.deepEqual(
+          entries.map((r) => r.year),
+          dates,
+        )
+        assert.equal(new Set(entries.map((r) => r.kinds)).size, 1)
+        for (const entry of entries) {
+          assert.deepEqual(
+            [actors[tie.from], actors[tie.to], actors[tie.against]],
+            [entry.fromId, entry.toId, entry.againstId],
+          )
+        }
+        assert.ok(!forActor({ actor: tie.against, rows }).includes(tie))
+        assert.ok(opponentSupport({ actor: tie.against, rows }).includes(tie))
+      } else if (tie.via === 'events') {
+        assert.deepEqual(
+          tie.details?.map((d) => d.year),
+          dates,
+        )
+        for (const d of tie.details!) {
+          const [row] = events[d.year].actors.filter((r) => r[1] === numbers[0])
+          assert.deepEqual(
+            [actors[tie.from], actors[tie.to], d.best, d.low, d.high],
+            [row[2], row[3], row[6], row[7], row[8]],
+          )
+        }
+      } else {
+        for (const year of dates) {
+          const row = source.LBN.campaigns.find((r) => r.id === numbers[0] && r.year === year)!
+          assert.deepEqual([[actors[tie.from]], [actors[tie.to]]], [row.aIds, row.bIds])
+        }
+      }
+    }
+  }
+  const relation = ties.postwar.find((r) => r.source.label.endsWith('pair 891'))!
+  assert.ok(!activeYears(relation).includes(2002))
+  assert.ok(activeYears(relation).includes(2003))
+  assert.equal(nearestObservation({ actor: 'hezbollah', rows: [relation], year: 2002 }), 2001)
+  assert.equal(nearestObservation({ actor: 'hezbollah', rows: [relation], year: 2003 }), 2003)
+})
+test('Retrospective actor codes and disputed deployments attach to their exact records', () => {
+  const support = all.filter((r) => r.via === 'support')
+  const disputed = support.find((r) => r.views)!
+  assert.equal(disputed.year, 2006)
+  assert.equal(disputed.source.label, 'UCDP · row 8638')
+  assert.equal(disputed.from, 'ucdp-505')
+  assert.equal(disputed.to, 'hezbollah')
+  assert.equal(disputed.against, 'israel')
+  assert.equal(disputed.caution, 'Disputed deployment')
+  assert.match(disputed.views![0].source.href, /2006_913-EN.pdf#page=23$/)
+  assert.match(disputed.views![1].source.href, /soma213.pdf#page=7$/)
+  assert.equal(support.filter((r) => r.views).length, 1)
+  const late = support.find((r) => r.source.label === 'UCDP · row 10249')!
+  assert.equal(late.year, 2014)
+  assert.equal(late.from, 'ucdp-6815')
+  assert.ok(late.caution?.includes('2017'))
+  assert.equal(late.also?.href, references.groupNames)
+  assert.equal(yearFor({ requested: 0, actor: 'ucdp-505', ties }), 2006)
+  assert.equal(yearFor({ requested: 2008, actor: 'ucdp-505', ties }), 2008)
+  assert.equal(yearFor({ requested: 0, actor: 'ucdp-505', period: 'taif', ties }), 1989)
+  assert.equal(ties.border.find((r) => r.views)?.date, '21–22 Jun 2026')
+  assert.equal(ties.coalitions.find((r) => r.views)?.date, '11–14 Feb 2017')
 })

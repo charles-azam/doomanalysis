@@ -1,0 +1,415 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useRanking } from '../useRanking.tsx'
+import { divisions, localSources } from '../../data/atlas/society/local.ts'
+import { regionalSources } from '../../data/atlas/society/regional.ts'
+import { figure } from '../../model/society/figures.ts'
+import { localScope, localView, type LocalBook } from '../../model/society/local.ts'
+import type { LocalReading, RegionalSheet } from '../../model/society/regions.ts'
+import { Waiting } from './Series.tsx'
+import { useData, useQuery, updateQuery } from './useData.ts'
+import RegionalMap from './RegionalMap.tsx'
+import './regions.css'
+import './local.css'
+
+type View = ReturnType<typeof localView>
+const chooseDistrict = (district: string) => updateQuery({ district })
+const chooseGroup = (localGroup: number) => updateQuery({ localGroup })
+const scrollUp = () => document.querySelector('#local')?.scrollIntoView({ block: 'start' })
+const number = (value?: number | null, brief = false) => figure({ value, abbreviated: brief })
+const percent = (value?: number | null) => figure({ value, decimals: 2, suffix: '%' })
+const approximate = (view: View) => (view.scope === 'sc' ? '≈' : '')
+function Options({ view, options }: { view: View; options: string[] }) {
+  const { scope, config, topic, topics, sheet, groups, group, count, base, households } = view
+  return (
+    <div className="community-options local-options">
+      {options.length > 1 && (
+        <select
+          aria-label="Census jurisdiction"
+          value={scope}
+          onChange={(e) => updateQuery({ division: e.target.value, district: null, localBase: null, localGroup: null })}
+        >
+          {options.map((k) => (
+            <option key={k} value={k}>
+              {divisions[k].heading} · {divisions[k].date}
+            </option>
+          ))}
+        </select>
+      )}
+      <select
+        value={topic}
+        aria-label="Local census question"
+        onChange={(e) => updateQuery({ localTopic: e.target.value, localGroup: null, localBase: null })}
+      >
+        {topics.map((k) => (
+          <option value={k} key={k}>
+            {config.topics[k].name}
+          </option>
+        ))}
+      </select>
+      {sheet.strata.length > 1 && (
+        <select
+          aria-label="Local census base"
+          value={base}
+          onChange={(e) => updateQuery({ localBase: e.target.value })}
+        >
+          {sheet.strata.map((s, i) => (
+            <option value={i} key={s}>
+              {s === 'Total - Age' ? 'All ages' : s}
+            </option>
+          ))}
+        </select>
+      )}
+      <select
+        className="local-choice"
+        value={group}
+        aria-label="Local map category"
+        onChange={(e) => chooseGroup(Number(e.target.value))}
+      >
+        {groups.map(({ i, short }) => (
+          <option key={i} value={i}>
+            {short}
+          </option>
+        ))}
+      </select>
+      <select
+        aria-label="Local map units"
+        value={count ? 'count' : 'share'}
+        onChange={(e) => updateQuery({ localUnit: e.target.value })}
+      >
+        <option value="share">Share</option>
+        <option value="count">{households ? 'Households' : 'People'}</option>
+      </select>
+    </div>
+  )
+}
+
+function Observation({
+  view,
+  datum,
+  asCount,
+  small = false,
+}: {
+  view: View
+  datum: ReturnType<View['value']>
+  asCount: boolean
+  small?: boolean
+}) {
+  if (datum.n == null || datum.pct == null) return <>—</>
+  const prefix = approximate(view)
+  return (
+    <a
+      href={view.measure.url}
+      title={prefix + number(datum.n) + ' ÷ ' + number(datum.total) + ' = ' + percent(datum.pct)}
+    >
+      {prefix}
+      {asCount ? number(datum.n, small) : percent(datum.pct)}
+    </a>
+  )
+}
+
+function AreasList({ view, code }: { view: View; code: string }) {
+  const rank = useRanking(view.count ? 'count' : 'pct')
+  const { rows, measure, config, households } = view
+  const order = rank.sort(rows, {
+    name: (r) => r.area.name,
+    count: (r) => r.n,
+    total: (r) => r.total,
+    pct: (r) => r.pct,
+  })
+  return (
+    <details className="soc-notes local-ranks">
+      <summary>
+        {config.count} areas · {view.selected.short}
+      </summary>
+      <div className="scroll community-list local-all" key={rank.key}>
+        <table>
+          <thead>
+            <tr>
+              <th>{rank.heading('name', config.region, true)}</th>
+              <th>{rank.heading('count', households ? 'Count' : 'People')}</th>
+              <th>{rank.heading('total', 'Base')}</th>
+              <th>{rank.heading('pct', 'Share')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {order.map((r) => (
+              <tr key={r.area.id} className={r.area.id === code ? 'selected' : ''}>
+                <th scope="row">
+                  <button
+                    type="button"
+                    className="census-term"
+                    onClick={() => {
+                      chooseDistrict(r.area.id)
+                      scrollUp()
+                    }}
+                  >
+                    {r.area.name}
+                  </button>
+                </th>
+                <td>
+                  <Observation view={view} datum={r} asCount small />
+                </td>
+                <td>
+                  <a href={measure.url} title={number(r.total)}>
+                    {approximate(view)}
+                    {number(r.total, true)}
+                  </a>
+                </td>
+                <td>
+                  <Observation view={view} datum={r} asCount={false} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  )
+}
+
+function Profile({ id, view, code }: { id: string; view: View; code: string }) {
+  const [term, set] = useState('')
+  const rank = useRanking('default')
+  const { config, rows, group, place, sheet, count, value, groups, measure, households } = view
+  const current = rows.find((r) => r.area.id === code) ?? place
+  const base = value(code).total
+  const quality = sheet.quality?.[code]
+  const filtered = groups.filter((r) => r.label.toLocaleLowerCase('en').includes(term.toLocaleLowerCase('en').trim()))
+  const data = rank.sort(
+    filtered.map((r) => ({ ...r, local: value(code, r.i), nation: value('total', r.i) })),
+    {
+      label: (r) => r.short,
+      count: (r) => r.local.n,
+      share: (r) => r.local.pct,
+      reference: (r) => r.nation.pct,
+    },
+  )
+  const names = useMemo(() => [...rows].sort((a, b) => a.area.name.localeCompare(b.area.name)), [rows])
+  return (
+    <div className="local-profile">
+      <div className="local-title">
+        <select aria-label="Local census area" value={place.area.id} onChange={(e) => chooseDistrict(e.target.value)}>
+          {names.map((r) => (
+            <option key={r.area.id} value={r.area.id}>
+              {r.area.name}
+            </option>
+          ))}
+        </select>
+        <a href={'/societies/?country=' + id + '&area=' + id + '.' + place.area.id + '#regions'}>Age profile →</a>
+      </div>
+      <h3>
+        {current.area.name} ·{' '}
+        <a href={measure.url}>
+          {approximate(view)}
+          {number(base)}
+        </a>{' '}
+        {households ? 'households' : 'people'}
+      </h3>
+      {quality && (
+        <p className="soc-caption">
+          <a href={measure.url}>Non-response {percent(quality[0])}</a>
+          {quality[1] ? ' · Incomplete reserve or settlement coverage' : ''}
+        </p>
+      )}
+      {groups.length > 24 && (
+        <input
+          type="search"
+          value={term}
+          aria-label="Find a local census category"
+          placeholder={'Search ' + groups.length + ' categories'}
+          onChange={(e) => set(e.target.value)}
+        />
+      )}
+      <div className="scroll community-list local-grid" key={rank.key}>
+        <table>
+          <thead>
+            <tr>
+              <th>{rank.heading('label', measure.name, true)}</th>
+              <th>{rank.heading('count', households ? 'Count' : 'People')}</th>
+              <th>{rank.heading('share', 'Local')}</th>
+              <th>{rank.heading('reference', config.reference)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((r) => (
+              <tr key={r.i} className={r.i === group ? 'selected' : ''}>
+                <th scope="row">
+                  <button
+                    title={r.label}
+                    className="census-term"
+                    type="button"
+                    aria-pressed={r.i === group}
+                    onClick={() => {
+                      chooseGroup(r.i)
+                      if (window.matchMedia('(max-width: 840px)').matches) scrollUp()
+                    }}
+                  >
+                    {r.short}
+                  </button>
+                </th>
+                <td>
+                  <Observation view={view} datum={r.local} asCount small={!count} />
+                </td>
+                <td>
+                  <Observation view={view} datum={r.local} asCount={false} />
+                </td>
+                <td>
+                  <Observation view={view} datum={r.nation} asCount={false} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!data.length && <p className="soc-caption">No matching category.</p>}
+      </div>
+    </div>
+  )
+}
+
+function Credit({ view }: { view: View }) {
+  const { scope, measure } = view
+  const refs = localSources
+  return (
+    <>
+      {scope === 'can' ? (
+        <p className="soc-credit">
+          Adapted from Statistics Canada, 2021 Census of Population,{' '}
+          <a href={measure.url}>{measure.source.split(' · ').at(-1)}</a>. This does not constitute an endorsement by
+          Statistics Canada of this product. <a href={refs.canada}>Open Licence</a>. Published counts are rounded. The
+          table excludes incompletely enumerated reserves and settlements.
+        </p>
+      ) : (
+        <p className="soc-credit">
+          {scope === 'sc' ? (
+            <>
+              <a href={refs.nrs}>National Records of Scotland</a> · <a href={refs.nrsIndex}>2022 Census Index</a> ·{' '}
+              <a href={refs.nrsDisclosure}>Statistical disclosure control</a>.{' '}
+              <a href={refs.nrsReuse}>Contains NRS data © Crown copyright and database right 2022–25.</a>
+            </>
+          ) : scope === 'ew' ? (
+            <>
+              <a href={refs.ons}>Office for National Statistics · Nomis</a> ·{' '}
+              <a href={measure.file}>{measure.source} tables ↓</a>. Upper-tier local authorities on the 2021 geography,
+              including undivided Cumbria.
+            </>
+          ) : (
+            <>
+              <a href={refs.ni}>NISRA · 2021 Census, phase 1</a> · <a href={refs.niReuse}>Crown copyright</a>.
+            </>
+          )}{' '}
+          Contains public sector information licensed under the <a href={refs.crown}>Open Government Licence v3.0</a>.
+          Statistical protection can change totals slightly between tables.
+        </p>
+      )}
+      <p className="soc-credit">
+        <a href={regionalSources.jrc}>Montgomery et al. · EC Joint Research Centre · GHS-SPAS R2026</a> · © European
+        Union 1995–2026 · <a href={regionalSources.license}>CC BY 4.0</a> · Simplified boundaries ·{' '}
+        <a href={'/atlas/society/local/' + scope + '.json'}>Tables ↓</a>
+      </p>
+    </>
+  )
+}
+
+function Content({
+  book,
+  regions,
+  scope,
+  options,
+  id,
+  district,
+}: {
+  book: LocalBook
+  regions: RegionalSheet
+  scope: string
+  options: string[]
+  id: string
+  district: string
+}) {
+  const key = useQuery().toString()
+  const [preview, show] = useState<string>()
+  const inspect = useCallback((row?: LocalReading) => show(row?.area.id), [])
+  const view = useMemo(
+    () => localView({ scope, book, regions, district, query: new URLSearchParams(key) }),
+    [scope, book, regions, district, key],
+  )
+  const { config, measure, rows, scale, count, households, selected, national, place } = view
+  const code = preview ?? place.area.id
+  return (
+    <>
+      <Options {...{ view, options }} />
+      <p className="soc-caption">
+        <a href={measure.url}>{measure.source}</a> · {config.date} · {measure.detail}
+      </p>
+      {scope === 'sc' && (
+        <p className="soc-caption">
+          Approximate sums across <a href={localSources.nrs}>7,392 protected data zones</a>, rounded to hundreds. Sums
+          below 500 are hidden.
+        </p>
+      )}
+      <div className="soc-row local-current">
+        <h3>{selected.short}</h3>
+        <span>
+          {config.reference} · <Observation view={view} datum={national} asCount />{' '}
+          {households ? 'households' : 'people'} · <Observation view={view} datum={national} asCount={false} />
+        </span>
+      </div>
+      <div className="regional-panels local-panels">
+        <RegionalMap
+          key={[view.topic, view.base, view.group, count].join('-')}
+          {...{ rows, scale }}
+          labels={regions.labels}
+          initial={config.initial}
+          source={measure.url}
+          title={measure.name}
+          settings={{ unit: count ? 'people' : 'share' }}
+          selected={place}
+          pick={chooseDistrict}
+          onInspect={inspect}
+        />
+        <Profile {...{ view, code, id }} key={view.topic} />
+      </div>
+      <AreasList view={view} code={place.area.id} key={String(count)} />
+      <Credit view={view} />
+    </>
+  )
+}
+
+function Loader({ id, scope, district, options }: { id: string; scope: string; district: string; options: string[] }) {
+  const records = useData<LocalBook>('local/' + scope)
+  const shapes = useData<RegionalSheet>('regions/' + id)
+  if (!records.data) return <Waiting {...records} label="regional census tables" />
+  if (!shapes.data) return <Waiting {...shapes} label="local boundaries" />
+  return <Content {...{ id, scope, district, options }} book={records.data} regions={shapes.data} />
+}
+
+export default function CommunityLocal({ id }: { id: string }) {
+  const host = useRef<HTMLElement>(null)
+  const [visible, ready] = useState(
+    () => typeof window !== 'undefined' && (!('IntersectionObserver' in window) || location.hash === '#local'),
+  )
+  const query = useQuery()
+  const scope = localScope({ id, query })
+  useEffect(() => {
+    if (!host.current || visible) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) ready(true)
+      },
+      { rootMargin: '500px' },
+    )
+    observer.observe(host.current)
+    return () => observer.disconnect()
+  }, [visible])
+  return (
+    <section id="local" ref={host} className="community-block local-census">
+      <div className="chapter">
+        <h2>Regional census · {divisions[scope.scope].heading}</h2>
+      </div>
+      {visible ? (
+        <Loader id={id} {...scope} key={scope.scope} />
+      ) : (
+        <p className="soc-caption">Local geography and census tables</p>
+      )}
+    </section>
+  )
+}
