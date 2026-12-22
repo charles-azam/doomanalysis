@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
+import { boundaries } from '../../data/atlas/relations/chronology.ts'
 import { mapScale } from '../../model/map-scale.ts'
 import {
   calendar,
@@ -196,6 +197,13 @@ export default function Voting({
       ) : (
         <p>No shared member record in this year.</p>
       )}
+      {boundaries({ id, partner, year })
+        .filter((n) => n.voting)
+        .map((note) => (
+          <p key={note.text} className="rl-smallsub">
+            {note.text} <a href={note.source}>Record ↗</a>
+          </p>
+        ))}
     </div>
   )
   return (

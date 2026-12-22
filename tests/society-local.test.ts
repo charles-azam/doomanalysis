@@ -2,8 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { book } from '../src/data/atlas/society/books.ts'
 import { divisions, localCountries } from '../src/data/atlas/society/local.ts'
+import { localGeography, localAgeLink } from '../src/data/atlas/society/us-local.ts'
 import {
   localLabel,
+  divisionQuery,
   localScale,
   localScope,
   localValue,
@@ -46,13 +48,17 @@ test('A protected small area, an observed zero and a missing denominator all ret
 })
 
 const regions = book<RegionalBook>({ name: 'regions' })
+const acs = book<Record<string, LocalBook>>({ name: 'communities-acs' })
 const sheets = Object.fromEntries(
-  getStaticPaths().map(({ params }) => [params.division, book<LocalBook>({ name: 'communities-' + params.division })]),
+  getStaticPaths().map(({ params }) => [
+    params.division,
+    acs[params.division] ?? book<LocalBook>({ name: 'communities-' + params.division }),
+  ]),
 )
 const view = (id: string, search: string) => {
   const query = new URLSearchParams(search)
   const { scope, district } = localScope({ id, query })
-  return localView({ scope, district, query, book: sheets[scope], regions: regions[id] })
+  return localView({ scope, district, query, book: sheets[scope], regions: regions[localGeography({ id, scope })] })
 }
 
 test('Independent regional downloads match the age map geography once per country, with all columns present', async () => {
@@ -100,7 +106,8 @@ test('Independent regional downloads match the age map geography once per countr
         assert.ok(dataView.scale.ticks.every(({ at }) => at <= 1 && at >= 0))
       }
     }
-    assert.deepEqual([...areas].sort(), regions[id].areas.map((a) => a.id).sort())
+    const profiles = [...new Set(scopes.map((scope) => localGeography({ scope, id })))]
+    assert.deepEqual([...areas].sort(), profiles.flatMap((profile) => regions[profile].areas.map((a) => a.id)).sort())
   }
 })
 
@@ -299,4 +306,107 @@ test('All numbered IBGE subgroups reconcile to declared mentions, with up to two
   assert.equal(languages.national.total, 1626851)
   assert.equal(languages.place.n, 51830)
   assert.equal(view('BRA', 'district=BRA_03&localTopic=languages&localBase=1').place.n, 45559)
+})
+
+test('US maps switch from state to county geography with the corresponding higher-level ACS estimate', () => {
+  const state = view('USA', 'district=06')
+  assert.equal(state.scope, 'usa')
+  assert.equal(state.national.total, 316142548)
+  assert.equal(state.national.n, 42869908)
+  assert.equal(state.place.total, 37121454)
+  assert.equal(state.place.n, 10513931)
+  assert.equal(state.place.margin, 38294)
+  const county = view('USA', 'district=06037')
+  assert.equal(county.scope, 'us06')
+  assert.equal(county.place.area.name, 'Los Angeles County')
+  assert.equal(county.place.total, 9307645)
+  assert.equal(county.place.n, 3498863)
+  assert.equal(county.place.margin, 12878)
+  assert.equal(county.national.n, state.place.n)
+  assert.equal(county.config.reference, 'California')
+  assert.equal(divisionQuery({ division: 'usa', view: county, book: acs.us06 }).district, '06')
+  const index = acs.usa.detail.labels.findIndex((v) => v.startsWith('Chinese'))
+  const detailed = view('USA', 'district=06&localTopic=detail&localGroup=' + index)
+  const transfer = divisionQuery({ division: 'us06', view: detailed, book: acs.usa })
+  assert.equal(transfer.localTopic, 'language')
+  assert.equal(acs.us06.language.labels[transfer.localGroup!], detailed.selected.label)
+  const hindi = acs.usa.detail.labels.indexOf('Hindi')
+  const unique = view('USA', 'district=06&localTopic=detail&localGroup=' + hindi)
+  assert.equal(divisionQuery({ division: 'us06', view: unique, book: acs.usa }).localGroup, null)
+  assert.equal(
+    localAgeLink({ scope: 'us06', id: 'USA', district: '06037' }),
+    '/societies/?country=USA&state=06&area=US06.06037#regions',
+  )
+  assert.equal(localAgeLink({ scope: 'usa', id: 'USA', district: '06' }), '/societies/?country=USA&area=USA.06#regions')
+  const ability = view('USA', 'district=06037&localTopic=english')
+  assert.equal(ability.place.total, county.place.n)
+  assert.equal(ability.place.n, 1458491)
+  assert.equal(ability.value('06037', 1).n, 2040372)
+  assert.equal(view('USA', 'district=06&localTopic=detail').groups.length, 43)
+  const race = view('USA', 'district=06037&localTopic=origin')
+  assert.equal(race.place.total, 9808667)
+  assert.equal(race.place.n, 4752274)
+  assert.equal(race.place.margin, undefined)
+  const puerto = view('PRI', 'district=72001')
+  assert.equal(puerto.rows.length, 78)
+  assert.equal(puerto.national.n, 2986236)
+  assert.equal(puerto.national.total, 3132790)
+})
+
+test('All county and state ACS bases and published margins keep controlled and imprecise estimates separate', () => {
+  assert.equal(Object.keys(acs).length, 52)
+  let counties = 0,
+    controlled = 0,
+    wide = 0
+  for (const [scope, data] of Object.entries(acs)) {
+    if (scope.startsWith('us') && scope !== 'usa') {
+      const state = scope.slice(2)
+      counties += Object.keys(data.language.rows).length - 1
+      for (const [key, sheet] of Object.entries(data)) {
+        assert.deepEqual(sheet.rows.total, acs.usa[key].rows[state])
+        assert.deepEqual(sheet.precision?.margins.total, acs.usa[key].precision?.margins[state])
+      }
+    }
+    for (const [area, series] of Object.entries(data.language.rows)) {
+      const [total, english, ...others] = series[0] as number[]
+      assert.equal(
+        total,
+        others.reduce((sum, n) => sum + n, english),
+      )
+      for (const [i, row] of data.english.rows[area].entries()) {
+        assert.equal(row[0], others[i])
+        assert.equal(row[0], row[1]! + row[2]!)
+      }
+      const race = data.origin.rows[area][0] as number[]
+      assert.equal(race[0], race[1] + race[9])
+      assert.equal(
+        race[1],
+        race.slice(2, 9).reduce((a, b) => a + b, 0),
+      )
+      assert.equal(
+        race[9],
+        race.slice(10).reduce((a, b) => a + b, 0),
+      )
+    }
+    for (const sheet of Object.values(data)) {
+      const precision = sheet.precision
+      assert(precision && !precision.relative)
+      for (const [area, series] of Object.entries(sheet.rows)) {
+        for (const [i, row] of series.entries()) {
+          const margins: (number | null)[] = precision.margins[area][i]
+          const flags = precision.caution[area][i]
+          assert.equal(margins.length, row.length)
+          row.forEach((v, k) => {
+            assert(v != null && v >= 0)
+            const m = margins[k]
+            if (m == null) controlled++
+            else if (m >= v) wide++
+            assert.equal(flags.includes(k), m != null && m >= v)
+          })
+        }
+      }
+    }
+  }
+  assert.equal(counties, 3143)
+  assert(controlled > 1000 && wide > 1000)
 })

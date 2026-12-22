@@ -147,6 +147,13 @@ def cooperation() -> dict[str, list[Cooperation]]:
         assert 1980 <= year <= 2010
         a = code(number=int(r["ccode1"]), year=year)
         b = code(number=int(r["ccode2"]), year=year)
+        # DCAD names Czechia as signatory for three federal agreements.
+        # Each original signatory was the Czech and Slovak Federal Republic.
+        # The three dated MFA records are linked in the corresponding pages.
+        if "CZE" in (a, b) and year < 1993:
+            assert r["DCAid"] in {"DCADv1.0-0501", "DCADv1.0-0789", "DCADv1.0-0803"}
+            skipped["federal"] += 1
+            continue
         if not a or not b:
             skipped["predecessor"] += 1
             continue
@@ -168,7 +175,7 @@ def cooperation() -> dict[str, list[Cooperation]]:
             "signed": signed, "effective": effective, "category": r["category1"],
             "confidence": r["categoryConf"], "code": r["DCAid"], "source": r["source"],
         })
-    assert skipped == {"press only": 661, "predecessor": 37, "party conflict": 2, "date conflict": 5}
+    assert skipped == {"press only": 661, "predecessor": 37, "party conflict": 2, "date conflict": 5, "federal": 3}
     print(f"DCAD · {sum(map(len, result.values())):,} records, {len(result):,} pairs, {skipped}")
     return result
 

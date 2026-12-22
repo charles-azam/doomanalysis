@@ -306,3 +306,20 @@
     line-height: 1.72rem;
   }
 }
+
+.sea-demand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+  margin: 0.48rem 0;
+}
+.sea-demand select {
+  max-width: 100%;
+  font-size: 0.99rem;
+}
+.sea-economics .sea-model-key > div:last-child {
+  color: inherit;
+  font-size: inherit;
+  border-bottom: 1px solid #e8ebe7;
+}

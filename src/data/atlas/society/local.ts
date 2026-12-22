@@ -1,3 +1,5 @@
+import { acsDivisions, usScopes } from './us-local.ts'
+
 const nomis = 'https://www.nomisweb.co.uk/output/census/2021/census2021-ts'
 const ni = 'https://www.nisra.gov.uk/publications/census-2021-bulk-download'
 const nrs = 'https://www.scotlandscensus.gov.uk/documents/2022-data-zone-area-data/'
@@ -98,6 +100,7 @@ const brazil = (id: number, name: string, main: number, detail: string, denomina
 })
 
 export const divisions: Record<string, LocalSource> = {
+  ...acsDivisions,
   ew: {
     heading: 'England & Wales',
     region: 'Local authority',
@@ -380,11 +383,13 @@ export const divisions: Record<string, LocalSource> = {
   },
 }
 export const localCountries: Record<string, string[]> = {
+  USA: usScopes,
+  PRI: ['pri'],
   GBR: ['ew', 'ni', 'sc'],
   CAN: ['can'],
   CHE: ['che'],
   BRA: ['bra'],
 }
 export function localTitle({ id }: { id: string }) {
-  return id === 'CHE' ? 'Canton survey' : 'Regional census'
+  return id === 'CHE' ? 'Canton survey' : id === 'USA' || id === 'PRI' ? 'Community survey' : 'Regional census'
 }

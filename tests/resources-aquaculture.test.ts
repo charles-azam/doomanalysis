@@ -212,7 +212,7 @@ test('Norwegian permit coordinates are unique by site, separate from the coarser
   const groups = { kept: 0, depth: 0, other: 0, oxygen: 0 }
   let overlaps = 0
   for (const site of sites) {
-    assert.deepEqual(Object.keys(site).sort(), ['cap', 'county', 'id', 'municipality', 'name', 'point', 'sample'])
+    assert.deepEqual(Object.keys(site).sort(), ['area', 'cap', 'county', 'id', 'municipality', 'name', 'point', 'sample'])
     assert.ok(site.cap > 0)
     const cell = marineCell({ point: site.point, grids: layers })
     if (cell.finfish?.kept) overlaps++

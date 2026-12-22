@@ -138,3 +138,48 @@ test('model supply is sampled at published prices, with no geographic allocation
     curves.reform.map(([p]) => p),
   )
 })
+
+test('the steep finfish onset is left blank between resolved figure samples', () => {
+  for (const curve of [curves.original, curves.half, curves.low]) {
+    assert.deepEqual(
+      curve.slice(0, 2).map(([price]) => price),
+      [3130, 3260],
+    )
+    assert.equal(
+      curve.some(([price]) => price === 3200),
+      false,
+    )
+  }
+})
+test('Costello market equilibria distinguish regional scope, price substitution and edible mass', () => {
+  const tables = JSON.parse(raw('sea-demand.json').toString()) as {
+    number: number
+    page: number
+    rows: Record<'wild' | 'finfish' | 'bivalves' | 'inland' | 'reported', Record<string, number>>
+  }[]
+  assert.deepEqual(
+    tables.map((t) => [t.number, t.page]),
+    [
+      [13, 37],
+      [14, 38],
+      [15, 38],
+      [16, 38],
+    ],
+  )
+  for (const { rows } of tables) {
+    for (const k of ['base', 'flat', 'growth', 'high']) {
+      const marine = rows.wild[k] + rows.finfish[k] + rows.bivalves[k]
+      assert.ok(Math.abs(rows.reported[k] - marine - rows.inland[k]) < 0.021)
+      if (rows.reported[k] === 158.86) assert.equal(marine.toFixed(2), '80.08')
+    }
+  }
+  assert.deepEqual(
+    tables.map((t) => t.rows.finfish.growth),
+    [13.98, 0, 16.08, 0],
+  )
+  assert.deepEqual(
+    tables.map((t) => t.rows.bivalves.growth),
+    [9.07, 85.48, 54.44, 512.86],
+  )
+  assert.equal(tables[1].rows.finfish.high, 72.69)
+})

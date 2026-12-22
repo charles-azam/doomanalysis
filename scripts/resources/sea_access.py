@@ -118,11 +118,13 @@ def salmon_sites() -> list[dict]:
                 "municipality": r["LOK_KOM"].title().replace(" Og ", " og "),
                 "point": [lon, lat],
                 "cap": int(cap),
+                "area": int(r["PROD_OMR"]) if r["PROD_OMR"] else None,
             }
             assert datetime.strptime(r["TILDELINGSTIDSPUNKT"], "%d-%m-%Y") <= asof
             assert id not in sites or sites[id] == row
             sites[id] = row
     assert len(sites) == 957 and n == 6704
+    assert {row["area"] for row in sites.values()} == set(range(1, 14))
     return [sites[k] for k in sorted(sites, key=int)]
 
 

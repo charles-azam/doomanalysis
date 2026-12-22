@@ -40,6 +40,7 @@ export type SalmonSite = {
   name: string
   county: string
   municipality: string
+  area: number
   point: Coordinate
   cap: number
   sample: 'kept' | 'depth' | 'oxygen' | 'other'

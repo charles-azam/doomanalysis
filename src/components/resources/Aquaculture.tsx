@@ -26,6 +26,8 @@ import {
 } from '../../model/resources/aquaculture.ts'
 import { useFile } from './useFile.ts'
 import { ZoneAccount, NorwegianFarms, SalmonCosts } from './FarmAccounts.tsx'
+import { FarmRights } from './FarmEconomics.tsx'
+import { capacityRule, auctionSource } from '../../model/resources/auctions.ts'
 import sourceAreas from '../../data/atlas/resources/aquaculture.json'
 import './aquaculture.css'
 
@@ -112,6 +114,10 @@ function BlockReading({
           <a href={siteUrl}>
             Site {farm.site.id} · {total(farm.site.cap)} t cap
           </a>
+          <div>
+            <a href="#rights">Area {farm.site.area}</a> ·{' '}
+            <a href={auctionSource.limits}>2026 capacity · {capacityRule({ area: farm.site.area })}</a>
+          </div>
           <div>
             30″ at the registered point · <a href="#salmon">{sampleName[farm.site.sample]}</a>
           </div>
@@ -309,6 +315,7 @@ export function Aquaculture(props: DeskProps) {
       <Filters />
       <ZoneAccount {...props} zones={zones} locate={openZone} />
       <NorwegianFarms sites={sites} locate={showPoint} />
+      <FarmRights sites={sites} locate={showPoint} />
       <SalmonCosts />
     </section>
   )

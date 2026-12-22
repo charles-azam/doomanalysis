@@ -15,6 +15,7 @@ import {
 } from '../../model/resources/aquaculture.ts'
 import type { Coordinate } from '../../model/earth/field.ts'
 import sourceProduction from '../../data/atlas/resources/oceans.json'
+import { ProducerCosts } from './FarmEconomics.tsx'
 import costing from '../../data/atlas/resources/salmon-costs.json'
 
 const production: OceanData = sourceProduction
@@ -200,13 +201,14 @@ function SiteRegister({ sites, locate }: { sites: SalmonSite[]; locate: ShowSite
   const rank = useRanking('cap')
   const rows = rank.sort(
     sites.filter((site) =>
-      [site.name, site.id, site.municipality, site.county, sampleName[site.sample]]
+      [site.name, site.id, site.municipality, site.county, 'Area ' + site.area, sampleName[site.sample]]
         .join(' ')
         .toLowerCase()
         .includes(phrase.trim().toLowerCase()),
     ),
     {
       name: (r) => r.name,
+      area: (r) => r.area,
       county: (r) => r.county,
       municipality: (r) => r.municipality,
       cap: (r) => r.cap,
@@ -230,6 +232,7 @@ function SiteRegister({ sites, locate }: { sites: SalmonSite[]; locate: ShowSite
           <thead>
             <tr>
               <th>{rank.heading('name', 'Site', true)}</th>
+              <th>{rank.heading('area', 'Area')}</th>
               <th>{rank.heading('county', 'County', true)}</th>
               <th>{rank.heading('municipality', 'Municipality', true)}</th>
               <th>{rank.heading('cap', 'Limit · t')}</th>
@@ -245,6 +248,9 @@ function SiteRegister({ sites, locate }: { sites: SalmonSite[]; locate: ShowSite
                       {r.name} ↑
                     </button>{' '}
                     <small>{r.id}</small>
+                  </td>
+                  <td>
+                    <a href={siteUrl}>{r.area}</a>
                   </td>
                   <td>{r.county}</td>
                   <td>{r.municipality}</td>
@@ -280,7 +286,12 @@ export function NorwegianFarms({ sites, locate }: { sites?: SalmonSite[] | null;
   ]
   return (
     <div id="salmon" className="res-rule">
-      <h3>Norway · salmon sites</h3>
+      <div className="res-line">
+        <h3>Norway · salmon sites</h3>
+        <span>
+          <a href="#rights">Permit auctions</a> · <a href="#farm-costs">Production costs</a> · <a href="#feed">Feed</a>
+        </span>
+      </div>
       <p className="sub">
         <a href={sources.sites}>21 December 2026 register</a> · One coordinate per commercial marine site ·{' '}
         <a href={sources.license}>Kilde: Fiskeridirektoratet</a>
@@ -378,7 +389,7 @@ export function SalmonCosts() {
     harvest: (r) => r.harvest,
   })
   return (
-    <div id="farm-costs" className="res-rule">
+    <div id="farm-costs" className="res-rule farm-economics">
       <h3>Norway · cost of raising salmon and rainbow trout</h3>
       <p className="sub">
         <a href={report(26)}>NOK per kg of whole fish produced</a> · National grow-out survey ·{' '}
@@ -386,50 +397,56 @@ export function SalmonCosts() {
       </p>
       <div className="res-split">
         <div>
-          <table className="res-table aqua-national">
-            <thead>
-              <tr>
-                <th>{share.heading('band', '2025 cost')}</th>
-                <th>{share.heading('firms', 'Firms')}</th>
-                <th>{share.heading('average', 'Avg.')}</th>
-                <th>{share.heading('harvest', 'Harvest share')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {byCost.map((r) => (
-                <tr key={r.label}>
-                  <td>
-                    <a href={report(22)}>{r.label}</a>
-                  </td>
-                  <td>
-                    <a href={report(22)}>{r.firms}</a>
-                  </td>
-                  <td>
-                    <a href={report(22)}>{r.average.toFixed(2)}</a>
-                  </td>
-                  <td>
-                    <a href={report(22)} className="aqua-share">
-                      <span aria-hidden="true">
-                        <i style={{ width: r.harvest + '%' }} />
-                      </span>
-                      {r.harvest.toFixed(1)}%
-                    </a>
-                  </td>
+          <ProducerCosts />
+          <details>
+            <summary>2025 harvest shares by cost band</summary>
+            <table className="res-table aqua-national">
+              <thead>
+                <tr>
+                  <th>{share.heading('band', '2025 cost')}</th>
+                  <th>{share.heading('firms', 'Firms')}</th>
+                  <th>{share.heading('average', 'Avg.')}</th>
+                  <th>{share.heading('harvest', 'Harvest share')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="res-foot">
-            <a href={report(58)}>
-              {costing.firms.length} firms · {costing.firms[0].toFixed(2)}–{costing.firms.at(-1)?.toFixed(2)} NOK/kg
-            </a>
-            . Each row groups firms by average cost. Shares refer to the weight they harvested in the survey.
-          </p>
-          <p className="res-foot">
-            These costs apply to two species combined. The survey does not identify individual sites.
-          </p>
+              </thead>
+              <tbody>
+                {byCost.map((r) => (
+                  <tr key={r.label}>
+                    <td>
+                      <a href={report(22)}>{r.label}</a>
+                    </td>
+                    <td>
+                      <a href={report(22)}>{r.firms}</a>
+                    </td>
+                    <td>
+                      <a href={report(22)}>{r.average.toFixed(2)}</a>
+                    </td>
+                    <td>
+                      <a href={report(22)} className="aqua-share">
+                        <span aria-hidden="true">
+                          <i style={{ width: r.harvest + '%' }} />
+                        </span>
+                        {r.harvest.toFixed(1)}%
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="res-foot">
+              <a href={report(58)}>
+                {costing.firms.length} firms · {costing.firms[0].toFixed(2)}–{costing.firms.at(-1)?.toFixed(2)} NOK/kg
+              </a>
+              . Each row groups firms by average cost. Shares refer to the weight they harvested in the survey.
+            </p>
+            <p className="res-foot">
+              These costs apply to two species combined. The survey does not identify individual sites. Rounded harvest
+              shares sum to 99.9%.
+            </p>
+          </details>
         </div>
         <div>
+          <h4>Costs per kg · national sample</h4>
           <table className="res-table aqua-national">
             <thead>
               <tr>
@@ -463,6 +480,23 @@ export function SalmonCosts() {
           <p className="res-foot">
             <a href={report(45)}>E.1.6 · annual averages</a> in current kroner. Rounding affects the sums.
           </p>
+          <details>
+            <summary>Survey coverage · permits, firms and output</summary>
+            <p>
+              In 2025 the sample covered <a href={report(15)}>1,085 of 1,238 eligible permits</a>. Operators working in
+              several counties held 64% of sampled permits. The directorate therefore withheld regional accounts. Sample
+              membership can change each year.
+            </p>
+            <p>
+              The <a href={report(28)}>size groups</a> follow common ownership. One owner can report several firms. We
+              multiply firm counts by average production per firm. Rounding leaves gaps of at most 41 kg against totals
+              calculated from the national average.
+            </p>
+            <p>
+              <a href={report(26)}>Whole fish produced</a> includes sales, frozen stocks and live biomass changes
+              adjusted for juvenile fish. <a href="#feed">Feed accounts ↓</a>
+            </p>
+          </details>
         </div>
       </div>
     </div>

@@ -38,6 +38,7 @@ def read() -> None:
     # entry into force, for example when a new state accedes later.
     observations: defaultdict[tuple[str, str, int], set[int]] = defaultdict(set)
     undated = 0
+    predecessors = 0
     for a, b, name, key, year, *_ in book["Bilateral Information"].iter_rows(values_only=True, min_row=2):
         tid = int(key)
         if year is None:
@@ -47,8 +48,16 @@ def read() -> None:
             continue
         assert records[tid][1].strip() == name.strip(), (tid, name, records[tid][1])
         assert 1958 <= year <= 2023
+        # The 1973 protocol is indexed to Serbia retrospectively. The
+        # original instrument named Yugoslavia. For this undifferentiated
+        # annual series start with the first full year after June 2006.
+        # WB 224 has a precise 3 June 2006 date and is retained separately.
+        if "SRB" in (a, b) and tid == 317 and year < 2007:
+            predecessors += 1
+            continue
         observations[a, b, tid].add(int(year))
     assert undated == 216
+    assert predecessors == 2 * 15 * 34
     # A bilateral fact must appear in both directions. Keep gaps, including
     # leave/re-entry episodes. The final observed year isn't a termination date.
     matching: defaultdict[str, list[list[int]]] = defaultdict(list)

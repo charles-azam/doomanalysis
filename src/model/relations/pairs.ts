@@ -158,6 +158,7 @@ export function tradePacts({ book, id, partner }: { book: Treaties; id: string; 
     key,
     first,
     last,
+    predecessor: key === 317 && (id === 'SRB' || partner === 'SRB'),
     ...book.agreements[key],
   }))
 }

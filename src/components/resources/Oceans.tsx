@@ -590,8 +590,11 @@ export default function Oceans(props: DeskProps) {
         <p className="sub">
           {measure[mode]} ·{' '}
           {mode === 'stock' ? <a href={assessment}>FAO · 2023</a> : <a href={fleetSource}>FAO FishStat · {year}</a>} ·{' '}
-          <a href="#landings">Norwegian landings</a> · <a href="#aquaculture">Coastal aquaculture</a> ·{' '}
-          <a href="#supply">2050 supply curves</a>
+          <a href="#aquaculture">Coastal aquaculture</a> · <a href="#supply">Global supply curves</a>
+        </p>
+        <p className="sub">
+          Norway · <a href="#landings">Landings</a> · <a href="#salmon">Salmon sites</a> ·{' '}
+          <a href="#rights">Permit auctions</a> · <a href="#farm-costs">Costs</a> · <a href="#feed">Feed</a>
         </p>
         <RegionalAccount
           {...props}

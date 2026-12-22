@@ -34,6 +34,39 @@ export const allianceSources = {
   dca: 'https://doi.org/10.7910/DVN/DT3VTE',
   definitions: 'https://dataverse.harvard.edu/api/access/datafile/3669935?format=original',
 }
+// ATOP 3180, coding sheet p. 1 uses the signing of the accession
+// protocol. NATO dates formal membership to deposit of the instrument.
+const accessionProtocols: Record<number, { signed: string; joined: string; source: string }> = {
+  1951: {
+    signed: '1951-10-22',
+    joined: '1952-02-18',
+    source:
+      'https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty',
+  },
+  1954: {
+    signed: '1954-10-23',
+    joined: '1955-05-06',
+    source:
+      'https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1954/10/23/protocol-to-the-north-atlantic-treaty-on-the-accession-of-the-federal-republic-of-germany',
+  },
+  1981: {
+    signed: '1981-12-10',
+    joined: '1982-05-30',
+    source:
+      'https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1981/12/10/protocol-to-the-north-atlantic-treaty-on-the-accession-of-spain',
+  },
+  1997: {
+    signed: '1997-12-16',
+    joined: '1999-03-12',
+    source:
+      'https://www.nato.int/en/news-and-events/articles/news/1997/12/16/nato-foreign-ministers-sign-accession-protocols',
+  },
+  2003: {
+    signed: '2003-03-26',
+    joined: '2004-03-29',
+    source: 'https://www.nato.int/en/news-and-events/articles/news/2003/03/26/accession-protocols-signed',
+  },
+}
 const obligations: Record<string, string> = {
   D: 'Defence',
   O: 'Other military action',
@@ -109,6 +142,8 @@ export function securityRecord({ book, id, partner }: { book: Alliances; id: str
     const [title, url] = agreements[n] ?? [treaty.bilateral ? 'Bilateral agreement' : 'Multilateral agreement']
     return { ...treaty, n, title, url, years, dates: spans(years) }
   })
-  return { records, changes, documents, cooperation: book.cooperation[key] ?? [] }
+  const natoStart = sharedYears.get(3180)?.[0]
+  const accession = natoStart != null ? accessionProtocols[natoStart] : undefined
+  return { records, changes, documents, accession, cooperation: book.cooperation[key] ?? [] }
 }
 export type Security = ReturnType<typeof securityRecord>

@@ -9,6 +9,8 @@ import {
   type Security as Register,
 } from '../../model/relations/alliances.ts'
 import { periodLabel } from '../../model/relations/missions.ts'
+import { references } from '../../data/atlas/relations/diplomacy.ts'
+import { archiveNote } from '../../data/atlas/relations/chronology.ts'
 import './security.css'
 
 type Selection = { security: Register; year: number; pick: (next: number) => void }
@@ -175,6 +177,7 @@ function CooperationLedger({ security, year, pick }: Selection) {
 }
 
 export default function Security({ security, id, partner, year, pick }: Pair) {
+  const context = archiveNote({ id, partner })
   const has = security.changes.length > 0,
     cooperation = security.cooperation.length > 0
   if (!has && !cooperation)
@@ -199,21 +202,25 @@ export default function Security({ security, id, partner, year, pick }: Pair) {
             <a href={allianceSources.series}>Leeds et al. · ATOP 3.0</a> · Written pledges in either direction across
             all shared agreements. Coverage ends in 2003.
           </p>
+          {security.accession && (
+            <p className="rl-smallsub">
+              ATOP marks NATO defence from the{' '}
+              <a href={security.accession.source}>accession protocol of {dateLabel(security.accession.signed)}</a>. Both
+              countries were members from <a href={references.nato}>{dateLabel(security.accession.joined)}</a>.
+              {security.accession.signed.startsWith('2003') && ' Invitations came in November 2002.'}
+            </p>
+          )}
           <Commitments {...shared} id={id} partner={partner} />
+          {context && (
+            <p className="rl-smallsub">
+              {context.text} <a href={context.source}>Record ↗</a>
+            </p>
+          )}
           <Documents {...shared} />
           <p className="rl-smallsub">
             The original date marks the agreement’s start in ATOP. Shared years can start later and include partial
             years.
           </p>
-          {(id === 'DEU' || partner === 'DEU') &&
-            dated(
-              3180,
-              <>
-                The German{' '}
-                <a href="https://www.nato.int/en/about-us/organization/nato-member-countries">accession protocol</a>{' '}
-                dates from 1954. West Germany joined NATO in 1955.
-              </>,
-            )}
           {dated(
             4750,
             <>

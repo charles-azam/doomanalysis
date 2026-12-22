@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRanking } from '../useRanking.tsx'
 import { divisions, localSources, localTitle } from '../../data/atlas/society/local.ts'
+import { acsDivisions, acsSources, localGeography, localAgeLink } from '../../data/atlas/society/us-local.ts'
 import { regionalSources } from '../../data/atlas/society/regional.ts'
 import { figure } from '../../model/society/figures.ts'
-import { localScope, localView, type LocalBook } from '../../model/society/local.ts'
+import { divisionQuery, localScope, localView, type LocalBook } from '../../model/society/local.ts'
 import type { LocalReading, RegionalSheet } from '../../model/society/regions.ts'
 import { Waiting, Series } from './Series.tsx'
 import { useData, useQuery, updateQuery } from './useData.ts'
@@ -25,19 +26,16 @@ const marginText = (view: View, datum: ReturnType<View['value']>) =>
   datum.margin == null
     ? ''
     : '±' + (view.sheet.precision?.relative ? surveyPercent(datum.margin) : number(datum.margin))
-function Options({ view, options }: { view: View; options: string[] }) {
+function Options({ view, options, change }: { view: View; options: string[]; change: (division: string) => void }) {
   const { scope, config, topic, topics, sheet, groups, group, count, base, households } = view
+  const us = Object.hasOwn(acsDivisions, scope)
   return (
     <div className="community-options local-options">
       {options.length > 1 && (
-        <select
-          aria-label="Census jurisdiction"
-          value={scope}
-          onChange={(e) => updateQuery({ division: e.target.value, district: null, localBase: null, localGroup: null })}
-        >
+        <select aria-label="Census jurisdiction" value={scope} onChange={(e) => change(e.target.value)}>
           {options.map((k) => (
             <option key={k} value={k}>
-              {divisions[k].heading} · {divisions[k].date}
+              {divisions[k].heading} · {us ? (k === 'usa' ? 'States' : 'Counties') : divisions[k].date}
             </option>
           ))}
         </select>
@@ -218,7 +216,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
             </option>
           ))}
         </select>
-        <a href={'/societies/?country=' + id + '&area=' + id + '.' + place.area.id + '#regions'}>Age profile →</a>
+        <a href={localAgeLink({ scope: view.scope, id, district: place.area.id })}>Age profile →</a>
       </div>
       <h3>
         {current.area.name} ·{' '}
@@ -236,6 +234,7 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
           ) : (
             <a href={measure.url}>
               {number(selected.n)} {marginText(view, selected)} {selected.caution ? '†' : ''}
+              {sheet.precision.relative === false && selected.margin == null && ' · Controlled'}
             </a>
           )}
         </p>
@@ -304,6 +303,18 @@ function Profile({ id, view, code }: { id: string; view: View; code: string }) {
 function Credit({ view }: { view: View }) {
   const { scope, measure } = view
   const refs = localSources
+  if (Object.hasOwn(acsDivisions, scope))
+    return (
+      <p className="soc-credit">
+        <a href={acsSources.files}>
+          US Census Bureau · {scope === 'pri' ? 'Puerto Rico' : 'American'} Community Survey
+        </a>{' '}
+        · 2020–24 five-year estimates. Shares use the selected survey base.{' '}
+        <a href={acsSources.controls}>Controlled estimates</a> have no published margin.{' '}
+        <a href={regionalSources.usMap}>2025 boundaries</a> · <a href={acsSources.reuse}>Reuse</a> ·{' '}
+        <a href={'/atlas/society/local/' + scope + '.json'}>Tables ↓</a>
+      </p>
+    )
   return (
     <>
       {scope === 'bra' ? (
@@ -425,11 +436,15 @@ function Content({
   )
   const { config, measure, rows, scale, count, households, selected, national, place } = view
   const code = preview ?? place.area.id
+  const acs = Object.hasOwn(acsDivisions, scope)
+  const next = scope === 'usa' ? 'us' + place.area.id : 'usa'
+  const change = (division: string) => updateQuery(divisionQuery({ division, view, book }))
   return (
     <>
-      <Options {...{ view, options }} />
+      <Options {...{ view, options, change }} />
       <p className="soc-caption">
-        <a href={measure.url}>{measure.source}</a> · {view.year} · {scope === 'che' ? 'Ages 15+ · ' : ''}
+        <a href={measure.url}>{measure.source}</a> · {acs ? '2020–24' : view.year} ·{' '}
+        {scope === 'che' ? 'Ages 15+ · ' : ''}
         {measure.detail}
         {measure.denominator && (
           <>
@@ -448,6 +463,23 @@ function Content({
         <p className="soc-caption">
           <a href={localSources.swissConfidence}>± relative confidence interval for the count</a> · † 5–49 observations
           · 4 or fewer withheld
+        </p>
+      )}
+      {acs && (
+        <p className="soc-caption">
+          <a href={acsSources.uncertainty}>± 90% margin of error for the count</a> · † Margin at least as large as the
+          count or base.
+        </p>
+      )}
+      {id === 'USA' && (
+        <p className="soc-caption">
+          {Object.hasOwn(acsDivisions, next) ? (
+            <button type="button" className="area-pick" onClick={() => change(next)}>
+              {scope === 'usa' ? place.area.name + ' · Counties →' : '← United States · All states'}
+            </button>
+          ) : (
+            'District of Columbia · Single county equivalent'
+          )}
         </p>
       )}
       <div className="soc-row local-current">
@@ -483,7 +515,7 @@ function Content({
 
 function Loader({ id, scope, district, options }: { id: string; scope: string; district: string; options: string[] }) {
   const records = useData<LocalBook>('local/' + scope)
-  const shapes = useData<RegionalSheet>('regions/' + id)
+  const shapes = useData<RegionalSheet>('regions/' + localGeography({ id, scope }))
   if (!records.data) return <Waiting {...records} label="regional census tables" />
   if (!shapes.data) return <Waiting {...shapes} label="local boundaries" />
   return <Content {...{ id, scope, district, options }} book={records.data} regions={shapes.data} />

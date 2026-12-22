@@ -1,9 +1,10 @@
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { dutyLabel, observedExamples, operationName, type Peacekeeping } from '../../model/relations/peacekeeping.ts'
 import { published } from '../../model/atlas-sections.ts'
-import { annualObligations, compactDuty, dutyText, type Security } from '../../model/relations/alliances.ts'
+import { annualObligations, compactDuty, dateLabel, dutyText, type Security } from '../../model/relations/alliances.ts'
 import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
-import { type Entry } from '../../data/atlas/relations/diplomacy.ts'
+import { references, type Entry } from '../../data/atlas/relations/diplomacy.ts'
+import { boundaries } from '../../data/atlas/relations/chronology.ts'
 import type { TradeMilestones } from '../../model/relations/multilateral.ts'
 import { diplomaticPosts, postColor, rankDetail, rankTitle, type Missions } from '../../model/relations/missions.ts'
 import { compact, count, decimal, param } from './hooks.ts'
@@ -227,7 +228,11 @@ export default function PairTimeline({
   const currentNotes = notes.filter((n) => n.year === chosen)
   const steps = milestones?.events[chosen] ?? []
   const promise = security && annualObligations({ security, year: chosen })
-  const obligations = promise ? compactDuty({ ...promise, id, partner }) : null
+  const protocol =
+    promise?.documents.includes(3180) && security?.accession && chosen < Number(security.accession.joined.slice(0, 4))
+      ? security.accession
+      : undefined
+  const obligations = protocol ? 'NATO protocol' : promise ? compactDuty({ ...promise, id, partner }) : null
   const pledges = security?.records.length
     ? calendar.map((year) => annualObligations({ security, year })?.documents.length ?? null)
     : []
@@ -335,7 +340,8 @@ export default function PairTimeline({
                   ' → ' +
                   id +
                   ' · ' +
-                  dutyText(promise.received)
+                  dutyText(promise.received) +
+                  (protocol ? ' · NATO accession on ' + dateLabel(protocol.joined) : '')
                 : chosen > 2003
                   ? 'Beyond ATOP 3.0'
                   : 'No shared agreement in ATOP'
@@ -495,6 +501,13 @@ export default function PairTimeline({
           <p>
             <a href="#security">ATOP · {chosen}</a> · {id} → {partner} · {dutyText(promise.sent)} · {partner} → {id} ·{' '}
             {dutyText(promise.received)}
+            {protocol && (
+              <>
+                {' '}
+                · <a href={protocol.source}>NATO protocol signed {dateLabel(protocol.signed)}</a> ·{' '}
+                <a href={references.nato}>Both members from {dateLabel(protocol.joined)}</a>
+              </>
+            )}
           </p>
         )}
         {current.pacts.length > 0 && (
@@ -530,15 +543,11 @@ export default function PairTimeline({
             * Counterpart values for this reporter-year. Exports use the partner’s CIF imports, imports its FOB exports.
           </p>
         )}
-        {['DEU', 'DZA'].some((c) => c === id || c === partner) &&
-          (((id === 'DEU' || partner === 'DEU') && chosen <= 1990) ||
-            ((id === 'DZA' || partner === 'DZA') && chosen <= 1962)) && (
-            <p className="rl-smallsub">
-              {id === 'DEU' || partner === 'DEU'
-                ? 'Earlier German agreements concern the Federal Republic. The UN series starts with unified Germany.'
-                : 'The earlier trade series includes the territory of Algeria before independence.'}
-            </p>
-          )}
+        {boundaries({ id, partner, year: chosen }).map((note) => (
+          <p key={note.text} className="rl-smallsub">
+            {note.text} <a href={note.source}>Record ↗</a>
+          </p>
+        ))}
       </div>
     </>
   )

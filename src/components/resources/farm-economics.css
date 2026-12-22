@@ -1,0 +1,74 @@
+.resources .farm-economics h4 {
+  margin: 0.55rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+.farm-curve .res-plot {
+  margin: 1rem 2.45rem 2.1rem 3.1rem;
+}
+.farm-curve .res-plot-zone {
+  height: 7.3rem;
+}
+.farm-curve .res-plot-year {
+  white-space: nowrap;
+}
+.farm-curve .farm-end {
+  left: 100%;
+}
+.farm-tick {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+}
+.farm-result {
+  display: flex;
+  gap: 0.25rem 0.7rem;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  line-height: 1.26;
+  min-height: 1.4em;
+  font-size: 1rem;
+}
+.farm-result a {
+  white-space: nowrap;
+}
+.farm-sale-summary {
+  padding-top: 0.35rem;
+  font-size: 0.96rem;
+}
+.resources .aqua .farm-rows tr > * {
+  padding: 0.32rem 0.25rem;
+  white-space: nowrap;
+}
+.resources .aqua .farm-rows tr > :first-child,
+.farm-rows .res-link {
+  font-weight: normal;
+  white-space: normal;
+  line-height: 1.16;
+  text-align: left;
+}
+.resources .aqua .farm-rows tbody tr.aqua-current {
+  background: #e6f0ee;
+}
+.resources .aqua .farm-rows tr.total > * {
+  font-weight: bold;
+}
+@media (max-width: 440px) {
+  .resources .aqua .farm-rows tr > * {
+    padding: 0.34rem 0.15rem;
+    font-size: 0.84rem;
+  }
+  .farm-result {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 365px) {
+  .resources .aqua .farm-rows tr > * {
+    font-size: 0.76rem;
+  }
+  .farm-curve .res-plot {
+    font-size: 0.74rem;
+    margin-right: 1.95rem;
+    margin-left: 2.5rem;
+  }
+}

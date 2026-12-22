@@ -108,9 +108,9 @@ test('Protocol dates remain separate from legal accession and bilateral coverage
 
 test('Treaty-sourced cooperation keeps ambiguous classifications visible and omits conflicting records', () => {
   const files = Object.values(book.cooperation).flat()
-  assert.equal(files.length, 1166)
-  assert.equal(new Set(files.map((r) => r.code)).size, 1166)
-  assert.equal(Object.keys(book.cooperation).length, 819)
+  assert.equal(files.length, 1163)
+  assert.equal(new Set(files.map((r) => r.code)).size, 1163)
+  assert.equal(Object.keys(book.cooperation).length, 817)
   assert.deepEqual(
     files
       .filter((r) => !r.source)
@@ -125,7 +125,12 @@ test('Treaty-sourced cooperation keeps ambiguous classifications visible and omi
     const precision = Math.min(r.effective.length, r.signed.length)
     assert.ok(r.effective.slice(0, precision) >= r.signed.slice(0, precision))
   }
-  assert.ok(files.every((r) => !['0108', '0297', '0110', '0292', '0688', '1221', '1632'].includes(r.code.slice(-4))))
+  assert.ok(
+    files.every(
+      (r) =>
+        !['0108', '0297', '0110', '0292', '0688', '1221', '1632', '0501', '0789', '0803'].includes(r.code.slice(-4)),
+    ),
+  )
   assert.equal(files.find((r) => r.code.endsWith('1009'))?.effective, '')
   const france = securityRecord({ book, id: 'FRA', partner: 'RUS' })
   assert.deepEqual(

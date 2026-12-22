@@ -1,4 +1,5 @@
 import type { Entry } from '../../data/atlas/relations/diplomacy.ts'
+import { protocol } from '../../data/atlas/relations/chronology.ts'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { published } from '../../model/atlas-sections.ts'
 import { sources, topics, type PairSeries } from '../../model/relations/pairs.ts'
@@ -110,6 +111,13 @@ function Pacts({ pacts, year, pick }: { pacts: PairSeries['pacts']; year: number
                     <small>
                       {r.coverage} · WB {r.key}
                     </small>
+                    {r.predecessor && (
+                      <small>
+                        The <a href={protocol.signers}>original protocol</a> names Yugoslavia. The{' '}
+                        <a href={protocol.listing}>WTO</a> lists Serbia. We start in 2007, the first full year after the{' '}
+                        <a href={protocol.dates}>state union ended</a>.
+                      </small>
+                    )}
                   </td>
                   <td>
                     {r.areas ? (

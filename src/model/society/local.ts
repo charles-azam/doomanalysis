@@ -1,4 +1,5 @@
 import { divisions, localCountries } from '../../data/atlas/society/local.ts'
+import { acsDivisions, localUSScope } from '../../data/atlas/society/us-local.ts'
 import { keyedScale, share } from './figures.ts'
 import type { RegionalSheet } from './regions.ts'
 
@@ -15,10 +16,49 @@ export type LocalSheet = {
   }
 }
 export type LocalBook = Record<string, LocalSheet>
+export function divisionQuery({
+  division,
+  view,
+  book,
+}: {
+  division: string
+  view: ReturnType<typeof localView>
+  book: LocalBook
+}) {
+  const { topic, group, base, scope, sheet } = view
+  const acs = Object.hasOwn(acsDivisions, scope)
+  const shared = acs && Object.hasOwn(divisions[division].topics, topic)
+  const next = {
+    division,
+    district: division === 'usa' && scope !== 'usa' ? scope.slice(2) : null,
+    localTopic: shared ? topic : acs ? null : topic,
+    localGroup: shared ? group : null,
+    localBase: shared ? base : null,
+  }
+  // Only carry a state-only detailed language to a county map if the survey uses the same label.
+  if (scope === 'usa' && topic === 'detail') {
+    const index = book.language.labels.indexOf(sheet.labels[group])
+    if (index > 0) return { ...next, localTopic: 'language', localGroup: index }
+  }
+  if (scope === 'usa' && topic === 'fluency') {
+    const index = book.english.strata.indexOf(sheet.strata[base])
+    if (index >= 0) return { ...next, localTopic: 'english', localBase: index, localGroup: group }
+  }
+  return next
+}
 export function localScope({ id, query }: { id: string; query: URLSearchParams }) {
   const options = localCountries[id] ?? []
   const district = query.get('district') ?? query.get('area')?.split('.')[1] ?? ''
-  const preferred = id === 'GBR' ? (district.startsWith('N') ? 'ni' : district.startsWith('S') ? 'sc' : 'ew') : ''
+  const preferred =
+    id === 'GBR'
+      ? district.startsWith('N')
+        ? 'ni'
+        : district.startsWith('S')
+          ? 'sc'
+          : 'ew'
+      : id === 'USA'
+        ? localUSScope({ district })
+        : ''
   const scope = options.find((k) => k === query.get('division')) ?? options.find((k) => k === preferred) ?? options[0]
   return { scope, options, district }
 }
