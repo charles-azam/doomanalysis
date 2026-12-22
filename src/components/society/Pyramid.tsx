@@ -1,49 +1,94 @@
-import { useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import type { DeskProps } from '../AtlasDesk.tsx'
 import { figure } from '../../model/society/figures.ts'
-import { ageFile, ageRows, firstYear, years, type PopulationProfile } from '../../model/society/population.ts'
+import {
+  ageChoice,
+  ageFile,
+  ageRows,
+  firstYear,
+  populationFile,
+  years,
+  type comparisonTables,
+  type PopulationProfile,
+} from '../../model/society/population.ts'
 import { useQuery, updateQuery } from './useData.ts'
 
-export default function Pyramid({ profile, year }: { profile: PopulationProfile; year: number }) {
+export default function Pyramid({
+  profile,
+  year,
+  id,
+  name,
+  countries,
+  value,
+  comparison,
+  pending,
+}: {
+  profile: PopulationProfile
+  year: number
+  id: string
+  name: string
+  countries: DeskProps['countries']
+  value: string
+  comparison: ReturnType<typeof comparisonTables>['age']
+  pending: ReactNode
+}) {
   const [hover, inspect] = useState<number>()
   const params = useQuery()
-  const baseline = params.get('ages') ?? 'region'
-  const regional = !years.includes(Number(baseline))
-  const previous = regional ? year : Number(baseline)
-  const table = regional ? profile.region : profile.local
-  const label = regional ? table.name : String(previous)
+  const options = useMemo(
+    () => countries.filter((c) => c.id !== id).sort((a, b) => a.name.localeCompare(b.name, 'en')),
+    [countries, id],
+  )
   const rows = ageRows({ table: profile.local, year })
-  const reference = ageRows({ table, year: previous })
+  const reference = comparison ? ageRows(comparison) : []
+  const past = comparison?.table === profile.local
+  const groups = [{ label: past ? String(year) : name, table: profile.local, year, rows }]
+  if (comparison) groups.push({ ...comparison, rows: reference })
   const max = Math.ceil(Math.max(...[...rows, ...reference].flatMap((r) => [r.maleShare, r.femaleShare])))
   const requested = params.has('age') ? Number(params.get('age')) : 14
   const fixed = Number.isInteger(requested) && requested >= 0 && requested < rows.length ? requested : 14
   const active = hover ?? fixed
-  const selected = rows[active]
   const percent = (value: number) => figure({ value, decimals: 2, suffix: '%' })
   const percentOf = (value: number) => (value / max) * 100 + '%'
   return (
     <figure className="soc-age" id="age-profile">
       <figcaption className="soc-row">
         <h3>Age & sex</h3>
-        <label>
+        <label className="soc-age-select">
           Compare{' '}
           <select
             aria-label="Compare age structure"
-            value={regional ? 'region' : previous}
-            onChange={(e) => updateQuery({ ages: e.target.value })}
+            value={value}
+            onChange={(e) => updateQuery(ageChoice({ value: e.target.value }))}
           >
             <option value="region">{profile.region.name}</option>
-            {years
-              .slice()
-              .reverse()
-              .map((yr) => (
-                <option key={yr}>{yr}</option>
+            <optgroup label="Countries and areas">
+              {options.map((country) => (
+                <option key={country.id} value={country.id}>
+                  {country.name}
+                </option>
               ))}
+            </optgroup>
+            <optgroup label={name + ' by year'}>
+              {years
+                .slice()
+                .reverse()
+                .map((yr) => (
+                  <option key={yr}>{yr}</option>
+                ))}
+            </optgroup>
           </select>
         </label>
       </figcaption>
       <p className="soc-caption">
-        Share of all residents on 1 July · <i className="soc-ref" /> {label}
+        Share of all residents on 1 July {year}
+        {comparison && (
+          <>
+            {' '}
+            · <i className="soc-ref" /> {comparison.label}
+          </>
+        )}
       </p>
+      {pending}
       <div className="soc-pyramid-legend">
         <span>{max}%</span>
         <strong>Male</strong>
@@ -56,12 +101,14 @@ export default function Pyramid({ profile, year }: { profile: PopulationProfile;
           const other = reference[i]
           const summary = [
             row.label + ' years',
-            year,
-            figure({ value: row.male }) + ' male (' + percent(row.maleShare) + ')',
-            figure({ value: row.female }) + ' female (' + percent(row.femaleShare) + ')',
-            label,
-            percent(other.maleShare) + ' male',
-            percent(other.femaleShare) + ' female',
+            ...groups.flatMap((group) => {
+              const sample = group.rows[i]
+              return [
+                (past ? name : group.label) + ' · 1 July ' + group.year,
+                figure({ value: sample.male }) + ' male (' + percent(sample.maleShare) + ')',
+                figure({ value: sample.female }) + ' female (' + percent(sample.femaleShare) + ')',
+              ]
+            }),
           ].join(' · ')
           return (
             <button
@@ -85,65 +132,81 @@ export default function Pyramid({ profile, year }: { profile: PopulationProfile;
             >
               <span>
                 <i style={{ width: percentOf(row.maleShare) }} />
-                <em style={{ right: percentOf(other.maleShare) }} />
+                {other && <em style={{ right: percentOf(other.maleShare) }} />}
               </span>
               <small>{row.label}</small>
               <span>
                 <i style={{ width: percentOf(row.femaleShare) }} />
-                <em style={{ left: percentOf(other.femaleShare) }} />
+                {other && <em style={{ left: percentOf(other.femaleShare) }} />}
               </span>
             </button>
           )
         })}
       </div>
-      <div className="soc-age-readout">
-        <b>{selected.label} years</b>
-        <span>
-          Male{' '}
-          <a href={ageFile}>
-            {figure({ value: selected.male })} · {percent(selected.maleShare)}
-          </a>
-        </span>
-        <span>
-          Female{' '}
-          <a href={ageFile}>
-            {figure({ value: selected.female })} · {percent(selected.femaleShare)}
-          </a>
-        </span>
-      </div>
-      <p className="soc-caption">
-        <i className="soc-ref" /> {label} · {percent(reference[active].maleShare)} male,{' '}
-        {percent(reference[active].femaleShare)} female
-        {' · '}
-        <a href={ageFile} title="UN WPP · estimates by age and sex">
-          Age table ↓
-        </a>
-      </p>
+      <table className="soc-age-readout">
+        <thead>
+          <tr>
+            <th scope="col">{rows[active].label} years</th>
+            <th scope="col">Male</th>
+            <th scope="col">Female</th>
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((group, i) => {
+            const row = group.rows[active]
+            return (
+              <tr key={i}>
+                <th scope="row">
+                  {i === 1 && <i className="soc-ref" />} {group.label}
+                </th>
+                <td>
+                  <a href={ageFile}>
+                    {figure({ value: row.male })} <small>{percent(row.maleShare)}</small>
+                  </a>
+                </td>
+                <td>
+                  <a href={ageFile}>
+                    {figure({ value: row.female })} <small>{percent(row.femaleShare)}</small>
+                  </a>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
       <details className="soc-notes">
         <summary>Counts by age</summary>
-        <table>
-          <caption>
-            {year} · {figure({ value: profile.local.stats.population[year - firstYear] })} residents
-          </caption>
-          <thead>
-            <tr>
-              <th>Age</th>
-              <th>Male</th>
-              <th>Female</th>
-              <th>Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                <td>{figure({ value: row.male })}</td>
-                <td>{figure({ value: row.female })}</td>
-                <td>{percent(row.maleShare + row.femaleShare)}</td>
+        {groups.map((group, i) => (
+          <table key={i}>
+            <caption>
+              <a href={ageFile}>
+                {past ? name : group.label} · 1 July {group.year}
+              </a>{' '}
+              ·{' '}
+              <a href={populationFile}>
+                {figure({ value: group.table.stats.population[group.year - firstYear] })} residents
+              </a>
+            </caption>
+            <thead>
+              <tr>
+                <th>Age</th>
+                <th>Male</th>
+                <th>Female</th>
+                <th>Share</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {group.rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  <td>{figure({ value: row.male })}</td>
+                  <td>{figure({ value: row.female })}</td>
+                  <td>{percent(row.maleShare + row.femaleShare)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
       </details>
     </figure>
   )

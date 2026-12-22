@@ -9,7 +9,9 @@ import { published } from '../../model/atlas-sections.ts'
 import { stockReturn, lebanonLink, referenceYear } from '../../model/society/links.ts'
 import {
   ageFile,
+  ageComparison,
   censusSeries,
+  comparisonTables,
   description,
   firstYear,
   isMetric,
@@ -380,6 +382,9 @@ function Account({
 
 function Profile({
   profile,
+  countries,
+  selection,
+  second,
   year,
   id,
   name,
@@ -387,6 +392,9 @@ function Profile({
   change,
 }: {
   profile: PopulationProfile
+  countries: DeskProps['countries']
+  selection: ReturnType<typeof ageComparison>
+  second: ReturnType<typeof useData<PopulationProfile>>
   year: number
   id: string
   name: string
@@ -397,8 +405,9 @@ function Profile({
   const i = year - firstYear
   const [label, unit, field] = metrics[trend]
   const source = sourceFile(trend)
+  const { age, series } = comparisonTables({ profile, selection, peer: second.data, year, trend })
   const lines = [{ label: name, values: local.stats[trend], href: source }]
-  if (unit !== 'people') lines.push({ label: region.name, values: region.stats[trend], href: source })
+  if (series) lines.push({ label: series.label, values: series.table.stats[trend], href: source })
   const observations: Metric[] = ['population', 'median', 'fertility', 'life']
   return (
     <>
@@ -412,7 +421,12 @@ function Profile({
         ))}
       </div>
       <div className="soc-columns">
-        <Pyramid profile={profile} year={year} />
+        <Pyramid
+          {...{ profile, year, countries, name, id }}
+          value={selection.value}
+          comparison={age}
+          pending={selection.peer && !age && <Waiting {...second} label={selection.peer.name + ' comparison'} />}
+        />
         <div>
           <div className="soc-row">
             <h3>1950–2023</h3>
@@ -435,6 +449,12 @@ function Profile({
         <p>
           {local.name} · UN location {local.code} · {region.name}. {local.boundary}
         </p>
+        {selection.peer && second.data && (
+          <p>
+            {second.data.local.name} · UN location {second.data.local.code} · {second.data.region.name}.{' '}
+            {second.data.local.boundary}
+          </p>
+        )}
         <p>
           <a href={source}>
             {label} · {field} ↓
@@ -475,6 +495,8 @@ export default function Population(desk: DeskProps) {
   const trend = metric ?? (isMetric(history) ? history : 'population')
   const year = yearIn({ requested: query.get('year'), available: years })
   const profile = useData<PopulationProfile>('age/' + desk.id)
+  const selection = ageComparison({ id: desk.id, countries: desk.countries, query })
+  const second = useData<PopulationProfile>(selection.peer && 'age/' + selection.peer.id)
   const name = desk.countries.find((c) => c.id === desk.id)?.name ?? desk.id
   return (
     <div className="soc-data">
@@ -511,6 +533,9 @@ export default function Population(desk: DeskProps) {
         {profile.data ? (
           <Profile
             profile={profile.data}
+            countries={desk.countries}
+            selection={selection}
+            second={second}
             year={year}
             trend={trend}
             name={name}

@@ -1,3 +1,4 @@
+import { statisticLink } from '../model/atlas-connections.ts'
 import { AtlasFinder } from './AtlasFinder.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import { useRanking } from './useRanking.tsx'
@@ -189,6 +190,7 @@ export function PresentAtlas() {
     } else history.replaceState(null, '', url)
   }
   const other = byId.get(compare)
+  const related = country && statisticLink({ id, rate, code, year, other })
 
   const rank = useRanking()
   const ranks = ranked({ rows, code, year })
@@ -429,9 +431,9 @@ export function PresentAtlas() {
             {!map && <AtlasFinder section="world" id={id} countries={rows} />}
             <div className="country-alternatives">
               <a href="#profile">Statistics ↓</a>
-              <AtlasMenu active="world" id={id} year={year} short />
+              <AtlasMenu active="world" id={id} year={year} compare={compare} short />
               <a href={'/economy/profile/?country=' + id}>Economy →</a>
-              <a href={'/economy/?country=' + id}>Trade →</a>
+              <a href={'/economy/?country=' + id + (compare ? '&partner=' + compare : '')}>Trade →</a>
             </div>
           </div>
           <div className="country-stat">
@@ -474,6 +476,11 @@ export function PresentAtlas() {
             rows={rows}
             world={additive ? globalSeries[code] : undefined}
           />
+          {related && (
+            <div className="industry-links">
+              <a href={related.href}>{related.label} →</a>
+            </div>
+          )}
           <div className="chapter" id="profile">
             <h2>Country statistics</h2>
             <div role="group" aria-label="Country statistics units" className="atlas-units">

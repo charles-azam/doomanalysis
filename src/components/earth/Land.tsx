@@ -1,3 +1,4 @@
+import { activityLink } from '../../model/atlas-connections.ts'
 import { localMaps } from '../../model/atlas-period.ts'
 import { useMemo, useState } from 'react'
 import { useNearbySection } from './useNearbySection.ts'
@@ -168,6 +169,7 @@ function MarketFigures({ id, crop, name }: CropView) {
       }),
     ),
   )
+  const activity = hs === '1006' && activityLink({ slug: 'rice', id, year })
   const index = year - firstHarvest
   const pick = (n: number) => {
     set(n)
@@ -228,6 +230,7 @@ function MarketFigures({ id, crop, name }: CropView) {
       <div className="earth-ties">
         <a href={'/economy/?country=' + id + '&product=' + hs + '&flow=exports'}>{title} buyers →</a>
         <a href={'/economy/?country=' + id + '&product=' + hs + '&flow=imports'}>Suppliers →</a>
+        {activity && <a href={activity.href}>{activity.label} →</a>}
         <a download href={path}>
           Harvest & trade ↓
         </a>

@@ -90,7 +90,20 @@ function mentions({ input, labels, names }: { input: string; labels: CountryTerm
     ),
   }
 }
-const paired: Section[] = ['relations', 'migration', 'trade', 'dependencies', 'politics', 'world']
+// Only advertise a pair on charts that actually show the second country.
+function pairField({ key, target, place }: Entry) {
+  if (place) return
+  if (
+    key === 'world' ||
+    target.endsWith('#water-comparison') ||
+    target.endsWith('#land-comparison') ||
+    target.endsWith('#forest-comparison')
+  )
+    return 'compare'
+  if (key === 'politics') return 'peer'
+  if (key === 'population' && (target.startsWith('metric=') || target === '#population')) return 'partner'
+  if (['relations', 'migration', 'trade', 'dependencies'].includes(key)) return 'partner'
+}
 const corridors: Section[] = ['relations', 'migration', 'trade']
 function destination({
   entry,
@@ -136,8 +149,11 @@ function destination({
   ) {
     new URLSearchParams(positionSuffix({ query: old })).forEach((value, k) => q.set(k, value))
   }
-  if (other && other !== country && paired.includes(key) && !place)
-    q.set(key === 'politics' ? 'peer' : key === 'world' ? 'compare' : 'partner', other)
+  const pair = pairField(entry)
+  if (other && other !== country && pair) {
+    q.set(pair, other)
+    if (key === 'population') result.hash = 'population'
+  }
   if (third && key === 'relations' && (hash === 'resolution-register' || hash === 'votes')) q.set('rollPeer', third)
   if (same && corridors.includes(key) && corridors.includes(current.section)) {
     if (/^\d{4}$/.test(old.get('product') ?? '')) retain(['product'])
@@ -205,7 +221,7 @@ export function makeFinder(current: SearchContext) {
       if (phrase === 'water' && entry.target.endsWith('#peacemaking')) continue
       if (asked && entry.target.startsWith('crop=') && terms.some((t) => /^(irrig|yield|potential|rain)/.test(t)))
         continue
-      if (ids.length > 1 && (!paired.includes(key) || place)) continue
+      if (ids.length > 1 && !pairField(entry)) continue
       let score = 0
       let valid = true
       for (const term of terms) {
@@ -232,6 +248,7 @@ export function makeFinder(current: SearchContext) {
       if (asked && phrase === 'heat' && entry.target === 'risk=tmax35') score += 32
       if (phrase === 'drought' && entry.target === 'risk=spei03') score += 18
       if (asked && entry.target === '#history' && home === 'LBN' && !phrase) score += 16
+      if (ids.length > 1 && terms.length && key === 'population') score += 12
       if (ids.length > 1) score += key === 'relations' ? 8 : key === 'trade' ? 6 : key === 'migration' ? 3 : 0
       if (key === current.section) score += terms.length ? 1 : ids.length ? 0 : 8
       if (
@@ -245,10 +262,7 @@ export function makeFinder(current: SearchContext) {
       const href = destination({ entry, home, other, third, asked, continuing, url, current })
       if (!href) continue
       const name = place ? (names.get(place) ?? place) : label
-      const pair =
-        other && paired.includes(key) && !place
-          ? ' ↔ ' + (href.includes('rollPeer=') ? otherLabel : names.get(other))
-          : ''
+      const pair = other && pairField(entry) ? ' ↔ ' + (href.includes('rollPeer=') ? otherLabel : names.get(other)) : ''
       const datedTitle = !asked
         ? title
         : key === 'land' && href.endsWith('#harvest')

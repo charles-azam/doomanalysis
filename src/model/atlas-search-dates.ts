@@ -59,7 +59,7 @@ export function topicDate({ key, link, year }: { key: Section; link: URL; year: 
     case 'land':
       if (hash === '#harvest' || (!hash && q.has('crop') && q.get('field') === 'difference'))
         return datedPanel({ key, hash: '#harvest', year })
-      if (hash !== '#land-account') return
+      if (hash !== '#land-account' && hash !== '#land-comparison') return
       break
     case 'forests':
       if (hash === '#inventory' || hash === '#removals') return datedPanel({ key, hash, year })

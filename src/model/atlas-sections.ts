@@ -99,11 +99,13 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
     for (const k of ['poll', 'cabinet', 'caucus']) next.searchParams.delete(k)
   // Keep the other side of a comparison when the reader changes home country.
   // Choosing the counterpart itself switches sides.
-  for (const key of ['partner', 'peer']) {
+  for (const key of ['partner', 'peer', 'compare']) {
     const other = url.searchParams.get(key),
       original = url.searchParams.get('country')
     if (!other) continue
-    const annualComparison = key === 'partner' && url.pathname === '/societies/'
+    // On Exposure, "compare" chooses climate periods and is unrelated to the country.
+    if (key === 'compare' && !/^\/planet\/(water|land|forests)\/$/.test(url.pathname)) continue
+    const annualComparison = key === 'compare' || (key === 'partner' && url.pathname === '/societies/')
     if (!annualComparison && !/^\/societies\/(migration|relations|politics)\/$/.test(url.pathname)) {
       next.searchParams.delete(key)
       continue
@@ -134,6 +136,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       ...(id === 'FRA' && url.pathname === '/societies/communities/'
         ? ['#households', '#home-language', '#home-generations']
         : []),
+      '#population',
       '#age-profile',
       '#regions',
       '#cities',

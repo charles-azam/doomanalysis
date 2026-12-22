@@ -103,7 +103,7 @@ function Comparison({ data, selection: { family, current, year, metric, years },
                 </thead>
                 <tbody>
                   {sorted.map(({ key, name: label, value, share }) => {
-                    const path = sourcePath({ key, id })
+                    const path = sourcePath({ key, id, year })
                     return (
                       <tr key={key} className={key === code ? 'picked' : ''}>
                         <td>

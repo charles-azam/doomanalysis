@@ -386,7 +386,7 @@ export function historicalBudget({
     airborne: released > 0 ? (100 * air) / released : undefined,
   }
 }
-export function sourcePath({ key, id }: { key: string; id: string }) {
+export function sourcePath({ key, id, year }: { key: string; id: string; year?: number }) {
   const code = key.replace(/^(ch4|n2o)\./, '')
   const path: Record<string, string> = {
     coal: 'industries/coal',
@@ -409,7 +409,11 @@ export function sourcePath({ key, id }: { key: string; id: string }) {
     '3.C.6': 'industries/agriculture',
     '3.C.7': 'planet/land',
   }
-  return path[code]
-    ? '/' + path[code] + '/?country=' + id + (code === '3.C.7' ? '&crop=RCW' : code === 'oil' ? '&fuel=oil' : '')
-    : undefined
+  if (!path[code]) return
+  const root = '/' + path[code] + '/?country=' + id
+  if (code === '3.C.7')
+    return root + '&crop=RCW' + (year && year >= 2000 && year <= 2024 ? '&harvest=' + year + '#harvest' : '')
+  if (path[code] === 'planet/fuels')
+    return root + (code === 'oil' ? '&fuel=oil' : '') + (year && year >= 1980 && year <= 2025 ? '&year=' + year : '')
+  return root
 }

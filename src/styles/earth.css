@@ -458,9 +458,29 @@
   margin-bottom: 0.5rem;
   font-size: 1.11rem;
 }
-.earth-national + .earth-credit ~ .earth-series {
-  max-width: 44rem;
-  margin: 1.15rem auto;
+.earth-trends .trend-choice {
+  margin-top: 1rem;
+}
+.earth-trends .trend-choice label {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.earth-trends .trend-choice select {
+  width: 10rem;
+  min-width: 0;
+}
+@media (min-width: 801px) {
+  .earth-trends > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .earth-trends .earth-scroll {
+    flex-grow: 1;
+    height: 12.5rem;
+  }
 }
 @media (max-width: 800px) {
   .earth-national {

@@ -1,3 +1,4 @@
+import { activityLink } from '../model/atlas-connections.ts'
 import { useRanking } from './useRanking.tsx'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { coverage, formatEnergy as fmt } from '../model/energy.ts'
@@ -385,6 +386,7 @@ export function SectorAtlas({
                 : years
   const names = new Map(places.map((p) => [p.id, p.name]))
   const target = extra[id] ? 'WLD' : id
+  const activity = place && activityLink({ slug, id: target, year })
   const mineral = (
     {
       copper: 'copper',
@@ -472,6 +474,7 @@ export function SectorAtlas({
             </a>
           )}
           {(isPowerSector(slug) || slug === 'electricity') && <a href="#grid-week">Hourly grid ↓</a>}
+          {activity && <a href={activity.href}>{activity.label} →</a>}
           {related && <a href={sectorPath('energy', target)}>Energy →</a>}
         </div>
       </div>

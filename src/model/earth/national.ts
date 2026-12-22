@@ -1,6 +1,6 @@
 import type { MagnitudeScale } from '../map-scale.ts'
 import { keyPosition } from './field.ts'
-import { quantity, type Snapshot, type SeriesBook, type RecordValue } from './observations.ts'
+import { datasetFile, quantity, type Snapshot, type SeriesBook, type RecordValue, type Edition } from './observations.ts'
 export type Indicator = {
   name: string
   code?: string
@@ -69,6 +69,45 @@ export function longitudinal({
     baseline: metric.denominator ? data?.[metric.denominator]?.[year] : undefined,
     metric,
   })
+}
+
+export function comparisonCountry({
+  requested,
+  id,
+  countries,
+  book,
+  edition,
+}: {
+  requested: string | null
+  id: string
+  countries: { id: string; name: string }[]
+  book: string
+  edition: Pick<Edition, 'original'>
+}) {
+  if (!requested || requested === id) return
+  const place = countries.find((c) => c.id === requested)
+  if (!place) return
+  const url = Object.hasOwn(edition.original, place.id) ? datasetFile(book, place.id) : undefined
+  return { id: place.id, name: place.name, url }
+}
+
+// Keep a calendar slot for each year. Inventory surveys remain isolated dots,
+// and a missing denominator in one country leaves only that country's gap.
+export function historyPoints({
+  data,
+  years,
+  key,
+  metric,
+}: {
+  data?: SeriesBook
+  years: number[]
+  key: string
+  metric: Indicator
+}) {
+  const start = Math.min(...years)
+  const points = Array<number | undefined>(Math.max(...years) - start + 1).fill(undefined)
+  for (const year of years) points[year - start] = longitudinal({ data, year, key, metric })
+  return { start, points, observed: points.some((value) => value != null) }
 }
 const light = [230, 238, 205],
   deep = [22, 41, 77]

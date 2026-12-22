@@ -128,6 +128,57 @@ export type PopulationProfile = { local: PopulationTable; region: PopulationTabl
 export type PopulationBook = Record<string, PopulationTable>
 export type PopulationSeries = Record<string, number[]>
 
+type Country = { id: string; name: string }
+
+// An explicit year or region takes precedence over a partner carried from
+// trade or migration. Keep the pair in the URL for the return journey.
+export function ageComparison({
+  id,
+  countries,
+  query,
+}: {
+  id: string
+  countries: readonly Country[]
+  query: URLSearchParams
+}) {
+  const ages = query.get('ages')
+  const prior = years.find((y) => String(y) === ages)
+  const partner = query.get('partner')
+  const peer =
+    ages !== 'region' && prior == null && partner !== id ? countries.find((c) => c.id === partner) : undefined
+  return { peer, prior, value: peer?.id ?? String(prior ?? 'region') }
+}
+
+export function ageChoice({ value }: { value: string }) {
+  return /^[A-Z]{3}$/.test(value) ? { partner: value, ages: null } : { ages: value }
+}
+
+export function comparisonTables({
+  selection,
+  profile,
+  peer,
+  year,
+  trend,
+}: {
+  selection: ReturnType<typeof ageComparison>
+  profile: PopulationProfile
+  peer?: PopulationProfile
+  year: number
+  trend: Metric
+}) {
+  if (selection.peer) {
+    // Missing or loading country data must never be shown as a regional line.
+    const country = peer && { table: peer.local, label: selection.peer.name, year }
+    return { age: country, series: country }
+  }
+  const region = { table: profile.region, label: profile.region.name, year }
+  const previous = selection.prior
+  return {
+    age: previous == null ? region : { table: profile.local, label: String(previous), year: previous },
+    series: metrics[trend][1] === 'people' ? undefined : region,
+  }
+}
+
 export function isMetric(value?: string | null): value is Metric {
   return !!value && Object.hasOwn(metrics, value)
 }

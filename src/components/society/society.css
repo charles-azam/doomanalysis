@@ -54,7 +54,6 @@
 }
 .soc-row,
 .soc-readout,
-.soc-age-readout,
 .soc-rank-current,
 .soc-rank-head {
   display: flex;
@@ -301,10 +300,32 @@
   font-weight: bold;
   color: #102e27;
 }
-.soc-age-readout {
+.soc-age-select {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+}
+.soc-age-select select {
+  width: min(12rem, 44vw);
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.soc-data .soc-age-readout {
   font-size: 0.9rem;
   margin-top: 0.5rem;
-  gap: 0.22rem 0.5rem;
+}
+.soc-age-readout tbody th {
+  overflow-wrap: anywhere;
+}
+.soc-age-readout tbody tr + tr :is(th, a) {
+  color: var(--ocher);
+}
+.soc-age-readout small {
+  display: inline-block;
+  min-width: 3.6em;
+  font-size: 0.9em;
 }
 .soc-data table {
   width: 100%;
@@ -386,10 +407,8 @@
   .soc-data .soc-row .soc-measure {
     max-width: min(100%, 17rem);
   }
-  .soc-age-readout {
-    font-size: 0.94rem;
-    justify-content: flex-start;
-    gap: 0.3rem 1rem;
+  .soc-age-readout small {
+    display: block;
   }
   .soc-pyramid button {
     height: 1.42rem;

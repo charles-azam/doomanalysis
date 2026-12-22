@@ -1,5 +1,6 @@
 import type { Chapter } from '../../model/atlas-sections.ts'
 import { indicators } from './metrics.ts'
+import { landIndicators } from '../../model/earth/land.ts'
 import { waterIndicators } from '../../model/earth/water.ts'
 import { forestDisplay } from '../../model/earth/forests.ts'
 import { commodityNames } from '../../model/resources/minerals.ts'
@@ -186,6 +187,11 @@ export const directory: Directory = {
   land: [
     ['Harvested area & production', 'field=production', 'agriculture arable crops food grain'],
     ['Agricultural land use', '#land-account', 'arable pasture farmland farms cropland'],
+    ...Object.entries(landIndicators).map(([key, v]): Row => [
+      v.name,
+      'measure=' + key + '#land-comparison',
+      'land use hectares FAO ' + (v.note ?? ''),
+    ]),
     [
       'Suitable land after exclusions',
       'field=screen#screen',

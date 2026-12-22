@@ -1,18 +1,20 @@
-import { useState, type ReactNode } from 'react'
+import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { AtlasMap } from '../AtlasMap.tsx'
 import { useRanking } from '../useRanking.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import {
   annual,
+  comparisonCountry,
   countryScale,
+  historyPoints,
   labelFor,
-  longitudinal,
   reportingPlaces,
   type ReportingAreas,
   type Indicators,
 } from '../../model/earth/national.ts'
+import { updateSearch } from '../../model/earth/field.ts'
 import { datasetFile, type Snapshot, type SeriesBook, type Edition, quantity } from '../../model/earth/observations.ts'
-import Series from './Series.tsx'
+import Series, { type Line } from './Series.tsx'
 import { useJSON } from './useGrid.ts'
 export type NationalProps = DeskProps & {
   book: string
@@ -31,6 +33,86 @@ export type NationalProps = DeskProps & {
   groupTools?: ReactNode
   priorYear?: number
   showHistory?: boolean
+}
+
+function watchComparison(refresh: () => void) {
+  window.addEventListener('atlas-position', refresh)
+  window.addEventListener('popstate', refresh)
+  return () => {
+    window.removeEventListener('atlas-position', refresh)
+    window.removeEventListener('popstate', refresh)
+  }
+}
+const comparisonId = () => new URLSearchParams(location.search).get('compare')
+
+type TrendProps = Pick<NationalProps, 'id' | 'countries' | 'edition' | 'current' | 'years' | 'year' | 'series'> & {
+  metric: Indicators[string]
+  source: string
+  other: ReturnType<typeof comparisonCountry>
+  pick: (year: number) => void
+}
+
+function NationalTrend(props: TrendProps) {
+  const { id, countries, other, edition, current, years, year, series, metric, source, pick } = props
+  const result = useJSON<SeriesBook>(other?.url)
+  const name = countries.find((c) => c.id === id)?.name ?? id
+  const home = historyPoints({ data: series, years, key: current, metric })
+  const lines: Line[] = [{ label: name, points: home.points, color: '#11695f', href: source, digits: 3 }]
+  const missing = (country: string) => country + ' · No observations for this measure.'
+  const notices = []
+  if (!home.observed && (series || !edition.original[id])) notices.push(missing(name))
+  if (other) {
+    const peer = historyPoints({ data: result?.value, years, key: current, metric })
+    if (peer.observed) {
+      lines.push({ label: other.name, points: peer.points, color: '#805331', dashed: true, href: source, digits: 3 })
+    } else if (result?.failed) notices.push(other.name + ' · Series unavailable.')
+    else if (other.url && !result) notices.push('Loading ' + other.name + '…')
+    else notices.push(missing(other.name))
+  }
+  function compare(value: string) {
+    updateSearch({ compare: value || undefined })
+    window.dispatchEvent(new Event('atlas-position'))
+  }
+  return (
+    <>
+      <div className="earth-field-tools trend-choice">
+        <label>
+          Compare with
+          <select
+            aria-label="Compare with"
+            className="earth-choose"
+            value={other?.id ?? ''}
+            onChange={(e) => compare(e.target.value)}
+          >
+            <option value="">None</option>
+            {countries.map((c) =>
+              c.id === id ? null : (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
+        <span className="sub" role="status" style={{ margin: 0 }}>
+          {notices.join(' ')}
+        </span>
+      </div>
+      {(home.observed || lines.length > 1) && (
+        <Series
+          selectOnClick
+          title={metric.name}
+          unit={metric.unit}
+          active={year}
+          pick={pick}
+          dates={years}
+          lines={lines}
+          start={home.start}
+          compact
+        />
+      )}
+    </>
+  )
 }
 
 export function NationalMap({
@@ -78,6 +160,10 @@ export function NationalMap({
     }
   })
   const rows = marks.filter((m) => m.id === m.reporter)
+  const requested = useSyncExternalStore(watchComparison, comparisonId, () => null)
+  const comparisonRow = showHistory
+    ? comparisonCountry({ requested, id: reporter, countries: rows, book, edition })
+    : undefined
   const count = rows.filter((m) => m.value != null).length
   const clean = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const sorted = order
@@ -85,11 +171,6 @@ export function NationalMap({
     .filter((r) => clean(r.searchTerms).includes(clean(query.trim())))
   const scale = countryScale(metric)
   const selected = marks.find((m) => m.id === id)
-  const first = Math.min(...years),
-    end = Math.max(...years)
-  const points = Array.from({ length: end - first + 1 }, (_, i) =>
-    longitudinal({ data: series, key: current, year: first + i, metric }),
-  )
   function selectYear(v: number) {
     const next = years.reduce((a, b) => (Math.abs(a - v) <= Math.abs(b - v) ? a : b))
     change(current, next)
@@ -131,15 +212,33 @@ export function NationalMap({
           Source ↗
         </a>
       </p>
-      <div className="earth-national">
-        <AtlasMap
-          marks={marks}
-          chosen={id}
-          onPick={choose}
-          title={metric.name + ' in ' + year}
-          interactive
-          scale={scale}
-        />
+      <div className={showHistory ? 'earth-national earth-trends' : 'earth-national'}>
+        <div>
+          {' '}
+          <AtlasMap
+            marks={marks}
+            chosen={id}
+            onPick={choose}
+            title={metric.name + ' in ' + year}
+            interactive
+            scale={scale}
+          />
+          {showHistory && (
+            <NationalTrend
+              other={comparisonRow}
+              id={reporter}
+              countries={rows}
+              edition={edition}
+              current={current}
+              metric={metric}
+              year={year}
+              years={years}
+              series={series}
+              source={href(current, year)}
+              pick={selectYear}
+            />
+          )}
+        </div>
         <div>
           <div className="earth-current">
             <strong>{identity?.name}</strong>
@@ -234,6 +333,11 @@ export function NationalMap({
             {groups?.[id] ? reporter + ' source' : identity?.name} series ↓
           </a>
         )}
+        {comparisonRow?.url && (
+          <a href={comparisonRow.url} download>
+            {comparisonRow.name} series ↓
+          </a>
+        )}
       </div>
       <details className="earth-method">
         <summary>Source flags and coverage</summary>
@@ -255,19 +359,6 @@ export function NationalMap({
           Each end colour includes values beyond the last mark. The key stays fixed across years.
         </p>
       </details>
-      {showHistory && points.some((p) => p != null) && (
-        <Series
-          selectOnClick
-          title={metric.name}
-          unit={metric.unit}
-          active={year}
-          pick={selectYear}
-          dates={years}
-          lines={[{ points, color: '#11695f', label: identity?.name ?? id, href: href(current, year), digits: 3 }]}
-          start={first}
-          compact
-        />
-      )}
     </section>
   )
 }

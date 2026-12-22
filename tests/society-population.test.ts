@@ -7,8 +7,12 @@ import { population } from '../src/data/atlas/society/population.ts'
 import { reading, populationLayer } from '../src/model/earth/field.ts'
 import { missingColor } from '../src/model/map-scale.ts'
 import { figure, keyedScale, share } from '../src/model/society/figures.ts'
+import { stockReturn } from '../src/model/society/links.ts'
 import {
+  ageChoice,
+  ageComparison,
   ageRows,
+  comparisonTables,
   firstYear,
   isMetric,
   metricIds,
@@ -80,6 +84,70 @@ test('each map covers 221 economies and every published value fits its fixed num
         id + ' · ' + metric,
       )
     }
+  }
+})
+
+test('A paired age pyramid and national trend share one reference country and observation year', async () => {
+  const countries = profiles().map(({ params: { id } }) => ({ id, name: population[id].name }))
+  const query = new URLSearchParams('country=DNK&partner=SWE&metric=fertility&year=2020')
+  const selection = ageComparison({ id: 'DNK', countries, query })
+  const get = async (id: string) => (await age({ params: { id } }).json()) as PopulationProfile
+  const profile = await get('DNK')
+  const peer = await get('SWE')
+  assert.equal(selection.value, 'SWE')
+  const loading = comparisonTables({ profile, selection, year: 2020, trend: 'fertility' })
+  assert.equal(loading.age, undefined)
+  assert.equal(loading.series, undefined)
+  const pair = comparisonTables({ profile, selection, year: 2020, trend: 'fertility', peer })
+  assert.equal(pair.age?.label, 'Sweden')
+  assert.equal(pair.series?.table, peer.local)
+  assert.equal(pair.age?.table, pair.series?.table)
+  assert.equal(pair.series?.table.stats.fertility[2020 - firstYear], 1.6705)
+  assert.equal(profile.local.stats.fertility[2020 - firstYear], 1.6777)
+  const adults = ageRows(pair.age!)[14]
+  assert.equal(adults.label, '30–34')
+  assert.equal(adults.male, 373_055)
+  assert.equal(adults.female, 354_870)
+  assert.equal(adults.maleShare, (100 * 373_055) / 10_353_686)
+  const people = comparisonTables({ profile, selection, year: 1950, trend: 'population', peer })
+  assert.equal(people.series?.table.stats.population.length, years.length)
+  assert.equal(people.age?.year, 1950)
+  assert.equal(people.series?.label, 'Sweden')
+  for (const { id } of countries) {
+    query.set('partner', id)
+    const linked = ageComparison({ id: 'DNK', countries, query })
+    assert.equal(linked.peer?.id, id === 'DNK' ? undefined : id)
+  }
+})
+
+test('Explicit regional and historical comparisons preserve the migration partner without fetching it', () => {
+  const id = 'DNK'
+  const countries = [id, 'SWE'].map((id) => ({ id, name: population[id].name }))
+  const profile = { local: population[id], region: population[population[id].region] }
+  const query = new URLSearchParams('partner=SWE&year=2020&product=2709&flow=imports')
+  for (const value of ['region', '1980']) {
+    const updates = ageChoice({ value })
+    assert.deepEqual(updates, { ages: value })
+    query.set('ages', value)
+    const selection = ageComparison({ id, countries, query })
+    assert.equal(selection.peer, undefined)
+    assert.equal(selection.value, value)
+    const view = comparisonTables({ profile, selection, year: 2020, trend: 'fertility' })
+    assert.equal(view.age?.table, value === '1980' ? profile.local : profile.region)
+    assert.equal(view.age?.year, value === '1980' ? 1980 : 2020)
+    assert.equal(view.series?.table, profile.region)
+    assert.equal(comparisonTables({ profile, selection, year: 2020, trend: 'population' }).series, undefined)
+    const back = new URL(stockReturn({ id, query }).href, 'https://doomanalysis.com').searchParams
+    assert.equal(back.get('partner'), 'SWE')
+    assert.equal(back.get('popAges'), value)
+    assert.equal(back.get('product'), '2709')
+  }
+  assert.deepEqual(ageChoice({ value: 'SWE' }), { partner: 'SWE', ages: null })
+  for (const invalid of ['DNK', 'WLD', 'ZZZ', '../FRA']) {
+    const input = new URLSearchParams({ partner: invalid, ages: '2100' })
+    const selection = ageComparison({ id, countries, query: input })
+    assert.equal(selection.peer, undefined)
+    assert.equal(selection.value, 'region')
   }
 })
 

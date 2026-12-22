@@ -6,12 +6,16 @@ export function AtlasMenu({
   short = false,
   where = '',
   year = 0,
+  compare = '',
+  statistics = '',
 }: {
   active: Book | 'world'
   id: string
   short?: boolean
   where?: string
   year?: number
+  compare?: string
+  statistics?: string
 }) {
   return (
     <nav className="atlas-books" aria-label="World atlas">
@@ -31,7 +35,17 @@ export function AtlasMenu({
           <a
             key={key}
             href={
-              '/' + key + '/' + (id ? '?country=' + id + (key === 'world' ? '' : where) + yearSuffix({ to, year }) : '')
+              '/' +
+              key +
+              '/' +
+              (id
+                ? '?country=' +
+                  id +
+                  (key === 'world'
+                    ? statistics
+                    : where + (key === 'societies' && compare ? '&partner=' + compare : '')) +
+                  yearSuffix({ to, year })
+                : '')
             }
           >
             {books[key]}

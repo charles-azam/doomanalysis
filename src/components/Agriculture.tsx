@@ -1,3 +1,4 @@
+import { activityLink } from '../model/atlas-connections.ts'
 import { useRanking } from './useRanking.tsx'
 import { cropHref } from '../model/earth/land.ts'
 import { useEffect, useRef, useState } from 'react'
@@ -222,6 +223,8 @@ function Detail({
   }
   const harvest = id ? rows.get(id)?.harvest : data.world
   const name = id ? places[id].name : 'World'
+  const activity =
+    id && places[id].inAtlas && data.code === '1006' && activityLink({ slug: 'rice', id, year: productYear })
   return (
     <>
       <div className="crop-map duo">
@@ -297,7 +300,9 @@ function Detail({
         )}
       </div>
       <div className="crop-line farm-input-link">
-        <span>{name} · Farm inputs</span>
+        <span>
+          {name} · Farm {activity ? 'inputs & emissions' : 'inputs'}
+        </span>
         {id && places[id].inAtlas && <a href={cropHref({ id, product: data.code })}>Land & crops →</a>}
         {id && places[id].inAtlas && (
           <a href={'/planet/water/?country=' + id + '&measure=4250#account'}>Water account →</a>
@@ -312,6 +317,7 @@ function Detail({
         >
           Fertilizer use per hectare →
         </a>
+        {activity && <a href={activity.href}>{activity.label} →</a>}
       </div>
       <Corridors data={data} id={id} places={places} />
       {harvest ? (

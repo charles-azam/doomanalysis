@@ -1,3 +1,4 @@
+import { activityLink } from '../model/atlas-connections.ts'
 import { useRanking } from './useRanking.tsx'
 import { useEffect, useMemo, useState } from 'react'
 import { Breakdown, SeriesChart, RankedMap } from './IndustryCharts.tsx'
@@ -171,6 +172,7 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
   })
   const partner = (code: string) => '/economy/?country=' + id + '&product=' + code + '&flow=imports'
   const query = place ? '?country=' + id : ''
+  const activity = place && activityLink({ slug: isOil ? 'oil' : 'energy', id, year: energyYear })
   return (
     <section className="energy-atlas" id="balance">
       <div className="en-line en-top">
@@ -201,6 +203,7 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
           ) : (
             <a href={'/planet/energy/' + query}>Resource potential →</a>
           )}
+          {activity && <a href={activity.href}>{activity.label} →</a>}
           <a href={'/industries/' + (isOil ? 'energy/' : 'oil/') + query + (place && isOil ? '#balance' : '')}>
             {isOil ? 'Energy' : 'Oil'} →
           </a>
