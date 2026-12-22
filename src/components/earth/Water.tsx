@@ -5,7 +5,9 @@ import {
   waterDefinitions,
   waterData,
   waterIndicators,
-  waterStress,
+  dependenceInputs,
+  dependencyDefinition,
+  waterExpression,
   withdrawalDefinitions,
   withdrawalRows,
   stressDefinition,
@@ -75,10 +77,10 @@ const groups = [
 function Accounts({ records, year, id, name }: { records: SeriesBook; year: number; id: string; name: string }) {
   const at = (code: string) => records[code]?.[year]
   const percent = (code: string) => (at(code) ? quantity(at(code)![0], 4) + '%' : '—')
-  const ratio = waterStress({ records, year })
-  const status = at('4550')?.[0]
-  const shared = ratio && status != null && Math.abs(status - ratio.stress) < 0.1
-  const ratioYear = at('4192')
+  const ratio = waterExpression({ at, key: '4192' })
+  const stress = waterExpression({ at, key: '4550' })
+  const inputs = ratio ? dependenceInputs({ at }) : undefined
+  const external = at('4182')?.[0]
   const rows = withdrawalRows({ records, year })
   const differs = rows && Math.abs(rows.sum - rows.total) > Math.max(0.0001, Math.abs(rows.total) * 0.001)
   return (
@@ -89,31 +91,14 @@ function Accounts({ records, year, id, name }: { records: SeriesBook; year: numb
           <b>
             <a href={annualSource('4192', year)}>{percent('4192')}</a>
           </b>
-          <small>
-            {ratioYear &&
-            at('4182') &&
-            at('4188') &&
-            at('4188')![0] > 0 &&
-            Math.abs((at('4182')![0] / at('4188')![0]) * 100 - ratioYear[0]) < 0.05
-              ? quantity(at('4182')![0], 5) + ' external ÷ ' + quantity(at('4188')![0], 5) + ' renewable'
-              : 'FAO dependency ratio'}
-          </small>
+          <small>{ratio ? ratio + ' × 100' : 'FAO dependency ratio'}</small>
         </div>
         <div>
           <h3>Water stress</h3>
           <b>
             <a href={annualSource('4550', year)}>{percent('4550')}</a>
           </b>
-          <small>
-            {shared
-              ? quantity(ratio.freshwater, 5) +
-                ' ÷ (' +
-                quantity(ratio.renewable, 5) +
-                ' − ' +
-                quantity(ratio.eco, 5) +
-                ')'
-              : 'Freshwater ÷ available renewables'}
-          </small>
+          <small>{stress ? stress + ' × 100' : 'Freshwater ÷ available renewables'}</small>
         </div>
         <div>
           <h3>Per person</h3>
@@ -161,6 +146,14 @@ function Accounts({ records, year, id, name }: { records: SeriesBook; year: numb
           {fileNames[id] ?? name} · all values ↓
         </a>
       </div>
+      {inputs && external != null && Math.abs(external - inputs.inflow) > 0.00001 && (
+        <p className="sub">
+          <a href={dependencyDefinition}>External dependence</a> uses{' '}
+          <a href={datasetFile('water', id)}>{quantity(inputs.inflow, 6)} km³/yr</a> of accounted inflow. Net external
+          supply after downstream commitments is <a href={annualSource('4182', year)}>{quantity(external, 6)} km³/yr</a>
+          .
+        </p>
+      )}
       {id === 'EGY' && at('4159')?.[0] === 84 && at('4164')?.[0] === 55.5 && (
         <div className="earth-water-egypt">
           <b>The Nile at Egypt’s border</b>
@@ -191,6 +184,20 @@ function Accounts({ records, year, id, name }: { records: SeriesBook; year: numb
             . The reported <a href={annualSource('4253', year)}>withdrawal total is {quantity(rows.total, 5)} km³</a>.
             They measure different stages, including plant production and direct reuse. The difference does not measure
             losses.
+          </p>
+        )}
+        <p>
+          <a href={dependencyDefinition}>FAO’s dependency ratio</a> measures the share originating outside the country,
+          before allocations downstream. We check it against accounted inflow divided by the sum of that inflow and
+          internal supply. <a href={waterDefinitions}>Border river flows</a> already enter the surface component.
+        </p>
+        {inputs && (
+          <p>
+            {year} · <a href={annualSource('4164', year)}>{quantity(inputs.surface, 6)} surface</a>
+            {inputs.groundwater < 0 ? ' − ' : ' + '}
+            <a href={annualSource('4452', year)}>{quantity(Math.abs(inputs.groundwater), 6)} groundwater</a> ={' '}
+            {quantity(inputs.inflow, 6)} km³/yr of accounted inflow. Internal supply ·{' '}
+            <a href={annualSource('4157', year)}>{quantity(inputs.internal, 6)} km³/yr</a>.
           </p>
         )}
         <p>
@@ -293,6 +300,10 @@ export default function Water(props: DeskProps) {
         year={year}
         current={current}
         href={annualSource}
+        formula={({ row, key }) => {
+          const expression = waterExpression({ at: (code) => row[code], key })
+          return expression ? 'Flows in km³/yr · ' + expression + ' × 100' : undefined
+        }}
         change={select}
         series={records}
       />

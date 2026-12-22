@@ -258,3 +258,29 @@ https://gml.noaa.gov/aggi/aggi.html
 https://gml.noaa.gov/aggi/AGGI_Table.csv
 https://gml.noaa.gov/aggi/NOAA_MoleFractions_2026.csv
 Annual mole fractions combine measurements with historical records. The table keeps effective radiative forcing in W/m² for six reported groups, the separately rounded total, the greenhouse gas index relative to 1990 and the equivalent CO₂ concentration. CO₂, CH₄ and N₂O dry-air mole fractions use ppm, ppb and ppb respectively. These atmospheric abundances are distinct from annual emission rates.
+
+European timber accounts · timber.json
+Eurostat, 17 December 2026 releases of FOR_VOL_EFA and FOR_AREA_EFA. Data adapted by Doom Analysis.
+https://doi.org/10.2908/FOR_VOL_EFA
+https://doi.org/10.2908/FOR_AREA_EFA
+https://ec.europa.eu/eurostat/cache/metadata/en/for_eaf_esms.htm
+The atlas maps the reporting codes in codes to 33 countries. Rows group year, supply class and measure. FOR covers all forests, FAWS forest available for wood supply and FNAWS forest unavailable for wood supply. Each value carries the status supplied by Eurostat. AREA is closing area in thousand hectares. Volume series are in thousand cubic metres. The site divides by 1,000 for million hectares and million m³.
+Opening stock plus net increment less removals and irretrievable losses plus reclassifications and the balancing item gives closing stock. A stock change can have the opposite sign from increment less removals. The chart compares like classes within a country and year. It omits shares with a numerator above the reported total and ratios with a zero or missing base. The published rows remain available.
+
+Texas water allocations · texas.json
+Texas Water Development Board, 2027 State Water Plan, data summary workbook v1.
+https://www.twdb.texas.gov/waterplanning/data/rwp-database/doc/2027StateWaterPlanDataSummaryWorkbook_v1.zip
+https://www.twdb.texas.gov/waterplanning/rwp/planningdocu/2026/projectdocs/2026RWP_ExhibitD.pdf#page=48
+2024 county outlines adapted from the US Census Bureau cartographic boundary files.
+https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip
+The six array positions refer to 2030, 2040, 2050, 2060, 2070 and 2080. Each is a plan for meeting drought demand in that decade. County maps show receiving areas. Volumes come only from the workbook's 10,910 recommendations on tab 7. The 3,013 projects and the many-to-many links from tabs 8 and 9 describe infrastructure. They add no volume to the curve. Use the row fields to locate records.
+One acre-foot is 1,233.48183754752 m³. Multiply annual acre-feet by this factor for m³/yr, and divide 2023 dollars per acre-foot by the same factor for dollars per m³. The price test uses unrounded values above zero. The curve excludes zero-price entries and identifies their volume separately. The five classes keep supply, conservation, storage and recharge, non-potable reuse, and other strategies separate. Excluding one shared project removes its linked allocations within the selected class, recipient, decade and price ceiling. This tests the dependence on that project. Actual completion, independent feasibility, reliability at a user's tap and retail tariffs remain unknown.
+
+Further sources
+Water storage, reservoirs and wells https://doomanalysis.com/atlas/earth/storage/readme.txt
+
+Checking AQUASTAT percentages
+https://www.fao.org/aquastat/en/overview/methodology/water-resources/
+https://www.fao.org/faoterm/viewentry/en/?entryId=100431
+The published observations retain their AQUASTAT codes, units and flags. The check on external dependence (4192) adds accounted surface inflow (4164) to accounted groundwater inflow (4452). Border river inflow already enters the surface account. Divide the sum by itself plus internal renewable supply (4157), then multiply by 100. In 718 of 10,572 reproducible country-years this inflow differs from net external supply (4182). Some downstream commitments can make net external supply negative.
+The stress check (4550) divides freshwater withdrawals (4263) by renewable supply (4188) less environmental flows (4549), then multiplies by 100. There are 5,539 comparisons with the required inputs. Both checks require a positive denominator and agreement to within 0.005 percentage points before showing arithmetic. The remaining percentages keep the agency's value with no imputed inputs. The map shows internal renewable water per person (4158) separately from total renewable water per person (4190).

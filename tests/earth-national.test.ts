@@ -3,7 +3,7 @@ import test from 'node:test'
 import { loadBook } from '../src/model/earth/archive.ts'
 import { forestDisplay, inventory } from '../src/model/earth/forests.ts'
 import { landIndicators } from '../src/model/earth/land.ts'
-import { comparisonCountry, historyPoints } from '../src/model/earth/national.ts'
+import { comparisonCountry, historyPoints, ratioExpression } from '../src/model/earth/national.ts'
 import { waterIndicators } from '../src/model/earth/water.ts'
 
 test('only an explicit, different, listed country with a series gets a comparison download', () => {
@@ -44,7 +44,10 @@ test('each national trend uses its own denominator, preserves zero and leaves mi
 test('sparse forest comparisons retain every calendar gap while roundwood keeps annual observations', () => {
   const forest = loadBook('forest')
   const years = inventory('area').dates
-  for (const [country, last] of [['FRA', 17.795], ['GBR', 3.278]] as const) {
+  for (const [country, last] of [
+    ['FRA', 17.795],
+    ['GBR', 3.278],
+  ] as const) {
     const trend = historyPoints({ data: forest[country], years, metric: forestDisplay.area, key: 'area' })
     assert.equal(trend.start, 1990)
     assert.equal(trend.points.length, 36)
@@ -62,4 +65,30 @@ test('sparse forest comparisons retain every calendar gap while roundwood keeps 
   })
   assert.equal(wood.start, 1961)
   assert.equal(wood.points.filter((v) => v != null).length, 65)
+})
+
+test('share arithmetic distinguishes hectares, carbon and population and never divides by missing or zero', () => {
+  const edition = {
+    variables: {
+      area: ['Area', '1000 ha'],
+      land: ['Land', '1000 ha'],
+      mass: ['Emissions', 'Mt CO₂'],
+      population: ['Population', 'million people'],
+    },
+  }
+  const ratio = (n: number, d: number, carbon = false) =>
+    ratioExpression({
+      metric: { ...landIndicators.cropShare, denominator: carbon ? 'population' : 'land', factor: carbon ? 1 : 100 },
+      code: carbon ? 'mass' : 'area',
+      edition,
+      row: { area: [n, 'A'], land: [d, 'A'], mass: [n, 'A'], population: [d, 'A'] },
+    })
+  assert.equal(ratio(17898, 53895), '17.898 Mha ÷ 53.895 Mha × 100')
+  assert.equal(ratio(0, 230), '0 Mha ÷ 0.23 Mha × 100')
+  assert.equal(ratio(0, 0), undefined)
+  assert.equal(ratio(1, 2, true), '1 Mt CO₂ ÷ 2 million people')
+  assert.equal(
+    ratioExpression({ row: { area: [0, 'A'] }, metric: landIndicators.cropShare, code: 'area', edition }),
+    undefined,
+  )
 })

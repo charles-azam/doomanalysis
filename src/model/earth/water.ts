@@ -1,6 +1,6 @@
 import type { Coordinate } from './field.ts'
 import type { Indicators } from './national.ts'
-import { quantity, type SeriesBook } from './observations.ts'
+import { quantity, type SeriesBook, type RecordValue } from './observations.ts'
 export const waterSubjects = {
   pre: 'Annual precipitation',
   balance: 'Climatic water balance',
@@ -40,7 +40,12 @@ export const waterIndicators: Indicators = {
     ticks: [0, 10, 25, 50, 100, 250, 1000, 4000],
     note: 'Freshwater withdrawals ÷ renewable supply after environmental flows',
   },
-  '4192': { name: 'External dependence', unit: '%', ticks: [0, 20, 40, 60, 80, 100], note: 'FAO dependency ratio' },
+  '4192': {
+    name: 'External dependence',
+    unit: '%',
+    ticks: [0, 20, 40, 60, 80, 100],
+    note: 'Accounted inflow ÷ (inflow + internal supply)',
+  },
   '4190': {
     name: 'Renewable supply per person',
     unit: 'm³/person/yr',
@@ -75,12 +80,46 @@ export const waterIndicators: Indicators = {
 export function annualSource(key: string, year: number) {
   return query + '&area=World&variable=' + key + '&year=' + year + '&type=country'
 }
-export function waterStress({ records, year }: { records: SeriesBook; year: number }) {
-  const freshwater = records['4263']?.[year]?.[0],
-    eco = records['4549']?.[year]?.[0],
-    renewable = records['4188']?.[year]?.[0]
+export const dependencyDefinition = 'https://www.fao.org/faoterm/viewentry/en/?entryId=100431'
+type Reading = (code: string) => RecordValue | undefined
+// Match AQUASTAT 4192 to its components. Border rivers are already included
+// in 4164. Using 4182 after downstream allocations can even reverse the sign.
+export function dependenceInputs({ at }: { at: Reading }) {
+  const surface = at('4164')?.[0],
+    groundwater = at('4452')?.[0],
+    internal = at('4157')?.[0]
+  if (surface == null || groundwater == null || internal == null) return
+  const inflow = surface + groundwater
+  const basis = inflow + internal
+  if (basis <= 0 || inflow < 0 || internal < 0) return
+  return { surface, groundwater, internal, inflow, basis, ratio: (100 * inflow) / basis }
+}
+function stressInputs({ at }: { at: Reading }) {
+  const freshwater = at('4263')?.[0],
+    eco = at('4549')?.[0],
+    renewable = at('4188')?.[0]
   if (freshwater == null || eco == null || renewable == null || renewable <= eco) return
   return { freshwater, eco, renewable, stress: (100 * freshwater) / (renewable - eco) }
+}
+export function waterStress({ records, year }: { records: SeriesBook; year: number }) {
+  return stressInputs({ at: (code) => records[code]?.[year] })
+}
+// The published percentage always wins. Show arithmetic only where the
+// inputs agree within half a hundredth of a percentage point.
+export function waterExpression({ at, key }: { at: Reading; key: string }) {
+  const published = at(key)?.[0]
+  if (published == null) return
+  const n = (v: number) => quantity(v, 6)
+  if (key === '4192') {
+    const d = dependenceInputs({ at })
+    if (d && Math.abs(published - d.ratio) < 0.005)
+      return n(d.inflow) + ' ÷ (' + n(d.inflow) + ' + ' + n(d.internal) + ')'
+  }
+  if (key === '4550') {
+    const s = stressInputs({ at })
+    if (s && Math.abs(published - s.stress) < 0.005)
+      return n(s.freshwater) + ' ÷ (' + n(s.renewable) + ' − ' + n(s.eco) + ')'
+  }
 }
 // The last row is production at a plant. The five entries can be
 // compared to withdrawals but do not constitute a closed water balance.

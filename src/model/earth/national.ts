@@ -1,6 +1,13 @@
 import type { MagnitudeScale } from '../map-scale.ts'
 import { keyPosition } from './field.ts'
-import { datasetFile, quantity, type Snapshot, type SeriesBook, type RecordValue, type Edition } from './observations.ts'
+import {
+  datasetFile,
+  quantity,
+  type Snapshot,
+  type SeriesBook,
+  type RecordValue,
+  type Edition,
+} from './observations.ts'
 export type Indicator = {
   name: string
   code?: string
@@ -146,6 +153,26 @@ export function countryScale({ ticks, unit }: Indicator): MagnitudeScale {
     })),
     gradient: 'linear-gradient(to right,' + tones.map((v) => 'rgb(' + v.join(',') + ')').join(',') + ')',
   }
+}
+export function ratioExpression({
+  row,
+  metric,
+  code,
+  edition,
+}: {
+  row: Snapshot[string]
+  metric: Indicator
+  code: string
+  edition: Pick<Edition, 'variables'>
+}) {
+  const base = metric.denominator
+  if (!base || !row[code] || !row[base] || row[base][0] <= 0) return
+  const term = (k: string) => {
+    const unit = edition.variables[k][1]
+    const amount = row[k][0]
+    return unit === '1000 ha' ? quantity(amount / 1000, 6) + ' Mha' : quantity(amount, 6) + ' ' + unit
+  }
+  return term(code) + ' ÷ ' + term(base) + ((metric.factor ?? 1) === 1 ? '' : ' × ' + metric.factor)
 }
 export function labelFor({ value, unit }: { value?: number; unit: string }) {
   return value == null ? '—' : quantity(value, 4) + (unit === '%' ? '%' : ' ' + unit)

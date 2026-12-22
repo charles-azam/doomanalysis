@@ -7,6 +7,8 @@ import { coverLayer } from '../src/model/earth/cover.ts'
 import { assetRows, loadBook } from '../src/model/earth/archive.ts'
 import { measure, annual, countryScale } from '../src/model/earth/national.ts'
 import {
+  dependenceInputs,
+  waterExpression,
   annualEnergy,
   plantDefaults,
   productionRate,
@@ -93,7 +95,9 @@ test('AQUASTAT country and yearly extracts reconcile with metadata and SDG 6.4.2
   )
   assert.equal(Object.keys(snapshots).length, 63)
   const counts: Record<string, number> = {}
-  let matches = 0
+  let matches = 0,
+    dependencyChecks = 0,
+    otherBasis = 0
   for (const [id, records] of Object.entries(book)) {
     assert.ok(meta.original[id])
     for (const [code, years] of Object.entries(records)) {
@@ -101,6 +105,19 @@ test('AQUASTAT country and yearly extracts reconcile with metadata and SDG 6.4.2
         assert.ok(Number.isFinite(value[0]) && meta.flags[value[1]])
         assert.deepEqual(snapshots[date][id][code], value)
         counts[code] = (counts[code] ?? 0) + 1
+        if (code === '4192' || code === '4550') {
+          const at = (k: string) => snapshots[date][id][k]
+          const expression = waterExpression({ key: code, at })
+          if (code === '4192') {
+            const q = dependenceInputs({ at })
+            if (q) {
+              assert.ok(expression)
+              assert.ok(Math.abs(value[0] - q.ratio) < 0.005)
+              dependencyChecks++
+              if (Math.abs(q.inflow - at('4182')[0]) > 0.00001) otherBasis++
+            } else assert.equal(expression, undefined)
+          } else assert.equal(!!expression, !!waterStress({ records, year: Number(date) }))
+        }
         if (code === '4550') {
           const ratio = waterStress({ records, year: Number(date) })
           if (ratio) {
@@ -114,6 +131,19 @@ test('AQUASTAT country and yearly extracts reconcile with metadata and SDG 6.4.2
   assert.equal(Object.keys(counts).length, 41)
   for (const [code, n] of Object.entries(counts)) assert.equal(n, meta.variables[code][5])
   assert.equal(matches, 5539)
+  assert.equal(dependencyChecks, 10572)
+  assert.equal(otherBasis, 718)
+  assert.equal(waterExpression({ at: (k) => snapshots[2023].IND[k], key: '4192' }), '635.2 ÷ (635.2 + 1,446)')
+  assert.equal(waterExpression({ at: (k) => snapshots[2023].LBN[k], key: '4192' }), '0.038 ÷ (0.038 + 4.8)')
+  assert.equal(waterExpression({ at: (k) => snapshots[2023].EGY[k], key: '4550' }), '62 ÷ (57.5 − 2.6)')
+  assert.equal(
+    waterExpression({ at: (k) => (k === '4192' ? [10, 'A'] : snapshots[2023].IND[k]), key: '4192' }),
+    undefined,
+  )
+  assert.equal(
+    waterExpression({ at: (k) => (k === '4452' ? undefined : snapshots[2023].IND[k]), key: '4192' }),
+    undefined,
+  )
   assert.deepEqual(snapshots[2023].EGY['4159'], [84, 'I'])
   assert.deepEqual(snapshots[2023].EGY['4164'], [55.5, 'I'])
   assert.equal(snapshots[2023].EGY['4263'][0], 62)

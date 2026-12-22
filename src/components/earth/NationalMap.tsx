@@ -9,6 +9,7 @@ import {
   historyPoints,
   labelFor,
   reportingPlaces,
+  ratioExpression,
   type ReportingAreas,
   type Indicators,
 } from '../../model/earth/national.ts'
@@ -33,6 +34,7 @@ export type NationalProps = DeskProps & {
   groupTools?: ReactNode
   priorYear?: number
   showHistory?: boolean
+  formula?: (args: { row: Snapshot[string]; key: string }) => string | undefined
 }
 
 function watchComparison(refresh: () => void) {
@@ -135,6 +137,7 @@ export function NationalMap({
   groupTools,
   priorYear,
   showHistory = true,
+  formula,
 }: NationalProps) {
   const order = useRanking('value')
   const [query, filter] = useState('')
@@ -170,7 +173,9 @@ export function NationalMap({
     .sort(rows, { name: (r) => r.name, value: (r) => r.value, flag: (r) => r.flag, previous: (r) => r.previous })
     .filter((r) => clean(r.searchTerms).includes(clean(query.trim())))
   const scale = countryScale(metric)
-  const selected = marks.find((m) => m.id === id)
+  const selected = marks
+    .filter((m) => m.id === id || m.id === comparisonRow?.id)
+    .sort((a, b) => Number(b.id === id) - Number(a.id === id))
   function selectYear(v: number) {
     const next = years.reduce((a, b) => (Math.abs(a - v) <= Math.abs(b - v) ? a : b))
     change(current, next)
@@ -240,20 +245,32 @@ export function NationalMap({
           )}
         </div>
         <div>
-          <div className="earth-current">
-            <strong>{identity?.name}</strong>
-            <a href={href(current, year)}>{selected?.label}</a>
-          </div>
-          {metric.denominator &&
-            comparison?.value?.[reporter]?.[code] &&
-            comparison.value[reporter][metric.denominator]?.[0] > 0 && (
-              <p className="sub">
-                {quantity(comparison.value[reporter][code][0], 5)} {edition.variables[code]?.[1]} ÷{' '}
-                {quantity(comparison.value[reporter][metric.denominator][0], 5)}{' '}
-                {edition.variables[metric.denominator]?.[1]}
-                {metric.factor === 100 ? ' × 100' : ''}
-              </p>
-            )}
+          {selected.map((place) => {
+            const row = comparison?.value?.[place.reporter]
+            const expression =
+              row && (formula?.({ row, key: current }) ?? ratioExpression({ row, metric, code, edition }))
+            return (
+              <div key={place.id}>
+                <div className="earth-current">
+                  <strong>{place.name}</strong>
+                  {place.value == null ? (
+                    <span>—</span>
+                  ) : (
+                    <a href={href(current, year)} title={String(place.value)}>
+                      {place.label}
+                    </a>
+                  )}
+                </div>
+                {expression && (
+                  <p className="sub">
+                    <a href={datasetFile(book, place.reporter)} title={place.name + ' · ' + year + ' · Source values'}>
+                      {expression}
+                    </a>
+                  </p>
+                )}
+              </div>
+            )
+          })}
           <input
             aria-label={title + ' country search'}
             placeholder="Find a country"
