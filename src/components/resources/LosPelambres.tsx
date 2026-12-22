@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { anto, oreCase, waterDuty } from '../../model/resources/minerals.ts'
 import { amount, dollars, param, replace, total } from '../../model/resources/format.ts'
+import { copperSources } from '../../model/resources/copper.ts'
 import { useRanking } from '../useRanking.tsx'
 const update = anto.current + '#page=4'
 const plan = anto.report + '#page=39'
@@ -10,7 +11,7 @@ const observations = [
   { label: 'Mill feed', unit: 'kt/day', dp: 1, values: [185.6, 172.5, 169.6, 165.6] },
   { label: 'Copper grade', unit: '%', dp: 2, values: [0.55, 0.54, 0.54, 0.54] },
   { label: 'Recovery', unit: '%', dp: 1, values: [88.8, 90, 89.7, 91.1] },
-  { label: 'Copper output', unit: 'kt', dp: 1, values: [319.6, 295.3, 216.2, 213.1] },
+  { label: 'Payable Cu', unit: 'kt', dp: 1, values: [319.6, 295.3, 216.2, 213.1] },
   { label: 'Cash cost', unit: '$/lb', dp: 2, values: [2.09, 2.21, 2.23, 2.53] },
   { label: 'After credits', unit: '$/lb', dp: 2, values: [1.27, 0.82, 0.88, 0.86] },
 ]
@@ -84,8 +85,8 @@ function GradeSensitivity() {
         <p>
           The reference uses <a href={anto.actual}>2025 operating averages</a>. Multiplying 172,500 t/day × 0.0054 ×
           0.90 gives 838.35 t/day at the mill. The chart varies grade and recovery to preserve that result. Reported
-          production can differ because of rounding and timing. For example, <a href={update}>Q3 2026 output</a>{' '}
-          includes an inventory drawdown.
+          payable output excludes <a href={anto.report + '#page=265'}>metallurgical deductions</a>. Timing and rounding
+          also matter. For example, <a href={update}>Q3 2026 output</a> includes an inventory drawdown.
         </p>
         <p>
           Harder ore can reduce mill throughput. Power, cash cost and water per tonne can all change independently. The
@@ -210,8 +211,11 @@ export function LosPelambres() {
             </table>
           </div>
           <p className="res-foot">
-            <a href={anto.report + '#page=24'}>Gold and molybdenum credits</a> lower the net cash cost. Capital spending
-            is separate.
+            In 2025 COCHILCO recorded <a href={copperSources.pdf + '#page=19'}>305.9 kt contained</a>. The operator
+            reported <a href={anto.water.split('#')[0] + '#page=66'}>295.3 kt payable</a> after{' '}
+            <a href={anto.report + '#page=265'}>metallurgical deductions</a>.{' '}
+            <a href={anto.report + '#page=24'}>Gold and molybdenum credits</a> lower net cash costs. Capital spending is
+            separate.
           </p>
         </div>
         <GradeSensitivity />

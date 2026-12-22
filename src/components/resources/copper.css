@@ -1,0 +1,484 @@
+.cu-atlas,
+.cu-cartogram {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+  gap: 1.55rem;
+}
+.cu-atlas {
+  grid-template-columns: minmax(0, 1.51fr) minmax(0, 1fr);
+}
+.cu-cartogram {
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+}
+.cu-map {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 25rem;
+  padding-bottom: 1.65rem;
+}
+.cu-belt {
+  position: relative;
+  width: min(45%, 6.65rem);
+  margin-left: 4%;
+}
+.cu-belt svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cu-belt path {
+  stroke: #7c948d;
+  stroke-width: 0.72;
+  fill: #ecf0ee;
+  vector-effect: non-scaling-stroke;
+  cursor: zoom-in;
+}
+.cu-belt path.selected {
+  fill: #c8dfd8;
+}
+.cu-belt path:hover {
+  fill: #bed9d0;
+}
+.cu-zoom {
+  display: block;
+  min-height: auto;
+  padding: 0;
+}
+.cu-zoom .cu-belt {
+  width: 100%;
+  margin-left: 0;
+}
+.cu-zoom .cu-belt path {
+  cursor: zoom-out;
+}
+.cu-zoom-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.38rem;
+  margin-top: 2rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fine);
+  font-size: 0.9rem;
+}
+.cu-dot {
+  cursor: pointer;
+}
+.cu-dot circle,
+.cu-locator {
+  vector-effect: non-scaling-stroke;
+}
+.cu-output {
+  fill: #0d675c;
+  fill-opacity: 0.65;
+  stroke: #075247;
+  stroke-width: 0.65;
+}
+.chosen .cu-output {
+  fill-opacity: 1;
+  stroke: #003b30;
+}
+.cu-centre {
+  fill: #013f34;
+  stroke: #fff;
+  stroke-width: 0.5;
+}
+.cu-empty {
+  fill: #fff;
+  stroke: #60776e;
+  stroke-width: 0.85;
+}
+.cu-locator {
+  pointer-events: none;
+  fill: none;
+  stroke: #152a24;
+  stroke-width: 1.35;
+}
+.cu-labels {
+  left: 100%;
+  width: 130%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.cu-labels button {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  display: block;
+  line-height: 1.04;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--soft);
+}
+.cu-labels button small {
+  display: block;
+  font-size: 0.82rem;
+}
+.cu-labels button.current {
+  font-weight: bold;
+  color: var(--link);
+}
+.cu-labels button:hover {
+  text-decoration: underline;
+}
+.cu-scale {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0.1rem;
+  width: 100%;
+  color: var(--soft);
+}
+.cu-scale span {
+  display: block;
+  border: 1px solid currentColor;
+  border-top: none;
+  flex: none;
+  height: 0.32rem;
+}
+.cu-profile {
+  min-width: 0;
+}
+.cu-profile h3 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.cu-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin-top: 0.26rem;
+  color: var(--soft);
+  font-size: 0.96rem;
+}
+.cu-readout a {
+  font-size: 1.18rem;
+  font-weight: bold;
+}
+.cu-profile .res-foot {
+  margin-top: 0.24rem;
+}
+.cu-profile .cu-history {
+  margin-left: 2.9rem;
+}
+.cu-history .res-plot-zone {
+  height: 6.25rem;
+}
+.cu-local {
+  border-top: 1px solid var(--fine);
+  padding-top: 0.54rem;
+  margin-top: 0.68rem;
+}
+.cu-local dl {
+  margin: 0.46rem 0 0;
+  font-size: 0.94rem;
+}
+.cu-local dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.24rem;
+  padding: 0.12rem 0;
+}
+.cu-local dd {
+  margin: 0;
+  text-align: right;
+}
+.cu-water {
+  display: grid;
+  gap: 0.36rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.56rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.cu-water div {
+  display: flex;
+  grid-column: 1/-1;
+  height: 0.5rem;
+}
+.cu-water i:nth-child(1) {
+  background: #b3bdb5;
+}
+.cu-water i:nth-child(2) {
+  background: #57978a;
+}
+.cu-water i:nth-child(3) {
+  background: #064d41;
+}
+.cu-water a {
+  display: block;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.cu-water b {
+  display: block;
+  font-weight: 400;
+}
+.cu-water a:first-of-type {
+  text-align: left;
+  color: var(--soft);
+}
+.cu-water a:last-child {
+  text-align: right;
+}
+.resources .cu-ranking {
+  max-height: 24.5rem;
+}
+.resources .cu-ranking .res-table tr > * {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+.cu-ranking .res-table tr > :nth-child(2) {
+  min-width: 3.85rem;
+}
+.cu-ranking .res-table tr.selected,
+.cu-costs .res-table tr.selected {
+  background: var(--wash);
+  box-shadow: inset 2px 0 0 var(--link);
+}
+.cu-charts {
+  margin-top: 0.9rem;
+}
+.cu-charts .res-line {
+  min-height: 1.75rem;
+}
+.cu-charts h3 {
+  margin: 0;
+}
+.cu-charts .res-line select {
+  font-size: 1rem;
+}
+.cu-charts .res-line + p.sub {
+  margin: 0.1rem 0 0.5rem;
+}
+.resources .cu-series .res-table tr > *,
+.resources .cu-process .res-table tr > *,
+.resources .cu-equivalent .res-table tr > *,
+.resources .cu-acid .res-table tr > * {
+  padding: 0.26rem 0.34rem;
+  vertical-align: middle;
+}
+.resources .cu-series .res-table tr > :first-child,
+.resources .cu-process .res-table tr > :first-child,
+.resources .cu-acid .res-table tr > :first-child,
+.resources .cu-equivalent .res-table tr > :first-child {
+  padding-left: 0.08rem;
+}
+.resources .cu-series .res-table tr > :last-child,
+.resources .cu-process .res-table tr > :last-child,
+.resources .cu-acid .res-table tr > :last-child,
+.resources .cu-equivalent .res-table tr > :last-child {
+  padding-right: 0.08rem;
+}
+.cu-series .res-table tr > :nth-child(3) {
+  width: 29%;
+  text-align: center;
+}
+.cu-series .res-table small {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+.cu-series .res-table select {
+  font-size: 0.9rem;
+}
+.cu-costs .res-table tr > :nth-child(2) {
+  width: 34%;
+  text-align: center;
+}
+.cu-trace {
+  position: relative;
+  cursor: crosshair;
+  min-width: 4rem;
+}
+.cu-trace svg {
+  display: block;
+  width: 100%;
+  height: 1.29rem;
+  overflow: visible;
+}
+.cu-trace i {
+  position: absolute;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: #064d41;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.resources details .cu-series {
+  margin-top: 0.65rem;
+}
+.resources .cu-process .res-table .cu-step th {
+  padding-left: 1rem;
+  color: var(--soft);
+}
+.resources .cu-process .res-table .cu-main th {
+  font-weight: bold;
+}
+.resources .cu-acid {
+  max-height: 15rem;
+}
+.cu-equipment .res-line select {
+  font-size: 1rem;
+}
+.cu-equipment .res-line h3 {
+  font-size: 1.28rem;
+}
+.cu-equipment .res-split h3 {
+  margin: 0 0 0.5rem;
+}
+.resources .cu-equivalent .res-table tr > :nth-child(2) {
+  width: 24%;
+}
+.resources .cu-equivalent .res-table tr > :last-child {
+  width: 26%;
+}
+@media (max-width: 1070px) {
+  .cu-atlas,
+  .cu-cartogram {
+    gap: 1.05rem;
+  }
+  .cu-cartogram {
+    grid-template-columns: minmax(0, 0.79fr) minmax(0, 1fr);
+  }
+  .cu-labels button {
+    font-size: 0.84rem;
+  }
+  .cu-belt {
+    width: min(46%, 6.65rem);
+    margin-left: 1%;
+  }
+  .cu-labels {
+    width: 117%;
+  }
+  .resources .cu-ranking .res-table tr > * {
+    padding-inline: 0.28rem;
+  }
+}
+@media (max-width: 900px) {
+  .cu-atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cu-cartogram {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  }
+  .cu-labels button {
+    font-size: 0.93rem;
+  }
+  .cu-belt {
+    width: min(45%, 6.65rem);
+    margin-left: 5%;
+  }
+  .cu-zoom .cu-belt {
+    max-width: 16rem;
+    margin: auto;
+  }
+  .resources .cu-ranking {
+    max-height: 16rem;
+  }
+  .resources .cu-ranking .res-table tr > * {
+    padding-inline: 0.45rem;
+  }
+}
+@media (max-width: 650px) {
+  .cu-cartogram {
+    grid-template-columns: minmax(0, 0.41fr) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .cu-map {
+    min-height: auto;
+  }
+  .cu-belt {
+    width: min(100%, 6rem);
+    margin-left: 0;
+  }
+  .cu-labels {
+    display: none;
+  }
+  .cu-zoom-label {
+    font-size: 0.83rem;
+  }
+  .cu-profile h3 {
+    font-size: 1.18rem;
+  }
+  .cu-profile .cu-history {
+    font-size: 0.75rem;
+    margin-left: 2.3rem;
+    margin-top: 0.68rem;
+    margin-bottom: 1.5rem;
+  }
+  .cu-history .res-plot-zone {
+    height: 4.7rem;
+  }
+  .cu-history .res-plot-zone .res-plot-year:nth-last-of-type(3),
+  .cu-history .res-plot-zone .res-plot-year:nth-last-of-type(2) {
+    display: none;
+  }
+  .cu-profile .res-foot {
+    font-size: 0.82rem;
+  }
+  .cu-readout {
+    font-size: 0.89rem;
+  }
+  .cu-readout a {
+    font-size: 1.05rem;
+  }
+  .cu-local {
+    font-size: 0.9rem;
+    margin-top: 0.46rem;
+  }
+  .cu-local dl {
+    font-size: 0.85rem;
+    margin-top: 0.22rem;
+  }
+  .cu-water {
+    font-size: 0.73rem;
+  }
+  .cu-water a {
+    overflow-wrap: anywhere;
+  }
+  .resources .cu-ranking .res-table tr > * {
+    padding-inline: 0.25rem;
+  }
+  .resources .cu-series .res-table tr > *,
+  .resources .cu-process .res-table tr > *,
+  .resources .cu-acid .res-table tr > *,
+  .resources .cu-equivalent .res-table tr > * {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 380px) {
+  .cu-series .res-table tr > :nth-child(3) {
+    width: 22%;
+  }
+  .cu-series .res-table th:nth-child(3) {
+    font-size: 0.72rem;
+  }
+  .cu-cartogram {
+    grid-template-columns: minmax(0, 0.37fr) minmax(0, 1fr);
+    gap: 0.58rem;
+  }
+  .cu-readout {
+    gap: 0.11rem 0.45rem;
+  }
+  .cu-labels {
+    display: none;
+  }
+}
+.cu-subtotal {
+  font-size: 0.83rem;
+  color: var(--soft);
+  width: 100%;
+  line-height: 1.2;
+}

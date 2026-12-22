@@ -3,6 +3,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { ResourceMap } from './Shared.tsx'
 import { LosPelambres } from './LosPelambres.tsx'
+import { CopperMines } from './CopperMines.tsx'
 import { MineralTrade } from './MineralTrade.tsx'
 import { published } from '../../model/atlas-sections.ts'
 import { mapScale } from '../../model/map-scale.ts'
@@ -376,6 +377,10 @@ export default function Minerals(props: DeskProps) {
               {record(id) != null ? mineralLabel(record(id)) : 'No separate figure'}
             </a>
             {share(id) != null && ' · ' + mineralShare(share(id)) + ' of world total'} ·{' '}
+            <a href={mineral === 'copper' ? '#chile' : '/planet/minerals/?country=CHL&mineral=copper#chile'}>
+              Chile’s copper mines {mineral === 'copper' ? '↓' : '→'}
+            </a>{' '}
+            ·{' '}
             <a href={mineral === 'copper' ? '#pelambres' : '/planet/minerals/?country=CHL&mineral=copper#pelambres'}>
               Los Pelambres · Chilean copper {mineral === 'copper' ? '↓' : '→'}
             </a>
@@ -387,7 +392,12 @@ export default function Minerals(props: DeskProps) {
         <OtherMinerals {...profile} />
       </section>
       <MineralTrade {...props} mineral={mineral} key={mineral} />
-      {mineral === 'copper' && <LosPelambres />}
+      {mineral === 'copper' && (
+        <>
+          <CopperMines />
+          <LosPelambres />
+        </>
+      )}
       <p className="res-rule ore-links">
         <span>Fuel balances</span> <a href={'/industries/oil/?country=' + id}>Oil</a>
         <a href={'/industries/natural-gas/?country=' + id}>Natural gas</a>

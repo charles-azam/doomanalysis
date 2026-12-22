@@ -218,7 +218,7 @@ export function MineralTrade(props: Props) {
   const { id, countries, mineral } = props
   const data = useFile<MineralMarkets>('/atlas/resources/minerals/' + id + '.json')
   return (
-    <section className="res-chapter">
+    <section id="mineral-trade" className="res-chapter">
       <div className="res-head">
         <h2>
           {commodityNames[mineral]} trade · {countries.find((p) => p.id === id)?.name}

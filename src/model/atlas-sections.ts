@@ -128,6 +128,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#reservoirs',
       '#aquifers',
       '#basin-storage',
+      '#mineral-map',
+      '#mineral-trade',
       '#drilling',
       '#energy-country',
       '#energy-curves',
