@@ -1,3 +1,5 @@
+import { indianElection, lokSabha } from './india.ts'
+
 // Selected matching returns. Keep each government's ballot, denominator and
 // source URL beside its unrounded counts. Keys refer to Parline's election
 // records and party codes. A missing party share stays missing.
@@ -505,20 +507,7 @@ export const returns: Record<string, NationalReturn> = {
     },
     note: 'The National Assembly combines 200 regional and 200 national seats.',
   },
-  'IN-LC01-E20240419': {
-    turnout: {
-      source: 'Election Commission',
-      url: 'https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page93.html',
-      rate: 66.1,
-      voters: 646420869,
-      secondary: {
-        label: 'Voter count',
-        field: 'voters',
-        url: 'https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page89.html',
-      },
-      note: 'The commission gives turnout directly for 542 contested constituencies. Surat was uncontested.',
-    },
-  },
+  [indianElection]: lokSabha,
   'CA-LC01-E20250428': {
     turnout: { source: 'Elections Canada', url: canadianBook + 'table3E.html', registered: 28731275, voters: 19811520 },
     votes: {

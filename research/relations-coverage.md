@@ -22,7 +22,7 @@ for source in alliances europe peacekeeping peacemaking
 do
   uv run --python 3.13 "scripts/relations/$source.py" || exit 1
 done
-for source in values governance multilateral
+for source in values governance multilateral india
 do
   uv run --python 3.13 --with pypdf==7.4.2 "scripts/relations/$source.py" || exit 1
 done
@@ -52,6 +52,14 @@ The national returns in [national.ts](../src/data/atlas/relations/national.ts) a
 - [Statistics Finland](https://pxdata.stat.fi/PXWeb/pxweb/en/StatFin/StatFin__evaa/13sx.px) supplies the electorate at home and abroad. Use table 13sx with 2023, both sexes, whole country and [13sw](https://pxdata.stat.fi/PXWeb/pxweb/en/StatFin/StatFin__evaa/13sw.px) for all parties. [Portugal](https://diariodarepublica.pt/dr/legislacao-consolidada/mapa-oficial/2025-924052233) retains two separate PSD-led lists. [Norway](https://www.ssb.no/valg/stortingsvalg/statistikk/stortingsvalet/) compares the 3,219,888 party votes in table 4 to all ballots including blanks and rejects in table 1.
 
 The cross-national V-Dem variables for the largest vote-getters aggregate by the maximum in a year and group independents together. A party ranked first by seats may rank differently by votes. We do not attach those ranks to the IPU rows. The [CLEA archive](https://electiondataarchive.org/data-and-documentation/clea-lower-chamber-elections-archive/) would require a separately licensed, reproducible district aggregation. Its data are absent from this release.
+
+### India
+
+The [Election Commission of India’s 2024 Lok Sabha reports](https://data.gov.in/catalog/general-election-lok-sabha-2024-statistical-reports-data) are available for research. The [Government Open Data License – India](https://www.meity.gov.in/static/uploads/2024/02/Gazette-Notification_OpenDataLicense_13.02.2017.pdf#page=5) accompanies the catalogue. The commission’s index cards are statistical reports. It identifies the original statutory forms held by returning officers as final. No personal names or candidate demographics are included in this extract.
+
+- [Report 33](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.pdf) supplies all contested seats. The importer checks general plus postal votes against each candidate total, every repeated constituency denominator against the other rows, and the sum of candidate votes against that constituency’s valid total. We keep “None of the above” outside the candidate denominator and include it in turnout. Separate independent candidates stay distinct in each contest. The national and state comparisons sum them after determining winners.
+- [Report 20](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/20-Performance-of-National-Parties.pdf) confirms 977,965,560 electors, 638,990,692 valid candidate votes and the six national parties’ totals. The [separate Surat report](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/2A-Constituency-Data-Summery-Report-For-pc-Surat.pdf) adds a BJP seat without votes. Its 1,786,287 electors belong to the [full register](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/35-National_level_elector_candidate_summary20241225123342.pdf) and are outside the 542-poll turnout base.
+- [Mumbai North West](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.pdf#page=252) separates SHS and SHSUBT. [Kottayam](https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.pdf#page=175) separates KEC from KEC(M). The [Kerala election office](https://www.ceo.kerala.gov.in/ceokerala/ceo-cms/uploads/newsupdates/ge2024-candidate-wise-results-20240606165121151554.pdf#page=5) confirms the former won. Parline lists the latter. We use commission seat and vote counts together. The 2024 state and constituency codes are independent of the earlier census and survey boundaries.
 
 ## Conflict, peace processes and intervention
 
@@ -114,16 +122,16 @@ One complete or partial return per full renewal of the lower or sole chamber. Co
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Voter turnout](https://doomanalysis.com/societies/politics/?measure=turnout) | 2003 | 2026 | 162 | 28 | 395 |
 | [Voters](https://doomanalysis.com/societies/politics/?measure=voters) | 2003 | 2026 | 162 | 28 | 396 |
-| [Registered voters](https://doomanalysis.com/societies/politics/?measure=registered) | 2003 | 2026 | 178 | 30 | 446 |
+| [Registered voters](https://doomanalysis.com/societies/politics/?measure=registered) | 2003 | 2026 | 178 | 30 | 447 |
 | [Women elected](https://doomanalysis.com/societies/politics/?measure=women) | 1994 | 2026 | 192 | 41 | 571 |
 | [Women elected · number](https://doomanalysis.com/societies/politics/?measure=womenCount) | 1994 | 2026 | 192 | 42 | 572 |
 | [Seats at stake](https://doomanalysis.com/societies/politics/?measure=seats) | 1994 | 2026 | 192 | 44 | 581 |
 | [Largest group’s seat share](https://doomanalysis.com/societies/politics/?measure=largest) | 2003 | 2026 | 165 | 35 | 459 |
 | [Parties winning seats](https://doomanalysis.com/societies/politics/?measure=winning) | 2011 | 2026 | 167 | 19 | 428 |
 | [Parties in government](https://doomanalysis.com/societies/politics/?measure=governing) | 2013 | 2026 | 141 | 14 | 306 |
-| [Parties with official vote shares](https://doomanalysis.com/societies/politics/?country=SGP#ballot) | 2023 | 2026 | 22 | 4 | 203 |
+| [Parties with official vote shares](https://doomanalysis.com/societies/politics/?country=SGP#ballot) | 2023 | 2026 | 23 | 4 | 245 |
 
-2022–26 window · 180 latest renewals, 109 with turnout, 174 with women’s seat share, 138 with a complete party breakdown, 22 with directly matched vote shares. The final row counts party or bloc results. Each vote denominator includes all valid votes for that ballot.
+2022–26 window · 180 latest renewals, 109 with turnout, 174 with women’s seat share, 138 with a complete party breakdown, 23 with directly matched vote shares. The final row counts party or bloc results. Each vote denominator includes all valid votes for that ballot.
 
 ### Party archives
 
@@ -338,6 +346,10 @@ One date per customs territory or member, with the EU instrument shown for each 
 | [IFC · voting rights](https://doomanalysis.com/societies/relations/?country=FRA&partner=DZA&bank=IFC#institutions) | 2010 | 2026 | 186 | 186 | 3,137 |
 | [MIGA · voting rights](https://doomanalysis.com/societies/relations/?country=FRA&partner=DZA&bank=MIGA#institutions) | 2026 | 2026 | 182 | 182 | 182 |
 | [AIIB · voting rights](https://doomanalysis.com/societies/relations/?country=FRA&partner=DZA&bank=AIIB#institutions) | 2026 | 2026 | 105 | 105 | 105 |
+
+### India
+
+[2024 Lok Sabha](https://doomanalysis.com/societies/politics/?country=IND#india) · 36 states and territories, 543 seats, 542 contested. 8,359 candidate counts including 3,921 independent candidates. 638,990,692 candidate votes.
 
 ### Switzerland
 

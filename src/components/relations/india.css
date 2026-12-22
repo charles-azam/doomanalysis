@@ -1,0 +1,105 @@
+.relations .india-results {
+  border-top: 1px solid var(--rl-rule);
+  padding-top: 0.63rem;
+  margin-block: 0.8rem;
+}
+.india-results .rl-options select {
+  max-width: min(23rem, 100%);
+}
+.india-results .rl-table {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.india-results .rl-table :is(td, th) {
+  padding: 0.3rem 0.38rem;
+}
+.india-results .rl-table :is(button, a) {
+  text-align: inherit;
+}
+.india-results .rl-table :is(td, th) a {
+  color: var(--rl-ink);
+  text-decoration-color: var(--rl-rule);
+}
+.india-results .rl-table :is(td, th) a:hover {
+  color: var(--link);
+}
+.india-results .rl-table small {
+  color: var(--soft);
+}
+.india-results .rl-table .india-narrow {
+  display: none;
+}
+.india-results .india-states .political-band {
+  width: 20%;
+  font-size: 0.74rem;
+}
+.india-results .india-states tbody th {
+  width: 18%;
+}
+.india-results .rl-scroller {
+  max-height: 17.5rem;
+  margin-block: 0.44rem;
+}
+.india-results .india-local {
+  margin-top: 0.6rem;
+}
+.india-results .india-local h3 {
+  margin: 0;
+}
+.india-results .india-local .rl-options select {
+  max-width: min(100%, 16rem);
+}
+.india-results .rl-table thead th {
+  font-size: 0.82rem;
+}
+.india-results .india-districts .rl-table :is(td, th):first-child {
+  min-width: 6rem;
+}
+.india-results .india-districts .rl-table td {
+  white-space: nowrap;
+}
+.india-results .india-candidates .rl-table tbody th {
+  font-size: 0.87rem;
+}
+@media (max-width: 900px) {
+  .india-results .rl-table .india-wide {
+    display: none;
+  }
+  .india-results .rl-table small.india-narrow {
+    display: block;
+  }
+  .india-results .rl-table span.india-narrow {
+    display: inline;
+  }
+  .india-results .india-states tbody th {
+    width: auto;
+  }
+}
+@media (max-width: 760px) {
+  .india-results .rl-options,
+  .india-results .rl-options select,
+  .india-results .india-local .rl-options select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .india-results .rl-table .rl-num {
+    width: 1%;
+  }
+  .india-results .rl-table :is(td, th),
+  .india-results .rl-table thead th {
+    font-size: 0.81rem;
+    padding: 0.32rem 0.21rem;
+  }
+  .india-results .india-districts .rl-table :is(td, th):first-child {
+    min-width: 0;
+  }
+  .india-results .india-districts .rl-table td:not(.rl-num) {
+    white-space: normal;
+  }
+  .india-results .rl-scroller {
+    max-height: min(13.5rem, 39vh);
+  }
+  .india-results .rl-table small {
+    font-size: 0.76rem;
+  }
+}

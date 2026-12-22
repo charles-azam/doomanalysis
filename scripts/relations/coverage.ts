@@ -6,6 +6,7 @@ import type { Alliances } from '../../src/model/relations/alliances.ts'
 import { measures, deathValue, type Totals, type DeathKey, type History } from '../../src/model/relations/conflict.ts'
 import { europeKeys, silc, type SilcData, allPeople } from '../../src/model/relations/europe.ts'
 import { banks, type Governance } from '../../src/model/relations/governance.ts'
+import { localSeats, type India } from '../../src/model/relations/india.ts'
 import type { Missions } from '../../src/model/relations/missions.ts'
 import { tradeTitles, tradeKeys, countryRecord, type TradeBook } from '../../src/model/relations/multilateral.ts'
 import { opinionKeys, questionTitle, response, type OpinionBook } from '../../src/model/relations/opinion.ts'
@@ -320,6 +321,30 @@ function institutions() {
   }
   lines.push('')
 }
+function india() {
+  const data = load<India>('india')
+  const regions = Object.keys(data)
+  const seats = regions.flatMap((state) => localSeats({ data, state }))
+  const rows = seats.flatMap((s) => s.poll?.[7] ?? [])
+  lines.push(
+    '### India',
+    '',
+    '[2024 Lok Sabha](https://doomanalysis.com/societies/politics/?country=IND#india) · ' +
+      regions.length +
+      ' states and territories, ' +
+      seats.length +
+      ' seats, ' +
+      seats.filter((s) => s.poll).length +
+      ' contested. ' +
+      number(rows.length) +
+      ' candidate counts including ' +
+      number(rows.filter(([code]) => code === 'IND').length) +
+      ' independent candidates. ' +
+      number(rows.reduce((n, [, votes]) => n + votes, 0)) +
+      ' candidate votes.',
+    '',
+  )
+}
 function switzerland() {
   const book = load<SwissBook>('switzerland')
   const rows: [string, number, number, number][] = []
@@ -390,6 +415,7 @@ opinions()
 conflicts()
 pairs()
 institutions()
+india()
 switzerland()
 const report = lines.join('\n')
 const source = 'research/relations-coverage.md'

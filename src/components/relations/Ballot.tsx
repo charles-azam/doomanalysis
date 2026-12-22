@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { indianElection } from '../../data/atlas/relations/india.ts'
 import { useRanking } from '../useRanking.tsx'
 import {
   asReturn,
@@ -11,6 +12,7 @@ import {
 } from '../../model/relations/politics.ts'
 import { count, decimal, param, update } from './hooks.ts'
 
+const IndiaResults = lazy(() => import('./India.tsx'))
 const partyShare = (n: number | undefined) => (n == null ? '—' : decimal(n, 2) + '%')
 const turnoutLabel = (n: number | undefined) => (n == null ? '—' : decimal(n, 2) + '%')
 const tally = (n: number | undefined) => (n == null ? '—' : count(n))
@@ -363,8 +365,18 @@ export function Ballot({ list, name, current }: { list: Election[]; name: string
         )}
       </div>
       <Participation row={record} />
+      {record.key === indianElection && (
+        <p className="rl-smallsub">
+          <a href="#india">36 states and territories · constituency results ↓</a>
+        </p>
+      )}
       <Breakdown row={record} />
       <Aftermath row={record} />
+      {record.key === indianElection && (
+        <Suspense fallback={null}>
+          <IndiaResults />
+        </Suspense>
+      )}
       <Recent rows={list} current={record.key} pick={pick} />
     </section>
   )

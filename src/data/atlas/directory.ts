@@ -361,6 +361,12 @@ export const directory: Directory = {
   ],
   politics: [
     [
+      'India · Lok Sabha results by state',
+      '#india',
+      'elections parliament parties voters seats constituencies turnout India candidate Kottayam Mumbai BJP',
+      'IND',
+    ],
+    [
       'Switzerland · Federal votes',
       '#swiss',
       'referendum referendums referenda cantons parties elections recommendations language coalition government Swiss',
