@@ -26,6 +26,7 @@ import {
   type ReturnKey,
 } from '../../src/model/relations/politics.ts'
 import { answer, values, valueKeys, type ValuesBook } from '../../src/model/relations/values.ts'
+import { type SwissBook } from '../../src/model/relations/switzerland.ts'
 
 const load = <T>(name: string) => JSON.parse(archiveText(name)) as T
 const history = load<Record<string, History>>('history')
@@ -309,11 +310,77 @@ function institutions() {
   }
   lines.push('')
 }
+function switzerland() {
+  const book = load<SwissBook>('switzerland')
+  const rows: [string, number, number, number][] = []
+  const measure = ({ label, from }: { label: string; from: number[] }) =>
+    rows.push([label, Math.min(...from), Math.max(...from), from.length])
+  const year = ({ date }: { date: string }) => Number(date.slice(0, 4))
+  measure({ label: 'Federal yes or no proposals', from: book.votes.map(year) })
+  measure({ label: 'Both majorities required', from: book.votes.filter((v) => v.cantonRule).map(year) })
+  measure({ label: 'Proposals with turnout', from: book.votes.filter((v) => v.returns.CH[2] != null).map(year) })
+  measure({
+    label: 'Canton proposal results',
+    from: book.votes.flatMap((v) =>
+      Object.keys(v.returns)
+        .filter((key) => key !== 'CH')
+        .map(() => year(v)),
+    ),
+  })
+  measure({
+    label: 'Yes or no recommendations used in comparisons',
+    from: book.votes
+      .filter((v) => v.date >= '1971')
+      .flatMap((v) =>
+        Array.from(v.positions)
+          .filter((c) => c === '1' || c === '2')
+          .map(() => year(v)),
+      ),
+  })
+  const years = Object.keys(book.parliament).map(Number)
+  measure({ label: 'National Council elections', from: years })
+  measure({
+    label: 'Canton election returns',
+    from: years.flatMap((y) =>
+      Object.keys(book.parliament[y].regions)
+        .filter((code) => code !== 'CH')
+        .map(() => y),
+    ),
+  })
+  measure({
+    label: 'Members of the cabinet on 1 January after each election',
+    from: years.flatMap((y) =>
+      Object.values(book.parliament[y].cabinet)
+        .flat()
+        .map(() => y + 1),
+    ),
+  })
+  lines.push(
+    '### Switzerland',
+    '',
+    'The seven cabinet seats are counted afresh after each National Council election.',
+    '',
+    '| Measure | First | Last | Records |',
+    '| --- | ---: | ---: | ---: |',
+  )
+  for (const [label, start, end, total] of rows)
+    lines.push(
+      '| [' +
+        label +
+        '](' +
+        chapter +
+        'politics/?country=CHE#swiss) | ' +
+        [start, end, number(total)].join(' | ') +
+        ' |',
+    )
+  lines.push('')
+}
 elections()
 opinions()
 conflicts()
 pairs()
 institutions()
+switzerland()
 const report = lines.join('\n')
 const source = 'research/relations-coverage.md'
 const marker = '<!-- scripts/relations/coverage.ts -->'

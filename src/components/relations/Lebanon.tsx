@@ -234,7 +234,10 @@ function Switzerland({ data, year, chooseYear }: YearProps) {
           <p>
             Four parties agreed in <a href={links.swissExecutive}>1959</a> to divide seven cabinet seats{' '}
             <a href={links.swissExecutive}>2, 2, 2 and 1</a>. The <a href={links.swissLanguage}>1999 constitution</a>{' '}
-            calls for geographical and language regions to be represented.
+            calls for geographical and language regions to be represented.{' '}
+            {published.includes('politics') && (
+              <a href="/societies/politics/?country=CHE#swiss">Cantonal votes and cabinet seats →</a>
+            )}
           </p>
           <p className="rl-smallsub">
             <a href={fso + '9'}>{languagesByAge[0][3]}%</a> of residents aged 15+ in private households used at least

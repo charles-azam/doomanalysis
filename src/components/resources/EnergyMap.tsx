@@ -420,6 +420,7 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
       <nav className="energy-links energy-index" aria-label="Energy sections">
         <a href="#energy-country">Country comparisons</a>
         <a href="#energy-curves">Cost curves</a>
+        <a href="#interconnection">US connection costs</a>
         <a href="#reliability">French winter demand</a>
         <a href="#delivery">Grid bottlenecks</a>
         <a href="#hydro">Hydropower</a>

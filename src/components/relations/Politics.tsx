@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { Europe } from './Europe.tsx'
 import { europeKeys, isEurope, silc, type EuropeKey } from '../../model/relations/europe.ts'
@@ -211,6 +211,8 @@ function Measures({ measure, pick }: { measure: PoliticalMeasure; pick: (next: P
   )
 }
 
+const Switzerland = lazy(() => import('./Switzerland.tsx'))
+
 export default function Politics({ id, choose, countries }: DeskProps) {
   const [measure, pick] = useState(() =>
     stringChoice<PoliticalMeasure>({
@@ -311,11 +313,17 @@ export default function Politics({ id, choose, countries }: DeskProps) {
             </button>
           ),
         )}
+        <a href={id === 'CHE' ? '#swiss' : '/societies/politics/?country=CHE#swiss'}>Swiss federal votes →</a>
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>
         )}
       </nav>
       {elections.data && <Ballot list={list} name={name} current={current} key={id + '-' + measure + '-' + year} />}
+      {id === 'CHE' && (
+        <Suspense fallback={null}>
+          <Switzerland />
+        </Suspense>
+      )}
       {institutions.data ? (
         <Institutions data={institutions.data} key={id} />
       ) : (

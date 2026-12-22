@@ -40,6 +40,7 @@ import hydroSource from '../../data/atlas/resources/hydro-potential.json'
 import { Reliability } from './Reliability.tsx'
 import { Delivery } from './Delivery.tsx'
 import { Supply } from './Supply.tsx'
+import { Interconnection } from './Interconnection.tsx'
 import './energy.css'
 
 const profiles: SolarProfiles = wbSolar
@@ -544,6 +545,7 @@ export default function Energy(props: DeskProps) {
         change={change}
         showMap={() => update({ ...view, metric: 'eligible' }, true)}
       />
+      <Interconnection />
       <Reliability />
       <Delivery />
       <Hydropower
