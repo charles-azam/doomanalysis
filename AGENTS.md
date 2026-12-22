@@ -1,17 +1,31 @@
 # Doom Analysis: context for agents
 
-doomanalysis.com estimates the chance of doom, collapse, decline, stagnation, a better life and abundance by 2100,
-with and without superintelligence (SI). Its tagline is Charles's: "P(doom), based on Wikipedia and Jev. Those are
-our two sources." Charles Azam owns it and makes the calls; this file records them. `README.md` has the commands
-and the layers of the code; `research/README.md` indexes everything the agents wrote.
+Read [HANDOFF.md](HANDOFF.md) first for the current site, recent decisions and where to resume.
+[README.md](README.md) lists commands. [Research methods](research/methodology.md) covers the atlas,
+evidence, diagrams and tests. [The research index](research/README.md) links the source coverage guides.
+
+## Current direction · 22 December 2026
+
+- World (`/world/`) opens on global statistics. Economy, Planet and Societies belong to World.
+  Economy has its own trade map, profiles and dependencies. Keep country selection local to its subject.
+- Industries (`/industries/`) includes Robotics (`/technologies/robotics/`) and Defence (`/industries/defense/`).
+  Keep each industry on a single page. Provide alternative supply routes and explain how things work.
+  Keep the overview compact, the detail close to the selected step and the sources visible.
+  See [the production guide](research/methodology.md#adding-or-revising-one-route).
+- Futures stays at `/`. Its country comparison is `/country-futures/`. The published forecast uses Wikipedia
+  and Jev through 2100. The forecast-specific instructions below apply to this model.
+  The atlas and industry pages use separately cited research. Keep these out of Jev’s inputs.
+- [The forecasting agenda](research/forecasting/README.md) is a proposal for discussion.
+  The next open question is how to measure prosperity and test a model against historical observations.
+  Preserve the published model during this discussion.
+- This repository is public. Record methods, evidence, decisions and limits. Keep personal notes, conversations,
+  credentials, account information, raw download caches and machine-specific paths out of commits.
 
 ## Why it exists
 
-Elon Musk argues that superintelligence makes abundance very likely. Charles thinks superintelligence is very likely
-("already here or very close") but doubts that abundance follows. He reads Jean-Marc Jancovici and the Shift Project:
-energy and resource limits weigh heavily (conventional oil peaked around 2008), and climate is a serious cause, not
-a rounding error. The site makes that disagreement concrete and checkable. P(doom) is the headline metric; SI appears
-both as a counterforce and as a risk.
+The project asks whether progress in AI will translate into abundance and what could prevent it.
+Investigate energy, resource and environmental constraints alongside technical progress, institutions
+and delivery times. Make the evidence, assumptions, calculations and judgments independently inspectable.
 
 ## How to ship
 
@@ -33,7 +47,8 @@ both as a counterforce and as a risk.
 
 ## The rebuild of 5 December 2026 (v0.4), decided by Charles
 
-He called v0.3 "vibe-coded" and "AI slop": numbers judged by Claude agents from 76 cards nobody could check.
+The earlier version relied on judgments across 76 cards that were difficult for readers to check.
+The replacement makes each input and the calculation behind each result inspectable.
 
 - **Forecast sources.** Use verbatim English Wikipedia sentences and table rows for the chains. Jev supplies the
   probabilities. Keep exceptions for forecast inputs explicit in `src/data/outside.ts` (Artificial Analysis Progress Index).
@@ -67,11 +82,9 @@ places ("war with that country… lost access to energy… climate disaster"), e
 its people are and why doom reached it, and the state of every country visible without a click ("clicking only
 gives more information"). Then he set the yardstick:
 
-- **A country is judged by "how one woman from the low/middle class would live"** there, today and in 2100, on five
-  grades the same everywhere (`src/data/living.ts`): great, good, hard, harsh, unlivable. Not relative to today:
-  "you need to be realistic… nobody wants to live in a country like Bangladesh with over population, great natural
-  risks, low economy and disastrous woman (and yes half of the world are woman)"; Egypt, "where 60% of woman are
-  genitally mutilated" (Wikipedia: 87% of women and girls aged 15 to 49).
+- **Country grades** describe how a woman in a low- or middle-income household lives today and in 2100.
+  Use the same absolute scale everywhere (`src/data/living.ts`) — great, good, hard, harsh, unlivable.
+  The assessment includes environmental hazards, economic conditions, health, safety and women’s rights.
 - **"Momentum is also important"**: each country's request carries the trends Wikipedia gives (growth 2013–2025,
   maternal deaths since 1985, change in human development and fragility), and Jev is told to count where the
   country is heading.
@@ -90,7 +103,7 @@ gives more information"). Then he set the yardstick:
   Jev gave under 3% (its floor: about 1% on most grades it does not believe). One luck shared by every country was
   tried and dropped: in a few futures in a hundred it put every country on its best grade, even in a collapse. On the home globe: her life today at
   the start, struck countries in red as the film runs, 2100 grades at the end; a click opens the country's card.
-- Not done: migration ("swarmed by migrants").
+- The published forecast has no general migration accounting model. The observed migration data are under Societies.
 - The card's label for genital cutting is "Special discrimination towards women" (Charles, 6 December 2026: the
   article's name was "a little bit too much"). The quotes stay word for word.
 
@@ -107,11 +120,10 @@ suffering". "Go deep. Take your time. Surprise me." His rules:
   computation simple enough to state; "for any data we need that we are missing, we'll be asking Jev". Most text on
   the site is Wikipedia's own: each thing is shown with the opening of its article ("I'm a huge Wikipedia nerd").
 - **Re-runnable.** Part of the result is "deterministically written based on simple but clear and correct
-  reasoning, and the rest is based on one model that can be swapped". Three commands redo it from the pinned
+  reasoning, and the rest is based on one model that can be swapped". The following commands rebuild it from the pinned
   revisions: `npm run catalogue`, `npm run propose`, `npm run catalogue` again, `npm run judge -- --set deep`,
   `npm run futures`.
-- **A language model, for what is not a chance** (6 December 2026, Charles: "you are allowed to use gpt 6 luna";
-  Claude Haiku 5.5 offered too, same price, left aside because it needs a separate Anthropic key). GPT-6 Luna
+- **Research and review.** GPT-6 Luna
   (`openai/gpt-6-luna` through OpenRouter, `judge/luna.ts`) does two jobs and gives no number:
   - `npm run propose` (`src/data/deep/proposals.json`): it names wars between two states that no list holds, and for
     each technology the countries that lead it. Each enters only with sentences it copied from the Wikipedia
@@ -121,13 +133,11 @@ suffering". "Go deep. Take your time. Surprise me." His rules:
     most and says whether a form looks misread. Its first reading of the world set found opposites that were not
     exact negations ("at the end of 2050" against "before the end of 2050", "ruin" against "lastingly ruin"); they
     were reworded and the world set asked again (P(doom) 21.1% → 20.0%, part of it Jev's sampling noise).
-- **Five hundred futures, each big.** "100 or 1,000 of them is already enough and should always be big and
-  expensive." He offered $100 of Jev; the key's limit is $50. Judging how far each event reaches costs about $0.07 a
-  future (about 200 requests, each asked in two forms); Charles chose 500 futures asked twice over 1,000 asked once.
-- **Absolute grades.** "I don't really want to see countries doing better. I want to see countries doing good…
-  Libya will likely never be blue." A country's 2100 grade is the one Jev finds likeliest for its case; no draw.
+- **Five hundred detailed futures.** The release uses two forms of each reach question for 500 futures.
+  Keep the number of futures separate from the number of judgments requested for each.
+- **Absolute grades.** A country’s 2100 grade is the one Jev finds likeliest for its case, with no draw.
 - **Show the interdependencies** (climate leading to war, one country shutting down and the others): arcs on the
-  globes, "what leads to what" on `/events/`, "reached most often by events in" on `/world/`.
+  globes, "what leads to what" on `/events/`, "reached most often by events in" on `/country-futures/`.
 
 How it works:
 
@@ -154,7 +164,7 @@ How it works:
   how far each war, breakdown, cut and catastrophe reaches the countries code lists (neighbours, allies, trade
   partners; everyone for 10% of humanity or more), with the history of that future, twenty countries a request.
   A request carries the places' rows of borders and trade, and a listed country's trade row only where it names a
-  place: about 3,500 tokens, so 500 futures cost about $35.
+  place. Estimate a new run from actual request sizes and cache hits.
 - **Fates** (`src/model/chronicle.ts`): the likeliest of Jev's answers for each country's case. Output:
   `public/deep/futures/<n>.json`, `public/deep/catalogue.json`, `public/deep/countries.json`.
 
@@ -193,7 +203,7 @@ Colombia because I'm from Colombia, and I recognize some local problems."
 - **Futures**: local news is simulated like every other thing. A future's file keeps it apart, one short row per event
   (`local` in `DeepFutureFile`). Each country's news and the lines Jev was sent are in `public/deep/countries/<iso3>.json`,
   fetched when the country is opened. The film lists local news under the world's events and dots the year's news
-  on the globe. The country card and `/world/` show what the country is going through, with Jev's chance by 2100.
+  on the globe. The country card and `/country-futures/` show what the country is going through, with Jev's chance by 2100.
 - **Opposite news kept apart**: Jev gives high chances by 2035 to many events at once, so a country could see
   malaria deaths fall tenfold and malaria resurge in the same year. The pairs of events that tell opposite stories
   (`apart` in each family) happen at least five years apart in one country (`apartYears` in `src/model/deep.ts`): the
@@ -230,10 +240,10 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - `/events/`: every thing of the catalogue by kind, with Jev's chances and how often it happened; then what leads
   to what.
 - `/domains/`: the nine domains, each with its five highest-ranked boxes. The nav's "Domains" goes there.
-- `/world/`: the countries (Charles, 6 December 2026: "make the world page the countries page"): her life today and
+- `/country-futures/` compares countries in the published forecast. Show her life today and
   in 2100 side by side, a globe each, and the people in each grade today and in 2100 ("both to see a before / after
   comparison"); how often each country is struck, its ties, and where the events that reach it start.
-- `/holders/`: what `/world/` was before, "how the world works", by category ("semi conductor we see all companies, petrol we see the shares").
+- `/holders/` shows the holders of forecast inputs by category.
   One card per box that someone holds, in each domain's ranking order: every holder Wikipedia names, the largest
   first, read from the whole table behind the box (`npm run tables`: the table a chain's top holder is quoted from,
   plus the company tables in `src/data/world/extra-tables.ts`), or from the sentences when there is no table. A
@@ -310,7 +320,7 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 3. **Judge** (`npm run judge`): sends every question to Jev (`typesafe/jev-1.14`) through OpenRouter's Decisions
    API with the facts of the chains it names. Needs `OPENROUTER_API_KEY`. `--dry` prints one request; `--model`
    and `--out` put the same questions to another decision model, as a benchmark only. `--set places` asks the
-   questions about places instead (`src/data/answers/places.json`, about $0.16 for all of them).
+   questions about places instead (`src/data/answers/places.json`).
 4. **Simulate** (`npm run simulate`): builds `src/data/model.json` from the answers and prints how closely the
    simulation gives them back.
 5. **Review** (`npm run review -- --set world`): GPT-6 Luna reads the answers whose forms disagree most; a flag is a
@@ -338,8 +348,8 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
   decision models on the published wording give AI 2% to 3% of doom without superintelligence; they put P(doom)
   itself far higher (46% to 65% with superintelligence, Jev 21%). Charles chose both rewordings (`causeRules` and the
   phrases in `src/data/questions.ts`); the links between domains keep their wording (`harm`).
-- **The OpenRouter key** in Charles's shell profile is a new one since 6 December 2026 (free tier, $50 limit,
-  expires 5 January 2027). A full `npm run judge` costs about $0.15.
+- **Provider access.** Only generation commands need model access. Use environment configuration.
+  Check the request count and current cost before a deliberate rerun. Ordinary builds use committed data.
 - **What the ranking misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it:
   oil (31.8% of primary energy, many producers) ranks 15th of 17 in energy, and gallium leads materials. Wikipedia
   gives no uniform figure for how much rests on a box. Charles has not ruled on this.
@@ -352,8 +362,6 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 - **Re-reading on a schedule**: `npm run facts`, then judge and simulate again, so that the headline moves when
   Wikipedia does; not set up yet.
 - **A benchmark of decision models** on the same questions (OpenRouter lists 48); the runner supports it, no run yet.
-- **Hacker News**: two plain posts ("P(doom)") got no votes. The plan is one Show HN on a weekday morning, US
-  Eastern time, with a first comment explaining why and how.
 - **Cloudflare branch previews** failed on every non-`main` branch while builds came from the website repository;
   not yet tried from this one. Verify locally either way.
 - Visitors: Cloudflare Web Analytics, automatic setup, on doomanalysis.com. It may be set to exclude EU visitors.

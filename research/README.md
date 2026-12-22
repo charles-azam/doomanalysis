@@ -1,13 +1,39 @@
 # Research archive
 
-Everything the agents wrote while building Doom Analysis, kept so a new contributor (or their agent) has the full context.
-The site reads none of it: the live data is in `src/data/`, and the commands are in `../README.md`. The code that
-v0.1 to v0.3 mention (`src/data/cards/`, `judge/workflows/judges.js`, …) is in the Git tag `v0.3`. Files keep the paths
-they had when written (`pdoom/...`, local temp folders): the site lived in `pdoom/` of Charles's website repository until
-26 November 2026.
+[Start with the handoff](../HANDOFF.md) for the current direction. [How the site is made](methodology.md)
+covers the data pipeline, editorial choices, production diagrams and release checks. The notes here are
+research records. The website uses the committed data in `src/data/` and `public/`. The [root README](../README.md)
+lists the build and update commands.
 
-Downloaded sources (reports, PDFs, datasets, about 1.7 GB) are not stored here. Every number on a card cites its source
-URL, and the data pipeline downloads what it needs (see `../README.md`).
+## The present world
+
+| Guide | Scope |
+|---|---|
+| [Industries and national economies](industry-coverage.md) | Production, transport, energy, trade, company figures and economic dependencies |
+| [Climate, water, land and emissions](earth-coverage.md) | Spatial data, historical series, the national dictionary and offline verification |
+| [Resources](resources-coverage.md) | Oceans, minerals, extraction, power potential, costs, deployment and grid constraints |
+| [Population, migration and communities](society-coverage.md) | Definitions, settlement, demographic flows, local studies and source-specific notices |
+| [Representation, conflict and relations](relations-coverage.md) | Elections, organizations, dated country pairs, evidence coverage and the Lebanon case |
+
+## Forecasting research
+
+[Read the agenda first](forecasting/README.md). These are working papers for discussion. The published forecast uses its existing sources and rules.
+
+- [What counts as prosperity?](forecasting/prosperity.md) Draft objectives, a proposed test for abundance and open decisions.
+- [What counts as doom?](forecasting/doom.md) Examples of catastrophe, recovery and geography, with proposed forecasting rules.
+- [Who makes decisions?](forecasting/actors.md) Draft actor roles, population groups and a worked example of negotiating an energy shortage.
+- [What can history teach the forecast?](forecasting/history.md) How to test a historical explanation across eras, starting with harvest failures and food prices.
+- [Energy, technology and the cost of living](forecasting/energy.md) A proposed French energy test, including rebound, imports and system reliability.
+- [What would it take to replace oil?](forecasting/oil.md) Tests by use, French synthetic aviation fuel costs and a proposal for modelling change beyond 2050.
+- [How many years could superintelligence save?](forecasting/deployment.md) A test of the 2050 technology catalogue and a calculation from discovery to widespread use.
+- [Robotics](forecasting/robotics.md) and [fusion](forecasting/fusion.md) are linked examples of how a visitor could investigate a technology. The earlier robotics exercise is distinct from the current interactive page.
+
+## Older archives
+
+The code that v0.1 to v0.3 mention (`src/data/cards/`, `judge/workflows/judges.js`, …) is in the Git tag `v0.3`. Historical notes retain the paths used when written. The site moved from an earlier repository in November 2026.
+
+Keep raw downloads outside the repository. The coverage guides specify which source archives are needed
+to reproduce a release. Some historical downloads may no longer be available at their original URLs.
 
 ## v0.5 (6 December 2026): deep futures and local news
 
