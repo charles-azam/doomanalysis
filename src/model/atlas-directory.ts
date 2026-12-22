@@ -88,7 +88,17 @@ function mentions({ input, labels, names }: { input: string; labels: CountryTerm
     ),
   }
 }
-const maps: Section[] = ['climate', 'exposure', 'water', 'storage', 'land', 'forests', 'energy', 'population']
+const maps: Section[] = [
+  'climate',
+  'emissions',
+  'exposure',
+  'water',
+  'storage',
+  'land',
+  'forests',
+  'energy',
+  'population',
+]
 const paired: Section[] = ['relations', 'migration', 'trade', 'dependencies', 'politics', 'world']
 const corridors: Section[] = ['relations', 'migration', 'trade']
 function destination({

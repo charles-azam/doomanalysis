@@ -314,6 +314,7 @@ export default function Forests(props: DeskProps) {
         <a href="#removals">Wood production ↓</a>
         <a href={'/planet/exposure/?country=' + id + '&risk=forestFire&unit=absolute'}>Forest fires →</a>
         {published.includes('land') && <a href={'/planet/land/?country=' + id}>Cropland →</a>}
+        <a href={'/planet/emissions/?country=' + id + '&measure=landUse&year=' + year + '#by-source'}>Land-use CO₂ →</a>
         <a href={'/industries/forestry/?country=' + id}>Forestry & pulp →</a>
       </div>
       <section className="earth-block" id="inventory">

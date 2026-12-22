@@ -17,6 +17,35 @@
   border-bottom: 1px solid var(--fine);
   margin-bottom: 1.2rem;
 }
+.desk-index[aria-label='Planet'] {
+  column-gap: clamp(0.65rem, 1.15vw, 0.96rem);
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
+}
+@media (min-width: 1040px) {
+  .desk-index[aria-label='Planet'] {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 1039px) {
+  .desk-index[aria-label='Planet']:not([hidden]) {
+    display: block;
+    text-wrap: balance;
+    line-height: 1.65;
+  }
+  .desk-index[aria-label='Planet'] > * {
+    display: inline-block;
+    margin-right: 1rem;
+    white-space: nowrap;
+  }
+  .desk-index[aria-label='Planet'] > :last-child {
+    margin-right: 0;
+  }
+}
+@media (max-width: 440px) {
+  .desk-index[aria-label='Planet'] > * {
+    margin-right: 0.63rem;
+  }
+}
 .desk-index a,
 .atlas-desk .desk-heading a {
   text-decoration: none;

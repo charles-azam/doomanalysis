@@ -420,6 +420,7 @@ export default function Climate(props: DeskProps) {
         >
           Heat, drought & fires →
         </a>
+        <a href={'/planet/emissions/?' + locality.toString() + '&year=' + year + '#uptake'}>Carbon uptake →</a>
         {(['water', 'land', 'forests', 'population'] as const).map(
           (key) =>
             published.includes(key) && (

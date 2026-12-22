@@ -1,0 +1,288 @@
+.carbon {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.carbon-nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  font-size: 0.99rem;
+  margin: 0.45rem 0 1.1rem;
+}
+.carbon .carbon-nav + .earth-block {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.carbon .earth-block > header .earth-field-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+.carbon .earth-national .earth-scroll :is(td, th):first-child {
+  max-width: min(13vw, 10rem);
+}
+.carbon .earth-scroll button[data-reporting-group='combined'] {
+  line-height: 1.08;
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+.carbon .earth-current {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+}
+.carbon .earth-current a {
+  white-space: nowrap;
+}
+.carbon .earth-field-tools select {
+  max-width: min(100%, 17.5rem);
+}
+.carbon .earth-block header .earth-field-tools select {
+  width: auto;
+}
+.carbon .earth-method {
+  margin-top: 0.7rem;
+  max-width: 65rem;
+}
+.carbon .earth-method p,
+.carbon .sub {
+  line-height: 1.35;
+}
+.carbon .earth-method + .earth-block {
+  margin-top: 1.55rem;
+}
+.carbon-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.35rem 2rem;
+  align-items: start;
+  margin: 0.85rem 0 0.4rem;
+}
+.carbon-pair > * {
+  min-width: 0;
+}
+.carbon-pair .earth-series {
+  margin: 0;
+}
+.carbon-pair .earth-series figcaption {
+  gap: 0.4rem;
+}
+.carbon-pair .earth-series figcaption h3 {
+  line-height: 1.2;
+}
+.carbon .carbon-rows {
+  max-height: 20.25rem;
+}
+.carbon .carbon-rows :is(th, td) {
+  padding: 0.34rem 0.33rem;
+}
+.carbon .carbon-rows :is(th, td):first-child {
+  max-width: none;
+  padding-left: 0;
+  white-space: normal;
+  width: 40%;
+  line-height: 1.13;
+}
+.carbon .carbon-rows td:first-child button:not(.order-heading) {
+  white-space: normal;
+  text-align: left;
+  overflow: visible;
+  padding: 0;
+  line-height: 1.13;
+  vertical-align: baseline;
+}
+.carbon .carbon-rows :is(th, td):nth-child(2) {
+  min-width: 3rem;
+}
+.carbon-list > div {
+  display: grid;
+  gap: 0.25rem 0.7rem;
+  grid-template-columns: minmax(7rem, 1fr) auto;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--fine);
+  line-height: 1.15;
+}
+.carbon-list > div > :last-child {
+  text-align: right;
+}
+.carbon-activity {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22rem;
+}
+.carbon-activity button {
+  min-width: 0;
+}
+.carbon-activity a {
+  flex: none;
+}
+.carbon-list button,
+.carbon .carbon-pair button:not(.order-heading) {
+  color: var(--link);
+  cursor: pointer;
+  text-align: left;
+}
+.carbon-list button {
+  padding: 0;
+  line-height: 1.18;
+}
+.carbon-list button:is(:hover, :focus-visible),
+.carbon .carbon-rows td button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.carbon-list > div.carbon-divider {
+  border-top: 1px solid #898a82;
+}
+.carbon-list > div:has(.carbon-bar) {
+  grid-template-columns: minmax(9.2rem, 1fr) 32% 4.1rem;
+}
+.carbon-bar {
+  display: block;
+  position: relative;
+  background: #edf0eb;
+  height: 0.62rem;
+  align-self: center;
+}
+.carbon-bar.has-sign::after {
+  content: '';
+  position: absolute;
+  inset: -0.2rem auto -0.2rem 50%;
+  background: #91918b;
+  width: 1px;
+}
+.carbon-bar i {
+  display: block;
+  position: absolute;
+  height: 100%;
+  top: 0;
+  background: #46746b;
+}
+.carbon-flux {
+  margin: 0.65rem 0;
+  font-size: 0.98rem;
+}
+.carbon-flux .carbon-picked {
+  font-weight: bold;
+  background: var(--wash);
+}
+.carbon-flux .carbon-picked button {
+  color: inherit;
+}
+.carbon-flux .carbon-picked button:hover {
+  text-decoration: none;
+}
+.carbon-discrepancy {
+  border-left: 2px solid #97431e;
+  padding-left: 0.65rem;
+}
+.carbon #atmosphere .carbon-list > div {
+  grid-template-columns: minmax(0, 1fr) 7.5rem 4rem;
+}
+.carbon #atmosphere .carbon-list > div > :nth-child(2) {
+  text-align: right;
+}
+.carbon #uptake .earth-reading {
+  flex-wrap: wrap;
+}
+@media (max-width: 920px) {
+  .carbon-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .carbon-pair .earth-series {
+    width: 100%;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .carbon .earth-national .earth-scroll :is(td, th):first-child {
+    max-width: 10rem;
+  }
+}
+@media (max-width: 800px) {
+  .carbon #emissions-comparison > header .earth-field-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    gap: 0.35rem 0.65rem;
+  }
+  .carbon #emissions-comparison > header .earth-field-tools select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .carbon #emissions-comparison > header .earth-field-tools select:first-child {
+    grid-column: span 2;
+  }
+  .carbon-nav {
+    gap: 0.15rem 0.93rem;
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 530px) {
+  .carbon .earth-national .earth-scroll :is(td, th):first-child {
+    max-width: min(37vw, 10rem);
+  }
+  .carbon-list > div:has(.carbon-bar) {
+    grid-template-columns: minmax(0, 1fr) 27% 3.8rem;
+    gap: 0.45rem;
+  }
+  .carbon .earth-field-tools {
+    max-width: 100%;
+    gap: 0.4rem;
+  }
+  .carbon .earth-scroll button[data-reporting-group='combined'] {
+  line-height: 1.08;
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+.carbon .earth-current {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+}
+.carbon .earth-current a {
+  white-space: nowrap;
+}
+.carbon .earth-field-tools select {
+    min-width: 0;
+  }
+  .carbon .carbon-rows :is(th, td) {
+    font-size: 0.92rem;
+    padding: 0.38rem 0.2rem;
+  }
+  .carbon .carbon-rows :is(th, td):nth-child(2) {
+    min-width: 1.65rem;
+  }
+  .carbon .carbon-rows :is(th, td):first-child {
+    width: 41%;
+  }
+  .carbon #atmosphere .carbon-list > div {
+    grid-template-columns: minmax(0, 1fr) 7.05rem 3.15rem;
+    gap: 0.4rem;
+  }
+  .carbon .earth-field-title h2 {
+    font-size: 1.42rem;
+  }
+  .carbon-list {
+    font-size: 0.95rem;
+  }
+  .carbon-pair .earth-series figcaption h3 {
+    font-size: 1.12rem;
+  }
+  .carbon-pair .earth-series > div {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 365px) {
+  .carbon .carbon-rows :is(th, td) {
+    font-size: 0.87rem;
+  }
+  .carbon-list {
+    font-size: 0.9rem;
+  }
+  .carbon #atmosphere .carbon-list > div {
+    grid-template-columns: minmax(0, 1fr) 6.7rem 2.85rem;
+  }
+}

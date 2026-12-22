@@ -308,8 +308,9 @@ function ReturnsNote() {
         </dd>
         <dt>Boundaries</dt>
         <dd>
-          <a href={links.bounds}>Council for Development and Reconstruction / OCHA</a> · CC BY 3.0 IGO. We grouped and
-          simplified 1,609 cadastral units using <a href={eu(2022, 68).href}>the district schedule</a> and{' '}
+          <a href={links.bounds}>Council for Development and Reconstruction / OCHA · Lebanon boundaries v01</a> ·{' '}
+          <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>. We grouped and simplified 1,609
+          cadastral units using <a href={eu(2022, 68).href}>the district schedule</a> and{' '}
           <a href={links.saida}>Saida’s cadastral description</a>. Two unmatched areas, Beirut Central District and
           Saida Litige, remain grey. The outlines are approximate. All election totals use the reported districts.
         </dd>

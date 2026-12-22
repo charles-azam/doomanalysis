@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { directory, type Section } from '../src/data/atlas/directory.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import { makeFinder } from '../src/model/atlas-directory.ts'
-import { chapterPath, published } from '../src/model/atlas-sections.ts'
+import { changePlace, chapterPath, published } from '../src/model/atlas-sections.ts'
 import { metricIds } from '../src/model/society/population.ts'
 import { indicators } from '../src/model/relations/politics.ts'
 import { isMemberMeasure } from '../src/model/relations/representation.ts'
@@ -13,6 +13,7 @@ import { isEurope } from '../src/model/relations/europe.ts'
 import { isPeace } from '../src/model/relations/peacemaking.ts'
 import { measures } from '../src/model/relations/conflict.ts'
 import { variables } from '../src/model/earth/weather.ts'
+import { carbonLayerNames, chooseEmission } from '../src/model/earth/carbon.ts'
 import { hazards } from '../src/model/earth/exposure.ts'
 import { cropLayers } from '../src/model/earth/land.ts'
 import { energyLayers } from '../src/model/resources/energy-fields.ts'
@@ -28,6 +29,12 @@ function query({ section = 'climate', path = '/planet/?country=FRA' }: { section
 test('Topics opens the specific chart, switches place for a local case and keeps a country pair in order', () => {
   const find = query()
   const examples = [
+    ['China consumption footprint', '/planet/emissions/?country=CHN&measure=consumption#consumption'],
+    ['Sweden cabinets', '/societies/politics/?country=SWE#coalitions'],
+    ['Germany coalitions', '/societies/politics/?country=DEU#coalitions'],
+    ['DR Congo cobalt refining', '/planet/minerals/?country=COD&mineral=cobalt&measure=mine#refining'],
+    ['China rare earths refining', '/planet/minerals/?country=CHN&mineral=rare-earths&measure=mine#refining'],
+    ['India methane rice', '/planet/emissions/?country=IND&measure=ch4.3.C.7'],
     ['France three generations', '/societies/communities/?country=FRA&homeOrigin=all#home-generations'],
     ['UK age of MPs', '/societies/politics/?country=GBR&measure=youngRatio#representation'],
     ['France uranium', '/planet/minerals/?country=FRA&mineral=uranium&cost=130#mineral-map'],
@@ -109,9 +116,26 @@ test('Every published chapter has a working index and its own valid layer codes,
       if (key === 'energy' && params.has('layer')) assert.ok(Object.hasOwn(energyLayers, params.get('layer')!))
       if (key === 'land' && params.has('field'))
         assert.ok(params.get('field') === 'screen' || Object.hasOwn(cropLayers, params.get('field')!))
+      if (key === 'emissions' && v) assert.equal(chooseEmission({ key: v }).current, v)
+      if (key === 'emissions' && params.has('flux')) assert.ok(Object.hasOwn(carbonLayerNames, params.get('flux')!))
       if (key === 'exposure' && params.has('risk')) assert.ok(Object.hasOwn(hazards, params.get('risk')!))
       if (key === 'minerals' && params.has('mineral'))
         assert.ok(params.get('mineral') === 'uranium' || Object.hasOwn(commodityNames, params.get('mineral')!))
     }
   }
+})
+
+test('Changing the country keeps the chapter and resets election-specific identifiers', () => {
+  const move = (path: string) => changePlace({ url: new URL(path, 'https://doomanalysis.com'), id: 'FRA' })
+  const parliament = move(
+    '/societies/politics/?country=SWE&poll=2010&cabinet=2022-10-18&caucus=SE25&year=2022#coalitions',
+  )
+  assert.equal(parliament.hash, '#coalitions')
+  assert.equal(parliament.search, '?country=FRA&year=2022')
+  const inventory = move('/planet/emissions/?country=IND&measure=ch4.3.C.7&year=2020&lat=18&lon=75#by-source')
+  assert.equal(inventory.hash, '#by-source')
+  assert.equal(inventory.search, '?country=FRA&measure=ch4.3.C.7&year=2020')
+  const refined = move('/planet/minerals/?country=COD&mineral=cobalt#refining')
+  assert.equal(refined.hash, '#refining')
+  assert.equal(refined.search, '?country=FRA&mineral=cobalt')
 })

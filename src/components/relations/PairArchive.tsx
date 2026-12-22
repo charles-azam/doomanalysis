@@ -307,10 +307,10 @@ export default function PairArchive({
           </dd>
           <dt>Migrant stock</dt>
           <dd>
-            <a href={sources.stock}>UN DESA · International Migrant Stock 2024</a> · Eight snapshots from 1990 through
-            2024. The arrow runs from origin to residence on 1 July. Origin usually means country of birth. Some
-            destinations use citizenship or imputed estimates. These are counts of people living in the destination at
-            each date.
+            <a href={sources.stock}>UN DESA, Population Division · International Migrant Stock 2024</a> · Eight
+            snapshots from 1990 through 2024. The arrow runs from origin to residence on 1 July. Origin usually means
+            country of birth. Some destinations use citizenship or imputed estimates. Adapted from Table 1, © 2024
+            United Nations · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.
           </dd>
           <dt>Voting</dt>
           <dd>

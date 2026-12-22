@@ -8,6 +8,12 @@ export const chapters = {
     'FRA',
     'Local climate, seasonal rainfall, changing temperatures and elevation.',
   ],
+  emissions: [
+    'planet',
+    'Emissions',
+    'FRA',
+    'Greenhouse gases by country and source, consumption footprints, carbon uptake and atmospheric change.',
+  ],
   exposure: ['planet', 'Exposure', 'ESP', 'Heat, drought, fires and flood exposure across people and cropland.'],
   water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
   storage: [
@@ -49,6 +55,7 @@ export type Chapter = keyof typeof chapters
 export const catalogue = Object.keys(chapters) as Chapter[]
 export const published: Chapter[] = [
   'climate',
+  'emissions',
   'exposure',
   'water',
   'storage',
@@ -83,6 +90,8 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   for (const k of ['lat', 'lon']) next.searchParams.delete(k)
   if (url.pathname === '/planet/storage/')
     for (const k of ['reservoir', 'aquifer', 'reservoirView', 'aquiferView']) next.searchParams.delete(k)
+  if (url.pathname === '/societies/politics/')
+    for (const k of ['poll', 'cabinet', 'caucus']) next.searchParams.delete(k)
   // Keep the other side of a comparison when the reader changes home country.
   // Choosing the counterpart itself switches sides.
   for (const key of ['partner', 'peer']) {
@@ -102,12 +111,20 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
   if (
     ![
       '#humidity-history',
+      '#emissions-comparison',
+      '#by-source',
+      '#consumption',
+      '#budget',
+      '#uptake',
+      '#atmosphere',
       '#footprint',
       '#flood',
       '#exposure-comparison',
       '#security',
       '#cooperation',
-      ...(url.pathname === '/societies/politics/' ? ['#representation', '#composition', '#leadership'] : []),
+      ...(url.pathname === '/societies/politics/'
+        ? ['#representation', '#composition', '#leadership', '#coalitions']
+        : []),
       ...(id === 'FRA' && url.pathname === '/societies/communities/'
         ? ['#households', '#home-language', '#home-generations']
         : []),
@@ -144,6 +161,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#uranium',
       '#uranium-flow',
       '#mineral-trade',
+      '#refining',
       '#drilling',
       '#energy-country',
       '#energy-curves',

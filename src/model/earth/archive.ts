@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import type { Archive, Snapshot, SeriesBook } from './observations.ts'
-export const datasets = ['water', 'land', 'forest', 'wood'] as const
+export const datasets = ['water', 'land', 'forest', 'wood', 'emissions'] as const
 export function loadBook(key: (typeof datasets)[number]): Archive {
   return JSON.parse(gunzipSync(readFileSync('src/data/atlas/earth/' + key + '.json.gz')).toString('utf-8'))
 }

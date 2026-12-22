@@ -11,6 +11,26 @@ export type Indicator = {
   denominator?: string
 }
 export type Indicators = Record<string, Indicator>
+export type ReportingAreas = Record<string, { name: string; reporter: string; members: string[] } | undefined>
+export function reportingPlaces<T extends { id: string; name: string }>({
+  countries,
+  groups,
+}: {
+  countries: T[]
+  groups?: ReportingAreas
+}) {
+  // A combined inventory belongs on each constituent shape. Count it once
+  // in the ranking and retain the actual country for other pages.
+  return countries.map((place) => {
+    const group = groups?.[place.id]
+    return {
+      ...place,
+      name: group?.name ?? place.name,
+      reporter: group?.reporter ?? place.id,
+      searchTerms: group ? [group.name, ...group.members].join(' ') : place.name + ' ' + place.id,
+    }
+  })
+}
 export function measure({
   value,
   baseline,
