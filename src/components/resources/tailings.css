@@ -1,0 +1,36 @@
+.mineral-book .tail-inventory .tail-share {
+  display: grid;
+  grid-template-columns: minmax(1.9rem, 1fr) 3.2rem;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+.mineral-book .tail-share i {
+  display: block;
+  background: #e4ece9;
+  height: 0.5rem;
+}
+.mineral-book .tail-share i span {
+  display: block;
+  height: 100%;
+  background: #26796d;
+}
+.mineral-book .tail-inventory tr > :is(th, td) {
+  padding-block: 0.24rem;
+}
+.mineral-book .tail-inventory th:first-child {
+  white-space: nowrap;
+}
+.mineral-book .tail-plan > div {
+  grid-template-columns: 4.7rem minmax(0, 1fr);
+  padding: 0.52rem 0;
+  line-height: 1.28;
+}
+@media (max-width: 440px) {
+  .mineral-book .tail-inventory tr > :is(th, td) {
+    font-size: 0.87rem;
+  }
+  .mineral-book .tail-plan > div {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+  }
+}

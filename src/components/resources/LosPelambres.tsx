@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { anto, oreCase, waterDuty } from '../../model/resources/minerals.ts'
-import { amount, dollars, param, replace, total } from '../../model/resources/format.ts'
+import { amount, dollars, param, share, total } from '../../model/resources/format.ts'
 import { copperSources } from '../../model/resources/copper.ts'
 import { useRanking } from '../useRanking.tsx'
+import { Tailings } from './Tailings.tsx'
+import { project } from '../../model/resources/pelambres.ts'
 const update = anto.current + '#page=4'
 const plan = anto.report + '#page=39'
 const waterProject = anto.report + '#page=38'
@@ -23,7 +25,7 @@ function useQuantity({ key, values, initial }: { key: string; values: number[]; 
   const [value, setValue] = useState(() => values.find((v) => String(v) === param(key)) ?? initial)
   function apply(next: number) {
     setValue(next)
-    replace({ [key]: next })
+    share({ section: 'pelambres', values: { [key]: next } })
   }
   return [value, apply] as const
 }
@@ -32,7 +34,7 @@ function GradeSensitivity() {
   const [recovery, set] = useQuantity({ key: 'recovery', values: recoveries, initial: 90 })
   const rows = samples.map((grade) => ({ grade, ...oreCase({ grade, recovery }) }))
   const ordered = ranking.sort(rows, { grade: (r) => r.grade, ore: (r) => r.tonnes, required: (r) => r.throughput })
-  const capacity = 205
+  const capacity = project.proposedMean
   const max = Math.max(rows[0].throughput, capacity)
   const threshold = (rows[0].reference * 10000) / (capacity * 1000 * recovery)
   return (
@@ -73,8 +75,8 @@ function GradeSensitivity() {
         </tbody>
       </table>
       <p className="res-foot">
-        <i className="ore-rule" /> <a href={plan}>205 kt/day under study</a> · At {recovery}% recovery the mill would
-        need at least <b>{threshold.toFixed(3)}% copper</b> to match the reference.
+        <i className="ore-rule" /> <a href={plan}>205 kt/day average under study</a> · At {recovery}% recovery the mill
+        would need at least <b>{threshold.toFixed(3)}% copper</b> to match the reference.
       </p>
       <details>
         <summary>Grade, recovery and copper output</summary>
@@ -240,8 +242,8 @@ export function LosPelambres() {
             <div>
               <dt>Under study</dt>
               <dd>
-                <a href={plan}>205 kt/day</a> milling option, pit extension and more tailings capacity. Approval and
-                funding are separate decisions.
+                <a href={plan}>205 kt/day</a> milling option, pit extension and{' '}
+                <a href="#tailings">more tailings storage ↓</a>
               </dd>
             </div>
           </dl>
@@ -252,6 +254,7 @@ export function LosPelambres() {
         </div>
         <WaterCost />
       </div>
+      <Tailings />
     </section>
   )
 }

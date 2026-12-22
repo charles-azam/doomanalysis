@@ -200,6 +200,12 @@ export const directory: Directory = {
     ['Chile · Copper operations', '#chile', 'mine cost water production copper regions', 'CHL'],
     ['Chile · Ore grades & processing', '#ore-grades', 'copper recovery ore mine grades', 'CHL'],
     ['Chile · Copper inputs', '#copper-use', 'sulfuric sulphuric acid water power electricity ore', 'CHL'],
+    [
+      'Chile · El Mauro tailings & reserves',
+      '#tailings',
+      'copper Los Pelambres mine storage dam waste grades resource expansion constraints',
+      'CHL',
+    ],
     ['Chile · Los Pelambres mill costs', '#pelambres', 'copper grade mining water desalination power costs', 'CHL'],
     [
       'Australia · Economic resources at mines',
