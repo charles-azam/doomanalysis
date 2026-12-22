@@ -256,6 +256,7 @@ export default function PairArchive({
   notes,
   pick,
   security,
+  multilateral,
 }: {
   series: PairSeries
   id: string
@@ -264,6 +265,7 @@ export default function PairArchive({
   notes: Entry[]
   pick: (year: number) => void
   security: ReactNode
+  multilateral: ReactNode
 }) {
   return (
     <>
@@ -272,6 +274,7 @@ export default function PairArchive({
       </div>
       <Diplomacy notes={notes} year={year} pick={pick} />
       {security}
+      {multilateral}
       <Pacts pacts={series.pacts} year={year} pick={pick} />
       <Military series={series} id={id} year={year} actors={actors} />
       <details className="rl-disclosure">

@@ -139,3 +139,40 @@ Flood exposure
 Rentschler, Salhab & Jafino (2022). CC BY 4.0. Supplementary table 1.
 https://doi.org/10.1038/s41467-022-30727-4
 flood.json uses the PDF page, country ordinal in the table, original label, population in thousands, exposed population in thousands and published percentage, in that order. The study's model combines river, rain and coastal water depths above 15 cm with 2020 WorldPop. Existing flood protection is excluded. Counts refer to a 1-in-100-year hazard. The table rounds the three quantities independently and includes a zero denominator for Monaco.
+
+Land suitability · land/screen/
+FAO and IIASA. 2025. Global Agro-Ecological Zones v5. Accessed 22 December 2026. CC BY 4.0. Computed and aggregated by Doom Analysis. Natural Earth 1:10m boundaries. No endorsement implied.
+https://data.apps.fao.org/catalog/dataset/f5fee0e3-1275-421a-9a40-3b19428d07fc
+https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/GAEZ-V5/mapsets/RES05-SIX30AS
+https://data.apps.fao.org/catalog/dataset/2305ca63-e1b1-4a0b-a6cf-a77bc89c3e83
+https://data.fao.org/catalog/dataset/190bdbf3-dd66-4515-a466-471661808612
+https://github.com/un-fao/gaezv5/wiki
+https://www.naturalearthdata.com/
+https://creativecommons.org/licenses/by/4.0/
+
+Source naming
+Start with WHE (wheat), MZE (maize), RCW (wetland rice), RCD (dryland rice), SOY (soybeans) or BRL (barley). Append HRLM, HILM, LRLM or LILM for high inputs with rain, high inputs with irrigation, low inputs with rain or low inputs with irrigation. Historical AgERA5 climate, 2001–2020. FAO's 30″ files for low-input maize in the two water systems have the same SHA-256 digest while the 5′ suitability files differ. Both low-input maize systems are withheld from this comparison. The cropland yield series uses a distinct FAO product.
+Example source grid
+https://storage.googleapis.com/fao-gismgr-gaez-v5-data/DATA/GAEZ-V5/MAPSET/RES05-SIX30AS/GAEZ-V5.RES05-SIX30AS.HP0120.AGERA5.HIST.WHE.HILM.tif
+
+Geography and accounting
+Classify and match 30″ cells before any aggregation. The area weight is 100 × 6371.0072² × longitude width in radians × (sin north latitude − sin south latitude), in hectares. Keep every cell on FAO’s mapped exclusion grid (EXCL classes 1–6). Country assignment uses the cell centre. The world total includes cells outside national outlines, given separately under “outside”. A shoreline, small island, territory or disputed boundary can differ from other sources. Atlas coverage is 220 of 221 places. Vatican City has no matched area. The 90% graded cutoff for national rankings is an editorial choice. Selected country values remain visible below this threshold. Zero is a reported or computed zero. Missing values have no assigned area.
+
+WHEHILM.json and other single-system files
+Each country has 11 rows, numbered by the suitability class in the RES05-SIX30AS metadata. Row 0 has no data. Rows 1 through 8 cover very high (>85), high (>70), good (>55), medium (>40), moderate (>25), marginal (>10), very marginal (>0) and unsuitable (0). The upper bound is the previous class boundary. Rows 9 and 10 cover no cropland and water. Coverage divides the area of rows 1–8 by the area of all rows. Good or better combines rows 1–3. The index is specific to the crop and management system.
+Each row has eight columns in hectares, rounded to 0.001 after summation.
+  0  Total area in the class
+  1  Protected areas, EXCL 2 and 3 (WDPA, 2022)
+  2  Key biodiversity areas, EXCL 4 (BirdLife, 2022)
+  3  Permanent wetlands, EXCL 5
+  4  Tree cover above 80%, EXCL 6
+  5  Cropland fraction, LC02, on EXCL 1 cells
+  6  Grassland fraction, LC03, on EXCL 1 cells
+  7  Shrub cover fraction, LC05, on EXCL 1 cells
+Each EXCL cell carries one code. Columns 1–4 therefore reflect the label retained by FAO when designations overlap. Subtract columns 1–4 from column 0 to obtain the unflagged area. Columns 5–7 use fractional cover circa 2020, regardless of which crops were grown. For a rounding excess above 100%, scale the three cover fractions proportionally to sum to 100%. The remaining area is other cover. Round-off of national accounts can cause differences below 0.01 ha. The screen does not establish access to land, water, finance or infrastructure. Grass and shrub areas may already support livestock or ecosystems.
+
+WHEHILM-all.bin, -outside.bin, -crop.bin, -grass.bin
+Each 4320 × 2160 grid gives the area of the selected subset of good-or-better cells divided by the full 5′ cell, including water. Use the general Grids specification. Divide by 10 for percent. Code 1001 means positive but below 0.05%, 65535 means no graded cells, and 0 means no qualifying area among graded cells. The four subsets are all qualifying area, unflagged qualifying area, its cropland fraction and its combined grass and shrub fractions. National figures derive directly from 30″ data.
+
+WHE-matched.json and other paired files
+Keep cells graded 1–8 for the same crop in every published system. Each row gives hectares of all matched area, area outside exclusions, unflagged cropland and unflagged grass plus shrub cover for one combination of qualifications. The row number is a bit mask. Bits 1, 2, 4 and 8 mark index >55 under HRLM, HILM, LRLM and LILM, respectively. Maize uses only bits 1 and 2. Row 0 is graded in every system and above the threshold in none. Row 3 passes both high-input systems and neither low-input system. To calculate high-input irrigated-only area after exclusions, sum the second column wherever bit 2 is set and bit 1 is clear. Never add land totals across crops or systems.

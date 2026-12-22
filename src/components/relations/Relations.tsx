@@ -1,6 +1,8 @@
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import GovernancePanel from './Governance.tsx'
 import { bankFilter, type Governance } from '../../model/relations/governance.ts'
+import { tradeMilestones, type TradeBook } from '../../model/relations/multilateral.ts'
+import { Multilateral } from './Multilateral.tsx'
 import { pairMissions, type Operations } from '../../model/relations/peacekeeping.ts'
 import Peacekeeping from './Peacekeeping.tsx'
 import type { DeskProps } from '../AtlasDesk.tsx'
@@ -71,7 +73,11 @@ function ReversePair({
 
 export default function Relations({ id, countries }: DeskProps) {
   const [year, selectYear] = useState(() => asYear({ min: 1946, max: 2026, initial: 2024 }))
-  const [pair, select] = useState(() => ({ id, partner: param('partner') }))
+  const requested = useSyncExternalStore(
+    subscribe,
+    () => param('partner'),
+    () => '',
+  )
   const stock = useFile<StockProfile>('/atlas/society/migration/' + id + '.json')
   const history = useFile<Dossier>('/atlas/relations/conflict/' + id + '.json')
   const votes = useFile<Votes>('/atlas/relations/votes.json')
@@ -80,11 +86,10 @@ export default function Relations({ id, countries }: DeskProps) {
   const missions = useFile<Directory>('/atlas/relations/missions/' + id + '.json')
   const alliances = useFile<Alliances>('/atlas/relations/alliances.json')
   const governance = useFile<Governance>('/atlas/relations/governance.json')
+  const register = useFile<TradeBook>('/atlas/relations/multilateral.json')
   const operations = useFile<Operations>('/atlas/relations/peacekeeping.json')
   const available = countries.map((p) => p.id)
-  const partner = goods.data
-    ? initialPartner({ id, requested: pair.id === id ? pair.partner : '', available, goods: goods.data })
-    : ''
+  const partner = goods.data ? initialPartner({ id, requested, available, goods: goods.data }) : ''
   const peacekeeping = useMemo(
     () => (operations.data && partner ? pairMissions({ book: operations.data, id, partner }) : undefined),
     [id, partner, operations.data],
@@ -103,10 +108,10 @@ export default function Relations({ id, countries }: DeskProps) {
   }
   const choosePartner = (next: string) => {
     if (next === id || !available.includes(next)) return
-    select({ id, partner: next })
     update({ country: id, partner: next, year })
   }
   const notes = diplomacy({ id, partner })
+  const links = register.data ? tradeMilestones({ book: register.data, id, partner }) : undefined
   const security = alliances.data ? securityRecord({ book: alliances.data, id, partner }) : undefined
   const series = pairedSeries({
     id,
@@ -157,6 +162,7 @@ export default function Relations({ id, countries }: DeskProps) {
         missions={missions.data}
         security={security}
         peacekeeping={peacekeeping}
+        trade={links}
         notes={notes}
       />
       <Voting
@@ -219,6 +225,15 @@ export default function Relations({ id, countries }: DeskProps) {
         actors={history.data.actors}
         notes={notes}
         pick={setYear}
+        multilateral={
+          register.data && links ? (
+            <Multilateral id={id} partner={partner} book={register.data} links={links} year={year} />
+          ) : (
+            <div id="multilateral">
+              <Loading what="trade milestones" request={register} />
+            </div>
+          )
+        }
         security={
           security ? (
             <Security security={security} id={id} partner={partner} year={year} pick={setYear} />

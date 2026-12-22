@@ -23,6 +23,8 @@ import {
   type CropLayer,
   type Harvested,
   type Inputs,
+  caseCrops,
+  type CaseCrop,
 } from '../../model/earth/land.ts'
 import { fao, firstHarvest, archive, type Market } from '../../model/agriculture.ts'
 import { productYear } from '../../model/trade-products.ts'
@@ -34,6 +36,20 @@ import { AtPin, CropPotential } from './CropPotential.tsx'
 import { NationalMap } from './NationalMap.tsx'
 import Series from './Series.tsx'
 import '../../styles/earth-produce.css'
+import { AreaChoices, LandScreen, MissingMaize } from './Access.tsx'
+import {
+  gradeFile,
+  screeningLayer,
+  caseList,
+  surfaceList,
+  type Graded,
+  type Scenario,
+  type Screen,
+  type Surface,
+  type WaterSystem,
+} from '../../model/earth/access.ts'
+const allFields = { ...cropLayers, screen: 'Land suitability' }
+type FieldKey = keyof typeof allFields
 const years = changeDates({ from: 1961, to: 2024 })
 const fieldAreas = [
   ['land', 'Total land'],
@@ -453,18 +469,28 @@ export default function Land(props: DeskProps) {
   const name = countries.find((c) => c.id === id)!.name
   const [crop, grow] = useState(() => param<CropCode>({ key: 'crop', values: cropCodes, fallback: 'WHE' }))
   const [key, set] = useState(() =>
-    param<CropLayer>({ key: 'field', values: Object.keys(cropLayers) as CropLayer[], fallback: 'production' }),
+    param<FieldKey>({ key: 'field', values: Object.keys(allFields) as FieldKey[], fallback: 'production' }),
   )
   const [inputs, manage] = useState(() => param<Inputs>({ key: 'inputs', values: ['L', 'H'], fallback: 'H' }))
+  const [supply, setSupply] = useState(() => param<WaterSystem>({ key: 'supply', values: ['I', 'R'], fallback: 'R' }))
+  const [rice, setRice] = useState(() => param({ key: 'rice', values: ['dry', 'wet'] as const, fallback: 'wet' }))
+  const [surface, setSurface] = useState(() => param<Surface>({ key: 'surface', values: surfaceList, fallback: 'all' }))
+  const variety = crop === 'RCW' && rice === 'dry' ? 'RCD' : crop
+  const screen: Screen = useMemo(() => ({ crop: variety, surface, supply, inputs }), [variety, surface, supply, inputs])
   const [, pin] = useState(0)
   const atlas = useJSON<Harvested>(mappedFile)
   const row = atlas?.value?.[crop]?.[id]
-  const layer = useMemo(() => cropField({ key, crop, inputs }), [key, crop, inputs])
+  const layer = useMemo(
+    () => (key === 'screen' ? screeningLayer(screen) : cropField({ key, crop, inputs })),
+    [key, crop, inputs, screen],
+  )
   const url = new URL(location.href)
   const explicit = positionInUrl(url)
   const point: Coordinate = explicit ?? row?.point ?? pointFor({ id, countries, url })
   const anchor = useRef<HTMLDivElement>(null)
-  const [draw, load] = useState(() => ['#plot', '#value', '#potential'].includes(location.hash))
+  const [draw, load] = useState(() =>
+    ['#plot', '#value', '#potential', '#screen', '#land-account', '#land-comparison'].includes(location.hash),
+  )
   useEffect(() => {
     if (!anchor.current) return
     const sensor = new IntersectionObserver(
@@ -483,7 +509,14 @@ export default function Land(props: DeskProps) {
     grow(c)
     updateSearch({ crop: c })
   }
-  function show(k: CropLayer) {
+  function changeCrop(c: CaseCrop) {
+    if (c === 'RCW' || c === 'RCD') {
+      setRice(c === 'RCD' ? 'dry' : 'wet')
+      updateSearch({ rice: c === 'RCD' ? 'dry' : undefined })
+    }
+    change(c === 'RCD' ? 'RCW' : c)
+  }
+  function show(k: FieldKey) {
     set(k)
     updateSearch({ field: k })
   }
@@ -491,59 +524,104 @@ export default function Land(props: DeskProps) {
     manage(v)
     updateSearch({ inputs: v })
   }
+  function apply(s: Scenario) {
+    setSupply(s.supply)
+    updateSearch({ supply: s.supply })
+    chooseInputs(s.inputs)
+  }
+  const areas = useJSON<Graded>(key === 'screen' || draw ? gradeFile(screen) : undefined)
+  const lookup = { screen, name, id, data: areas?.value, failed: areas?.failed }
+  const heading = (
+    <select
+      className="earth-choose"
+      aria-label="Crop"
+      value={key === 'screen' ? variety : crop}
+      onChange={(e) => (key === 'screen' ? changeCrop(e.target.value as CaseCrop) : change(e.target.value as CropCode))}
+    >
+      {key === 'screen'
+        ? caseList.map((c) => (
+            <option key={c} value={c}>
+              {caseCrops[c]}
+            </option>
+          ))
+        : cropCodes.map((c) => (
+            <option key={c} value={c}>
+              {earthCrops[c][0]}
+            </option>
+          ))}
+    </select>
+  )
+  const tools = (
+    <>
+      <select aria-label="Crop map" value={key} onChange={(e) => show(e.target.value as FieldKey)}>
+        {Object.entries(allFields).map(([v, n]) => (
+          <option key={v} value={v}>
+            {n}
+          </option>
+        ))}
+      </select>
+      {key === 'screen' && (
+        <select
+          aria-label="Water supply"
+          value={supply}
+          onChange={(e) => apply({ ...screen, supply: e.target.value as WaterSystem })}
+        >
+          <option value="R">Rain-fed</option>
+          <option value="I">Irrigated</option>
+        </select>
+      )}
+      {(key === 'screen' || isOption(key)) && (
+        <select aria-label="Map inputs" value={inputs} onChange={(e) => chooseInputs(e.target.value as Inputs)}>
+          <option value="H">High inputs</option>
+          <option value="L">Low inputs</option>
+        </select>
+      )}
+    </>
+  )
+  const study = <LandScreen {...props} {...lookup} apply={apply} changeCrop={changeCrop} open={() => show('screen')} />
   return (
     <>
       <div id="crop-map">
-        <FieldMap
-          {...props}
-          layer={layer}
-          startPoint={point}
-          onPin={() => pin((n) => n + 1)}
-          heading={
-            <select
-              className="earth-choose"
-              aria-label="Crop"
-              value={crop}
-              onChange={(e) => change(e.target.value as CropCode)}
-            >
-              {cropCodes.map((c) => (
-                <option key={c} value={c}>
-                  {earthCrops[c][0]}
-                </option>
-              ))}
-            </select>
-          }
-          tools={
-            <>
-              <select aria-label="Crop map" value={key} onChange={(e) => show(e.target.value as CropLayer)}>
-                {Object.entries(cropLayers).map(([v, n]) => (
-                  <option key={v} value={v}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-              {isOption(key) && (
-                <select aria-label="Map inputs" value={inputs} onChange={(e) => chooseInputs(e.target.value as Inputs)}>
-                  <option value="H">High inputs</option>
-                  <option value="L">Low inputs</option>
-                </select>
-              )}
-            </>
-          }
-        >
-          {isOption(key) ? (
-            <AtPin crop={crop} inputs={inputs} point={point} />
-          ) : (
-            <Mapped name={name} plate={row} busy={!atlas} unavailable={atlas?.failed} show={show} />
-          )}
-        </FieldMap>
+        {!layer ? (
+          <>
+            <div className="earth-field-title">
+              <h2>{heading}</h2>
+              <div className="earth-field-tools">{tools}</div>
+            </div>
+            <MissingMaize screen={screen} />
+          </>
+        ) : (
+          <FieldMap
+            {...props}
+            layer={layer}
+            startPoint={point}
+            onPin={() => pin((n) => n + 1)}
+            heading={heading}
+            tools={tools}
+          >
+            {key === 'screen' ? (
+              <AreaChoices
+                {...lookup}
+                select={(s) => {
+                  setSurface(s)
+                  updateSearch({ surface: s })
+                }}
+              />
+            ) : isOption(key) ? (
+              <AtPin crop={crop} inputs={inputs} point={point} />
+            ) : (
+              <Mapped name={name} plate={row} busy={!atlas} unavailable={atlas?.failed} show={show} />
+            )}
+          </FieldMap>
+        )}
       </div>
-      {!explicit && row?.point && (
+      {layer && !explicit && row?.point && (
         <p className="sub land-pin-note">
           Initial pin · Cell with the most mapped {earthCrops[crop][0].toLowerCase()} hectares in {name}.
         </p>
       )}
       <div className="earth-ties">
+        <a href="#screen">Land suitability ↓</a>
         <a href="#gaps">Production gaps ↓</a>
         <a href="#plot">Irrigation ↓</a>
         <a href="#harvest">Harvest ↓</a>
@@ -553,6 +631,7 @@ export default function Land(props: DeskProps) {
           Cropland drought →
         </a>
       </div>
+      {key === 'screen' && study}
       <MarketFigures id={id} crop={crop} name={name} />
       <GapTable {...props} crop={crop} atlas={atlas?.value} />
       <div ref={anchor}>
@@ -572,6 +651,14 @@ export default function Land(props: DeskProps) {
           </div>
         )}
       </div>
+      {key !== 'screen' &&
+        (draw ? (
+          study
+        ) : (
+          <div id="screen" className="earth-block">
+            Land suitability…
+          </div>
+        ))}
       <LandAccount {...props} />
     </>
   )

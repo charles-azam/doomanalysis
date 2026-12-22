@@ -1,0 +1,39 @@
+.pair-book .trade-steps h3 {
+  margin-top: 1.3rem;
+}
+.trade-steps .rl-table {
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+.trade-steps .rl-table .rl-num {
+  width: 29%;
+}
+.trade-steps .rl-table .selected {
+  background: var(--rl-pale);
+  font-weight: 600;
+}
+.trade-steps .rl-table small {
+  margin-top: 0.08rem;
+  color: var(--soft);
+  font-size: 0.84rem;
+  font-weight: 400;
+  white-space: normal;
+}
+.trade-steps .rl-disclosure {
+  margin-top: 0.28rem;
+}
+@media (max-width: 500px) {
+  .trade-steps .rl-table {
+    font-size: 0.85rem;
+  }
+  .trade-steps .rl-table small {
+    font-size: 0.77rem;
+  }
+  .trade-steps .rl-table .rl-num {
+    width: 30%;
+  }
+  .trade-steps .rl-table td.rl-num {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+}

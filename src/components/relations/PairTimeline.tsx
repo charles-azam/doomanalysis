@@ -4,6 +4,7 @@ import { published } from '../../model/atlas-sections.ts'
 import { annualObligations, compactDuty, dutyText, type Security } from '../../model/relations/alliances.ts'
 import { calendar, sources, tradeSource, tradeFilters, type PairSeries } from '../../model/relations/pairs.ts'
 import { type Entry } from '../../data/atlas/relations/diplomacy.ts'
+import type { TradeMilestones } from '../../model/relations/multilateral.ts'
 import { diplomaticPosts, postColor, rankDetail, rankTitle, type Missions } from '../../model/relations/missions.ts'
 import { compact, count, decimal, param } from './hooks.ts'
 
@@ -111,6 +112,7 @@ export default function PairTimeline({
   missions,
   security,
   peacekeeping,
+  trade: milestones,
   notes,
   home,
   peer,
@@ -123,6 +125,7 @@ export default function PairTimeline({
   missions?: Missions
   security?: Security
   peacekeeping?: Peacekeeping
+  trade?: TradeMilestones
   notes: Entry[]
   home: string
   peer: string
@@ -222,6 +225,7 @@ export default function PairTimeline({
   const balance = current.outbound != null && current.inbound != null ? current.outbound - current.inbound : null
   const maxDeals = Math.max(1, ...rows.map((r) => r.pacts.length))
   const currentNotes = notes.filter((n) => n.year === chosen)
+  const steps = milestones?.events[chosen] ?? []
   const promise = security && annualObligations({ security, year: chosen })
   const obligations = promise ? compactDuty({ ...promise, id, partner }) : null
   const pledges = security?.records.length
@@ -361,6 +365,19 @@ export default function PairTimeline({
             title={current.pacts.map((r) => r.name).join(' · ')}
           />
         )}
+        {milestones?.rows.length ? (
+          <Band
+            {...shared}
+            name="Trade milestones"
+            peak="GATT · WTO"
+            values={rows.map((row) => milestones.events[row.year]?.length ?? null)}
+            limit={Math.max(1, ...Object.values(milestones.events).map((v) => v.length))}
+            style="events"
+            href="#multilateral"
+            label={steps.length || '—'}
+            title={steps.map((s) => s.label).join(' · ') || 'No dated step'}
+          />
+        ) : null}
         {roles.map(
           ({ key, name, note }) =>
             rows.some((r) => r.sides[key]) && (
@@ -446,6 +463,17 @@ export default function PairTimeline({
           )}
           {chosen === 2026 && <small>UN votes through 17 September</small>}
         </div>
+        {steps.length > 0 && (
+          <p>
+            <a href="#multilateral">Trade milestones</a> ·{' '}
+            {steps.map((s, i) => (
+              <span key={s.label}>
+                {i > 0 ? ' · ' : ''}
+                <a href={s.source}>{s.label}</a>
+              </span>
+            ))}
+          </p>
+        )}
         {currentNotes.map((currentNote) => (
           <p key={currentNote.label}>
             <a href={currentNote.url}>{currentNote.label}</a> · {currentNote.text}
