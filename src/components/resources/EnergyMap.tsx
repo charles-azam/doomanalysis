@@ -413,13 +413,19 @@ export function EnergyMap({ zones, country, onSwitch, initial, ...props }: Props
               ) : (
                 <p className="sub">No 2020 monthly profile for {name}.</p>
               )}
-              <p className="res-foot">
-                <a href="#energy-curves">Technical potential by cost ↓</a> · <a href="#hydro">Hydropower ↓</a>
-              </p>
             </>
           )
         }
       </FieldMap>
+      <nav className="energy-links energy-index" aria-label="Energy sections">
+        <a href="#energy-country">Country comparisons</a>
+        <a href="#energy-curves">Cost curves</a>
+        <a href="#reliability">French winter demand</a>
+        <a href="#delivery">Grid bottlenecks</a>
+        <a href="#hydro">Hydropower</a>
+        <a href="#small-hydro">Norwegian projects</a>
+        <a href="#hydro-heat">Geothermal power</a>
+      </nav>
       {heat ? (
         <details>
           <summary>Measurements and coverage</summary>

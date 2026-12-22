@@ -478,3 +478,25 @@
 .fuels .res-rank-line a {
   white-space: nowrap;
 }
+
+.fuels table.well-responses tr > * {
+  padding: 0.34rem 0.28rem;
+  font-size: 0.9rem;
+}
+.fuels .well-responses thead th {
+  position: static;
+}
+.fuels .well-responses thead tr:first-child th {
+  text-align: center;
+}
+.fuels .well-responses tr > :nth-child(2),
+.fuels .well-responses tr > :nth-child(4),
+.fuels .well-responses thead tr:first-child th:last-child {
+  border-left: 1px solid var(--fine);
+}
+@media (max-width: 500px) {
+  .fuels table.well-responses tr > * {
+    padding: 0.31rem 0.17rem;
+    font-size: 0.79rem;
+  }
+}

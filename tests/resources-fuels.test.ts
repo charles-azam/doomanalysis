@@ -23,6 +23,7 @@ import {
   type Hydrocarbons,
   type ReserveFile,
 } from '../src/model/resources/fuels.ts'
+import { reportedPrices } from '../src/model/resources/wells.ts'
 import { offer, type OffshoreBook } from '../src/model/resources/offshore.ts'
 import { getStaticPaths, GET } from '../src/pages/atlas/resources/fuels/[data].json.ts'
 
@@ -130,6 +131,45 @@ test('unproved shale vintages and Q1 drilling survey means retain their units an
   }
 })
 
+test('oil survey ranges track question-specific area replies and preserve source discrepancies', () => {
+  const reports = atlas.dallas
+  const first = reportedPrices({ reports, year: 2016 })!
+  assert.equal(first.release, undefined)
+  assert.equal(first.count, undefined)
+  assert.equal(first.prices[0].operate, 34)
+  assert.equal(reports[0].operate[0], 29)
+  assert.ok(first.prices[0].source.endsWith('.pdf#page=2'))
+  assert.equal(first.prices.find((r) => r.name === 'Onshore Gulf Coast')?.drill, 62)
+  const next = reportedPrices({ reports, year: 2018 })!
+  assert.equal(next.prices.find((r) => r.name === 'Other US nonshale')?.drill, 54.76)
+  assert.equal(reports[8].drill[2], 40.13)
+  assert.equal(next.release?.rows.find((r) => r.name === 'Bakken')?.drill.n, 4)
+  assert.equal(next.release?.rows.find((r) => r.name === 'Other US nonshale')?.drill.n, 34)
+  const latest = reportedPrices({ reports, year: 2026 })!
+  assert.deepEqual(latest.count, { operate: 118, drill: 120 })
+  const midland = latest.release?.rows.find((r) => r.name === 'Permian · Midland')
+  assert.deepEqual(midland?.drill, { n: 14, mean: 68.57, min: 50, max: 90 })
+  assert.deepEqual(midland?.operate, { n: 13, mean: 41.54, min: 15, max: 65 })
+  assert.equal(reportedPrices({ reports, year: 2027 }), undefined)
+})
+test('all available drilling and operating samples fit their published ranges', () => {
+  let entries = 0
+  for (let year = 2016; year <= 2026; year++) {
+    const { prices, release } = reportedPrices({ reports: atlas.dallas, year })!
+    assert.equal(new Set(prices.map((r) => r.name)).size, prices.length)
+    for (const r of prices) {
+      assert.ok(new URL(r.source).hostname === 'www.dallasfed.org')
+      assert.ok(r.drill != null && r.drill <= 80)
+      if (r.operate != null) assert.ok(r.operate <= r.drill && r.operate >= 0)
+    }
+    for (const r of release?.rows ?? [])
+      for (const sample of [r.operate, r.drill]) {
+        assert.ok(sample.n >= 4 && sample.mean >= sample.min && sample.max >= sample.mean)
+        entries++
+      }
+  }
+  assert.equal(entries, 128)
+})
 test('USGS assessment units reconcile in source units, including associated gas but no imputed forecasts', () => {
   assert.equal(book.areas.length, 313)
   assert.equal(new Set(book.areas.map((a) => a.id.slice(0, 4))).size, 171)

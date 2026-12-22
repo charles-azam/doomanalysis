@@ -385,8 +385,8 @@ export default function Minerals(props: DeskProps) {
             </a>
             {share(id) != null && ' · ' + mineralShare(share(id)) + ' of world total'}
           </p>
-          <nav className="mineral-nav" aria-label="Mineral case studies">
-            <span>Case studies</span>
+          <nav className="mineral-nav" aria-label="Mineral sections">
+            <a href="#mineral-trade">{commodityNames[mineral]} trade ↓</a>
             <a href={mineral === 'copper' ? '#chile' : '/planet/minerals/?country=CHL&mineral=copper#chile'}>
               Chile · copper mines {mineral === 'copper' ? '↓' : '→'}
             </a>

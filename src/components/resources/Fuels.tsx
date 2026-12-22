@@ -310,7 +310,8 @@ function NationalResources(props: DeskProps) {
             <a href="#basins">Geology</a>
             <a href="#norway">Norwegian fields</a>
             <a href="#offshore-cost">US shelf</a>
-            <a href="#drilling">Drilling costs</a>
+            <a href="#drilling">US drilling costs</a>
+            <a href="#orinoco">Venezuela</a>
           </nav>
         </ResourceMap>
         <div className="res-split res-rule">
