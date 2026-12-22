@@ -491,9 +491,11 @@ function Method({ view }: { view: ConnectionView }) {
         km grid centroids.
       </p>
       <p>
-        <a href={eia}>EIA 2025</a> · State net generation includes{' '}
-        {resource === 'pv' ? 'solar thermal and photovoltaic plants' : 'onshore and offshore wind'}. Retail sales cover
-        all sources and can include imports. A dash marks missing generation.
+        <a href={eia}>US Energy Information Administration · 2025</a> ·{' '}
+        <a href={sources['rev-eia-generation.xlsx']}>Net generation</a> (September 2026) includes{' '}
+        {resource === 'pv' ? 'solar thermal and photovoltaic plants' : 'onshore and offshore wind'}.{' '}
+        <a href={sources['rev-eia-sales.xlsx']}>Retail sales</a> (October 2026) cover all sources and can include
+        imports. A dash marks missing generation.
       </p>
       <p>
         <a href={queue}>Berkeley Lab and GridTracker · 2026</a> · In reporting US regions, projects completed in 2025

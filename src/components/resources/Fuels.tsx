@@ -369,10 +369,11 @@ function NationalResources(props: DeskProps) {
         <details className="res-rule fuel-note">
           <summary>Scope, units and sources</summary>
           <p className="res-foot">
-            <a href={sources.international}>EIA International Energy Statistics</a> · Production from 1980 to 2025.
-            Crude oil includes lease condensate. Natural gas uses dry production. Coal reserves convert US short tons at
-            0.90718474 metric tonnes each. Missing entries stay blank, including countries with no separate historical
-            series.
+            <a href={sources.international}>US Energy Information Administration · International Energy Statistics</a> ·
+            December 2026 archive · <a href="https://www.eia.gov/about/copyrights_reuse.php">EIA reuse terms</a>.
+            Production from 1980 to 2025. Crude oil includes lease condensate. Natural gas uses dry production. Coal
+            reserves convert US short tons at 0.90718474 metric tonnes each. Missing entries stay blank, including
+            countries with no separate historical series.
           </p>
           <p className="res-foot">
             <a href={sources.registry}>Global Registry of Fossil Fuels</a> ·{' '}

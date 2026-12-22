@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { DeskProps } from '../AtlasDesk.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { useFile } from './useFile.ts'
+import { TradeCredit } from './Shared.tsx'
 import goods from '../../data/atlas/resources/mineral-goods.json'
 import extraNames from '../../data/atlas/resources/mineral-partners.json'
 import { baci, classification, productYear, release } from '../../model/trade-products.ts'
@@ -134,6 +135,7 @@ function FlowDetails({ countries, id, mineral, book }: { book: MineralMarkets } 
             lacks a weight. The bilateral map opens the broader four-digit heading. Customs data do not identify the
             mine or final refinery.
           </p>
+          <TradeCredit />
           {code === '261590' && (
             <p>The heading combines niobium, tantalum and vanadium. BACI does not separate them.</p>
           )}

@@ -349,13 +349,26 @@ function RegionalAccount({
           </div>
         </div>
         <p>
-          Aggregations and simplified boundaries by Doom Analysis ·{' '}
-          <a href={production}>FAO FishStat 2026.1.0 workspace</a> · <a href={profileUrl(area)}>Area series</a> ·{' '}
-          <a href="https://www.fao.org/contact-us/terms/db-terms-of-use/en">FAO terms</a> ·{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          <a href={profileUrl(area)}>Area series</a> · Aggregations and simplified boundaries by Doom Analysis.
         </p>
+        <FishStatCredit />
       </details>
     </>
+  )
+}
+
+function FishStatCredit({ food = false }: { food?: boolean }) {
+  return (
+    <p>
+      FAO. 2026.{' '}
+      <a href={food ? foodWorkbook : production}>
+        FishStat ·{' '}
+        {food ? 'Food balance sheets of aquatic products' : 'Global Fishery and Aquaculture Production Statistics'}
+      </a>
+      . Version 2026.1.0 · Accessed 21 December 2026 ·{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{' '}
+      <a href="https://www.fao.org/contact-us/terms/db-terms-of-use/en">FAO terms</a>
+    </p>
   )
 }
 
@@ -418,9 +431,9 @@ function FoodAccount({ id, name }: { id: string; name: string }) {
         </p>
         <p>
           {total(food.available)} tonnes ÷ {total(food.population)} thousand residents = {amount(per)} kg per resident.
-          The food workbook ends in {foodLast}. Its own production series uses the release available to its authors.{' '}
-          <a href={foodWorkbook}>FishStat food workbook</a>
+          The food workbook ends in {foodLast}. Its own production series uses the release available to its authors.
         </p>
+        <FishStatCredit food />
       </details>
     </section>
   )

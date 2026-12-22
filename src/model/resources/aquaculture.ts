@@ -14,7 +14,9 @@ export const marineSources = {
   growth: 'https://knb.ecoinformatics.org/knb/d1/mn/v2/object/kengmiller.17.2',
   temperature: 'https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html',
   climate: 'https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc',
-  ports: 'https://portwatch.imf.org/',
+  ports: 'https://portwatch.imf.org/datasets/acc668d199d1472abaaf2467133d4ca4_0/explore',
+  terms: 'https://www.imf.org/en/About/copyright-and-terms',
+  archiveTerms: 'https://knb.ecoinformatics.org/js/themes/knb/templates/about.html',
   coordinates:
     'https://portwatch.imf.org/api/download/v1/items/acc668d199d1472abaaf2467133d4ca4/csv?redirect=true&layers=0',
   sites: 'https://www.fiskeridir.no/registre/akvakulturregisteret',
@@ -115,7 +117,7 @@ export function farmLayer(key: FarmLayer): FieldLayer {
         [1000, '#d7e6e5'],
         [5000, '#e1e9e9'],
       ],
-      credit: [{ label: 'IMF PortWatch', href: source.coordinates }, study],
+      credit: [{ label: 'IMF PortWatch', href: source.ports }, { label: 'IMF terms', href: source.terms }, study],
       note: 'Routes may cross land. Local landing sites can be closer.',
     }
   const raster = key === 'plankton' ? 'bivalves' : key === 'oxygen' ? 'finfish' : key

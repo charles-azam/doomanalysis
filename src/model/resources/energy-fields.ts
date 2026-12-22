@@ -16,7 +16,7 @@ export const energyLayers = {
 export type MapKey = keyof typeof energyLayers
 const layers = '/atlas/resources/'
 const current = [
-  { label: 'World Bank · Solargis · Global Solar Atlas', href: source.solar },
+  { label: 'World Bank · ESMAP · Solargis · Global Solar Atlas', href: source.solar },
   { label: 'CC BY 4.0 with additional terms', href: source.terms },
 ]
 const study = [

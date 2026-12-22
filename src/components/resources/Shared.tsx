@@ -4,7 +4,7 @@ import type { DeskProps } from '../AtlasDesk.tsx'
 import { AtlasMap } from '../AtlasMap.tsx'
 import { useRanking } from '../useRanking.tsx'
 import { mapScale, type MagnitudeScale } from '../../model/map-scale.ts'
-import { baci, productYear } from '../../model/trade-products.ts'
+import { baci, productYear, release } from '../../model/trade-products.ts'
 import type { Account, Partner } from '../../model/economy.ts'
 import { useFile } from './useFile.ts'
 import { amount, dollars, total } from '../../model/resources/format.ts'
@@ -214,6 +214,16 @@ export function HistoryPlot({ values, start, year, setYear, label, format = amou
   )
 }
 
+export function TradeCredit() {
+  return (
+    <p className="res-foot">
+      <a href={release}>CEPII · BACI HS22</a> · Updated 30 January 2026 ·{' '}
+      <a href="https://www.cepii.fr/PDF_PUB/wp/2010/wp2010-23.pdf">Gaulier &amp; Zignago (2010)</a> ·{' '}
+      <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>
+    </p>
+  )
+}
+
 type TradeProps = Pick<DeskProps, 'countries' | 'id'> & {
   products: Record<string, string>
   title: string
@@ -290,6 +300,7 @@ export function ProductTrade({ id, countries, products, title, note }: TradeProp
       ) : (
         <p className="sub">No recorded trade in these products for {place(id)}.</p>
       )}
+      <TradeCredit />
     </section>
   )
 }

@@ -216,16 +216,21 @@ function Filters() {
             the spherical area of that block at its latitude. A zero means the model retained none.
           </p>
           <p className="res-foot">
-            <a href={sources.temperature}>NOAA PSL, Boulder, Colorado, USA</a> provides a later temperature record.{' '}
-            <a href={portUrl}>Port coordinates</a> come from <a href={sources.ports}>IMF PortWatch</a>. Distances may
-            cross land. Local landing sites can be closer. Neither layer enters the study.
+            <a href={sources.temperature}>NOAA PSL, Boulder, Colorado, USA</a> supplies the 1991–2020 temperature
+            record. The later temperatures and port distances are separate from the study.
+          </p>
+          <p className="res-foot">
+            <a href={sources.ports}>International Monetary Fund · PortWatch ports database</a> ·{' '}
+            <a href={sources.terms}>IMF data terms</a>. We rounded <a href={portUrl}>port coordinates</a> to six decimal
+            places and calculated straight-line distances. These can cross land. Local landing sites can be closer.
           </p>
           <p className="res-foot">
             <a href={sources.archive}>
               Gentry et al. · SNAPP, Mapping the Global Potential for Marine Aquaculture · KNB
             </a>
             . We grouped their samples, reconstructed the intermediate filters and added the site comparison.{' '}
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 · adapted study layers</a>.
+            <a href={sources.archiveTerms}>KNB terms</a> ·{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 · atlas layers derived from KNB</a>.
           </p>
         </div>
       </div>
