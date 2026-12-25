@@ -72,7 +72,7 @@ type Common = (typeof common)[number]
  * `un`: today's figure for the start, moved by the change that the United Nations then expected from their own (world/un-then.json). `printed`: the figure they printed. `start`: the record in the year of the start.
  * `rules`: what the simple forecasts of every country add up to. `rate`: as many events a year as over the 20 years before the start.
  */
-export type Total = { id: string; name: string; unit: string; truth: number; low: number; middle: number; high: number; start?: number; un?: number; printed?: number; rules?: Partial<Record<Rule, number>>; rate?: number }
+export type Total = { id: string; name: string; unit: string; truth: number; low: number; middle: number; high: number; /** The miss of the whole range (CRPS). */ cloud?: number; start?: number; un?: number; printed?: number; rules?: Partial<Record<Rule, number>>; rate?: number }
 /** A projection by the middle of each period it was printed for: billions of people, births per woman, years of life, child deaths in 1,000 births. */
 export type Points = readonly (readonly [year: number, value: number])[]
 /** The medium projection of the United Nations made in the year of a start, from its own first figure on. */
@@ -429,7 +429,7 @@ export function scoreOf({ start, runs, history, rival, to, past, un, unCountries
   const burning = has('co2', to)
   const total = (id: string, name: string, unit: string, happened: number, cloud: number[]): Total => {
     const sorted = sort(cloud)
-    return { id: id, name: name, unit: unit, truth: short(happened), low: short(step(sorted, 0.1)), middle: short(step(sorted, 0.5)), high: short(upTo(sorted, 0.9)) }
+    return { id: id, name: name, unit: unit, truth: short(happened), low: short(step(sorted, 0.1)), middle: short(step(sorted, 0.5)), high: short(upTo(sorted, 0.9)), cloud: short(crps({ sorted: sorted, truth: happened })) }
   }
   const events = (run: Century, types: readonly string[]): number => run.events.filter((event) => types.includes(event.type)).length
   /**

@@ -209,10 +209,12 @@ export function timesAsOften({ kind, warming }: { kind: 'rain' | 'drought' | 'ho
 export const wounds = { start: 0.08, coup: 0.035 }
 /** What these cost the average country in a year of the record, 1966 to 2025: 145 conflicts and 191 coups in 10,620 country-years. The fitted averages already hold it, so it is given back to all. */
 const usualScar = 0.002
+/** What is left of the fitted wandering of countries once the scars are counted on their own: with all of it countries end up to a fifth further apart than on record, and with less a fall of output heals faster than it has. The two are set together (scripts/century/tests.ts). */
+const unscarred = 0.85
 /** What one crisis adds to the log-odds of another in the next three years, and the chance a year that a new conflict brings a bad year (tests 4 to 7). */
 export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badYear: 0.03 }
 /** What is left of the fitted pace at which a country grows back to its best years, so that a fall of output costs in futures what it costs on record after ten years (test 3). */
-const regained10 = 0.6
+const regained10 = 0.1
 /** How much more often a flood kills many where incomes grow, beside what rich and poor countries of the same year show: within countries since 1980 each doubling of income took a fifth of the deadly floods, against a third between countries. For storms the two agree (research/century/tests.md). */
 const shieldOf = { earthquake: 1, storm: 1, flood: 0.6 } as const
 /** Neighbours of Russia in NATO, whose danger the services of several states call rising in 2026. The chance of a fight is raised threefold now, half as much every five years (judged). */
@@ -440,7 +442,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   /** Whose view of the world's growth this century holds (`outlooks`, tune.ts): one of five published sources, each with a level to 2050 and one after it. */
   const outlook = ahead ? draws.pick('growth source', 0, 0, tuned.outlooks ?? [], ({ weight }) => weight) : undefined
   /** Output the world loses for each degree, in per cent, and how it falls on hot and cool countries. */
-  const harm = harms[response], worldDamage = from >= 2025 ? clamp(fromQuantiles({ u: draws.uniform('number', 'damage-world', 0), p10: harm.low, p50: harm.value, p90: harm.high }), harm.low * 0.7, harm.high * 1.3) : drawn('damage-world', { low: 0.6, value: 2.9, high: 15 })
+  const harm = harms[response], worldDamage = setup.numbers['damage-world']?.value === 0 ? 0 : from >= 2025 ? clamp(fromQuantiles({ u: draws.uniform('number', 'damage-world', 0), p10: harm.low, p50: harm.value, p90: harm.high }), harm.low * 0.7, harm.high * 1.3) : drawn('damage-world', { low: 0.6, value: 2.9, high: 15 })
   /** Whether poor countries gain on rich ones. They did from about 1980 to 2013, and neither before nor since: half of the years since 1960. So it stops and starts, for about 25 and 33 years on average. Off in 2025. */
   let catching = from < 2025
   /** The share of people whose country has had a new conflict, a coup or a fall of output within three years: usually, and now. */
@@ -1044,7 +1046,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     /** The whole slow part of a country: its own, its area's and the world's, and in growth the pace that is its own for good. To 2031 the Fund's forecast holds that. */
     const slowOf = (name: SlowName, c: Country): number => c.slow[name] + areaOf[c.at].slow[name] * (name === 'growth' ? swing(c) : 1) + everywhere[name] + (name === 'growth' && !promisedTo(c, year) ? ownPace[c.at] : 0)
     // To 2031 the ranges are those of the misses of the Fund's forecasts, so there the slow part is not stretched yet, and it and the yearly luck are scaled by `reined`.
-    for (const c of countries) c.slow.growth = drift(g.slow, c.slow.growth, 'slow growth', c, (promisedTo(c, year) ? reined : tuned.widen.growth) * swing(c))
+    for (const c of countries) c.slow.growth = drift(g.slow, c.slow.growth, 'slow growth', c, (promisedTo(c, year) ? reined : unscarred * tuned.widen.growth) * swing(c))
     /** What is left of the lead of the Fund's forecast after 2031, which fades as countries' own paces have. */
     const leftOf = (c: Country): number => {
       const past = (year - 2031) / 10, common = areaOf[c.at].lead
