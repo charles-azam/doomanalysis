@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { century, responses, type Response } from '../../src/model/century/engine.ts'
-import { levelOf } from '../../src/model/century/levels.ts'
+import { levelOf, type LevelsFile } from '../../src/model/century/levels.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
 import { stamped } from './stamp.ts'
 
@@ -80,8 +80,9 @@ else {
   const signed = (value: number): string => `${value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`, times = (value: number): string => `× ${value.toFixed(2)}`
   const asked: Record<string, string> = { 'after conflict': 'Income ten years after a conflict begins, beside the other countries', 'after coup': 'Income ten years after a coup', 'after fall': 'Income ten years after a fall of output over 7%', 'conflict to coup': 'A coup within three years of a new conflict, beside countries without a crisis', 'conflict to fall': 'A fall of output within three years of a new conflict', 'fall to conflict': 'A conflict within three years of a fall of output', 'fall to coup': 'A coup within three years of a fall of output' }
   Object.entries(limits).forEach(([name, [low, high]], at) => { const say = name.startsWith('after') ? signed : times; lines.push({ id: `${at + 1}`, asks: asked[name], needs: `${say(record[name])} on record, ${say(low)} to ${say(high)}`, says: responses.map((response) => say(studies[response][name])).join(', '), good: studies.mild[name] >= low && studies.mild[name] <= high }) })
-  const poorer = of('mild').flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer])), from1980 = rows.filter((entry) => entry.from === 1980).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer]))
-  lines.push({ id: '8a', asks: 'Countries poorer in 2070 than in 2025, in the middle future', needs: '20 to 40 of 177 if societies adapt', says: responses.map((response) => quantile(of(response).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer])), 0.5)).join(', '), good: quantile(poorer, 0.5) >= 20 && quantile(poorer, 0.5) <= 40 })
+  // Tests 8 and 14 are read on the futures of the site (levels.ts), which are many more than these: a middle that stands beside its limit needs them.
+  const counted = JSON.parse(readFileSync('src/data/century/levels.json', 'utf8')) as LevelsFile, from1980 = rows.filter((entry) => entry.from === 1980).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer]))
+  lines.push({ id: '8a', asks: 'Countries poorer in 2070 than in 2025, in the middle future', needs: '20 to 40 of 177 if societies adapt', says: `${responses.map((response) => counted.rows[response].poorer[1]).join(', ')}, counted on ${counted.futures.toLocaleString('en-US')} futures`, good: counted.rows.mild.poorer[1] >= 20 && counted.rows.mild.poorer[1] <= 40 })
   lines.push({ id: '8b', asks: 'Countries poorer in 2025 than in 1980, simulated from 1980', needs: '30 on record', says: `${quantile(from1980, 0.1)} to ${quantile(from1980, 0.9)}, middle ${quantile(from1980, 0.5)}`, good: quantile(from1980, 0.1) <= 30 && quantile(from1980, 0.9) >= 30 })
   let kept = 0
   const told: string[] = []
@@ -105,8 +106,8 @@ else {
     lines.push({ id: '12', asks: `Deadly storms, floods and famines, ${called[response]}`, needs: 'more a year in 2075 to 2100 than in 2026 to 2050', says: `${(wild[0] + hungry[0]).toFixed(2)} a year, then ${(wild[1] + hungry[1]).toFixed(2)}`, good: wild[1] + hungry[1] > wild[0] + hungry[0] })
   }
   lines.push({ id: '13', asks: 'Damage from warming by 2050', needs: 'in every future', says: `in ${(100 * mean(rows.filter((entry) => entry.from === 2025 && entry.stopped === null).map((entry) => Number(entry.hotter)))).toFixed(1)}%`, good: rows.every((entry) => entry.from !== 2025 || entry.stopped !== null || entry.hotter) })
-  const share = (response: Response, least: number, by: 'both' | 'dead' | 'lost'): number => mean(of(response).map((entry) => Number(entry[by] >= least)))
-  lines.push({ id: '14', asks: 'Level 3 or worse', needs: 'no rarer from one assumption to the next', says: responses.map((response) => `${(100 * share(response, 3, 'both')).toFixed(1)}%`).join(', '), good: share('mild', 3, 'both') <= share('severe', 3, 'both') && share('severe', 3, 'both') <= share('extreme', 3, 'both') })
+  const severe = (response: Response): number => counted.rows[response].levels.slice(2).reduce((sum, count) => sum + count, 0) / counted.futures
+  lines.push({ id: '14', asks: 'Level 3 or worse', needs: 'no rarer from one assumption to the next', says: `${responses.map((response) => `${(100 * severe(response)).toFixed(1)}%`).join(', ')}, counted on ${counted.futures.toLocaleString('en-US')} futures`, good: severe('mild') <= severe('severe') && severe('severe') <= severe('extreme') })
   // 10. The world totals of replay.json and fresh.json, against the engine before this one and against "nothing changes": the level of the start, or the pace of the twenty years before it.
   const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T, before = read<{ starts: Record<string, Record<string, number>> }>('before').starts
   const scored = Object.entries({ ...read<{ starts: Record<string, Scored> }>('replay').starts, ...read<{ starts: Record<string, Scored> }>('fresh').starts }), ids = scored[0][1].totals.map(({ id }) => id)
