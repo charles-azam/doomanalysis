@@ -4,17 +4,14 @@ import { BookGlobe, scoreIn, type Spot } from './BookGlobe.tsx'
 import { ownEvents, whatIf, type Own } from './consequences.ts'
 import { Course } from './Course.tsx'
 import { Twice, Worlds, type End } from './Ends.tsx'
-import { Cover } from './Cover.tsx'
 import { alikeOf, few, glimpseOf, lastOf } from './ends.ts'
-import { reelOf, volumeOf, type Opened, type Volume } from './film.ts'
+import { reelOf, volumeOf, type Opened } from './film.ts'
 import { Find } from './Find.tsx'
 import { homes } from './homes.ts'
 import { Mine, type Blanks, type Question } from './Mine.tsx'
 import { offersOf } from './offers.ts'
 import { apartOf, Outcome } from './Outcome.tsx'
 import { handSaid, handsIn, inHands, inkOf, nightBook, saleList, type Ink } from './inks.ts'
-import { One } from './One.tsx'
-import type { Example } from './opened.ts'
 import { bare, marksIn, passagesOf, tellingOf, touched, type Passage } from './passages.ts'
 import { Place, type Mention } from './Place.tsx'
 import { bookmarkIn, dealt, engineData, keepBookmark, keepOffered, offeredBefore, play, reader, remember, visit, visited, wordData, wordsFor, writtenVolume, type Bookmark, type Reader } from './runtime.ts'
@@ -22,13 +19,12 @@ import { Shelf } from './Shelf.tsx'
 import { opensWhole, pageOf, readingsOf, spineOf, type ShelfFile, type Written } from './shelf.ts'
 import { Sign } from './Sign.tsx'
 import { takeOut, type Cut, type Taken } from './taking.ts'
-import { anotherOf, beside as besideDay, dateSaid, futureOf, nextOf, waysOf } from './today.ts'
+import { anotherOf, dateSaid, futureOf, nextOf } from './today.ts'
 import { keepTold, toldHere, withTelling } from './told.ts'
 import { crowd, darkIn, killedOf } from './tolls.ts'
 import { still, useReading } from './useReading.ts'
 import { namedIn, speakersOf } from './voices.ts'
-import { Offer, Opening, Ways } from './Ways.tsx'
-import { possible } from './YouAsk.tsx'
+import { Offer } from './Ways.tsx'
 import { type Chapter } from '../../model/century/book.ts'
 import { joining } from '../../model/century/joins.ts'
 import { blank, gradeOf, grades } from '../../model/century/grades.ts'
@@ -41,8 +37,8 @@ import { settled } from '../../model/century/revise.ts'
 import { tell, unpack } from '../../model/century/telling.ts'
 
 type Props = {
-  /** Whether the page is the front of the section: it then opens on the birth line, above the shelf and the book. */
-  front: boolean
+  /** Whether the page is that of no single history: it opens on the future of the day, or on the one its address asks for. */
+  daily: boolean
   first: Opened
   spots: Record<string, Spot>
   /** Every country and its name as a sentence says it. */
@@ -52,20 +48,16 @@ type Props = {
   written: Written[]
   /** The histories that take turns as today's future. */
   turns: number[]
-  /** One event taken out of one history, on the front page. */
-  example: Example | null
 }
 /** Where the reader stood when an event was taken out: the result opens there. */
 type Where = 'top' | 'end' | 'text' | 'life'
 type Other = Taken & { where: Where }
-type Asked = { seed: number; keys: string[]; who: Reader | null; cover: boolean }
+type Asked = { seed: number; keys: string[] }
 const lifeLink = ({ born, iso3, seed, keys }: { born: number | null; iso3: string; seed: number; keys: string[] }): string => `/century/you/?born=${born ?? 1990}&in=${iso3}&future=${seed}${keys.map((key) => `&without=${encodeURIComponent(key)}`).join('')}`
 const phone = (): boolean => window.innerWidth < 900
 /** The height of the bar of the site, and of the strip under it into which the globe shrinks on a phone. */
 const bar = 48, strip = 60
-/** How many passages of its first chapter the folded book of the day shows. */
-const foldAfter = 3
-export function Book({ front, first, spots, countries, shelf, written, turns, example }: Props) {
+export function Book({ daily, first, spots, countries, shelf, written, turns }: Props) {
   const [{ volume: base, hinges, lucks }, setOpened] = useState<Opened>(first)
   const [other, setOther] = useState<Other | null>(null)
   const [busy, setBusy] = useState(false)
@@ -73,12 +65,9 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const [picked, setPicked] = useState<string | null>(null)
   /** The line that is open in the panel of a country. */
   const [unfolded, setUnfolded] = useState<number | null>(null)
-  /** Whether a written history shows only its short reading. Null on the front page until the reader chooses: the book then opens as its length asks (shelf.ts). */
-  const [brief, setBrief] = useState<boolean | null>(front ? null : false)
+  /** Whether a written history shows only its short reading. Null on the page of the day until the reader chooses: the book then opens as its length asks (shelf.ts). */
+  const [brief, setBrief] = useState<boolean | null>(daily ? null : false)
   const [you, setYou] = useState<Reader | null>(null)
-  /** Whether the page opens on the birth line, and the globe beside it. */
-  const [cover, setCover] = useState(front)
-  const [view, setView] = useState<{ year: number; places: string[] }>({ year: 2025, places: [] })
   const [blanks, setBlanks] = useState<Blanks>({ born: null, iso3: null })
   /** Whose life is open on this page. */
   const [who, setWho] = useState<Reader | null>(null)
@@ -91,12 +80,8 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const [found, setFound] = useState<string | null>(null)
   /** Where the reader was in this history the last time. */
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
-  /** Today's future on the first page, once the page knows the reader's calendar. */
+  /** Today's future on the page of the day, once it knows the reader's calendar. */
   const [today, setToday] = useState<{ seed: number; date: string } | null>(null)
-  /** Whether the globe of the first screen shows the film, and not the year and the country it was asked for. */
-  const [touring, setTouring] = useState(true)
-  /** On the first page the book of the day stands folded after its first pages, with the other books under it, until somebody reads on. */
-  const [whole, setWhole] = useState(!front)
   /** On a phone: whether the globe has gone out of the window, and whether the strip that stands for it has been touched. */
   const [away, setAway] = useState(false)
   const [grown, setGrown] = useState(false)
@@ -106,10 +91,6 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const after = useRef<(() => void) | null>(null)
   /** The same, for a change that the way back in the browser brings. */
   const back = useRef<(() => void) | null>(null)
-  const folded = cover && !whole
-  /** The same for what waits until the text has changed. */
-  const closed = useRef(folded)
-  useLayoutEffect(() => { closed.current = folded }, [folded])
   const shown = (other ?? base).data, { tolls, film, cores, struck } = other ?? base
   /** The passage under the reader's eye, or null while the year is one they asked for by hand. */
   const [reading, setReading] = useState<string | null>(null)
@@ -122,9 +103,6 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const staying = useRef(0)
   const onPassage = (element: HTMLElement): void => {
     window.clearTimeout(staying.current)
-    // Whoever scrolls past the folded book has not read it.
-    if (folded) return
-    if (cover) { visit({ seed: seed }); keepTold({ book: base.data.book }) }
     setReading(element.dataset.id ?? '')
     const id = element.dataset.id, ended = element.classList.contains('last') || element.tagName === 'FOOTER'
     if (other !== null || (id === undefined && !ended)) return
@@ -156,11 +134,10 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const spine = useMemo(() => ({ ...spineOf(other ?? base), title: base.data.book.title }), [base, other])
   const byHand = base.data.book.author === 'claude'
 
-  /** The address of a history, less what was taken out of it. On the front page it also names the life that is open. */
-  const addressOf = useCallback(({ seed: asked, keys: gone, who: person, cover: covers }: Asked): string => {
-    const own = person === null || !covers ? [] : [['born', String(person.born)], ['in', person.iso3]]
-    const page = !covers && written.some((entry) => entry.seed === asked) ? pageOf(asked) : '/century/'
-    const query = new URLSearchParams([...own, ...(page === '/century/' && (!covers || own.length > 0) ? [['future', String(asked)]] : []), ...gone.map((key) => ['without', key])]).toString()
+  /** The address of a history, less what was taken out of it. */
+  const addressOf = useCallback(({ seed: asked, keys: gone }: Asked): string => {
+    const page = written.some((entry) => entry.seed === asked) ? pageOf(asked) : '/century/'
+    const query = new URLSearchParams([...(page === '/century/' ? [['future', String(asked)]] : []), ...gone.map((key) => ['without', key])]).toString()
     return withTelling({ address: query === '' ? page : `${page}?${query}`, seed: asked })
   }, [written])
   /** Another history, or this one without some of its events. */
@@ -197,27 +174,23 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   // The address can ask for any future, with or without some events, and for a life in it. The way back in the browser returns to the one before.
   useEffect(() => {
     const read = ({ scroll }: { scroll: number | null }): void => {
-      const date = new Date(), own = front ? futureOf({ turns: turns, date: date }) : first.volume.data.book.seed
-      if (front) setToday({ seed: own, date: dateSaid({ date: date }) })
-      const asked = new URLSearchParams(window.location.search), born = Number(asked.get('born')), iso3 = asked.get('in') ?? ''
-      const place = countries.some(([id]) => id === iso3) ? iso3 : null, names = asked.has('born') || asked.has('in'), person = possible(born) && place !== null ? { born: born, iso3: place } : null
+      const date = new Date(), own = daily ? futureOf({ turns: turns, date: date }) : first.volume.data.book.seed
+      if (daily) setToday({ seed: own, date: dateSaid({ date: date }) })
+      const asked = new URLSearchParams(window.location.search)
+      // A life has a page of its own. Older links to one lead there.
+      if (asked.has('born') || asked.has('in')) { window.location.replace(`/century/you/${window.location.search}`); return }
       const wanted = Number(asked.get('future') ?? own), gone = asked.getAll('without'), ready = back.current
-      if (!front) setBrief(asked.has('short') && gone.length === 0)
+      if (!daily) setBrief(asked.has('short') && gone.length === 0)
       /** The link of the example opens on the passage that is struck out. */
-      const struck = gone.length > 0 && person === null && window.location.hash === '#struck'
+      const struck = gone.length > 0 && window.location.hash === '#struck'
       /** The link of the two last pages opens on them. */
-      const twice = gone.length > 0 && person === null && window.location.hash === '#twice'
+      const twice = gone.length > 0 && window.location.hash === '#twice'
       back.current = null
-      // A shared history without one of its events opens on the change, not on the cover.
-      const covers = front && window.location.pathname.replace(/\/$/, '') === '/century' && (names || (!asked.has('future') && (gone.length === 0 || scroll !== null)))
-      setCover(covers)
-      setWho(covers ? person : null)
-      if (names) setBlanks({ born: possible(born) ? born : null, iso3: place })
-      document.documentElement.classList.toggle('century-direct', front && !covers)
+      setWho(null)
       if (!Number.isInteger(wanted) || wanted < 1) { document.documentElement.classList.remove('century-waits'); return }
-      if (asked.has('future') && !names && written.some((entry) => entry.seed === wanted) && window.location.pathname !== pageOf(wanted)) { window.location.replace(addressOf({ seed: wanted, keys: gone, who: null, cover: false })); return }
+      if (asked.has('future') && written.some((entry) => entry.seed === wanted) && window.location.pathname !== pageOf(wanted)) { window.location.replace(addressOf({ seed: wanted, keys: gone })); return }
       if (scroll === null && wanted === first.volume.data.book.seed && gone.length === 0) return
-      void deal({ seed: wanted, keys: gone, code: asked.get('telling'), where: person !== null ? 'life' : struck ? 'text' : twice ? 'end' : 'top', ready: () => {
+      void deal({ seed: wanted, keys: gone, code: asked.get('telling'), where: struck ? 'text' : twice ? 'end' : 'top', ready: () => {
         if (ready) ready()
         else if (twice && !scroll) after.current = () => { (text.current?.querySelector('.twice') ?? text.current?.querySelector('.outcome'))?.scrollIntoView({ block: 'start', behavior: 'instant' }); hold() }
         else if (struck && !scroll) after.current = () => { const told = text.current?.querySelector('.outcome')?.closest('.left')?.previousElementSibling; if (told) window.scrollBy({ top: told.getBoundingClientRect().top - (phone() ? covered() + 14 : window.innerHeight * 0.2), behavior: 'instant' }); hold() }
@@ -228,20 +201,20 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
     const turned = (event: PopStateEvent): void => read({ scroll: Number((event.state as { scroll?: number } | null)?.scroll ?? 0) })
     window.addEventListener('popstate', turned)
     return () => window.removeEventListener('popstate', turned)
-  }, [addressOf, countries, deal, first, front, hold, turns, written])
+  }, [addressOf, daily, deal, first, hold, turns, written])
   useEffect(() => {
-    // On the first page a history counts as opened once somebody comes to its text, or to a life in it.
-    if (!cover || who !== null) { visit({ seed: seed }); keepTold({ book: base.data.book }) }
+    visit({ seed: seed })
+    keepTold({ book: base.data.book })
     setBookmark(bookmarkIn({ seed: seed }))
     return () => window.clearTimeout(staying.current)
-  }, [seed, cover, who])
+  }, [seed])
 
   // Who is reading, kept in this browser.
   useEffect(() => {
     const read = (): void => {
       const known = reader()
       setYou(known)
-      if (known !== null) { setBlanks((now) => (now.born === null && now.iso3 === null ? known : now)); setView((now) => (now.places.length === 0 ? { ...now, places: [known.iso3] } : now)) }
+      if (known !== null) setBlanks((now) => (now.born === null && now.iso3 === null ? known : now))
     }
     read()
     window.addEventListener('century-reader', read)
@@ -278,7 +251,7 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
     const settle = after.current
     after.current = null
     settle?.()
-  }, [base, other, brief, whole])
+  }, [base, other, brief])
   // Another history begins where it is told, in the first year.
   const begun = useRef(seed)
   useEffect(() => {
@@ -313,8 +286,7 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
 
   const take = ({ cut, where, at }: { cut: Cut; where: Where; at?: string }): void => {
     const next = [...keys, cut.key]
-    if (where !== 'life') setWhole(true)
-    void deal({ seed: seed, keys: next, where: where, at: at, step: true, address: addressOf({ seed: seed, keys: next, who: who, cover: cover }), ready: () => {
+    void deal({ seed: seed, keys: next, where: where, at: at, step: true, address: addressOf({ seed: seed, keys: next }), ready: () => {
       const from = at === undefined ? undefined : elementOf(at)?.querySelector('p')?.getBoundingClientRect().bottom
       setPicked(null)
       // In a life the result stands in the place of the button: nothing has to move.
@@ -341,15 +313,13 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
       }
     }
     const left = all ? [] : keys.slice(0, -1)
-    if (!all && (window.history.state as { cut?: boolean } | null)?.cut) { back.current = ready; window.history.back() } else void deal({ seed: seed, keys: left, where: other?.where === 'life' ? 'life' : 'top', address: addressOf({ seed: seed, keys: left, who: who, cover: cover }), ready: ready })
+    if (!all && (window.history.state as { cut?: boolean } | null)?.cut) { back.current = ready; window.history.back() } else void deal({ seed: seed, keys: left, where: other?.where === 'life' ? 'life' : 'top', address: addressOf({ seed: seed, keys: left }), ready: ready })
   }
-  /** The start of the book, below the shelf on the front page. */
-  const toBook = (): void => { const top = document.querySelector('.century-book')?.getBoundingClientRect().top ?? 0; window.scrollBy({ top: top - (phone() ? 0 : 72), behavior: still() ? 'instant' : 'smooth' }) }
   const openBook = (next: number): void => {
-    if (next === seed && other === null) { if (cover) toBook(); else window.scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' }); return }
+    if (next === seed && other === null) { window.scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' }); return }
     const hand = written.find((entry) => entry.seed === next)
     if (hand) { window.location.assign(readingsOf(hand)[0].href); return }
-    void deal({ seed: next, keys: [], where: 'top', step: true, address: addressOf({ seed: next, keys: [], who: null, cover: false }), ready: () => { setPicked(null); setCover(false); setWho(null); after.current = () => { window.scrollTo({ top: 0, behavior: 'instant' }) } } })
+    void deal({ seed: next, keys: [], where: 'top', step: true, address: addressOf({ seed: next, keys: [] }), ready: () => { setPicked(null); setWho(null); after.current = () => { window.scrollTo({ top: 0, behavior: 'instant' }) } } })
   }
   /** Another future: a history written in full that this browser has not opened, as long as there is one, and then one at random. */
   const another = (): void => { const all = written.map((entry) => entry.seed); openBook(anotherOf({ written: all, seed: seed, opened: visited(), deal: () => dealt({ futures: shelf.futures, written: all }) })) }
@@ -357,12 +327,11 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const readLife = (person: Reader): void => {
     remember(person)
     setWho(person)
-    window.history.replaceState(window.history.state, '', addressOf({ seed: seed, keys: keys, who: person, cover: cover }))
   }
   /** The same life in another future. The book on the page goes with it. */
   const anotherLife = (): void => {
     const next = dealt({ futures: shelf.futures, written: written.map((entry) => entry.seed) })
-    void deal({ seed: next, keys: [], where: 'life', step: true, address: addressOf({ seed: next, keys: [], who: who, cover: cover }), ready: () => setPicked(null) })
+    void deal({ seed: next, keys: [], where: 'life', step: true, address: addressOf({ seed: next, keys: [] }), ready: () => setPicked(null) })
   }
   const show = ({ mark, at }: { mark: number; at: string }): void => {
     const note = shown.notes[mark]
@@ -385,20 +354,16 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
     const end = window.setTimeout(() => watch.disconnect(), 1500)
     return () => { watch.disconnect(); window.clearTimeout(end) }
   }, [open, hold])
-  /** Unfolds the book of the day on the first page. */
-  const unfold = (then: (() => void) | null = null): void => { after.current = then; setWhole(true) }
   /** The short reading or the whole history. The page of a written history keeps the choice in its address. */
   const readIn = ({ short, then = null }: { short: boolean; then?: (() => void) | null }): void => {
     after.current = then
-    setWhole(true)
     setBrief(short)
     setOpen(null)
-    if (!front && about) window.history.replaceState(window.history.state, '', readingsOf(about).find((entry) => entry.short === short)!.href)
+    if (!daily && about) window.history.replaceState(window.history.state, '', readingsOf(about).find((entry) => entry.short === short)!.href)
   }
   const toPassage = ({ id, year: asked, places: at }: { id: string; year: number; places: string[] }): void => {
     const element = elementOf(id)
     if (!element) {
-      if (closed.current) { unfold(() => toPassage({ id: id, year: asked, places: at })); return }
       // The short reading leaves it out: the whole history opens there.
       if (kept !== null && passages.some((passage) => passage.id === id)) readIn({ short: false, then: () => toPassage({ id: id, year: asked, places: at }) })
       return
@@ -409,12 +374,10 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
     window.setTimeout(() => setFound((now) => (now === id ? null : now)), 2600)
   }
   /** The events to take out, at the end of the book. */
-  const toOffers = (): void => { if (closed.current) { unfold(toOffers); return } const list = text.current?.querySelector<HTMLElement>('.finale'); if (list) reveal({ element: list, year: shown.stops ?? 2100, places: [] }) }
+  const toOffers = (): void => { const list = text.current?.querySelector<HTMLElement>('.finale'); if (list) reveal({ element: list, year: shown.stops ?? 2100, places: [] }) }
   /** The places the text speaks of in a year. */
   const scenesIn = (asked: number): string[] => shown.scenes.find((scene) => scene.year === asked)?.places.slice(0, 2) ?? []
   const readYear = (asked: number): void => {
-    // The folded book has nothing to go to: the globe alone shows the year.
-    if (folded) return
     const nearest = passages.filter((passage) => passage.kind !== 'decade' && (kept === null || kept.has(passage.id))).reduce<Passage | null>((best, passage) => (best === null || Math.abs(passage.year - asked) < Math.abs(best.year - asked) ? passage : best), null)
     if (nearest) toPassage({ id: nearest.id, year: asked, places: nearest.places.length > 0 ? nearest.places : scenesIn(asked) })
   }
@@ -522,7 +485,7 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
   const alike = useMemo(() => (alone ? alikeOf({ was: atEnds[0], now: atEnds[1] }) : null), [alone, atEnds])
   const twice = !alone ? null : (
     <Twice speakers={speakers} alike={alike} ends={atEnds} spots={spots} was={base.data.book.closing} now={shown.book.closing} label={cuts[0].label} year={cuts[0].year} tint={(content) => (inked ? `ink ${inkOf({ seed: seed, content: content, year: shown.stops ?? 2100 }) ?? ''}` : '')}>
-      <CopyLink text="Copy the link to this page" address={`${addressOf({ seed: seed, keys: keys, who: null, cover: false })}#twice`} />
+      <CopyLink text="Copy the link to this page" address={`${addressOf({ seed: seed, keys: keys })}#twice`} />
       <button type="button" className="act" onClick={() => putBack()}>Put it back</button>
     </Twice>
   )
@@ -556,10 +519,8 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
       {other.where === 'text' && !gone.some((passage) => passage.id === other.from) && outcome}
     </div>
   )
-  /** While the book is folded, only the beginning of its first chapter. */
-  const folds = (all: typeof chapters): typeof chapters => (folded ? all.slice(0, 1).map((entry) => ({ ...entry, passages: entry.passages.slice(0, foldAfter) })) : all)
   /** The chapters of the short reading: a rule, the title where the passages that are kept bear it out and else the years alone, and those passages. */
-  const shortened = (): ReactNode => (kept === null ? null : <div className="shortened">{folds(chapters.map(({ chapter, passages: all }) => ({ chapter: chapter, passages: all.filter((passage) => kept.has(passage.id)) })).filter((entry) => entry.passages.length > 0)).map(({ chapter, passages: here }) => {
+  const shortened = (): ReactNode => (kept === null ? null : <div className="shortened">{chapters.map(({ chapter, passages: all }) => ({ chapter: chapter, passages: all.filter((passage) => kept.has(passage.id)) })).filter((entry) => entry.passages.length > 0).map(({ chapter, passages: here }) => {
     const titled = shown.book.titled?.includes(chapter.from) === true
     return <section key={chapter.from}><h2 data-year={chapter.from} className={titled ? undefined : 'span'}><span className="grey">{chapter.from}–{chapter.to}</span>{titled && rich({ content: chapter.title, at: `title-${chapter.from}` })}</h2>{behind(`title-${chapter.from}`)}{here.map(told)}</section>
   })}</div>)
@@ -626,32 +587,24 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
     return () => window.clearTimeout(wait)
   }, [ahead, keys, base])
   const ask = question && <button type="button" className="act" disabled={busy} onClick={() => take({ cut: question.cut, where: 'top' })}>{busy ? 'Running the century without it…' : question.question}</button>
-  const offers = useOffers({ written: written, seed: seed }), [opening, ...ways] = useWays({ written: written, today: today?.seed ?? null })
+  const offers = useOffers({ written: written, seed: seed })
   /** The passage of the last visit, unless it is one of the first. */
   const goOn = other !== null || bookmark === null || passages.findIndex((passage) => passage.id === bookmark.id) < 3 ? null : bookmark
-  const toChapter = (from: number): void => { if (closed.current) { unfold(() => toChapter(from)); return } const head = text.current?.querySelector<HTMLElement>(`h2[data-year="${from}"]`); if (head) reveal({ element: head, year: from, places: [] }); else if (kept !== null) readIn({ short: false, then: () => toChapter(from) }) }
+  const toChapter = (from: number): void => { const head = text.current?.querySelector<HTMLElement>(`h2[data-year="${from}"]`); if (head) reveal({ element: head, year: from, places: [] }); else if (kept !== null) readIn({ short: false, then: () => toChapter(from) }) }
   const contents = <ol>{chapters.map(({ chapter }) => <li key={chapter.from}><button type="button" aria-current={year >= chapter.from && year <= chapter.to ? 'true' : undefined} onClick={() => toChapter(chapter.from)}><span>{chapter.from}</span> {bare(settled(chapter.title)).trim() || <del>{bare(chapter.title).replace(/\[-|-\]/g, '')}</del>}</button></li>)}</ol>
   const word = playing === 'on' ? 'Pause' : playing === 'over' && !still() ? 'Again' : 'Play'
 
-  /** The books of the day before and the day after today's, for whoever comes back. */
-  const days = today === null ? null : besideDay({ turns: turns, date: new Date() }), titleOf = (asked: number): string => written.find((entry) => entry.seed === asked)?.title ?? ''
   const mine = (
-    <Mine front={cover} blanks={blanks} who={who} countries={countries} seed={seed} futures={shelf.futures} cuts={cuts} busy={busy}
+    <Mine blanks={blanks} who={who} countries={countries} seed={seed} futures={shelf.futures} cuts={cuts} busy={busy}
       day={today?.seed === seed && keys.length === 0 ? today.date : null}
-      lead={cover && <h1>The world to 2100, simulated {shelf.futures.toLocaleString('en-US')} times. Read your life in one of these futures.</h1>}
-      start={cover && opening && <Opening entry={opening.entry} />}
-      onBlanks={(next) => { setBlanks(next); if (who === null && next.iso3 !== null) { setView({ year: 2025, places: [next.iso3] }); if (navigator.userActivation.hasBeenActive) setTouring(false) } }} onRead={readLife} onTake={(cut) => take({ cut: cut, where: 'life' })} onBack={() => putBack({ still: true })} onAnother={anotherLife} onBook={cover ? toBook : null}
-      onShow={cover ? setView : goTo} begins={() => seed} />
+      onBlanks={setBlanks} onRead={readLife} onTake={(cut) => take({ cut: cut, where: 'life' })} onBack={() => putBack({ still: true })} onAnother={anotherLife} onShow={goTo} begins={() => seed} />
   )
-  const Title = cover ? 'h2' : 'h1'
   /** On a phone, scrolled past: a strip, or the whole globe again while the film runs and after a touch. */
   const tiny = away && !grown && playing === 'left'
   const rack = <Shelf shelf={shelf} book={spine} changed={other !== null} written={written} onOpen={openBook} />
   return (
-    <div className={`century-page${cover ? '' : ' own'}`}>
-      {cover && <Cover day={today?.seed === seed && keys.length === 0 ? today.date : null} volume={other ?? base} shades={shades.other?.now ?? shades.base} spots={spots} year={view.year} places={view.places} iso3={blanks.iso3} choosing={who === null} touring={who === null && touring} onTour={() => setTouring(true)} onCountry={(iso3) => setBlanks({ ...blanks, iso3: iso3 })}>{mine}</Cover>}
-      {cover && example !== null && <One example={example} ids={base.data.ids} spots={spots} />}
-      {!cover && rack}
+    <div className="century-page own">
+      {rack}
       <p className="century-wait grey" role="status">Running the century…</p>
       <div className={`century-book${busy ? ' busy' : ''}`} >
         <div ref={room} className="room">
@@ -691,30 +644,30 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
         <div ref={text} className="text" lang="en">
         <article>
           <header>
-            <p className="grey">{cover && today?.seed === seed && <>Today’s future for everybody, {today.date.replace(/ \d{4}$/, "")}<br /></>}A history of the 21st century, {shown.stops === null ? 'written in 2100' : 'as far as the record goes'}{shown.book.by ? <><br />{shown.book.by}</> : null}</p>
-            <Title className="title">{rich({ content: shown.book.title, at: 'title' })}</Title>
+            <p className="grey">{today?.seed === seed && <>Today’s future for everybody, {today.date.replace(/ \d{4}$/, "")}<br /></>}A history of the 21st century, {shown.stops === null ? 'written in 2100' : 'as far as the record goes'}{shown.book.by ? <><br />{shown.book.by}</> : null}</p>
+            <h1 className="title">{rich({ content: shown.book.title, at: 'title' })}</h1>
             {behind('title')}
             {about && !other && <p className="lead">{about.promise}</p>}
             {shown.book.people && <p className="people">{shown.book.people.map(({ who, is }, k, all) => <Fragment key={who}><b>{k === 0 ? capital(who) : who}</b>, {is}{k === all.length - 1 ? '.' : '; '}</Fragment>)}{shown.book.voices && ` ${shown.book.voices}`}</p>}
             {shown.book.subject && <p className="grey subject">{shown.book.subject.text} {shown.book.subject.odds}</p>}
           </header>
           <div className="tools">
-            {about && !other && <p className="plain">{readingsOf(about).map(({ short, minutes }, k) => <Fragment key={String(short)}>{k > 0 && ' · '}<button type="button" className="act" aria-pressed={!folded && (kept !== null) === short} onClick={() => readIn({ short: short })}>{k === 0 ? `Read it${short ? '' : ' in full'} in ${minutes} minutes` : `${short ? 'a short reading' : 'in full'}, ${minutes} minutes`}</button></Fragment>)}</p>}
+            {about && !other && <p className="plain">{readingsOf(about).map(({ short, minutes }, k) => <Fragment key={String(short)}>{k > 0 && ' · '}<button type="button" className="act" aria-pressed={(kept !== null) === short} onClick={() => readIn({ short: short })}>{k === 0 ? `Read it${short ? '' : ' in full'} in ${minutes} minutes` : `${short ? 'a short reading' : 'in full'}, ${minutes} minutes`}</button></Fragment>)}</p>}
             <p className="grey small">Future {seed.toLocaleString('en-US')} of {shelf.futures.toLocaleString('en-US')}. {credit}<br /><button type="button" className="act" disabled={busy} onClick={another}>Another future</button>{' '}
               {/* The film is a page of its own, about a hundred seconds long. It has the history as it is, without the reader's changes. */}
               {!other && <a className="act" href={about ? `/century/film/${seed}/` : `/century/film/?future=${seed}${shown.book.telling ? `&telling=${encodeURIComponent(shown.book.telling)}` : ''}`}>Watch it as a film</a>}{' '}
-              <CopyLink text="Copy link" address={addressOf({ seed: seed, keys: keys, who: null, cover: false })} />{' '}
+              <CopyLink text="Copy link" address={addressOf({ seed: seed, keys: keys })} />{' '}
               {offered.length > 0 && <button type="button" className="act" onClick={toOffers}>Take an event out</button>}{' '}
               {goOn && <button type="button" className="act go-on" onClick={() => { const passage = passages.find((entry) => entry.id === goOn.id); if (passage) toPassage({ id: passage.id, year: passage.year, places: passage.places }) }}>Go on from {goOn.year}</button>}
             </p>
             <details className="chapters"><summary className="act">Chapters</summary>{contents}</details>
           </div>
-          {!cover && (other === null || other.where === 'life') && mine}
-          {other && (other.where === 'top' || other.where === 'life' || (other.where === 'text' && other.from === null)) && without(cover || other.where !== 'life')}
-          {!cover && other !== null && other.where !== 'life' && mine}
+          {(other === null || other.where === 'life') && mine}
+          {other && (other.where === 'top' || other.where === 'life' || (other.where === 'text' && other.from === null)) && without(other.where !== 'life')}
+          {other !== null && other.where !== 'life' && mine}
           <p className={`opening${seed === saleList ? ' ink blue' : ''}`} data-year={2025} data-places={home ? 'home' : ''}>{penned({ content: shown.book.opening, at: 'opening' })}</p>
           {behind('opening')}
-          {kept !== null ? shortened() : folds(chapters).map(({ chapter, passages: all }) => (
+          {kept !== null ? shortened() : chapters.map(({ chapter, passages: all }) => (
             <section key={chapter.from}>
               <h2 data-year={chapter.from}><span className="grey">{chapter.from}–{chapter.to}</span>{rich({ content: chapter.title, at: `title-${chapter.from}` })}</h2>
               {behind(`title-${chapter.from}`)}
@@ -724,8 +677,7 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
               {body({ chapter: chapter, passages: all })}
             </section>
           ))}
-          {folded && <p className="read-on"><button type="button" className="go" onClick={() => unfold()}>Read on</button>{about && <span>{kept === null ? about.minutes : about.short} minutes in all{kept !== null && <>, or <button type="button" className="act" onClick={() => readIn({ short: false })}>in full, {about.minutes}</button></>}</span>}</p>}
-          {!folded && twice === null && <div className="last" data-year={shown.stops ?? 2100} data-places={home ? 'home' : ''}>
+          {twice === null && <div className="last" data-year={shown.stops ?? 2100} data-places={home ? 'home' : ''}>
             {other?.where === 'end' && without(true)}
             {shown.book.closing.map((content, k) => {
               if (kept !== null && !kept.has(`end-${k}`)) return null
@@ -739,7 +691,7 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
             {kept !== null && about && <p className="whole">This is {about.short} of its {about.minutes} minutes. <button type="button" className="act" onClick={() => readIn({ short: false, then: () => { window.scrollTo({ top: Math.max(0, (text.current?.querySelector('.opening')?.getBoundingClientRect().top ?? 0) + window.scrollY - covered() - 90), behavior: 'instant' }) } })}>Read it all</button></p>}
           </div>}
         </article>
-          {!folded && <footer>
+          <footer>
             {twice ?? <Worlds ends={atEnds} spots={spots} />}
             {above && without(false)}
             {offered.length > 0 && (
@@ -760,16 +712,13 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
               </section>
             )}
             <div className="next">
-              {/* On the first page three histories follow the book anyway. */}
-              {!cover && <ul ref={offers.row}>{offers.all.map((entry) => <li key={entry.seed}><Offer entry={entry} /></li>)}</ul>}
+              <ul ref={offers.row}>{offers.all.map((entry) => <li key={entry.seed}><Offer entry={entry} /></li>)}</ul>
               <p><button type="button" className="act" disabled={busy} onClick={another}>Another future</button> <a className="act" href={you ? lifeLink({ born: you.born, iso3: you.iso3, seed: seed, keys: keys }) : `/century/you/?future=${seed}`}>My life in this one</a></p>
             </div>
-            <p className="grey small">{credit}{mixed && ' The program tells the passages with a line beside them.'} <a className="source" href="/century/method/">Method</a></p>
-          </footer>}
+            <p className="grey small">{credit}{mixed && ' The program tells the passages with a line beside them.'} <a className="source" href="/method/">Method</a></p>
+          </footer>
         </div>
       </div>
-      {cover && days && <p className="century-days">Tomorrow’s future is “{titleOf(days.after)}”. Yesterday’s was <a className="act" href={readingsOf(written.find((entry) => entry.seed === days.before)!)[0].href}>“{titleOf(days.before)}”</a>{you ? <>, with <a className="act" href={lifeLink({ born: you.born, iso3: you.iso3, seed: days.before, keys: [] })}>your life in it</a></> : null}.</p>}
-      {cover && <Ways ways={ways} count={inWords(written.length)} />}
     </div>
   )
 }
@@ -778,12 +727,6 @@ export function Book({ front, first, spots, countries, shelf, written, turns, ex
 function CopyLink({ text, address }: { text: string; address: string }) {
   const [copied, setCopied] = useState(false)
   return <button type="button" className="act" onClick={() => { void navigator.clipboard.writeText(new URL(address, window.location.href).href); setCopied(true); window.setTimeout(() => setCopied(false), 1600) }}>{copied ? 'Copied' : text}</button>
-}
-/** The histories for somebody who has still to choose one (today.ts), without those that this browser has opened. */
-function useWays({ written, today }: { written: Written[]; today: number | null }): { kind: string; entry: Written }[] {
-  const [opened, setOpened] = useState<number[]>([])
-  useEffect(() => { setOpened(visited()) }, [])
-  return useMemo(() => waysOf({ written: written.map((entry) => entry.seed), opened: opened, today: today }).map(({ kind, seed }) => ({ kind: kind, entry: written.find((entry) => entry.seed === seed)! })), [written, opened, today])
 }
 /** Two written books for the end of this one (today.ts). Those that came into the window are remembered: under the next last page stand others. */
 function useOffers({ written, seed }: { written: Written[]; seed: number }): { all: Written[]; row: (list: HTMLUListElement | null) => void } {

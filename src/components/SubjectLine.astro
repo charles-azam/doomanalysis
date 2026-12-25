@@ -1,0 +1,68 @@
+---
+import { anchorOf, headings, subjectAt } from '../model/subjects.ts'
+
+/** Under the menu of a page of today: its heading, the other subjects of it, and the pages of this one where there are several. */
+const { path } = Astro.props as { path: string }
+const at = subjectAt({ path: path }), pages = at === undefined ? [] : [...at.subject.pages, ...(at.subject.also ?? [])]
+---
+{at === undefined && path !== '/today/' && (
+  <div class="subject-line">
+    <nav aria-label="Today">{headings.map((heading) => <a href={`/today/#${anchorOf({ heading: heading })}`}>{heading.title}</a>)}</nav>
+  </div>
+)}
+{at !== undefined && (
+  <div class="subject-line">
+    <nav aria-label={at.heading.title}>
+      <a class="all" href={`/today/#${anchorOf({ heading: at.heading })}`}>{at.heading.title}</a>
+      {at.heading.subjects.map((subject) => <a href={subject.pages[0].href} data-place aria-current={subject === at.subject ? (subject.pages[0].href === path ? 'page' : 'location') : undefined}>{subject.title}</a>)}
+    </nav>
+    {pages.length > 1 && (
+      <nav class="pages" aria-label={at.subject.title}>
+        {pages.map((page) => <a href={page.href} data-place aria-current={page === at.page ? 'page' : undefined}>{page.title}</a>)}
+      </nav>
+    )}
+  </div>
+)}
+<script>
+  import { carried } from '../model/carried.ts'
+
+  /** A country the reader has chosen goes with them to the next subject, and so does its partner between the pages that show a pair. */
+  const carry = (event: Event): void => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-place]') : null
+    if (link !== null) link.href = carried({ from: new URL(location.href), to: new URL(link.href) }).href
+  }
+  for (const name of ['pointerdown', 'focusin']) document.querySelector('.subject-line')?.addEventListener(name, carry)
+  // On a phone each line scrolls sideways: it opens on the page the reader is on.
+  for (const line of document.querySelectorAll<HTMLElement>('.subject-line nav')) {
+    const current = line.querySelector<HTMLElement>('[aria-current]')
+    if (current === null) continue
+    const start = current.offsetLeft - line.offsetLeft
+    if (start + current.offsetWidth > line.clientWidth) line.scrollLeft = start
+  }
+</script>
+<style>
+  .subject-line {
+    font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
+    max-width: 71.5rem;
+    margin: auto;
+    padding: 0 1.25rem;
+    line-height: 1.15;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.22rem;
+    font-size: 1.04rem;
+    border-bottom: 1px solid var(--line);
+  }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #025f56; }
+  a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  a[aria-current] { color: #111; font-weight: bold; }
+  .all { color: #5f5f5a; margin-right: .2rem; }
+  .pages { font-size: 1rem; }
+  @media (max-width: 760px) {
+    .subject-line { padding: 0 1rem; }
+    nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 1.15rem; font-size: 1rem; }
+    a { white-space: nowrap; }
+  }
+</style>

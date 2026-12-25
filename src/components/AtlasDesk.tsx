@@ -1,14 +1,17 @@
 import { worldSelection } from '../model/atlas-connections.ts'
-import { useEffect, useState, lazy, type ComponentType } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useState, lazy, type ComponentType } from 'react'
 import { AtlasLoading, AtlasPart } from './AtlasPart.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
-import { positionSuffix, selectedYear, sharedMap, yearSuffix } from '../model/atlas-period.ts'
-import { journeyLinks } from '../model/society/links.ts'
+import { WorldStart } from './WorldStart.tsx'
+import { revealStart } from './useChosen.ts'
+import { selectedYear, yearSuffix } from '../model/atlas-period.ts'
+import { journeyLinks, type SocialChapter } from '../model/society/links.ts'
 import { dividesPath } from '../model/century/divides.ts'
+import { pageTitle, tabTitle } from '../model/page-title.ts'
+import type { WorldMeasure } from '../model/world-start.ts'
 import {
-  published,
   chapterPath,
-  chapters,
+  chapterTitle,
   changePlace,
   placeInUrl,
   type Chapter,
@@ -22,7 +25,10 @@ export type DeskProps = {
   /** The page on who acts in this country and what divides them, where there is one. */
   divides?: string
 }
-const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
+const WorldField = lazy(() => import('./earth/WorldField.tsx'))
+/** These three pages show one pair of countries at the same date: a link between them carries both. */
+const social = ['population', 'migration', 'relations'] as const
+const parts: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   climate: lazy(() => import('./earth/Climate.tsx')),
   emissions: lazy(() => import('./earth/Emissions.tsx')),
   exposure: lazy(() => import('./earth/Exposure.tsx')),
@@ -83,21 +89,26 @@ export function AtlasDesk({
   chapter,
   countries,
   studied,
+  start,
 }: {
   chapter: Chapter
   countries: Place[]
+  /** The countries simulated from 1960 to 2100. */
   studied: string[]
+  /** What the world map shows before a country is chosen. The study of Lebanon has none. */
+  start?: WorldMeasure
 }) {
   const [id, select] = useState('')
   const [turn, reset] = useState(0)
-  const [where, setWhere] = useState('')
+  const [ready, mount] = useState(false)
   const [statistics, setStatistics] = useState('')
   const [date, setDate] = useState(0)
   const [links, setLinks] = useState({ population: '', migration: '', relations: '' })
+  const title = chapterTitle(chapter)
+  const country = countries.find((p) => p.id === id)
   useEffect(() => {
     function record() {
       const q = new URL(location.href).searchParams
-      setWhere(positionSuffix({ query: q }))
       setStatistics(worldSelection({ chapter, query: q, id, countries }))
       setDate(selectedYear({ from: chapter, query: q, hash: location.hash }))
       const next = journeyLinks({ from: chapter, id, query: q, countries })
@@ -116,9 +127,7 @@ export function AtlasDesk({
       for (const name of events) window.removeEventListener(name, record)
     }
   }, [id, turn, chapter, countries])
-  const [book, title] = chapters[chapter]
-  const country = countries.find((p) => p.id === id)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const restore = () => {
       const requested = placeInUrl({ url: new URL(location.href), countries, key: chapter })
       // Browsers also fire popstate on fragment navigation. Remounting
@@ -128,77 +137,97 @@ export function AtlasDesk({
       if (id) reset((n) => n + 1)
     }
     if (!id) restore()
+    mount(true)
+    revealStart()
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
   }, [chapter, countries, id])
   useEffect(() => {
-    if (!id) return
     document.title =
-      (chapter === 'lebanon' ? 'Lebanon · Societies' : country?.name + ' · ' + title) + ' · Doom Analysis'
-  }, [country, id, chapter, title])
+      (country && chapter !== 'lebanon' ? country.name + ' · ' : '') +
+      tabTitle({ path: chapterPath({ key: chapter }) }) +
+      ' · Doom Analysis'
+  }, [country, chapter])
   function choose(next: string) {
     if (next === id || chapter === 'lebanon' || !countries.some((p) => p.id === next)) return
     const url = changePlace({ url: new URL(location.href), id: next })
+    if (!id) {
+      for (const [key, value] of Object.entries(start?.keep ?? {}))
+        if (!url.searchParams.has(key)) url.searchParams.set(key, value)
+      window.scrollTo(0, 0)
+    }
     history.pushState(null, '', url)
     select(next)
   }
-  const Component = subjects[chapter]
+  const Component = parts[chapter]
   const divides = studied.includes(id) ? dividesPath({ iso3: id }) : undefined
-  const topicList = published.filter((key) => chapters[key][0] === book)
-  function chapterLink(to: Chapter) {
-    const start = chapterPath({ key: to, id })
-    if (!id) return start
-    const location = sharedMap.includes(to) ? where : ''
-    // These pages already carry the pair, product and the separate
-    // dates of migrant stocks and population estimates.
-    if (
-      (to === 'migration' || to === 'relations' || to === 'population') &&
-      ['migration', 'relations', 'population'].includes(chapter)
-    ) {
-      return start + location + links[to] + (links[to].includes('&year=') ? '' : yearSuffix({ to, year: date }))
-    }
-    const year = to === 'lebanon' && id !== 'LBN' ? 0 : date
-    return start + location + yearSuffix({ to, year })
-  }
+  const journey = (to: SocialChapter) =>
+    chapterPath({ key: to, id }) + links[to] + (links[to].includes('&year=') ? '' : yearSuffix({ to, year: date }))
+  const field = chapter === 'climate' || chapter === 'exposure' ? chapter : undefined
+  const waiting = <div className="start-field" />
   return (
     <div className="present atlas-desk">
-      <h1 className="sr-only">
-        {title}
-        {country && chapter !== 'lebanon' ? ' · ' + country.name : ''}
-      </h1>
       <AtlasMenu
-        active={book}
         id={id}
         section={chapter}
         countries={countries}
         choose={chapter === 'lebanon' ? undefined : choose}
-        where={where}
-        year={date}
-        statistics={statistics}
-        chapters={topicList.map((key) => ({
-          key,
-          title: key === 'lebanon' ? 'Lebanon study' : chapters[key][1],
-          href: chapterLink(key),
-        }))}
-      />
-      <AtlasPart key={chapter} title={title}>
-        {country && Component ? (
-          <>
-            <Component key={turn} id={id} choose={choose} countries={countries} divides={divides} />
-            <FollowChapterLink key={'link' + turn} />
-          </>
-        ) : (
-          <AtlasLoading title={title} />
-        )}
-      </AtlasPart>
-      <div className="chapter desk-return">
-        <a href={'/world/?country=' + id + statistics + yearSuffix({ to: 'world', year: date })}>
-          {country?.name} · Statistics →
-        </a>
-        {book === 'societies' && divides && <a href={divides}>Divides →</a>}
-        <a href={'/economy/dependencies/?country=' + id}>Dependencies →</a>
-        <a href={'/industries/?country=' + id}>Industries →</a>
-      </div>
+        simulated={studied}
+        world={start && chapterPath({ key: chapter })}
+      >
+        {chapter === 'lebanon' && <strong>Lebanon</strong>}
+      </AtlasMenu>
+      {start && !country ? (
+        <WorldStart
+          title={title}
+          measure={start}
+          countries={countries}
+          choose={choose}
+          map={
+            field &&
+            (ready ? (
+              <Suspense fallback={waiting}>
+                <WorldField chapter={field} measure={start} countries={countries} choose={choose} />
+              </Suspense>
+            ) : (
+              waiting
+            ))
+          }
+        />
+      ) : (
+        <>
+          <h1 className="sr-only">
+            {title}
+            {country && chapter !== 'lebanon' ? ' · ' + country.name : ''}
+          </h1>
+          <AtlasPart key={chapter} title={title}>
+            {country && Component ? (
+              <>
+                <Component key={turn} id={id} choose={choose} countries={countries} divides={divides} />
+                <FollowChapterLink key={'link' + turn} />
+              </>
+            ) : (
+              <AtlasLoading title={title} />
+            )}
+          </AtlasPart>
+        </>
+      )}
+      {country && (
+        <div className="chapter desk-return">
+          <a href={'/world/?country=' + id + statistics + yearSuffix({ to: 'world', year: date })}>
+            World statistics →
+          </a>
+          {social
+            .filter((to) => to !== chapter && social.some((key) => key === chapter))
+            .map((to) => (
+              <a key={to} href={journey(to)}>
+                {chapterTitle(to)} →
+              </a>
+            ))}
+          {divides && <a href={divides}>{country.name} · What divides it →</a>}
+          <a href={'/economy/dependencies/?country=' + id}>{pageTitle({ path: '/economy/dependencies/' })} →</a>
+        </div>
+      )}
     </div>
   )
 }

@@ -68,7 +68,7 @@ export function loadWorldOdds(): Facts {
   const from = (entry: Parameter): Fact['source'] => ({ title: `${entry.source.title}, ${entry.source.publisher}`, url: entry.source.url })
   // What no record holds was read five times by Claude and put to five panels of forecasters. The page gives the lowest and the highest of these voices.
   const readings = setup.readings ?? [], between = (value: (reading: (typeof readings)[number]) => number): [number, number] => [Math.min(...readings.map(value)), Math.max(...readings.map(value))]
-  const read = { title: 'Five readings by Claude and five panels of forecasters, on the method page', url: '/century/method/' }, cent = (share: number): number => Math.round(share * 100)
+  const read = { title: 'Five readings by Claude and five panels of forecasters, on the method page', url: '/method/' }, cent = (share: number): number => Math.round(share * 100)
   const desk = between((entry) => entry.remoteWork.fast), lost = between((entry) => entry.lossOfControl.fast), warm = figure('warming-today'), natural = figure('pandemic-covid-size-yearly')
   return Object.fromEntries([...shortages,
     ['warming', { today: `In 2025 people had warmed the world by ${warm.value} °C.`, source: from(warm) }],

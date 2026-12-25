@@ -11,7 +11,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     // Copies of the repository, downloads and research files are never part of a page.
-    server: { watch: { ignored: ['**/.claude/**', '**/research/**', '**/public/deep/**', '**/src/data/century/countries/**', '**/src/data/century/telling/**'] } },
+    server: { watch: { ignored: ['**/.claude/**', '**/research/**', '**/src/data/century/countries/**', '**/src/data/century/telling/**'] } },
   },
   output: 'static',
 })

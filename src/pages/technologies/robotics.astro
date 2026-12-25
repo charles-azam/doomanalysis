@@ -22,11 +22,10 @@ import { currentScale, rows, requirements, scaleTest } from '../../model/robotic
 const notes = '/technologies/robotics/notes.md'
 const numbers = new Intl.NumberFormat('en-US')
 ---
-<Base active="industries" title="Humanoid robots" description="Compare humanoid robot makers, customers, costs and capabilities. Explore components, AI experiments and production scenarios through 2050.">
+<Base title="Robots" description="Compare humanoid robot makers, customers, costs and capabilities. Explore components, AI experiments and production scenarios through 2050.">
   <article class="robotics">
     <header class="title">
-      <h1>Humanoid robots</h1>
-      <a class="industry-home" href="/industries/">All industries →</a>
+      <h1>Robots</h1>
       <p>{reviewDate} &ensp; <a href="#supply">Supply map</a> · <a href={notes} download="robotics.md">Markdown</a> · <a href="/technologies/robotics/data.json" download="robotics.json">JSON</a></p>
     </header>
     <ProductionMap slug="robotics"/>
@@ -161,11 +160,6 @@ body:has(.robotics) {
   & {--link:#07655d;--line:#d1dad6;max-width:68rem;margin:auto;font-size:.96rem;line-height:1.55;color:#171a19}
   .title {display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;flex-wrap:wrap;margin:0 0 1.05rem;border-bottom:1px solid #19211f;padding-bottom:.5rem}
   .title p {font-size:.84rem;font-style:italic;color:#515e59;order:1}
-  .industry-home {order:2;font-size:1rem}
-  @media(max-width:1050px) {
-    .industry-home {order:0}
-    .title p {flex-basis:100%}
-  }
   h1 {font:400 clamp(2rem,3.6vw,2.85rem)/1.1 var(--serif)}
   h2 {font:700 clamp(1.35rem,2.4vw,1.62rem)/1.16 var(--serif);margin:1.65rem 0 .3rem;text-wrap:balance}
   h3 {font-weight:700;font-size:1.17rem;line-height:1.25}
@@ -197,7 +191,6 @@ body:has(.robotics) {
     .title {margin:-.55rem 0 .78rem}
     .title p {font-size:.77rem}
     .title h1 {font-size:clamp(1.24rem,5.75vw,2rem)}
-    .industry-home {font-size:clamp(.8rem,3.6vw,1rem)}
     h2 {margin-top:1.25rem}
     & {font-size:.93rem}
     .download {position:static;margin-top:.7rem}

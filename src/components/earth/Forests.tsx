@@ -319,7 +319,7 @@ export default function Forests(props: DeskProps) {
         </a>
         {published.includes('land') && <a href={related('land')}>Cropland →</a>}
         <a href={related('emissions') + '&measure=landUse#by-source'}>Land-use CO₂ →</a>
-        <a href={'/industries/forestry/?country=' + id}>Forestry & pulp →</a>
+        <a href={'/industries/forestry/?country=' + id}>Wood and paper →</a>
       </div>
       <section className="earth-block" id="inventory">
         <header>

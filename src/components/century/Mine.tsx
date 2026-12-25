@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { moves, nameOf } from './changed.ts'
 import { elsewhereOf } from './elsewhere.ts'
 import { engineData, reader, remember, sameBirth, wordData, type Reader } from './runtime.ts'
@@ -8,12 +8,12 @@ import { inTurn, killerOf, linesOf, nextCut, openIn, takeable, versionsOf, type 
 import { missingIn } from '../../model/century/life-ask.ts'
 import { isTelling } from '../../model/century/life.ts'
 import { eventOf, isOpen } from '../../model/century/without.ts'
-import { AndYou, Country, opens, strangeIn, Year } from './YouAsk.tsx'
+import { AndYou, Country, opens, Year } from './YouAsk.tsx'
 import { Both, Send } from './YouCard.tsx'
 import { YouPast } from './YouPast.tsx'
 import { addressOf, besideOf, keepPast, pairOf, pastLives, tellingOf, twinOf, type Past } from './youPast.ts'
 import { keepSeen, seenBefore } from './youSeen.ts'
-import { countryHere, fromOutside } from './youWhere.ts'
+import { fromOutside } from './youWhere.ts'
 
 /** What stands in the two blanks. */
 export type Blanks = { born: number | null; iso3: string | null }
@@ -29,18 +29,14 @@ function tellingNamed({ who, seed, typed }: { who: Reader; seed: number; typed: 
 /**
  * The birth line, and under it the first lines of that life in the future on the page. The event whose absence this person would feel most can be taken out with one press, and
  * then the next: the life is told again in its place, with what no longer holds struck out. Where this person would feel none, the button asks after the same birth in another country.
- * On the front page it is the first thing there is; at the head of a book it is one line.
+ * It is one line at the head of a book.
  */
-export function Mine({ front, lead, start, blanks, who, countries, seed, futures, cuts, day = null, busy, onBlanks, onRead, onTake, onBack, onAnother, onBook, onShow, begins }: {
-  front: boolean
-  /** What this place is, above the line. */ lead?: ReactNode
-  /** Where to go without a life, under the button. */ start?: ReactNode
+export function Mine({ blanks, who, countries, seed, futures, cuts, day = null, busy, onBlanks, onRead, onTake, onBack, onAnother, onShow, begins }: {
   blanks: Blanks; /** Whose life is open. */ who: Reader | null
   countries: [string, string][]; seed: number; futures: number; cuts: Cut[]
   /** The date, where the life stands in the future of the day. */ day?: string | null
   busy: boolean;
   onBlanks: (blanks: Blanks) => void; onRead: (who: Reader) => void; onTake: (cut: Cut) => void; onBack: () => void; onAnother: () => void
-  /** Goes to the history of this future. */ onBook: (() => void) | null
   onShow: (asked: { year: number; places: string[] }) => void
   /** The future in which the life of this reader is told first. */ begins: (who: Reader) => number
 }) {
@@ -53,11 +49,6 @@ export function Mine({ front, lead, start, blanks, who, countries, seed, futures
   const [me, setMe] = useState<Reader | null>(null)
   const [guest, setGuest] = useState(false)
   useEffect(() => { const read = (): void => setMe(reader()); read(); window.addEventListener('century-reader', read); return () => window.removeEventListener('century-reader', read) }, [])
-  const [strange, setStrange] = useState('')
-  useEffect(() => { if (front) setStrange(strangeIn({ countries: countries })) }, [front, countries])
-  // Somebody who has not said who they are starts in the country of their own clock.
-  const place = useRef(onBlanks)
-  useEffect(() => { const here = countryHere(); if (reader() === null && here !== null && countries.some(([id]) => id === here)) place.current({ born: null, iso3: here }) }, [countries])
   /** Fetches the engine as soon as somebody comes near, and runs the century as soon as both blanks are filled: the press is then answered at once. */
   const warm = (): void => { void engineData(); void wordData() }
   const early = who === null && born !== null && iso3 !== null ? begins({ born: born, iso3: iso3 }) : null
@@ -83,33 +74,15 @@ export function Mine({ front, lead, start, blanks, who, countries, seed, futures
     })
     return () => { here = false }
   }, [who, seed, cuts])
-  // The globe beside the life shows the year of the entry that is being read.
-  useEffect(() => {
-    if (!front || told === null) return
-    const home = told.who.iso3
-    let waits = 0, now = -1
-    const look = (): void => {
-      waits = 0
-      const passed = [...(life.current?.querySelectorAll<HTMLElement>('li[data-year]') ?? [])].filter((line) => line.getBoundingClientRect().top <= window.innerHeight * (phone() ? 0.4 : 0.5)), line = passed.at(-1)
-      const year = Number(line?.dataset.year ?? told.versions[0].life.first.year)
-      if (year === now) return
-      now = year
-      show.current({ year: year, places: [home] })
-    }
-    const ask = (): void => { if (waits === 0) waits = requestAnimationFrame(look) }
-    window.addEventListener('scroll', ask, { passive: true })
-    return () => { window.removeEventListener('scroll', ask); cancelAnimationFrame(waits) }
-  }, [front, told])
   // The button that was pressed has gone: whoever moves by the keyboard goes on from the life.
   const opened = told !== null
   useEffect(() => { if (opened && document.activeElement === document.body) life.current?.focus({ preventScroll: true }) }, [opened])
   const read = (): void => {
-    if (born !== null && iso3 !== null) { typed.current = true; setStrange(''); onRead({ born: born, iso3: iso3 }); return }
+    if (born !== null && iso3 !== null) { typed.current = true; onRead({ born: born, iso3: iso3 }); return }
     row.current?.querySelector<HTMLElement>(born === null ? 'input' : 'select')?.focus()
   }
   const change = (next: Blanks): void => {
     onBlanks(next)
-    setStrange('')
     typed.current = true
     if (who !== null && next.born !== null && next.iso3 !== null) onRead({ born: next.born, iso3: next.iso3 })
   }
@@ -145,20 +118,17 @@ export function Mine({ front, lead, start, blanks, who, countries, seed, futures
   const andYou = (birth: Reader): void => { remember(birth); window.location.assign(pairOf({ address: address, other: { ...birth, telling: '', role: 'me' } })) }
   const lastCut = lines.findLast((line) => line.kind === 'cut')
   return (
-    <section className={`mine${front ? ' front' : ''}${who ? ' open' : ''}`} aria-label="Your life in this future" onPointerEnter={warm} onFocus={warm}>
-      {lead}
+    <section className={`mine${who ? ' open' : ''}`} aria-label="Your life in this future" onPointerEnter={warm} onFocus={warm}>
       <div className="you-ask" ref={row} onKeyDown={enter}>
         <p>{opens({ born: born, own: born === null || (me === null ? !guest : sameBirth(me, { born: born, iso3: iso3 ?? '' })) })}<Year born={born} change={(year) => change({ born: year, iso3: iso3 })} /> in <Country iso3={iso3} countries={countries} quiet={born === null} change={(place) => change({ born: born, iso3: place })} /></p>
-        {strange !== '' && who === null && <p className="you-strange" role="status">{strange}</p>}
-        {(who === null || told === null) && <button type="button" className={front ? 'go' : 'act'} disabled={who !== null || busy} onClick={read}>{who === null && !busy ? 'Read my life' : 'Running the century…'}</button>}
+        {(who === null || told === null) && <button type="button" className="act" disabled={who !== null || busy} onClick={read}>{who === null && !busy ? 'Read my life' : 'Running the century…'}</button>}
       </div>
-      {who === null && start}
       {told && now && (born !== null || waits) && (
         <div ref={life} tabIndex={-1} className={`life${waits ? ' waits' : ''}`} key={`${told.seed} ${told.who.born} ${told.who.iso3}`} aria-busy={waits}>
           <p className="grey">{day ? `Today’s future, No. ${told.seed.toLocaleString('en-US')} · ${day}. Everyone who comes today gets the same future.` : `Your life in future ${told.seed.toLocaleString('en-US')} of ${futures.toLocaleString('en-US')}.`} <button type="button" className="act" disabled={waits} onClick={() => { typed.current = true; onAnother() }}>Another future</button></p>
           {guest && (me === null ? <AndYou countries={countries} busy={waits} onRead={andYou} /> : <p><button type="button" className="go" disabled={waits} onClick={() => andYou(me)}>Read your own life beside this one</button></p>)}
           <ol>{lines.map((line, at) => (
-            <li key={line.id} className={`${line.kind} ${line.fate}`} style={{ '--at': at } as CSSProperties} data-year={line.year} onPointerEnter={(event) => { if (front && event.pointerType === 'mouse' && !phone()) onShow({ year: line.year, places: line.places.length > 0 ? line.places : [told.who.iso3] }) }}>
+            <li key={line.id} className={`${line.kind} ${line.fate}`} style={{ '--at': at } as CSSProperties} data-year={line.year}>
               {line.kind === 'cut' || (line.kind === 'last' && line.year === lines[at - 1]?.year) ? <span className="age" /> : <Age line={line} onShow={() => onShow({ year: line.year, places: line.places.length > 0 ? line.places : [told.who.iso3] })} />}
               {line.kind === 'cut'
                 ? <p role="status"><span className="grey">{line.label}.</span><b>{line.text}</b>{line.more} {line === lastCut && <button type="button" className="act" disabled={waits} onClick={onBack}>Put it back</button>}</p>
@@ -174,7 +144,7 @@ export function Mine({ front, lead, start, blanks, who, countries, seed, futures
             : asked === undefined ? <button type="button" className="go" disabled>Looking for what mattered most…</button>
             : next ? <button type="button" className={guest ? 'act' : 'go'} onClick={() => takeOut(next.cut)}>{next.question}</button>
             : others[tried] && <button type="button" className={guest ? 'act' : 'go'} onClick={() => setTried(tried + 1)}>{others[tried].question}</button>}
-          <p className="ways">{!child && <a className="act" href={address}>My whole life</a>}{onBook && <> <button type="button" className="act" onClick={onBook}>The history of this future</button></>} {!child && lastCut === undefined && <Send lives={[{ life: now.life, role: null }]} missing={missing} address={address} run={now.run} setup={now.setup} />}</p>
+          <p className="ways">{!child && <a className="act" href={address}>My whole life</a>}{!child && lastCut === undefined && <Send lives={[{ life: now.life, role: null }]} missing={missing} address={address} run={now.run} setup={now.setup} />}</p>
           {!child && lastCut !== undefined && <p className="ways"><Both versions={told.versions} missing={missing} address={address} /></p>}
           {offered !== null && <p className="ways"><a className="act" href={pairOf({ address: address, other: offered })}>Both lives, side by side: {told.who.born} and {offered.born}{offered.iso3 === told.who.iso3 ? '' : ` in ${offered.place}`}</a></p>}
           {me !== null && !guest && !sameBirth(me, told.who) && <p className="ways"><button type="button" className="act" onClick={() => remember({ ...told.who, own: true })}>I am the one born in {told.who.born}</button></p>}
@@ -184,7 +154,6 @@ export function Mine({ front, lead, start, blanks, who, countries, seed, futures
     </section>
   )
 }
-const phone = (): boolean => window.matchMedia('(max-width: 899px)').matches
 /** What was taken out, in words: "the war with Mali in 2052". Each is named by the century it was taken out of. */
 const goneIn = ({ versions, cuts }: { versions: Version[]; cuts: Cut[] }): string[] => cuts.slice(0, versions.length - 1).flatMap((cut, k) => { const event = eventOf({ run: versions[k].run, key: cut.key }); return event === undefined ? [] : [missingIn({ event: event, words: versions[k].words })] })
 /** The age, with the year under it. A press shows that year on the globe. A life that never begins has years and no ages. */

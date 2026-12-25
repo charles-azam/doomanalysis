@@ -2,7 +2,7 @@
   font-variant-numeric: tabular-nums;
 }
 .country-economy [id] {
-  scroll-margin-top: 10rem;
+  scroll-margin-top: var(--above);
 }
 .profile-figures {
   display: grid;
@@ -113,9 +113,6 @@
   }
 }
 @media (max-width: 610px) {
-  .country-economy [id] {
-    scroll-margin-top: 11rem;
-  }
   .profile-values svg {
     width: 39%;
   }

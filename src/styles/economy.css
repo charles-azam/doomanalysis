@@ -68,15 +68,10 @@
 }
 
 .economics .route {
-  scroll-margin-top: 9rem;
+  scroll-margin-top: var(--above);
 }
 .economics .magnitude-key[hidden] {
   display: none;
-}
-@media (max-width: 760px) {
-  .economics .route {
-    scroll-margin-top: 11.5rem;
-  }
 }
 
 .economics .trade-heading {

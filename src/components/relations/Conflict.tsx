@@ -351,7 +351,7 @@ export default function Conflict({ id, choose, countries, divides }: DeskProps) 
         {divides && (
           <>
             {' · '}
-            <a href={divides}>{names[id]} · Divides →</a>
+            <a href={divides}>{names[id]} · What divides it →</a>
           </>
         )}
       </p>
@@ -469,7 +469,7 @@ export default function Conflict({ id, choose, countries, divides }: DeskProps) 
         )}
         {published.includes('relations') && (
           <a href={'/societies/relations/?country=' + id + '&year=' + (date || year)}>
-            Relations with other countries →
+            Alliances and treaties →
           </a>
         )}
         {published.includes('lebanon') &&

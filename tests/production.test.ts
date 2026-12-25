@@ -5,14 +5,16 @@ import { comparison } from '../src/data/production/compare.ts'
 import { productionPrompt } from '../src/model/production-prompt.ts'
 import { evidence } from '../src/data/production/evidence.ts'
 import { illustrations } from '../src/data/production/figures.ts'
-import { industryGroups } from '../src/data/atlas/industry-index.ts'
+import { subjects } from '../src/model/subjects.ts'
 import { citedText, productionGraph } from '../src/data/production/recipe.ts'
 
-const slugs = Object.values(industryGroups)
-  .flat()
-  .map(([, slug]) => slug)
+// Every page of an industry, and none of the index that compares them.
+const slugs = subjects
+  .flatMap(({ pages }) => pages.map(({ href }) => href.split('/')))
+  .filter(([, part, slug]) => slug && (part === 'industries' || part === 'technologies'))
+  .map(([, , slug]) => slug)
 test('Every industry and the metals comparison offer multiple detailed production routes', () => {
-  assert.deepEqual(Object.keys(routes).sort(), [...slugs, 'steel-copper'].sort())
+  assert.deepEqual(Object.keys(routes).sort(), slugs.toSorted())
   for (const [page, list] of Object.entries(routes)) {
     assert.ok(list.length >= 4, page)
     assert.ok(list.reduce((total, route) => total + productionGraph({ route }).length, 0) >= 18, page)

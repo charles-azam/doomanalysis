@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { countryPath } from '../src/model/country-path.ts'
+import { sectionAt } from '../src/model/site-navigation.ts'
 import worker from '../worker/index.ts'
 
-test('the Worker serves doomanalysis.com over HTTPS, redirects legacy hosts to it and old addresses to their new page', async () => {
+test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts and retired addresses to the page itself', async () => {
   const served: string[] = []
   const env = {
     ASSETS: {
@@ -13,38 +15,52 @@ test('the Worker serves doomanalysis.com over HTTPS, redirects legacy hosts to i
     },
   }
 
-  const cases = [
-    { url: 'https://doomanalysis.com/war/?future=12', status: 200, location: null },
-    { url: 'https://www.doomanalysis.com/war/?future=12', status: 301, location: 'https://doomanalysis.com/war/?future=12' },
-    { url: 'https://doom.charlesazam.com/world/', status: 301, location: 'https://doomanalysis.com/world/' },
-    { url: 'http://doom.charlesazam.com/', status: 301, location: 'https://doomanalysis.com/' },
-    { url: 'http://doomanalysis.com/method/?x=1', status: 301, location: 'https://doomanalysis.com/method/?x=1' },
-    { url: 'https://doom.azamcharles0.workers.dev/method/', status: 200, location: null },
-    { url: 'https://my-branch-doom.azamcharles0.workers.dev/', status: 200, location: null },
-    { url: 'http://localhost:8787/', status: 200, location: null },
-    // Addresses of version 0.3.
-    { url: 'https://doomanalysis.com/methodology/', status: 301, location: 'https://doomanalysis.com/method/' },
-    { url: 'https://doomanalysis.com/methodology', status: 301, location: 'https://doomanalysis.com/method/' },
-    { url: 'https://doomanalysis.com/superintelligence/', status: 301, location: 'https://doomanalysis.com/ai/' },
-    { url: 'https://doomanalysis.com/factors/', status: 301, location: 'https://doomanalysis.com/domains/' },
-    { url: 'https://doomanalysis.com/learn/amoc/', status: 301, location: 'https://doomanalysis.com/domains/' },
-    { url: 'https://doomanalysis.com/causes/disease/', status: 301, location: 'https://doomanalysis.com/pandemics/' },
-    { url: 'https://doomanalysis.com/causes/civil/', status: 301, location: 'https://doomanalysis.com/war/' },
-    { url: 'https://doomanalysis.com/causes/unknown/', status: 301, location: 'https://doomanalysis.com/domains/' },
-    { url: 'https://doomanalysis.com/countries/france/?scenario=si', status: 302, location: 'https://doomanalysis.com/world/' },
-    { url: 'https://doomanalysis.com/regions/europe-west/', status: 302, location: 'https://doomanalysis.com/world/' },
-    { url: 'https://doom.charlesazam.com/factors/', status: 301, location: 'https://doomanalysis.com/domains/' },
-    { url: 'http://www.doomanalysis.com/countries/', status: 302, location: 'https://doomanalysis.com/world/' },
-    { url: 'http://localhost:8787/methodology/', status: 301, location: 'http://localhost:8787/method/' },
+  const current = [
+    'https://doomanalysis.com/today/?x=1',
+    'https://doomanalysis.com/countries/',
+    `https://doomanalysis.com${countryPath({ name: 'Côte d’Ivoire' })}`,
+    'https://doomanalysis.com/industries/energy/',
+    'https://doomanalysis.com/planet/energy/',
+    'https://doomanalysis.com/century/',
+    'https://doomanalysis.com/constructor/',
+    'https://doom.azamcharles0.workers.dev/method/',
+    'https://my-branch-doom.azamcharles0.workers.dev/',
+    'http://localhost:8787/',
   ]
+  for (const url of current) assert.equal((await worker.fetch(new Request(url), env)).status, 200, url)
+  assert.deepEqual(served, current)
 
-  for (const item of cases) {
-    const response = await worker.fetch(new Request(item.url), env)
-    assert.equal(response.status, item.status, item.url)
-    assert.equal(response.headers.get('location'), item.location, item.url)
+  const hosts = [
+    { url: 'https://www.doomanalysis.com/world/?metric=x', location: 'https://doomanalysis.com/world/?metric=x' },
+    { url: 'https://doom.charlesazam.com/world/', location: 'https://doomanalysis.com/world/' },
+    { url: 'http://doom.charlesazam.com/', location: 'https://doomanalysis.com/' },
+    { url: 'http://doomanalysis.com/method/?x=1', location: 'https://doomanalysis.com/method/?x=1' },
+    { url: 'http://www.doomanalysis.com/countries/', location: 'https://doomanalysis.com/countries/' },
+    // A retired address on a legacy host takes one redirect, not two.
+    { url: 'https://doom.charlesazam.com/factors/', location: 'https://doomanalysis.com/' },
+    { url: 'http://www.doomanalysis.com/war/?future=12', location: 'https://doomanalysis.com/societies/conflict/' },
+    { url: 'http://localhost:8787/methodology/', location: 'http://localhost:8787/method/' },
+  ]
+  const moves: Record<string, string[]> = {
+    '/': ['/events/', '/domains/', '/superintelligence/', '/factors/', '/factors/energy/', '/learn/amoc/', '/ai/', '/causes/ai/', '/nature/', '/causes/natural/', '/pandemics/', '/causes/disease/', '/causes/unknown/', '/causes/', '/causes/constructor/'],
+    '/countries/': ['/country-futures/', '/country-futures/?country=FRA', '/regions/europe-west/', '/regions/'],
+    '/today/': ['/holders/'],
+    '/method/': ['/methodology/', '/methodology', '/century/method/', '/century/method'],
+    '/planet/emissions/': ['/climate/', '/causes/climate/'],
+    '/industries/semiconductors/': ['/compute/'],
+    '/technologies/robotics/': ['/robots/'],
+    '/industries/energy/': ['/energy/', '/causes/resources/'],
+    '/industries/critical-minerals/': ['/materials/'],
+    '/societies/conflict/': ['/war/', '/war/?future=12', '/causes/war/', '/causes/civil/'],
   }
-
-  assert.deepEqual(served, ['https://doomanalysis.com/war/?future=12', 'https://doom.azamcharles0.workers.dev/method/', 'https://my-branch-doom.azamcharles0.workers.dev/', 'http://localhost:8787/'])
+  const retired = Object.entries(moves).flatMap(([to, from]) => from.map((path) => ({ url: `https://doomanalysis.com${path}`, location: `https://doomanalysis.com${to}` })))
+  for (const { url, location } of [...hosts, ...retired]) {
+    const response = await worker.fetch(new Request(url), env)
+    assert.deepEqual([response.status, response.headers.get('location')], [301, location], url)
+    assert.equal((await worker.fetch(new Request(location), env)).status, 200, `${location} is a page`)
+  }
+  // Every destination is one of the site's own pages.
+  for (const path of Object.keys(moves)) assert.ok(sectionAt({ path: path }) !== undefined, path)
 })
 
 test('retired robotics pages redirect to the single page and both exports stay available', async () => {

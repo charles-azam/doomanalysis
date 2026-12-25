@@ -64,7 +64,7 @@ body:has(.today) {
 }
 .today [id],
 .today .present {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: var(--above, 5rem);
 }
 .mast,
 .chapter,
@@ -574,7 +574,7 @@ body:has(.today) {
   }
   .today [id],
   .today .present {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: var(--above, 1.2rem);
   }
 }
 
@@ -866,6 +866,12 @@ body:has(.today) {
   line-height: 2rem;
   font-size: 1.25rem;
 }
+@media (max-width: 760px) {
+  .zoom button {
+    min-width: 2.75rem;
+    line-height: 2.75rem;
+  }
+}
 .zoom button + button {
   border-left: 1px solid var(--fine);
 }
@@ -941,7 +947,7 @@ body:has(.today) {
 .present #profile,
 .present #trade,
 .present #products {
-  scroll-margin-top: 8.7rem;
+  scroll-margin-top: var(--above);
 }
 .present #trade .chapter {
   margin-top: 1.35rem;
@@ -1071,11 +1077,6 @@ body:has(.today) {
   .country-stat {
     gap: 0.2rem 0.7rem;
     font-size: 0.92rem;
-  }
-  .present #profile,
-  .present #trade,
-  .present #products {
-    scroll-margin-top: 11.5rem;
   }
   .global-grid .leaders {
     max-height: 8.4rem;

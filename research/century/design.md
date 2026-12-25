@@ -1,7 +1,7 @@
 # The century engine
 
 Design, 22 December 2026. The product is a history of the 21st century written in 2100, whose footnotes lead to today's data.
-Nothing here touches the published Wikipedia and Jev forecast, which stays where it is.
+It replaced the forecast made from Wikipedia and Jev, which is under the tag v0.4.
 
 ## Idea
 
@@ -31,7 +31,7 @@ and the world total is put back to the fitted rate.
 - Living well: the share of a country's people above the same fixed floors in health, safety, material comfort and
   environment. When only the four shares are known, the share above all four lies between 1 minus the sum of the gaps
   and the smallest share. Both ends are kept.
-- Doom, collapse and abundance follow research/forecasting/doom.md and prosperity.md.
+- Doom, collapse and abundance follow [doom.md](https://github.com/charles-azam/doomanalysis/blob/v0.4/research/forecasting/doom.md) and [prosperity.md](https://github.com/charles-azam/doomanalysis/blob/v0.4/research/forecasting/prosperity.md), under the tag v0.4.
 
 ## Presentation
 

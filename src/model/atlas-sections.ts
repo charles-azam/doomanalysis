@@ -1,62 +1,32 @@
+import { pageTitle } from './page-title.ts'
+
 export type Book = 'planet' | 'societies'
 export type Place = { id: string; name: string; numeric: string; point?: [number, number] }
-export const books = { world: 'Statistics', planet: 'Planet', societies: 'Societies' }
+/** Each chapter: the book its address starts with, and what it holds. Its title is the one of the list of subjects. */
 export const chapters = {
-  climate: [
-    'planet',
-    'Climate & terrain',
-    'FRA',
-    'Local climate, seasonal rainfall, changing temperatures and elevation.',
-  ],
-  emissions: [
-    'planet',
-    'Emissions',
-    'FRA',
-    'Greenhouse gases by country and source, consumption footprints, carbon uptake and atmospheric change.',
-  ],
-  exposure: ['planet', 'Exposure', 'ESP', 'Heat, drought, fires and flood exposure across people and cropland.'],
-  water: ['planet', 'Freshwater', 'EGY', 'River basins, water supply, withdrawals and the cost of fresh water.'],
-  storage: [
-    'planet',
-    'Water storage',
-    'EGY',
-    'Seasonal water storage in drainage basins and reservoirs, and well trends by aquifer.',
-  ],
-  land: ['planet', 'Land & crops', 'EGY', 'Where crops grow, attainable yields and irrigation requirements.'],
-  forests: ['planet', 'Forests', 'BRA', 'Forest area, growing stock, harvests and forest change.'],
-  oceans: ['planet', 'Oceans', 'PER', 'Marine fisheries, aquaculture, stocks and food supply.'],
-  minerals: ['planet', 'Minerals', 'CHL', 'Mineral reserves, extraction, processing and constraints.'],
-  fuels: [
-    'planet',
-    'Oil, gas & coal',
-    'NOR',
-    'Extraction, reserves, geological resources and the cost of new fuel supply.',
-  ],
-  energy: ['planet', 'Energy', 'FRA', 'Energy potential, costs, physical constraints and deployment.'],
-  population: [
-    'societies',
-    'Population',
-    'FRA',
-    'Population and age structure, density, births and deaths across countries.',
-  ],
-  migration: ['societies', 'Migration', 'FRA', 'Countries of birth and residence, migration and demographic change.'],
-  communities: ['societies', 'Communities', 'FRA', 'Religious affiliation, languages, communities and representation.'],
-  politics: ['societies', 'Politics', 'FRA', 'Representation, political institutions, elections and parties.'],
-  divides: ['societies', 'Divides', 'FRA', 'Who acts in each country, what divides them and how far it has gone.'],
-  conflict: ['societies', 'Conflict', 'FRA', 'Organized violence, actors, timing and conflict estimates.'],
+  climate: ['planet', 'Local climate, seasonal rainfall, changing temperatures and elevation.'],
+  emissions: ['planet', 'Greenhouse gases by country and source, consumption footprints, carbon uptake and atmospheric change.'],
+  exposure: ['planet', 'Heat, drought, fires and flood exposure across people and cropland.'],
+  water: ['planet', 'River basins, water supply, withdrawals and the cost of fresh water.'],
+  storage: ['planet', 'Seasonal water storage in drainage basins and reservoirs, and well trends by aquifer.'],
+  land: ['planet', 'Where crops grow, attainable yields and irrigation requirements.'],
+  forests: ['planet', 'Forest area, growing stock, harvests and forest change.'],
+  oceans: ['planet', 'Marine fisheries, aquaculture, stocks and food supply.'],
+  minerals: ['planet', 'Mineral reserves, extraction, processing and constraints.'],
+  fuels: ['planet', 'Extraction, reserves, geological resources and the cost of new fuel supply.'],
+  energy: ['planet', 'Energy potential, costs, physical constraints and deployment.'],
+  population: ['societies', 'Population and age structure, density, births and deaths across countries.'],
+  migration: ['societies', 'Countries of birth and residence, migration and demographic change.'],
+  communities: ['societies', 'Religious affiliation, languages, communities and representation.'],
+  politics: ['societies', 'Representation, political institutions, elections and parties.'],
+  divides: ['societies', 'Who acts in each country, what divides them and how far it has gone.'],
+  conflict: ['societies', 'Organized violence, actors, timing and conflict estimates.'],
   relations: [
     'societies',
-    'Relations',
-    'FRA',
     'Ties between two countries over time: embassies, treaties, UN votes, defence commitments and military involvement.',
   ],
-  lebanon: [
-    'societies',
-    'Lebanon',
-    'LBN',
-    'Lebanon’s communities, institutions and political relationships over time.',
-  ],
-} as const
+  lebanon: ['societies', 'Lebanon’s communities, institutions and political relationships over time.'],
+} as const satisfies Record<string, readonly [Book, string]>
 export type Chapter = keyof typeof chapters
 export const catalogue = Object.keys(chapters) as Chapter[]
 export const published: Chapter[] = [
@@ -87,9 +57,11 @@ export function chapterPath({ key, id }: { key: Chapter; id?: string }) {
   const slug = chapterSlug(key)
   return '/' + chapters[key][0] + '/' + (slug ? slug + '/' : '') + (key !== 'lebanon' && id ? '?country=' + id : '')
 }
+export const chapterTitle = (key: Chapter) => pageTitle({ path: chapterPath({ key }) })
+/** The country in the address, and none when it holds no country or one that does not exist. One study is of Lebanon alone. */
 export function placeInUrl({ url, countries, key }: { url: URL; countries: Place[]; key: Chapter }) {
-  const requested = url.searchParams.get('country')
-  return key !== 'lebanon' && countries.some((p) => p.id === requested) ? requested! : chapters[key][2]
+  if (key === 'lebanon') return 'LBN'
+  return countries.find((p) => p.id === url.searchParams.get('country'))?.id ?? ''
 }
 export function changePlace({ url, id }: { url: URL; id: string }) {
   const next = new URL(url)

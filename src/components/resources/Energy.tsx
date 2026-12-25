@@ -560,14 +560,14 @@ export default function Energy(props: DeskProps) {
         open={(k, f) => update({ metric: f === 'mw' ? 'installed' : 'generation', tech: k, year: lastYear[f] }, true)}
       />
       <p className="res-rule energy-links">
-        <a href={'/planet/water/?country=' + id}>Freshwater</a>
-        <a href={'/industries/solar/?country=' + id}>Solar industry</a>
+        <a href={'/planet/water/?country=' + id}>Fresh water</a>
+        <a href={'/industries/solar/?country=' + id}>Solar</a>
         <a href={'/industries/wind/?country=' + id}>Wind</a>
         <a href={'/industries/batteries/?country=' + id}>Batteries</a>
         <a href={'/industries/nuclear/?country=' + id}>Nuclear</a>
-        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>}
+        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Reserves and fields →</a>}
         <a href={'/industries/oil/?country=' + id}>Oil</a>
-        <a href={'/industries/natural-gas/?country=' + id}>Gas</a>
+        <a href={'/industries/natural-gas/?country=' + id}>Natural gas</a>
         <a href={'/industries/coal/?country=' + id}>Coal</a>
       </p>
     </div>

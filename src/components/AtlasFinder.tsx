@@ -245,7 +245,7 @@ export function AtlasFinder(context: SearchContext) {
           onClick={() => setOpen(true)}
         >
           <Lens />
-          <span>Search topics</span>
+          <span>Search</span>
           <kbd>/</kbd>
         </button>
         {open && createPortal(<Finder context={context} close={() => setOpen(false)} />, document.body)}

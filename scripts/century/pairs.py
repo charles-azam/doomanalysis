@@ -630,7 +630,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("--raw", "--panel", "--out", "--report"):
         parser.add_argument(name, type=Path, required=True)
-    parser.add_argument("--alliances", type=Path, default=Path("src/data/deep/catalogue.json"))
+    parser.add_argument("--alliances", type=Path, default=Path("src/data/world/alliances.json"))
     parser.add_argument("--table", type=Path)
     parser.add_argument("--starts", type=lambda text: years_of(text=text), help="fit these years only, for example 2000")
     options = parser.parse_args()

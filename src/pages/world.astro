@@ -5,6 +5,7 @@ import '../styles/atlas.css'
 import { PresentAtlas } from '../components/PresentAtlas.tsx'
 import { whr } from '../data/atlas/metrics.ts'
 import observations from '../data/atlas/observations.json'
+import { dossiers } from '../data/century/files.ts'
 const release = new Date(observations.releases['NY.GDP.MKTP.CD']).toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -12,9 +13,9 @@ const release = new Date(observations.releases['NY.GDP.MKTP.CD']).toLocaleDateSt
   timeZone: 'UTC',
 })
 ---
-<Base active="world" title="World atlas" description="Compare countries by economy, population, land use, living conditions and women’s rights, year by year since 1960.">
+<Base title="World statistics" description="Compare countries by economy, population, land use, living conditions and women’s rights, year by year since 1960.">
   <article class="today">
-    <PresentAtlas client:load/>
+    <PresentAtlas simulated={dossiers.map(({ iso3 }) => iso3)} client:load/>
     <details class="notes">
       <summary>Sources, coverage & downloads</summary>
       <p><a href="https://data.worldbank.org/">World Bank and underlying providers</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> where applicable. The map opens on the latest year with at least 80% of peak reporting coverage since 2015. Each indicator keeps the same colour scale from 1960 to 2025. Amounts use a square-root scale. Scores, life expectancy and percentages within 0–100 use equal intervals. Measures with negative values use a symmetric logarithmic scale centred on zero. Grey and dashes mean unavailable. Profiles use each series’ latest observation since 2015. The search includes territories too small to draw.</p>

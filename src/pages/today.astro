@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/plain.css'
+import { colorOf, lands, size, source, start, statistics, steps, without, year } from '../data/today-map.ts'
+import { anchorOf, headings, subjects } from '../model/subjects.ts'
+
+const label = (land: { name: string; years: number | null }): string => `${land.name}: ${land.years === null ? 'no figure' : `${land.years.toFixed(1)} years`}`
+---
+
+<Base title="The world today" description={`${subjects.length} subjects of the world as it is: people, power, trade, industry, energy, materials, land and climate, each with its sources.`} wide>
+  <div class="plain today-page">
+    <h1>The world today</h1>
+    <div class="head">
+      <div>
+        <h2>Life expectancy</h2>
+        <p class="grey">Years, {year} · one of {statistics} statistics, from {start} · <a href={source}>World Bank</a></p>
+      </div>
+      <a class="more" href="/world/">Choose another statistic</a>
+    </div>
+    <svg class="map" viewBox={`0 0 ${size.width} ${size.height}`} role="group" aria-label={`World map of life expectancy in ${year}. Each country opens its page.`}>
+      {lands.map((land) => land.path === null
+        ? <path d={land.d} fill={colorOf({ years: land.years })}><title>{label(land)}</title></path>
+        : <a href={land.path} tabindex="-1" aria-label={label(land)}><path d={land.d} fill={colorOf({ years: land.years })}><title>{label(land)}</title></path></a>)}
+    </svg>
+    <p class="key">{[...steps, without].map((step) => <span><i style={`background:${step.color}`} />{step.name}</span>)}</p>
+
+    <div class="subjects">
+      {headings.map((heading) => (
+        <section id={anchorOf({ heading: heading })}>
+          <h2>{heading.title}</h2>
+          <ul>{heading.subjects.map((subject) => <li><a href={subject.pages[0].href}>{subject.title}</a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.3rem 1.75rem; margin-top: 1.7rem; }
+  .map { display: block; width: 100%; height: auto; margin-top: 0.8rem; }
+  .map path { stroke: #fff; stroke-width: 0.6; }
+  .map a:hover path { stroke: #111; stroke-width: 1.2; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.6rem 0 0; font-size: 1rem; color: #5f5f5a; }
+  .key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .key i { width: 0.82rem; height: 0.82rem; }
+  .subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2.4rem 2rem; margin-top: 3.4rem; }
+  .subjects section { margin: 0; }
+  .subjects h2 { padding-bottom: 0.5rem; border-bottom: 1px solid #111; font-size: 1.56rem; }
+  .subjects ul { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+  .subjects a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.25rem; text-decoration: none; }
+  .subjects a:hover { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .subjects a { padding-block: 0.4rem; font-size: 1.12rem; line-height: 1.2; }
+    .subjects h2 { font-size: 1.35rem; }
+  }
+</style>

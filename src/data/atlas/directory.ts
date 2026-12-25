@@ -1,6 +1,6 @@
 import type { Chapter } from '../../model/atlas-sections.ts'
-import { centuryPages, futurePages } from '../../model/site-navigation.ts'
-import { industryGroups } from './industry-index.ts'
+import { futurePages, sections } from '../../model/site-navigation.ts'
+import { subjects } from '../../model/subjects.ts'
 import { indicators } from './metrics.ts'
 import { landIndicators } from '../../model/earth/land.ts'
 import { waterIndicators } from '../../model/earth/water.ts'
@@ -14,8 +14,65 @@ import { facets } from '../../model/relations/peacemaking.ts'
 // A chapter entry uses its real query string. A country in the fourth field
 // means that *only* that country has the named study. Nothing here loads a map.
 type Row = [name: string, link: string, aliases?: string, place?: string]
-export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry' | 'futures' | 'century'
+export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry' | 'future' | 'country'
 export type Directory = Record<Section, Row[]>
+/** The names these pages had before, and the short words readers type for them. Each finds the page as its title does. */
+export const otherNames: Partial<Record<Section, string[]>> = {
+  world: ['Statistics', 'World atlas'],
+  trade: ['Trade', 'Economy', 'Economy & trade'],
+  profile: ['Economic profile'],
+  dependencies: ['Dependencies', 'Economic dependencies'],
+  climate: ['Climate', 'Climate & terrain', 'Planet'],
+  exposure: ['Exposure'],
+  water: ['Freshwater'],
+  storage: ['Water storage', 'Reservoirs'],
+  land: ['Land & crops', 'Crops'],
+  minerals: ['Minerals', 'Mines'],
+  fuels: ['Oil reserves', 'Oil fields'],
+  energy: ['Energy potential', 'Energy costs'],
+  population: ['Societies'],
+  communities: ['Communities', 'Religion', 'Religions', 'Languages'],
+  politics: ['Politics', 'Elections', 'Parties'],
+  divides: ['Divides'],
+  conflict: ['Wars'],
+  relations: ['Relations', 'Alliances', 'Treaties', 'Diplomacy'],
+  lebanon: ['Lebanon', 'Lebanon study'],
+}
+/** The same for the pages of industry, by the word in their address. */
+export const industryNames: Partial<Record<string, string[]>> = {
+  '': ['Industries', 'Industry', 'Supply chains'],
+  agriculture: ['Agriculture', 'Agriculture & food'],
+  automotive: ['Automotive'],
+  defense: ['Defence', 'Defense'],
+  energy: ['Energy balance'],
+  forestry: ['Forestry', 'Forestry & pulp'],
+  'oil-gas-coal': ['Fossil fuels', 'Oil, gas & coal'],
+  robotics: ['Robotics', 'Humanoid robots'],
+  semiconductors: ['Semiconductors'],
+  shipping: ['Maritime shipping'],
+  'steel-copper': ['Steel & copper'],
+  transport: ['Transport', 'Transport overview', 'Transport & logistics'],
+  water: ['Water & irrigation'],
+}
+/** Words that find a page of industry beside those of its subject. */
+const industryWords: Record<string, string> = {
+  agriculture: 'crops farms production agriculture food land',
+  defense: 'defence industry contractors SIPRI aerospace ships procurement',
+  energy: 'primary energy balance supply',
+  forestry: 'wood paper pulp forestry',
+  housing: 'flats apartments dwellings building rents overcrowding slums property prices retrofit',
+  medicine: 'insulin antibiotics antibodies scanners isotopes',
+  'oil-gas-coal': 'fossil fuels comparison',
+  robotics: 'robots supply companies',
+  transport: 'transport overview transportation logistics',
+  water: 'freshwater irrigation withdrawals',
+}
+const menuTerms: Record<string, string> = {
+  'The future': 'home front page futures simulation p doom p(doom) pdoom probability chance extinction collapse civilisation civilization how the futures end 2100',
+  Countries: 'every country past and future 1960 to 2100',
+  Today: 'the world today world atlas industries subjects',
+  Method: 'how it works methodology data parameters sources limits probability accuracy model',
+}
 const extras: Record<string, string> = {
   WHR: 'happiness wellbeing',
   'NY.GDP.MKTP.CD': 'gross domestic product output economy size',
@@ -710,10 +767,17 @@ export const directory: Directory = {
     ['Energy dependencies', '#supply', 'fuel imports exports oil gas electricity reliance'],
     ['Maritime passages', '#passages', 'shipping chokepoints sea straits canal routes trade'],
   ],
-    industry: [
-    ...Object.values(industryGroups).flat(),
-    ['Compare steel & copper', 'steel-copper', 'metals'],
+  // The pages of industry under the titles of the list of subjects, with the words that find them.
+  industry: subjects.flatMap((subject) =>
+    subject.pages.flatMap((page, at): Row[] => {
+      const slug = page.href.startsWith('/industries/') || page.href === '/technologies/robotics/' ? page.href.split('/')[2] : undefined
+      return slug === undefined ? [] : [[at === 0 ? subject.title : page.title, slug, `${subject.terms} ${industryWords[slug] ?? ''} ${slug.replaceAll('-', ' ')} industry`]]
+    }),
+  ),
+  future: [
+    ...sections.map(({ title, href }): Row => [title, href, menuTerms[title]]),
+    ...futurePages.map(({ title, href, terms }): Row => [title, href, terms]),
   ],
-  futures: futurePages.map(({ title, href, terms }) => [title, href, terms]),
-  century: centuryPages.map(({ title, href, terms }) => [title, href, terms]),
+  // One page per country, listed from the countries that the search is given.
+  country: [],
 }

@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "research", "judge/workflows", "pipeline"],
+  "exclude": ["dist", "research"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "allowImportingTsExtensions": true

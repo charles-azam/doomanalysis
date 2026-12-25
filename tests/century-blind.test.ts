@@ -34,7 +34,7 @@ test('Each start chooses its version by what was known then, and is scored on wh
   for (const version of nested.versions) assert.deepEqual(Object.keys(version.misses).map(Number), nested.starts, version.name)
   for (const start of real.starts) assert.ok(start.by.length > 0 && start.by.every((from) => from <= start.from - 10) && Object.values(start.asked).every((score) => score >= start.asked[start.version]))
   assert.ok(guide.includes(blindly({ blind: real, versions: nested.versions.length })) && blindRows({ blind: real }).length === 5)
-  const page = readFileSync('src/pages/century/method.astro', 'utf8')
+  const page = readFileSync('src/pages/method.astro', 'utf8')
   assert.ok(page.indexOf('blindly({') < page.indexOf('onNames({ score: score }).text'), 'the blind choice comes before the score of the engine in use')
 
   // What no start tests stands beside it, with the one forecast that nobody can have seen.

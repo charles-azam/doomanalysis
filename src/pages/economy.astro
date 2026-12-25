@@ -7,15 +7,20 @@ import '../styles/economy.css'
 import { EconomyAtlas } from '../components/EconomyAtlas.tsx'
 import { asiaNes, baci, classification, release, taiwanEntry } from '../model/trade-products.ts'
 import { imf } from '../data/atlas/metrics.ts'
+import { economyStarts } from '../data/atlas/world-start.ts'
+import { dossiers } from '../data/century/files.ts'
+import { tabTitle } from '../model/page-title.ts'
+import RestoreCountry from '../components/RestoreCountry.astro'
 import iso from 'i18n-iso-countries'
 import {gunzipSync} from 'node:zlib'
 import {readFileSync} from 'node:fs'
 const additional=Object.keys(JSON.parse(gunzipSync(readFileSync('src/data/atlas/other-buyers.json.gz')).toString()))
 const extra=Object.fromEntries(additional.filter(id=>id!==asiaNes).map(id=>[id,iso.getName(id,'en',{select:'alias'})??id]))
 ---
-<Base active="world" title="Economy & trade" description="Explore trading partners, bilateral flows and product balances by country.">
+<Base title={tabTitle({ path: '/economy/' })} description="Explore trading partners, bilateral flows and product balances by country.">
 <article class="today">
-<EconomyAtlas extra={extra} client:load/>
+<RestoreCountry/>
+<EconomyAtlas extra={extra} simulated={dossiers.map(({ iso3 }) => iso3)} start={economyStarts.trade()} client:load/>
 <details class="notes"><summary>Trade data, coverage & downloads</summary>
       <p><a href={imf}>IMF · International Trade in Goods by Partner Country</a> · 2025, including estimates. Export values exclude international freight and insurance. Imports include both. National totals can include unspecified destinations. Partners rank by the sum of available flows. A dash means the direction is missing. Services are excluded.</p>
       <p><a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 flows</a> reconcile both countries’ reports on a free-on-board basis. We sum six-digit items by <a href={classification}>four-digit HS heading</a> and shorten labels. Expand a row for its definition. Supplier shares in the table divide each supplier’s sales by the buyer’s total imports of that product. BACI has no entry named Taiwan. <a href={taiwanEntry}>UN Comtrade</a> reports its trade under code 490, “Other Asia, not elsewhere specified”, where trade of unspecified Asian territories could also fall. We show code 490 as Taiwan. The industry pages keep the BACI label.</p>

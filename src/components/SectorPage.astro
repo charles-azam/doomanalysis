@@ -7,6 +7,7 @@ import AutomotiveStudy from './AutomotiveStudy.astro'
 import RailwaysStudy from './RailwaysStudy.astro'
 import ShippingStudy from './ShippingStudy.astro'
 import ProductionMap from './ProductionMap.astro'
+import Holders from './Holders.astro'
 import Base from '../layouts/Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../styles/atlas.css'
@@ -32,17 +33,18 @@ const chips=slug==='semiconductors', minerals=slug==='critical-minerals'
 const ocean:Shipping|undefined=slug==='shipping'?JSON.parse(gunzipSync(readFileSync('src/data/atlas/shipping.json.gz')).toString()):undefined
 const legacy=slug==='aluminium'?undefined:industries.find(s=>s.slug===slug)?.measures
 ---
-<Base active="industries" title={name} description={name+' by country and company. '+summary}>
+<Base title={name} description={name+' by country and company. '+summary}>
  <article class="today energy-page">
  <script is:inline>
    // The static document shows the world. Hold its links while a saved selection is being restored.
    if (['country','measure','product'].some(key => new URLSearchParams(location.search).has(key)))
      document.currentScript.parentElement.setAttribute('data-sector-selection','')
  </script>
- <div class="mast"><h1>{name}</h1><a href="/industries/">All industries →</a></div>
+ <div class="mast"><h1>{name}</h1></div>
  <ProductionMap slug={slug}/>
  <SectorAtlas slug={slug} ocean={ocean} places={snapshot(slug)} world={{history:history.WLD,trade:Object.fromEntries(sectors[slug].goods.map(k=>[k,trade.WLD[k]]))}} extra={other} client:load/>
  {slug==='shipping'?<ShippingStudy/>:slug==='aviation'?<AviationStudy/>:slug==='automotive'?<AutomotiveStudy/>:slug==='railways'?<RailwaysStudy/>:slug==='solar'||slug==='wind'||slug==='batteries'?<GenerationStudy slug={slug}/>:isProcess(slug)?<ProcessStudy slug={slug}/>:slug==='steel'||slug==='fertilizers'?<ProductionStudy slug={slug}/>:minerals||chips?<MaterialsStudy chips={chips}/>:slug==='medicine'?<MedicineStudy/>:<FuelStudy slug={slug}/>}
+ <Holders path={Astro.url.pathname}/>
  {legacy&&<details class="notes"><summary>{slug==='batteries'?'Additional rankings · Lithium, nickel and copper mining':chips?'Company rankings · Foundries, DRAM & high-bandwidth memory':'Additional rankings · Generation, wind capacity & use per person'}</summary>
  <IndustryAtlas measures={legacy} client:load/>
  <p>{chips?'The map groups companies by home country. The foundry table uses only the top ten as its denominator. HBM is included in DRAM.':'Each column uses its own source and reporting year. A year beside a country is the one its source row gives, where it differs from the year of the world total.'} Tables adapted from the linked Wikipedia revisions under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and World Bank indicators where marked.</p>

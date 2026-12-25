@@ -44,8 +44,8 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
     label: format({ measure: m, value: row.value }) + (row.year ? ' · ' + row.year : ''),
   }))
   const scale = mapScale({ values: marks.map((p) => p.value), unit: m.company ? '% of revenue' : m.unit })
-  const active = marks.find((r) => r.id === country) ?? marks[0]
-  const base = '/world/?country=' + active.id
+  // No country stands out until the reader picks one.
+  const active = marks.find((r) => r.id === country)
   const peak = Math.max(...m.entries.map((e) => Math.abs(e.value)))
   function open({ i, id }: { i: number; id?: string }) {
     setIndex(i)
@@ -110,47 +110,52 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
             <AtlasMap
               scale={scale}
               marks={marks}
-              chosen={active.id}
+              chosen={active?.id ?? ''}
               onPick={select}
               title={m.title + ' · ' + m.period}
             />
-            <div className="focus-row">
-              <a
-                href={
-                  base +
-                  (m.publisher === 'World Bank'
-                    ? '&metric=' +
-                      (m.code === 'forest-change' ? 'AG.LND.FRST.K2' : m.code) +
-                      '&year=' +
-                      m.period.slice(-4)
-                    : '')
-                }
-              >
-                {active.name} →
-              </a>
-              {measures[0].code === 'AG.LND.FRST.K2' && (
-                <a href={'/planet/forests/?country=' + active.id}>Forest inventory →</a>
-              )}
-              {measures[0].code === 'materials-water' && (
-                <a href={'/planet/water/?country=' + active.id}>River basins →</a>
-              )}
-              <a href={'/economy/?country=' + active.id}>All goods trade →</a>
-            </div>
-            <div className="cross">
-              {measures.map((m, i) => {
-                const row = m.places.find((p) => p.id === active.id)
-                return (
-                  <button key={m.code} type="button" disabled={!row} onClick={() => open({ i, id: active.id })}>
-                    <small>
-                      {m.title}
-                      {row?.year ? ' · ' + row.year : ''}
-                    </small>
-                    <b>{row ? format({ measure: m, value: row.value }) : '—'}</b>
-                    {m.company ? '' : unitAfter({ unit: m.unit })}
-                  </button>
-                )
-              })}
-            </div>
+            {active && (
+              <>
+                <div className="focus-row">
+                  <a
+                    href={
+                      '/world/?country=' +
+                      active.id +
+                      (m.publisher === 'World Bank'
+                        ? '&metric=' +
+                          (m.code === 'forest-change' ? 'AG.LND.FRST.K2' : m.code) +
+                          '&year=' +
+                          m.period.slice(-4)
+                        : '')
+                    }
+                  >
+                    {active.name} →
+                  </a>
+                  {measures[0].code === 'AG.LND.FRST.K2' && (
+                    <a href={'/planet/forests/?country=' + active.id}>Forests →</a>
+                  )}
+                  {measures[0].code === 'materials-water' && (
+                    <a href={'/planet/water/?country=' + active.id}>Fresh water →</a>
+                  )}
+                  <a href={'/economy/?country=' + active.id}>Trade →</a>
+                </div>
+                <div className="cross">
+                  {measures.map((m, i) => {
+                    const row = m.places.find((p) => p.id === active.id)
+                    return (
+                      <button key={m.code} type="button" disabled={!row} onClick={() => open({ i, id: active.id })}>
+                        <small>
+                          {m.title}
+                          {row?.year ? ' · ' + row.year : ''}
+                        </small>
+                        <b>{row ? format({ measure: m, value: row.value }) : '—'}</b>
+                        {m.company ? '' : unitAfter({ unit: m.unit })}
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
+            )}
           </div>
           <div>
             <div className="foot">
@@ -164,7 +169,7 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
             </div>
             <div className="scroll leaders" key={m.code + rank.key}>
               {rank.sort(m.entries, { name: (e) => e.name, value: (e) => e.value }).map((e) => (
-                <div className={'rankline ' + (e.id === active.id ? 'selected' : '')} key={e.name}>
+                <div className={'rankline ' + (active && e.id === active.id ? 'selected' : '')} key={e.name}>
                   <small>{m.entries.indexOf(e) + 1}</small>
                   <button type="button" disabled={!marks.some((p) => p.id === e.id)} onClick={() => select(e.id!)}>
                     {e.name}

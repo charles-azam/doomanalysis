@@ -57,7 +57,7 @@ const sources = [
 ]
 ---
 
-<Base title="Guess 2000" description={`${named({ score: score })} Every guess beside what happened.`} active="replay">
+<Base title="Guess 2000" description={`${named({ score: score })} Every guess beside what happened.`}>
   <script is:inline>
     // The results give away the answers to the question above them. A link to one of them shows them all.
     if (location.hash === '') document.documentElement.classList.add('unplayed')

@@ -219,7 +219,7 @@ function Comparison({ data, selection: { family, current, year, metric, years },
                 a former state’s emissions to its successors.
               </p>
               <div className="earth-credit">
-                <a href={'/industries/energy/?country=' + id + '#balance'}>Energy balance →</a>
+                <a href={'/industries/energy/?country=' + id + '#balance'}>All energy →</a>
                 <a href={related('fuels')}>Fossil resources →</a>
                 <a href={'/economy/?country=' + id}>Trade →</a>
               </div>
@@ -233,7 +233,7 @@ function Comparison({ data, selection: { family, current, year, metric, years },
           )}
           {edgar && (
             <div className="earth-credit">
-              <a href={'/industries/agriculture/?country=' + id}>Agriculture →</a>
+              <a href={'/industries/agriculture/?country=' + id}>Farms and food →</a>
               <a href={'/industries/fertilizers/?country=' + id}>Fertilizers →</a>
               <a href={related('fuels')}>Oil & gas →</a>
             </div>

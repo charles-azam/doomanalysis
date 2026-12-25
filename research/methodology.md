@@ -1,6 +1,6 @@
 # How the atlas and industry pages are made
 
-[Start here](../HANDOFF.md) · [Commands for the current snapshots](../README.md#world-atlas-and-industries) · [Research index](README.md) · [Forecasting research](forecasting/README.md)
+[Start here](../HANDOFF.md) · [Commands for the current snapshots](../README.md#world-atlas-and-industries) · [Research index](README.md) · [The engine guide of Century](century/engine.md)
 
 A map of French oil imports, a diagram of a refinery and a simulated oil shortage answer three different questions. One summarizes reported trade, one explains how a process works, and one depends on assumptions about a possible future. Preserve the differences all the way from the source file to the caption.
 
@@ -13,7 +13,7 @@ A map of French oil imports, a diagram of a refinery and a simulated oil shortag
 | Technical explanation | The physical change, evidence, scope, role of the named firm and a concrete limit | A cooling system’s water requirement under a particular design |
 | Editorial comparison | The choice of categories or scoring rule and what a reader cannot conclude from it | One illustrative constraint per route, or the invented robotics ability index |
 | Conditional exercise | A stated starting value, horizon and assumptions the reader can vary on paper | Machines in service under a specified lifetime and shipment path |
-| Forecast | A defined event, horizon, evidence, stated method and source of probability | A Jev answer or a simulation computed from those answers |
+| Forecast | A defined event, horizon, evidence, stated method and source of probability | The share of Century’s futures in which a country has a coup |
 
 An industry report can describe a measured result, an estimate, a sales target and an engineering limit on the same page. Read the underlying table, specification or methods section. Put the source beside the figure. Prefer the actual document, page, table or data series to a corporate homepage. Link a company claim as such. Show competing estimates separately when their definitions differ.
 
@@ -33,12 +33,12 @@ Agents helped locate documents, extract observations, write importers and tests,
 
 | Area | Source and calculation | Page or component |
 |---|---|---|
-| Navigation and search | [Site sections](../src/model/site-navigation.ts), [atlas sections](../src/model/atlas-sections.ts), [selection transfer](../src/model/atlas-navigation.ts), [search entries](../src/data/atlas/directory.ts), [ranking](../src/model/atlas-directory.ts) | [AtlasFinder](../src/components/AtlasFinder.tsx), [Base](../src/layouts/Base.astro) |
+| Navigation and search | [Site sections](../src/model/site-navigation.ts), [atlas sections](../src/model/atlas-sections.ts), [selection transfer](../src/model/carried.ts), [search entries](../src/data/atlas/directory.ts), [ranking](../src/model/atlas-directory.ts) | [AtlasFinder](../src/components/AtlasFinder.tsx), [Base](../src/layouts/Base.astro) |
 | Statistics | [Indicator metadata](../src/data/atlas/metrics.ts), [units](../src/model/atlas-units.ts), [years and formatting](../src/model/atlas-present.ts), [history since 1960](../src/model/atlas-history.ts), [colour scale](../src/model/map-scale.ts) | [World](../src/pages/world.astro), [PresentAtlas](../src/components/PresentAtlas.tsx), [AtlasMap](../src/components/AtlasMap.tsx) |
 | Trade and economic profiles | [Products](../src/model/trade-products.ts), [national accounts](../src/model/economy.ts), [dependencies](../src/model/reliance.ts) | [EconomyAtlas](../src/components/EconomyAtlas.tsx), [CountryEconomy](../src/components/CountryEconomy.tsx) |
 | Planet | [Earth](../src/model/earth/), [resources](../src/model/resources/) | [Planet pages](../src/pages/planet/) |
 | Societies | [Population and communities](../src/model/society/), [relations and institutions](../src/model/relations/) | [Societies pages](../src/pages/societies/) |
-| Industry directory | [Groups and aliases](../src/data/atlas/industry-index.ts), [sector links](../src/model/sector.ts), [connections between industries](../src/model/industry-network.ts) | [Directory](../src/pages/industries/index.astro), [industry pages](../src/pages/industries/), [shared industry charts](../src/components/IndustryCharts.tsx) |
+| Industry directory | [Subjects and the words that find them](../src/model/subjects.ts), [sector links](../src/model/sector.ts), [connections between industries](../src/model/industry-network.ts) | [Directory](../src/pages/industries/index.astro), [industry pages](../src/pages/industries/), [shared industry charts](../src/components/IndustryCharts.tsx) |
 | Production diagrams | [Route groups and links](../src/data/production/index.ts), [stage types and graph](../src/data/production/recipe.ts), [evidence](../src/data/production/evidence.ts) | [ProductionMap](../src/components/ProductionMap.astro), [RouteComparison](../src/components/RouteComparison.astro), [styles](../src/styles/production.css) |
 | Presentational details | [Map scales](../src/model/map-scale.ts), [series formatting](../src/model/atlas-present.ts) | [React sorting](../src/components/useRanking.tsx), [static table sorting](../src/components/SortableTables.astro), [styles](../src/styles/) |
 
@@ -103,13 +103,13 @@ The figures for the world GDP share and per-person amount, the ten contractors, 
 - ILO modelled values after 2024 are projections in the edition used. Construction (ISIC F) covers roads and offices as well as homes.
 - The US cost survey rests on 41 answers. Its shares describe the builders who replied.
 
-**Robotics.** Keep the shipment window and definition beside the market chart. A pictured model is an example of a manufacturer’s range. Label the ability index as invented. Do not fit one trend to success rates on unrelated tasks. Separate design gains from intervention rates, uptime, factory capacity, fleet retirement and the tasks people still perform. Check the [Markdown](https://doomanalysis.com/technologies/robotics/notes.md) and [JSON](https://doomanalysis.com/technologies/robotics/data.json) exports against the same source records as the page. A research exercise under `research/forecasting/` can intentionally use an older assumption.
+**Robotics.** Keep the shipment window and definition beside the market chart. A pictured model is an example of a manufacturer’s range. Label the ability index as invented. Do not fit one trend to success rates on unrelated tasks. Separate design gains from intervention rates, uptime, factory capacity, fleet retirement and the tasks people still perform. Check the [Markdown](https://doomanalysis.com/technologies/robotics/notes.md) and [JSON](https://doomanalysis.com/technologies/robotics/data.json) exports against the same source records as the page.
 
-## Boundary with the existing forecast
+## Boundary with Century
 
-The [published model](../README.md#published-forecast-layers) is reproducible from its stored answers. The Wikipedia chains use exact quotations from pinned revisions and auditable arithmetic. The explicitly identified outside input is in [outside.ts](../src/data/outside.ts). Jev supplies the probabilities. Language-model research suggestions, the atlas, production-route notes and the visitor’s optional ChatGPT question perform different jobs.
+The atlas shows observations and labelled calculations. [Century](century/engine.md) simulates possible futures. A page of the atlas can stand beside a future, and it never sets a chance. The country files in `src/data/century/countries/` serve both: the Divides pages show them, and the engine reads them. [Its data note](century/data.md) lists what else the engine reads.
 
-Two numbers often get confused. The overall simulation summarizes 100,000 futures. The detailed film uses 500 stored futures with local events and country effects. The simulation adjusts frequencies to recover the input judgments. Recovering a model’s own inputs checks implementation. Predictive performance has to be tested against independent observations. Read [the cause audit](v0.5/audit-causes.md) before treating a change of wording as a change in the world.
+The chains quoted from Wikipedia use exact sentences from pinned revisions and arithmetic that a reader can redo. [Commands and rules](../README.md#who-controls-each-step-quotes-from-wikipedia).
 
 ## Practical checks before a release
 

@@ -495,12 +495,12 @@ export function SectorAtlas({
                 (target === 'WLD' ? '' : '&country=' + target)
               }
             >
-              Resource potential →
+              Costs and potential →
             </a>
           )}
           {(isPowerSector(slug) || slug === 'electricity') && <a href="#grid-week">Hourly grid ↓</a>}
           {activity && <a href={activity.href}>{activity.label} →</a>}
-          {related && <a href={sectorPath('energy', target)}>Energy →</a>}
+          {related && <a href={sectorPath('energy', target)}>All energy →</a>}
         </div>
       </div>
       {ocean && (

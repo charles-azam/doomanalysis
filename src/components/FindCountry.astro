@@ -1,0 +1,83 @@
+---
+import { nations } from '../data/century/nations.ts'
+/** A field that finds the page of a country. Before anything is typed it offers the largest countries, the same to every reader. */
+type Props = { id: string; label?: string }
+const { id, label = 'Find a country' } = Astro.props
+const list = nations.map(({ name, path, iso3 }) => [name, path, iso3])
+---
+<form class="find-country" role="search" action="/countries/">
+  <label for={id}>{label}</label>
+  <div>
+    <input id={id} type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name of a country" role="combobox" aria-expanded="false" aria-controls={`${id}-list`} aria-autocomplete="list" />
+    <ul id={`${id}-list`} role="listbox" aria-label="Countries" hidden></ul>
+  </div>
+  <script type="application/json" set:html={JSON.stringify(list)} />
+</form>
+
+<script>
+  /** Without accents or capitals, so that "cote d'ivoire" finds Côte d’Ivoire. */
+  const bare = (text: string): string => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[’']/g, '').toLowerCase().trim()
+  /** Other names people type. */
+  const also: Record<string, string> = { USA: 'usa us america', GBR: 'uk britain england scotland wales', ARE: 'uae emirates', COD: 'democratic republic of the congo kinshasa', COG: 'brazzaville', CIV: 'ivory coast', CZE: 'czech republic', MMR: 'burma', SWZ: 'swaziland', TUR: 'turkiye', NLD: 'holland', CPV: 'cabo verde', TLS: 'east timor', KOR: 'korea', PRK: 'korea', CHN: 'prc', RUS: 'russian federation' }
+  for (const form of document.querySelectorAll<HTMLFormElement>('.find-country')) {
+    const input = form.querySelector('input')!, box = form.querySelector('ul')!, countries = JSON.parse(form.querySelector('script')!.textContent ?? '[]') as [string, string, string][]
+    let at = -1
+    const found = (): [string, string, string][] => {
+      const asked = bare(input.value)
+      if (asked === '') return countries.slice(0, 6)
+      const place = ([name, , iso3]: [string, string, string]): number => {
+        const words = `${bare(name)} ${also[iso3] ?? ''}`
+        return words.startsWith(asked) ? 0 : words.includes(` ${asked}`) ? 1 : words.includes(asked) ? 2 : 3
+      }
+      return countries.map((entry) => ({ entry: entry, place: place(entry) })).filter((row) => row.place < 3).sort((a, b) => a.place - b.place).slice(0, 8).map((row) => row.entry)
+    }
+    const draw = (): void => {
+      const rows = found()
+      at = input.value === '' || rows.length === 0 ? -1 : Math.min(Math.max(at, 0), rows.length - 1)
+      box.replaceChildren(...rows.map(([name, path], k) => {
+        const row = document.createElement('li'), link = document.createElement('a')
+        row.id = `${box.id}-${k}`
+        row.setAttribute('role', 'option')
+        row.setAttribute('aria-selected', String(k === at))
+        link.href = path
+        link.textContent = name
+        link.tabIndex = -1
+        row.append(link)
+        return row
+      }))
+      if (rows.length === 0) { const none = document.createElement('li'); none.textContent = 'No such country'; box.append(none) }
+      box.hidden = false
+      input.setAttribute('aria-expanded', 'true')
+      if (at >= 0) input.setAttribute('aria-activedescendant', `${box.id}-${at}`)
+      else input.removeAttribute('aria-activedescendant')
+    }
+    const close = (): void => { box.hidden = true; input.setAttribute('aria-expanded', 'false') }
+    input.addEventListener('focus', draw)
+    input.addEventListener('input', () => { at = 0; draw() })
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close()
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      event.preventDefault()
+      const rows = found()
+      at = (at + (event.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length
+      const next = at
+      draw()
+      at = next
+      box.querySelectorAll('[role=option]').forEach((row, k) => row.setAttribute('aria-selected', String(k === at)))
+      input.setAttribute('aria-activedescendant', `${box.id}-${at}`)
+    })
+    form.addEventListener('focusout', (event) => { if (!form.contains(event.relatedTarget as Node | null)) close() })
+    // A press on a name must not take the focus away before it counts.
+    box.addEventListener('pointerdown', (event) => event.preventDefault())
+    form.addEventListener('submit', (event) => { event.preventDefault(); const path = found()[Math.max(at, 0)]?.[1]; if (path !== undefined && input.value.trim() !== '') location.href = path })
+  }
+</script>
+
+<style>
+  .find-country { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+  .find-country > div { position: relative; }
+  input { width: 17rem; max-width: 100%; }
+  ul { position: absolute; z-index: 20; top: calc(100% + 2px); left: 0; right: 0; margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #8f8f88; }
+  ul :global(a), ul :global(li:not([role])) { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem; color: #111; text-decoration: none; }
+  ul :global(a:hover), ul :global([aria-selected='true'] a) { background: #e8f1ef; }
+</style>

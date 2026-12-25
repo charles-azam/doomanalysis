@@ -148,7 +148,9 @@ export default function FieldMap({
   const data = useMemo(() => combine({ main: first?.result, extra: base?.result, layer }), [first, base, layer])
   const error = first?.error || base?.error
   const colors = useMemo(() => palette(layer), [layer])
-  const value = reading({ layer, data, point })
+  // Without a country the map has no pin: a press on a country chooses it.
+  const pinned = id !== ''
+  const value = pinned ? reading({ layer, data, point }) : undefined
   const cell = cellAt({ point, width: layer.width }).center
   const pixel = mapToPixel({ point, view })
   if (place !== id) {
@@ -157,7 +159,7 @@ export default function FieldMap({
       setView(magnify({ view, ratio: 1, pivot: pixel, center: true }))
   }
   const text = error ? 'Layer unavailable' : !data ? 'Loading…' : formatValue({ layer, value })
-  const label = onSample?.(point)
+  const label = pinned ? onSample?.(point) : undefined
   const hide = () => {
     if (tip.current) tip.current.hidden = true
   }
@@ -211,12 +213,13 @@ export default function FieldMap({
   }, [])
   function zoom(ratio: number, locate = false) {
     hide()
-    const inside = pixel[0] > 0 && pixel[0] < wide && pixel[1] > 0 && pixel[1] < tall
+    const inside = pinned && pixel[0] > 0 && pixel[0] < wide && pixel[1] > 0 && pixel[1] < tall
     setView(
-      magnify({ view, ratio, pivot: inside || locate ? pixel : [wide / 2, tall / 2], center: locate || ratio > 1 }),
+      magnify({ view, ratio, pivot: inside || locate ? pixel : [wide / 2, tall / 2], center: locate || (pinned && ratio > 1) }),
     )
   }
   function pin(pos: Coordinate, owner?: string) {
+    if (!pinned && !owner) return
     if (owner && id !== owner) choose(owner)
     const url = new URL(location.href)
     url.searchParams.set('lon', String(pos[0]))
@@ -280,13 +283,15 @@ export default function FieldMap({
   const details = typeof children === 'function' ? children({ point, value, cell, loading: !error && !data }) : children
   return (
     <section className="earth-field">
-      <div className="earth-field-title">
-        <div>
-          <h2>{heading ?? layer.title}</h2>
-          <p className="sub">{layer.detail}</p>
+      {pinned && (
+        <div className="earth-field-title">
+          <div>
+            <h2>{heading ?? layer.title}</h2>
+            <p className="sub">{layer.detail}</p>
+          </div>
+          {tools && <div className="earth-field-tools">{tools}</div>}
         </div>
-        {tools && <div className="earth-field-tools">{tools}</div>}
-      </div>
+      )}
       <div className={'earth-layout' + (children ? ' has-info' : '')}>
         <div>
           <div className="earth-map">
@@ -303,7 +308,10 @@ export default function FieldMap({
               aria-label={
                 layer.title +
                 (layer.unit ? ' · ' + layer.unit : '') +
-                '. Select a location or move the pin with the arrow keys. Press plus or minus to zoom, Home for the whole world.'
+                (pinned
+                  ? '. Select a location or move the pin with the arrow keys.'
+                  : '. Press a country to choose it.') +
+                ' Press plus or minus to zoom, Home for the whole world.'
               }
               tabIndex={0}
               viewBox="0 0 960 480"
@@ -336,7 +344,7 @@ export default function FieldMap({
                       number[]
                     >
                   )[e.key]
-                  if (!dir) return
+                  if (!dir || !pinned) return
                   const delta = (360 / layer.width) * (e.shiftKey ? 10 : 1)
                   const p: Coordinate = [
                     clamp(cell[0] + dir[0] * delta, -179.99999, 179.99999),
@@ -356,10 +364,12 @@ export default function FieldMap({
                 {active && streams && <Streams k={view.k} />}
                 {overlay && <g pointerEvents="none">{overlay(view)}</g>}
               </g>
-              <g transform={'translate(' + pixel.join(' ') + ')'} pointerEvents="none">
-                <circle r="8" fill="#22231d" stroke="#fff" strokeWidth="2.25" />
-                <circle r="3" fill="white" />
-              </g>
+              {pinned && (
+                <g transform={'translate(' + pixel.join(' ') + ')'} pointerEvents="none">
+                  <circle r="8" fill="#22231d" stroke="#fff" strokeWidth="2.25" />
+                  <circle r="3" fill="white" />
+                </g>
+              )}
             </svg>
             <div className="earth-zoom">
               <button type="button" aria-label="Zoom in" disabled={view.k >= 32} onClick={() => zoom(1.8)}>
@@ -368,14 +378,16 @@ export default function FieldMap({
               <button type="button" aria-label="Zoom out" disabled={!focused} onClick={() => zoom(1 / 1.8)}>
                 −
               </button>
-              <button
-                type="button"
-                aria-label="Centre on pin"
-                title="Centre on pin"
-                onClick={() => zoom(Math.max(5, view.k) / view.k, true)}
-              >
-                ◎
-              </button>
+              {pinned && (
+                <button
+                  type="button"
+                  aria-label="Centre on pin"
+                  title="Centre on pin"
+                  onClick={() => zoom(Math.max(5, view.k) / view.k, true)}
+                >
+                  ◎
+                </button>
+              )}
               {focused && (
                 <button type="button" aria-label="Show whole world" onClick={() => setView(globalView)}>
                   ↺
@@ -385,13 +397,15 @@ export default function FieldMap({
             <div hidden ref={tip} className="earth-tip" aria-hidden="true" />
             {!data && <div className="earth-pending">{text}</div>}
           </div>
-          <div className="earth-reading" aria-live="polite">
-            <span>
-              {label ? <b>{label} · </b> : null}
-              {compass(point)}
-            </span>
-            <strong>{text}</strong>
-          </div>
+          {pinned && (
+            <div className="earth-reading" aria-live="polite">
+              <span>
+                {label ? <b>{label} · </b> : null}
+                {compass(point)}
+              </span>
+              <strong>{text}</strong>
+            </div>
+          )}
           {legend ?? (
             <div className="earth-key">
               <div>

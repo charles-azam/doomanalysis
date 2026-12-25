@@ -3,7 +3,7 @@ import { missingIn } from '../../model/century/life-ask.ts'
 import { soundOf } from '../../model/century/life-why.ts'
 import { called, isRole, relativesOf, type Named, type Role } from '../../model/century/life-people.ts'
 import { baseOf, type Base } from '../../model/century/life-figures.ts'
-import { figuresOf, isTelling, type Cause, type FactRef, type Figures, type Life, type Moment, type Relative } from '../../model/century/life.ts'
+import { bornFrom, bornTo, figuresOf, isTelling, type Cause, type FactRef, type Figures, type Life, type Moment, type Relative } from '../../model/century/life.ts'
 import { grades, gradesAlong } from '../../model/century/grades.ts'
 import { breaksOff } from '../../model/century/lives-first.ts'
 import { countedIn, ofHundred, readAt, type Odds } from '../../model/century/odds.ts'
@@ -25,7 +25,7 @@ import { keepSeen } from './youSeen.ts'
 import { kinRead, tellOne } from './youTell.ts'
 import { YouThree } from './YouThree.tsx'
 import { YouTwo } from './YouTwo.tsx'
-import { countryHere, fromOutside } from './youWhere.ts'
+import { fromOutside } from './youWhere.ts'
 import { eventOf, isOpen } from '../../model/century/without.ts'
 
 type Props = { first: Life; firstOdds: Odds; countries: [string, string][]; places: Places; /** The futures that take turns, one a day, and all that are written in full. */ turns: number[]; written: number[] }
@@ -71,7 +71,7 @@ export function You({ first, firstOdds, countries, places, turns, written }: Pro
   const futures = odds?.futures ?? firstOdds.futures
   // The tab, a bookmark and what a browser shares are named after the lives on the page.
   useEffect(() => {
-    if (told.versions === null) return
+    if (told.versions === null || told.versions.length === 0) return
     const all = [life, ...beside.map((other) => other.life)], born = all.map((other) => `${other.born} in ${other.place}`)
     document.title = `${all.length === 1 && life.stopped !== null && life.born >= life.stopped ? 'To be born' : 'Born'} in ${born.length === 1 ? born[0] : `${born.slice(0, -1).join(', ')} and ${born[born.length - 1]}`} · Doom Analysis`
   }, [told.versions, life, beside])
@@ -147,19 +147,19 @@ export function You({ first, firstOdds, countries, places, turns, written }: Pro
   const killer = useMemo(() => (standing === undefined ? null : killerOf({ version: standing })), [standing]), inOrder = useMemo(() => (standing === undefined ? [] : inTurn({ cuts: new Map([...openWars, ...cuts.values(), ...(killer === null ? [] : [killer])].map((cut) => [cut.key, cut])).values(), version: standing })), [standing, openWars, cuts, killer])
   const { id: asking, changes, done } = useChanges(standing === undefined || busy ? null : { who: { born: life.born, iso3: life.iso3 }, run: standing.run, keys: told.keys, cuts: inOrder, setup: standing.setup, words: standing.words })
 
-  // An address names a life. Without a future it is told in the one of the day. Where its year or its country is not one of ours, the blank stays open. Without an address, the reader's last answer names a life, or else the country of their clock.
+  // An address names a life. Without a future it is told in the one of the day. Where its year or its country is not one of ours, the blank stays open. Without an address, the reader's last answer names a life. Somebody who has given none finds both blanks open: no country is guessed.
   useEffect(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('you-waits')))
     const query = new URLSearchParams(location.search), born = Number(query.get('born')), iso3 = query.get('in') ?? ''
     const known = (id: string): boolean => countries.some(([other]) => other === id)
     const asks = Number(query.get('future')), seed = Number.isInteger(asks) && asks > 0 ? asks : futureOf({ turns: turns, date: new Date() })
-    if ((query.has('born') || query.has('in')) && !(possible(born) && known(iso3))) {
+    const kept = reader(), linked = query.has('born') || query.has('in'), named = possible(born) && known(iso3), keeps = kept !== null && possible(kept.born) && known(kept.iso3)
+    if (linked ? !named : !keeps) {
       setBlanks({ born: possible(born) ? born : null, iso3: known(iso3) ? iso3 : null, given: possible(born) ? '' : (query.get('born') ?? '').slice(0, 12) })
-      setLack(strangeIn({ countries: countries }))
+      setLack(linked ? strangeIn({ countries: countries }) : `A year from ${bornFrom} to ${bornTo}, and a country. You then read what a person born there lives through, year by year, in one of the futures.`)
       setTold({ life: { ...first, seed: seed }, versions: [], keys: [], events: [], role: null, kin: [] })
       return
     }
-    const kept = reader(), linked = query.has('born'), here = countryHere()
     waiting.current = query.getAll('with').slice(0, most - 1).flatMap((text) => { const other = pairIn({ text: text }); return other !== null && possible(other.born) && known(other.iso3) ? [{ ...other, role: other.role ?? null }] : [] })
     const away = linked && !sameBirth(kept, { born: born, iso3: iso3 }) && !pastLives().some((past) => past.born === born && past.iso3 === iso3), as = query.get('as'), said = isRole(as) ? as : null
     const sent = away && fromOutside()
@@ -168,7 +168,7 @@ export function You({ first, firstOdds, countries, places, turns, written }: Pro
     if (sent && waiting.current.length === 0 && kept !== null && possible(kept.born) && known(kept.iso3)) waiting.current = [{ born: kept.born, iso3: kept.iso3, role: 'me', telling: null }]
     // The “I” of a link is whoever sent it. Beside other lives the words stay as they were sent.
     const role: Role | null = !linked ? 'me' : away ? (said === 'me' && waiting.current.length === 0 ? null : said) : (said ?? roleOf({ born: born, iso3: iso3 }) ?? (sameBirth(kept, { born: born, iso3: iso3 }) ? 'me' : null))
-    const who = linked ? { born: born, iso3: iso3 } : kept && possible(kept.born) && known(kept.iso3) ? { born: kept.born, iso3: kept.iso3 } : { born: first.born, iso3: here !== null && known(here) ? here : first.iso3 }
+    const who = linked ? { born: born, iso3: iso3 } : { born: kept!.born, iso3: kept!.iso3 }
     const keys = query.getAll('without'), names = query.get('telling') ?? '', telling = !linked ? null : isTelling(names) ? names : '0'
     if (who.born === first.born && who.iso3 === first.iso3 && seed === first.seed && (telling === null ? pastLives().length === 0 : telling === (first.telling || '0')) && keys.length === 0) { const now: Told = { life: first, versions: null, keys: [], events: [], role: role, kin: [] }; setTold(now); setDealt([now]); keepSeen({ life: first }); keepPast({ life: first, keys: [], gone: [], role: away ? null : role }); return }
     setBlanks({ ...who, given: '' })
@@ -268,7 +268,7 @@ export function You({ first, firstOdds, countries, places, turns, written }: Pro
         <Who role={role} born={blanks.born} change={mean} />
         <Year born={blanks.born} given={blanks.given} doubt={setDoubtful} change={(born) => change({ born: born, iso3: blanks.iso3 })} />
         {' in '}
-        <Country iso3={blanks.iso3} countries={countries} needed change={(iso3) => change({ born: blanks.born, iso3: iso3 })} />
+        <Country iso3={blanks.iso3} countries={countries} needed={blanks.born !== null} change={(iso3) => change({ born: blanks.born, iso3: iso3 })} />
       </h1>
       {several && beside.map(({ life: second, role }, k) => (
         <h2 className="you-ask" key={`${second.born} ${second.iso3}`}>

@@ -199,13 +199,13 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
             </>
           )}
           {isOil ? (
-            <a href={'/planet/fuels/?fuel=oil&measure=reserves' + (place ? '&country=' + id : '')}>Oil reserves →</a>
+            <a href={'/planet/fuels/?fuel=oil&measure=reserves' + (place ? '&country=' + id : '')}>Reserves and fields →</a>
           ) : (
-            <a href={'/planet/energy/' + query}>Resource potential →</a>
+            <a href={'/planet/energy/' + query}>Costs and potential →</a>
           )}
           {activity && <a href={activity.href}>{activity.label} →</a>}
           <a href={'/industries/' + (isOil ? 'energy/' : 'oil/') + query + (place && isOil ? '#balance' : '')}>
-            {isOil ? 'Energy' : 'Oil'} →
+            {isOil ? 'All energy' : 'Oil'} →
           </a>
         </div>
       </div>
@@ -402,7 +402,7 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
           coal: 'Coal',
           plastics: 'Plastics',
           ...(isOil
-            ? { shipping: 'Shipping', aviation: 'Aviation', automotive: 'Automotive' }
+            ? { shipping: 'Shipping', aviation: 'Aviation', automotive: 'Cars' }
             : { railways: 'Railways' }),
         }).map(([slug, text]) => (
           <a key={slug} href={'/industries/' + slug + '/' + query}>

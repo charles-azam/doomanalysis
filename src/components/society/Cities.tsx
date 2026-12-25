@@ -392,7 +392,7 @@ function CityDetail({
                 {' '}
                 ·{' '}
                 <a href={chapterPath({ key: 'exposure', id: owner.id }) + map + '&year=' + Math.min(year, 2024)}>
-                  Exposure · {Math.min(year, 2024)} →
+                  Heat, floods and storms · {Math.min(year, 2024)} →
                 </a>
               </>
             )}

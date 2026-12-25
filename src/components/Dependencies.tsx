@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useRanking } from './useRanking.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 import { TaiwanNote } from './TaiwanNote.tsx'
-import type { Country } from './EconomyNavigation.tsx'
+import type { Place as Country } from '../model/atlas-sections.ts'
 import { amount } from '../model/atlas-present.ts'
 import { mapScale } from '../model/map-scale.ts'
 import type { Account } from '../model/economy.ts'
@@ -33,7 +33,8 @@ const years = Array.from({ length: 10 }, (_, i) => 2015 + i)
 const file = (id: string) => '/atlas/reliance/' + id + '.json'
 const industry = (id: string, code: string, side: Side) => {
   const slug = industryFor(code)
-  if (!slug || !sectorName(slug)) return
+  // These two pages compare industries. Neither has the trade of one product.
+  if (!slug || slug === 'forestry' || slug === 'oil-gas-coal') return
   return (
     <a
       href={
@@ -548,7 +549,7 @@ function TradeExposure({ country, countries, extra, account, data }: Props & { a
                               side
                             }
                           >
-                            Relations →
+                            Alliances and treaties →
                           </a>
                         )}
                         {industry(id, r.code, side)}

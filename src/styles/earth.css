@@ -336,12 +336,15 @@
     height: 0.68rem;
   }
   .earth-zoom button {
-    width: 1.86rem;
-    height: 1.86rem;
+    width: 2.75rem;
+    height: 2.75rem;
     font-size: 1.1rem;
   }
+  /* In the corner under the round map, where they hide no country. */
   .earth-zoom {
-    top: 0;
+    flex-direction: row;
+    top: auto;
+    bottom: 0;
     right: 0;
   }
   .earth-reading {

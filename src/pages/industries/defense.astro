@@ -7,13 +7,17 @@ import {places} from '../../data/atlas/energy.ts'
 import {sources} from '../../model/defense.ts'
 import {DefenseAtlas} from '../../components/DefenseAtlas.tsx'
 import ProductionMap from '../../components/ProductionMap.astro'
+import Holders from '../../components/Holders.astro'
+import {pageTitle} from '../../model/page-title.ts'
+const name=pageTitle({path:'/industries/defense/'})
 const atlas=places.map(({id,name,numeric,point})=>({id,name,numeric,point}))
 ---
-<Base active="industries" title="Defence" description="Military spending by country, major arms transfers, defence companies and industrial programmes.">
+<Base title={name} description="Military spending by country, major arms transfers, defence companies and industrial programmes.">
 <article class="today energy-page defense">
- <div class="mast"><h1>Defence</h1><a href="/industries/">All industries →</a></div>
+ <div class="mast"><h1>{name}</h1></div>
  <ProductionMap slug="defense"/>
  <DefenseAtlas places={atlas} client:load/>
+ <Holders path={Astro.url.pathname}/>
  <details class="notes"><summary>Data, units &amp; coverage</summary>
  <p><a href={sources.spend}>SIPRI military expenditure database · 1949–2025, v1.2</a>. Current US dollars for 2025 and spending per resident. Real change divides 2025 expenditure by 2015 expenditure in constant 2024 US dollars and subtracts one. A flag on growth applies to either endpoint. The world total includes SIPRI’s estimates for countries with missing data. <a href={sources.summary}>World ratios and spending per person</a>.</p>
  <p>Military expenditure includes personnel and operating costs. <a href={sources.firms}>Company arms revenues</a> include military services and sales to foreign customers. The same purchase can appear in both measures.</p>

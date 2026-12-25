@@ -136,10 +136,9 @@ function Breakdown({
     .filter((s) => serial(s) !== serial(sample))
     .sort((a, b) => label(a.place).localeCompare(label(b.place)))
   const selected = compared.id === id ? compared.place : ''
-  const requested = selected || (id === 'FRA' || id === 'LBN' ? 'CHE' : id === 'CHE' ? 'LBN' : '')
   const peer =
-    options.find((s) => s.place === requested && s.source === compared.wave) ??
-    options.find((s) => s.place === requested)
+    options.find((s) => s.place === selected && s.source === compared.wave) ??
+    options.find((s) => s.place === selected)
   const [group, kind, , , title] = values[measure]
   const first = answer({ sample, key: measure })
   const second = answer({ sample: peer, key: measure })

@@ -12,9 +12,9 @@ import ProductionMap from '../../components/ProductionMap.astro'
 const zeros = coverage('slum').filter((id) => observation({ id, key: 'slum' })!.value === 0).length
 const atlas = places.map(({ id, name, numeric, point }) => ({ id, name, numeric, point }))
 ---
-<Base active="industries" title="Housing" description="How homes are built, what they cost, and how many people live in overcrowded or unaffordable housing, by country.">
+<Base title="Housing" description="How homes are built, what they cost, and how many people live in overcrowded or unaffordable housing, by country.">
 <article class="today energy-page housing">
- <div class="mast"><h1>Housing</h1><a href="/industries/">All industries →</a></div>
+ <div class="mast"><h1>Housing</h1></div>
  <ProductionMap slug="housing"/>
  <HousingAtlas places={atlas} world={housingHistory({ id: 'WLD' })} client:load/>
  <details class="notes"><summary>Data, units &amp; coverage</summary>

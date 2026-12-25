@@ -1,5 +1,10 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
-import { EconomyNavigation, type Country } from './EconomyNavigation.tsx'
+import { useEffect, lazy, Suspense } from 'react'
+import { AtlasMenu } from './AtlasMenu.tsx'
+import { WorldStart } from './WorldStart.tsx'
+import { useChosen } from './useChosen.ts'
+import { pageTitle, tabTitle } from '../model/page-title.ts'
+import type { Place } from '../model/atlas-sections.ts'
+import type { WorldMeasure } from '../model/world-start.ts'
 import './country-economy.css'
 const Profile = lazy(() => import('./NationalProfile.tsx'))
 const Dependencies = lazy(() => import('./Dependencies.tsx'))
@@ -8,27 +13,22 @@ export function CountryEconomy({
   countries,
   view,
   extra,
+  simulated,
+  start,
 }: {
-  countries: Country[]
+  countries: Place[]
   view: 'profile' | 'dependencies'
   extra: Record<string, string>
+  simulated: string[]
+  start: WorldMeasure
 }) {
-  const [id, select] = useState('')
+  const [id, select] = useChosen({ countries })
+  const path = '/economy/' + view + '/'
+  const title = pageTitle({ path })
   const country = countries.find((c) => c.id === id)
   useEffect(() => {
-    function restore() {
-      const key = new URLSearchParams(location.search).get('country')
-      select(countries.some((c) => c.id === key) ? key! : 'FRA')
-    }
-    restore()
-    addEventListener('popstate', restore)
-    return () => removeEventListener('popstate', restore)
-  }, [countries])
-  useEffect(() => {
-    if (country)
-      document.title =
-        country.name + (view === 'profile' ? ' · Economic profile' : ' · Dependencies') + ' · Doom Analysis'
-  }, [country, view])
+    document.title = (country ? country.name + ' · ' : '') + tabTitle({ path }) + ' · Doom Analysis'
+  }, [country, path])
   function change(next: string) {
     if (next === id) return
     const url = new URL(location.href)
@@ -41,21 +41,22 @@ export function CountryEconomy({
   }
   return (
     <div className="present economics country-economy">
-      <h1 className="sr-only">
-        {view === 'profile' ? 'Economic profile' : 'Dependencies'}
-        {country && ' · ' + country.name}
-      </h1>
-      <EconomyNavigation id={id} active={view} countries={countries} choose={change} />
+      <AtlasMenu id={id} section={view} countries={countries} choose={change} simulated={simulated} world={path} />
       {country ? (
-        <Suspense fallback={<p className="sub">Loading {country.name}…</p>}>
-          {view === 'profile' ? (
-            <Profile key={id} id={id} name={country.name} />
-          ) : (
-            <Dependencies key={id} country={country} countries={countries} extra={extra} />
-          )}
-        </Suspense>
+        <>
+          <h1 className="sr-only">
+            {title} · {country.name}
+          </h1>
+          <Suspense fallback={<p className="sub">Loading {country.name}…</p>}>
+            {view === 'profile' ? (
+              <Profile key={id} id={id} name={country.name} />
+            ) : (
+              <Dependencies key={id} country={country} countries={countries} extra={extra} />
+            )}
+          </Suspense>
+        </>
       ) : (
-        <p className="sub">Loading {view === 'profile' ? 'country profile' : 'dependencies'}…</p>
+        <WorldStart title={title} measure={start} countries={countries} choose={change} />
       )}
     </div>
   )

@@ -83,9 +83,7 @@ function Comparison({
   const [pair, pick] = useState(() => ({ id, other: param('peer') }))
   const others = countries.filter((c) => c.id !== id && c.id !== 'PSE' && expert[c.id])
   const chosen = pair.id === id ? pair.other : ''
-  const peer =
-    others.find((c) => c.id === chosen) ??
-    (id === 'LBN' && chosen !== 'none' ? others.find((c) => c.id === 'CHE') : undefined)
+  const peer = others.find((c) => c.id === chosen)
   const name = countries.find((c) => c.id === id)?.name ?? id
   const max = measure === 'polarization' ? 4 : 1
   const href = expertSource(measure)
@@ -131,7 +129,7 @@ function Comparison({
                 value={peer?.id ?? 'none'}
                 onChange={(e) => {
                   pick({ id, other: e.target.value })
-                  update({ peer: e.target.value === 'none' && id !== 'LBN' ? null : e.target.value })
+                  update({ peer: e.target.value === 'none' ? null : e.target.value })
                 }}
               >
                 <option value="none">No comparison</option>
@@ -367,7 +365,7 @@ export default function Politics({ id, choose, countries, divides }: DeskProps) 
           </button>
         ))}
         {Boolean(coalitions.data?.polls.length) && <a href="#coalitions">Votes to office ↓</a>}
-        {divides && <a href={divides}>{name} · Divides →</a>}
+        {divides && <a href={divides}>{name} · What divides it →</a>}
         <a href={id === 'CHE' ? '#swiss' : '/societies/politics/?country=CHE#swiss'}>Swiss federal votes →</a>
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>

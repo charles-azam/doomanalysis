@@ -22,11 +22,6 @@ export function futureOf({ turns, date }: { turns: number[]; date: Date }): numb
   const days = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - first) / 86_400_000)
   return turns[((days % turns.length) + turns.length) % turns.length]
 }
-/** The futures of the day before and of the day after. */
-export function beside({ turns, date }: { turns: number[]; date: Date }): { before: number; after: number } {
-  const on = (days: number): number => futureOf({ turns: turns, date: new Date(date.getFullYear(), date.getMonth(), date.getDate() + days) })
-  return { before: on(-1), after: on(1) }
-}
 /** 24 December 2026. */
 export const dateSaid = ({ date }: { date: Date }): string => `${date.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][date.getMonth()]} ${date.getFullYear()}`
 
@@ -69,15 +64,4 @@ export function nextOf({ written, seed, opened, offered = [], count = 2 }: { wri
 export function anotherOf({ written, seed, opened, deal }: { written: number[]; seed: number; opened: number[]; deal: () => number }): number {
   const left = written.filter((entry) => entry !== seed && !opened.includes(entry))
   return left.length === 0 ? deal() : nextOf({ written: written, seed: seed, opened: opened, count: 1 })[0]
-}
-
-/** Where a stranger begins: the one whose first sentence stands on the first screen, and after the book of the day the strongest, a love story and a dark one. Each gives way to the next of its row once it has been opened, or on the day on which it is today's future. */
-const ways: { kind: string; seed: number }[][] = [
-  [{ kind: 'Funny', seed: 366 }, { kind: 'Funny', seed: 887 }, { kind: 'Funny', seed: 1270 }],
-  [{ kind: 'Solemn', seed: 242 }, { kind: 'Moving', seed: 377 }, { kind: 'Grave', seed: 1256 }],
-  [{ kind: 'A love story', seed: 9694 }, { kind: 'Warm', seed: 585 }, { kind: 'Warm', seed: 379 }],
-  [{ kind: 'Dark', seed: 1968 }, { kind: 'Dark', seed: 1093 }, { kind: 'Tense', seed: 6873 }],
-]
-export function waysOf({ written, opened, today = null }: { written: number[]; opened: number[]; /** The future of the day, which stands on the page already. */ today?: number | null }): { kind: string; seed: number }[] {
-  return ways.flatMap((row) => { const all = row.filter(({ seed }) => written.includes(seed) && seed !== today), way = all.find(({ seed }) => !opened.includes(seed)) ?? all[0]; return way === undefined ? [] : [way] })
 }

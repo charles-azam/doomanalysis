@@ -270,7 +270,7 @@ export default function Aquifers({ id, choose, countries }: DeskProps) {
                 <a
                   href={'/planet/land/?country=' + id + '&lon=' + active.point[0] + '&lat=' + active.point[1] + '#plot'}
                 >
-                  Crops →
+                  Where crops grow →
                 </a>
                 <a
                   href={

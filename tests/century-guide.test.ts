@@ -4,7 +4,6 @@ import { test } from 'node:test'
 import { figure, figures, written } from '../scripts/century/guide-figures.ts'
 import { fill, misplaced, wrong } from '../scripts/century/guide.ts'
 import { assumed, missing, steps, type Origin } from '../src/data/century/method.ts'
-import { besideCentury, besideCountries, besideForecast } from '../src/data/two-models.ts'
 import { fixed, remaining } from '../src/model/century/limits.ts'
 import type { Replay } from '../src/model/century/replay.ts'
 
@@ -37,7 +36,7 @@ test('Every number of the engine guide is the one of the files and the code', ()
     assert.ok(rows.every((row) => row.replaceAll('\\|', '').split('|').length === rows[0].split('|').length), `${name} has a row of another length`)
   }
 
-  assert.ok(readFileSync('src/pages/century/method.astro', 'utf8').includes("replace(/<!--.*?-->/gs, '')"), 'the method page takes the marks out')
+  assert.ok(readFileSync('src/pages/method.astro', 'utf8').includes("replace(/<!--.*?-->/gs, '')"), 'the method page takes the marks out')
 })
 
 /** A sentence that lost a figure: a stop or a comma after a space or a colon, an empty pair of brackets, a sign without its number. */
@@ -50,7 +49,7 @@ test('No mark is left empty, and no sentence of the method page ends where a fig
   }
   assert.match('expected before today’s AI: . What AI adds', lostFigure)
   for (const text of ['about 1.4 (0.9–3.5), 2.5 °C', 'the first: one, two.', 'in 1.4% of futures, and more']) assert.doesNotMatch(text, lostFigure)
-  for (const text of [...assumed, ...missing, ...fixed, ...remaining, besideCentury, besideCountries, besideForecast].flatMap((line) => Object.values(line)).filter((value) => typeof value === 'string')) assert.doesNotMatch(text, lostFigure)
+  for (const text of [...assumed, ...missing, ...fixed, ...remaining].flatMap((line) => Object.values(line)).filter((value) => typeof value === 'string')) assert.doesNotMatch(text, lostFigure)
 })
 
 /** Where the code of the engine shows each origin that the page claims for a block of the year: the text has to stand in that block, or in a function it calls (`calls`). */

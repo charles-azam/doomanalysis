@@ -6,15 +6,13 @@ import { comparison } from '../data/production/compare.ts'
 import { evidence } from '../data/production/evidence.ts'
 import { illustrations } from '../data/production/figures.ts'
 import { productionGraph } from '../data/production/recipe.ts'
-import { industryGroups } from '../data/atlas/industry-index.ts'
-import { sectorPath } from '../model/sector.ts'
+import { sectorName, sectorPath } from '../model/sector.ts'
 import '../styles/production.css'
 interface Props { slug: string }
 const {slug} = Astro.props
 const book = routes[slug]
 const categories = Object.keys(routeGroups[slug]).join(' · ')
 const cropCodes: Record<string,string> = {wheat:'1001',rice:'1006',soy:'1201'}
-const industries = Object.values(industryGroups).flat()
 const pages = book.map(route => ({route, nodes:productionGraph({route})}))
 ---
 <section class="production" aria-label="Production process" id="production">
@@ -76,14 +74,14 @@ const pages = book.map(route => ({route, nodes:productionGraph({route})}))
       </div>
       <div class="process-inspector" aria-live="polite" aria-atomic="true">
         {nodes.map(({step:[label,actor,change,how,limit,refs,see]},index) => {
-          const related = industries.find(([,id])=>id===see && id!==slug)
+          const related = see===slug || !see ? undefined : sectorName(see)
           const target = book.find(r=>r.id===(detailRoutes[route.id]?.[label] ?? see))
           const links = refs.split(' ').filter(k=>!(how+limit).includes('|'+k+']')).map(k => evidence[k])
           const key = 'make-'+route.id+'-'+(index+1)
           return <div id={key} class="process-detail" hidden={index!==route.focus-1}>
             <div class="process-product"><span>{label} · {actor}</span><strong>{change}</strong>
               {target&&<a href={'#make-'+target.id+'-'+target.focus}>Explore {target.name} →</a>}
-              {see&&related&&<a href={sectorPath(see,'WLD')} data-industry={see}>{related[0]} →</a>}
+              {see&&related&&<a href={sectorPath(see,'WLD')} data-industry={see}>{related} →</a>}
             </div>
             <div><p><ProductionText text={how}/></p>
               {links.length>0&&<div class="process-refs">{links.map(([publisher,href])=><a href={href}>{publisher} ↗</a>)}</div>}

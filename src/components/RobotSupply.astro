@@ -6,7 +6,7 @@ import RobotSupplyMap from './RobotSupplyMap.astro'
 const initial = 'magnets'
 const placesFor = (id: string) => supplyPlaces.filter(p=>p.records.some(r=>r[3].some(link=>link===id)))
 const branchesFor = (iso: string) => supplyBranches.filter(b=>placesFor(b.id).some(p=>p.iso===iso))
-const domainName = {materials:'Materials', compute:'Compute', energy:'Energy'}
+const subject = {materials:{title:'Critical minerals', href:'/industries/critical-minerals/'}, compute:{title:'Chips', href:'/industries/semiconductors/'}, energy:{title:'Batteries', href:'/industries/batteries/'}}
 const notes = '/technologies/robotics/notes.md'
 ---
 <section id="supply">
@@ -50,7 +50,7 @@ const notes = '/technologies/robotics/notes.md'
           <div class="related">
             {placesFor(b.id).map(p=><button type="button" data-place={p.iso}>{p.name}</button>)}
             <a href={'#part-'+b.part}>On robot ↓</a>
-            {b.domain && <a href={'/'+b.domain+'/'}>{domainName[b.domain]} ↗</a>}
+            {b.domain && <a href={subject[b.domain].href}>{subject[b.domain].title} ↗</a>}
           </div>
         </div>)}
         {supplyPlaces.map(p=><div data-panel={p.iso} data-related={branchesFor(p.iso).map(b=>b.id).join(' ')} hidden>

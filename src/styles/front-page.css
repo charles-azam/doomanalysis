@@ -1,0 +1,54 @@
+/* The front page: how the futures end beside one of them on a globe, then a section for each way in. */
+.front .opening { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 2.5rem 4.5rem; align-items: start; }
+.front .lead { margin: 1.1rem 0 0; font-size: 1.42rem; }
+.front h2.small { margin-top: 2.2rem; font-size: 1.45rem; font-weight: 700; }
+.front .opening .grey { margin: 0.1rem 0 0.7rem; }
+.front .opening svg[role='img'] { display: block; width: 100%; max-width: 37.4rem; height: auto; }
+.front .ends { display: grid; gap: 0.45rem; margin: 1rem 0 0; padding: 0; list-style: none; line-height: 1.3; }
+.front .ends li { display: grid; grid-template-columns: 0.85rem 2.6rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.front .ends i { width: 0.85rem; height: 0.85rem; }
+.front .ends i.marked { background-image: linear-gradient(#8b1f1a, #8b1f1a); background-repeat: no-repeat; background-position: center; background-size: 0.36rem 0.36rem; }
+.front .ends b { text-align: right; }
+.front .ends small { font-size: 1.04rem; color: #5f5f5a; }
+
+.front-future { min-width: 0; max-width: 32rem; margin: 2.4rem auto 0; width: 100%; }
+.front-future .head { display: flex; justify-content: space-between; align-items: center; }
+.front-future button { font: inherit; color: #025f56; background: none; border: 0; padding: 0; cursor: pointer; }
+.front-future .head button { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-width: 5.4rem; min-height: 2.75rem; }
+.front-future .head svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
+.front-future .picture { position: relative; aspect-ratio: 1; margin-top: 0.4rem; }
+.front-future .ball { position: absolute; inset: 0; }
+.front-future figcaption { display: flex; align-items: baseline; gap: 1.1rem; min-height: 5.4rem; margin-top: 0.7rem; }
+.front-future figcaption b { flex: none; min-width: 6.1rem; font-size: 2.75rem; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.front-future figcaption p { margin: 0; font-size: 1.28rem; line-height: 1.3; }
+.front-future .stops { display: flex; gap: 0.25rem; }
+.front-future .stops button { flex: 1; min-width: 0; height: 2.75rem; }
+.front-future .stops i { display: block; height: 5px; background: #dcdcd6; }
+.front-future .stops i.past { background: #025f56; }
+.front-future .scale { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 1rem; color: #5f5f5a; }
+.front-future .scale li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.front-future .scale i { width: 0.75rem; height: 0.75rem; }
+.front-future .scale i.war { width: 0; height: 0; border: 0.38rem solid transparent; border-top: 0; border-bottom: 0.68rem solid #111; }
+.front-future .ways { display: flex; flex-wrap: wrap; gap: 0 1.7rem; margin-top: 0.4rem; }
+.front-future .ways > * { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.front-future .ways button:disabled { color: #5f5f5a; text-decoration: none; cursor: progress; }
+
+.front .find-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2.2rem; margin-top: 1.4rem; }
+.front .act { margin: 1.5rem 0 0; }
+.front .books { margin: 1rem 0 0; padding: 0; list-style: none; }
+.front .books a { display: block; padding: 1rem 0; border-top: 1px solid #dcdcd6; text-decoration: none; }
+.front .books b { display: block; font-size: 1.5rem; font-weight: 500; line-height: 1.25; }
+.front .books a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.front .books span { display: block; margin-top: 0.25rem; font-size: 1.12rem; color: #111; }
+.front .verdict { display: flex; max-width: 56rem; height: 2.9rem; margin-top: 1.25rem; font-size: 1.12rem; }
+.front .verdict span { display: flex; align-items: center; min-width: 0; padding: 0 0.8rem; }
+.front .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.6rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 1.12rem; }
+.front .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.45rem; }
+
+@media (max-width: 960px) {
+  .front .opening { grid-template-columns: minmax(0, 1fr); }
+  .front-future { margin-top: 0; }
+}
+@media (max-width: 420px) {
+  .front-future figcaption b { min-width: 5.2rem; font-size: 2.35rem; }
+}

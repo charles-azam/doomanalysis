@@ -18,7 +18,7 @@ The data and their licences are in [data.md](data.md), the full scores on the pa
 | **Read by Claude**, a language model, with sources | The country files, the technologies, the hazards, and AI, the bomb and made epidemics in the other half | Not at all before 2027 to 2029 |
 | **Judged**: a constant typed in the code | What no source gives, such as who joins a war; section 16 lists all of them | In part, where past starts use it |
 
-No other model is used, and none of the answers behind the published forecast of this site.
+No other model is used.
 
 **The test.** The engine starts in 1980, 1985, 1990, 1995, 2000, 2005 and 2010, knowing only the years before, and runs to 2025. Its typical miss for a country is set against the best of the simple forecasts, such as “nothing changes” or “every country at the typical pace”. A number that the engine reads from outside the record goes to one of them too. <!--=past.blind-->Chosen blind, each start takes the one of eleven versions of the engine that did best from starts at least ten years older. From five starts it then came closer than the best simple forecast in 17 of 35 comparisons, was level in 4 and further off in 14. Its miss was 6% smaller on average. The version in use was picked after the scores were seen. On the same 35 it is closer in 17, level in 1 and further off in 17.<!--/--> The versions were written by people and a language model who knew how those years went, and no choice can undo that (section 13).
 

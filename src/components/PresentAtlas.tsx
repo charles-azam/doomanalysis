@@ -18,6 +18,7 @@ import supplement from '../data/atlas/totals.json'
 import { measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
 import { decades, padded, reporting, seriesPath, type Coverage } from '../model/atlas-history.ts'
 import { mapScale } from '../model/map-scale.ts'
+import { pageTitle } from '../model/page-title.ts'
 import {
   atlasDestination,
   atlasLink,
@@ -34,6 +35,7 @@ import { IndicatorHistory } from './IndicatorHistory.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
 import { AtlasYears } from './AtlasYears.tsx'
 import { useSeries } from './useSeries.ts'
+import '../styles/world-start.css'
 
 const inputs = supplement.values as unknown as Supplement
 const rows = (observations.rows as unknown as Economy[]).map((row) =>
@@ -167,7 +169,9 @@ function readSelection() {
   }
 }
 
-export function PresentAtlas() {
+const name = 'World statistics'
+
+export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const [view, setView] = useState({
     metric: defaultCode,
     total: false,
@@ -227,7 +231,7 @@ export function PresentAtlas() {
   const loading = year < firstYear && !file
   const seen = loading ? referenceYear({ rows, code }) : year
   useEffect(() => {
-    document.title = (country?.name ?? 'World atlas') + ' · Doom Analysis'
+    document.title = (country ? country.name + ' · ' : '') + name + ' · Doom Analysis'
   }, [country])
   function toTop() {
     window.scrollTo(0, 0)
@@ -330,23 +334,21 @@ export function PresentAtlas() {
   )
   return (
     <div id="atlas" className="present">
-      <h1 className="sr-only" id={country ? 'country' : undefined} ref={heading} tabIndex={-1}>
-        {country ? country.name + ' · Statistics' : 'World atlas'}
-      </h1>
       <AtlasMenu
-        active="world"
         section="world"
         countries={rows}
         id={id}
-        year={year}
-        compare={compare}
-        choose={country ? pick : undefined}
+        choose={country && pick}
+        simulated={country && simulated}
+        actions={
+          country && (
+            <button type="button" className="to-world" onClick={() => change({ map: true, id: '' })}>
+              ← World map
+            </button>
+          )
+        }
       >
-        {country ? (
-          <button type="button" className="to-world" onClick={() => change({ map: true, id: '' })}>
-            ← World map
-          </button>
-        ) : (
+        {!country && (
           <>
             {pinned && !query.trim() && (
               <button className="pinned-country" type="button" onClick={() => pick(id)}>
@@ -382,6 +384,10 @@ export function PresentAtlas() {
           </>
         )}
       </AtlasMenu>
+      <h1 className={country ? 'sr-only' : 'start-title'} id={country ? 'country' : undefined} ref={heading} tabIndex={-1}>
+        {name}
+        {country && ' · ' + country.name}
+      </h1>
       <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
         <div className="toolbar">
           <IndicatorPicker label="Map indicator" value={selectedOption} title={title} select={selectMetric} />
@@ -502,7 +508,6 @@ export function PresentAtlas() {
             <a href={seriesPath({ code })} download>
               {title} · JSON ↓
             </a>
-            <a href="/country-futures/">Country futures →</a>
           </span>
         </div>
       </div>
@@ -560,21 +565,21 @@ export function PresentAtlas() {
             for its history since {historyStart}.
           </p>
           <div className="industry-links">
-            <a href={'/economy/profile/?country=' + id}>Economic profile →</a>
-            <a href={'/economy/?country=' + id + (compare ? '&partner=' + compare : '')}>Trade →</a>
-            <a href={'/industries/?country=' + id + '#connections'}>Supply chains →</a>
-            <a href={'/industries/energy/?country=' + id + '#balance'}>Energy →</a>
+            <a href={'/economy/?country=' + id + (compare ? '&partner=' + compare : '')}>
+              {pageTitle({ path: '/economy/' })} →
+            </a>
             {[
-              ['agriculture', 'Agriculture'],
-              ['fertilizers', 'Fertilizers'],
-              ['steel', 'Steel'],
-              ['forestry', 'Forestry'],
-              ['water', 'Water'],
-              ['electricity', 'Electricity'],
-              ['transport', 'Transport'],
-            ].map(([slug, label]) => (
-              <a key={slug} href={'/industries/' + slug + '/?country=' + id}>
-                {label} →
+              '/economy/profile/',
+              '/economy/dependencies/',
+              '/industries/energy/',
+              '/industries/electricity/',
+              '/industries/agriculture/',
+              '/industries/steel/',
+              '/industries/transport/',
+              '/industries/water/',
+            ].map((path) => (
+              <a key={path} href={path + '?country=' + id}>
+                {pageTitle({ path })} →
               </a>
             ))}
           </div>

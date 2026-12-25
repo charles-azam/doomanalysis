@@ -15,12 +15,12 @@ import { handSaid, handsIn, inkOf, nightBook, saleList } from '../src/components
 import { nearbyOf } from '../src/components/century/nearby.ts'
 import { offersOf } from '../src/components/century/offers.ts'
 import { passagesOf, tellingOf, type Passage } from '../src/components/century/passages.ts'
-import { exampleOf, foughtIn2000, offered, openedOf } from '../src/components/century/opened.ts'
+import { foughtIn2000, offered, openedOf } from '../src/components/century/opened.ts'
 import { glimpseFaults, promiseFaults } from '../src/components/century/promise.ts'
 import { opened, reasonOf, withArticles, withSubject } from '../src/components/century/reasons.ts'
-import { briefOf, firstOf, letteringOf, opensWhole, pageOf, passagesIn, readingsOf, searchBooks } from '../src/components/century/shelf.ts'
+import { briefOf, letteringOf, opensWhole, pageOf, passagesIn, readingsOf, searchBooks } from '../src/components/century/shelf.ts'
 import { livesOf } from '../src/components/century/tolls.ts'
-import { anotherFuture, anotherOf, beside, futureOf, nextOf, turnsOf, waysOf } from '../src/components/century/today.ts'
+import { anotherFuture, anotherOf, futureOf, nextOf, turnsOf } from '../src/components/century/today.ts'
 import { namedIn, speakerFaults, speakersOf } from '../src/components/century/voices.ts'
 import { deadOf, killedOf, labelled, sparedBy, tollOf } from '../src/components/century/tolls.ts'
 import type { Book } from '../src/model/century/book.ts'
@@ -132,7 +132,7 @@ test('the replay page tells how long fighting lasts where the file holds it, and
   assert.deepEqual([atStart({ total: total }), atStart({ total: { ...total, start: 28 } })], [null, 28])
 })
 
-test('the first page: one future a day for everybody, another one that this browser has not opened, and three ways in', () => {
+test('the first page: one future a day for everybody, and then another one that this browser has not opened', () => {
   const written = Object.keys(homes).map(Number), register = (seed: number): boolean => homes[seed].register
   const spines = written.map((seed, k) => ({ seed: seed, worth: k, stops: seed === 1968 || seed === 1093 ? 2064 : null, title: '', line: '' }))
   const turns = turnsOf({ spines: spines })
@@ -143,7 +143,6 @@ test('the first page: one future a day for everybody, another one that this brow
   assert.deepEqual(turns.map((_, k) => on(24 + k)), turns)
   assert.equal(on(24 + turns.length), turns[0])
   assert.equal(on(23), turns.at(-1))
-  assert.deepEqual(beside({ turns: turns, date: new Date(2026, 11, 31, 23, 59) }), { before: on(30), after: futureOf({ turns: turns, date: new Date(2027, 0, 1) }) })
 
   // Every frame but one has been opened: the next future has that one.
   const frameOf = ({ seed }: { seed: number }): number => seed % 10
@@ -166,10 +165,6 @@ test('the first page: one future a day for everybody, another one that this brow
     assert.equal(new Set([seed, ...row]).size, 5)
     assert.ok([seed, ...row].every((entry, at, line) => at === 0 || !(register(entry) && register(line[at - 1]))), `after ${seed}: ${row.join(', ')}`)
   }
-  // The first opens the page: a funny one. The strongest, a love story and a dark one follow the book of the day. What has been opened, and the future of the day, give way.
-  assert.deepEqual(waysOf({ written: written, opened: [] }).map((way) => way.seed), [366, 242, 9694, 1968])
-  assert.ok(waysOf({ written: written, opened: [366], today: 242 }).every((way) => way.seed !== 366 && way.seed !== 242))
-  for (const today of turns) { const ways = waysOf({ written: written, opened: written, today: today }); assert.ok(ways.length === 4 && ways.every((way) => way.seed !== today), `the ways on the day of ${today}`) }
   // What stood under one last page does not stand under the next, and not every history told by the program ends on the same two.
   const under = nextOf({ written: written, seed: 7000, opened: [] })
   assert.ok(nextOf({ written: written, seed: 7000, opened: [], offered: under }).every((seed) => !under.includes(seed)))
@@ -265,19 +260,8 @@ test('lives are counted for an event only where it took them, and what a change 
   assert.deepEqual(all.map((passage) => passage.id), set.map(({ id }) => id))
 })
 
-test('the first page shows one event taken out of a real book, and every history opens with its own words', () => {
-  const example = exampleOf()!, book = writtenBooks().find((entry) => entry.seed === example.seed)!
-  // The two texts begin alike and part ways, and neither shows a mark or a sign of the lines.
-  assert.equal(example.was.text.slice(0, 40), example.now.text.slice(0, 40))
-  assert.ok(example.was.text.startsWith('The night operator ') && !/late turn/i.test(example.was.text + example.now.text), 'she is called by her work')
-  assert.notEqual(example.was.text, example.now.text)
-  for (const { text } of [example.was, example.now]) assert.ok(text.length < 420 && !/[{}\[\]\n\t]/.test(text), text)
-  assert.match(example.was.world, /^\d.* people die\.$/)
-  // The living are the ones who were dead a moment ago: the same figure twice, and said so.
-  assert.match(example.now.world, /^Those \d+(\.\d+)? [bm]illion people live on, and the century reaches 2100\.$/)
-  assert.equal(/^\d+(\.\d+)?/.exec(example.was.world)![0], /\d+(\.\d+)?/.exec(example.now.world)![0])
-  assert.ok(Object.keys(book.after ?? {}).some((n) => openedOf({ seed: example.seed }).volume.data.notes[n].key === example.key), 'the button opens a page its author wrote')
-
+test('every history opens with its own words, on the reading that its length asks for', () => {
+  assert.ok(foughtIn2000().length > 20 && foughtIn2000().every((iso3) => /^[A-Z]{3}$/.test(iso3)), 'the game starts from the wars of its first day')
   const histories = offered()
   assert.equal(histories.length, writtenBooks().length)
   for (const { title, lead, kind, minutes, short, endings } of histories) {
@@ -286,17 +270,11 @@ test('the first page shows one event taken out of a real book, and every history
     assert.ok(short >= 4 && short <= 8 && minutes >= 2 * short, `${title}: ${short} of ${minutes} minutes`)
     assert.ok(endings > 0, `${title} has another ending`)
   }
-  // The line before the example says whose book it is, and the game under it starts from the wars of its first day.
-  assert.ok(/^The night operator of a telephone exchange /.test(example.says) && /green door.*dog/.test(example.says) && example.says.split('. ').length === 1, 'one sentence says who the operator is and what the dog has to do with it')
-  assert.ok(foughtIn2000().length > 20 && foughtIn2000().every((iso3) => /^[A-Z]{3}$/.test(iso3)))
-
   // A book of sixteen minutes at most opens in full, a longer one on its short reading, and the other reading stands second.
   assert.deepEqual([16, 17].map((minutes) => opensWhole({ minutes: minutes })), [true, false])
   for (const entry of histories) {
     const [first, second] = readingsOf(entry), whole = entry.minutes <= 16
     assert.deepEqual([first.short, first.href, first.minutes, second.short, second.href, second.minutes], whole ? [false, pageOf(entry.seed), entry.minutes, true, briefOf(entry.seed), entry.short] : [true, briefOf(entry.seed), entry.short, false, pageOf(entry.seed), entry.minutes])
-    const line = firstOf({ lead: entry.lead })
-    assert.ok(entry.lead.startsWith(line) && line.length >= 20, `${entry.title}: ${line}`)
     assert.match(entry.mood, /^[A-Z][a-z]+$/, `${entry.title} reads ${entry.mood}`)
   }
   assert.deepEqual(histories.filter((entry) => entry.light).map((entry) => entry.seed).sort((a, b) => a - b), [...lighter].sort((a, b) => a - b))

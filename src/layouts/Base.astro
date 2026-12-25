@@ -1,29 +1,33 @@
 ---
 import '../styles/pdoom.css'
 import SortableTables from '../components/SortableTables.astro'
-import WhyHer from '../components/WhyHer.astro'
+import SubjectLine from '../components/SubjectLine.astro'
 
 import 'computer-modern/cmu-serif.css'
 import { AtlasFinder } from '../components/AtlasFinder.tsx'
-import { sections, futurePages, centuryPages, mainSection, type SitePage } from '../model/site-navigation.ts'
+import { sections, futurePages, sectionAt } from '../model/site-navigation.ts'
 import observations from '../data/atlas/observations.json'
-import { pictures, pictureSize } from '../data/share.ts'
+import { pictureOf, pictureSize } from '../data/share.ts'
 
 type Props = {
   title: string
   description: string
-  active?: SitePage
   /** False on a page search engines should leave out: the 404 page. */
   indexed?: boolean
+  /** True on a page that is as wide as its own sections, such as the front page. */
+  wide?: boolean
 }
 
-const { title, description, active, indexed = true } = Astro.props
-const current = mainSection({ page: active })
-const atlas = current === 'world'
-const countries = atlas ? [] : observations.rows.map(({ id, name }) => ({ id, name }))
-const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
-const address = new URL(Astro.url.pathname, Astro.site)
-const picture = pictures[current === undefined || active === 'home' ? 'site' : current]
+const { title, description, indexed = true, wide = false } = Astro.props
+const path = Astro.url.pathname, current = sectionAt({ path: path }), century = path.startsWith('/century/')
+// The pages of today that know their country put the search in the menu themselves.
+const own = ['world', 'economy', 'planet', 'societies'].includes(path.split('/')[1])
+const countries = own ? [] : observations.rows.map(({ id, name }) => ({ id, name }))
+const fullTitle = path === '/' ? `Doom Analysis: ${title}` : `${title} · Doom Analysis`
+const address = new URL(path, Astro.site)
+const picture = pictureOf({ path: path })
+/** The page of the line under the menu: a history that is told, or a future that is read, stands under "Read a century". */
+const at = futurePages.find((page) => page.href === path)?.key ?? 'read'
 ---
 
 <!doctype html>
@@ -57,41 +61,40 @@ const picture = pictures[current === undefined || active === 'home' ? 'site' : c
         <nav class="site-links" aria-label="Main">
           {sections.map(item => (
             <a href={item.href} data-label={item.title}
-              aria-current={item.key === current ? (item.href === Astro.url.pathname ? 'page' : 'location') : undefined}>
+              aria-current={item.key === current ? (item.href === path ? 'page' : 'location') : undefined}>
               <span>{item.title}</span>
             </a>
           ))}
         </nav>
         <div id="atlas-search">
-          {!atlas && <AtlasFinder section={current === 'industries' ? 'industry' : 'futures'} id="" countries={countries} client:load/>}
+          {!own && <AtlasFinder section={path.startsWith('/industries/') ? 'industry' : 'future'} id="" countries={countries} client:load/>}
         </div>
       </div>
     </header>
-    {(current === 'futures' || current === 'century') && (
-      <nav class="future-links" aria-label={current === 'futures' ? 'Futures' : 'Century'}>
-        {(current === 'futures' ? futurePages : centuryPages).map(page => (
-          <a href={page.href} aria-current={page.key === active ? (page.href === Astro.url.pathname ? 'page' : 'location') : undefined}>{page.title}</a>
+    {century && (
+      <nav class="future-links" aria-label="The future">
+        {futurePages.map(page => (
+          <a href={page.href} aria-current={page.key === at ? (page.href === path ? 'page' : 'location') : undefined}>{page.title}</a>
         ))}
       </nav>
     )}
-    <main class:list={['mx-auto max-w-[71.5rem] px-5 pb-16', !atlas && 'pt-6', (current === 'futures' || current === 'century') && 'future-main', current === 'century' && 'century-main']}>
+    {current === 'today' && <SubjectLine path={path} />}
+    <main class:list={[wide ? 'wide pb-16' : 'mx-auto max-w-[71.5rem] px-5 pb-16', !own && !wide && 'pt-6', century && 'future-main century-main']}>
       <slot />
     </main>
-    <footer class="border-t py-8" style="border-color: var(--line); font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif; font-size: 1rem">
-      <div class="mx-auto flex max-w-[71.5rem] flex-wrap justify-between gap-2 px-5 muted">
-        {current === 'century'
-          ? <span>A simulation, not a prediction · <a class="underline" href="/century/method/">Method</a></span>
-          : <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/method/">Method</a></span>}
-        <span>Doom Analysis, by <a class="underline" href="https://charlesazam.com">Charles Azam</a></span>
+    <footer class="site-foot">
+      <div>
+        <span>A simulation and its sources, by <a href="https://charlesazam.com">Charles Azam</a></span>
+        <a href="/method/">Method</a>
+        <a href="https://github.com/charles-azam/doomanalysis">Code and data</a>
       </div>
     </footer>
-    <WhyHer />
     <SortableTables />
   </body>
 </html>
 
 <style>
-  .site-head, .future-links {
+  .site-head, .future-links, .site-foot {
     font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
     font-size-adjust: .475;
     line-height: 1.15;
@@ -103,17 +106,14 @@ const picture = pictures[current === undefined || active === 'home' ? 'site' : c
     background: white;
     border-bottom: 1px solid var(--line);
   }
-  .head-inner, .future-links {
+  .head-inner, .future-links, .site-foot > div {
     display: flex;
     align-items: center;
     max-width: 71.5rem;
     padding: 0 1.25rem;
     margin: auto;
   }
-  .head-inner {
-    min-height: 3.5rem;
-    gap: clamp(1.6rem, 3.5vw, 3.5rem);
-  }
+  .head-inner { min-height: 3.5rem; gap: clamp(1.6rem, 3.5vw, 3rem); }
   .wordmark {
     display: inline-flex;
     align-items: center;
@@ -121,101 +121,37 @@ const picture = pictures[current === undefined || active === 'home' ? 'site' : c
     min-height: 2.75rem;
     gap: .52rem;
     font-weight: bold;
-    font-size: 1.23rem;
+    font-size: 1.32rem;
     letter-spacing: -.025em;
     white-space: nowrap;
   }
-  .site-links {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.4rem, 3vw, 2.6rem);
-    font-size: 1.08rem;
-  }
-  .site-links a, .future-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: #41443f;
-  }
+  .site-links { display: flex; align-items: center; gap: clamp(1.3rem, 2.6vw, 2.1rem); font-size: 1.22rem; }
   /* Reserve the bold width so changing sections never shifts a neighbouring link. */
-  .site-links a {
-    display: grid;
-    justify-items: center;
-  }
+  .site-links a { display: grid; justify-items: center; align-items: center; min-height: 2.75rem; color: #41443f; }
   .site-links a::after, .site-links span { grid-area: 1 / 1; }
-  .site-links a::after {
-    content: attr(data-label);
-    visibility: hidden;
-    font-weight: bold;
-  }
-  .site-links [aria-current], .future-links [aria-current] {
-    color: #111;
-    font-weight: bold;
-  }
-  .site-links a:hover, .wordmark:hover {
-    color: #025f56;
-    text-decoration: underline;
-    text-underline-offset: .25em;
-  }
-  #atlas-search {
-    width: 9.3rem;
-    margin-left: auto;
-    text-align: right;
-  }
-  .future-links {
-    justify-content: flex-start;
-    gap: clamp(1.25rem, 3vw, 2.45rem);
-    font-size: clamp(1.12rem, 2.1vw, 1.32rem);
-    letter-spacing: -.015em;
-    position: relative;
-  }
-  .future-links::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    inset-inline: 1.25rem;
-    border-bottom: 1px solid #bec9c5;
-  }
-  .future-links a {
-    min-height: 3.7rem;
-    position: relative;
-    color: #025f56;
-    box-shadow: inset 0 -3px transparent;
-  }
-  .future-links a:hover { box-shadow: inset 0 -3px #9bbcb4; }
-  .future-links a[aria-current] { box-shadow: inset 0 -3px #025f56; }
+  .site-links a::after { content: attr(data-label); visibility: hidden; font-weight: bold; }
+  .site-links [aria-current], .future-links [aria-current] { color: #111; font-weight: bold; }
+  .site-links a:hover, .wordmark:hover, .future-links a:hover, .site-foot a:hover { color: #025f56; text-decoration: underline; text-underline-offset: .25em; }
+  #atlas-search { min-width: 7.4rem; margin-left: auto; text-align: right; }
+  .future-links { flex-wrap: wrap; gap: 0 1.7rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
+  .future-links a { display: inline-flex; align-items: center; min-height: 2.9rem; color: #025f56; }
   .future-main { padding-top: 1rem; }
-  .future-main :global(h1) {
-    font-size: clamp(1.75rem, 3.8vw, 2.45rem);
-    text-wrap: balance;
-  }
+  .future-main :global(h1) { font-size: clamp(1.75rem, 3.8vw, 2.45rem); text-wrap: balance; }
+  .site-foot { border-top: 1px solid var(--line); margin-top: 2rem; font-size: 1.06rem; color: #5f5f5a; }
+  .site-foot > div { flex-wrap: wrap; gap: 0 1.75rem; padding-block: 1rem 1.8rem; }
+  .site-foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #025f56; }
+  .site-foot span a { display: inline; }
   @media (max-width: 960px) {
-    .head-inner { min-height: 3.05rem; gap: 1.35rem; }
-    .site-links { gap: 1.35rem; }
-    #atlas-search { width: 7.6rem; }
+    .head-inner { min-height: 3.05rem; }
   }
-  @media (max-width: 680px) {
-    .head-inner { padding: 0 1rem; gap: 1.2rem; }
-    #atlas-search { width: 2rem; }
-    .wordmark { font-size: 1.1rem; gap: .42rem; }
-    .wordmark img { width: 21px; height: 21px; }
-    .site-links { gap: 1rem; font-size: 1rem; }
-    main, footer > div, .future-links { padding-inline: 1rem; }
-    .future-links { justify-content: space-between; gap: 0; font-size: clamp(.88rem, 3.8vw, 1.1rem); }
-    .future-links::before { inset-inline: 1rem; }
-    .future-links a { min-height: 3rem; }
+  /* On a phone the four words have a row of their own, and the header scrolls away with the page. */
+  @media (max-width: 760px) {
+    .site-head { position: static; }
+    .head-inner { flex-wrap: wrap; padding: 0 1rem; gap: 0; }
+    .site-links { order: 3; flex: 1 0 100%; justify-content: space-between; gap: .5rem; font-size: 1.12rem; }
+    main:not(.wide), .future-links, .site-foot > div { padding-inline: 1rem; }
+    .future-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: 1.04rem; gap: 0 1.25rem; }
+    .future-links a { white-space: nowrap; }
   }
-  @media (max-width: 535px) {
-    .wordmark span { display: none; }
-    .wordmark img { width: 24px; height: 24px; }
-    .site-links { flex: 1; justify-content: space-evenly; gap: .5rem; font-size: clamp(.78rem, 3.7vw, 1rem); }
-    .head-inner { gap: .5rem; }
-  }
-  @media (max-width: 374px) {
-    .head-inner, main, footer > div, .future-links { padding-inline: .75rem; }
-    .future-links::before { inset-inline: .75rem; }
-    .head-inner { gap: .35rem; }
-    .site-links { gap: .35rem; }
-    .future-links { font-size: .82rem; }
-  }
+  @media (max-width: 350px) { .site-links { font-size: 1.02rem; } }
 </style>

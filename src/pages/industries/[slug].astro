@@ -10,18 +10,21 @@ import { fao, archive } from '../../model/agriculture.ts'
 import { baci, classification, release } from '../../model/trade-products.ts'
 import '../../styles/agriculture.css'
 import { industries } from '../../model/industry-present.ts'
+import { sectorName } from '../../model/sector.ts'
+import { tabTitle } from '../../model/page-title.ts'
 export function getStaticPaths(){
   return industries.filter(s=>!['electricity','semiconductors','aluminium','batteries'].includes(s.slug)).map(sector=>({params:{slug:sector.slug},props:{sector}}))
 }
 const { sector }=Astro.props
+const compared:Record<string,string[]>={transport:['shipping','automotive','aviation','railways'],'oil-gas-coal':['energy','oil','natural-gas','coal'],'steel-copper':['steel','copper','critical-minerals']}
+const related=compared[sector.slug]??[]
 const farming=sector.slug==='agriculture'
 const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Processing:'1201'}
 ---
-<Base active="industries" title={sector.name} description={sector.name+' by country and company. '+sector.measures.map(m=>m.title).join(', ')+'.'}>
+<Base title={tabTitle({path:'/industries/'+sector.slug+'/'})} description={sector.name+' by country and company. '+sector.measures.map(m=>m.title).join(', ')+'.'}>
   <article class="today">
-    <div class="mast"><h1>{sector.name}</h1><a href="/industries/">All industries →</a></div>
+    <div class="mast"><h1>{sector.name}</h1></div>
     <ProductionMap slug={sector.slug}/>
-    {sector.slug==='transport'&&<div class="flex flex-wrap gap-4 my-3">{['shipping','automotive','aviation','railways'].map((s,i)=><a href={'/industries/'+s+'/'}>{['Maritime shipping','Automotive','Aviation','Railways'][i]} →</a>)}</div>}
     {farming ? <>
        <Agriculture goods={goods} initial={markets['1001']} places={countries} client:load/>
        <details class="notes farm-overview">
@@ -29,7 +32,7 @@ const stageCodes:Record<string,string>={Fertilizer:'3104',Planting:'8432',Proces
         <IndustryAtlas measures={sector.measures} client:load/>
        </details>
       </> : <>
-       <p class="sub">{sector.slug==='oil-gas-coal'&&<><a href="/industries/energy/">Energy balance →</a>   <a href="/industries/oil/">Oil →</a>   <a href="/industries/natural-gas/">Gas →</a>   <a href="/industries/coal/">Coal →</a>   </>}{sector.slug==='steel-copper'&&<><a href="/industries/steel/">Steel →</a>   <a href="/industries/copper/">Copper →</a>   </>}{sector.slug==='steel-copper'&&<><a href="/industries/critical-minerals/">Critical minerals →</a>   </>}Select a column or a leader to explore the full ranking.</p>
+       <p class="sub">{related.map(slug=><><a href={'/industries/'+slug+'/'}>{sectorName(slug)} →</a>   </>)}Select a column or a leader to explore the full ranking.</p>
        <IndustryAtlas measures={sector.measures} client:load/>
       </>}
     <div class="exhibit">

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro'
+import ChartKey from '../../components/ChartKey.astro'
+import CountryChart from '../../components/CountryChart.astro'
+import FindCountry from '../../components/FindCountry.astro'
+import '../../styles/plain.css'
+import { nations } from '../../data/century/nations.ts'
+
+/** Shown before the reader asks for all. */
+const first = 24
+---
+
+<Base title="Every country, 1960 to 2100" description={`The income of ${nations.length} countries since 1960 and in 10,000 simulated futures to 2100. Each has a page: what could happen, what divides it, what it sells.`} wide>
+  <div class="plain countries">
+    <h1>Every country, 1960 to 2100</h1>
+    <div class="find-row"><FindCountry id="find-all" /></div>
+    <p class="grey">Income per person · 2021 dollars · each line up is ten times more · largest countries first</p>
+    <ChartKey />
+    <ul class="charts" id="all">
+      {nations.map((nation) => <li><a href={nation.path}><span>{nation.name}</span><CountryChart iso3={nation.iso3} track="income" /></a></li>)}
+    </ul>
+    <button class="link" type="button" id="show-all" hidden aria-controls="all">Show all {nations.length}</button>
+  </div>
+</Base>
+
+<script define:vars={{ first }}>
+  // Without this script every country stands on the page.
+  const list = document.getElementById('all'), more = document.getElementById('show-all')
+  const rest = [...list.children].slice(first)
+  for (const row of rest) row.hidden = true
+  more.hidden = false
+  more.addEventListener('click', () => {
+    for (const row of rest) row.hidden = false
+    more.hidden = true
+    rest[0].querySelector('a').focus()
+  })
+</script>
+
+<style>
+  .find-row { margin-top: 1.5rem; }
+  .countries > .grey { margin-top: 1.6rem; }
+  #all > [hidden] { display: none; }
+</style>

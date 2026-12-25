@@ -282,9 +282,9 @@ export default function Water(props: DeskProps) {
           </p>
         )}
         <div className="earth-ties">
-          <a href={'/industries/water/?country=' + id}>Water industry →</a>
+          <a href={'/industries/water/?country=' + id}>Water use →</a>
           {published.includes('land') && <a href={related('land')}>Crop yields →</a>}
-          <a href={'/industries/agriculture/?country=' + id}>Agriculture →</a>
+          <a href={'/industries/agriculture/?country=' + id}>Farms and food →</a>
           <a href={'/industries/electricity/?country=' + id}>Electricity →</a>
         </div>
       </section>

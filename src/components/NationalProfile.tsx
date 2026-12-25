@@ -211,8 +211,8 @@ export default function NationalProfile({ id, name }: { id: string; name: string
         <a href="#production">Production ↓</a>
         {companyRows({ id }).length > 0 && <a href="#companies">Companies ↓</a>}
         <a href="#accounts">Finances ↓</a>
-        <a href={'/planet/?country=' + id}>Planet →</a>
-        <a href={'/societies/?country=' + id}>Societies →</a>
+        <a href={'/planet/?country=' + id}>Climate and terrain →</a>
+        <a href={'/societies/?country=' + id}>Population →</a>
         {id === 'FRA' && <a href="/economy/?country=FRA#economy">INSEE branch accounts →</a>}
       </div>
       <StructureProfile id={id} name={name} />
@@ -220,7 +220,7 @@ export default function NationalProfile({ id, name }: { id: string; name: string
       <CompanyProfile id={id} name={name} />
       <FiscalProfile id={id} name={name} />
       <div className="chapter">
-        <a href={'/economy/dependencies/?country=' + id}>Suppliers, buyers & domestic supply →</a>
+        <a href={'/economy/dependencies/?country=' + id}>Who depends on whom →</a>
         <a href={'/economy/?country=' + id}>All trade partners →</a>
       </div>
     </div>

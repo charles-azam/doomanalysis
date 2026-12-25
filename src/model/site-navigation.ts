@@ -1,31 +1,29 @@
+import { headings } from './subjects.ts'
+
+/** The four words of the menu. */
 export const sections = [
-  { key: 'world', title: 'World', href: '/world/' },
-  { key: 'industries', title: 'Industries', href: '/industries/' },
-  { key: 'futures', title: 'Futures', href: '/' },
-  { key: 'century', title: 'Century', href: '/century/' },
+  { key: 'future', title: 'The future', href: '/' },
+  { key: 'countries', title: 'Countries', href: '/countries/' },
+  { key: 'today', title: 'Today', href: '/today/' },
+  { key: 'method', title: 'Method', href: '/method/' },
 ] as const
+export type Section = (typeof sections)[number]['key']
 
-export const centuryPages = [
-  { key: 'book', title: 'Book', href: '/century/', terms: 'history of the 21st century written in 2100 simulation war coup' },
-  { key: 'you', title: 'Your life', href: '/century/you/', terms: 'my life birth born year country age job marriage death future who would I be' },
-  { key: 'hinges', title: 'Hinges', href: '/century/hinges/', terms: 'hinge take out one event what if it had never happened undo alternate history counterfactual worst killed' },
-  { key: 'replay', title: 'Guess 2000', href: '/century/2000/', terms: 'game play guess quiz five countries war 2000 replayed back-test test forecast score conflicts since 2000' },
-  { key: 'century-method', title: 'Method', href: '/century/method/', terms: 'how the century engine works data parameters sources limits' },
-] as const
-
+/** The pages of the future, in the line under the menu. `terms` find them in the search. */
 export const futurePages = [
-  { key: 'home', title: 'Overview', href: '/', terms: 'simulation p doom timeline outcomes superintelligence' },
-  { key: 'countries', title: 'Countries', href: '/country-futures/', terms: 'country futures life today 2100' },
-  { key: 'events', title: 'Events', href: '/events/', terms: 'forecast wars breakthroughs crises' },
-  { key: 'domains', title: 'Domains', href: '/domains/', terms: 'risk causes chains' },
-  { key: 'method', title: 'Method', href: '/method/', terms: 'forecast methodology jev wikipedia' },
+  { key: 'read', title: 'Read a century', href: '/century/', terms: 'century book history of the 21st century written in 2100 simulation war coup' },
+  { key: 'books', title: 'Twenty histories', href: '/century/books/', terms: 'histories books shelf stories written told' },
+  { key: 'you', title: 'One life', href: '/century/you/', terms: 'my life birth born year country age job marriage death future who would I be your life' },
+  { key: 'hinges', title: 'What if', href: '/century/hinges/', terms: 'hinges hinge take out remove one event what if it had never happened undo alternate history counterfactual worst killed harm' },
+  { key: 'replay', title: 'Test your guess', href: '/century/2000/', terms: 'guess 2000 game play quiz five countries war replayed back-test test forecast score conflicts since 2000' },
 ] as const
 
-type Main = (typeof sections)[number]['key']
-export type SitePage = Exclude<Main, 'futures' | 'century'> | (typeof futurePages)[number]['key'] | (typeof centuryPages)[number]['key']
-
-export function mainSection({ page }: { page?: SitePage }): Main | undefined {
-  if (page === 'world' || page === 'industries') return page
-  if (centuryPages.some((entry) => entry.key === page)) return 'century'
-  return page && 'futures'
+/** Which of the four words a page stands under. The 404 page stands under none. */
+export function sectionAt({ path }: { path: string }): Section | undefined {
+  const [first] = path.split('/').filter((part) => part !== '')
+  if (first === undefined || first === 'century') return 'future'
+  if (first === 'countries' || first === 'method') return first
+  return ['today', 'world', 'economy', 'industries', 'planet', 'societies', 'technologies'].includes(first) ? 'today' : undefined
 }
+/** The links to every subject, for the search. */
+export const subjectPages = headings.flatMap((heading) => heading.subjects.map((subject) => ({ title: subject.title, href: subject.pages[0].href, terms: `${subject.terms} ${heading.title}` })))

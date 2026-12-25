@@ -1,273 +1,126 @@
 ---
 import Base from '../layouts/Base.astro'
-import MockBanner from '../components/MockBanner.astro'
-import StackBar from '../components/StackBar.astro'
-import TimeChart from '../components/TimeChart.astro'
-import WhyButton from '../components/WhyButton.astro'
-import WhyPanel from '../components/WhyPanel.astro'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import Entrance from '../components/Entrance.astro'
-import { DeepFilm } from '../components/DeepFilm.tsx'
-import { FutureFilm } from '../components/FutureFilm.tsx'
-import { chainMeta, levelExample, levelText, outcomeOrder, outcomeText } from '../data/chain-meta.ts'
-import { chains } from '../data/chains.ts'
-import { dressing } from '../data/dressing.ts'
-import { filmKinds } from '../data/film.ts'
-import { isMock, judge, modelFile, stored } from '../data/model.ts'
-import { askedCountries } from '../data/place-questions.ts'
-import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/palette.ts'
-import { placeOf } from '../data/places.ts'
-import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
-import { besideForecast } from '../data/two-models.ts'
-import { homeWhys } from '../data/why.ts'
-import { askedOfJev, quoted } from '../data/quoted.ts'
-import { weakestFirst } from '../model/chain.ts'
-import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
-import type { DangerLevel, RootCause } from '../model/types.ts'
-import { rankFigure } from '../model/world.ts'
-import '../styles/front.css'
+import ChartKey from '../components/ChartKey.astro'
+import CountryChart from '../components/CountryChart.astro'
+import FindCountry from '../components/FindCountry.astro'
+import '../styles/plain.css'
+import '../styles/front-page.css'
+import { frontFilm } from '../components/century/front-film.ts'
+import { FrontFuture } from '../components/century/FrontFuture.tsx'
+import { openedOf } from '../components/century/opened.ts'
+import type { ShelfFile } from '../components/century/shelf.ts'
+import { futureOf, turnsOf } from '../components/century/today.ts'
+import fresh from '../data/century/fresh.json'
+import futuresFile from '../data/century/futures.json'
+import hingesFile from '../data/century/hinges.json'
+import { nationOf, nations } from '../data/century/nations.ts'
+import replay from '../data/century/replay.json'
+import shelfFile from '../data/century/shelf.json'
+import { endParts, squaresOf } from '../model/century/end-parts.ts'
+import type { Hinges } from '../model/century/hinges-file.ts'
+import { capital, inWords } from '../model/century/measure.ts'
+import { published, writtenBooks } from '../model/century/published.ts'
+import type { Replay } from '../model/century/replay.ts'
+import { against } from '../model/century/replay-words.ts'
 
-const { model, summary } = modelFile
-// The deep futures, once `npm run futures` has dealt them; a mock preview plays the skeleton's futures.
-const deepFile = join(process.cwd(), 'public', 'deep', 'catalogue.json')
-const deepTotal = !isMock && existsSync(deepFile) ? (JSON.parse(readFileSync(deepFile, 'utf8')) as { futures: number }).futures : 0
-const deepPlaces = Object.fromEntries(
-  askedCountries.flatMap((country) => {
-    const place = placeOf({ iso3: country.iso3 })
-    return place === undefined ? [] : [[country.iso3, { numeric: place.numeric, name: place.name, point: place.point }]]
-  }),
-)
-const percent = (share: number): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
-const oneIn = (share: number): string => (share <= 0 ? 'none' : `1 in ${Math.max(1, Math.round(1 / share)).toLocaleString('en-US')}`)
-const everything = quoted()
-const asked = askedOfJev()
-const endName = (end: LinkEnd): string => (end === 'si' ? 'Superintelligence' : end === 'robots' || end === 'energy' || end === 'chips' ? eventText[end].name : causeText[end].name)
-const chance = (id: string): number | undefined => stored[id]?.value[0]
-const outcomeParts = (shares: Record<string, number>) => outcomeOrder.map((key) => ({ label: outcomeText[key].name, share: shares[key], color: outcomeColors[key], ink: outcomeInk[key] }))
-const causeInk: Record<RootCause, string> = { climate: '#fff', resources: '#3d2a00', war: '#fff', civil: '#4a1026', disease: '#fff', ai: '#fff', natural: '#fff' }
+const books = writtenBooks()
+/** The future of the day on which the site is built. The reader's browser changes it for the future of their own day. */
+const turns = turnsOf({ spines: (shelfFile as ShelfFile).spines }), first = frontFilm({ volume: openedOf({ seed: futureOf({ turns: turns, date: new Date() }) }).volume })
+const spots = Object.fromEntries(nations.map(({ iso3, numeric, name, point }) => [iso3, { numeric: numeric, name: name, point: point }]))
 
-// The timeline: the share of futures in which each thing has happened by each year.
-const series =
-  summary === null
-    ? []
-    : [
-        { label: 'Superintelligence exists', color: '#0b0b0b', values: summary.timeline.map((point) => point.si), dash: '4 3' },
-        ...[0, 1, 2, 3].map((at) => ({ label: `Level ${at + 2}${at < 3 ? ' or worse' : ''}`, color: dangerColors[Math.min(5, at + 2) as DangerLevel] === '#f4aaa5' ? '#e58a84' : dangerColors[(at + 2) as DangerLevel], values: summary.timeline.map((point) => point.atLeast[at]), dash: '' })),
-      ]
-const shortSeries = series.map((entry) => ({ ...entry, label: entry.label.replace('Superintelligence exists', 'SI exists').replace(' or worse', '+') }))
-// The headline: the share of futures that end in doom, overall, with and without superintelligence, and by cause.
-const doomRows =
-  summary === null
-    ? []
-    : [
-        { label: 'All futures', note: '', share: summary.outcomes.doom, main: true },
-        { label: 'Superintelligence arrives', note: `${percent(summary.si)} of futures`, share: summary.withSi.outcomes.doom, main: false },
-        { label: 'It does not', note: `${percent(1 - summary.si)} of futures`, share: summary.withoutSi.outcomes.doom, main: false },
-      ]
-const doomCauses = summary === null ? [] : causeIds.map((cause) => ({ cause: cause, label: causeText[cause].name, share: summary.byCause[3][cause], color: causeColors[cause] })).sort((a, b) => b.share - a.share)
-const whys = summary === null ? [] : homeWhys({ stored: stored, summary: summary })
-// A bar fills as much of its track as the chance it stands for.
-const doomScale = 1
-const domainCards = chains.map((chain) => {
-  const first = weakestFirst({ chain: chain })[0]
-  const figure = first === undefined ? '' : rankFigure({ kind: chain.kind, figures: first.figures, nameOf: (holder) => holder.who ?? placeOf({ iso3: holder.place })?.name ?? holder.place })
-  return { id: chain.id, meta: chainMeta[chain.id], kind: chain.kind, first: first?.node.name ?? '', figure: figure, facts: chain.facts.length }
-})
+const parts = endParts({ futures: futuresFile }), all = futuresFile.futures, squares = squaresOf({ parts: parts, all: 1000 })
+const share = (count: number): string => `${Math.round((100 * count) / all)}%`
+/** The squares fill the columns of a field of 20 rows. */
+const before = squares.map((_, at) => squares.slice(0, at).reduce((sum, count) => sum + count, 0))
+const cell = (at: number): [number, number] => [Math.floor(at / 20) * 12, (at % 20) * 12]
+const field = parts.map((part, at) => ({ ...part, squares: Array.from({ length: squares[at] }, (_, k) => cell(before[at] + k)) }))
+
+const largest = ['USA', 'CHN', 'IND', 'NGA', 'BRA', 'DEU'].map((iso3) => nationOf({ iso3: iso3 }))
+
+/** What costs the world most where it happens: the points of life score it takes off 2100 on average, over replays of the same futures without it. */
+const said: Record<string, string> = { ruin: 'Machines end human civilisation', escape: 'An AI escapes and is stopped', alarm: 'A nuclear alarm or crisis between powers at peace', nuclear: 'A nuclear weapon is used', 'made pandemic': 'A pandemic made by people' }
+const harms = (hingesFile as Hinges).lines.filter((line) => said[line.id] !== undefined && line.change !== null).map((line) => ({ name: said[line.id], often: line.often, lost: -(line.change?.living.mean ?? 0) })).sort((a, b) => b.lost - a.lost)
+
+const shown = [1093, 377, 887].map((seed) => { const book = published({ seed: seed }).data.book; return { seed: seed, title: book.title, says: (books.find((entry) => entry.seed === seed)?.promise ?? '').replace(/\{\d+\}/g, '') } })
+
+/** The engine against the best simple forecast of each quantity, from every start in the past. */
+const past = [replay, fresh].flatMap((file) => Object.values((file as unknown as Replay).starts)), results = past.flatMap((score) => score.quantities.map((miss) => against({ miss: miss })))
+const score = { wins: results.filter((result) => result === 'wins').length, level: results.filter((result) => result === 'level').length, loses: results.filter((result) => result === 'loses').length }
+const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
 ---
 
-<Base title="P(doom)" description="The chance of doom, collapse and abundance by 2100, judged by a decision model from sentences quoted from Wikipedia. Each visit plays one simulated future." active="home">
-  <div class="front">
-  <MockBanner />
-  <Entrance />
-  <section class="pb-6">
-    <h1>P(doom), based on Wikipedia and Jev</h1>
-    <p class="models">{besideForecast.forecast} <a href="/century/">Century</a> {besideForecast.century}</p>
-    <p class="mt-2 text-sm muted">
-      {everything.quotes.toLocaleString('en-US')} quotes from {everything.articles.toLocaleString('en-US')} Wikipedia articles · {asked.questions.toLocaleString('en-US')} questions put to Jev{asked.last === null ? '' : `, last on ${new Date(asked.last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`} · {modelFile.futures.toLocaleString('en-US')} futures simulated to 2100{deepTotal === 0 ? '' : `, ${deepTotal.toLocaleString('en-US')} of them in full`}
-    </p>
-  </section>
-
-  <div class="flex flex-col gap-4">
-    {
-      model !== null && summary !== null ? (
-        <>
-          {deepTotal > 0 ? (
-            <DeepFilm
-              client:load
-              total={deepTotal}
-              kinds={filmKinds({ chains: chains })}
-              levels={levelText}
-              outcomes={Object.fromEntries(outcomeOrder.map((key) => [key, { name: outcomeText[key].name, color: outcomeColors[key], ink: outcomeInk[key], text: outcomeText[key].text, share: summary.outcomes[key] }]))}
-              seconds={75}
-              dressing={dressing}
-              places={deepPlaces}
-            />
-          ) : (
-          <FutureFilm
-            client:load
-            model={model}
-            total={modelFile.futures}
-            kinds={filmKinds({ chains: chains })}
-            levels={levelText}
-            outcomes={Object.fromEntries(outcomeOrder.map((key) => [key, { name: outcomeText[key].name, color: outcomeColors[key], ink: outcomeInk[key], text: outcomeText[key].text, share: summary.outcomes[key] }]))}
-            causes={Object.fromEntries(causeIds.map((cause) => [cause, causeText[cause].name]))}
-            seconds={45}
-            dressing={dressing}
-          />
-          )}
-          <p class="text-sm muted">
-            One future, drawn from the chances Jev gave. {oneIn(summary.outcomes.doom)} visitors watches doom; {oneIn(summary.outcomes.abundance)} watches abundance.
-          </p>
-
-          <div class="card grid min-w-0 gap-x-10 gap-y-5 p-5 lg:grid-cols-2">
-            <div class="flex min-w-0 flex-col gap-1">
-              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>P(doom) by 2100</h2>
-              <p class="text-xs muted">Share of futures that end in extinction or with no recovery within a century · Lower is better</p>
-              <div class="mt-3 flex flex-col gap-3">
-                {doomRows.map((row) => (
-                  <div class="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-3">
-                    <div>
-                      <p class="mb-1 text-sm">{row.label} {row.note === '' ? null : <span class="muted">· <WhyButton why="si">{row.note}</WhyButton></span>}</p>
-                      <div class="h-3 w-full rounded" style="background: var(--track)">
-                        <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${outcomeColors.doom}`} />
-                      </div>
-                    </div>
-                    <p class={`serif tabular text-right leading-none ${row.main ? 'text-4xl' : 'text-2xl'}`}><WhyButton why="doom">{percent(row.share)}</WhyButton></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div class="flex min-w-0 flex-col gap-1">
-              <h2 class="card-title"><span class="square" style={`background: ${outcomeColors.doom}`}></span>Where doom starts</h2>
-              <p class="text-xs muted">Share of all futures that end in doom, by the cause that started the chain of events · Lower is better</p>
-              <div class="mt-3 flex flex-col gap-2">
-                {doomCauses.map((row) => (
-                  <div class="grid grid-cols-[11.5rem_minmax(0,1fr)_3.5rem] max-sm:grid-cols-[10.6rem_minmax(0,1fr)_3rem] items-center gap-3 text-sm">
-                    <WhyButton why={`cause-${row.cause}-5`} class="truncate text-left">{row.label}</WhyButton>
-                    <div class="h-3 w-full rounded" style="background: var(--track)">
-                      <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${row.color}`} />
-                    </div>
-                    <WhyButton why={`cause-${row.cause}-5`} class="tabular text-right font-semibold">{percent(row.share)}</WhyButton>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-
-          <div class="grid gap-4 lg:grid-cols-2">
-            <div class="card flex min-w-0 flex-col gap-1 p-5">
-              <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>How it ends</h2>
-              <p class="text-xs muted">Share of futures by how most people live in 2100, against 2025 · Blue is better</p>
-              <div class="mt-3 flex flex-col gap-3">
-                {
-                  [
-                    { label: 'All futures', shares: summary.outcomes, note: '' },
-                    { label: 'Superintelligence arrives', shares: summary.withSi.outcomes, note: percent(summary.si) },
-                    { label: 'It does not', shares: summary.withoutSi.outcomes, note: percent(1 - summary.si) },
-                  ].map((row) => (
-                    <div>
-                      <p class="mb-1 flex justify-between text-sm"><span>{row.label}</span><span class="tabular muted">{row.note === '' ? '' : `${row.note} of futures`}</span></p>
-                      <StackBar parts={outcomeParts(row.shares)} />
-                    </div>
-                  ))
-                }
-              </div>
-              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                {
-                  outcomeOrder.map((key) => (
-                    <li><span class="square mr-1.5" style={`background: ${outcomeColors[key]}`} /><WhyButton why={key === 'doom' ? 'doom' : `outcome-${key}`}>{outcomeText[key].name} <span class="tabular font-semibold">{percent(summary.outcomes[key])}</span></WhyButton></li>
-                  ))
-                }
-              </ul>
-            </div>
-
-            <div class="card flex min-w-0 flex-col gap-1 p-5">
-              <h2 class="card-title"><span class="square" style="background: var(--collapse)"></span>How bad, and why</h2>
-              <p class="text-xs muted">Share of futures whose worst catastrophe reaches each level, by the cause that started it · Lower is better</p>
-              <div class="mt-3 flex flex-col gap-3">
-                {
-                  [2, 3, 4, 5].map((level) => (
-                    <div>
-                      <p class="mb-1 flex justify-between gap-4 text-sm">
-                        <span>Level {level}{level < 5 ? ' or worse' : ''} <span class="muted">· {levelText[level]} · {levelExample[level]}</span></span>
-                        <WhyButton why={`level-${level}`} class="tabular font-semibold">{percent(summary.atLeast[level - 1])}</WhyButton>
-                      </p>
-                      <StackBar scale={Math.max(summary.atLeast[1], 0.0001)} parts={causeIds.map((cause) => ({ label: causeText[cause].name, share: summary.byCause[level - 2][cause], color: causeColors[cause], ink: causeInk[cause] }))} />
-                    </div>
-                  ))
-                }
-              </div>
-              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                {causeIds.map((cause) => <li><span class="square mr-1.5" style={`background: ${causeColors[cause]}`} /><WhyButton why={`cause-${cause}-2`}>{causeText[cause].name} <span class="tabular muted">{percent(summary.byCause[0][cause])}</span></WhyButton></li>)}
-              </ul>
-            </div>
-          </div>
-
-          <div class="card flex min-w-0 flex-col gap-1 p-5">
-            <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Over time</h2>
-            <p class="text-xs muted">Share of futures in which it has happened by each year</p>
-            <div class="mt-3">
-              <TimeChart class="hidden md:block" series={series} firstYear={firstYear} lastYear={lastYear} width={760} height={280} right={172} years={[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100]} />
-              <TimeChart class="md:hidden" series={shortSeries} firstYear={firstYear} lastYear={lastYear} width={340} height={260} right={112} years={[2040, 2060, 2080, 2100]} />
-            </div>
-          </div>
-        </>
-      ) : (
-        <div class="card p-5">
-          <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Jev has not answered yet</h2>
-          <p class="mt-1 text-sm muted">The facts and the questions are ready. The chances appear here once the decision model has read them.</p>
-        </div>
-      )
-    }
-
-    <div class="card flex min-w-0 flex-col gap-1 p-5">
-      <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>What leads to what</h2>
-      <p class="text-xs muted">Jev's chance of the second by 2100 if the first happens before 2050, and if it never does</p>
-      <div class="mt-3 overflow-x-auto">
-        <table class="data" data-sort-columns="text text number number">
-          <thead>
-            <tr><th>If</th><th>Then</th><th class="num">If it happens</th><th class="num">If it does not</th></tr>
-          </thead>
-          <tbody>
-            {
-              linkList.map((link) => {
-                const yes = chance(questionId.link(link.from, link.to, 'yes'))
-                const no = chance(questionId.link(link.from, link.to, 'no'))
-                return (
-                  <tr>
-                    <td class="font-medium">{endName(link.from)}</td>
-                    <td class="font-medium" title={link.label}>{endName(link.to)}</td>
-                    <td class="num">{yes === undefined ? 'Not asked yet' : <WhyButton why={`link-${link.from}-${link.to}`}>{percent(yes)}</WhyButton>}</td>
-                    <td class="num">{no === undefined ? '' : <WhyButton why={`link-${link.from}-${link.to}`}>{percent(no)}</WhyButton>}</td>
-                  </tr>
-                )
-              })
-            }
-          </tbody>
-        </table>
+<Base title="the world to 2100" description="177 countries, simulated year by year to 2100, 10,000 times: how the futures end, what could happen to each country, and what would do the most harm." wide>
+  <div class="plain front">
+    <div class="opening">
+      <div>
+        <h1>What could the world look like in 2100?</h1>
+        <p class="lead">177 countries, simulated year by year, {all.toLocaleString('en-US')} times.</p>
+        <h2 class="small">How the {all.toLocaleString('en-US')} futures end</h2>
+        <p class="grey">One square is 10 futures</p>
+        <svg viewBox="0 0 598 238" role="img" aria-label={parts.map((part) => `${share(part.count)}: ${part.name}`).join('. ')}>
+          {field.map((part) => (
+            <g>
+              <path d={part.squares.map(([x, y]) => `M${x} ${y}h10v10h-10z`).join('')} fill={part.color} />
+              {part.marked && <path d={part.squares.map(([x, y]) => `M${x + 3} ${y + 3}h4v4h-4z`).join('')} fill="#8b1f1a" />}
+            </g>
+          ))}
+        </svg>
+        <ul class="ends">
+          {parts.map((part) => <li><i class:list={[part.marked && 'marked']} style={`background-color:${part.color}`} /><b>{share(part.count)}</b><span>{part.name}{part.gloss !== '' && <small> · {part.gloss}</small>}</span></li>)}
+        </ul>
       </div>
+      <FrontFuture first={first} turns={turns} spots={spots} futures={all} written={books.map((book) => book.seed)} client:load />
     </div>
 
-    <section id="domains" class="scroll-mt-24 pt-6">
-      <h2 class="section-title"><span class="square" style="background: #0b0b0b"></span>Domains</h2>
-      <p class="mb-4 mt-1 text-sm muted">What each rests on, its weakest point first · <a class="underline" href="/domains/">Every domain, ranked</a> · <a class="underline" href="/holders/">Who holds what, on the globe</a></p>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          domainCards.map((card) => (
-            <a href={`/${card.id}/`} class="card flex min-w-0 flex-col gap-1 p-5 hover:bg-[var(--surface-2)]">
-              <h3 class="card-title"><span class="square" style={`background: ${card.meta.color}`}></span>{card.meta.name}</h3>
-              <p class="text-xs muted">{card.meta.line}</p>
-              <p class="mt-3 text-sm">{card.kind === 'enabler' ? 'Weakest point' : 'Largest danger'}: <span class="font-semibold">{card.first}</span></p>
-              <p class="tabular text-sm ink-2">{card.figure}</p>
-              <p class="mt-auto pt-3 text-xs muted">{card.facts} facts from Wikipedia</p>
-            </a>
-          ))
-        }
+    <section>
+      <h2>Every country, from 1960 to 2100</h2>
+      <p class="grey">Income per person · 2021 dollars · each line up is ten times more</p>
+      <ChartKey />
+      <ul class="charts">
+        {largest.map((nation) => <li><a href={nation.path}><span>{nation.name}</span><CountryChart iso3={nation.iso3} track="income" /></a></li>)}
+      </ul>
+      <div class="find-row"><FindCountry id="find-front" /><a class="more" href="/countries/">All {nations.length} countries</a></div>
+    </section>
+
+    <section>
+      <h2>What would do the most harm</h2>
+      <p class="grey">Points of life score the world loses by it in 2100, on average, when it happens</p>
+      <ul class="bars" style="--color:#a8322c">
+        {harms.map((harm) => (
+          <li><span>{harm.name}<small>happens in {Math.round(100 * harm.often)}% of futures</small></span><span class="bar"><i style={`--share:${(harm.lost / harms[0].lost).toFixed(4)}`} />{harm.lost >= 20 ? Math.round(harm.lost) : harm.lost.toFixed(1)}</span></li>
+        ))}
+      </ul>
+      <p class="act"><a class="button" href="/century/hinges/">Remove one, and see what happens instead</a></p>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2>Histories written in 2100</h2>
+        <p class="grey">{capital(inWords(books.length))} of the futures, told by people who lived in them</p>
+        <ul class="books">
+          {shown.map((book) => <li><a href={`/century/future/${book.seed}/`}><b>{book.title}</b><span>{book.says}</span></a></li>)}
+        </ul>
+        <a class="more" href="/century/books/">All of them</a>
+      </div>
+      <div>
+        <h2>One life in one future</h2>
+        <p class="grey">What a person would live through, from birth to old age</p>
+        <form class="life" action="/century/you/">
+          <label>Year of birth<input name="born" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="Year" required title="A year, such as 1998" /></label>
+          <label>Country<select name="in" required><option value="">Choose a country</option>{[...nations].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((nation) => <option value={nation.iso3}>{nation.name}</option>)}</select></label>
+          <button class="button">Follow this life</button>
+        </form>
       </div>
     </section>
-  </div>
-  {whys.map((why) => <WhyPanel why={why} />)}
+
+    <section>
+      <h2>Would it have worked before?</h2>
+      <p class="grey">The simulation started again in {inWords(starts.length)} past years, from {starts[0]} to {starts[starts.length - 1]}, knowing nothing later · {results.length} comparisons</p>
+      <div class="verdict" role="img" aria-label={`Closer than the best simple forecast in ${score.wins} comparisons, level in ${score.level}, further off in ${score.loses}`}>
+        <span style={`flex:${score.wins};background:#1f569f;color:#fff`}>{score.wins}</span><span style={`flex:${score.level};background:#dcdcd6`}>{score.level}</span><span style={`flex:${score.loses};background:#e39a6a`}>{score.loses}</span>
+      </div>
+      <ul class="legend"><li><i style="background:#1f569f" />closer than the best simple forecast</li><li><i style="background:#dcdcd6" />level</li><li><i style="background:#e39a6a" />further off</li></ul>
+      <a class="more" href="/method/">How it works, and where it fails</a>
+    </section>
   </div>
 </Base>

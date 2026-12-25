@@ -4,8 +4,10 @@ import Rungs from '../../../components/divides/Rungs.astro'
 import { DividesMap, type DividesMark } from '../../../components/divides/DividesMap.tsx'
 import { dossiers } from '../../../data/century/files.ts'
 import observations from '../../../data/atlas/observations.json'
+import { pageTitle } from '../../../model/page-title.ts'
 import { dateLabel, rungLabels, trendArrows, worldRows } from '../../../model/century/divides.ts'
 
+const title = pageTitle({ path: '/societies/divides/' })
 const rows = worldRows({ dossiers: dossiers })
 const places = new Map(observations.rows.map((row) => [row.id, row]))
 const marks: DividesMark[] = rows.flatMap(({ iso3, name, href, title, rung, trend }) => {
@@ -21,8 +23,8 @@ const dayAndYear = (date: string): [string, string] => {
 }
 const organizations = rows.reduce((sum, row) => sum + row.organizations, 0)
 ---
-<DividesPage id="" title="Divides · Societies" description="Who acts in each country, what divides them and how far it has gone.">
-  <h1>Who acts, and what divides them</h1>
+<DividesPage id="" title={title} description="Who acts in each country, what divides them and how far it has gone.">
+  <h1>{title}</h1>
   <p class="sub">How far the hottest divide of each country has gone today · {rows.length} countries, {organizations.toLocaleString('en-US')} organizations</p>
   <div class="duo dv-world">
     <div><DividesMap marks={marks} client:load/></div>

@@ -1,0 +1,46 @@
+/* The world, before a country is chosen. */
+.today[data-restoring] .world-start {
+  visibility: hidden;
+}
+.today .world-start h1,
+.today .start-title {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.75rem, 3.8vw, 2.45rem);
+}
+.today .start-title {
+  outline: none;
+}
+.today .world-start > .sub {
+  margin: 0.3rem 0 0.5rem;
+}
+.world-start .start-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin-bottom: 0.6rem;
+}
+.today .start-choice select {
+  width: 15rem;
+  height: 2.75rem;
+  margin: 0;
+}
+.today .start-choice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.world-start .start-field {
+  aspect-ratio: 2;
+  margin-bottom: 4rem;
+  background: #e9f1f3;
+}
+@media (max-width: 760px) {
+  .today .start-choice select {
+    width: 100%;
+    margin-bottom: 0.2rem;
+  }
+  .world-start .start-choice {
+    gap: 0 1.15rem;
+  }
+}

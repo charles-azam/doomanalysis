@@ -1,0 +1,7 @@
+---
+// First inside the page: the document is served on the world, and holds that map back while the country of the address is being restored.
+---
+<script is:inline>
+  if (new URLSearchParams(location.search).has('country'))
+    document.currentScript.closest('.today').setAttribute('data-restoring', '')
+</script>

@@ -41,53 +41,23 @@
 /* While the address asks for another history than the one in the page. */
 .century-wait { display: none; margin-top: 2rem; }
 .century-waits .century-wait { display: block; }
-.century-waits .century-book, .century-waits .century-shelf-note, .century-waits .century-cover figure { visibility: hidden; }
-.century-direct :is(.century-cover, .century-one, .century-days, .century-ways) { display: none; }
+.century-waits .century-book, .century-waits .century-shelf-note { visibility: hidden; }
 
 /* The front: the birth line, and a globe on which the century of the day goes by. */
-.century-cover { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding: 1.2rem 0 2.4rem; }
-.century-cover:not(.open) > div { align-self: stretch; display: grid; }
-.century-cover:not(.open) .mine { display: flex; flex-direction: column; }
-.century-cover figure { position: sticky; top: 4.6rem; }
 /* The globe is drawn by the script: until then its disc holds the place. */
-.century-cover .ball { aspect-ratio: 1; background: radial-gradient(closest-side, #f7f7f5 95.5%, transparent 96%); }
-.century-cover figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .8rem; min-height: 4.1rem; margin-top: .3rem; }
-.century-cover figcaption b { min-width: 1.98em; font-size: 2.45rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; font-variant-numeric: tabular-nums lining-nums; }
-.century-cover figcaption p { padding-top: .2rem; font-size: 1.05rem; line-height: 1.2; }
-.century-cover figcaption .act { white-space: nowrap; }
 .century-main .film { display: inline-flex; align-items: center; justify-content: flex-end; gap: .35rem; min-width: 4rem; min-height: 2.1rem; color: var(--act); font-size: 1rem; line-height: 1; }
 .century-main .film svg { width: .8rem; height: .8rem; fill: currentColor; overflow: visible; }
 .century-main .film:hover { text-decoration: underline; text-underline-offset: .2em; }
-.century-cover .held { white-space: nowrap; }
-.century-cover .whose { margin-bottom: .5rem; font-size: 1.05rem; line-height: 1.3; color: #55554f; }
-.century-cover .whose b { font-weight: 400; color: #111; }
-.century-cover .scale, .century-book .scale { display: flex; flex-wrap: wrap; gap: .1rem .85rem; margin-top: .5rem; font-size: .84rem; color: #55554f; }
-.century-cover .scale li, .century-book .scale li { display: inline-flex; align-items: center; gap: .32rem; }
-.century-cover .scale i, .century-book .scale i { flex: none; width: .62rem; height: .62rem; }
+.century-book .scale { display: flex; flex-wrap: wrap; gap: .1rem .85rem; margin-top: .5rem; font-size: .84rem; color: #55554f; }
+.century-book .scale li { display: inline-flex; align-items: center; gap: .32rem; }
+.century-book .scale i { flex: none; width: .62rem; height: .62rem; }
 .century-main .scale .dark i { background: linear-gradient(90deg, #8fb8ec, #16304f); }
 .century-main .scale .dark.not { visibility: hidden; }
 .century-main .scale i.war { width: 0; height: 0; border: .34rem solid transparent; border-top: 0; border-bottom: .6rem solid #111; }
 .century-main .scale i.ring { width: calc(var(--globe) * .07); height: calc(var(--globe) * .07); margin-block: -.3rem; border: 1.7px solid var(--mark); border-radius: 50%; background: rgb(168 50 44 / .2); }
-.century-cover { --globe: 23rem; }
 .century-book { --high: min(36vh, 19rem); --globe: var(--high); }
-.century-cover .counts { margin-top: .4rem; font-size: .88rem; line-height: 1.35; color: var(--quiet); }
 
 /* One event taken out of one history: a moment of the book as it is, and beside it the same moment without the event. */
-.century-one { margin-bottom: 2.4rem; padding-top: 1.1rem; border-top: 1px solid #111; }
-.century-one > p:not(.grey) { max-width: 46rem; margin-top: .5rem; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
-.century-one > div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: center; gap: 1.4rem clamp(2rem, 5vw, 4rem); margin-top: 1.2rem; }
-.century-one header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .1rem 1.4rem; }
-.century-one h3 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
-.century-one h3 span { background: linear-gradient(var(--mark), var(--mark)) 0 58% / 0 .08em no-repeat; transition: background-size .5s ease-out, color .5s; }
-.century-one.out h3 span { background-size: 100% .08em; color: #70706a; }
-.century-one .go { min-width: 9.5rem; padding: .5rem 1.1rem .55rem; border: 1px solid var(--act); background: var(--act); color: #fff; font-size: 1.12rem; line-height: 1.2; }
-.century-one .go[aria-pressed='true'] { background: none; color: var(--act); }
-.century-one header p { grid-column: 1 / -1; font-size: 1.2rem; line-height: 1.35; color: var(--mark); }
-.century-one.out header p { color: var(--gain); }
-.century-one .both { display: grid; margin-top: .8rem; }
-.century-one blockquote { grid-area: 1 / 1; margin: 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; transition: opacity .45s .15s; }
-.century-one blockquote[aria-hidden='true'] { visibility: hidden; opacity: 0; transition: none; }
-.century-one .both + .grey { margin-top: .9rem; font-size: 1rem; line-height: 1.45; }
 /* The way to the game of 2000. */
 .century-play { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: center; gap: 1.8rem; margin: 2.4rem 0; padding: .9rem 0; border-top: 1px solid #111; }
 .century-play b { display: block; font-size: 1.45rem; font-weight: 400; line-height: 1.22; text-wrap: balance; }
@@ -96,7 +66,7 @@
 .century-play:hover .go { background: #014a43; }
 .century-play .sea { fill: #fff; }
 .century-play .defined { position: absolute; }
-.century-one .act, .century-ways .act, .century-book .next .act { white-space: nowrap; }
+.century-book .next .act { white-space: nowrap; }
 /* A small still world (pictures/World.tsx). */
 .world { display: block; width: 100%; height: auto; }
 .world path { stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
@@ -105,17 +75,7 @@
 .world .rim { fill: none; stroke: #c9c9c4; stroke-width: 1.4; }
 
 /* Where a stranger begins: one history with its first sentence set large, two beside it, and a short one. */
-.century-ways { margin: 3.4rem 0 2.6rem; padding-top: 1.1rem; border-top: 1px solid #111; }
-.century-ways ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem clamp(1.6rem, 4vw, 3.4rem); margin: 1.1rem 0 1.8rem; }
-.century-ways a:not(.act) { display: block; }
-.century-ways .kind { font-style: italic; font-size: 1rem; }
-.century-ways b { display: block; margin: .1rem 0 .5rem; color: var(--act); font-size: 1.6rem; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
-.century-ways .lead { display: block; font-size: 1.14rem; line-height: 1.45; text-wrap: pretty; }
-.century-ways a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
-.century-ways .grey { margin-top: .55rem; font-size: 1rem; line-height: 1.45; }
-.century-ways > p { font-size: 1.14rem; line-height: 1.45; }
 /* Under the book of the day: the one before it and the one after. */
-.century-days { margin-top: 2.6rem; padding-top: .8rem; border-top: 1px solid var(--hair); font-size: 1.14rem; line-height: 1.45; }
 
 /* The first lines of a life, on the front and at the head of a book. */
 .mine .go { display: inline-block; padding: .62rem 1.15rem .68rem; background: var(--act); color: #fff; font-size: 1.3rem; line-height: 1.2; text-align: left; transition: background-color .15s; }
@@ -123,21 +83,12 @@
 .mine .go:disabled { opacity: .75; cursor: default; }
 .mine .you-ask { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.2rem; }
 .mine .you-ask p { line-height: 1.35; }
-.mine.front h1 { max-width: 31rem; font-size: 1.45rem; line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
-.mine.front .you-ask { display: block; margin-top: 1.3rem; }
-.mine.front .you-ask p { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
-.mine.front .you-blank { text-decoration-thickness: 2px; text-underline-offset: .14em; }
-.mine.front .you-ask .go { margin-top: 1.6rem; font-size: 1.5rem; }
-.mine.front .you-lack { margin-top: .7rem; font-size: 1.2rem; }
 /* How a history begins, at the foot of the first screen. */
 .mine .opens { display: block; max-width: 44rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #111; }
 .mine .opens span { display: block; font-size: 1.55rem; line-height: 1.32; letter-spacing: -.005em; text-wrap: pretty; }
 .mine .opens small { display: block; margin-top: .55rem; font-size: 1.05rem; line-height: 1.4; color: #55554f; }
 .mine .opens b { font-weight: 400; color: var(--act); }
 .mine .opens:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-.mine.front.open .you-ask { margin-top: .5rem; }
-.mine.front.open .you-ask p { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
-.mine.front.open h1 { display: none; }
 .mine .life { max-width: 42rem; margin-top: .5rem; font-size: 1.12rem; line-height: 1.42; }
 .mine .life:focus { outline: none; }
 .mine .life > .grey { font-size: 1rem; }
@@ -162,16 +113,10 @@
 .mine .life .elsewhere { margin-bottom: .9rem; border-top-color: #111; }
 .mine .life .elsewhere .act { font-size: .95rem; white-space: nowrap; }
 .mine .you-strange { font-size: 1.2rem; line-height: 1.4; color: #111; }
-.mine.front .you-ask .you-strange { margin-top: .9rem; font-size: 1.2rem; line-height: 1.4; letter-spacing: 0; }
 .mine .life .fresh .age b { color: var(--gain); }
 .mine .ways { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 1rem; }
 .mine .ways + .ways { margin-top: .4rem; }
-.century-cover ~ .century-book { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid #111; }
 /* The folded book: its last lines fade, and the button stands where they go on. */
-.century-book .read-on { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; margin-top: 1.6rem; }
-.century-book .read-on .go { padding: .55rem 1.6rem .62rem; background: var(--act); color: #fff; font-size: 1.3rem; line-height: 1.2; }
-.century-book .read-on .go:hover { background: #014a43; }
-.century-book .read-on span { font-size: 1.05rem; color: #55554f; }
 @media (prefers-reduced-motion: no-preference) {
   .mine .life li { animation: told .45s both; animation-delay: calc(var(--at) * 70ms); }
   .mine .life li.cut { animation-delay: 0ms; }
@@ -524,7 +469,7 @@
   .century-book .tools { order: 2; margin-top: 1.3rem; }
   .century-book article > .mine { order: 3; }
   .century-book .room { order: 4; margin-top: 1.2rem; }
-  .century-book article > section:not(.mine), .century-book .shortened, .century-book .read-on, .century-book .last { order: 5; }
+  .century-book article > section:not(.mine), .century-book .shortened, .century-book .last { order: 5; }
   .century-book footer { order: 6; margin-top: 2.4rem; }
   .century-book footer > :first-child { margin-top: 0; }
   .century-book .twice { scroll-margin-top: 7.4rem; }
@@ -535,7 +480,6 @@
   .century-book .beside { position: relative; top: auto; z-index: 5; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0 .9rem; margin: 0 calc(50% - 50vw); padding: .5rem calc(50vw - 50%) .5rem; background: #fff; border-bottom: 1px solid var(--hair); }
   .century-book .beside.away { position: fixed; top: 3rem; left: 0; right: 0; margin: 0; padding-inline: 1rem; }
   .century-book { --globe: 11.5rem; }
-  .century-cover { --globe: 17rem; }
   /* Room for the way to a country under the button of the film, a thumb apart. */
   .century-book .sky { height: 12.8rem; }
   .century-book .sky figure { width: 11.5rem; margin: 0; }
@@ -562,7 +506,7 @@
   .century-book .tiny .said span { display: none; }
   .century-book .tiny .said { height: auto; padding: 0; font-size: .92rem; -webkit-line-clamp: 2; }
   .century-book .tiny .film { position: relative; z-index: 2; justify-content: flex-end; min-width: 3.9rem; }
-  .century-book .widen, .century-cover .widen { position: absolute; inset: 0; z-index: 1; }
+  .century-book .widen { position: absolute; inset: 0; z-index: 1; }
   .century-book nav.chapters { display: none; }
   .century-book .figures { display: contents; }
   .century-book .quoted { position: static; order: 1; grid-column: 1 / -1; min-height: 4rem; margin-top: .6rem; }
@@ -588,41 +532,11 @@
   .century-book header .title { font-size: 2rem; margin: .25rem 0 .4rem; }
   .century-book .opening { margin-top: 1rem; }
   .century-book .mine .you-ask { font-size: 1.2rem; }
-  .century-cover { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: .2rem 0 1rem; }
-  .century-cover figure { position: static; }
-  .century-cover .ball { width: min(100%, 17rem); margin-inline: auto; }
   /* The line of the film over the whole width, with room for two lines: nothing below moves. */
-  .century-cover:not(.open) figcaption { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 .8rem; min-height: 5.4rem; }
-  .century-cover:not(.open) figcaption p { grid-area: 2 / 1 / auto / -1; align-self: start; min-height: 2.8rem; }
-  .century-cover .film { grid-area: 1 / 2; justify-self: end; min-height: 2.75rem; }
   /* Once a life is open the globe is a small one over it, as in the book. */
-  .century-cover.open { gap: .8rem; }
-  .century-cover.open figure { order: -1; position: sticky; top: 3rem; z-index: 5; display: flex; align-items: center; gap: 1rem; width: auto; margin: -.2rem calc(50% - 50vw) 0; padding: 3px calc(50vw - 50%) 4px; background: #fff; border-bottom: 1px solid var(--hair); }
-  .century-cover.open .ball { flex: none; width: 52px; }
-  .century-cover.open figcaption { grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 0; margin: 0; }
-  .century-cover.open figcaption b { min-width: 0; font-size: 1.6rem; }
-  .century-cover.open figcaption p { padding: 0; font-size: .92rem; }
-  .century-cover.open .wide .ball { width: 11.5rem; }
-  .century-cover.open .wide figcaption { display: block; }
-  .century-cover.open .wide figcaption b { display: block; font-size: 2.45rem; }
-  .century-cover.open .scale, .century-cover.open .counts, .century-cover.open .whose { display: none; }
-  .century-one { margin-bottom: 1.8rem; }
-  .century-one > div { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-  .century-one > div > .world { width: 11rem; margin-inline: auto; }
-  .century-one header { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
-  .century-one h3 { font-size: 1.45rem; }
-  .century-one .go { order: 3; min-height: 2.75rem; }
-  .century-one header p { font-size: 1.1rem; }
-  .century-one blockquote { font-size: 1.14rem; }
   .century-play { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; margin-bottom: 1.8rem; }
   .century-play b { font-size: 1.3rem; }
   .century-play .go { grid-column: 1 / -1; padding: .7rem 0 .75rem; text-align: center; }
-  .century-one .act { white-space: normal; }
-  .century-ways { margin: 2.6rem 0 1.8rem; }
-  .century-ways ul { grid-template-columns: minmax(0, 1fr); }
-  .mine.front h1 { font-size: 1.2rem; }
-  .mine.front .you-ask { margin-top: .8rem; }
-  .mine.front .you-ask .go { margin-top: 1.1rem; font-size: 1.35rem; }
   .mine .opens { margin-top: 1.2rem; padding-top: .7rem; }
   .mine .opens span { font-size: 1.2rem; }
   .mine .opens small { margin-top: .35rem; font-size: 1rem; }

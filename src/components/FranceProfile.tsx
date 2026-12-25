@@ -349,7 +349,7 @@ function Capacity({ data }: { data: Account }) {
       <section>
         <div className="fr-cap">
           <h3>Resources & production</h3>
-          <a href="/industries/">Industries →</a>
+          <a href="/industries/">Industry by industry →</a>
         </div>
         <div className="fr-output fr-head" role="group" aria-label="Sort resources and production">
           {production.headers}
@@ -399,7 +399,7 @@ export function FranceProfile({ state }: { state?: Account | null }) {
       <Energy />
       {state && <Capacity data={state} />}
       <details className="notes">
-        <summary>Economic profile · Sources & definitions</summary>
+        <summary>Sources & definitions</summary>
         <p>
           <a href={accounts}>INSEE national accounts</a> · <a href={workbook}>Tables 6.201 and 6.202</a> · 2005–2025.
           Share = branch value added ÷ national value added at current prices. The chart indexes each branch’s

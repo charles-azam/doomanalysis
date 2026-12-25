@@ -2,16 +2,13 @@
   font-variant-numeric: tabular-nums;
 }
 .today .atlas-desk [id] {
-  scroll-margin-top: 9rem;
+  scroll-margin-top: var(--above);
 }
 .desk-return {
   margin: 2rem 0;
   font-size: 0.95rem;
 }
 @media (max-width: 767px) {
-  .today .atlas-desk [id] {
-    scroll-margin-top: 11rem;
-  }
   .desk-return {
     font-size: 0.87rem;
   }

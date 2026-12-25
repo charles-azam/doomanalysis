@@ -43,7 +43,7 @@ test('The ranges of the world, as wide as the past starts ask for: a made-up set
   // The starts of 1980 and 1985 had learned no widths, so the page takes its factors from the later five alone.
   const taught = ready({ starts: past }), rows = stretches({ starts: taught })
   assert.deepEqual(taught.map((start) => start.from), [1990, 1995, 2000, 2005, 2010])
-  assert.match(readFileSync('src/pages/century/method.astro', 'utf8'), /stretches\(\{ starts: ready\(/)
+  assert.match(readFileSync('src/pages/method.astro', 'utf8'), /stretches\(\{ starts: ready\(/)
   assert.ok(['people', 'income', 'life', 'births', 'child', 'carbon', 'conflict', 'war'].every((id) => rows.some((row) => row.id === id)))
   for (const row of rows) {
     const cases = taught.flatMap((start) => start.paths.filter((path) => path.id === row.id).flatMap((path) => path.truth.slice(1).map((truth, k) => ({ truth: truth, range: [path.low[k + 1], path.middle[k + 1], path.high[k + 1]] as const }))))
@@ -90,5 +90,5 @@ test('Wherever the share that the ranges held is told, violence is counted apart
   // The files a reader opens.
   const guide = readFileSync('research/century/engine.md', 'utf8')
   assert.ok(guide.includes(`fell outside their 80% range, where ${violence.due} would be right`) && guide.includes(`Of the other totals ${rest.out} of ${rest.of} did`), 'the first page of the guide gives both counts')
-  for (const file of ['research/century/engine.md', 'research/century/next.md', 'research/century/replay.md', 'research/century/fresh.md', 'src/pages/century/method.astro', 'src/pages/century/2000.astro']) assert.doesNotMatch(readFileSync(file, 'utf8'), pooled, `${file} counts violence and the rest together`)
+  for (const file of ['research/century/engine.md', 'research/century/next.md', 'research/century/replay.md', 'research/century/fresh.md', 'src/pages/method.astro', 'src/pages/century/2000.astro']) assert.doesNotMatch(readFileSync(file, 'utf8'), pooled, `${file} counts violence and the rest together`)
 })

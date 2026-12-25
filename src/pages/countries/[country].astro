@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro'
+import ChartKey from '../../components/ChartKey.astro'
+import CountryChart from '../../components/CountryChart.astro'
+import FindCountry from '../../components/FindCountry.astro'
+import '../../styles/plain.css'
+import '../../styles/country-page.css'
+import { economies } from '../../data/atlas/france-economy.ts'
+import { goodsNames } from '../../data/atlas/goods-names.ts'
+import officialNames from '../../data/atlas/product-names.json'
+import observations from '../../data/atlas/observations.json'
+import { ahead, inSentence, nations, type Nation } from '../../data/century/nations.ts'
+import { dossiers } from '../../data/century/files.ts'
+import openings from '../../data/century/openings.json'
+import { percentOf, quarrelsOf, risksOf } from '../../data/century/risks.ts'
+import { slugOf } from '../../model/country-path.ts'
+import { dividesPath } from '../../model/century/divides.ts'
+import { subjects } from '../../model/subjects.ts'
+import { baci, productYear } from '../../model/trade-products.ts'
+
+export function getStaticPaths() {
+  const accounts = economies(nations.map((nation) => nation.iso3))
+  return nations.map((nation) => {
+    const sold = [...(accounts.get(nation.iso3)?.goods ?? [])].filter((good) => good.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, 5)
+    return { params: { country: slugOf({ name: nation.name }) }, props: { nation: nation, sold: sold.map((good) => ({ code: good.code, value: good.sold, client: good.client?.id ?? '' })) } }
+  })
+}
+type Props = { nation: Nation; sold: { code: string; value: number; client: string }[] }
+const { nation, sold } = Astro.props
+const { iso3, name } = nation, here = inSentence({ name: name })
+const dossier = dossiers.find((entry) => entry.iso3 === iso3)!, opening = (openings as Record<string, string>)[iso3]
+const risks = risksOf({ dossier: dossier }), top = Math.max(...risks.map((risk) => risk.share)), quarrels = quarrelsOf({ dossier: dossier, most: 5 })
+const names = new Map(observations.rows.map((row) => [row.id, row.name])), titles = officialNames as Record<string, string>
+const goods = sold.map((good) => ({ name: goodsNames[good.code] ?? titles[good.code] ?? good.code, value: good.value, client: names.get(good.client) ?? '' }))
+/** Millions for a country whose first good sells for less than a billion. */
+const unit = (goods[0]?.value ?? 0) >= 1e9 ? { name: 'Billion', size: 1e9 } : { name: 'Million', size: 1e6 }
+const amount = (value: number): string => { const count = value / unit.size; return count >= 10 ? Math.round(count).toLocaleString('en-US') : count >= 0.05 ? count.toFixed(1) : 'under 0.1' }
+/** The subjects that can be opened on one country: people, power, trade and land. */
+const statistics = subjects.flatMap((subject) => { const page = subject.pages.find(({ href }) => /^\/(societies|economy|planet)\//.test(href)); return page === undefined || subject.title === 'What divides each country' ? [] : [{ title: subject.title, href: `${page.href}?country=${iso3}` }] })
+const parts: [string, string][] = [['Past and future', '#past'], ['What could happen', '#risks'], ['What divides it', '#divides'], ['What it sells', '#sells'], ['Every statistic', '#statistics']]
+---
+
+<Base title={`${name}, 1960 to 2100`} description={`${name}: income and life expectancy since 1960 and in ${ahead.futures.toLocaleString('en-US')} simulated futures, what could happen by 2100 and what divides it today.`} wide>
+  <div class="plain country-page">
+    <div class="top"><h1>{name}</h1><FindCountry id="change" label="Change country" /></div>
+    <p class="lead">{opening}</p>
+    <nav aria-label="On this page">{parts.filter(([, to]) => to !== '#sells' || goods.length > 0).map(([title, to]) => <a href={to}>{title}</a>)}</nav>
+
+    <section id="past">
+      <h2>Income per person</h2>
+      <p class="grey">2021 dollars · each line up is ten times more</p>
+      <ChartKey />
+      <CountryChart iso3={iso3} track="income" big />
+      <div class="two">
+        <div><h3>Life expectancy</h3><p class="grey">Years, for a child born in that year</p><CountryChart iso3={iso3} track="life" /></div>
+        <div><h3>People</h3><p class="grey">Millions</p><CountryChart iso3={iso3} track="people" /></div>
+      </div>
+    </section>
+
+    <section id="risks">
+      <h2>What could happen to it by 2100</h2>
+      <p class="grey">Share of {ahead.futures.toLocaleString('en-US')} futures in which it happens at least once, from 2027</p>
+      <ul class="bars">
+        {risks.map((risk) => <li><span>{risk.name}{risk.gloss !== undefined && <small>{risk.gloss}</small>}</span><span class="bar"><i style={`--share:${(risk.share / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} />{percentOf({ share: risk.share })}</span></li>)}
+      </ul>
+    </section>
+
+    <section id="divides">
+      <h2>What divides it today</h2>
+      <p class="grey">With the share of futures in which it turns into fighting</p>
+      <ul class="divides">
+        {quarrels.shown.map((quarrel) => (
+          <li><div><a href={`${dividesPath({ iso3: iso3 })}#${quarrel.anchor}`}>{quarrel.title}</a><small>{quarrel.sides.join(' · ')}</small></div><b>{quarrel.share === null ? 'fighting now' : percentOf({ share: quarrel.share })}</b></li>
+        ))}
+      </ul>
+      <a class="more" href={dividesPath({ iso3: iso3 })}>All {quarrels.all}, with their sources</a>
+    </section>
+
+    <section id="sells" class="two">
+      {goods.length > 0 && (
+        <div>
+          <h2>What it sells abroad</h2>
+          <p class="grey">{unit.name} dollars, {productYear} · its largest customer · <a href={baci}>CEPII, BACI</a></p>
+          <ul class="goods">
+            {goods.map((good) => <li><span>{good.name}</span><small>{good.client}</small><span class="bar"><i style={`--share:${(good.value / goods[0].value).toFixed(4)}`} />{amount(good.value)}</span></li>)}
+          </ul>
+          <a class="more" href={`/economy/?country=${iso3}`}>All its trade and its partners</a>
+        </div>
+      )}
+      <div>
+        <h2>One life in {here}</h2>
+        <p class="grey">What a person would live through in one of the futures</p>
+        <form class="life" action="/century/you/">
+          <input type="hidden" name="in" value={iso3} />
+          <label>Year of birth<input name="born" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="Year" required title="A year, such as 1998" /></label>
+          <button class="button">Follow this life</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="statistics">
+      <h2>Every statistic, 1960 to today</h2>
+      <ul class="links">{statistics.map((entry) => <li><a class="more" href={entry.href}>{entry.title}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

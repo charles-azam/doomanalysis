@@ -32,7 +32,7 @@
   border: 0;
   border-radius: 0;
   cursor: pointer;
-  scroll-margin-block: 9rem 3rem;
+  scroll-margin-block: var(--above) 3rem;
 }
 .peru .peru-strip button:is(:hover, [aria-pressed='true']) {
   box-shadow:
@@ -174,7 +174,6 @@
 @media (max-width: 620px) {
   .peru .peru-strip button {
     height: 1.43rem;
-    scroll-margin-block: 12rem 3rem;
   }
   .peru .peru-share {
     grid-template-columns: 1fr;

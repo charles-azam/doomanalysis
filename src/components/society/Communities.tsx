@@ -166,7 +166,7 @@ export default function Communities(desk: DeskProps) {
           <a href={'/societies/?country=' + desk.id + '#age-profile'}>Age structure →</a>
           {published.includes('migration') && <a href={registration.href}>{registration.label} →</a>}
           {published.includes('politics') && (
-            <a href={'/societies/politics/?country=' + desk.id}>Political representation →</a>
+            <a href={'/societies/politics/?country=' + desk.id}>Elections and parties →</a>
           )}
         </div>
         <div className="community-links">

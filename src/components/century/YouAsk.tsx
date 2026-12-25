@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { countryHere } from './youWhere.ts'
 import { called, isRole, type Role } from '../../model/century/life-people.ts'
 import { bornFrom, bornTo } from '../../model/century/life.ts'
 import '../../styles/century-ask.css'
@@ -117,7 +116,6 @@ export function Country({ iso3, countries, change, needed = false, quiet = false
 /** What stands over a life that somebody sent: the reader's own birth, for both lives to be read side by side. */
 export function AndYou({ countries, busy, onRead }: { countries: [string, string][]; busy: boolean; onRead: (who: { born: number; iso3: string }) => void }) {
   const [born, setBorn] = useState<number | null>(null), [iso3, setIso3] = useState<string | null>(null)
-  useEffect(() => { const here = countryHere(); if (here !== null && countries.some(([id]) => id === here)) setIso3(here) }, [countries])
   const read = (): void => { if (born !== null && iso3 !== null) onRead({ born: born, iso3: iso3 }) }
   return (
     <div className="you-both-ask" onKeyDown={(event) => { if (event.key === 'Enter' && event.target instanceof HTMLInputElement) { event.preventDefault(); read() } }}>

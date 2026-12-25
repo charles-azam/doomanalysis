@@ -7,7 +7,6 @@ import { changeOf, felt, heldBy, nameOf, type Change } from '../src/components/c
 import { elsewhereOf } from '../src/components/century/elsewhere.ts'
 import { agesOf, inTurn, killerOf, linesOf, nextCut, sinceDealt, takeable, unmoved, versionsFrom, type Line, type Version } from '../src/components/century/versions.ts'
 import { addressOf, calledPast } from '../src/components/century/youPast.ts'
-import { countryHere } from '../src/components/century/youWhere.ts'
 import { century } from '../src/model/century/engine.ts'
 import { missingOf, questionOf } from '../src/model/century/life-ask.ts'
 import { bornFrom, bornTo, isTelling, type Person } from '../src/model/century/life.ts'
@@ -42,7 +41,7 @@ function changed({ people, seeds, each }: { people: Person[]; seeds: number[]; e
   return taken
 }
 
-test('a life on the front page is told in order, and each event taken out is struck, is gone from the century and leaves room for the next', () => {
+test('a life beside a history is told in order, and each event taken out is struck, is gone from the century and leaves room for the next', () => {
   const people = [{ born: 1991, iso3: 'COL' }, { born: 1950, iso3: 'JPN' }, { born: 2030, iso3: 'NGA' }]
   // The history the front page opens on, and one that no hand has written.
   const [shortest] = writtenBooks().sort((a, b) => minutesOf({ book: a }) - minutesOf({ book: b }))
@@ -224,18 +223,6 @@ test('every event that can be taken out has a question of its own, and a name fo
     asked.add(event.type)
   }
   assert.ok(asked.size >= 18, [...asked].join(', '))
-})
-
-test('the clock of a reader gives their country, and no country where there is none', () => {
-  const told = Intl.DateTimeFormat
-  const at = (timeZone: string): string | null => {
-    Intl.DateTimeFormat = Object.assign(() => ({ resolvedOptions: () => ({ timeZone: timeZone }) }), told) as unknown as typeof Intl.DateTimeFormat
-    const here = countryHere()
-    Intl.DateTimeFormat = told
-    return here
-  }
-  const zones = { 'Europe/Paris': 'FRA', 'America/Bogota': 'COL', 'Asia/Calcutta': 'IND', 'Asia/Kolkata': 'IND', 'Europe/Kiev': 'UKR', 'America/Argentina/Buenos_Aires': 'ARG', 'America/Indiana/Knox': 'USA', 'Africa/Asmera': 'ERI', 'Atlantic/Reykjavik': 'ISL', UTC: null, 'Etc/GMT+3': null, 'Europe/Monaco': null }
-  for (const [zone, iso3] of Object.entries(zones)) assert.equal(at(zone), iso3, zone)
 })
 
 test('the address of a life opens that life, in the same words, and a past life is named by what was changed in it', () => {

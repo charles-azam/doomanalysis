@@ -1,31 +1,74 @@
 # Doom Analysis
 
-[Handoff for the next session](HANDOFF.md) · [Research methods](research/methodology.md) · [Forecasting agenda](research/forecasting/README.md) · [Research archive](research/README.md)
+[Start here to work on it](HANDOFF.md) · [Research methods](research/methodology.md) · [Research index](research/README.md)
 
-[World](https://doomanalysis.com/world/) explores countries since 1960, trade, natural resources and societies.
-[Industries](https://doomanalysis.com/industries/) follows products through the processes and companies that make them.
-[Futures](https://doomanalysis.com/) is the existing Wikipedia and Jev simulation through 2100.
-[Century](https://doomanalysis.com/century/) simulates 177 countries to 2100 and tells each run as a history written in 2100. It is a separate model.
-The present-day research has separate sources and does not change the probabilities in Futures.
+What could the world look like in 2100, and what does it look like today? The site answers the first question with Century,
+a simulation of 177 countries run 10,000 times, and the second with an atlas of countries, trade, industries and resources.
 
-An Astro site, deployed to `doomanalysis.com` as a Cloudflare Worker (named `doom`) that serves the static build.
-`www.doomanalysis.com` and the original `doom.charlesazam.com` redirect there, and so do the addresses of v0.3
-(`worker/index.ts`). Before working on it, read `AGENTS.md`: the owner's decisions, the page rules and what is open.
+It is an Astro site at [doomanalysis.com](https://doomanalysis.com/), served as static files by a Cloudflare Worker named `doom`.
+`www.doomanalysis.com` and `doom.charlesazam.com` redirect there. So do the addresses of retired pages (`worker/index.ts`).
 
-**Deploys go through Git.** Cloudflare Workers Builds deploys `main` to production. Contributors with write access merge
-into `main` themselves once the checks pass; never run `wrangler deploy` by hand, the next Git build would overwrite it.
-With 2 GB for Node the build runs out of memory, so `npm run build` asks for 4 GB. Cloudflare’s build machine has 8.
+## The pages
+
+| Menu | Addresses | What they show |
+|---|---|---|
+| The future | `/`, `/century/`, `/century/books/`, `/century/you/`, `/century/hinges/`, `/century/2000/` | How the simulated futures end, one century read as a history, twenty written histories, one life, what an event changes, and a guess tested on the past |
+| Countries | `/countries/`, `/countries/<name>/` | One page per country of the simulation: today and the range of its futures |
+| Today | `/today/`, `/world/`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One list of subjects under seven headings, then the atlas and the industry pages |
+| Method | `/method/` | How a century is simulated, how it did on the past, what is judged and what is left out |
+
+The menu is in `src/model/site-navigation.ts`, the list of subjects in `src/model/subjects.ts`, the frame of every page in
+`src/layouts/Base.astro`. The address of a country comes from `slugOf` in `src/model/country-path.ts`.
+
+## Run it
 
 ```bash
-npm ci             # use the committed lockfile with Node 24
-npm run dev        # http://localhost:4321, the real answers only
-npm run dev:mock   # http://localhost:4322, made-up answers under a red banner, to work on the pages
+npm ci                          # use the committed lockfile with Node 24
+npm run dev                     # http://localhost:4321
 ```
+
+Before merging:
+
+```bash
+npx astro sync                  # types, on a new checkout
+npm test                        # end-to-end on mock data, then checks on the committed data
+npx tsc --noEmit
+npm run build
+npx wrangler deploy --dry-run   # check the deploy without deploying
+```
+
+**Deploys go through Git.** Cloudflare Workers Builds deploys `main` to production. Contributors with write access merge
+into `main` themselves once the checks pass. Never run `wrangler deploy` by hand: the next Git build would overwrite it.
+The build needs 4 GB for Node, which `npm run build` asks for.
+
+The build reads committed data only. It downloads nothing and calls no paid provider. It ends by reading the head of every page
+(`src/integrations/page-heads.ts`). It stops on a missing or repeated title or description, a description of 160 characters
+or more, a wrong canonical address or a missing picture, then writes `/sitemap.xml`. The pictures shown beside shared links are
+in `public/share/`, with their alt texts in `src/data/share.ts`. `npm run pictures` redraws them from the committed data.
+
+## The Century simulation
+
+`/century/` runs in the reader's browser from committed data. [The engine](research/century/engine.md) says what is fitted, what is published and what is judged.
+
+| Command | What it does |
+|---|---|
+| `npm run century:check` | Checks every country file, every telling and every written history against its rules |
+| `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
+| `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
+| `node --experimental-strip-types scripts/century/countries.ts` | Runs all the futures again and writes the ranges and dangers of the country pages, `ahead.json` |
+| `node --experimental-strip-types scripts/century/replay.ts --runs 1000 --write` | Starts the engine in 1980, 1985 and every fifth year to 2010 and scores it against what happened and simple rules |
+| `node --experimental-strip-types scripts/century/bets.ts` | Writes the forecasts for 2027 to 2029, to be checked in 2030. It refuses once 2027 has begun |
+| `node --experimental-strip-types scripts/century/guide.ts` | Writes the numbers of the engine guide from the data files and the code. To run last; `--check` only compares |
+
+Data derived from others keep the terms of their source, some of them non-commercial: [the sources, their terms and how to cite them](research/century/data.md#terms-and-citations).
+
+A change of the engine or of a country file changes every future. Rebuild in the order given in [the engine guide](research/century/engine.md)
+and read `npm test`: it plays the written histories again and compares them with the committed files.
 
 ## World atlas and industries
 
 The atlas at `/world/` compares annual country indicators. `/economy/` maps trading partners and shows national and bilateral product balances. Both use the committed data in
-`src/data/atlas/`. The previous country simulation remains at `/country-futures/`.
+`src/data/atlas/`.
 Run `npm run atlas -- --refresh` to update the snapshot from World Bank indicators, the World Happiness
 Report workbook and IMF IMTS. Downloads use curl and unzip. Set `ATLAS_CACHE` to reuse a local directory
 of raw inputs with `npm run atlas`. Update the year range, workbook edition and IMF query together.
@@ -132,27 +175,30 @@ The [coverage guides](research/README.md#the-present-world) document the Planet 
 geographic boundaries, reuse notices, cache requirements and reproduction checks. Those datasets have
 their own scripts under `scripts/earth/`, `scripts/resources/`, `scripts/society/` and `scripts/relations/`.
 
-## The Century simulation
+## Who controls each step: quotes from Wikipedia
 
-`/century/` runs in the reader's browser from committed data. [The engine](research/century/engine.md) says what is fitted, what is published and what is judged.
+Nine files in `src/data/chains/` hold figures quoted word for word from English Wikipedia, each at a pinned revision. Shares and
+ratios are formulas on those figures (`src/model/chain.ts`). `src/data/world/tables.json` holds the whole table behind a box whose
+largest holder is quoted from a table row, and the company tables of `src/data/world/extra-tables.ts`.
+The industry pages read both. The rankings of `src/data/atlas/holders.json` are made from them.
 
-| Command | What it does |
-|---|---|
-| `npm run century:check` | Checks every country file, every telling and every written history against its rules |
-| `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
-| `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
-| `node --experimental-strip-types scripts/century/replay.ts --runs 1000 --write` | Starts the engine in 1980, 1985 and every fifth year to 2010 and scores it against what happened and simple rules |
-| `node --experimental-strip-types scripts/century/bets.ts` | Writes the forecasts for 2027 to 2029, to be checked in 2030. It refuses once 2027 has begun |
-| `node --experimental-strip-types scripts/century/guide.ts` | Writes the numbers of the engine guide from the data files and the code. To run last; `--check` only compares |
+```bash
+npm run wiki -- search "copper production by country"
+npm run wiki -- read "Copper"              # the article as plain text, cached under research/v0.4/wikipedia/ (not in Git)
+npm run chain -- src/data/chains/*.json    # every quote at its revision, every formula
+npm run facts                              # which quotes has Wikipedia changed since?
+npm run tables                             # read the tables again into src/data/world/tables.json
+node --experimental-strip-types scripts/atlas-holders.ts    # rebuild holders.json from the two
+```
 
-Data derived from others keep the terms of their source, some of them non-commercial: [the sources, their terms and how to cite them](research/century/data.md#terms-and-citations).
+A quote may be edited by hand only as a copy from Wikipedia, and `npm run chain` must accept the file. Never edit `tables.json` by hand.
+[What the research of each chain left unsure](research/README.md#the-chains) is kept with the instructions it followed.
 
-A change of the engine or of a country file changes every future. Rebuild in the order given in [the engine guide](research/century/engine.md)
-and read `npm test`: it plays the written histories again and compares them with the committed files.
+`src/data/world/alliances.json` is the list of military alliances of one pinned revision. `scripts/century/pairs.py` reads it.
 
 ## Industry diagrams and technology research
 
-The industry directory and search share `src/data/atlas/industry-index.ts`.
+The industries and the words that find them in the search are in `src/model/subjects.ts`.
 Individual comparison pages use the series above, sector studies and selected pinned Wikipedia tables.
 `src/data/atlas/industries.ts` supplies the older sector summaries. The interactive diagrams have a
 [separate route registry](src/data/production/index.ts). Follow [the route guide](research/methodology.md#adding-or-revising-one-route)
@@ -174,99 +220,10 @@ Four scenarios separate gains in unaided work per shift from
 factory expansion. The page, Markdown calculations and annual JSON series share the sources
 in `src/data/robotics.ts` and the projections in `src/model/robotics-research.ts`. Fleet arithmetic lives in
 `src/model/robotics.ts`. Keep the reporting period, source links and review date together when updating the data.
-Research sources and scenarios do not enter the forecast pipeline below.
 
-## Published forecast layers
+## What was retired
 
-The forecast tagline is “P(doom), based on Wikipedia and Jev.” The details below describe the current
-published model. [Successor research](research/forecasting/README.md) is a proposal for discussion.
-
-1. **Facts** (`src/data/chains/<id>.json`): nine chains of boxes. Every figure is a sentence or a table row quoted
-   word for word from English Wikipedia at a pinned revision. Shares and ratios are formulas on those figures,
-   evaluated by `src/model/chain.ts`, which also ranks the boxes. `src/data/outside.ts` holds the one source that is
-   not Wikipedia.
-2. **Questions** (`src/data/questions.ts`): what is put to the decision model, and the links between domains.
-   `src/model/ask.ts` builds each request (every quote of the chains the question names, the computed figures,
-   what to take as given) in three forms.
-3. **Answers** (`src/data/answers/jev.json`): what Jev answered, per question and per form. Written by `npm run judge`.
-   `src/model/assemble.ts` arranges them for the simulation; it splits the danger levels, asked for all causes at
-   once, between the causes.
-4. **Futures** (`src/model/futures.ts`, `src/data/model.json`): the simulation of 100,000 futures to 2100 built from
-   the answers, and its summary. Written by `npm run simulate`. The browser draws single futures with the same code.
-5. **Tables** (`src/data/world/tables.json`): the whole Wikipedia table behind each box whose largest holder is
-   quoted from a table row, and the company tables named in `src/data/world/extra-tables.ts`, read at their pinned
-   revisions by `npm run tables` (`src/model/tables.ts`). The same command reads Wikipedia's country lists
-   (`src/data/world/country-tables.ts`) into `src/data/world/countries.json`.
-6. **Places** (`src/data/place-questions.ts`, `src/data/answers/places.json`, `src/model/dress.ts`): where each
-   catastrophe starts, and how a woman of the low or middle class lives in each country today and in 2100, asked
-   of Jev with every table row that names the country (`npm run judge -- --set places`). Each dealt future draws
-   its places from these answers.
-7. **Deep futures** (`src/data/deep/`, `src/model/catalogue.ts`, `src/model/deep.ts`, `src/model/chronicle.ts`):
-   the technologies, diseases, wars, breakdowns of states, tipping points and supply cuts of Wikipedia's lists
-   (`npm run catalogue`, into `src/data/deep/catalogue.json`), Jev's chances for each and the cross effects between
-   them (`npm run judge -- --set deep`, into `src/data/answers/deep.json`), and 500 futures in which they
-   happen year by year, with Jev's judgement of how far each war and catastrophe reaches (`npm run futures`, into
-   `src/data/answers/reach.json`, `src/data/deep/model.json` and `public/deep/`).
-8. **Pages** (`src/pages/`): home (P(doom), a deep future is dealt, then the charts), `/events/` (everything that can
-   happen), `/country-futures/` (the countries), `/domains/`, one page per chain, `/holders/` (every holder of every box, by
-   category, with a globe), `/method/`.
-
-## Commands (from the repository root)
-
-The first block checks the project using committed data. `npx astro sync` prepares types on a new checkout.
-
-```bash
-npx astro sync
-npm test                                   # end-to-end on mock data, then checks on the real chains and answers
-npx tsc --noEmit
-npm run build
-npx wrangler deploy --dry-run              # check the deploy without deploying
-```
-
-Each build ends by reading the head of every page (`src/integrations/page-heads.ts`). It stops on a missing or
-repeated title or description, a description of 160 characters or more, a wrong canonical address or a missing
-picture, then writes `/sitemap.xml`. The pictures shown beside shared links are in `public/share/`, with their alt
-texts in `src/data/share.ts`. `npm run pictures` redraws them from the committed data.
-
-The commands below are for deliberate work on forecast inputs and outputs. Some download source material,
-overwrite generated files or call paid providers. For normal website work, use the stored data.
-
-```bash
-npm run wiki -- search "copper production by country"
-npm run wiki -- read "Copper"              # the article as plain text, tables kept, cached under research/v0.4/wikipedia/
-npm run chain -- src/data/chains/*.json    # every quote at its revision, every formula, the ranking
-npm run facts                              # which quotes has Wikipedia changed since?
-npm run judge -- --dry                     # print one request to the decision model
-npm run judge                              # ask Jev everything (needs OPENROUTER_API_KEY)
-npm run judge -- --set places               # ask Jev about places: where catastrophes start, each country's grades
-npm run simulate                           # build the futures from the answers
-npm run simulate -- --mock                 # the same from the made-up answers, for dev:mock
-npm run tables                             # rebuild forecast country and holder tables
-npm run requests                           # check that every line quoted to Jev is in its pinned Wikipedia revision
-npm run catalogue                          # read the lists of the deep futures at their pinned revisions (--fresh: the latest)
-npm run judge -- --set deep --workers 8    # ask Jev about every thing of the catalogue, in stages
-npm run futures                            # scale the deep model, deal 500 futures, ask Jev how far each event reaches
-```
-
-## Updating the published forecast
-
-1. `npm run facts`. For each quote Wikipedia changed, read the article again and correct the quote in its chain file;
-   `npm run chain` must accept the file.
-2. Refresh the affected tables with `npm run tables`. For a deliberate catalogue update use `npm run catalogue -- --fresh`
-   or change a pin in `src/data/deep/sources.ts`. See [the deep futures notes](AGENTS.md#deep-futures-6-december-2026-decided-by-charles)
-   for the proposal and review steps.
-3. Run `npm run requests` before judging. Review the changed inputs and which question sets need new answers.
-   Run `npm run judge` for the world set and `npm run judge -- --set places` for the country grades when affected.
-   Rebuild the summary with `npm run simulate`.
-4. For deep futures run `npm run judge -- --set deep`, then `npm run futures`. Jev’s answers about reach are
-   kept by request so unchanged requests can be reused.
-5. Check the generated diff, run the checks, look at the pages locally and merge into `main`.
-
-To research a chain again, run `judge/workflows/chains-research.js` with Claude Code's Workflow tool
-(`args: { root: "<absolute path of this checkout>" }`); the prompts are `research/v0.4/chain-research.md` and
-`research/v0.4/chain-check.md`.
-
-## What is left of v0.3
-
-The Git tag `v0.3` holds the site as it was until the rebuild: 76 cards, forecasts judged by Claude agents, pages per
-country and region. `pipeline/` (Python) and `src/data/generated/` are its country data. The current country atlas uses `src/data/atlas/`. `research/` keeps every prompt and answer of the earlier versions.
+Until December 2026 the front page showed a forecast made from sentences of Wikipedia and the answers of a decision model, Jev.
+Its pages, data, commands and research are no longer in the tree. They are under the tag
+[`v0.4`](https://github.com/charles-azam/doomanalysis/tree/v0.4). The tag [`v0.3`](https://github.com/charles-azam/doomanalysis/tree/v0.3)
+holds the version before it. The Worker sends every old address to the page that now answers the same question.

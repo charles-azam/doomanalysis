@@ -11,7 +11,7 @@ The file feeds a simulation of the country from 2026 to 2100 and a public page o
 ## How to research
 
 1. What the repository already knows (start here, quick):
-   - `node -e` over `src/data/deep/struggles.json` (`countries[].iso3`, `.struggles`): quoted struggles of the country.
+   - `git show v0.4:src/data/deep/struggles.json` (`countries[].iso3`, `.struggles`): quoted struggles of the country, kept under the tag v0.4.
    - `src/data/atlas/relations/history.json.gz` (`[ISO3].campaigns`, UCDP conflicts and actors by year) and
      `src/data/atlas/society/executive.json.gz` (Ethnic Power Relations). Read with `zlib.gunzipSync`. Print only the last years.
    - Wikipedia: `npm run wiki -- search "…"` and `npm run wiki -- read "Title"` (prints where the text is; grep it, do not print it whole).

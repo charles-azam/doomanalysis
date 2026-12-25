@@ -1,7 +1,11 @@
-import { directory, type Directory, type Section } from '../data/atlas/directory.ts'
+import { directory, industryNames, otherNames, type Directory, type Section } from '../data/atlas/directory.ts'
 import { selectedYear, sharedMap, positionSuffix } from './atlas-period.ts'
 import { topicDate } from './atlas-search-dates.ts'
-import { chapterPath, chapters, type Chapter } from './atlas-sections.ts'
+import { countryPath } from './country-path.ts'
+import { sections } from './site-navigation.ts'
+import { chapterPath, chapters, chapterTitle, type Chapter } from './atlas-sections.ts'
+import { pageTitle } from './page-title.ts'
+import { subjectAt } from './subjects.ts'
 import { dividesPath, type SearchPage } from './century/divides.ts'
 
 export type NamedPlace = { id: string; name: string }
@@ -9,18 +13,18 @@ export type SearchContext = { section: Section; id: string; countries: NamedPlac
 /** A history of the century written by hand: where it opens, the country of its narrator, what it is, and the words that find it. */
 export type SearchBook = { title: string; href: string; iso3: string; kind: string; words: string }
 const routes = {
-  world: ['/world/', 'Statistics'],
-  profile: ['/economy/profile/', 'Economic profile'],
-  dependencies: ['/economy/dependencies/', 'Dependencies'],
-  trade: ['/economy/', 'Economy'],
-  industry: ['/industries/', 'Industries'],
-  futures: ['/', 'Futures'],
-  century: ['/century/', 'Century'],
+  world: ['/world/', 'World statistics'],
+  profile: ['/economy/profile/', pageTitle({ path: '/economy/profile/' })],
+  dependencies: ['/economy/dependencies/', pageTitle({ path: '/economy/dependencies/' })],
+  trade: ['/economy/', pageTitle({ path: '/economy/' })],
+  industry: ['/industries/', 'Industry'],
+  future: ['/', 'The future'],
+  country: ['/countries/', 'Past and future'],
 }
 function isChapter(key: Section): key is Chapter {
   return Object.hasOwn(chapters, key)
 }
-export const titleFor = (key: Section) => (isChapter(key) ? chapters[key][1] : routes[key][1])
+export const titleFor = (key: Section) => (isChapter(key) ? chapterTitle(key) : routes[key][1])
 function words(s: string) {
   return s
     .toLowerCase()
@@ -29,6 +33,13 @@ function words(s: string) {
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 }
+const small = ['in', 'of', 'the', 'for', 'between', 'and', 'vs', 'with', 'to', 'by', 'from', 'per']
+/** A title as a search for it reads, without its small words. */
+const phraseOf = (title: string) =>
+  words(title)
+    .split(' ')
+    .filter((word) => !small.includes(word))
+    .join(' ')
 const placeAliases: Record<string, string[]> = {
   USA: ['US', 'USA', 'America', 'United States of America'],
   GBR: ['UK', 'Britain', 'Great Britain'],
@@ -51,7 +62,12 @@ const placeAliases: Record<string, string[]> = {
   NLD: ['Netherlands'],
   NOR: ['Norwegian'],
 }
+/** The names of a page: the pages of industry share one section, so each has its own. */
+const namesOf = ({ key, target }: { key: Section; target: string }) =>
+  key === 'industry' ? (industryNames[target] ?? []) : [titleFor(key), ...(otherNames[key] ?? [])]
+const subjectTerms = (key: Section) => (isChapter(key) ? (subjectAt({ path: chapterPath({ key }) })?.subject.terms ?? '') : '')
 function entryOf({ key, row: [title, target, alias = '', place] }: { key: Section; row: Directory[Section][number] }) {
+  const called = namesOf({ key, target })
   return {
     key,
     title,
@@ -59,7 +75,8 @@ function entryOf({ key, row: [title, target, alias = '', place] }: { key: Sectio
     place,
     heading: words(title),
     category: words(titleFor(key)),
-    corpus: words(alias + ' ' + (isChapter(key) ? chapters[key][0] : '') + ' ' + (place ?? '')),
+    names: called.map(phraseOf),
+    corpus: words([alias, isChapter(key) ? chapters[key][0] : '', ...called, subjectTerms(key), place ?? ''].join(' ')),
   }
 }
 const entries = (Object.keys(directory) as Section[]).flatMap((key) => directory[key].map((row) => entryOf({ key, row })))
@@ -91,9 +108,7 @@ function mentions({ input, labels, names }: { input: string; labels: CountryTerm
   }
   return {
     ids,
-    terms: rest.filter(
-      (t) => t && !['in', 'of', 'the', 'for', 'between', 'and', 'vs', 'with', 'to', 'by', 'from', 'per'].includes(t),
-    ),
+    terms: rest.filter((t) => t && !small.includes(t)),
   }
 }
 // Only advertise a pair on charts that actually show the second country.
@@ -133,10 +148,10 @@ function destination({
   const { key, target, place } = entry
   const country = place || home
   const page = isChapter(key) ? chapterPath({ key }) : routes[key][0]
-  if (key === 'futures' || key === 'century') return asked && !entry.heading.split(' ').includes(String(asked)) ? undefined : target
+  if (key === 'future' || key === 'country') return asked && !entry.heading.split(' ').includes(String(asked)) ? undefined : target
   if (key === 'divides' && place) return asked ? undefined : dividesPath({ iso3: place })
   if (key === 'industry' && target === 'robotics') return asked ? undefined : '/technologies/robotics/'
-  const result = new URL(key === 'industry' ? page + target + '/' : page, url.origin)
+  const result = new URL(key === 'industry' && target ? page + target + '/' : page, url.origin)
   const q = result.searchParams,
     old = url.searchParams
   if (country && key !== 'lebanon') q.set('country', country)
@@ -197,8 +212,12 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
   const kinds = new Map(books.map((book) => [book.href, book.kind]))
   const known = [
     ...entries,
-    ...pages.map(({ iso3, words }) => entryOf({ key: 'divides', row: ['Divides & organizations', '', words, iso3] })),
-    ...books.map(({ title, href, iso3, words }) => entryOf({ key: 'century', row: [title, href, words, iso3] })),
+    ...pages.flatMap(({ iso3, words }) => {
+      const name = current.countries.find((country) => country.id === iso3)?.name
+      const own = name === undefined ? [] : [entryOf({ key: 'country', row: [`${name}, 1960 to 2100`, countryPath({ name: name }), 'income life people future past could happen', iso3] })]
+      return [...own, entryOf({ key: 'divides', row: ['What divides it, and its organizations', '', words, iso3] })]
+    }),
+    ...books.map(({ title, href, iso3, words }) => entryOf({ key: 'future', row: [title, href, words, iso3] })),
   ]
   const names = new Map(current.countries.map((p) => [p.id, p.name]))
   const labels = countryMatcher(current.countries)
@@ -229,9 +248,9 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
     const browsing = !terms.length && ids.length < 2 && !asked
     const results: Topic[] = []
     for (const entry of known) {
-      const { key, title, place, heading, corpus, category } = entry
+      const { key, title, place, heading, corpus, category, names: called } = entry
       if (place && ids.length && home !== place) continue
-      if ((key === 'futures' || key === 'century') && ids.length && !place) continue
+      if ((key === 'future' || key === 'country') && ids.length && !place) continue
       // Broad queries on national water use shouldn't resolve to peace treaty provisions
       // or historical irrigation surveys to a different crop's harvest.
       if (phrase === 'water' && entry.target.endsWith('#peacemaking')) continue
@@ -253,9 +272,10 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
       if (!valid) continue
       if (phrase) {
         if (key === 'industry' && entry.target === 'defense' && (phrase === 'defense' || phrase === 'defence')) score += 42
-        if (heading === phrase) score += key === 'industry' && ids.length ? 5 : 42
-        else if (heading.startsWith(phrase + ' ')) score += 16
-        if (phrase === category || (key === 'trade' && phrase === 'trade')) score += 5
+        if (phraseOf(title) === phrase) score += key === 'industry' && ids.length ? 5 : 42
+        else if (heading.startsWith(phrase + ' ')) score += key === 'industry' && ids.length ? 3 : 16
+        // A page called by its name comes before the charts in it. With a place, its charts there are as good.
+        if (called.includes(phrase)) score += ids.length ? 5 : 60
       }
       if (!phrase && place && home !== place) score -= 6
       // A story set in a country stands below what is known of it.
@@ -291,11 +311,12 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
             ? title.replace(' & reserves', '')
             : title
       results.push({
-        title: asked && key !== 'century' ? datedTitle + ' · ' + asked : title,
-        category: book === undefined ? titleFor(key) : 'A history to 2100',
+        title: asked && key !== 'future' ? datedTitle + ' · ' + asked : title,
+        // The four words of the menu stand under nothing.
+        category: book !== undefined ? 'A history to 2100' : sections.some((section) => section.href === href) ? '' : titleFor(key),
         href,
         key,
-        label: book ?? (key === 'industry' || key === 'futures' || key === 'century' ? '' : name + pair),
+        label: book ?? (key === 'industry' || key === 'future' ? '' : name + pair),
         score,
       })
     }

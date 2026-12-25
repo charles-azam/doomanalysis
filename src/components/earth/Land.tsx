@@ -183,7 +183,7 @@ function MarketFigures({ id, crop, name }: CropView) {
         <h2>
           {name} · {title} harvest
         </h2>
-        <a href={'/industries/agriculture/?country=' + id + '&product=' + hs + '#product'}>Agriculture →</a>
+        <a href={'/industries/agriculture/?country=' + id + '&product=' + hs + '#product'}>Farms and food →</a>
       </header>
       <p className="sub">
         <a href={fao}>FAOSTAT</a> · Reported national series · {year}{' '}

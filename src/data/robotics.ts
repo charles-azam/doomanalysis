@@ -1,4 +1,3 @@
-// Research sources only. Nothing here goes into a Jev request.
 export const sources = {
   gemini: 'https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/',
   bmw: 'https://www.press.bmwgroup.com/global/article/attachment/T0455864EN/644966#page=4',

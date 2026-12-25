@@ -19,4 +19,4 @@ const count = (value: number): string => value.toLocaleString('en-US')
   </table>
   <p class="small grey">{count(held.all.futures)}, {count(held.readings.futures)} and {count(held.panels.futures)} futures · income: the middle of those that reach 2100</p>
 </div>}
-{rows.length > 0 && <p class="two-models">{handedSaid({ rows: handedOn({ each: held.each, panels: judgement.panels }) })}</p>}
+{rows.length > 0 && <p class="basis">{handedSaid({ rows: handedOn({ each: held.each, panels: judgement.panels }) })}</p>}

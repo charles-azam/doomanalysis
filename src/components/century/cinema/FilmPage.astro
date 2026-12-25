@@ -19,6 +19,6 @@ const spots = Object.fromEntries(loadSetup({ from: 2025 }).start.countries.flatM
 const title = script === null ? 'A film of the 21st century' : `${script.title}: a film of the 21st century`
 const description = script === null ? 'One future of the world to 2100 in ninety seconds: a globe, a year, and one line at a time.' : `One future of the world to 2100 in ninety seconds, told from ${script.town}: a globe, a year, and one line of the history at a time.`
 ---
-<Base title={title} description={description} active="book">
+<Base title={title} description={description}>
   <Cinema first={script} spots={spots} written={writtenBooks().map((book) => book.seed)} today={futureOf({ turns: turnsOf({ spines: (shelf as ShelfFile).spines }), date: new Date() })} client:load/>
 </Base>

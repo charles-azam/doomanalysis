@@ -1,5 +1,7 @@
 import { unSource, formatEnergy } from './energy.ts'
 import { baci } from './trade-products.ts'
+import { pageTitle } from './page-title.ts'
+import { subjectAt } from './subjects.ts'
 export const mcs = 'https://data.usgs.gov/datacatalog/data/USGS%3A69837e43b66b01367d7ec7c7'
 export const yearbook = 'https://data.usgs.gov/datacatalog/data/USGS%3A6a8490171ba49b3133cd8055'
 export const steelBook = (edition: number) =>
@@ -52,14 +54,14 @@ export const sources = {
 }
 export const sectors = {
   shipping: {
-    name: 'Maritime shipping',
+    name: 'Shipping',
     summary: 'Ports · Chokepoints · Container lines · Shipbuilding',
     metrics: ['containers', 'marineFuel', 'shipOut', 'shipIn', 'tankerOut', 'cargoOut'],
     goods: ['8901', '890120', '890190', '890130', '890110', '8609'],
     links: ['oil', 'steel', 'agriculture', 'automotive', 'railways', 'aviation'],
   },
   automotive: {
-    name: 'Automotive',
+    name: 'Cars',
     summary: 'Vehicle production · Electric cars · Assemblers · Components',
     metrics: ['vehicles', 'evShare', 'carOut', 'carIn', 'evOut', 'partOut'],
     goods: ['8703', '870380', '870360', '870370', '8704', '8702', '8708', '4011', '850760'],
@@ -213,7 +215,7 @@ export const sectors = {
     links: ['plastics', 'agriculture', 'nuclear', 'semiconductors', 'oil'],
   },
   semiconductors: {
-    name: 'Semiconductors',
+    name: 'Chips',
     summary: 'Chip design · Foundries · Memory · Equipment · AI accelerators',
     metrics: ['8542', '854231', '854232', '3818', '848620', '848610'],
     goods: ['8542', '854231', '854232', '3818', '848620', '848610'],
@@ -563,26 +565,15 @@ export type Dataset = {
   flags?: Record<string, Record<string, string>>
 }
 export const sectorFile = (id: string) => '/atlas/sectors/' + id + '.json'
+const sectorHome = (slug: string) => (slug === 'robotics' ? '/technologies/robotics/' : '/industries/' + slug + '/')
+/** The title of an industry's page, and nothing for a word that is not one. */
 export function sectorName(slug: string) {
-  return (
-    sectors[slug as Sector]?.name ??
-    (
-      {
-        agriculture: 'Agriculture',
-        'steel-copper': 'Steel & copper',
-        transport: 'Transport',
-        robotics: 'Robotics',
-        defense: 'Defence',
-        housing: 'Housing',
-        oil: 'Oil',
-      } as Record<string, string>
-    )[slug]
-  )
+  const path = sectorHome(slug)
+  return subjectAt({ path }) && pageTitle({ path })
 }
 export function sectorPath(slug: string, id: string) {
-  return slug === 'robotics'
-    ? '/technologies/robotics/'
-    : '/industries/' + slug + '/' + (id === 'WLD' ? '' : '?country=' + id + (slug === 'energy' ? '#balance' : ''))
+  const chosen = id === 'WLD' || slug === 'robotics' ? '' : '?country=' + id + (slug === 'energy' ? '#balance' : '')
+  return sectorHome(slug) + chosen
 }
 
 export function sectorSelection({

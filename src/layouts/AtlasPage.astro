@@ -3,16 +3,20 @@ import Base from './Base.astro'
 import 'computer-modern/cmu-serif.css'
 import '../styles/atlas.css'
 import { AtlasDesk } from '../components/AtlasDesk.tsx'
-import { books, chapters, type Chapter } from '../model/atlas-sections.ts'
+import { chapterPath, chapters, type Chapter } from '../model/atlas-sections.ts'
+import { tabTitle } from '../model/page-title.ts'
+import { chapterStart } from '../data/atlas/world-start.ts'
+import RestoreCountry from '../components/RestoreCountry.astro'
 import observations from '../data/atlas/observations.json'
 import { dossiers } from '../data/century/files.ts'
 type Props = { chapter: Chapter }
 const { chapter } = Astro.props
-const [book, name, , description] = chapters[chapter]
+const [, description] = chapters[chapter]
 const countries = observations.rows.map(({id, name, point, numeric}) => ({id, name, point: point as [number, number] | undefined, numeric}))
 ---
-<Base active="world" title={name + ' · ' + books[book]} description={description}>
+<Base title={tabTitle({ path: chapterPath({ key: chapter }) })} description={description}>
   <article class="today">
-    <AtlasDesk chapter={chapter} countries={countries} studied={dossiers.map(({iso3}) => iso3)} client:load/>
+    <RestoreCountry/>
+    <AtlasDesk chapter={chapter} countries={countries} studied={dossiers.map(({iso3}) => iso3)} start={chapterStart({ chapter: chapter })} client:load/>
   </article>
 </Base>

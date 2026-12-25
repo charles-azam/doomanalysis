@@ -11,7 +11,7 @@ type Sector = {
 export const sectors: Sector[] = [
   {
     slug: 'agriculture',
-    name: 'Agriculture & food',
+    name: 'Farms and food',
     measures: [
       ['Cereal harvest', 'AG.PRD.CREL.MT'],
       ['Arable land', 'AG.LND.ARBL.HA'],
@@ -75,7 +75,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'oil-gas-coal',
-    name: 'Oil, gas & coal',
+    name: 'Oil, gas and coal compared',
     measures: [
       ['Crude oil', 'energy-oil', 'Jan 2026'],
       ['Marketed gas', 'energy-gas', '2025'],
@@ -139,7 +139,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'steel-copper',
-    name: 'Steel & copper',
+    name: 'Steel and copper compared',
     measures: [
       ['Usable iron ore', 'materials-iron_ore', '2024'],
       ['Crude steel', 'materials-steel', '2025'],
@@ -198,7 +198,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'semiconductors',
-    name: 'Semiconductors',
+    name: 'Chips',
     measures: [
       ['Top ten foundries', 'compute-foundries', 'Q4 2023'],
       ['DRAM', 'compute-dram', 'Q1 2026'],
@@ -230,7 +230,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'transport',
-    name: 'Transport & logistics',
+    name: 'All transport compared',
     measures: [
       ['Motor vehicles', 'robots-factories', '2025'],
       ['Port traffic', 'IS.SHP.GOOD.TU', '2024'],
@@ -262,7 +262,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'forestry',
-    name: 'Forestry & pulp',
+    name: 'Wood and paper',
     measures: [
       ['Forest area', 'AG.LND.FRST.K2'],
       ['Forest cover', 'AG.LND.FRST.ZS'],
@@ -294,7 +294,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'water',
-    name: 'Water & irrigation',
+    name: 'Water use',
     measures: [
       ['Withdrawals', 'materials-water', '2020'],
       ['Water stress', 'ER.H2O.FWST.ZS'],

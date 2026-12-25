@@ -1,0 +1,65 @@
+---
+import { lineOf, nationOf } from '../data/century/nations.ts'
+/** One line from 1960 to today that opens into the range of the futures. The words are HTML over the drawing, so they keep their size on every screen. */
+type Props = { iso3: string; track: 'income' | 'life' | 'people'; /** The large chart of a country's page. */ big?: boolean }
+const { iso3, track, big = false } = Astro.props
+const { past, ahead } = lineOf({ iso3: iso3, track: track }), log = track === 'income', end = ahead[ahead.length - 1]
+const highest = Math.max(...past.map((row) => row[1]), ...ahead.map((row) => row[3])), lowest = Math.min(...past.map((row) => row[1]), ...ahead.map((row) => row[1]))
+/** A round step that cuts a span in two to four parts. */
+function stepOf({ span }: { span: number }): number {
+  const power = 10 ** Math.floor(Math.log10(span / 2))
+  return [10, 5, 2.5, 2, 1].map((times) => times * power).find((step) => span / step >= 2) ?? power
+}
+const step = track === 'people' ? stepOf({ span: highest }) : 20
+const top = track === 'income' ? Math.max(1e6, highest) : track === 'life' ? 100 : Math.ceil(highest / step) * step
+const bottom = track === 'income' ? 280 : track === 'life' ? Math.min(40, Math.floor(lowest / 20) * 20) : 0
+const ticks = track === 'income' ? [1e3, 1e4, 1e5, 1e6] : Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, at) => bottom + at * step)
+const share = (value: number): number => (log ? Math.log(value / bottom) / Math.log(top / bottom) : (value - bottom) / (top - bottom))
+const y = (value: number): number => Number((1000 * (1 - Math.min(1, Math.max(0, share(value))))).toFixed(1))
+const x = (year: number): number => Number(((1000 * (year - 1960)) / 140).toFixed(1))
+const path = (points: (readonly [number, number])[]): string => points.map(([year, value], at) => `${at === 0 ? 'M' : 'L'}${x(year)} ${y(value)}`).join('')
+const band = `${path(ahead.map((row) => [row[0], row[3]] as const))}${[...ahead].reverse().map((row) => `L${x(row[0])} ${y(row[1])}`).join('')}Z`
+const dollars = (value: number): string => (value >= 999_500 ? `$${Number((value / 1e6).toFixed(1))} million` : `$${Number(value.toPrecision(2)).toLocaleString('en-US')}`)
+const shortDollars = (value: number): string => (value >= 999_500 ? `$${Number((value / 1e6).toFixed(1))}m` : value >= 1000 ? `$${Number((value / 1000).toPrecision(2))}k` : `$${Math.round(value / 10) * 10}`)
+const folk = (value: number): string => { const millions = value / 1e6; return millions >= 10 ? Math.round(millions).toLocaleString('en-US') : millions === 0 ? '0' : String(Number(millions.toPrecision(2))) }
+const said = ({ value, axis }: { value: number; axis: boolean }): string => (track === 'income' ? (big && !axis ? dollars(value) : shortDollars(value)) : track === 'life' ? String(Math.round(value)) : folk(value))
+// The ends of the range are written where they leave room for the middle.
+const high = big ? 340 : track === 'income' ? 150 : 210
+const apart = (from: number, to: number): number => (Math.abs(y(from) - y(to)) / 1000) * high
+const ends = big || track !== 'income' ? [end[3], end[1]].filter((value) => apart(value, end[2]) >= 19) : []
+const tags = [{ value: end[2], middle: true }, ...ends.map((value) => ({ value: value, middle: false }))]
+const now = past[past.length - 1][1], what = { income: 'Income per person', life: 'Life expectancy', people: 'People, in millions,' }[track]
+const plain = (value: number): string => said({ value: value, axis: false })
+const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])} in 1960, ${plain(now)} in 2025, and in 2100 ${plain(end[2])} in the middle future, between ${plain(end[1])} and ${plain(end[3])} in eight futures of ten.`
+---
+<div class:list={['country-chart', big && 'big']} role="img" aria-label={label} style={`--high:${high}px`}>
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    {ticks.map((tick) => <path class="tick" d={`M0 ${y(tick)}H1000`} />)}
+    <path class="now" d={`M${x(2025)} 0V1000`} />
+    <path class="band" d={band} />
+    <path class="middle" d={path(ahead.map((row) => [row[0], row[2]] as const))} />
+    <path class="past" d={path(past)} />
+  </svg>
+  {ticks.map((tick) => <span class="tick" style={`top:${y(tick) / 10}%`}>{said({ value: tick, axis: true })}</span>)}
+  {tags.map((tag) => <span class:list={['end', tag.middle && 'middle']} style={`top:${y(tag.value) / 10}%`}>{plain(tag.value)}</span>)}
+  <span class="year" style="left:0">1960</span>
+  <span class="year" style={`left:${x(2025) / 10}%;transform:translateX(-50%)`}>{big ? 'today' : '2025'}</span>
+  <span class="year" style="right:0">2100</span>
+</div>
+
+<style>
+  .country-chart { position: relative; height: var(--high); margin: 0.9rem 3.6rem 1.9rem 3.2rem; font-size: 0.94rem; line-height: 1; color: #5f5f5a; }
+  .country-chart.big { margin-right: 5.6rem; font-size: 1.05rem; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  path { fill: none; vector-effect: non-scaling-stroke; }
+  path.tick { stroke: #ecece7; stroke-width: 1px; }
+  path.now { stroke: #a9a9a2; stroke-width: 1px; stroke-dasharray: 3 4; }
+  path.band { fill: #cfdff2; }
+  path.middle { stroke: #1f569f; stroke-width: 2.5px; }
+  path.past { stroke: #111; stroke-width: 2.5px; }
+  span { position: absolute; white-space: nowrap; }
+  span.tick { right: calc(100% + 0.5rem); transform: translateY(-50%); }
+  span.end { left: calc(100% + 0.5rem); transform: translateY(-50%); }
+  span.middle { color: #111; }
+  span.year { top: calc(100% + 0.55rem); }
+</style>

@@ -6,6 +6,7 @@ import Judged from '../../../components/divides/Judged.astro'
 import Rungs from '../../../components/divides/Rungs.astro'
 import { dossiers } from '../../../data/century/files.ts'
 import observations from '../../../data/atlas/observations.json'
+import { pageTitle } from '../../../model/page-title.ts'
 import { countryPage, dateLabel, rungLabels, rungWords, trendArrows } from '../../../model/century/divides.ts'
 
 export function getStaticPaths() {
@@ -16,11 +17,8 @@ const studied = new Set(dossiers.map(({ iso3 }) => iso3))
 const page = countryPage({ dossier: Astro.props.dossier, names: names, studied: studied })
 const { divides, organizations, rivals, sources, review } = page
 ---
-<DividesPage id={page.iso3} title={page.name + ' · Divides'} description={'Who acts in ' + page.name + ', what divides them and how far each divide has gone.'}>
-  <div class="dv-top">
-    <h1>{page.name}</h1>
-    <a href={'/societies/divides/?country=' + page.iso3}>World map →</a>
-  </div>
+<DividesPage id={page.iso3} title={page.name + ' · ' + pageTitle({ path: '/societies/divides/' })} description={'Who acts in ' + page.name + ', what divides them and how far each divide has gone.'}>
+  <h1>{page.name}</h1>
   <p class="sub"><a href="#organizations">{organizations.length} organizations</a>{rivals.length > 0 && <Fragment> · <a href="#rivals">{rivals.length} rival states</a></Fragment>} · <a href="#sources">{sources.length} sources</a> · <span class="dv-date">{dateLabel({ date: page.asOf })}</span></p>
   <p class="dv-summary">{page.summary}</p>
   {page.governs !== null && <p class="dv-governs">{page.governs.before} <a href={'#org-' + page.governs.slug}>{page.governs.name}</a>{page.governs.next !== null && <Fragment> · next election {page.governs.next}</Fragment>}</p>}

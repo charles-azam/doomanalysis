@@ -70,7 +70,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
     preview(undefined)
   }
   useEffect(() => {
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.directory [data-sector], .industry-index [data-sector]')) {
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.directory [data-sector]')) {
       a.href = supplyPath({ slug: a.dataset.sector!, id })
     }
   }, [id])
@@ -162,7 +162,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
               unit = series[metric][1]
             return (
               <button key={slug} type="button" {...events(slug)} data-lit={selected.some((r) => r.slug === slug)}>
-                <b>{slug === 'shipping' ? 'Shipping' : sectors[slug].name}</b>
+                <b>{sectors[slug].name}</b>
                 <span>
                   {unit === 'USD' ? amount({ value: n, unit }) : sectorQuantity(n, unit)}
                   {n == null

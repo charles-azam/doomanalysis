@@ -18,13 +18,6 @@ export type Written = {
   /** The minutes that the whole of it takes, and its short reading. */ minutes: number; short: number
   /** How many other endings its author wrote. */ endings: number
 }
-/** Its own first line: as many of its first sentences as say something, up to about so many letters. */
-export function firstOf({ lead, most = 130 }: { lead: string; most?: number }): string {
-  const sentences = lead.match(/.*?[.!?][”’]?(?=\s|$)/gs)?.map((sentence) => sentence.trim()) ?? [lead]
-  let first = sentences[0]
-  for (const sentence of sentences.slice(1)) { if (first.length >= 60 || first.length + sentence.length > most) break; first = `${first} ${sentence}` }
-  return first
-}
 /** The minutes a text takes at 230 words a minute. */
 const minutesIn = (texts: string[]): number => Math.round(texts.join(' ').split(/\s+/).length / 230)
 export const minutesOf = ({ book }: { book: Book }): number => minutesIn([book.opening, ...book.chapters.flatMap((chapter) => [chapter.inWhich, ...chapter.paragraphs, ...chapter.elsewhere]), ...book.closing])

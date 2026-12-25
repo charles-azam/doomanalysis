@@ -1,0 +1,63 @@
+---
+import type { Ranking } from '../../scripts/atlas-holders.ts'
+import holders from '../data/atlas/holders.json'
+
+/** Who controls the links of a subject's supply chain, for the pages that have such rankings. */
+interface Props { path: string }
+const { path } = Astro.props
+const pages: Record<string, Ranking[]> = holders
+const rankings = pages[path.endsWith('/') ? path : `${path}/`] ?? []
+const percent = ({ share }: { share: number }): string => `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
+const lists = rankings.map(({ title, measure, unit, rows, sources: [source, ...others] }) => ({
+  title: title,
+  measure: measure,
+  source: source,
+  others: others,
+  rows: rows.map(({ country, company, share, value }) => ({
+    name: company ?? country,
+    home: company === null ? null : country,
+    share: share,
+    percent: share === null ? '–' : percent({ share: share }),
+    figure: value === null || unit === null ? undefined : `${value.toLocaleString('en-US')} ${unit}`,
+  })),
+}))
+---
+{lists.length > 0 && (
+  <section class="holders">
+    <h2>Who controls it</h2>
+    <p class="quiet">Share of the world · from Wikipedia</p>
+    <div class="lists">
+      {lists.map((list) => (
+        <section>
+          <h3><a href={list.source.url}>{list.title}</a></h3>
+          <p class="quiet">{list.measure}{list.others.map((other) => <> · <a href={other.url}>{other.article}</a></>)}</p>
+          <ol>
+            {list.rows.map((row) => (
+              <li title={row.figure}>
+                <span>{row.name}{row.home !== null && <small>{row.home}</small>}</span>
+                <i>{row.share !== null && <em style={`width: ${row.share * 100}%`} />}</i>
+                <b>{row.percent}</b>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .holders { margin-top: 2.5rem; color: #111; line-height: 1.3; }
+  .holders h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.15; margin: 0; }
+  .holders h3 { font-size: 1.12rem; font-weight: 500; line-height: 1.2; margin: 0; }
+  .holders a { color: #025f56; text-decoration: none; }
+  .holders a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .holders .quiet { color: #5f5f5a; font-size: .95rem; margin: .15rem 0 0; }
+  .lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.9rem 3rem; margin-top: 1.3rem; }
+  .holders ol { list-style: none; margin: .55rem 0 0; padding: 0; border-top: 1px solid #dcdcd6; }
+  .holders li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 2.9rem; align-items: center; gap: .75rem; margin: 0; padding: .28rem 0; border-bottom: 1px solid #dcdcd6; }
+  .holders small { color: #5f5f5a; font-size: .85em; margin-left: .45em; display: inline-block; }
+  .holders i { display: block; height: .7rem; }
+  .holders em { display: block; height: 100%; min-width: 1px; background: #8fb9ae; }
+  .holders b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (min-width: 760px) { .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

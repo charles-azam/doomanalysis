@@ -420,7 +420,7 @@ export default function Climate(props: DeskProps) {
               : '&risk=spei03&year=' + Math.max(1902, Math.min(year, 2024)))
           }
         >
-          Heat, drought & fires →
+          Heat, floods and storms →
         </a>
         <a href={'/planet/emissions/?' + locality.toString() + '&year=' + year + '#uptake'}>Carbon uptake →</a>
         {(['water', 'land', 'forests', 'population'] as const).map(

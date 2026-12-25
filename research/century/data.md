@@ -43,7 +43,7 @@ Two sources are read from the repository itself:
 | File | Dataset and version | Taken | Years |
 |---|---|---|---|
 | `node_modules/world-atlas/countries-50m.json` | Natural Earth, 1:50 million, through the package world-atlas 2.0.2 | `near.ts` measures which countries touch (`borders` in `starts/*.json`) and which lie within 240 kilometres of each other (`near` in `pairs.json`, 521 pairs) | The map of today. The borders that are gone, such as those of the Soviet Union, are typed in `panel.py` with their last year, from Correlates of War, [Direct Contiguity 3.2](https://correlatesofwar.org/data-sets/direct-contiguity/) |
-| `src/data/deep/catalogue.json` | Wikipedia, [List of military alliances](https://en.wikipedia.org/w/index.php?oldid=1384731810), as it stood on 9 November 2026 | The 713 pairs bound by a defence pact today (`pacts` in `pairs.json`). Which alliances promise defence is typed in `pairs.py` | 2025 |
+| `src/data/world/alliances.json` | Wikipedia, [List of military alliances](https://en.wikipedia.org/w/index.php?oldid=1384731810), as it stood on 9 November 2026 | The 713 pairs bound by a defence pact today (`pacts` in `pairs.json`). Which alliances promise defence is typed in `pairs.py` | 2025 |
 
 **The coup file.** The copy used has other column names than the authors' file, and where it was downloaded from is not recorded. Its 497 coups were compared with the authors' file:
 country, year and outcome are the same in every one. To rebuild it, rename `ccode` to `cow_code` and write `outcome` as `successful` where `coup` is 2 and `failed` where it is 1.

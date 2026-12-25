@@ -11,9 +11,40 @@ const tick = (week: Week, i: number) => {
 const gw = (mw: number) => (mw / 1000).toFixed(1)
 const pct = (week: Week) => (100 * week.share).toFixed(1) + '%'
 const sum = (r: Hour) => r[1] + r[2] + r[3]
+const isGrid = (country: string): country is Grid => Object.hasOwn(grids, country)
+
+/** The hours of one grid. Three countries have them: on any other page the reader picks one of the three. */
 export function GridWeek({ country }: { country: string }) {
-  const initial = Object.hasOwn(grids, country) ? (country as Grid) : 'DEU'
-  const [id, pick] = useState<Grid>(initial)
+  const [id, pick] = useState(isGrid(country) ? country : undefined)
+  return (
+    <section className="grid-week" id="grid-week">
+      <div className="en-line">
+        <h2>One week on the grid</h2>
+        <select
+          aria-label="Grid example"
+          value={id ?? ''}
+          onChange={(e) => {
+            if (isGrid(e.target.value)) pick(e.target.value)
+          }}
+        >
+          {!id && (
+            <option value="" disabled>
+              Choose a country
+            </option>
+          )}
+          {Object.entries(grids).map(([k, [name]]) => (
+            <option key={k} value={k}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </div>
+      {id && <Hours key={id} id={id} />}
+    </section>
+  )
+}
+
+function Hours({ id }: { id: Grid }) {
   const [mode, setMode] = useState<'low' | 'high'>('low')
   const [index, point] = useState<number>()
   const data = observations[id] as Windows
@@ -32,24 +63,7 @@ export function GridWeek({ country }: { country: string }) {
   const active = rows[hour]
   const source = gridSource(id)
   return (
-    <section className="grid-week" id="grid-week">
-      <div className="en-line">
-        <h2>One week on the grid</h2>
-        <select
-          aria-label="Grid example"
-          value={id}
-          onChange={(e) => {
-            pick(e.target.value as Grid)
-            point(undefined)
-          }}
-        >
-          {Object.entries(grids).map(([k, [name]]) => (
-            <option key={k} value={k}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </div>
+    <>
       <div className="en-line week-options">
         <span>Wind + solar as a share of demand · 2024</span>
         <div>
@@ -169,6 +183,6 @@ export function GridWeek({ country }: { country: string }) {
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Annual rankings use gross UN generation.
         </p>
       </details>
-    </section>
+    </>
   )
 }

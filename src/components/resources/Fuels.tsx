@@ -274,7 +274,7 @@ function NationalResources(props: DeskProps) {
             )}
           </div>
           <a href={'/industries/' + fuelIndustry[fuel] + '/?country=' + id}>
-            {fuel === 'oil' ? 'Oil' : fuelNames[fuel]} industry →
+            {fuel === 'oil' ? 'Oil' : fuelNames[fuel]} →
           </a>
         </div>
         <div className="res-line">
@@ -434,9 +434,9 @@ export default function Fuels(props: DeskProps) {
       </DeferredChapter>
       <OilCosts reports={data.dallas} />
       <div className="res-rule res-line">
-        <a href={'/planet/energy/?country=' + props.id}>Renewable energy potential →</a>
-        <a href={'/planet/minerals/?country=' + props.id}>Mineral resources →</a>
-        <a href={'/industries/energy/?country=' + props.id}>Energy balance →</a>
+        <a href={'/planet/energy/?country=' + props.id}>Costs and potential →</a>
+        <a href={'/planet/minerals/?country=' + props.id}>Mines and reserves →</a>
+        <a href={'/industries/energy/?country=' + props.id}>All energy →</a>
       </div>
     </div>
   )

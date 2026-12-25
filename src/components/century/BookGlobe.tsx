@@ -18,7 +18,7 @@ export const scoreIn = (byte: number): number => (byte === 127 ? 0 : byte & 127)
  * country it speaks of. It turns to what it is asked for and then holds still.
  */
 export function BookGlobe({ data, shades, struck, cores, told = null, year, spots, home, turnTo, playing, beat, picked, onPick, outlined }: {
-  data: BookData; shades: Uint8Array; struck: Struck[]; cores: Record<string, Core>; year: number;
+  data: Pick<BookData, 'ids' | 'scenes' | 'stops'>; shades: Uint8Array; struck: Struck[]; cores: Record<string, Core>; year: number;
   /** The event of the passage that is being read, by the number of its note, and where it happens. */ told?: { n: number; places: string[] } | null; spots: Record<string, Spot>; picked: string | null; onPick: (iso3: string | null) => void
   /** The town the book is written in: `home` in `turnTo`. */
   home: Home | null

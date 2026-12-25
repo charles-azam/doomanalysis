@@ -4,7 +4,8 @@
  * Plain-HTTP requests to doomanalysis.com are upgraded to HTTPS the same way.
  * Any other host (workers.dev production and preview URLs, local dev) is served as is, so previews keep working.
  *
- * The pages of version 0.3 are gone. Their addresses redirect to the page that now answers the same question.
+ * The pages of the forecast that Century replaced (tag v0.4) and of version 0.3 are gone. Their addresses redirect to
+ * the page that now answers the same question.
  */
 export const canonicalHost = 'doomanalysis.com'
 
@@ -14,36 +15,40 @@ type Env = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
 }
 
-/** Where each cause page of version 0.3 went. */
-const causePages: Record<string, string> = {
-  climate: '/climate/',
-  resources: '/energy/',
-  war: '/war/',
-  civil: '/war/',
-  disease: '/pandemics/',
-  ai: '/ai/',
-  natural: '/nature/',
+/** Where each retired page went, by its first word. Whatever stands under it goes to the same place. */
+const retired: Record<string, string> = {
+  'country-futures': '/countries/',
+  regions: '/countries/',
+  holders: '/today/',
+  methodology: '/method/',
+  climate: '/planet/emissions/',
+  compute: '/industries/semiconductors/',
+  robots: '/technologies/robotics/',
+  energy: '/industries/energy/',
+  materials: '/industries/critical-minerals/',
+  war: '/societies/conflict/',
+  events: '/',
+  domains: '/',
+  superintelligence: '/',
+  factors: '/',
+  learn: '/',
+  ai: '/',
+  nature: '/',
+  pandemics: '/',
 }
+/** Where the cause pages of version 0.3 went. The others lead to the front page. */
+const causes: Record<string, string> = { climate: '/planet/emissions/', resources: '/industries/energy/', war: '/societies/conflict/', civil: '/societies/conflict/' }
 
-/**
- * The destination of a retired address, or undefined for a current page.
- * `permanent` is false for countries and regions: they come back, so nobody should remember the detour.
- */
-export function movedPath({ path }: { path: string }): { path: string; permanent: boolean } | undefined {
-  const parts = path.split('/').filter((part) => part !== '')
-  const [first, second, third] = parts
+/** The destination of a retired address, or undefined for a current page. Every destination is a current page, so nobody is redirected twice. */
+export function movedPath({ path }: { path: string }): string | undefined {
+  const [first, second, third] = path.split('/').filter((part) => part !== '')
   if (first === 'technologies' && second === 'robotics') {
-    if (third === 'companies') return { path: '/technologies/robotics/#companies', permanent: true }
-    if (third === 'topics' || third === 'timeline' || third === 'data') {
-      return { path: '/technologies/robotics/#capabilities', permanent: true }
-    }
+    if (third === 'companies') return '/technologies/robotics/#companies'
+    if (third === 'topics' || third === 'timeline' || third === 'data') return '/technologies/robotics/#capabilities'
   }
-  if (first === 'methodology') return { path: '/method/', permanent: true }
-  if (first === 'superintelligence') return { path: '/ai/', permanent: true }
-  if (first === 'factors' || first === 'learn') return { path: '/domains/', permanent: true }
-  if (first === 'causes') return { path: (second === undefined ? undefined : causePages[second]) ?? '/domains/', permanent: true }
-  if (first === 'countries' || first === 'regions') return { path: '/world/', permanent: false }
-  return undefined
+  if (first === 'century' && second === 'method') return '/method/'
+  if (first === 'causes') return Object.hasOwn(causes, second ?? '') ? causes[second] : '/'
+  return first !== undefined && Object.hasOwn(retired, first) ? retired[first] : undefined
 }
 
 /** The birth that a link to a life carries, for the pages of the century: the year and the code of the country. */
@@ -80,7 +85,7 @@ export default {
     const url = new URL(request.url)
     const target = canonicalUrl({ url: url })
     const moved = movedPath({ path: (target ?? url).pathname })
-    if (moved !== undefined) return Response.redirect(new URL(moved.path, target ?? url).toString(), moved.permanent ? 301 : 302)
+    if (moved !== undefined) return Response.redirect(new URL(moved, target ?? url).toString(), 301)
     if (target !== undefined) return Response.redirect(target.toString(), 301)
     const birth = birthIn({ url: url }), page = await env.ASSETS.fetch(request)
     if (birth === undefined || request.method !== 'GET' || page.status !== 200) return page

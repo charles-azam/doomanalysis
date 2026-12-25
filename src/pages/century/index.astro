@@ -7,4 +7,4 @@ import shelf from '../../data/century/shelf.json'
 // The future of the day on which the site is built. On another day the reader's browser fetches its own.
 const seed = futureOf({ turns: turnsOf({ spines: (shelf as ShelfFile).spines }), date: new Date() })
 ---
-<BookPage seed={seed} front/>
+<BookPage seed={seed} daily/>

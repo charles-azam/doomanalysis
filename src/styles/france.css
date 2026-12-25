@@ -1,5 +1,5 @@
 .present #economy {
-  scroll-margin-top: 9rem;
+  scroll-margin-top: var(--above);
 }
 .france {
   font-variant-numeric: tabular-nums;
@@ -282,9 +282,6 @@ details[open] > .fr-good > span:first-child:before {
   }
 }
 @media (max-width: 760px) {
-  .present #economy {
-    scroll-margin-top: 11.5rem;
-  }
   .fr-pair {
     grid-template-columns: minmax(0, 1fr);
   }

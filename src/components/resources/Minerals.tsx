@@ -348,9 +348,9 @@ export default function Minerals(props: DeskProps) {
         <Uranium {...props} selector={selector} />
         <AustralianAccess mineral="uranium" key="au-uranium" />
         <p className="res-rule ore-links">
-          <a href={'/industries/nuclear/?country=' + id}>Nuclear industry →</a>
-          <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>
-          <a href={'/planet/energy/?country=' + id}>Energy potential →</a>
+          <a href={'/industries/nuclear/?country=' + id}>Nuclear →</a>
+          <a href={'/planet/fuels/?country=' + id}>Reserves and fields →</a>
+          <a href={'/planet/energy/?country=' + id}>Costs and potential →</a>
         </p>
       </div>
     )
@@ -450,9 +450,9 @@ export default function Minerals(props: DeskProps) {
         <span>Fuel balances</span> <a href={'/industries/oil/?country=' + id}>Oil</a>
         <a href={'/industries/natural-gas/?country=' + id}>Natural gas</a>
         <a href={'/industries/coal/?country=' + id}>Coal</a>
-        {published.includes('water') && <a href={'/planet/water/?country=' + id}>Freshwater →</a>}
-        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Fuel reserves & costs →</a>}
-        {published.includes('energy') && <a href={'/planet/energy/?country=' + id}>Energy potential →</a>}
+        {published.includes('water') && <a href={'/planet/water/?country=' + id}>Fresh water →</a>}
+        {published.includes('fuels') && <a href={'/planet/fuels/?country=' + id}>Reserves and fields →</a>}
+        {published.includes('energy') && <a href={'/planet/energy/?country=' + id}>Costs and potential →</a>}
       </p>
     </div>
   )

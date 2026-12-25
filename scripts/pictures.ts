@@ -5,20 +5,17 @@ import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath } from 'd3-g
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json' with { type: 'json' }
-import places from '../src/data/answers/places.json' with { type: 'json' }
+import futures from '../src/data/century/futures.json' with { type: 'json' }
 import spread from '../src/data/century/spread.json' with { type: 'json' }
+import start from '../src/data/century/starts/2025.json' with { type: 'json' }
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import type { Economy } from '../src/data/atlas/metrics.ts'
-import { deepCountries } from '../src/data/deep/pages.ts'
-import { living, livingOrder } from '../src/data/living.ts'
-import { askedCountries, countryId } from '../src/data/place-questions.ts'
 import { placeOf } from '../src/data/places.ts'
 import { illustrations } from '../src/data/production/figures.ts'
 import { routes } from '../src/data/production/index.ts'
 import { pictures, pictureSize } from '../src/data/share.ts'
 import { ranked, referenceYear } from '../src/model/atlas-present.ts'
-import type { Stored } from '../src/model/ask.ts'
-import { likeliest } from '../src/model/dress.ts'
+import { endParts, squaresOf } from '../src/model/century/end-parts.ts'
 import { century } from '../src/model/century/engine.ts'
 import { gradeOf, grades as scoreGrades } from '../src/model/century/grades.ts'
 import { loadSetup } from '../src/model/century/load.ts'
@@ -26,8 +23,8 @@ import { mapScale, missingColor } from '../src/model/map-scale.ts'
 
 /**
  * Draws the pictures social networks show beside a shared link (`src/data/share.ts`) from the data of the pages:
- * the opening map of World, two supply chains of Industries, the globes of Futures and of Century. Run `npm run pictures` after a
- * change of that data, look at the files in `public/share/`, and correct the alt texts if they changed.
+ * how the futures end, the opening map of World, two supply chains of Industries, the globes of Century. Run `npm run pictures`
+ * after a change of that data, look at the files in `public/share/`, and correct the alt texts if they changed.
  *
  * sharp comes with Astro. Its text engine has to be told to read Computer Modern from node_modules.
  */
@@ -122,7 +119,7 @@ function industriesPicture(): string {
   })
 }
 
-/** A globe with one colour per country, as on the pages of Futures. Land without a grade stays grey. */
+/** A globe with one colour per country. Land without a colour stays grey. */
 function globe({ x, y, radius, turn, fills }: { x: number; y: number; radius: number; turn: [number, number]; fills: Map<string, string> }): string {
   const projection = geoOrthographic().clipAngle(90).precision(0.4).translate([x, y]).scale(radius).rotate(turn)
   const path = geoPath(projection).digits(1)
@@ -133,44 +130,6 @@ function globe({ x, y, radius, turn, fills }: { x: number; y: number; radius: nu
     `<g stroke="#ffffff" stroke-width="0.9">${countries.join('')}</g>` +
     `<circle cx="${x}" cy="${y}" r="${radius}" fill="none" stroke="#c9c9c4" stroke-width="1.4"/>`
   )
-}
-
-/** The colour of the likeliest grade of each country, for the countries of `/country-futures/`. */
-const gradeColors = ({ sharesOf }: { sharesOf: (iso3: string) => number[] | undefined }): Map<string, string> =>
-  new Map(
-    askedCountries.flatMap(({ iso3 }): [string, string][] => {
-      const place = placeOf({ iso3: iso3 })
-      const shares = sharesOf(iso3)
-      return place === undefined || shares === undefined ? [] : [[place.numeric, living[likeliest({ shares: shares, grades: [...livingOrder] }).grade].color]]
-    }),
-  )
-
-/** Jev's grades today come first in its answer for a country. */
-const answers = places.answers as Record<string, Stored>
-const today = gradeColors({ sharesOf: (iso3) => answers[countryId(iso3)]?.value.slice(0, livingOrder.length) })
-
-const grades = ({ x, y, step }: { x: number; y: number; step: number }): string =>
-  livingOrder
-    .map((grade, index) => `<rect x="${x}" y="${y + step * index - 17}" width="20" height="20" fill="${living[grade].color}"/>` + text({ x: x + 32, y: y + step * index, size: 24, words: living[grade].name }))
-    .join('')
-
-function futuresPicture(): string {
-  if (deepCountries === null) throw new Error('No futures: run npm run futures first')
-  const overviews = new Map(deepCountries.countries.map((country) => [country.iso3, country.grades]))
-  const later = gradeColors({ sharesOf: (iso3) => overviews.get(iso3) })
-  const turn: [number, number] = [-20, -15]
-  return picture({
-    body:
-      head +
-      text({ x: 53, y: 186, size: 80, words: 'Futures' }) +
-      ['How a woman of the low', 'or middle class lives,', 'as judged by Jev'].map((words, index) => text({ x: 56, y: 236 + 32 * index, size: 25, words: words, color: soft })).join('') +
-      grades({ x: 56, y: 372, step: 36 }) +
-      globe({ x: 575, y: 362, radius: 186, turn: turn, fills: today }) +
-      globe({ x: 965, y: 362, radius: 186, turn: turn, fills: later }) +
-      text({ x: 575, y: 152, size: 30, words: 'Today', bold: true, anchor: 'middle' }) +
-      text({ x: 965, y: 152, size: 30, words: '2100', bold: true, anchor: 'middle' }) +
-      text({ x: 965, y: 592, size: 25, words: `most often over ${deepCountries.futures} futures`, color: soft, anchor: 'middle' }),
-  })
 }
 
 /** The life score of every country in 2025, and in the middle of all futures in 2100, in the colours of the book. */
@@ -195,27 +154,36 @@ function centuryPicture(): string {
   })
 }
 
+/** The names of the five ends, broken over two lines where they are long. */
+const legendLines = Object.fromEntries(
+  endParts({ futures: futures }).map(({ id, name }) => {
+    const words = name.split(' '), cut = words.findIndex((_, at) => words.slice(0, at + 1).join(' ').length > 20)
+    return [id, cut < 0 ? [name] : [words.slice(0, cut).join(' '), words.slice(cut).join(' ')]]
+  }),
+)
+
+/** How the futures of Century end, as on the front page: a field of 1,000 squares in the colours of its five parts. */
 function sitePicture(): string {
-  const parts = [
-    ['World', 'countries today'],
-    ['Industries', 'how things are made'],
-    ['Futures', 'what could happen by 2100'],
-  ]
-  const rows = parts.map(([name, what], index) => {
-    const top = 268 + 68 * index
-    return `<path d="M56 ${top}H556" stroke="${index === 0 ? ink : line}" stroke-width="1.5"/>` + text({ x: 56, y: top + 45, size: 33, words: name }) + text({ x: 556, y: top + 45, size: 26, words: what, color: soft, anchor: 'end' })
+  const parts = endParts({ futures: futures }), all = 1000, rows = 20
+  const squares = squaresOf({ parts: parts, all: all })
+  const field = { left: 56, top: 236, step: 16, side: 13 }
+  const colored = parts.flatMap((part, at) => Array.from({ length: squares[at] }, () => part))
+  const square = ({ x, y, side, color, marked }: { x: number; y: number; side: number; color: string; marked: boolean }): string =>
+    `<rect x="${x}" y="${y}" width="${side}" height="${side}" fill="${color}"/>` + (marked ? `<circle cx="${x + side / 2}" cy="${y + side / 2}" r="${side * 0.23}" fill="#8b1f1a"/>` : '')
+  const drawn = colored.map((part, at) => square({ x: field.left + field.step * Math.floor(at / rows), y: field.top + field.step * (at % rows), side: field.side, color: part.color, marked: part.marked }))
+  const count = (value: number): string => value.toLocaleString('en-US')
+  const legend = parts.map((part, at) => {
+    const top = field.top + 65 * at, [first, second] = legendLines[part.id]
+    return square({ x: 886, y: top, side: 22, color: part.color, marked: part.marked }) + text({ x: 920, y: top + 19, size: 23, words: first }) + (second === undefined ? '' : text({ x: 920, y: top + 45, size: 23, words: second }))
   })
-  // The names of the grades have different lengths, so each swatch gets its own place.
-  const swatches = [642, 740, 838, 930, 1034]
-  const key = livingOrder.map((grade, index) => `<rect x="${swatches[index]}" y="581" width="18" height="18" fill="${living[grade].color}"/>` + text({ x: swatches[index] + 25, y: 597, size: 22, words: living[grade].name, color: soft }))
   return picture({
     body:
-      mark({ x: 56, y: 76, size: 72 }) +
-      text({ x: 54, y: 222, size: 66, words: 'Doom Analysis', bold: true }) +
-      rows.join('') +
-      globe({ x: 893, y: 264, radius: 234, turn: [-20, -15], fills: today }) +
-      text({ x: 893, y: 552, size: 22, words: 'How a woman of the low or middle class lives today, by Jev', color: soft, anchor: 'middle' }) +
-      key.join(''),
+      head +
+      text({ x: 54, y: 162, size: 55, words: 'What could the world look like in 2100?' }) +
+      text({ x: 56, y: 205, size: 27, words: `${start.countries.length} countries, simulated year by year, ${count(futures.futures)} times`, color: soft }) +
+      drawn.join('') +
+      legend.join('') +
+      text({ x: 56, y: 592, size: 23, words: `How the futures end · one square is ${count(futures.futures / all)} futures`, color: soft }),
   })
 }
 
@@ -226,7 +194,7 @@ process.env.FONTCONFIG_FILE = join(fonts, 'fonts.conf')
 process.env.PANGOCAIRO_BACKEND = 'fontconfig'
 const { default: sharp } = await import('sharp')
 
-const drawings = { site: sitePicture(), world: worldPicture(), industries: industriesPicture(), futures: futuresPicture(), century: centuryPicture() }
+const drawings = { site: sitePicture(), world: worldPicture(), industries: industriesPicture(), century: centuryPicture() }
 for (const [name, svg] of Object.entries(drawings)) {
   const { path } = pictures[name as keyof typeof drawings]
   const file = await sharp(Buffer.from(svg)).png({ palette: true, quality: 95, compressionLevel: 9 }).toFile(join(import.meta.dirname, '..', 'public', path))

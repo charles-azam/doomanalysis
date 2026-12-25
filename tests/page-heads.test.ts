@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { AstroIntegration } from 'astro'
-import { pictures, pictureSize } from '../src/data/share.ts'
+import { pictureOf, pictures, pictureSize } from '../src/data/share.ts'
 import { pageHeads } from '../src/integrations/page-heads.ts'
-import { sections } from '../src/model/site-navigation.ts'
+import { futurePages, sections } from '../src/model/site-navigation.ts'
 import worker, { canonicalHost } from '../worker/index.ts'
 
 const site = `https://${canonicalHost}`
@@ -79,9 +79,14 @@ test('After a build the sitemap lists every page once, without data files or the
   })
 })
 
-test('Every section has its own picture of the announced size, light enough for every network, with an alt text', () => {
-  assert.deepEqual(Object.keys(pictures).sort(), [...sections.map((section) => section.key), 'site'].sort())
-  assert.equal(new Set(Object.values(pictures).map((picture) => picture.path)).size, sections.length + 1)
+test('Every page has a picture of the announced size, light enough for every network, with an alt text', () => {
+  const shown = (path: string): string => (Object.entries(pictures).find(([, picture]) => picture === pictureOf({ path: path })) ?? ['none'])[0]
+  assert.deepEqual(sections.map((section) => [section.href, shown(section.href)]), [['/', 'site'], ['/countries/', 'century'], ['/today/', 'world'], ['/method/', 'site']])
+  for (const page of futurePages) assert.equal(shown(page.href), 'century', page.href)
+  assert.deepEqual(['/countries/france/', '/century/future/887/', '/industries/steel/', '/technologies/robotics/', '/world/', '/economy/profile/', '/planet/water/', '/societies/divides/fra/', '/404'].map(shown), ['century', 'century', 'industries', 'industries', 'world', 'world', 'world', 'world', 'site'])
+  // Each is a file of its own, and each is the picture of some page.
+  assert.deepEqual(Object.keys(pictures).sort(), ['century', 'industries', 'site', 'world'])
+  assert.deepEqual(readdirSync(join(root, 'public', 'share')).sort(), Object.values(pictures).map((picture) => picture.path.replace('/share/', '')).sort())
   for (const { path, alt } of Object.values(pictures)) {
     const file = readFileSync(join(root, 'public', path))
     assert.equal(file.toString('latin1', 1, 4), 'PNG', path)

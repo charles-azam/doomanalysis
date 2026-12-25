@@ -290,7 +290,7 @@ function Detail({
         </label>
         {id ? (
           <div>
-            {places[id].inAtlas && <a href={'/economy/?country=' + id}>Economy & trade ↗</a>}{' '}
+            {places[id].inAtlas && <a href={'/economy/?country=' + id}>Trade →</a>}{' '}
             <button type="button" onClick={() => pick('')}>
               World totals ↑
             </button>

@@ -26,7 +26,7 @@ export type Reading = {
 }
 
 /** Where the film is after so many seconds. Between two stops the globe already turns to the next. */
-function sceneAt({ reel, clock }: { reel: Stop[]; clock: number }): { year: number; places: string[]; beat: Beat | null; over: boolean } {
+export function sceneAt({ reel, clock }: { reel: Stop[]; clock: number }): { year: number; places: string[]; beat: Beat | null; over: boolean } {
   const at = reel.findLastIndex((stop) => stop.at <= clock), now = reel[at], next = reel[at + 1]
   if (!next) return { year: now.year, places: now.places, beat: now.beat, over: true }
   const left = now.at + now.hold

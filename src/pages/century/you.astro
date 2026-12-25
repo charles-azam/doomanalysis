@@ -23,7 +23,7 @@ const plain = (name: string): string => name.replace(/^the /, '')
 const countries = setup.start.countries.map((country): [string, string] => [country.iso3, words.names[country.iso3] ?? country.name]).sort((a, b) => plain(a[1]).localeCompare(plain(b[1]), 'en'))
 const places = Object.fromEntries(setup.start.countries.flatMap(({ iso3 }) => { const place = placeOf({ iso3: iso3 }); return place ? [[iso3, { numeric: place.numeric, point: place.point.map((degrees) => Number(degrees.toFixed(1))) as [number, number] }]] : [] }))
 ---
-<Base title="Your life in the 21st century" description={`One birth, one country, one of ${odds.futures.toLocaleString('en-US')} simulated futures: what happens, at what age, and how it ends. Then give your own year of birth.`} active="you">
+<Base title="Your life in the 21st century" description={`One birth, one country, one of ${odds.futures.toLocaleString('en-US')} simulated futures: what happens, at what age, and how it ends. Then give your own year of birth.`}>
   <!-- Nobody is shown the life of a stranger while theirs is dealt. -->
   <script is:inline>document.documentElement.classList.add('you-waits')</script>
   <You client:load first={life} firstOdds={odds} countries={countries} places={places} turns={turnsOf({ spines: spines })} written={spines.map((spine) => spine.seed)}/>

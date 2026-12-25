@@ -161,7 +161,7 @@ function Pair({ view }: { view: View }) {
         <p className="migration-links">
           <a href={'/economy/' + pairUrl}>Trade →</a>
           {published.includes('relations') && (
-            <a href={'/societies/relations/?country=' + id + '&' + linked.toString()}>Relations →</a>
+            <a href={'/societies/relations/?country=' + id + '&' + linked.toString()}>Alliances and treaties →</a>
           )}
           <button
             type="button"

@@ -104,6 +104,6 @@ test('The setting of growth is told in one direction, from the rule to the setti
   assert.match(growthWords({ rule: rule, set: { growth: 1.36, income: 60_400 }, aims: aims }), /That moves the middle little\.$/)
   // Both pages tell it in the same words.
   assert.ok(remaining.some((limit) => limit.text.endsWith(growthSet)) && (growthSet !== '' || (JSON.parse(readFileSync('src/data/century/middle.json', 'utf8')) as { tame?: unknown }).tame === undefined))
-  assert.ok(readFileSync('src/pages/century/method.astro', 'utf8').includes('is set by hand. ${growthSet}'))
+  assert.ok(readFileSync('src/pages/method.astro', 'utf8').includes('is set by hand. ${growthSet}'))
   assert.ok(assumed.find((entry) => entry.head === 'Long-run growth')!.text.startsWith('is set by hand.'))
 })

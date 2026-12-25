@@ -14,7 +14,7 @@ const shelf = shelfFile as ShelfFile, order = new Map(shelf.spines.map((spine, a
 const written = offered().sort((a, b) => (order.get(a.seed) ?? 0) - (order.get(b.seed) ?? 0)), count = capital(inWords(written.length))
 const spots = Object.fromEntries(loadSetup({ from: 2025 }).start.countries.flatMap(({ iso3 }) => { const place = placeOf({ iso3: iso3 }); return place ? [[iso3, { numeric: place.numeric, name: place.name, point: place.point }]] : [] }))
 ---
-<Base title={`${count} histories of the 21st century`} description={`${count} histories of the 21st century, written in 2100, each of another simulated future, from the worst century to the best.`} active="book">
+<Base title={`${count} histories of the 21st century`} description={`${count} histories of the 21st century, written in 2100, each of another simulated future, from the worst century to the best.`}>
   <div class="century-page books">
     <h1>{count} histories of the 21st century, written in 2100</h1>
     <Books shelf={shelf} written={written} client:load />

@@ -706,7 +706,7 @@ export function CopperRoutes(props: Draw) {
             ))}
           </select>
         </div>
-        <a href="/industries/copper/?country=CHL">Copper industry →</a>
+        <a href="/industries/copper/?country=CHL">Copper →</a>
       </div>
       <p className="sub">
         Chile’s smelters <a href={refs.acid + '#page=3'}>recover sulfuric acid</a> from their gases. Other mines{' '}

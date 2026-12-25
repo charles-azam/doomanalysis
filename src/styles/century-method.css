@@ -1,14 +1,15 @@
 /* How a century is simulated. Black is the record, ochre what others published, purple what was judged, blue the engine. */
 .century-main .method { --engine: #2f6fbf; --pale: #dfeaf7; --published: #b8860b; --judged: #7b2d70; }
 .method > section, .method > .weights { margin-top: 4.5rem; }
-.method h1 { max-width: 62rem; }
+.century-main .method h1 { max-width: 62rem; font-size: clamp(1.75rem, 3.8vw, 2.45rem); }
 .method .minute { max-width: 54rem; margin-top: .6rem; font-size: 1.15rem; line-height: 1.38; text-wrap: pretty; }
-.method .two-models { max-width: 56rem; margin-top: .7rem; line-height: 1.42; text-wrap: pretty; }
+.method .basis { max-width: 56rem; margin-top: .7rem; line-height: 1.42; text-wrap: pretty; }
 .method .trust { max-width: 56rem; margin: .5rem 0 0; font-size: 1.12rem; line-height: 1.4; text-wrap: pretty; }
 .method > header + section { margin-top: 2.8rem; }
 .method h2 + .small { margin-top: .4rem; }
-.method .two-models + .small { margin-top: 1rem; }
+.method .basis + .small { margin-top: 1rem; }
 .method .in-use { margin-top: 1.7rem; }
+.method .before { max-width: 56rem; margin-top: 3rem; }
 /* The headlines once for each voice. It stays a table on a phone: the three figures of a row are read against each other. */
 .by-voice { max-width: 56rem; margin-top: 2.2rem; }
 .by-voice caption { padding-bottom: .4rem; font-weight: 700; text-align: left; }

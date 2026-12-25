@@ -82,8 +82,6 @@ export function initialPartner({
   goods: Goods
 }) {
   if (requested !== id && available.includes(requested)) return requested
-  const featured: Record<string, string> = { FRA: 'DEU', DEU: 'FRA', DZA: 'FRA', LBN: 'FRA' }
-  if (available.includes(featured[id])) return featured[id]
   const options = available.filter((k) => k !== id)
   const ranked = options
     .map((partner) => {
@@ -91,7 +89,7 @@ export function initialPartner({
       return { partner, value: (outbound ?? 0) + (inbound ?? 0) }
     })
     .sort((a, b) => b.value - a.value)
-  return ranked[0]?.value ? ranked[0].partner : options.includes('FRA') ? 'FRA' : options[0]
+  return ranked[0]?.partner
 }
 
 export const voteNames = { Y: 'Yes', N: 'No', A: 'Abstain', X: 'No vote' }

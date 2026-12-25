@@ -5,8 +5,8 @@ import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
 import '../../styles/industry-network.css'
 import {IndustryNetwork} from '../../components/IndustryNetwork.tsx'
-import {measureYear, sectorPath} from '../../model/sector.ts'
-import { industryGroups } from '../../data/atlas/industry-index.ts'
+import {measureYear, sectorName, sectorPath} from '../../model/sector.ts'
+import {pageTitle, tabTitle} from '../../model/page-title.ts'
 import {routes,powerRoutes,transportRoutes} from '../../model/industry-network.ts'
 import {directory,history} from '../../data/atlas/sectors.ts'
 const other=industries.filter(i=>i.slug!=='steel-copper'&&!directory.some(d=>d.slug===i.slug))
@@ -14,8 +14,8 @@ import {places,world} from '../../data/atlas/energy.ts'
 import {unSource,formatEnergy} from '../../model/energy.ts'
 const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries([...routes,...powerRoutes,...transportRoutes].map(r=>[r.metric,history[id]?.[measureYear({metric:r.metric,id})]?.[r.metric]]))}))
 const energyPages=[
- {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
- {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
+ {slug:'energy',name:sectorName('energy'),summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
+ {slug:'oil',name:sectorName('oil'),summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
 ] as const
 import { spending, sources as defenseSources, worldDefense } from '../../model/defense.ts'
 const defenseLeader=places.filter(p=>spending[p.id]?.spend).sort((a,b)=>spending[b.id].spend!-spending[a.id].spend!)[0]
@@ -23,26 +23,14 @@ import { amount } from '../../model/atlas-present.ts'
 import { counts, coverage, observation, offices } from '../../model/housing.ts'
 const builder=coverage('built').map(id=>({id,...observation({id,key:'built'})!})).sort((a,b)=>b.value-a.value)[0]
 ---
-<Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
+<Base title={tabTitle({path:'/industries/'})} description="Explore production, supply chains, leading companies and trade across industries.">
   <article class="today">
     <div class="mast index-title">
-      <h1>Industries</h1>
+      <h1>{pageTitle({path:'/industries/'})}</h1>
       <div><a href="#connections">Supply chains ↓</a><a href="#leaders">Market leaders ↓</a></div>
     </div>
-    <nav class="industry-index" aria-label="Industries">
-      {Object.entries(industryGroups).map(([group, entries]) => (
-        <div class="industry-group">
-          <strong>{group}</strong>
-          <div>
-            {entries.map(([title, slug]) => (
-              <a data-sector={slug} href={sectorPath(slug, 'WLD')}>{title}</a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </nav>
     <IndustryNetwork places={network} client:load/>
-    <div class="mast" id="leaders" style="margin-top:1.5rem"><h2>Market leaders</h2><a href="/industries/steel-copper/">Steel & copper comparison →</a></div>
+    <div class="mast" id="leaders" style="margin-top:1.5rem"><h2>Market leaders</h2><a href="/industries/steel-copper/">{sectorName('steel-copper')} →</a></div>
     <div class="directory">
       {energyPages.map(({slug,name,summary,title,key})=>{
         const top=places.filter(p=>p.current[key]!=null).sort((a,b)=>b.current[key]!-a.current[key]!)[0]
@@ -52,7 +40,7 @@ const builder=coverage('built').map(id=>({id,...observation({id,key:'built'})!})
         </div>
       })}
       <div class="directory-line">
-        <a class="sheet-link" data-sector="defense" href="/industries/defense/"><h3>Defence →</h3><span>Military spending · Arms companies · International transfers</span></a>
+        <a class="sheet-link" data-sector="defense" href="/industries/defense/"><h3>{sectorName('defense')} →</h3><span>Military spending · Arms companies · International transfers</span></a>
         <a class="sample" href={defenseSources.spend}><small>Military spending · 2025 ↗</small><span>{defenseLeader.name} <b>{formatEnergy(100*spending[defenseLeader.id].spend!/worldDefense.spend,'%')}</b></span></a>
       </div>
       <div class="directory-line">
@@ -71,7 +59,7 @@ const builder=coverage('built').map(id=>({id,...observation({id,key:'built'})!})
         </div>
       })}
       <div class="directory-line">
-        <a class="sheet-link" href="/technologies/robotics/"><h3>Robotics →</h3><span>Humanoid shipments · Capability milestones · Components · Suppliers</span></a>
+        <a class="sheet-link" href={sectorPath('robotics','WLD')}><h3>{sectorName('robotics')} →</h3><span>Humanoid shipments · Capability milestones · Components · Suppliers</span></a>
         <a class="sample" href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"><small>Shipments · Q3 2026 ↗</small><span>AGIBOT <b>28.8%</b></span></a>
       </div>
     </div>
@@ -82,35 +70,18 @@ const builder=coverage('built').map(id=>({id,...observation({id,key:'built'})!})
 <style>
   .index-title {
     align-items: baseline;
-    padding-bottom: .65rem;
-    border-bottom: 1px solid #222;
   }
   .index-title h1 { font-size: 1.8rem; }
-  .index-title div, .industry-group div {
+  .index-title div {
     display: flex;
     flex-wrap: wrap;
     column-gap: clamp(1rem, 2.4vw, 2rem);
   }
-  .industry-group {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    align-items: baseline;
-    padding-block: .2rem;
-    font-size: 1.07rem;
-  }
-  .industry-group + .industry-group { border-top: 1px solid var(--fine); }
-  .industry-group a { padding-block: .28rem; }
-  .industry-index ~ :global(.network), .industry-index ~ :global(astro-island .network) { margin-top: 0; }
   @media (max-width: 680px) {
     .index-title h1 { font-size: 1.45rem; }
     .index-title div { font-size: .92rem; gap: .75rem; }
-    .industry-group { grid-template-columns: 6.7rem 1fr; font-size: 1rem; }
-    .industry-group div { column-gap: .9rem; }
-    .industry-group a { padding-block: .36rem; }
   }
   @media (max-width: 450px) {
-    .industry-group { grid-template-columns: 1fr; padding-block: .55rem .25rem; }
-    .industry-group div { column-gap: 1rem; }
     .index-title div { font-size: .85rem; gap: .65rem; }
   }
 </style>

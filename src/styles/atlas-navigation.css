@@ -1,53 +1,25 @@
-/* Sections have a fixed home. Geography applies to the whole section. */
+/* The row under the menu of a page of today: its country, what goes with it, and where it leads. */
+.today {
+  /* How far down the header and this row reach, for the anchors under them. */
+  --above: 7.75rem;
+}
 .atlas-navigation {
   position: sticky;
   top: calc(3.5rem + 1px);
   z-index: 15;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1.6rem;
+  padding-block: 0.3rem;
+  margin-bottom: 1rem;
   background: white;
   border-bottom: 1px solid #bec9c5;
 }
-.atlas-books {
-  display: flex;
-  align-self: stretch;
-  gap: clamp(1.45rem, 3vw, 2.45rem);
-  font-size: clamp(1.12rem, 2.1vw, 1.32rem);
-  letter-spacing: -0.015em;
-  line-height: 1;
-}
-.atlas-books > * {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 4.1rem;
-  position: relative;
-}
-.today .atlas-books a,
-.today .atlas-chapters a {
-  text-decoration: none;
-}
-.atlas-books strong {
-  color: #141c1a;
-}
-.atlas-books > *::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  inset-inline: 0;
-  height: 3px;
-  background-color: transparent;
-}
-.atlas-books strong::after {
-  background-color: var(--link);
-}
-.atlas-books a:hover::after {
-  background-color: #9bbcb4;
-}
 .atlas-scope,
-.atlas-scope label {
+.atlas-scope label,
+.atlas-actions {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -55,7 +27,6 @@
 }
 .atlas-scope {
   gap: 1.1rem;
-  padding-block: 0.6rem;
 }
 .atlas-scope label span {
   font-size: 0.96rem;
@@ -63,10 +34,10 @@
 }
 .today .atlas-scope label select,
 .today .atlas-scope input {
-  width: 14rem;
+  width: 13rem;
   max-width: 100%;
   min-width: 0;
-  height: 2.4rem;
+  height: 2.75rem;
   margin: 0;
   text-overflow: ellipsis;
 }
@@ -77,13 +48,8 @@
 .atlas-scope input::placeholder {
   color: var(--soft);
 }
-.today .atlas-economy .atlas-scope select {
-  width: 11rem;
-}
-.atlas-scope .atlas-topic {
-  display: none;
-}
 .atlas-scope button {
+  min-height: 2.75rem;
   white-space: nowrap;
 }
 .atlas-scope .pinned-country {
@@ -91,43 +57,21 @@
   text-overflow: ellipsis;
   max-width: 11rem;
 }
-.atlas-chapters,
 .atlas-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem 1.4rem;
   flex-wrap: wrap;
+  gap: 0 1.4rem;
   line-height: 1.16;
 }
-.atlas-chapters {
-  padding-block: 0.25rem;
-  border-bottom: 1px solid var(--fine);
-  margin-bottom: 1rem;
-}
-.atlas-chapters > a,
-.atlas-chapters > strong,
 .atlas-actions > * {
   display: inline-flex;
-  min-height: 2.4rem;
   align-items: center;
+  min-height: 2.75rem;
 }
-.atlas-chapters.chapters-planet {
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.97rem;
+.today .atlas-actions > * {
+  text-decoration: none;
 }
-.today .atlas-chapters a:hover {
+.today .atlas-actions > :hover {
   text-decoration: underline;
-}
-.atlas-actions,
-.atlas-chapters .desk-study {
-  margin-left: auto;
-}
-.atlas-chapters .desk-study {
-  font-style: italic;
-}
-.atlas-actions {
-  font-size: 0.94rem;
 }
 .today select:hover,
 .today input:hover {
@@ -143,161 +87,65 @@
 .today .present h1.sr-only:focus {
   outline: none;
 }
-.today .atlas-navigation + .atlas-chapters + .trade-heading {
-  margin-top: 0;
-}
-@media (max-width: 1090px) {
-  .chapters-planet {
-    display: none;
-  }
-  .atlas-planet .atlas-topic {
-    display: flex;
-  }
-  .atlas-planet {
-    margin-bottom: 0.95rem;
-  }
-  .today .atlas-planet .atlas-scope select {
-    width: 11rem;
-  }
-}
 @media (max-width: 960px) {
+  .today {
+    --above: 7.3rem;
+  }
   .atlas-navigation {
     top: calc(3.05rem + 1px);
   }
-  .atlas-books {
-    gap: 1.45rem;
+}
+/* On a phone the header scrolls away. The pickers stay, and the links under them go with the page. */
+@media (max-width: 760px) {
+  .today {
+    --above: 4.2rem;
+  }
+  .atlas-navigation {
+    display: contents;
   }
   .atlas-scope {
-    gap: 0.8rem;
-  }
-  .atlas-navigation:not(.atlas-world) .atlas-scope label {
-    flex-direction: column;
-    align-items: start;
-    gap: 0.15rem;
-  }
-  .atlas-navigation:not(.atlas-world) .atlas-scope label span {
-    font-size: 0.86rem;
-  }
-  .atlas-navigation:not(.atlas-world) .atlas-scope {
-    padding-block: 0.35rem 0.55rem;
-  }
-  .chapters-societies {
-    display: none;
-  }
-  .atlas-societies .atlas-topic {
-    display: flex;
-  }
-  .atlas-societies {
-    margin-bottom: 0.95rem;
-  }
-  .today .atlas-societies .atlas-scope select {
-    width: 11rem;
-  }
-  .today .atlas-scope input {
-    width: 16rem;
-  }
-}
-@media (max-width: 800px) {
-  .atlas-navigation {
-    display: block;
-  }
-  .atlas-books {
-    justify-content: space-between;
-    font-size: clamp(1rem, 4.3vw, 1.21rem);
-    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    gap: 0.7rem;
+    padding-block: 0.3rem;
+    background: white;
     border-bottom: 1px solid var(--fine);
   }
-  .atlas-books > * {
-    min-height: 3rem;
-    padding-inline: 0.38rem;
-  }
-  .atlas-navigation .atlas-scope {
-    gap: 0.8rem;
+  .atlas-scope:last-child {
+    margin-bottom: 0.8rem;
   }
   .atlas-scope label {
     flex: 1;
   }
-  .today .atlas-navigation .atlas-scope label select,
+  .today .atlas-scope label select,
   .today .atlas-scope input {
     width: 100%;
   }
-  .atlas-scope input {
-    flex: 1;
-  }
-  .atlas-navigation.atlas-world .atlas-scope {
-    padding-block: 0.75rem;
-  }
-  .atlas-world .atlas-scope {
-    justify-content: space-between;
-  }
-  .atlas-world .atlas-scope label {
-    max-width: 22rem;
+  .atlas-scope label + label span,
+  .atlas-scope label:has(+ label) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .atlas-scope .pinned-country {
     max-width: 38%;
   }
-  .atlas-chapters {
-    gap: 0 1.1rem;
-    font-size: 0.96rem;
-    margin-bottom: 0.8rem;
-  }
   .atlas-actions {
-    gap: 0 1rem;
-    font-size: 0.92rem;
-  }
-  .atlas-navigation .atlas-scope .atlas-topic {
-    flex-grow: 1.28;
-  }
-  .atlas-actions .reset-partner {
-    display: none;
-  }
-  .atlas-actions:has(button) {
-    margin-left: 0;
-    justify-content: space-between;
-    width: 100%;
-    border-top: 1px solid var(--fine);
-  }
-  .today .present [id] {
-    scroll-margin-top: 12.25rem;
-  }
-}
-@media (max-width: 460px) {
-  .atlas-books > * {
-    padding-inline: 0.08rem;
-  }
-  .atlas-navigation .atlas-scope {
-    gap: 0.6rem;
-  }
-  .atlas-world .atlas-scope label span {
-    font-size: 0.9rem;
-  }
-  .atlas-navigation.atlas-world .atlas-scope {
-    padding-block: 0.6rem;
-  }
-  .atlas-chapters {
-    gap: 0 0.76rem;
-  }
-  .atlas-actions {
-    gap: 0 0.65rem;
-  }
-}
-@media (max-width: 374px) {
-  .atlas-books {
-    font-size: 0.92rem;
-  }
-  .atlas-chapters {
-    font-size: 0.9rem;
-  }
-  .atlas-actions {
-    font-size: 0.86rem;
+    column-gap: 0.95rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--fine);
   }
 }
 @media (max-height: 550px) {
-  .atlas-navigation {
-    position: static;
+  .today {
+    --above: 4.5rem;
   }
-  .today .present [id] {
-    scroll-margin-top: 4.5rem;
+  .atlas-navigation,
+  .atlas-scope {
+    position: static;
   }
 }
 
