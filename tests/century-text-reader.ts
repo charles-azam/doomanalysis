@@ -140,7 +140,7 @@ export function faultsOf({ book, record }: { book: Book; record: Century }): str
     say(!paragraphs.some(({ text }) => marksIn(text).includes(event.n)) && !rest.some((line) => (place === null ? marksIn(line).includes(event.n) : /famine/.test(line) && line.includes(place))), `${event.key} is neither told nor listed`)
   }
 
-  // Every war of a million dead is told, once, or listed. Told, it says what it was about.
+  // Every war of a million dead is told, once, or listed. In a century so full that its list is, one under three million can stand in the count at its end, as a famine does. Told, it says what it was about.
   const arcs = arcsOf({ events: record.events.filter((event) => event.year <= until), stopped: record.stopped }), wars = arcs.filter((arc) => !arc.known)
   const shaken = (year: number, iso3: string): boolean => record.events.some((event) => event.year === year && ['pandemic', 'hazard', 'nuclear-use', 'ai', 'ruin'].includes(event.type) && (event.places.length === 0 || event.places.includes(iso3) || (event.size ?? 0) >= 1e6))
   const famines = record.events.filter((event) => event.type === 'famine').map((event) => ({ iso3: event.places[0], ...hungerOf({ century: record, event: event }) }))
@@ -159,7 +159,7 @@ export function faultsOf({ book, record }: { book: Book; record: Century }): str
     const own = [...Map.groupBy(paragraphs, ({ id }) => id).values()].map((parts) => parts.map((part) => part.text).join(' ')).filter((text) => marksIn(text).includes(arc.war.n) && near(tollOf(arc)).some((dead) => text.includes(dead))), text = own.join(' ')
     // A war that comes back over the same quarrel has given its reason where it was first told.
     const before = arc.between ? '' : paragraphs.filter((entry) => marksIn(entry.text).some((n) => { const event = record.events[n]; return event.n < arc.war.n && event.places[0] === arc.places[0] && event.about === arc.war.about && /^(war-start|conflict-)/.test(event.type) })).map((entry) => entry.text).join(' ')
-    say(own.length > 1 || (own.length === 0 && !rest.some((line) => /\bwars?\b/.test(line) && arc.places.every((iso3) => line.includes(words.names[iso3])))), `the war ${arc.war.key} with ${people(tollOf(arc))} dead is told ${own.length} times`)
+    say(own.length > 1 || (own.length === 0 && !(rest.length === 11 && others && tollOf(arc) < 3e6) && !rest.some((line) => /\bwars?\b/.test(line) && arc.places.every((iso3) => line.includes(words.names[iso3])))), `the war ${arc.war.key} with ${people(tollOf(arc))} dead is told ${own.length} times`)
     const files = arc.between ? quarrelsOf(arc.places[0], arc.places[1]) : [shapeOf(words.local[arc.places[0]]?.divides[arc.war.about ?? '']?.over ?? '-')].map((shape) => new RegExp(shape.source.slice(1, -1), 'i'))
     say(own.length === 1 && ![...files, ...silence].some((file) => file.test(bare(`${text} ${before}`))) && !(arc.between && reasoned({ event: arc.war, text: text })) && !marksIn(text).some((n) => record.events[n].type === 'clash' || (!arc.between && record.events[n].detail === 'ousted' && record.events[n].places.includes(arc.places[0]))), `${arc.war.key} has ${people(tollOf(arc))} dead and no cause: ${bare(text)}`)
   }

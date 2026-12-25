@@ -39,29 +39,32 @@ Deaths and lost living conditions are counted apart. A future takes the worse of
 
 ## The results
 
-Run on 25 December 2026 with the engine that made the site’s futures: 240 futures under each assumption, and 60 from each past start (`scripts/century/tests.ts 240 9 --write`). Test 10 takes the past starts of `replay.ts`, 1,000 runs each. The method page shows the same table. The first figure is where societies adapt, the second where they adapt badly, the third where crises set each other off.
+Run on 25 December 2026 with the engine that made the site’s futures (`scripts/century/tests.ts 240 6 --write`): 240 futures under each assumption, the first 45 of them for tests 1 to 7, and 60 from each past start. Test 10 takes the past starts of `replay.ts`, 1,000 runs each. The method page shows the same table. The first figure is where societies adapt, the second where they adapt badly, the third where crises set each other off.
 
 | | Asked | Found | |
 |---|---|---|---|
-| 1 | −18.2 to −7.6% | −13.6, −13.8, −14.8% | passed |
-| 2 | −13.8 to −4.7% | −9.4, −10.0, −10.7% | passed |
-| 3 | −30.3 to −22.3% | −23.5, −23.0, −22.5% | passed |
-| 4 | × 1.64 to 3.40 | × 2.45, 2.54, 2.46 | passed |
-| 5 | × 1.10 to 2.18 | × 1.41, 1.29, 1.16 | passed |
-| 6 | × 0.93 to 2.10 | × 1.61, 1.78, 1.90 | passed |
-| 7 | × 0.96 to 1.95 | × 1.51, 1.65, 1.58 | passed |
-| 8 | 20 to 40 in the middle future under the mildest; 30 inside the range from 1980 | 19; 17 to 73 | **failed** by one country on the first half |
+| 1 | −18.2 to −7.6% | −13.7, −14.0, −14.3% | passed |
+| 2 | −13.8 to −4.7% | −9.7, −9.9, −10.6% | passed |
+| 3 | −30.3 to −22.3% | −23.2, −22.8, −22.4% | passed |
+| 4 | × 1.64 to 3.40 | × 2.24, 2.32, 2.44 | passed |
+| 5 | × 1.10 to 2.18 | × 1.39, 1.28, 1.18 | passed |
+| 6 | × 0.93 to 2.10 | × 1.60, 1.81, 2.00 | passed |
+| 7 | × 0.96 to 1.95 | × 1.44, 1.70, 1.80 | passed |
+| 8 | 20 to 40 in the middle future under the mildest; 30 inside the range from 1980 | 20; 16 to 74 | passed, at the limit |
 | 9 | inside in 70% or more | 11 of 14 | passed |
-| 10 | at most 5% worse than before, better than “nothing changes” | 1% better on average, better on all 16 totals that have it | passed on average, not on three of 18 totals |
+| 10 | at most 5% worse than before, better than “nothing changes” | level on average, better on all 16 totals that have it | passed on average, not on four of 18 totals |
 | 11 | poorer in 90% of pairs | 100% under each | passed |
-| 12 | more often after 2075 | 0.57 then 0.46 a year; 0.59 then 0.57; 0.61 then 0.69 | **failed** under the first two |
+| 12 | more often after 2075 | 0.57 then 0.48 a year; 0.59 then 0.58; 0.61 then 0.68 | **failed** under the first two |
 | 13 | in every future | 100% | passed |
-| 14 | never rarer | 37.1, 51.2, 67.9% | passed |
+| 14 | never rarer | 35.4, 50.4, 65.8% | passed |
 
 **What to know before trusting them.**
 
-- **Tests 1 to 8 were used to set the engine.** That it passes most of them shows that one set of rules can meet them, and no more. Tests 9 and 10 set no number, but they were run along with the others at each try, so they were not unseen.
-- **Test 8 passed in an earlier version, which was worse.** That version let no country recover from a fall. It met test 3, which looks ten years ahead, and then went on: after thirty years its countries stood 35% behind the others, against 24% on record, and a third of its futures took a country from over $8,000 a person to under $1,000. The rule was changed for what the record shows after ten years (`scripts/century/healing.ts`), and test 8 went from 20 countries to 19. The limit did not move.
+- **Tests 1 to 8 were used to set the engine.** That it passes them shows that one set of rules can meet them, and no more. Tests 9 and 10 set no number, but they were run along with the others at each try, so they were not unseen.
+- **The engine was corrected twice after it had first been fixed.** The limits did not move.
+  1. It let no country recover from a fall. That met test 3, which looks ten years ahead, but after thirty years its countries stood 35% behind the others, against 24% on record. The rule now follows the record after ten years too (`scripts/century/healing.ts`).
+  2. An independent reading found that every country got back the average cost of crises, whatever its income. Rich countries, which have few, gained from it. A country now gets back what one of its income and size usually loses. The same reading found six smaller faults. Among them, the dead and those who lost their living conditions were added, against what is written above.
+- **Test 8 stands on its limit.** It gave 20 countries, then 19 after the first correction and 20 after the second. On the first 160 of the same futures it gives 18. The repair that the reader proposed gave 22, and was not taken: it gave the world back whatever crises cost it, so no crisis could make the world poorer.
 - **Test 12 counts storms and floods that killed many, and famines.** They grow rarer where societies adapt, because richer people are better sheltered from them. The storms and floods themselves come more often in every future. The test asked for the first and is not read otherwise afterwards.
-- **Test 10 passes on the average.** Its limit did not say whether it holds for the average or for each total. Three of the 18 are over 5% worse than before: countries in conflict today, fights between two states and child deaths.
+- **Test 10 passes on the average.** Its limit did not say whether it holds for the average or for each total. Four of the 18 are over 5% worse than before: countries in conflict today, fights between two states, child deaths and oil.
 - **The past does not test the rules that carry most.** How one crisis feeds the next, debt crises, the pressure on industry and the damage above 2 °C act from 2025 on. Tests 9 and 10 run without them.

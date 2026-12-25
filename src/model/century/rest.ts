@@ -17,8 +17,8 @@ const beside = 3
 type Line = { year: number; text: string; /** The dead, or what stands for them where nobody died. */ weight: number; /** How many things it holds, and how many people they killed. */ holds: number; dead: number }
 /** So many lines a list has, beside the count of the rest. */
 const lineCount = 10
-/** What an event weighs in the list beside the dead of others: Beijing in Taipei as much as ten million of them, and a small thing in the country of the office as much as a large one elsewhere. */
-const weighs = { island: 1e7, takeover: 2e6, fallen: 1e6, machines: 3e5, warming: 2e5, home: 8e5 }
+/** What an event weighs in the list beside the dead of others: Beijing in Taipei as much as ten million of them, an epidemic as much as five million more than it killed, and a small thing in the country of the office as much as a large one elsewhere. */
+const weighs = { island: 1e7, epidemic: 5e6, takeover: 2e6, fallen: 1e6, machines: 3e5, warming: 2e5, home: 8e5 }
 
 /** The lines of each decade, in the order of their years. Those of the last one end with a count of everything else. */
 export function restOf({ century, words, plan, items }: { century: Century; words: Words; plan: Plan; /** What the history tells. */ items: Item[] }): string[][] {
@@ -79,7 +79,7 @@ export function restOf({ century, words, plan, items }: { century: Century; word
     const toll = ['pandemic', 'hazard', 'nuclear-use', 'ruin'].includes(event.type) || event.about === 'escape' ? lossOf({ century: century, event: event }) : 0
     const say = (text: string, { more = 0, count = toll }: { more?: number; count?: number } = {}): void => add({ year: event.year, text: `${event.year}: ${text}.${mark([event])}${['nuclear-use', 'interstate-end'].includes(event.type) ? reason(event) : ''}`, dead: count, more: more + here(event.places) })
     switch (event.type) {
-      case 'pandemic': say(`an epidemic${event.about === 'engineered' ? ' made by people' : ''}${dead(toll)}`); break
+      case 'pandemic': say(`an epidemic${event.about === 'engineered' ? ' made by people' : ''}${dead(toll)}`, { more: weighs.epidemic }); break
       case 'hazard': {
         if (toll < listed) { pass(1, toll); break }
         // It is called by the place where it began, and its dead can lie elsewhere.
