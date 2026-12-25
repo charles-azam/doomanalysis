@@ -307,6 +307,8 @@ export type Series = {
 export type World = { year: number; pop: number; gdp: number; warming: number; chill: number; co2: number; ships: number; net: number; slowed: boolean; asked: number; oil: number; ai: number; robots: number; cleanEnergy: number; energy: number; dead: number; livingLow: number; livingHigh: number; under10: number
   /** The average of the four shares over all people, and the share of people whose country stands below the middle of the scale. */
   living: number; behind: number
+  /** The share of people who have lost decent living conditions, those of them in a heat they cannot escape, and the share of people killed over the last ten years. */
+  lost: number; inHeat: number; killed10: number
 }
 export type Century = { seed: number; from: number; to: number; ids: string[]; series: Series; world: World[]; events: Happening[]; path: keyof Judgement['paths'] | 'none'; ending: string;
   /** The year in which more than half of all people died, or machines ended the record. Nothing is simulated after it, and the life score is 0 from then on. */
